@@ -34,18 +34,18 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::optional<::dragon::TextureDescription> apply(
+    MCAPI ::std::optional<::dragon::TextureDescription> apply(
         ::mce::ServerResourcePointer<::dragon::ResolvedTextureResource> const& textureTransactionPointer,
         ::dragon::TaskQueueContext&
     );
 
-    MCNAPI ~CopyTextureTransaction();
+    MCAPI ~CopyTextureTransaction();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCFOLD void $dtor();
     // NOLINTEND
 };
 

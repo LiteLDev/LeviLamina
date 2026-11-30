@@ -105,15 +105,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI Material(
+    MCAPI Material(
         ::dragon::materials::CompiledMaterialDefinition const&    materialDefinition,
         ::std::unordered_map<::std::string, ::std::string> const& globalFlags,
         ::std::optional<::dragon::platform::GraphicsPlatform>     platform
     );
 
-    MCNAPI void _loadMaterial(::dragon::materials::CompiledMaterialDefinition const& materialDefinition);
+    MCAPI void _loadMaterial(::dragon::materials::CompiledMaterialDefinition const& materialDefinition);
 
-    MCNAPI ~Material();
+    MCAPI ~Material();
     // NOLINTEND
 
 public:
@@ -125,7 +125,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCAPI void* $ctor(
         ::dragon::materials::CompiledMaterialDefinition const&    materialDefinition,
         ::std::unordered_map<::std::string, ::std::string> const& globalFlags,
         ::std::optional<::dragon::platform::GraphicsPlatform>     platform
@@ -135,7 +135,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCAPI void $dtor();
     // NOLINTEND
 };
 

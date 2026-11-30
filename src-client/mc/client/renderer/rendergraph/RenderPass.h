@@ -24,7 +24,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $execute(::rendergraph::RenderContext& renderCtx);
+    MCFOLD void $execute(::rendergraph::RenderContext& renderCtx);
     // NOLINTEND
 };
 

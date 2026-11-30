@@ -34,15 +34,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void trim();
+    MCAPI void trim();
 
-    MCNAPI ~MaterialResourceManager();
+    MCAPI ~MaterialResourceManager();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCAPI void $dtor();
     // NOLINTEND
 };
 
