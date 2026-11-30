@@ -13,15 +13,15 @@ class FrameBufferObject : public ::mce::FrameBufferObjectNull,
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void bindFrameBuffer();
+    MCAPI void bindFrameBuffer();
 
-    MCNAPI ~FrameBufferObject();
+    MCAPI ~FrameBufferObject();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCAPI void $dtor();
     // NOLINTEND
 };
 

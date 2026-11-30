@@ -78,7 +78,7 @@ public:
     MCAPI ::mce::ActorMaterialVariation
     getActorVariation(::mce::MaterialRenderType renderType, bool pointLightShadingEnabled);
 
-    MCNAPI ::std::optional<::mce::MaterialType> const getMaterialType();
+    MCAPI ::std::optional<::mce::MaterialType> const getMaterialType();
 
     MCNAPI bool
     validateTextures(::ServerPBRTextureData const& textureData, ::HashedString const& renderControllerName) const;

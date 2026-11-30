@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/renderer/hal/FrameBufferDescription.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace mce { class FrameBufferAttachment; }
@@ -16,14 +19,14 @@ class FrameBufferObjectBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 16> mUnkd32709;
-    ::ll::UntypedStorage<8, 24> mUnk79f716;
-    ::ll::UntypedStorage<8, 8>  mUnk7c5f1f;
-    ::ll::UntypedStorage<8, 8>  mUnkb2d486;
-    ::ll::UntypedStorage<8, 32> mUnkbcedd5;
-    ::ll::UntypedStorage<4, 4>  mUnk57d773;
-    ::ll::UntypedStorage<1, 1>  mUnk196f8b;
-    ::ll::UntypedStorage<1, 1>  mUnk82aeab;
+    ::ll::TypedStorage<4, 16, ::mce::FrameBufferDescription>                                  mFrameBufferDescription;
+    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::mce::FrameBufferAttachment>>> mFrameBufferAttachments;
+    ::ll::TypedStorage<8, 8, ::mce::FrameBufferAttachment*> mColorFrameBufferAttachment;
+    ::ll::TypedStorage<8, 8, ::mce::FrameBufferAttachment*> mDepthFrameBufferAttachment;
+    ::ll::TypedStorage<8, 32, ::std::string>                mFrameBufferObjectName;
+    ::ll::TypedStorage<4, 4, uint>                          mNumberOfColorFrameBufferAttachments;
+    ::ll::TypedStorage<1, 1, bool>                          mFinalizedFrameBuffer;
+    ::ll::TypedStorage<1, 1, bool>                          mCreatedFrameBuffer;
     // NOLINTEND
 
 public:
@@ -37,13 +40,13 @@ public:
     // NOLINTBEGIN
     MCNAPI FrameBufferObjectBase(::mce::FrameBufferObjectBase&& frameBufferObjectBase);
 
-    MCNAPI ::mce::FrameBufferAttachment& createFrameBufferAttachmentAndTexture(
+    MCAPI ::mce::FrameBufferAttachment& createFrameBufferAttachmentAndTexture(
         ::mce::RenderContext&                          renderContext,
         ::mce::FrameBufferAttachmentDescription const& frameBufferAttachmentDescription,
         ::mce::Texture&                                texture
     );
 
-    MCNAPI ::mce::FrameBufferAttachment& createFrameBufferAttachmentWithTexture(
+    MCAPI ::mce::FrameBufferAttachment& createFrameBufferAttachmentWithTexture(
         ::mce::RenderContext&                          renderContext,
         ::mce::FrameBufferAttachmentDescription const& frameBufferAttachmentDescription,
         ::mce::Texture const&                          texture,
@@ -52,9 +55,9 @@ public:
         uint                                           textureArraySize
     );
 
-    MCNAPI void destroyFrameBuffer();
+    MCAPI void destroyFrameBuffer();
 
-    MCNAPI void setFrameBufferObjectName(::std::string_view frameBufferObjectName);
+    MCAPI void setFrameBufferObjectName(::std::string_view frameBufferObjectName);
     // NOLINTEND
 
 public:
