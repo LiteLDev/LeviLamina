@@ -160,7 +160,7 @@ public:
         short                      seaLevel
     ) const;
 
-    MCNAPI void $decorateWorldGenLoadChunk(
+    MCAPI void $decorateWorldGenLoadChunk(
         ::Biome const&       biome,
         ::LevelChunk&        lc,
         ::BlockVolumeTarget& target,

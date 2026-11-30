@@ -128,13 +128,13 @@ public:
 
     MCNAPI void _saveVillageDwellers(::LevelStorage& levelStorage) const;
 
-    MCNAPI void _saveVillagePOIs(::LevelStorage& levelStorage) const;
+    MCAPI void _saveVillagePOIs(::LevelStorage& levelStorage) const;
 
     MCNAPI void _saveVillagePlayerStanding(::LevelStorage& levelStorage) const;
 
     MCNAPI void _saveVillageRaid(::LevelStorage& levelStorage) const;
 
-    MCNAPI void _tryAddPoiToVillage(::ActorUniqueID const& villager, ::std::weak_ptr<::POIInstance> pi);
+    MCAPI void _tryAddPoiToVillage(::ActorUniqueID const& villager, ::std::weak_ptr<::POIInstance> pi);
 
     MCNAPI void addActorToVillage(::DwellerRole role, ::ActorUniqueID const& actorID);
 

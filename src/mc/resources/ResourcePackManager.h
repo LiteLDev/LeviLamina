@@ -137,7 +137,7 @@ public:
     MCNAPI void releasePreloadCacheHandles();
 #endif
 
-    MCNAPI void removeIf(::std::function<bool(::PackInstance const&)> const& pred);
+    MCAPI void removeIf(::std::function<bool(::PackInstance const&)> const& pred);
 
 #ifdef LL_PLAT_C
     MCNAPI void removePacks(::std::vector<::gsl::not_null<::ResourcePack const*>> const& packs);

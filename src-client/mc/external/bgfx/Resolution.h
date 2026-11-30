@@ -4,6 +4,14 @@
 
 namespace bgfx {
 
-struct Resolution {};
+struct Resolution {
+public:
+    // member variables
+    // NOLINTBEGIN
+    ::ll::TypedStorage<4, 4, uint> width;
+    ::ll::TypedStorage<4, 4, uint> height;
+    ::ll::TypedStorage<4, 4, uint> reset;
+    // NOLINTEND
+};
 
 } // namespace bgfx
