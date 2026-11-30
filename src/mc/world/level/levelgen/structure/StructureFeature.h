@@ -91,14 +91,14 @@ public:
     // NOLINTBEGIN
     MCAPI StructureFeature(uint seed, ::HashedString structureFeatureType);
 
-    MCNAPI void createBlueprints(
+    MCAPI void createBlueprints(
         ::Dimension&                         dimension,
         ::ChunkPos const&                    cp,
         ::BiomeSource const&                 biomeSource,
         ::IPreliminarySurfaceProvider const& preliminarySurfaceLevel
     );
 
-    MCNAPI void foreachIntersectingStructureStart(::BoundingBox const& bb, ::std::function<void(::StructureStart&)> fn);
+    MCAPI void foreachIntersectingStructureStart(::BoundingBox const& bb, ::std::function<void(::StructureStart&)> fn);
 
     MCAPI void garbageCollectBlueprints(::buffer_span<::ChunkPos> activeChunks, uint safetyBorder);
 
@@ -108,7 +108,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static bool findNearestFeaturePositionBySpacing(
+    MCAPI static bool findNearestFeaturePositionBySpacing(
         ::Dimension&                           dimension,
         ::IPreliminarySurfaceProvider const&   preliminarySurfaceLevel,
         ::StructureFeature&                    feature,

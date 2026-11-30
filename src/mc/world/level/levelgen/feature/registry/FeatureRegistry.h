@@ -108,9 +108,9 @@ public:
         bool                         serializeFeatures
     );
 
-    MCNAPI bool isFeaturePassDefined(::std::string const& featurePass) const;
+    MCAPI bool isFeaturePassDefined(::std::string const& featurePass) const;
 
-    MCNAPI void loadFromDefinitions(
+    MCAPI void loadFromDefinitions(
         ::IWorldRegistriesProvider&  worldRegistries,
         ::ResourcePackManager const& rpm,
         bool                         clientSideGenEnabled
@@ -136,7 +136,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::std::string
+    MCAPI static ::std::string
     _featureIdentifierFromInput(::std::string_view filePath, ::Json::Value const& jsonDefinition);
     // NOLINTEND
 

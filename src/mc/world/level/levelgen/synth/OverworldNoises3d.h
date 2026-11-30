@@ -56,17 +56,17 @@ public:
     MCNAPI ::ChunkLocalNoiseCache::CacheEntry
     _computeBaseValueSetForCacheEntry(::DividedPos2d<4> const& worldQuartPos) const;
 
-    MCNAPI ::ChunkLocalNoiseCache::CacheEntry computeNoiseValues(::DividedPos2d<4> const& worldQuartPos) const;
+    MCAPI ::ChunkLocalNoiseCache::CacheEntry computeNoiseValues(::DividedPos2d<4> const& worldQuartPos) const;
 
     MCAPI ::TargetPoint sample(::BlockPos position) const;
 
-    MCNAPI ~OverworldNoises3d();
+    MCAPI ~OverworldNoises3d();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::OverworldNoises3d make(::XoroshiroPositionalRandomFactory const& randomFactory);
+    MCAPI static ::OverworldNoises3d make(::XoroshiroPositionalRandomFactory const& randomFactory);
     // NOLINTEND
 
 public:
@@ -80,6 +80,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCAPI void $dtor();
     // NOLINTEND
 };

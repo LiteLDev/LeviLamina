@@ -69,7 +69,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::MobEffectInstance const& NO_EFFECT();
+    MCAPI static ::MobEffectInstance const& NO_EFFECT();
 
     MCAPI static float& splashDurationMultiplier();
     // NOLINTEND

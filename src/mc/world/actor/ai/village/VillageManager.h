@@ -115,7 +115,7 @@ public:
 
     MCNAPI void _removeEligibleVillages();
 
-    MCNAPI void _saveAllVillages(::LevelStorage& levelStorage);
+    MCAPI void _saveAllVillages(::LevelStorage& levelStorage);
 
     MCAPI void _tryAssignPOIOrCreateVillage(::std::shared_ptr<::POIInstance>&& pi);
 
@@ -132,7 +132,7 @@ public:
 
     MCNAPI bool isValidPOIType(::BlockPos const& pos, ::Block const& block) const;
 
-    MCNAPI void submitFindPOIQuery(::ActorUniqueID const& actorID);
+    MCAPI void submitFindPOIQuery(::ActorUniqueID const& actorID);
 
     MCNAPI void tick(::Tick const& tick);
 

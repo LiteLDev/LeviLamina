@@ -503,7 +503,7 @@ public:
     MCAPI ::Block const&
     setExtraBlock(::ChunkBlockPos const& localPos, ::Block const& block, ::BlockSource* issuingSource);
 
-    MCNAPI void setPendingEntities(::std::string entitiesData);
+    MCAPI void setPendingEntities(::std::string entitiesData);
 
     MCAPI void setPreWorldGenHeightMap(::std::unique_ptr<::std::vector<short>> heightmap);
 

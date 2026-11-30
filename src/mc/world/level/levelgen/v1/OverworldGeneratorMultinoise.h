@@ -81,7 +81,7 @@ public:
     public:
         // static functions
         // NOLINTBEGIN
-        MCNAPI static ::OverworldGeneratorMultinoise::Noises
+        MCAPI static ::OverworldGeneratorMultinoise::Noises
         make(::XoroshiroPositionalRandomFactory const& randomFactory);
         // NOLINTEND
     };
@@ -160,7 +160,7 @@ public:
     // NOLINTBEGIN
     MCAPI OverworldGeneratorMultinoise(::Dimension& dimension, ::LevelSeed64 seed, ::Biome const* biomeOverride);
 
-    MCNAPI ::Util::MultidimensionalArray<float, 5, 5, 41> _generateDensityCellsForChunk(
+    MCAPI ::Util::MultidimensionalArray<float, 5, 5, 41> _generateDensityCellsForChunk(
         ::ChunkPos const&             chunkPos,
         ::ChunkLocalNoiseCache const& chunkLocalNoiseCache,
         ::NoodleCavifier*             noodleCavifier,
@@ -171,14 +171,14 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::TerrainInfo _attenuateOffsetAndFactor(
+    MCAPI static ::TerrainInfo _attenuateOffsetAndFactor(
         ::DividedPos2d<4>      worldQuartPos,
         ::TerrainInfo          defaultTerrainInfo,
         ::ChunkBlender const*  testFixedChunkBlender,
         ::ChunkBlenderFactory& chunkBlenderFactory
     );
 
-    MCNAPI static ::ChunkLocalNoiseCache createNoiseCache(
+    MCAPI static ::ChunkLocalNoiseCache createNoiseCache(
         ::ChunkPos                 chunkPos,
         ::OverworldNoises3d const& overworldNoises3d,
         ::ChunkBlender const*      testFixedChunkBlender,
@@ -210,18 +210,18 @@ public:
 
     MCNAPI ::BlockPos $findSpawnPosition() const;
 
-    MCNAPI ::std::optional<short> $getPreliminarySurfaceLevel(::DividedPos2d<4> worldQuartPos) const;
+    MCAPI ::std::optional<short> $getPreliminarySurfaceLevel(::DividedPos2d<4> worldQuartPos) const;
 
     MCNAPI int $getLevelGenHeight() const;
 
-    MCNAPI ::Util::MultidimensionalArray<float, 5, 5, 41>
+    MCAPI ::Util::MultidimensionalArray<float, 5, 5, 41>
     $generateDensityCellsForChunk(::ChunkPos const& chunkPos) const;
 
     MCNAPI void $propagateCombinedChunkSource(::ChunkSource* chunkSource);
 
     MCNAPI bool $chunkPosNeedsBlending(::ChunkPos const& cp);
 
-    MCNAPI ::ChunkLocalNoiseCache $createNoiseCache(::ChunkPos chunkPos) const;
+    MCAPI ::ChunkLocalNoiseCache $createNoiseCache(::ChunkPos chunkPos) const;
 
     MCNAPI ::PerlinSimplexNoise const& $getSurfaceNoise();
 
@@ -230,7 +230,7 @@ public:
     MCAPI void
     $decorateWorldGenPostProcess(::Biome const&, ::LevelChunk& lc, ::BlockSource& source, ::Random& random) const;
 
-    MCNAPI void $_prepareHeights(
+    MCAPI void $_prepareHeights(
         ::BlockVolume&                                                  box,
         ::ChunkPos const&                                               chunkPos,
         ::ChunkLocalNoiseCache const&                                   chunkLocalNoiseCache,

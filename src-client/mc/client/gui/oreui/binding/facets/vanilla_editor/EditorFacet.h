@@ -48,7 +48,7 @@ public:
 
     MCNAPI ::Editor::Mode getEditorMode() const;
 
-    MCNAPI void navigateUri(::std::string const& uri);
+    MCAPI void navigateUri(::std::string const& uri);
 
     MCNAPI void onViewportFocusAreaResized(float width, float height, float offsetX, float offsetY);
 

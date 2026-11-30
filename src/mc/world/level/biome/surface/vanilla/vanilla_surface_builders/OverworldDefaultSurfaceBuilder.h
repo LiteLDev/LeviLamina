@@ -35,13 +35,13 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $initBuilder(::LevelSeed64);
+    MCFOLD void $initBuilder(::LevelSeed64);
 
-    MCNAPI void $initBiomeSurface(::SurfaceBuilderData& surfaceBuilderData) const;
+    MCAPI void $initBiomeSurface(::SurfaceBuilderData& surfaceBuilderData) const;
 
-    MCNAPI bool $isBestBuilder(::SurfaceBuilderData const& surfaceBuilderData) const;
+    MCAPI bool $isBestBuilder(::SurfaceBuilderData const& surfaceBuilderData) const;
 
-    MCNAPI void $buildSurfaceAt(
+    MCAPI void $buildSurfaceAt(
         ::ISurfaceBuilder::GlobalParameters const&         globalParams,
         ::ISurfaceBuilder::SurfaceBuilderParameters const& surfaceBuilderParams,
         ::ISurfaceBuilder::PerColumnParameters const&      columnParams

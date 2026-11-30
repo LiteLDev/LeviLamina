@@ -141,7 +141,7 @@ public:
     MCNAPI
     WorldGenerator(::Dimension& dimension, ::std::unique_ptr<::StructureFeatureRegistry> structureFeatureRegistry);
 
-    MCNAPI bool _tryGenerateStructure(
+    MCAPI bool _tryGenerateStructure(
         ::br::worldgen::Structure const&      structure,
         ::ChunkPos const&                     chunkPos,
         ::br::worldgen::ChunkStructureAccess& structureAccess
