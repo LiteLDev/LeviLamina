@@ -3,8 +3,6 @@ on:
     paths:
       - .github/workflows/build.yml
       - src/**
-      - src-server/**
-      - src-client/**
       - xmake.lua
   workflow_dispatch:
 
@@ -13,6 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        target_type:
+          - server
+          - client
         mode:
           - debug
           - release
@@ -40,7 +41,7 @@ jobs:
           xmake repo -u
 
       - run: |
-          xmake f -a x64 -m ${{ matrix.mode }} -p windows -v -y
+          xmake f -a x64 -m ${{ matrix.mode }} -p windows -v -y --target_type=${{ matrix.target_type }}
 
       - run: |
           xmake -v -y
