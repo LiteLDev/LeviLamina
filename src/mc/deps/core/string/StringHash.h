@@ -14,6 +14,19 @@ public:
             mHash *= 16777619u;
         }
     }
-    [[nodiscard]] uint hash() const { return mHash; }
-                       operator uint() const { return mHash; }
+    [[nodiscard]] constexpr uint hash() const noexcept { return mHash; }
+    [[nodiscard]] constexpr      operator uint() const noexcept { return mHash; }
+
+    [[nodiscard]] constexpr bool operator==(StringHash const& other) const noexcept = default;
+
+    [[nodiscard]] constexpr std::strong_ordering operator<=>(StringHash const& other) const noexcept = default;
 };
+
+namespace std {
+
+template <>
+struct hash<StringHash> {
+    size_t operator()(StringHash const& value) const noexcept { return value.hash(); }
+};
+
+} // namespace std

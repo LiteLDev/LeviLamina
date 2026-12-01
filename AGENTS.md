@@ -122,6 +122,16 @@ Do not use `std::map`, `std::set`, `std::unordered_map` or `std::unordered_set`;
 Prefer `Expected<T>` for recoverable errors over exceptions; the Windows build sets
 `set_exceptions("none")` in xmake.
 
+Do not use raw pointers outside the lowest-level data structures (containers, allocators, the
+`TypedStorage`/memory layer). Express ownership with `std::unique_ptr`/`std::shared_ptr`, non-owning
+observation of a shared object with `std::weak_ptr`, and an optional reference with `optional_ref`.
+Bedrock signatures that take or return raw pointers are wrapped at the call site.
+
+Errors and log messages that reach users are translated. Build errors with
+`makeI18nStringError<"...">(args...)` and log with `"..."_tr(args...)`; outside `src-test`, do not
+construct errors from raw strings with `makeStringError`. Keep the format string a literal so the
+i18n collector can extract it.
+
 Do not pin Bedrock layouts with `static_assert` on `sizeof`, `alignof` or `offsetof`, in sources or
 tests. Layouts change with every game version and the asserts cannot follow.
 
