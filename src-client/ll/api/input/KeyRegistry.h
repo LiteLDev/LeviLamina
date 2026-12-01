@@ -1,65 +1,49 @@
 #pragma once
 
-#include <functional>
 #include <memory>
 #include <string>
 #include <string_view>
 #include <vector>
 
+#include "ll/api/Expected.h"
 #include "ll/api/base/Macro.h"
-#include "ll/api/input/KeyHandle.h"
+#include "ll/api/input/KeyMapping.h"
 #include "ll/api/mod/NativeMod.h"
-#include "mc/client/game/IClientInstance.h"
-#include "mc/client/input/Keymapping.h"
-#include "mc/client/input/MinecraftInputHandler.h"
-#include "mc/client/input/VanillaClientInputMappingFactory.h"
-#include "mc/deps/input/enums/FocusImpact.h"
 
 namespace ll::input {
 
 class KeyRegistry {
-    friend KeyHandle;
+    friend KeyMapping;
+
     struct Impl;
-    struct Hooks;
-    std::unique_ptr<Impl> impl;
+    std::unique_ptr<Impl> mImpl;
 
     KeyRegistry();
 
-    void disableModKeys(std::string_view modName);
-
-    void triggerKeyDownCallback(int keyCode, ::FocusImpact focusImpact, ::IClientInstance& client);
-    void triggerKeyUpCallback(int keyCode, ::FocusImpact focusImpact, ::IClientInstance& client);
-
-    LLAPI void registerAllKeysToInputHandler(class MinecraftInputHandler& inputHandler);
-
-    void registerKeyboardInputs(
-        VanillaClientInputMappingFactory& inputs,
-        std::string_view                  mappingName,
-        KeyboardInputMapping&             keyboardMapping,
-        MouseInputMapping&                mouseMapping,
-        FocusImpact                       focusImpact
-    );
-
-    void processPendingKeyMappings(std::vector<::Keymapping>& newDefaultMapping);
-
-    void clear();
-
 public:
-    using ButtonDownHandler = KeyHandle::ButtonDownHandler;
-    using ButtonUpHandler   = KeyHandle::ButtonUpHandler;
+    ~KeyRegistry();
+
+    KeyRegistry(KeyRegistry const&)            = delete;
+    KeyRegistry& operator=(KeyRegistry const&) = delete;
 
     LLNDAPI static KeyRegistry& getInstance();
 
-    LLAPI KeyHandle& getOrCreateKey(
+    LLNDAPI Expected<std::shared_ptr<KeyMapping>> registerKeyMapping(
         std::string_view        name,
-        std::vector<int> const& defaultKeyCodes,
-        bool                    allowRemap = true,
-        std::weak_ptr<mod::Mod> mod        = mod::NativeMod::current()
+        KeyMappingSettings      settings,
+        std::weak_ptr<mod::Mod> owner = mod::NativeMod::current()
     );
 
-    LLNDAPI bool hasKey(std::string_view name);
+    LLNDAPI std::shared_ptr<KeyMapping> findByAction(std::string_view actionName) const;
 
-    LLNDAPI std::vector<std::string> getRegisteredKeys() const;
+    LLNDAPI std::shared_ptr<KeyMapping>
+            find(std::string_view name, std::weak_ptr<mod::Mod> const& owner = mod::NativeMod::current()) const;
+
+    LLNDAPI std::vector<std::shared_ptr<KeyMapping>> getKeyMappings() const;
+
+    LLNDAPI std::vector<std::shared_ptr<KeyMapping>> getKeyMappings(std::string_view category) const;
+
+    LLNDAPI std::vector<std::string> getCategories() const;
 };
 
 } // namespace ll::input
