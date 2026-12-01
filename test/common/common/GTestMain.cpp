@@ -214,11 +214,9 @@ public:
 
 static ll::test::coverage::CoverageConfig makeLLCoverageConfig() {
     ll::test::coverage::CoverageConfig config;
-    config.name = "ll-tests";
-    config.sourcePathAnchors =
-        {"src\\ll", "src\\mc", "src-client\\ll", "src-client\\mc", "src-server\\ll", "src-server\\mc"};
-    config.targetSourcePrefixes =
-        {"src\\ll", "src\\mc", "src-client\\ll", "src-client\\mc", "src-server\\ll", "src-server\\mc"};
+    config.name                     = "ll-tests";
+    config.sourcePathAnchors        = {"src\\common\\", "src\\server\\", "src\\client\\"};
+    config.targetSourcePrefixes     = {"src\\common\\", "src\\server\\", "src\\client\\"};
     config.moduleFileNames          = {"LeviLamina"};
     config.modulePathContains       = {};
     config.fallbackToSelfModule     = true;

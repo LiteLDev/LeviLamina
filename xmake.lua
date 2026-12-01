@@ -5,9 +5,24 @@ set_xmakever("3.0.0")
 add_repositories("levimc-repo " .. (get_config("levimc_repo") or "https://github.com/LiteLDev/xmake-repo.git"))
 
 local is_windows  = is_plat("windows")
-local is_linux    = is_plat("linux")
 
 local is_server = is_config("target_type", "server")
+
+local side     = get_config("target_type")
+local platform = get_config("plat")
+
+local function source_roots(base)
+    local roots = {}
+    for _, side_dir in ipairs({"common", side}) do
+        for _, platform_dir in ipairs({"common", platform}) do
+            local root = base .. "/" .. side_dir .. "/" .. platform_dir
+            if os.isdir(root) then
+                table.insert(roots, root)
+            end
+        end
+    end
+    return roots
+end
 
 -- Dependencies from xmake-repo.
 add_requires("ctre 3.8.1")
@@ -40,10 +55,6 @@ add_requires("trampoline 2024.11.7")
 if is_windows then
 add_requires("libhat 0.4.0")
 set_toolchains("clang-cl")
-end
-
-if is_linux then
-set_toolchains("clang")
 end
 
 if has_config("tests") then
@@ -85,7 +96,7 @@ option_end()
 
 if is_server then
     set_defaultarchs("windows|x64")
-    set_allowedarchs("windows|x64", "linux|x86_64")
+    set_allowedarchs("windows|x64")
 else
     set_defaultarchs("windows|x64")
     set_allowedarchs("windows|x64")
@@ -95,23 +106,38 @@ if is_windows and not has_config("vs_runtime") then
     set_runtimes("MD")
 end
 
-if is_linux then
-    set_runtimes("c++_shared")
-end
+rule("include_all")
+    on_load(function (target)
+        for _, root in ipairs(source_roots("src")) do
+            local headers = ""
+            for _, x in ipairs(os.files(root .. "/**.h")) do
+                headers = headers .. "#include \"" .. path.relative(x, root) .. "\"\n"
+            end
+            local file = path.join(target:autogendir(), "include_all", path.relative(root, "src"), "include_all.cpp")
+            if not os.isfile(file) or io.readfile(file) ~= headers then
+                io.writefile(file, headers)
+            end
+            target:add("files", file)
+        end
+    end)
+rule_end()
 
 target("LeviLamina")
     add_rules("@levibuildscript/linkrule")
     set_languages("c++20")
     set_kind("shared")
     set_symbols("debug")
-    add_files("src/**.cpp")
-    add_files("src/**.rc")
+    for _, root in ipairs(source_roots("src")) do
+        add_files(root .. "/**.cpp")
+        add_headerfiles(root .. "/(ll/api/**.h)", root .. "/(mc/**.h)")
+        add_includedirs(root)
+    end
+    add_files("src/common/common/**.rc")
     set_configdir("$(builddir)/config")
     set_configvar("LL_WORKSPACE_FOLDER", "$(projectdir)")
-    add_configfiles("src/(ll/core/Version.h.in)")
-    add_headerfiles("src/(ll/api/**.h)", "src/(mc/**.h)")
-    add_includedirs("src", "$(builddir)/config")
-    set_pcxxheader("src/ll/api/Global.h")
+    add_configfiles("src/common/common/(ll/core/Version.h.in)")
+    add_includedirs("$(builddir)/config")
+    set_pcxxheader("src/common/common/ll/api/Global.h")
     add_packages("demangler", "mimalloc", "ctre", "cpr", "trampoline", "preloader")
     add_packages(
         "entt",
@@ -199,18 +225,12 @@ target("LeviLamina")
     end
 
     if is_server then
-        add_headerfiles("src-server/(ll/api/**.h)", "src-server/(mc/**.h)")
-        add_includedirs("src-server")
-        add_files("src-server/**.cpp")
         add_defines("LL_PLAT_S")
     else
         if is_windows then
             add_syslinks("dxgi", "runtimeobject", "gdi32")
         end
-        add_headerfiles("src-client/(ll/api/**.h)", "src-client/(mc/**.h)")
-        add_includedirs("src-client")
         add_defines("LL_PLAT_C")
-        add_files("src-client/**.cpp")
         add_cxflags("/wd4273")
         add_shflags("/IGNORE:4217")
     end
@@ -218,49 +238,11 @@ target("LeviLamina")
     if has_config("tests") then
         add_defines("LL_DEBUG")
         add_packages("gtest")
-            add_includedirs("src-test/common/")
-            add_files("src-test/common/**.cpp")
-        if is_server then
-            add_includedirs("src-test/server/")
-            add_files("src-test/server/**.cpp")
-        else
-            add_includedirs("src-test/client/")
-            add_files("src-test/client/**.cpp")
+        add_rules("include_all")
+        for _, root in ipairs(source_roots("test")) do
+            add_includedirs(root)
+            add_files(root .. "/**.cpp")
         end
-        before_build(function (target)
-            headers = ""
-            for _,x in ipairs(os.files("src/**.h")) do
-                headers = headers.."#include \""..path.relative(x, "src/").."\"\n"
-            end
-            file = io.open("src-test/common/include_all.cpp", "w")
-            file:write(headers)
-            file:close()
-        if is_server then
-            headers = ""
-            for _,x in ipairs(os.files("src-server/**.h")) do
-                headers = headers.."#include \""..path.relative(x, "src-server/").."\"\n"
-            end
-            file = io.open("src-test/server/include_all.cpp", "w")
-            file:write(headers)
-            file:close()
-        else
-            headers = ""
-            for _,x in ipairs(os.files("src-client/**.h")) do
-                headers = headers.."#include \""..path.relative(x, "src-client/").."\"\n"
-            end
-            file = io.open("src-test/client/include_all.cpp", "w")
-            file:write(headers)
-            file:close()
-        end
-        end)
-        after_build(function (target)
-            io.writefile("src-test/common/include_all.cpp", "// auto gen when build test\n")
-            if is_server then
-                io.writefile("src-test/server/include_all.cpp", "// auto gen when build test\n")
-            else
-                io.writefile("src-test/client/include_all.cpp", "// auto gen when build test\n")
-            end
-        end)
     end
 
     if has_config("publish") then
@@ -277,11 +259,9 @@ target("LeviLamina")
         remove_files("./**/win/**.*")
         remove_headerfiles("./**/win/**.*")
     end
-    if not is_linux then
-        remove_files("./**/*_linux.*")
-        remove_files("./**/linux/**.*")
-        remove_headerfiles("./**/linux/**.*")
-    end
+    remove_files("./**/*_linux.*")
+    remove_files("./**/linux/**.*")
+    remove_headerfiles("./**/linux/**.*")
 
     on_config(function (target)
         -- vs_runtime can not be set to MDd or MTd.

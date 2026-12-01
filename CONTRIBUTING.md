@@ -22,7 +22,7 @@ Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 | ----- | -------------- |
 | [Building LeviLamina](docs/contributing/building.md) ([中文](docs/contributing/building.zh.md)) | tools, `xmake` options, server/client and test builds, dependencies, version numbers, CI |
 | [C++ style](docs/contributing/cpp_style.md) ([中文](docs/contributing/cpp_style.zh.md)) | naming, comments, formatting |
-| [AGENTS.md](AGENTS.md) | the repository layout and the project's rules in short: editing the generated headers in `src/mc`, containers, error handling, changelog and commit conventions (written for coding agents, useful for everyone) |
+| [AGENTS.md](AGENTS.md) | the repository layout and the project's rules in short: editing the generated `mc` headers, containers, error handling, changelog and commit conventions (written for coding agents, useful for everyone) |
 
 Before you open a pull request:
 

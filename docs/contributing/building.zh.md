@@ -10,7 +10,7 @@
 - **LLVM/Clang** — Windows 构建使用 `clang-cl` 工具链
 - **MSVC 2022+** — 提供 `clang-cl` 所依赖的 Windows SDK 与标准库
 - **Git** — 用于版本控制和版本号生成
-- **Windows 10/11 x64** — 主要构建平台。服务端构建也可以面向 Linux x86_64（`-p linux`，使用 `clang` 工具链）；客户端只能在 Windows 上构建
+- **Windows 10/11 x64** — 构建平台
 
 具体的工具和依赖版本以 `xmake.lua` 为准；`.github/workflows/build.yml` 中的工作流展示了当前实际
 验证过的组合。
@@ -192,7 +192,7 @@ v{major}.{minor}.{patch}{-prerelease}+{commit_hash}
 
 ### 版本注入
 
-版本在构建期间注入到由 `src/ll/core/Version.h.in` 生成的 `Version.h`：
+版本在构建期间注入到由 `src/common/common/ll/core/Version.h.in` 生成的 `Version.h`：
 
 ```cpp
 // 生成的 Version.h

@@ -5,20 +5,25 @@ C++23 features enabled), built with xmake and clang-cl on Windows x64.
 
 ## Repository layout
 
-| Path          | What it is                                                             |
-| ------------- | ---------------------------------------------------------------------- |
-| `src/ll/api`  | Public, exported API for mod developers. Changes here are breaking.    |
-| `src/ll/core` | Internal loader implementation, not visible to mods.                   |
-| `src/mc`      | Bedrock headers, mostly generated, shared by server and client.        |
-| `src-server`  | Server-only code, compiled when `target_type=server`.                  |
-| `src-client`  | Client-only code, compiled when `target_type=client`.                  |
-| `src-test`    | GTest suites split into `common/`, `server/`, `client/`.               |
-| `scripts`     | `format_all.py`, `coverage_report.py`, `validate_release.py`, `prepare_release.py`. |
-| `docs/contributing` | Contributor guides (building, C++ style); not part of the site.  |
+| Path                        | What it is                                                             |
+| --------------------------- | ---------------------------------------------------------------------- |
+| `src/common/common/ll/api`  | Public, exported API for mod developers. Changes here are breaking.    |
+| `src/common/common/ll/core` | Internal loader implementation, not visible to mods.                   |
+| `src/common/common/mc`      | Bedrock headers, mostly generated, shared by server and client.        |
+| `src/server`                | Server-only code, compiled when `target_type=server`.                  |
+| `src/client`                | Client-only code, compiled when `target_type=client`.                  |
+| `test`                      | GTest suites, laid out like `src`.                                     |
+| `scripts`                   | `format_all.py`, `coverage_report.py`, `validate_release.py`, `prepare_release.py`. |
+| `docs/contributing`         | Contributor guides (building, C++ style); not part of the site.        |
+
+Under `src` and `test` the first level is the side (`common`, `server`, `client`) and the second is the
+platform: `common`, or an xmake platform name such as `windows` or `android` that is only compiled for
+that platform. Every `<side>/<platform>` directory is an include root, so includes stay `ll/...` and
+`mc/...`, and xmake picks up a new one without changes.
 
 `CONTRIBUTING.md` is the human-facing version of these rules and links the contributor guides.
 
-## Editing `src/mc` (and `mc/` under src-server/src-client)
+## Editing `mc/` under `src/<side>/<platform>`
 
 These headers are produced by the external tool, but they are not off-limits.
 The generator **merges** with what is already there, so hand-written
@@ -92,18 +97,17 @@ xmake f -a x64 -m debug -p windows -y --target_type=server --tests=y
 xmake
 ```
 
-`--target_type` is `server` (default) or `client`; only `server` builds on Linux. `--tests=y` pulls
-in gtest, compiles `src-test`, and regenerates the `include_all.cpp` files before each build. They
-are truncated again afterwards, so leave those diffs alone.
+`--target_type` is `server` (default) or `client`. `--tests=y` pulls in gtest, compiles `test`, and
+compiles every header through `include_all.cpp` files generated in the build directory.
 
 CI runs the full matrix of server/client x debug/release x tests on/off, and warnings matter: the
 Windows build uses `/W4` with several warnings promoted. A change to a public header should compile
-under both target types, since `src-client` and `src-server` are never built together.
+under both target types, since `src/client` and `src/server` are never built together.
 
 ## Style
 
 Run `python scripts/format_all.py` after touching C++ files; it applies `.clang-format` across
-`src`, `src-server`, `src-client`, and `src-test`. Sources use CRLF (normalized via
+`src` and `test`. Sources use CRLF (normalized via
 `.gitattributes`); `CHANGELOG.md` stays LF.
 
 Naming follows `docs/contributing/cpp_style.md` (`camelCase` functions and locals, `PascalCase` files,

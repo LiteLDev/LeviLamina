@@ -10,8 +10,7 @@ This guide covers building LeviLamina from source, including environment setup, 
 - **LLVM/Clang** — The Windows build uses the `clang-cl` toolchain
 - **MSVC 2022+** — Provides the Windows SDK and standard library that `clang-cl` builds against
 - **Git** — For version control and version number generation
-- **Windows 10/11 x64** — The main build platform. Server builds can also target Linux x86_64 (`-p linux`, which uses
-  the `clang` toolchain); client builds are Windows-only
+- **Windows 10/11 x64** — The build platform
 
 Exact tool and dependency versions are defined in `xmake.lua`; the CI workflow in
 `.github/workflows/build.yml` shows the combination that is actively tested.
@@ -196,7 +195,7 @@ current one.
 
 ### Version Injection
 
-The version is injected into `Version.h`, generated from `src/ll/core/Version.h.in` during build:
+The version is injected into `Version.h`, generated from `src/common/common/ll/core/Version.h.in` during build:
 
 ```cpp
 // Generated Version.h

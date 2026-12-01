@@ -12,10 +12,10 @@ Typical use, from the repository root::
     python scripts/replace_int_types.py --dry-run   # preview, change nothing
     python scripts/replace_int_types.py --list      # every candidate + its verdict
     python scripts/replace_int_types.py             # rewrite the source trees
-    python scripts/replace_int_types.py src/ll src-test
-    python scripts/replace_int_types.py src/mc/deps/core_graphics/ImageDescription.cpp
+    python scripts/replace_int_types.py src/common/common/ll test
+    python scripts/replace_int_types.py src/common/common/mc/deps/core_graphics/ImageDescription.cpp
 
-The alias table is parsed from ``src/ll/api/base/StdInt.h`` at start-up, so that
+The alias table is parsed from ``src/common/common/ll/api/base/StdInt.h`` at start-up, so that
 header stays the single source of truth for which names exist.
 
 What the rename refuses to touch, none of it optional, because in each case the
@@ -41,16 +41,18 @@ its include graph and adds ``#include "ll/api/base/StdInt.h"`` when it cannot.
 Two situations already count as covered:
 
 * the file reaches ``StdInt.h`` through its own includes, resolved against the
-  in-tree include roots taken from ``xmake.lua`` (``mc/_HeaderOutputPredefine.h``
-  and every ``ll/api`` header that pulls it in count);
+  in-tree include roots ``src/<side>/<platform>`` and ``test/<side>/<platform>``
+  (``mc/_HeaderOutputPredefine.h`` and every ``ll/api`` header that pulls it in
+  count);
 * the translation unit is compiled with the force-included precompiled header
-  (``set_pcxxheader("src/ll/api/Global.h")`` in ``xmake.lua``, which shows up as
+  (``set_pcxxheader("src/common/common/ll/api/Global.h")`` in ``xmake.lua``, which shows up as
   ``-FIGlobal.h`` in all 245 entries of ``compile_commands.json``). That covers
   sources and project-internal headers, i.e. everything a mod never compiles.
-  Headers installed for mods (``add_headerfiles`` patterns in ``xmake.lua``) get
-  the include spelled out, because a mod's translation unit has no such PCH.
+  Headers installed for mods (``ll/api`` and ``mc`` under each ``src`` root, as
+  ``add_headerfiles`` in ``xmake.lua`` installs them) get the include spelled out,
+  because a mod's translation unit has no such PCH.
 
-No scope is excluded beyond that: generated ``src/mc`` content is rewritten like
+No scope is excluded beyond that: generated ``mc`` content is rewritten like
 any other code, including the ``// NOLINTBEGIN`` fences and ``MC*`` declarations,
 because the rename is ABI-neutral (``uint16`` is a typedef of the same
 ``unsigned short``). Note the header tool regenerates that tree on the ``header``
@@ -76,7 +78,7 @@ from pathlib import Path
 RULE_PATTERN = r"(?:std::)?(u?int)(\d+)_t"
 
 DEFAULT_EXTENSIONS = (".h", ".hpp", ".hh", ".hxx", ".inl", ".ipp", ".c", ".cc", ".cpp", ".cxx")
-DEFAULT_PATHS = ("src", "src-server", "src-client", "src-test")
+DEFAULT_PATHS = ("src", "test")
 
 # Directory names pruned while walking; the paths passed on the command line are
 # always entered, even when they carry one of these names.
@@ -86,19 +88,20 @@ PRUNED_DIRS = frozenset(
 
 # The alias table and the include we insert are two views of one header.
 STDINT_INCLUDE = "ll/api/base/StdInt.h"
-STDINT_HEADER = Path("src") / STDINT_INCLUDE
+COMMON_ROOT = Path("src/common/common")
+STDINT_HEADER = COMMON_ROOT / STDINT_INCLUDE
 ALIAS_RE = re.compile(r"^\s*using\s+(\w+)\s*=", re.MULTILINE)
 FALLBACK_ALIASES = frozenset(f"{prefix}int{width}" for prefix in ("", "u") for width in (8, 16, 32, 64))
 
 XMAKE_FILE = Path("xmake.lua")
+INCLUDE_ROOT_GLOBS = ("src/*/*", "test/*/*")
+SHIPPED_GLOBS = ("src/*/*/ll/api/**.h", "src/*/*/mc/**.h")
 SOURCE_SUFFIXES = frozenset({".c", ".cc", ".cpp", ".cxx"})
 
 DIRECTIVE_RE = re.compile(r"^\s*#\s*(?:include|import)\b")
 INCLUDE_RE = re.compile(r'^\s*#\s*include\s+[<"]([^">]+)[">]', re.MULTILINE)
 PROJECT_INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"(?:ll|mc)/')
 PCXXHEADER_RE = re.compile(r'set_pcxxheader\(\s*"([^"]+)"')
-HEADERFILES_RE = re.compile(r'add_headerfiles\(\s*(("(?:[^"]*)"(?:\s*,\s*"(?:[^"]*)"\s*)*))\)')
-INCLUDEDIRS_RE = re.compile(r'add_includedirs\(\s*("(?:[^"]*)"(?:\s*,\s*"(?:[^"]*)"\s*)*)\)')
 
 # Label for the only scoped skip left: header paths must not be rewritten.
 INCLUDE_LINE = "#include line"
@@ -183,7 +186,7 @@ def load_aliases(header):
 
 
 def glob_to_regex(pattern):
-    """Turn an xmake glob such as ``src/(ll/api/**.h)`` into a matcher."""
+    """Turn an xmake glob such as ``src/*/*/ll/api/**.h`` into a matcher."""
     parts = []
     for chunk in re.split(r"(\*\*)", pattern):
         if chunk == "**":
@@ -194,25 +197,15 @@ def glob_to_regex(pattern):
 
 
 def load_build_config(xmake_file):
-    """Read the PCH, the mod-facing headers and the include roots from xmake.lua."""
+    """Read the PCH from xmake.lua and the mod-facing headers and include roots from the layout."""
+    shipped = tuple(glob_to_regex(pattern) for pattern in SHIPPED_GLOBS)
+    roots = tuple(sorted(root for pattern in INCLUDE_ROOT_GLOBS for root in Path().glob(pattern) if root.is_dir()))
     try:
         text = xmake_file.read_text(encoding="utf-8", errors="replace")
     except OSError:
-        return None, (), ()
+        return None, shipped, roots
 
     pch_match = PCXXHEADER_RE.search(text)
-    shipped = tuple(
-        glob_to_regex(alternative)
-        for arguments in HEADERFILES_RE.findall(text)
-        for pattern in re.findall(r'"([^"]+)"', arguments[0])
-        for alternative in pattern.replace("(", "").replace(")", "").split("|")
-    )
-    roots = tuple(
-        Path(directory)
-        for arguments in INCLUDEDIRS_RE.findall(text)
-        for directory in re.findall(r'"([^"]+)"', arguments)
-        if not directory.startswith("$")  # skip $(builddir)/config generated at configure time
-    )
     return (Path(pch_match.group(1)) if pch_match else None), shipped, roots
 
 
@@ -220,7 +213,7 @@ class IncludeGraph:
     """Walks in-tree includes to answer "does this file already see the aliases?"""
 
     def __init__(self, roots, provider=STDINT_HEADER):
-        self.roots = tuple(roots) + (Path("src"),)
+        self.roots = tuple(roots) + (COMMON_ROOT,)
         self.provider = provider
         self._direct = {}
         self._provides = {provider: True}
@@ -261,7 +254,7 @@ class IncludeGraph:
 
 
 def is_shipped(path, shipped):
-    """True for headers installed for mod developers (``add_headerfiles``)."""
+    """True for headers installed for mod developers (``SHIPPED_GLOBS``)."""
     return any(pattern.match(path.as_posix()) for pattern in shipped)
 
 

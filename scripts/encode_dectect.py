@@ -4,7 +4,7 @@ import os
 import chardet
 
 if __name__ == "__main__":
-    for path in ["./src", "./src-server", "./src-client", "./src-test"]:
+    for path in ["./src", "./test"]:
         for root, dirs, files in os.walk(path):
             for file in files:
                 if file.endswith(".h") or file.endswith(".cpp"):
