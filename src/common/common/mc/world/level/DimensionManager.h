@@ -96,7 +96,7 @@ public:
     getDimensionDefinition(::DimensionType dimensionType) const;
 #endif
 
-    MCNAPI ::std::string getDimensionIdentifier(::DimensionType type) const;
+    MCAPI ::std::string getDimensionIdentifier(::DimensionType type) const;
 
     MCAPI ::WeakRef<::Dimension> getOrCreateDimension(::std::string_view dimensionName);
 

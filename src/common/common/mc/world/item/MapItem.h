@@ -83,7 +83,7 @@ public:
 
     MCAPI static void renderBiomePreviewMap(::Dimension& dimension, ::MapItemSavedData& data);
 
-    MCNAPI static bool sampleMapData(
+    MCAPI static bool sampleMapData(
         ::BlockSource&                       region,
         int                                  blocksPerTexel,
         ::BlockPos const&                    worldOrigin,
@@ -132,7 +132,7 @@ public:
     MCNAPI ::std::string
     $buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const;
 
-    MCNAPI void $appendFormattedHovertext(
+    MCAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,

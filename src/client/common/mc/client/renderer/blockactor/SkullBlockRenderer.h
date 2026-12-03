@@ -62,7 +62,7 @@ public:
         ::Experiments const&
     );
 
-    MCNAPI void renderInGui(
+    MCAPI void renderInGui(
         ::BaseActorRenderContext&       renderContext,
         ::dragon::RenderMetadata const& renderMetadata,
         ::BlockActor&,
@@ -74,7 +74,7 @@ public:
         bool                  isGlint
     );
 
-    MCNAPI void renderSkull(
+    MCAPI void renderSkull(
         ::BaseActorRenderContext&       entityRenderContext,
         ::dragon::RenderMetadata const& renderMetadata,
         ::Vec3 const&                   pos,
@@ -103,6 +103,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
+    MCAPI void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
     // NOLINTEND
 };

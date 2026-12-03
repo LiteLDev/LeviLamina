@@ -46,15 +46,15 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI ::ItemStack& $use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const;
+    MCAPI ::ItemStack& $use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const;
 
     MCNAPI bool $canBeCharged() const;
 
-    MCNAPI ::HashedString const& $getCooldownCategory() const;
+    MCAPI ::HashedString const& $getCooldownCategory() const;
 
     MCNAPI int $getCooldownDuration() const;
 
-    MCNAPI void $appendFormattedHovertext(
+    MCAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               instance,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,

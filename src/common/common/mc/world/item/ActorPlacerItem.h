@@ -73,7 +73,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::ActorDefinitionIdentifier _getActorID(::BlockSource& region) const;
+    MCAPI ::ActorDefinitionIdentifier _getActorID(::BlockSource& region) const;
     // NOLINTEND
 
 public:
@@ -112,7 +112,7 @@ public:
 
     MCNAPI ::ResolvedItemIconInfo $getIconInfo(::ItemStackBase const&, int, bool) const;
 
-    MCNAPI ::ActorDefinitionIdentifier $getActorIdentifier(::ItemStack const&) const;
+    MCAPI ::ActorDefinitionIdentifier $getActorIdentifier(::ItemStack const&) const;
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const*) const;
 
@@ -120,7 +120,7 @@ public:
 
     MCNAPI bool $shouldInteractionWithBlockBypassLiquid(::Block const& block) const;
 
-    MCNAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
     MCNAPI bool $isValidAuxValue(int auxValue) const;
 

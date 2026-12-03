@@ -52,7 +52,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI ::std::optional<::br::worldgen::GenerationStub>
+    MCAPI ::std::optional<::br::worldgen::GenerationStub>
     $findValidGenerationPoint(::br::worldgen::GenerationContext& context) const;
 
 

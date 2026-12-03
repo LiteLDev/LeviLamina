@@ -786,7 +786,7 @@ public:
 
     MCAPI bool canOpenContainerScreen();
 
-    MCNAPI bool canStackInOffhand(::ItemStack const& item) const;
+    MCAPI bool canStackInOffhand(::ItemStack const& item) const;
 
     MCAPI bool canUseAbility(::AbilitiesIndex abilityIndex) const;
 
@@ -898,14 +898,14 @@ public:
     MCAPI bool isScoping() const;
 #endif
 
-    MCNAPI void playPredictiveSynchronizedSound(
+    MCAPI void playPredictiveSynchronizedSound(
         ::SoundEventIdentifier const& soundEvent,
         ::Vec3 const&                 pos,
         int                           data,
         bool                          isGlobal
     );
 
-    MCNAPI void playPredictiveSynchronizedSound(
+    MCAPI void playPredictiveSynchronizedSound(
         ::SharedTypes::Legacy::LevelSoundEvent type,
         ::Vec3 const&                          pos,
         int                                    data,
@@ -1120,13 +1120,13 @@ public:
 
     MCNAPI void $setSpeed(float _speed);
 
-    MCNAPI int $getItemUseDuration() const;
+    MCAPI int $getItemUseDuration() const;
 
-    MCNAPI float $getItemUseStartupProgress() const;
+    MCAPI float $getItemUseStartupProgress() const;
 
-    MCNAPI float $getItemUseIntervalProgress() const;
+    MCAPI float $getItemUseIntervalProgress() const;
 
-    MCNAPI bool $isBlocking() const;
+    MCAPI bool $isBlocking() const;
 
     MCAPI bool $isDamageBlocked(::ActorDamageSource const& source) const;
 
@@ -1288,7 +1288,7 @@ public:
 
     MCNAPI bool $canBePulledIntoVehicle() const;
 
-    MCNAPI void $feed(int itemId);
+    MCAPI void $feed(int itemId);
 
     MCNAPI void $sendNetworkPacket(::Packet& packet) const;
 

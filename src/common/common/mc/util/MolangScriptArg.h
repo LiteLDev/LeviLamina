@@ -91,7 +91,7 @@ public:
     // NOLINTBEGIN
     MCAPI MolangScriptArg(::MolangScriptArg const& other);
 
-    MCNAPI ::MolangScriptArg& operator=(::MolangScriptArg&& other);
+    MCAPI ::MolangScriptArg& operator=(::MolangScriptArg&& other);
 
     MCNAPI void reportGetFailure() const;
     // NOLINTEND

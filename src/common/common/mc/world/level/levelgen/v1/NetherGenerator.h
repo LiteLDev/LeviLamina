@@ -130,7 +130,7 @@ public:
 
     MCAPI bool $decorationPostProcessChunk(::ChunkViewSource& neighborhood);
 
-    MCNAPI void $prepareHeights(
+    MCAPI void $prepareHeights(
         ::BlockVolume&        box,
         ::ChunkPos const&     chunkPos,
         ::std::vector<short>* ZXheights,

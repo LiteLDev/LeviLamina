@@ -72,7 +72,7 @@ public:
 
     MCNAPI bool $isStackedByData() const;
 
-    MCNAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
     MCNAPI ::InteractionResult $_useOn(
         ::ItemStack&  item,

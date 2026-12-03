@@ -96,7 +96,7 @@ public:
 
     MCNAPI static ::std::vector<::VersionedActorDamageCause> generateVersionedDamageCauseCommandEnum();
 
-    MCNAPI static ::SharedTypes::Legacy::ActorDamageCause lookupCause(::std::string const& name);
+    MCAPI static ::SharedTypes::Legacy::ActorDamageCause lookupCause(::std::string const& name);
     // NOLINTEND
 
 public:

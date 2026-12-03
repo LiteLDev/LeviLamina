@@ -43,13 +43,13 @@ public:
     // NOLINTBEGIN
     MCNAPI JigsawStructureRegistry();
 
-    MCNAPI void initialize(
+    MCAPI void initialize(
         ::StructureSpawnRegistry&   structureSpawnRegistry,
         ::BaseGameVersion const&    baseGameVersion,
         ::IWorldRegistriesProvider& registries
     );
 
-    MCNAPI void registerPool(::std::unique_ptr<::StructureTemplatePool>&& pool);
+    MCAPI void registerPool(::std::unique_ptr<::StructureTemplatePool>&& pool);
 
     MCNAPI ~JigsawStructureRegistry();
     // NOLINTEND

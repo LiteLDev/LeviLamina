@@ -151,7 +151,7 @@ public:
     getInteractResult(::Player& player, ::BlockPos const& pos, uchar face, ::HandSlot handSlot);
 #endif
 
-    MCNAPI static ::mce::Color getSignTextColorFromDyeItem(::Item const& dyeItem);
+    MCAPI static ::mce::Color getSignTextColorFromDyeItem(::Item const& dyeItem);
     // NOLINTEND
 
 public:

@@ -39,7 +39,7 @@ public:
 
     MCNAPI bool $isThrowable() const;
 
-    MCNAPI ::HashedString const& $getCooldownCategory() const;
+    MCAPI ::HashedString const& $getCooldownCategory() const;
 
     MCNAPI int $getCooldownDuration() const;
 

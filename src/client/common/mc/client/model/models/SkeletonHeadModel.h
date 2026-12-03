@@ -52,13 +52,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI explicit SkeletonHeadModel(::GeometryPtr const source);
+    MCAPI explicit SkeletonHeadModel(::GeometryPtr const source);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GeometryPtr const source);
+    MCAPI void* $ctor(::GeometryPtr const source);
     // NOLINTEND
 
 public:

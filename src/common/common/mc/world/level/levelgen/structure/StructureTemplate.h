@@ -143,7 +143,7 @@ public:
         ::StructureSettings const& structureSettings
     );
 
-    MCNAPI ::std::vector<::JigsawStructureBlockInfo> getJigsawMarkers() const;
+    MCAPI ::std::vector<::JigsawStructureBlockInfo> getJigsawMarkers() const;
 
     MCAPI bool const isWaterlogged(::BlockPos const& pos) const;
 
@@ -238,7 +238,7 @@ public:
 
     MCNAPI void $clear();
 
-    MCNAPI ::BoundingBox
+    MCAPI ::BoundingBox
     $getTransformedBounds(::BlockPos loadPosition, ::StructureSettings const& structureSettings) const;
 
     MCNAPI void $fillEmpty(::BlockPos const& size);

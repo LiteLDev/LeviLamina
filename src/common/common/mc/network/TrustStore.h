@@ -54,7 +54,7 @@ public:
 
     MCNAPI void _loadPinnedKeys();
 
-    MCNAPI void _savePinnedKeys(::TrustStore::PinnedKeyStore const& keyStore);
+    MCAPI void _savePinnedKeys(::TrustStore::PinnedKeyStore const& keyStore);
 #endif
     // NOLINTEND
 
@@ -62,7 +62,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #ifdef LL_PLAT_C
-    MCNAPI static bool _pinKey(::TrustStore::PinnedKeyStore& keyStore, ::std::string publicKey);
+    MCAPI static bool _pinKey(::TrustStore::PinnedKeyStore& keyStore, ::std::string publicKey);
 #endif
     // NOLINTEND
 

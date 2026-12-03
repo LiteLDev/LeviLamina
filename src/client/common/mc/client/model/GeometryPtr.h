@@ -29,7 +29,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI GeometryPtr(::GeometryGroup& group, ::HashedString const& name);
+    MCAPI GeometryPtr(::GeometryGroup& group, ::HashedString const& name);
     // NOLINTEND
 
 public:
@@ -41,13 +41,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GeometryGroup& group, ::HashedString const& name);
+    MCAPI void* $ctor(::GeometryGroup& group, ::HashedString const& name);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCAPI void $dtor();
     // NOLINTEND
 
 public:

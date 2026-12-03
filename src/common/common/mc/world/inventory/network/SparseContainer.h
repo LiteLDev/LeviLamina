@@ -143,7 +143,7 @@ public:
         ::std::function<bool(int)> validSlotForContainerCallback
     );
 
-    MCNAPI ::ItemAddType canAdd(
+    MCAPI ::ItemAddType canAdd(
         ::ContainerScreenContext const& context,
         ::FullContainerName const&      openContainerNetId,
         int                             slot,
@@ -153,7 +153,7 @@ public:
 
     MCAPI bool canRemove(::ContainerEnumName name, int slot, int amount) const;
 
-    MCNAPI ::ItemSetType canSet(
+    MCAPI ::ItemSetType canSet(
         ::ContainerScreenContext const& context,
         ::FullContainerName const&      name,
         int                             slot,
@@ -170,7 +170,7 @@ public:
         ::ItemStackBase const&          itemToAdd
     ) const;
 
-    MCNAPI int getAvailableSetCount(
+    MCAPI int getAvailableSetCount(
         ::ContainerScreenContext const& context,
         ::FullContainerName const&      name,
         int                             slot,

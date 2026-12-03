@@ -587,7 +587,7 @@ public:
 
     MCAPI void checkFallDamage(float ya, bool onGround, bool recheckLiquid);
 
-    MCNAPI void chorusFruitTeleport(::Vec3 const& range);
+    MCAPI void chorusFruitTeleport(::Vec3 const& range);
 
     MCAPI bool closerThan(::Actor const& e, float distance) const;
 
@@ -1044,7 +1044,7 @@ public:
 
     MCNAPI void triggerActorRemovedEvent();
 
-    MCNAPI ::std::vector<::ItemDescriptor> const* tryGetEquippableSlotAllowedItems(int slotNumber) const;
+    MCAPI ::std::vector<::ItemDescriptor> const* tryGetEquippableSlotAllowedItems(int slotNumber) const;
 
     MCNAPI ::std::optional<int> tryGetEquippableSlotForItem(::ItemDescriptor item) const;
 
@@ -1186,7 +1186,7 @@ public:
 
     MCNAPI ::mce::Color $getNameTagTextColor() const;
 
-    MCNAPI float $getShadowRadius() const;
+    MCAPI float $getShadowRadius() const;
 
     MCNAPI ::Vec3 $getHeadLookVector(float a) const;
 

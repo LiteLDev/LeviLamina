@@ -22,6 +22,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::ItemStack getItemInstance() const;
+    MCAPI ::ItemStack getItemInstance() const;
     // NOLINTEND
 };

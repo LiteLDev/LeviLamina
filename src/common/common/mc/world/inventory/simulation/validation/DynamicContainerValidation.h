@@ -60,7 +60,7 @@ public:
         bool                   isInternalTransfer
     ) const;
 
-    MCNAPI int
+    MCAPI int
     $getAllowedAddCount(::ContainerScreenContext const& screenContext, ::ItemStackBase const& itemInSlot) const;
 
 

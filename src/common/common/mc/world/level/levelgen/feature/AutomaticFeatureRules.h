@@ -79,7 +79,7 @@ public:
         bool                                                                                      isBasePack
     ) const;
 
-    MCNAPI void attachAutomaticFeatures(
+    MCAPI void attachAutomaticFeatures(
         ::ResourcePackManager&                                          resourcePackManager,
         ::IWorldRegistriesProvider&                                     worldRegistries,
         ::std::unordered_map<::HashedString, ::BiomeDecorationFeature>& biomeDecorationFeatureMap

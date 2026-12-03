@@ -35,7 +35,7 @@ public:
 
     MCNAPI static void _updateLowWaterMark();
 
-    MCNAPI static ::MolangVariableIndex getVariableIndex(uint64 nameHash);
+    MCAPI static ::MolangVariableIndex getVariableIndex(uint64 nameHash);
 
     MCNAPI static void initVariableMaps();
     // NOLINTEND

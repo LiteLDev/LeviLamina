@@ -29,7 +29,7 @@ public:
 
     MCNAPI void addItemToContent(::ItemStack const& item, int count);
 
-    MCNAPI void forceBalanceTransaction();
+    MCAPI void forceBalanceTransaction();
 
     MCAPI ::std::vector<::InventoryAction> const& getActions(::InventorySource const& source) const;
 

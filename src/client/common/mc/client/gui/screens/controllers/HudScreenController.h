@@ -323,7 +323,7 @@ public:
     // NOLINTBEGIN
     MCAPI ::ui::DirtyFlag $tick();
 
-    MCNAPI bool $bind(
+    MCAPI bool $bind(
         ::std::string const& collectionName,
         uint                 collectionNameHash,
         int                  collectionIndex,

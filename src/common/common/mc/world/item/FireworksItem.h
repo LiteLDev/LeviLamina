@@ -53,13 +53,13 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::ItemInstance const& initFireworksRocketItem(
+    MCAPI static ::ItemInstance const& initFireworksRocketItem(
         ::ItemInstance&                      itemInstance,
         ::std::vector<::ItemInstance> const& charges,
         int                                  sulphurCount
     );
 
-    MCNAPI static ::ItemStack const&
+    MCAPI static ::ItemStack const&
     initFireworksRocketItem(::ItemStack& item, ::std::vector<::ItemStack> const& charges, int sulphurCount);
     // NOLINTEND
 
@@ -87,9 +87,9 @@ public:
 
     MCAPI ::ItemStack& $use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const;
 
-    MCNAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
-    MCNAPI void $appendFormattedHovertext(
+    MCAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,

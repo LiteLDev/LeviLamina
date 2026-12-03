@@ -79,7 +79,7 @@ public:
 #endif
 
 #ifdef LL_PLAT_S
-    MCNAPI ::ContainerValidationSlotInfo
+    MCAPI ::ContainerValidationSlotInfo
     _createContainerValidatorSlotInfo(::ContainerValidationSlotData const& slotData);
 #endif
 
@@ -92,7 +92,7 @@ public:
 
     MCNAPI ::ItemStack _tryRemoveItem(::ContainerValidationSlotInfo& slotInfo, int amount);
 
-    MCNAPI int _trySetItem(
+    MCAPI int _trySetItem(
         ::ContainerValidationSlotInfo& slotInfo,
         ::ItemStack const&             stack,
         bool                           isWholeStackTransfer,
@@ -125,10 +125,10 @@ public:
     MCNAPI ::ContainerValidationResult
     tryDrop(::ContainerValidationSlotData const& srcSlotData, int transferAmount, bool dropRandomly);
 
-    MCNAPI ::ContainerValidationResult
+    MCAPI ::ContainerValidationResult
     trySwap(::ContainerValidationSlotData const& srcSlotData, ::ContainerValidationSlotData const& dstSlotData);
 
-    MCNAPI ::ContainerValidationResult tryTransfer(
+    MCAPI ::ContainerValidationResult tryTransfer(
         ::ContainerValidationSlotData const& srcSlotData,
         ::ContainerValidationSlotData const& dstSlotData,
         int                                  transferAmount,

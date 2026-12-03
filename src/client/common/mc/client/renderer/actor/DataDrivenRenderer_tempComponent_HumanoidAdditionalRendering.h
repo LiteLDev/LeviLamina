@@ -95,7 +95,7 @@ public:
         float                                  actorFrameAlpha
     );
 
-    MCNAPI void _renderHeadGear(
+    MCAPI void _renderHeadGear(
         ::BaseActorRenderContext&         renderContext,
         ::dragon::RenderMetadata const    renderMetadata,
         ::ItemStack const&                headGear,

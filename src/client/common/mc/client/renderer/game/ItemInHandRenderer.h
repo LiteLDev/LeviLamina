@@ -281,7 +281,7 @@ public:
         bool                      renderingMainHand
     );
 
-    MCNAPI void renderItemNew(
+    MCAPI void renderItemNew(
         ::BaseActorRenderContext& renderContext,
         ::Actor&                  entity,
         ::ItemStack const&        item,
@@ -296,7 +296,7 @@ public:
         ::ItemContextFlags              itemFlags
     );
 
-    MCNAPI void
+    MCAPI void
     tessellateAtFrame(::BaseActorRenderContext& renderContext, ::Mob* mob, ::ItemStack const& item, int frame);
     // NOLINTEND
 

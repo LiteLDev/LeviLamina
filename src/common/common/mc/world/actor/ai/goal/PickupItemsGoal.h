@@ -82,7 +82,7 @@ public:
     MCNAPI ::std::vector<::WeakEntityRef>
     _filterValidTargets(::std::vector<::DistanceSortedActor> const& entities) const;
 
-    MCNAPI ::SharedTypes::v1_26_60::ShareableComponentDefinition::ShareableData const*
+    MCAPI ::SharedTypes::v1_26_60::ShareableComponentDefinition::ShareableData const*
     _getShareableItem(::ItemStack const& item) const;
 
     MCNAPI bool _hasRoomForCarriedItem() const;

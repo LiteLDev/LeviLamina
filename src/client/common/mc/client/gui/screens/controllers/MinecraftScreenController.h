@@ -237,7 +237,7 @@ public:
 
     MCNAPI bool _isApprovedLink(::std::string const& hyperlink) const;
 
-    MCNAPI ::ui::ViewRequest _onModalEventReceived(::ModalScreenButtonId modalResult, bool buttonClosesModal);
+    MCAPI ::ui::ViewRequest _onModalEventReceived(::ModalScreenButtonId modalResult, bool buttonClosesModal);
 
     MCNAPI void
     _promptEduSwitchAccounts(bool showModal, ::std::string const& buttonName, ::LastClickedSource lastClickedSource);
@@ -442,7 +442,7 @@ public:
 
     MCNAPI void $onOpen();
 
-    MCNAPI bool $bind(
+    MCAPI bool $bind(
         ::std::string const& collectionName,
         uint                 collectionNameHash,
         int                  collectionIndex,
@@ -452,7 +452,7 @@ public:
         ::UIPropertyBag&     bag
     );
 
-    MCNAPI bool $bind(
+    MCAPI bool $bind(
         ::std::string const& bindingName,
         uint                 bindingNameHash,
         ::std::string const& bindingNameOverride,

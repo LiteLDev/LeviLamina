@@ -105,7 +105,7 @@ public:
 
     MCNAPI ::Rarity $getRarity(::ItemStackBase const& stack) const;
 
-    MCNAPI void $appendFormattedHovertext(
+    MCAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,

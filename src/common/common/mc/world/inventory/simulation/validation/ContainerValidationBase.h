@@ -63,9 +63,9 @@ public:
         bool
     ) const;
 
-    MCNAPI int $getAvailableSetCount(int const slot, ::ItemStackBase const& item) const;
+    MCAPI int $getAvailableSetCount(int const slot, ::ItemStackBase const& item) const;
 
-    MCNAPI int
+    MCAPI int
     $getAllowedAddCount(::ContainerScreenContext const& screenContext, ::ItemStackBase const& itemInSlot) const;
 
     MCNAPI bool

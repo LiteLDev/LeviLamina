@@ -338,7 +338,7 @@ public:
 
     MCAPI void $handle(::NetworkIdentifier const& source, ::ContainerSetDataPacket const& packet);
 
-    MCNAPI void $handle(::NetworkIdentifier const& source, ::DisconnectPacket const& packet);
+    MCAPI void $handle(::NetworkIdentifier const& source, ::DisconnectPacket const& packet);
 
     MCAPI void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::LevelChunkPacket> packet);
 

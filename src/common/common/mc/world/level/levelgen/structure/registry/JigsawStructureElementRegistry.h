@@ -31,11 +31,11 @@ public:
     MCNAPI ::StructurePoolElement const* _lookupById(::JigsawStructureUtils::StructureElementId const& id) const;
 #endif
 
-    MCNAPI ::StructurePoolElement const* lookupByName(::std::string name) const;
+    MCAPI ::StructurePoolElement const* lookupByName(::std::string name) const;
 
     MCNAPI ::StructurePoolElement const* lookupEmptyElement() const;
 
-    MCNAPI ::StructurePoolElement const&
+    MCAPI ::StructurePoolElement const&
     registerElement(::std::string name, ::std::unique_ptr<::StructurePoolElement>&& element);
 
     MCNAPI ::StructurePoolElement const&

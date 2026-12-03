@@ -187,7 +187,7 @@ public:
 
     MCAPI bool baseUseItem(::ItemStack const& item, ::HandSlot handSlot);
 
-    MCNAPI bool baseUseItemAsAttack(::ItemStack const& item, ::Vec3 const& aimDirection, ::HandSlot handSlot);
+    MCAPI bool baseUseItemAsAttack(::ItemStack const& item, ::Vec3 const& aimDirection, ::HandSlot handSlot);
 
     MCNAPI void
     continueBuildBlockAction(::Player const& player, ::HitResult const& hr, ::HandSlot handSlot, float buildDelayScale);

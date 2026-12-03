@@ -49,7 +49,7 @@ public:
         ::std::variant<::ActorUniqueID, ::std::pair<::BlockPos, ::DimensionType>> const& calcId
     );
 
-    MCNAPI static int getCompassFrame(
+    MCAPI static int getCompassFrame(
         ::std::variant<::ActorUniqueID, ::std::pair<::BlockPos, ::DimensionType>>& calcId,
         ::ItemStack const&                                                         item,
         ::Level const&                                                             level,
@@ -60,13 +60,13 @@ public:
     MCNAPI static ::PositionTrackingId getPositionTrackingId(::ItemStackBase const& item);
 #endif
 
-    MCNAPI static bool linkCompassToLodestone(::ItemStack& item, ::BlockSource& region, ::BlockPos pos);
+    MCAPI static bool linkCompassToLodestone(::ItemStack& item, ::BlockSource& region, ::BlockPos pos);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI int $getAnimationFrameFor(::Mob* holder, bool, ::ItemStack const* item, bool) const;
+    MCAPI int $getAnimationFrameFor(::Mob* holder, bool, ::ItemStack const* item, bool) const;
 
     MCNAPI ::InteractionResult $_useOn(
         ::ItemStack&  item,
