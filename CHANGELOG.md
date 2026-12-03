@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [26.60.13] - 2026-12-04
+
+### Changed
+
+- Bumped bedrock-runtime-data versions
+- Moved sources and headers to src/<side>/<platform> and tests to test/ @OEOTYAN
+
 ## [26.60.12] - 2026-11-30
 
 ### Changed
@@ -2175,7 +2182,8 @@ For lip and tooth-hub test only.
 [#1868]: https://github.com/LiteLDev/LeviLamina/issues/1868
 [#1869]: https://github.com/LiteLDev/LeviLamina/issues/1869
 
-[Unreleased]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.12...HEAD
+[Unreleased]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.13...HEAD
+[26.60.13]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.12...v26.60.13
 [26.60.12]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.11...v26.60.12
 [26.60.11]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.10...v26.60.11
 [26.60.10]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.9...v26.60.10
