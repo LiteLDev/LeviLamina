@@ -117,7 +117,7 @@ public:
     // NOLINTBEGIN
     MCNAPI ModelPart(::ModelPart&& rhs);
 
-    MCNAPI ModelPart(int xTexOffs, int yTexOffs, int texWidth, int texHeight);
+    MCAPI ModelPart(int xTexOffs, int yTexOffs, int texWidth, int texHeight);
 
     MCNAPI void _copyBoneMatricesToSkinnedMeshes(
         ::RenderParams&                      renderParams,
@@ -127,7 +127,7 @@ public:
         bool                                 deferred
     );
 
-    MCNAPI void addBox(::Vec3 const& point0, ::Vec3 const& extents, bool mirror, float g, ::mce::Color const& color);
+    MCAPI void addBox(::Vec3 const& point0, ::Vec3 const& extents, bool mirror, float g, ::mce::Color const& color);
 
     MCNAPI void assignPartToGroup(::Model& model, bool forceToUniqueGroup, ::DataDrivenGeometry* owningGeometry);
 
@@ -160,7 +160,7 @@ public:
 
     MCNAPI bool isVisible(::RenderParams& renderParams, ::RenderController const* renderControllerId) const;
 
-    MCNAPI bool load(::GeometryPtr source, ::std::string_view nodeName, ::ModelPart* parentPart);
+    MCAPI bool load(::GeometryPtr source, ::std::string_view nodeName, ::ModelPart* parentPart);
 
     MCNAPI bool load(
         ::std::shared_ptr<::ActorResourceDefinition> const resourceDefinition,
@@ -176,7 +176,7 @@ public:
         ::Vec3 const&                         bindPoseRotation
     );
 
-    MCNAPI void
+    MCAPI void
     loadPolyMesh(::Vec3 const& newPivot, ::Vec3 const& bindPoseRotation, ::Geometry::NodePolyMesh const& sourceMesh);
 
     MCNAPI bool loadWithOrientation(
@@ -223,9 +223,9 @@ public:
 
     MCNAPI void setModelPartMaterial(::mce::MaterialPtr const& mat, ::RenderController const* renderControllerId);
 
-    MCNAPI void translateTo(::Matrix& mv, float scale);
+    MCAPI void translateTo(::Matrix& mv, float scale);
 
-    MCNAPI ~ModelPart();
+    MCAPI ~ModelPart();
     // NOLINTEND
 
 public:
@@ -233,12 +233,12 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $ctor(::ModelPart&& rhs);
 
-    MCNAPI void* $ctor(int xTexOffs, int yTexOffs, int texWidth, int texHeight);
+    MCAPI void* $ctor(int xTexOffs, int yTexOffs, int texWidth, int texHeight);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCAPI void $dtor();
     // NOLINTEND
 };

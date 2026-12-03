@@ -340,7 +340,7 @@ public:
 
     MCNAPI ::JumpPreventionResult getJumpPrevention();
 
-    MCNAPI int getModifiedSwingDuration(::HandSlot handSlot) const;
+    MCAPI int getModifiedSwingDuration(::HandSlot handSlot) const;
 
     MCNAPI int getNoActionTime() const;
 
@@ -502,7 +502,7 @@ public:
 
     MCNAPI float $getItemUseIntervalProgress() const;
 
-    MCNAPI bool $swing(::ActorSwingSource swingSource, ::HandSlot handSlot);
+    MCAPI bool $swing(::ActorSwingSource swingSource, ::HandSlot handSlot);
 
     MCNAPI float $getMaxHeadXRot();
 
@@ -524,7 +524,7 @@ public:
 
     MCNAPI int $getArmorValue() const;
 
-    MCNAPI void $hurtArmorSlots(::ActorDamageSource const& source, int damage, ::std::bitset<5> const hurtSlots);
+    MCAPI void $hurtArmorSlots(::ActorDamageSource const& source, int damage, ::std::bitset<5> const hurtSlots);
 
     MCNAPI void $setDamagedArmor(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item);
 

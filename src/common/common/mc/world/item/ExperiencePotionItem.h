@@ -47,14 +47,14 @@ public:
 
     MCNAPI bool $isThrowable() const;
 
-    MCNAPI ::Actor* $createProjectileActor(
+    MCAPI ::Actor* $createProjectileActor(
         ::BlockSource&     region,
         ::ItemStack const& stack,
         ::Vec3 const&      pos,
         ::Vec3 const&      direction
     ) const;
 
-    MCNAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    MCFOLD bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
 
     // NOLINTEND

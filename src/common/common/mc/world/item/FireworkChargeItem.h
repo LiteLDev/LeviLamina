@@ -63,7 +63,7 @@ public:
     MCNAPI static void
     appendColors(::Bedrock::Safety::RedactableString& hovertext, ::std::vector<uchar> const& colorList);
 
-    MCNAPI static void getFormattedHoverText(
+    MCAPI static void getFormattedHoverText(
         ::CompoundTag const&                 explosion,
         ::Bedrock::Safety::RedactableString& hovertext,
         ::std::string const&                 indent

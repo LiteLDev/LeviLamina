@@ -103,7 +103,7 @@ public:
         ::BlockPos const&                                   refPos
     );
 
-    MCNAPI void addPieces(
+    MCAPI void addPieces(
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::StructurePoolElement const&                       initialElement,
         ::Random&                                           random,

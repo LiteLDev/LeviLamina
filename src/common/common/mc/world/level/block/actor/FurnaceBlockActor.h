@@ -141,7 +141,7 @@ public:
         ::Block const&                         litFurnace
     );
 
-    MCNAPI bool canBurn(::Recipes const& recipes);
+    MCAPI bool canBurn(::Recipes const& recipes);
 
     MCNAPI void checkForSmeltEverythingAchievement(::BlockSource& region);
 
@@ -240,11 +240,11 @@ public:
 
     MCNAPI ::Container const* $getContainer() const;
 
-    MCNAPI void $load(::ILevel& level, ::CompoundTag const& base, ::DataLoadHelper& dataLoadHelper);
+    MCAPI void $load(::ILevel& level, ::CompoundTag const& base, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI void $onCustomTagLoadDone(::BlockSource& region);
 
-    MCNAPI bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
+    MCAPI bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
 
     MCAPI void $tick(::BlockSource& region);
 

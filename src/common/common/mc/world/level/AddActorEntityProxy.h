@@ -41,7 +41,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void $initializeActor(::Actor& actor);
 
-    MCNAPI void $reloadActor(::Actor& actor);
+    MCAPI void $reloadActor(::Actor& actor);
 
 
     // NOLINTEND

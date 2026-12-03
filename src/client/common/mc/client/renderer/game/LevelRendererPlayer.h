@@ -382,9 +382,9 @@ public:
 
     MCAPI float getFov(float a, bool enableVariableFOV) const;
 
-    MCNAPI void playDeferredSound(::std::string const& name, ::Vec3 const& pos, float volume, float pitch);
+    MCAPI void playDeferredSound(::std::string const& name, ::Vec3 const& pos, float volume, float pitch);
 
-    MCNAPI void playSound(
+    MCAPI void playSound(
         ::std::string const&                 name,
         ::Vec3 const&                        pos,
         float                                volume,

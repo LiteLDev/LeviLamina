@@ -50,12 +50,12 @@ public:
 
     MCNAPI bool $isThrowable() const;
 
-    MCNAPI ::Actor*
+    MCAPI ::Actor*
     $createProjectileActor(::BlockSource& region, ::ItemStack const&, ::Vec3 const& pos, ::Vec3 const& direction) const;
 
-    MCNAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
-    MCNAPI ::HashedString const& $getCooldownCategory() const;
+    MCAPI ::HashedString const& $getCooldownCategory() const;
 
     MCNAPI int $getCooldownDuration() const;
 

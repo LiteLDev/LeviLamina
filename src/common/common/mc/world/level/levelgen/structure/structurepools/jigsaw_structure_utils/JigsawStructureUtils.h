@@ -14,7 +14,7 @@ namespace JigsawStructureUtils { struct JigsawBlockMetadataCacheHandle; }
 namespace JigsawStructureUtils {
 // functions
 // NOLINTBEGIN
-MCNAPI bool canAttach(
+MCAPI bool canAttach(
     ::JigsawStructureUtils::JigsawBlockMetadataCacheHandle cacheHandle,
     ::JigsawStructureUtils::JigsawBlockMetadataCacheHandle rhsCacheHandle,
     ::Rotation                                             rotation,

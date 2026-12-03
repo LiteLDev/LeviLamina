@@ -46,7 +46,7 @@ public:
         ::ContainerManagerController& containerManagerController
     ) const;
 
-    MCNAPI ::std::pair<::std::string, int> getCollectionNameAndIndex() const;
+    MCAPI ::std::pair<::std::string, int> getCollectionNameAndIndex() const;
 
     MCNAPI int
     getContainerIndexFromCollectionIndex(::BundleTooltipLayoutData const& tooltipLayoutData, int collectionIndex) const;

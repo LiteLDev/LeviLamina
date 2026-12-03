@@ -35,7 +35,7 @@ public:
         ::std::vector<::std::pair<::StructurePoolElement const*, int>> const& templates
     );
 
-    MCNAPI ::std::vector<uint64> getShuffledTemplateIndexes(::Random& random) const;
+    MCAPI ::std::vector<uint64> getShuffledTemplateIndexes(::Random& random) const;
 
     MCNAPI ~StructureTemplatePool();
     // NOLINTEND
@@ -43,7 +43,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::std::unique_ptr<::StructureTemplatePool> create(
+    MCAPI static ::std::unique_ptr<::StructureTemplatePool> create(
         ::StructureTemplateRegistrationContext                           context,
         ::std::string_view                                               name,
         ::std::string_view                                               fallback,

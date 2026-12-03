@@ -37,7 +37,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #ifdef LL_PLAT_C
-    MCNAPI void dropSlot(int slot, bool onlyClearContainer, bool dropAll, bool randomly);
+    MCAPI void dropSlot(int slot, bool onlyClearContainer, bool dropAll, bool randomly);
 #endif
 
     MCNAPI void setupDefault();

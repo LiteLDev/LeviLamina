@@ -60,7 +60,7 @@ public:
         ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>> processors
     );
 
-    MCNAPI void registerBlockRules(
+    MCAPI void registerBlockRules(
         ::std::string                                                                                        name,
         ::std::unique_ptr<::std::vector<
             ::std::unique_ptr<::StructurePoolBlockRule, ::std::default_delete<::StructurePoolBlockRule>>>>&& ruleList

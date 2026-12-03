@@ -34,7 +34,7 @@ public:
 
     MCNAPI ::std::unique_ptr<::CompoundTag> createTag(::Actor& owner) const;
 
-    MCNAPI bool onItemChanged(::Actor& owner, uint64 slotIdx, ::ItemStack const& item) const;
+    MCAPI bool onItemChanged(::Actor& owner, uint64 slotIdx, ::ItemStack const& item) const;
 
     MCNAPI ::EquippableComponent& operator=(::EquippableComponent&& other);
 

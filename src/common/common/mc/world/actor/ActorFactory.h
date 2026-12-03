@@ -93,7 +93,7 @@ public:
         ::Vec2 const&                      rotation
     );
 
-    MCNAPI ::OwnerPtr<::EntityContext> createBornActor(::ActorDefinitionIdentifier const& identifier, ::Actor* parent);
+    MCAPI ::OwnerPtr<::EntityContext> createBornActor(::ActorDefinitionIdentifier const& identifier, ::Actor* parent);
 
     MCNAPI ::OwnerPtr<::EntityContext>
     createBornActor(::ActorDefinitionIdentifier const& identifier, ::BlockPos const& pos);

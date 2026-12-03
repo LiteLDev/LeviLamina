@@ -74,14 +74,14 @@ public:
 
     MCNAPI ::SnowballItem& $setDescriptionId(::std::string const& descriptionId);
 
-    MCNAPI ::Actor* $createProjectileActor(
+    MCAPI ::Actor* $createProjectileActor(
         ::BlockSource&     region,
         ::ItemStack const& stack,
         ::Vec3 const&      pos,
         ::Vec3 const&      aimDirection
     ) const;
 
-    MCNAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
 
     // NOLINTEND

@@ -33,7 +33,7 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit RecordItemComponent(::SharedTypes::Beta::RecordItemComponent component);
 
-    MCNAPI void appendFormattedHovertext(::Bedrock::Safety::RedactableString& hovertext) const;
+    MCAPI void appendFormattedHovertext(::Bedrock::Safety::RedactableString& hovertext) const;
 
     MCNAPI ::std::string getRecordDescription() const;
     // NOLINTEND

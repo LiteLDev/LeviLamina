@@ -67,7 +67,7 @@ public:
 
     MCNAPI float _sanitizeValue(float value);
 
-    MCNAPI ::std::optional<float> addBuff(::AttributeBuff const& buff, ::AttributeModificationContext context);
+    MCAPI ::std::optional<float> addBuff(::AttributeBuff const& buff, ::AttributeModificationContext context);
 
     MCAPI void addModifier(::std::shared_ptr<::AttributeModifier> modifier, ::AttributeModificationContext context);
 

@@ -51,15 +51,15 @@ public:
     // NOLINTBEGIN
     MCNAPI JigsawStructureBuilder(::std::string_view key, ::HashedString type);
 
-    MCNAPI ::br::worldgen::JigsawStructure build();
+    MCAPI ::br::worldgen::JigsawStructure build();
 
-    MCNAPI ::br::worldgen::JigsawStructureBuilder& startPool(::std::string_view key);
+    MCAPI ::br::worldgen::JigsawStructureBuilder& startPool(::std::string_view key);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::br::worldgen::JigsawStructureBuilder create(::std::string_view key, ::HashedString type);
+    MCAPI static ::br::worldgen::JigsawStructureBuilder create(::std::string_view key, ::HashedString type);
     // NOLINTEND
 
 public:

@@ -141,13 +141,13 @@ public:
 
     MCNAPI void $writeUserData(::ItemStackBase const& stack, ::IDataOutput& output) const;
 
-    MCNAPI ::HashedString const& $getCooldownCategory() const;
+    MCAPI ::HashedString const& $getCooldownCategory() const;
 
     MCNAPI int $getCooldownDuration() const;
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const* userData) const;
 
-    MCNAPI void $appendFormattedHovertext(
+    MCAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,

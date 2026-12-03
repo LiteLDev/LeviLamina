@@ -12,9 +12,9 @@ struct MusicDiscPlaybackInfo;
 namespace MusicDiscPlayback {
 // functions
 // NOLINTBEGIN
-MCNAPI bool canInsert(::ItemStackBase const& stack);
+MCAPI bool canInsert(::ItemStackBase const& stack);
 
-MCNAPI ::std::optional<::MusicDiscPlaybackInfo> resolve(::ItemStackBase const& stack, ::Level& level);
+MCAPI ::std::optional<::MusicDiscPlaybackInfo> resolve(::ItemStackBase const& stack, ::Level& level);
 // NOLINTEND
 
 } // namespace MusicDiscPlayback

@@ -225,7 +225,7 @@ public:
         ::TextureUVCoordinateSet const& uvOffset
     );
 
-    MCNAPI ::Geometry::Node const* getNode(::std::string_view name) const;
+    MCAPI ::Geometry::Node const* getNode(::std::string_view name) const;
 
     MCNAPI void toJson(::Json::Value& root) const;
     // NOLINTEND

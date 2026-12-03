@@ -123,7 +123,7 @@ public:
     MCNAPI void
     readSerializedScatterParamData(::BiomeScatterParamData const& data, ::BiomeStringList const& stringList);
 
-    MCNAPI ::ScatterParams::ScatteredPositions
+    MCAPI ::ScatterParams::ScatteredPositions
     scatter(::RenderParams& molangParams, ::BlockPos const& pos, ::Random& random) const;
 
     MCNAPI void serializeScatterParamData(::BiomeScatterParamData& data, ::BiomeStringList& stringList) const;

@@ -496,7 +496,7 @@ public:
 
     MCAPI void setDamageValue(::ItemStackBase& stack, short newDamage) const;
 
-    MCNAPI void
+    MCAPI void
     updateCustomBlockEntityTag(::BlockSource& region, ::ItemStackBase& instance, ::BlockPos const& pos) const;
 
     MCAPI ::InteractionResult useOn(
@@ -515,7 +515,7 @@ public:
     // NOLINTBEGIN
     MCAPI static bool isElytra(::ItemDescriptor const& itemDescriptor);
 
-    MCNAPI static bool isFlyEnabled(::ItemInstance const& item);
+    MCAPI static bool isFlyEnabled(::ItemInstance const& item);
     // NOLINTEND
 
 public:

@@ -94,7 +94,7 @@ MCAPI void randomlyEnchant(::IRandom& random, ::ItemStackBase& out, int cost, in
 
 MCAPI void removeEnchants(::ItemStack& out);
 
-MCNAPI ::ItemEnchants
+MCAPI ::ItemEnchants
 selectEnchantments(::IRandom& random, ::Item const* item, int enchantCost, int valueBuff, bool treasure);
 // NOLINTEND
 

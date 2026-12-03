@@ -11,7 +11,7 @@ MCNAPI float easeInBack(float from, float to, float alpha);
 
 MCNAPI float easeInBounce(float from, float to, float alpha);
 
-MCNAPI float easeInCirc(float from, float to, float alpha);
+MCAPI float easeInCirc(float from, float to, float alpha);
 
 MCNAPI float easeInCubic(float from, float to, float alpha);
 
@@ -19,7 +19,7 @@ MCNAPI float easeInElastic(float from, float to, float alpha);
 
 MCNAPI float easeInExpo(float from, float to, float alpha);
 
-MCNAPI float easeInOutBack(float from, float to, float alpha);
+MCAPI float easeInOutBack(float from, float to, float alpha);
 
 MCNAPI float easeInOutBounce(float from, float to, float alpha);
 
@@ -27,7 +27,7 @@ MCNAPI float easeInOutCirc(float from, float to, float alpha);
 
 MCNAPI float easeInOutCubic(float from, float to, float alpha);
 
-MCNAPI float easeInOutElastic(float from, float to, float alpha);
+MCAPI float easeInOutElastic(float from, float to, float alpha);
 
 MCNAPI float easeInOutExpo(float from, float to, float alpha);
 
@@ -51,7 +51,7 @@ MCNAPI float easeOutBack(float from, float to, float alpha);
 
 MCNAPI float easeOutBounce(float from, float to, float alpha);
 
-MCNAPI float easeOutCirc(float from, float to, float alpha);
+MCAPI float easeOutCirc(float from, float to, float alpha);
 
 MCNAPI float easeOutCubic(float from, float to, float alpha);
 

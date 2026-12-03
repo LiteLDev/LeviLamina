@@ -48,7 +48,7 @@ public:
 
     MCNAPI static void setItemLockMode(::ItemStackBase& item, ::ItemLockMode lockMode);
 
-    MCNAPI static bool shouldKeepOnDeath(::ItemStackBase const& item);
+    MCAPI static bool shouldKeepOnDeath(::ItemStackBase const& item);
 
     MCNAPI static bool shouldKeepOnDeath(::Actor const& actor, ::ItemStackBase const& item);
     // NOLINTEND

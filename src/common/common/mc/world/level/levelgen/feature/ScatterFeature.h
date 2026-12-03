@@ -72,12 +72,12 @@ public:
         ::SharedTypes::Legacy::ExpressionNode const& expressionNode
     );
 
-    MCNAPI void addIterations(
+    MCAPI void addIterations(
         ::SharedTypes::v1_21_10::ScatterParamsData&  scatterParamsData,
         ::SharedTypes::Legacy::ExpressionNode const& iterations
     );
 
-    MCNAPI void addScatterChance(
+    MCAPI void addScatterChance(
         ::SharedTypes::v1_21_10::ScatterParamsData&       scatterParamsData,
         ::SharedTypes::v1_21_10::ScatterChanceData const& scatterChance
     );
@@ -87,13 +87,13 @@ public:
         ::SharedTypes::Legacy::ExpressionNode const& scatterChance
     );
 
-    MCNAPI void addScatterParams(::ScatterParams const& scatterParams);
+    MCAPI void addScatterParams(::ScatterParams const& scatterParams);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    MCAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
 
 
     // NOLINTEND

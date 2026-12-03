@@ -105,7 +105,7 @@ public:
         ::PoolAliasBinding::PoolAliasLookup const& poolAliasLookup
     );
 
-    MCNAPI bool _tryPlacingPiece(
+    MCAPI bool _tryPlacingPiece(
         ::PoolElementStructurePiece const&         sourcePiece,
         ::BoundingBox const&                       sourceBB,
         ::JigsawBlockInfo const&                   sourceJigsaw,
@@ -116,7 +116,7 @@ public:
         ::PoolAliasBinding::PoolAliasLookup const& poolAliasLookup
     );
 
-    MCNAPI void addPieces(
+    MCAPI void addPieces(
         ::StructurePoolElement const&              initialElement,
         ::BlockPos const&                          startPosition,
         ::Rotation const&                          rotation,

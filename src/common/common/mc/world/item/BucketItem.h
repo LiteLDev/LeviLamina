@@ -121,7 +121,7 @@ public:
     // NOLINTBEGIN
     MCNAPI ::Item& $setIconInfo(::std::string const& name, int id);
 
-    MCNAPI uchar $getMaxStackSize(::ItemDescriptor const&) const;
+    MCAPI uchar $getMaxStackSize(::ItemDescriptor const&) const;
 
     MCNAPI bool $canUseOnSimTick() const;
 
@@ -149,7 +149,7 @@ public:
 
     MCNAPI bool $isDestructive(int auxValue) const;
 
-    MCNAPI void $appendFormattedHovertext(
+    MCAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,

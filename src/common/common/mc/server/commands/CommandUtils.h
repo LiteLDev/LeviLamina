@@ -55,7 +55,7 @@ MCNAPI void convertBlockEntityTag(::CompoundTag& tag, ::BlockActor const& entity
 
 MCNAPI ::ItemStack createItemStack(::std::string const& itemName, int amount, int data);
 
-MCNAPI ::std::vector<::ItemStack> createItemStacks(::ItemInstance const& item, int amount, int& given);
+MCAPI ::std::vector<::ItemStack> createItemStacks(::ItemInstance const& item, int amount, int& given);
 
 MCNAPI bool createMapData(::Actor& entity, ::ItemInstance& itemInstance, ::CommandOutput& output);
 

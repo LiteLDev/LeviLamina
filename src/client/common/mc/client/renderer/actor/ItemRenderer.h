@@ -133,7 +133,7 @@ public:
         int const                 zOrder
     );
 
-    MCNAPI void _renderItemGroup(
+    MCAPI void _renderItemGroup(
         ::BaseActorRenderContext& renderContext,
         ::ItemActor&              itemEntity,
         int                       itemCount,

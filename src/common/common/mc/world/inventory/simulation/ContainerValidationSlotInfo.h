@@ -24,7 +24,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #ifdef LL_PLAT_C
-    MCNAPI ~ContainerValidationSlotInfo();
+    MCAPI ~ContainerValidationSlotInfo();
 #endif
     // NOLINTEND
 
@@ -32,7 +32,7 @@ public:
     // destructor thunk
     // NOLINTBEGIN
 #ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+    MCAPI void $dtor();
 #endif
     // NOLINTEND
 };

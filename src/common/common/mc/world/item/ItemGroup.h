@@ -26,7 +26,7 @@ public:
 #ifdef LL_PLAT_C
     MCNAPI explicit ItemGroup(::ItemInstance const& itemInstance);
 
-    MCNAPI ItemGroup(::ItemInstance const& itemInstance, int count);
+    MCAPI ItemGroup(::ItemInstance const& itemInstance, int count);
 
     MCNAPI ::ItemInstance getItemInstanceCopy() const;
 #endif
@@ -38,7 +38,7 @@ public:
 #ifdef LL_PLAT_C
     MCNAPI void* $ctor(::ItemInstance const& itemInstance);
 
-    MCNAPI void* $ctor(::ItemInstance const& itemInstance, int count);
+    MCAPI void* $ctor(::ItemInstance const& itemInstance, int count);
 #endif
     // NOLINTEND
 };

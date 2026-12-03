@@ -289,7 +289,7 @@ public:
     MCNAPI bool isTransparentAttachable() const;
 #endif
 
-    MCNAPI bool matchesEitherWearableCase(::CompoundTag const* userData) const;
+    MCAPI bool matchesEitherWearableCase(::CompoundTag const* userData) const;
 
     MCAPI bool matchesItem(::ItemStackBase const& other) const;
 
