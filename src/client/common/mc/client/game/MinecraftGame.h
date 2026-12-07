@@ -1469,7 +1469,7 @@ public:
 
     MCNAPI bool _isGameplayPaused();
 
-    MCNAPI void _joinMultiplayerAfterTransportLayerDetermined(
+    MCAPI void _joinMultiplayerAfterTransportLayerDetermined(
         ::Social::GameConnectionInfo gameConnection,
         bool                         joiningLocalServer,
         ::std::string const&         serverName,
@@ -1830,13 +1830,13 @@ public:
         ::PlayerJoinWorldContext                  context
     );
 
-    MCNAPI ::Bedrock::Threading::Async<void> $joinMultiplayerGame(
+    MCAPI ::Bedrock::Threading::Async<void> $joinMultiplayerGame(
         ::Social::MultiplayerGameInfo const& gameInfo,
         ::PlayerJoinWorldContext             context,
         ::OnlineSafetyDialogVisibility       onlineSafetyDialogVisibility
     );
 
-    MCNAPI void $joinMultiplayerWithAddress(
+    MCAPI void $joinMultiplayerWithAddress(
         ::Social::GameConnectionInfo gameConnection,
         bool                         joiningLocalServer,
         ::std::string const&         serverName,
@@ -1846,7 +1846,7 @@ public:
         ::PlayerJoinWorldContext     context
     );
 
-    MCNAPI void $joinRemoteServerWithAddress(
+    MCAPI void $joinRemoteServerWithAddress(
         ::Social::GameConnectionInfo gameConnection,
         ::std::string const&         serverName,
         ::std::string const&         worldName,
@@ -2348,7 +2348,7 @@ public:
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::DevConsoleLogger> $getDevConsoleLogger() const;
 
-    MCNAPI void $completeServerStartup(
+    MCAPI void $completeServerStartup(
         ::std::shared_ptr<::LocalServerLauncher::ServerInitData> serverInitData,
         ::LocalServerLauncher::ServerLaunchResult&&              result
     );

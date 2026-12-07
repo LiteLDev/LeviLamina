@@ -8,16 +8,10 @@ class ReceiveClientMessageResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk277787;
-    ::ll::UntypedStorage<8, 32> mUnk655f88;
-    ::ll::UntypedStorage<8, 32> mUnkdebc04;
+    ::ll::TypedStorage<8, 32, ::std::string> mMessage;
+    ::ll::TypedStorage<8, 32, ::std::string> mFrom;
+    ::ll::TypedStorage<8, 32, ::std::string> mId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ReceiveClientMessageResult& operator=(ReceiveClientMessageResult const&);
-    ReceiveClientMessageResult(ReceiveClientMessageResult const&);
-    ReceiveClientMessageResult();
 };
 
 } // namespace JsonRpc

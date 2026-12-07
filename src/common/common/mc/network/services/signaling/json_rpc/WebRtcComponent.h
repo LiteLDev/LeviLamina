@@ -3,11 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/nether_net/NetworkID.h"
 #include "mc/network/services/signaling/IJsonRpcComponent.h"
 
 // auto generated forward declare list
 // clang-format off
+class ISignalingJsonRpcInterop;
+class TaskGroup;
 namespace JsonRpc { class JsonRpcProvider; }
+namespace PlayerMessaging { struct NetworkID; }
 // clang-format on
 
 namespace JsonRpc {
@@ -16,19 +20,15 @@ class WebRtcComponent : public ::IJsonRpcComponent, public ::std::enable_shared_
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkbe99df;
-    ::ll::UntypedStorage<8, 24> mUnk1bb34c;
-    ::ll::UntypedStorage<8, 80> mUnkaae320;
-    ::ll::UntypedStorage<8, 64> mUnk2d2bc1;
-    ::ll::UntypedStorage<8, 16> mUnk1c8606;
-    ::ll::UntypedStorage<8, 16> mUnk6cd539;
+    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup> const> mTaskGroup;
+    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::std::string, ::std::function<void(::std::string*)>>>>
+                                            mMethodRegistrations;
+    ::ll::TypedStorage<8, 80, ::std::mutex> mNetworkIdTranslationMutex;
+    ::ll::TypedStorage<8, 64, ::std::unordered_map<::NetherNet::NetworkID, ::PlayerMessaging::NetworkID>>
+                                                                             mNetworkIdTranslationMap;
+    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ISignalingJsonRpcInterop>> mInterop;
+    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::JsonRpc::JsonRpcProvider>> mProvider;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WebRtcComponent& operator=(WebRtcComponent const&);
-    WebRtcComponent(WebRtcComponent const&);
-    WebRtcComponent();
 
 public:
     // virtual functions
@@ -39,7 +39,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $initialize(::std::shared_ptr<::JsonRpc::JsonRpcProvider> provider);
+    MCAPI void $initialize(::std::shared_ptr<::JsonRpc::JsonRpcProvider> provider);
 
 
     // NOLINTEND

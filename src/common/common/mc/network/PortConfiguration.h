@@ -7,6 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
+struct MappedPorts;
 struct PortMappingParseOptions;
 // clang-format on
 
@@ -14,19 +15,13 @@ struct PortConfiguration {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk86eb6b;
-    ::ll::UntypedStorage<8, 32> mUnk6d74de;
-    ::ll::UntypedStorage<2, 2>  mUnkfc378d;
-    ::ll::UntypedStorage<8, 24> mUnk6ed178;
-    ::ll::UntypedStorage<2, 2>  mUnk60ef67;
-    ::ll::UntypedStorage<2, 2>  mUnk9f06c5;
+    ::ll::TypedStorage<8, 32, ::std::string>                mServerPublicIP;
+    ::ll::TypedStorage<8, 32, ::std::string>                mSignalingIp;
+    ::ll::TypedStorage<2, 2, ushort>                        mSignalingPort;
+    ::ll::TypedStorage<8, 24, ::std::vector<::MappedPorts>> mPortMappings;
+    ::ll::TypedStorage<2, 2, ushort>                        mUdpMinPort;
+    ::ll::TypedStorage<2, 2, ushort>                        mUdpMaxPort;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PortConfiguration& operator=(PortConfiguration const&);
-    PortConfiguration(PortConfiguration const&);
-    PortConfiguration();
 
 public:
     // member functions

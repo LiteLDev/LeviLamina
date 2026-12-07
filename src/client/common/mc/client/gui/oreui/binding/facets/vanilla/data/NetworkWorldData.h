@@ -35,15 +35,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI NetworkWorldData();
+    MCAPI NetworkWorldData();
 
-    MCNAPI ~NetworkWorldData();
+    MCAPI ~NetworkWorldData();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::OreUI::NetworkWorldData fromExternalServerWorld(::NetworkWorldInfo const& networkWorldInfo);
+    MCAPI static ::OreUI::NetworkWorldData fromExternalServerWorld(::NetworkWorldInfo const& networkWorldInfo);
 
     MCNAPI static ::OreUI::NetworkWorldData fromThirdPartyWorld(
         ::NetworkWorldInfo const&                                  networkWorldInfo,
@@ -54,13 +54,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCAPI void* $ctor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCAPI void $dtor();
     // NOLINTEND
 };
 

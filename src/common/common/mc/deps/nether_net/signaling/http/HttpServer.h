@@ -45,7 +45,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void _onConnectionClosed(::NetherNet::HttpConnection* conn);
 
-    MCNAPI void _onListenReadEvent(::webrtc::Socket*);
+    MCAPI void _onListenReadEvent(::webrtc::Socket*);
     // NOLINTEND
 };
 

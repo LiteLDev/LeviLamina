@@ -61,7 +61,7 @@ public:
 #endif
 
 #ifdef LL_PLAT_S
-    MCNAPI ::CreativeItemEntry* newItemEntry(::CreativeItemNetId const& creativeNetId, ::ItemInstance const& item);
+    MCAPI ::CreativeItemEntry* newItemEntry(::CreativeItemNetId const& creativeNetId, ::ItemInstance const& item);
 #endif
 
 #ifdef LL_PLAT_C

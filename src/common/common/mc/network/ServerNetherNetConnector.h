@@ -89,13 +89,13 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $host(::ConnectionDefinition const& definition, ::PrivateKeyManager const& keys);
+    MCAPI bool $host(::ConnectionDefinition const& definition, ::PrivateKeyManager const& keys);
 
-    MCNAPI void $disconnect();
+    MCAPI void $disconnect();
 
     MCNAPI bool $isServer() const;
 
-    MCNAPI ::Bedrock::Threading::Async<bool> $OnSessionRequested(
+    MCAPI ::Bedrock::Threading::Async<bool> $OnSessionRequested(
         ::NetherNet::NetworkID,
         uint64,
         ::std::string_view assertion,
@@ -106,7 +106,7 @@ public:
     MCNAPI ::Bedrock::Threading::Async<bool>
     $OnSessionResponse(::NetherNet::NetworkID, uint64, ::std::string_view, ::std::string_view, bool);
 
-    MCNAPI void
+    MCAPI void
     $OnSessionOpen(::NetherNet::NetworkID networkID, uint64 sessionId, ::std::string_view assertion, bool isLan);
 
 

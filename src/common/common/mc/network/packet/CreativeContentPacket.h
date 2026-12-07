@@ -68,13 +68,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI explicit CreativeContentPacket(::CreativeContentPacketPayload payload);
+    MCAPI explicit CreativeContentPacket(::CreativeContentPacketPayload payload);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::CreativeContentPacketPayload payload);
+    MCAPI void* $ctor(::CreativeContentPacketPayload payload);
     // NOLINTEND
 
 public:

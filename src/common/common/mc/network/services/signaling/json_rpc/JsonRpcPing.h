@@ -20,14 +20,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnk66558a;
+    ::ll::TypedStorage<1, 1, ::JsonRpc::JsonRpcPing::Params> mParams;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JsonRpcPing& operator=(JsonRpcPing const&);
-    JsonRpcPing(JsonRpcPing const&);
-    JsonRpcPing();
 };
 
 } // namespace JsonRpc

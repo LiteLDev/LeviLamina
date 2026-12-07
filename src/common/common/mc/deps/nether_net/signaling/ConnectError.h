@@ -2,21 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/nether_net/ESessionError.h"
+
 namespace NetherNet {
 
 class ConnectError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk7df1f2;
-    ::ll::UntypedStorage<4, 4> mUnkcb94fc;
+    ::ll::TypedStorage<8, 8, uint64>                     mSessionId;
+    ::ll::TypedStorage<4, 4, ::NetherNet::ESessionError> mError;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ConnectError& operator=(ConnectError const&);
-    ConnectError(ConnectError const&);
-    ConnectError();
 };
 
 } // namespace NetherNet

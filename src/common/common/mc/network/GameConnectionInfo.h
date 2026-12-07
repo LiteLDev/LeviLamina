@@ -55,37 +55,37 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI GameConnectionInfo();
+    MCAPI GameConnectionInfo();
 
 #ifdef LL_PLAT_C
-    MCNAPI GameConnectionInfo(::Social::GameConnectionInfo&&);
+    MCAPI GameConnectionInfo(::Social::GameConnectionInfo&&);
 
-    MCNAPI GameConnectionInfo(::Social::GameConnectionInfo const&);
+    MCAPI GameConnectionInfo(::Social::GameConnectionInfo const&);
 #endif
 
-    MCNAPI GameConnectionInfo(::Social::ConnectionType connectionType, ::NetherNet::NetworkID const& netherNetId);
+    MCAPI GameConnectionInfo(::Social::ConnectionType connectionType, ::NetherNet::NetworkID const& netherNetId);
 
 #ifdef LL_PLAT_C
-    MCNAPI GameConnectionInfo(
+    MCAPI GameConnectionInfo(
         ::Social::ConnectionType            connectionType,
         ::NetherNet::NetworkID const&       netherNetId,
         ::PlayerMessaging::NetworkID const& playerMessagingId
     );
 
-    MCNAPI GameConnectionInfo(
+    MCAPI GameConnectionInfo(
         ::Social::ConnectionType      connectionType,
         ::NetherNet::NetworkID const& netherNetId,
         ::ThirdPartyInfo const&       serverInfo
     );
 
-    MCNAPI GameConnectionInfo(
+    MCAPI GameConnectionInfo(
         ::Social::ConnectionType            connectionType,
         ::NetherNet::NetworkID const&       netherNetId,
         ::PlayerMessaging::NetworkID const& playerMessagingId,
         ::ThirdPartyInfo const&             thirdPartyInfo
     );
 
-    MCNAPI GameConnectionInfo(
+    MCAPI GameConnectionInfo(
         ::Social::ConnectionType      connectionType,
         ::NetherNet::NetworkID const& netherNetId,
         ::std::string&                serverRegion,
@@ -93,14 +93,14 @@ public:
     );
 #endif
 
-    MCNAPI GameConnectionInfo(
+    MCAPI GameConnectionInfo(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
         int                      port
     );
 
-    MCNAPI GameConnectionInfo(
+    MCAPI GameConnectionInfo(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
@@ -109,7 +109,7 @@ public:
     );
 
 #ifdef LL_PLAT_C
-    MCNAPI GameConnectionInfo(
+    MCAPI GameConnectionInfo(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
@@ -118,7 +118,7 @@ public:
         ::std::string const&     externalServerName
     );
 
-    MCNAPI GameConnectionInfo(
+    MCAPI GameConnectionInfo(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
@@ -135,7 +135,7 @@ public:
     MCNAPI ::Social::GameConnectionInfo& operator=(::Social::GameConnectionInfo const&);
 
 #ifdef LL_PLAT_C
-    MCNAPI void toJson(::Json::Value& connectionJson) const;
+    MCAPI void toJson(::Json::Value& connectionJson) const;
 #endif
 
     MCAPI ~GameConnectionInfo();
@@ -145,44 +145,44 @@ public:
     // static functions
     // NOLINTBEGIN
 #ifdef LL_PLAT_C
-    MCNAPI static ::Social::GameConnectionInfo fromJson(::Json::Value const& properties);
+    MCAPI static ::Social::GameConnectionInfo fromJson(::Json::Value const& properties);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCAPI void* $ctor();
 
 #ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Social::GameConnectionInfo&&);
+    MCAPI void* $ctor(::Social::GameConnectionInfo&&);
 
-    MCNAPI void* $ctor(::Social::GameConnectionInfo const&);
+    MCAPI void* $ctor(::Social::GameConnectionInfo const&);
 #endif
 
-    MCNAPI void* $ctor(::Social::ConnectionType connectionType, ::NetherNet::NetworkID const& netherNetId);
+    MCAPI void* $ctor(::Social::ConnectionType connectionType, ::NetherNet::NetworkID const& netherNetId);
 
 #ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+    MCAPI void* $ctor(
         ::Social::ConnectionType            connectionType,
         ::NetherNet::NetworkID const&       netherNetId,
         ::PlayerMessaging::NetworkID const& playerMessagingId
     );
 
-    MCNAPI void* $ctor(
+    MCAPI void* $ctor(
         ::Social::ConnectionType      connectionType,
         ::NetherNet::NetworkID const& netherNetId,
         ::ThirdPartyInfo const&       serverInfo
     );
 
-    MCNAPI void* $ctor(
+    MCAPI void* $ctor(
         ::Social::ConnectionType            connectionType,
         ::NetherNet::NetworkID const&       netherNetId,
         ::PlayerMessaging::NetworkID const& playerMessagingId,
         ::ThirdPartyInfo const&             thirdPartyInfo
     );
 
-    MCNAPI void* $ctor(
+    MCAPI void* $ctor(
         ::Social::ConnectionType      connectionType,
         ::NetherNet::NetworkID const& netherNetId,
         ::std::string&                serverRegion,
@@ -190,14 +190,14 @@ public:
     );
 #endif
 
-    MCNAPI void* $ctor(
+    MCAPI void* $ctor(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
         int                      port
     );
 
-    MCNAPI void* $ctor(
+    MCAPI void* $ctor(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
@@ -206,7 +206,7 @@ public:
     );
 
 #ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+    MCAPI void* $ctor(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,
@@ -215,7 +215,7 @@ public:
         ::std::string const&     externalServerName
     );
 
-    MCNAPI void* $ctor(
+    MCAPI void* $ctor(
         ::Social::ConnectionType connectionType,
         ::TransportLayer         transportType,
         ::std::string const&     ipAddress,

@@ -2,15 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/nether_net/NetworkID.h"
+
 namespace NetherNet::SignalingEvents {
 
 struct MessageReceived {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk940828;
-    ::ll::UntypedStorage<8, 32> mUnka95625;
-    ::ll::UntypedStorage<8, 32> mUnk698719;
+    ::ll::TypedStorage<8, 24, ::NetherNet::NetworkID> mFrom;
+    ::ll::TypedStorage<8, 32, ::std::string>          mMessage;
+    ::ll::TypedStorage<8, 32, ::std::string>          mMessageId;
     // NOLINTEND
 
 public:
@@ -21,21 +24,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI MessageReceived(::NetherNet::SignalingEvents::MessageReceived const&);
+    MCAPI MessageReceived(::NetherNet::SignalingEvents::MessageReceived const&);
 
-    MCNAPI ~MessageReceived();
+    MCAPI ~MessageReceived();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::NetherNet::SignalingEvents::MessageReceived const&);
+    MCAPI void* $ctor(::NetherNet::SignalingEvents::MessageReceived const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCFOLD void $dtor();
     // NOLINTEND
 };
 

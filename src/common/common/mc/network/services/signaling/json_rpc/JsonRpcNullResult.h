@@ -2,22 +2,19 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/cereal/schema/dynamic/NullType.h"
+
 namespace JsonRpc {
 
 class JsonRpcNullResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk53a833;
-    ::ll::UntypedStorage<8, 32> mUnkf24f71;
-    ::ll::UntypedStorage<1, 1>  mUnk6f97cf;
+    ::ll::TypedStorage<4, 4, int>                mId;
+    ::ll::TypedStorage<8, 32, ::std::string>     mJsonRpc;
+    ::ll::TypedStorage<1, 1, ::cereal::NullType> mResult;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JsonRpcNullResult& operator=(JsonRpcNullResult const&);
-    JsonRpcNullResult(JsonRpcNullResult const&);
-    JsonRpcNullResult();
 };
 
 } // namespace JsonRpc

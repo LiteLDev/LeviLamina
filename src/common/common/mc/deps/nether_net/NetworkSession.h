@@ -95,7 +95,7 @@ public:
 
     MCNAPI void _onStatsDelivered(::webrtc::RTCStatsReport const& report);
 
-    MCNAPI void onIceConnectionChange(::webrtc::PeerConnectionInterface::IceConnectionState newState);
+    MCAPI void onIceConnectionChange(::webrtc::PeerConnectionInterface::IceConnectionState newState);
     // NOLINTEND
 };
 

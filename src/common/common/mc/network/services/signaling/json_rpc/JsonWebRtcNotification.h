@@ -19,28 +19,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnkf9f0c6;
-        ::ll::UntypedStorage<8, 32> mUnk57ce95;
+        ::ll::TypedStorage<8, 32, ::std::string> mInnerMessage;
+        ::ll::TypedStorage<8, 32, ::std::string> mToPlayerId;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Params& operator=(Params const&);
-        Params(Params const&);
-        Params();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk8ac12d;
+    ::ll::TypedStorage<8, 64, ::JsonRpc::JsonWebRtcNotification::Params> mParams;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JsonWebRtcNotification& operator=(JsonWebRtcNotification const&);
-    JsonWebRtcNotification(JsonWebRtcNotification const&);
-    JsonWebRtcNotification();
 };
 
 } // namespace JsonRpc

@@ -16,7 +16,9 @@ class NetherNetTransportFactory;
 class NetworkIdentifier;
 class NetworkSessionOwner;
 class PrivateKeyManager;
+class RakNetConnector;
 struct ConnectionDefinition;
+struct NetherNetConnector;
 namespace NetherNet { class IIdentityAssertionGenerator; }
 namespace RakNet { struct RakPeerConfiguration; }
 namespace Social { class GameConnectionInfo; }
@@ -27,17 +29,18 @@ class RemoteConnectorComposite : public ::RemoteConnector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkc0ba51;
-    ::ll::UntypedStorage<8, 8>  mUnkc713eb;
-    ::ll::UntypedStorage<8, 8>  mUnkc90c2a;
+    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner>> mNetworkSessionOwner;
+    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::NetherNetConnector>>               mNetherNetConnector;
+    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RakNetConnector>>                  mRakNetConnector;
     // NOLINTEND
 
+#ifdef LL_PLAT_S
+#else // LL_PLAT_C
 public:
     // prevent constructor by default
-    RemoteConnectorComposite& operator=(RemoteConnectorComposite const&);
-    RemoteConnectorComposite(RemoteConnectorComposite const&);
     RemoteConnectorComposite();
 
+#endif
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -102,14 +105,14 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> networkSessionOwner
     );
 
-    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::RemoteConnector> getActiveConnector() const;
+    MCAPI ::Bedrock::NotNullNonOwnerPtr<::RemoteConnector> getActiveConnector() const;
 
-    MCNAPI void initializeNetherNetConnector(
+    MCAPI void initializeNetherNetConnector(
         ::NetherNetTransportFactory const& transportFactory,
         ::std::shared_ptr<void>            httpLibraryToken
     );
 
-    MCNAPI void initializeRakNetConnector(
+    MCAPI void initializeRakNetConnector(
         ::RakPeerHelper::IPSupportInterface&  ipInterface,
         ::RakNet::RakPeerConfiguration const& rakPeerConfig
     );
@@ -152,7 +155,7 @@ public:
 
     MCNAPI ushort $getIPv6Port() const;
 
-    MCNAPI bool $host(::ConnectionDefinition const& definition, ::PrivateKeyManager const& keys);
+    MCAPI bool $host(::ConnectionDefinition const& definition, ::PrivateKeyManager const& keys);
 
     MCNAPI bool $connect(
         ::Social::GameConnectionInfo const&                         primaryConnection,

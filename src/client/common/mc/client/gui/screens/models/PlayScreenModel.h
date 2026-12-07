@@ -231,7 +231,7 @@ public:
         bool                             fireTelemetry
     );
 
-    MCNAPI void _populateNetworkWorlds();
+    MCAPI void _populateNetworkWorlds();
 
     MCNAPI void _populateRealmsWorldsInternal(bool ofUnpairedParentRealms);
 
@@ -312,13 +312,13 @@ public:
 
     MCNAPI void setServerDetailsRequested(bool requested);
 
-    MCNAPI void startNetworkWorld(::NetworkWorldInfo worldInfo, ::NetworkWorldType worldType);
+    MCAPI void startNetworkWorld(::NetworkWorldInfo worldInfo, ::NetworkWorldType worldType);
 
     MCNAPI ::Bedrock::PubSub::Subscription subscribeToBuildGameList();
 
     MCNAPI bool supportsEduCloudWorlds() const;
 
-    MCNAPI void triggerMultiplayerGameRefresh(bool tryToReconnect);
+    MCAPI void triggerMultiplayerGameRefresh(bool tryToReconnect);
 
     MCNAPI void updateWorldTimestamp(::NetworkWorldInfo const& worldInfo);
 

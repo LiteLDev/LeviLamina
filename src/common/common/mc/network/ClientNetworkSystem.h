@@ -107,7 +107,7 @@ public:
         ::std::shared_ptr<::NetherNet::IIdentityAssertionGenerator> identity
     );
 
-    MCNAPI bool connect(
+    MCAPI bool connect(
         ::Social::GameConnectionInfo const& primary,
         ::Social::GameConnectionInfo const& backup,
         ::PrivateKeyManager const&          signingKey,
@@ -126,7 +126,7 @@ public:
         ::brstd::move_only_function<void(::std::chrono::milliseconds)> pingTimeCallback
     );
 
-    MCNAPI ::Bedrock::Threading::Async<::Bedrock::Result<::std::string>> probeTransportLayer(
+    MCAPI ::Bedrock::Threading::Async<::Bedrock::Result<::std::string>> probeTransportLayer(
         ::std::string const&                                                host,
         int                                                                 port,
         ::Bedrock::NotNullNonOwnerPtr<::Bedrock::Http::DispatcherInterface> dispatcher
@@ -141,7 +141,7 @@ public:
     );
 #endif
 
-    MCNAPI ::std::optional<::NetworkIdentifier> tryGetLocalNetworkId() const;
+    MCAPI ::std::optional<::NetworkIdentifier> tryGetLocalNetworkId() const;
     // NOLINTEND
 
 public:

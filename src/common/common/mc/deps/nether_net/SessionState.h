@@ -8,25 +8,19 @@ struct SessionState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnkb87524;
-    ::ll::UntypedStorage<1, 1> mUnkeb22ea;
-    ::ll::UntypedStorage<1, 1> mUnkbe96ed;
-    ::ll::UntypedStorage<1, 1> mUnkd3398c;
-    ::ll::UntypedStorage<8, 8> mUnkfb86a9;
-    ::ll::UntypedStorage<8, 8> mUnkb97b3b;
-    ::ll::UntypedStorage<8, 8> mUnk35c5ce;
-    ::ll::UntypedStorage<8, 8> mUnka71ed6;
-    ::ll::UntypedStorage<8, 8> mUnk45282d;
-    ::ll::UntypedStorage<8, 8> mUnk2365a9;
-    ::ll::UntypedStorage<8, 8> mUnk14e0b6;
-    ::ll::UntypedStorage<4, 4> mUnk619e2c;
+    ::ll::TypedStorage<1, 1, bool>                        mConnectionActive;
+    ::ll::TypedStorage<1, 1, bool>                        mConnecting;
+    ::ll::TypedStorage<1, 1, bool>                        mHasSessionError;
+    ::ll::TypedStorage<1, 1, bool>                        mUsingRelay;
+    ::ll::TypedStorage<8, 8, ::std::chrono::milliseconds> mCurrentRTT;
+    ::ll::TypedStorage<8, 8, uint64>                      mBytesSendBuffer;
+    ::ll::TypedStorage<8, 8, uint64>                      mTotalBytesSent;
+    ::ll::TypedStorage<8, 8, uint64>                      mTotalBytesSentPerSecond;
+    ::ll::TypedStorage<8, 8, uint64>                      mTotalBytesReceived;
+    ::ll::TypedStorage<8, 8, uint64>                      mTotalPacketsSent;
+    ::ll::TypedStorage<8, 8, uint64>                      mTotalPacketsLost;
+    ::ll::TypedStorage<4, 4, int>                         mIceConnectionState;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SessionState& operator=(SessionState const&);
-    SessionState(SessionState const&);
-    SessionState();
 };
 
 } // namespace NetherNet

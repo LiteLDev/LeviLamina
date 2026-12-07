@@ -313,7 +313,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $startAnnouncingServer(
+    MCAPI void $startAnnouncingServer(
         ::std::string const&                 playerName,
         ::std::string const&                 worldName,
         ::GameType                           gameType,
@@ -326,7 +326,7 @@ public:
         ::Social::Nonce const&
     );
 
-    MCNAPI void $stopAnnouncingServer();
+    MCAPI void $stopAnnouncingServer();
 
     MCNAPI void $startServerDiscovery(::PortPair ports);
 

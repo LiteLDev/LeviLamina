@@ -8,15 +8,9 @@ class CandidateAdd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkd112e8;
-    ::ll::UntypedStorage<8, 32> mUnkb6daf5;
+    ::ll::TypedStorage<8, 8, uint64>         mSessionId;
+    ::ll::TypedStorage<8, 32, ::std::string> mSdp;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CandidateAdd& operator=(CandidateAdd const&);
-    CandidateAdd(CandidateAdd const&);
-    CandidateAdd();
 };
 
 } // namespace NetherNet

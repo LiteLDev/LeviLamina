@@ -7,23 +7,22 @@
 
 class TransportEndpointCache {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 72> mUnk69217d;
-    // NOLINTEND
+    // TransportEndpointCache inner types define
+    using Endpoints = ::Core::Cache<::std::string, ::std::string const, ::std::shared_ptr<::std::string const>>;
 
 public:
-    // prevent constructor by default
-    TransportEndpointCache& operator=(TransportEndpointCache const&);
-    TransportEndpointCache(TransportEndpointCache const&);
-    TransportEndpointCache();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::TypedStorage<8, 72, ::Core::Cache<::std::string, ::std::string const, ::std::shared_ptr<::std::string const>>>
+        mEndpoints;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::vector<::std::string> getProbeUrls(::std::string const& host, int port) const;
+    MCAPI ::std::vector<::std::string> getProbeUrls(::std::string const& host, int port) const;
 
-    MCNAPI void remember(::std::string const& host, int port, ::std::string const& url);
+    MCAPI void remember(::std::string const& host, int port, ::std::string const& url);
     // NOLINTEND
 
 public:

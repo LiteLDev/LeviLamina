@@ -239,7 +239,7 @@ public:
 
         MCNAPI bool operator==(::webrtc::PeerConnectionInterface::RTCConfiguration const& o) const;
 
-        MCNAPI ~RTCConfiguration();
+        MCAPI ~RTCConfiguration();
         // NOLINTEND
 
     public:
@@ -253,7 +253,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCAPI void $dtor();
         // NOLINTEND
     };
 

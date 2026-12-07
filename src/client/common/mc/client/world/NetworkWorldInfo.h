@@ -36,17 +36,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI NetworkWorldInfo();
+    MCAPI NetworkWorldInfo();
 
-    MCNAPI explicit NetworkWorldInfo(::ExternalServer& externalServer);
+    MCAPI explicit NetworkWorldInfo(::ExternalServer& externalServer);
 
-    MCNAPI explicit NetworkWorldInfo(::Social::MultiplayerGameInfo const& friendGame);
+    MCAPI explicit NetworkWorldInfo(::Social::MultiplayerGameInfo const& friendGame);
 
-    MCNAPI explicit NetworkWorldInfo(::PingedCompatibleServer const& remoteServer);
+    MCAPI explicit NetworkWorldInfo(::PingedCompatibleServer const& remoteServer);
 
-    MCNAPI NetworkWorldInfo(::NetworkWorldInfo const& rhs);
+    MCAPI NetworkWorldInfo(::NetworkWorldInfo const& rhs);
 
-    MCNAPI explicit NetworkWorldInfo(::std::shared_ptr<::ThirdPartyServer> const& server);
+    MCAPI explicit NetworkWorldInfo(::std::shared_ptr<::ThirdPartyServer> const& server);
 
     MCNAPI ::std::string const getPingTextureName(bool isNetworkEnabled) const;
 
@@ -58,28 +58,28 @@ public:
 
     MCNAPI void updateExternalServer();
 
-    MCNAPI ~NetworkWorldInfo();
+    MCAPI ~NetworkWorldInfo();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCAPI void* $ctor();
 
-    MCNAPI void* $ctor(::ExternalServer& externalServer);
+    MCAPI void* $ctor(::ExternalServer& externalServer);
 
-    MCNAPI void* $ctor(::Social::MultiplayerGameInfo const& friendGame);
+    MCAPI void* $ctor(::Social::MultiplayerGameInfo const& friendGame);
 
-    MCNAPI void* $ctor(::PingedCompatibleServer const& remoteServer);
+    MCAPI void* $ctor(::PingedCompatibleServer const& remoteServer);
 
-    MCNAPI void* $ctor(::NetworkWorldInfo const& rhs);
+    MCAPI void* $ctor(::NetworkWorldInfo const& rhs);
 
-    MCNAPI void* $ctor(::std::shared_ptr<::ThirdPartyServer> const& server);
+    MCAPI void* $ctor(::std::shared_ptr<::ThirdPartyServer> const& server);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCAPI void $dtor();
     // NOLINTEND
 };

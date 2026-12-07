@@ -19,39 +19,31 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnke7d813;
-        ::ll::UntypedStorage<8, 32> mUnke2a6ef;
+        ::ll::TypedStorage<8, 32, ::std::string> mNetherNetId;
+        ::ll::TypedStorage<8, 32, ::std::string> mMessage;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Params& operator=(Params const&);
-        Params(Params const&);
-        Params();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk510a56;
+    ::ll::TypedStorage<8, 64, ::JsonRpc::NetherNetMessage::Params> mParams;
     // NOLINTEND
 
 public:
     // prevent constructor by default
-    NetherNetMessage& operator=(NetherNetMessage const&);
-    NetherNetMessage(NetherNetMessage const&);
     NetherNetMessage();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI NetherNetMessage(::std::string netherNetId, ::std::string message);
+    MCAPI NetherNetMessage(::std::string netherNetId, ::std::string message);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string netherNetId, ::std::string message);
+    MCAPI void* $ctor(::std::string netherNetId, ::std::string message);
     // NOLINTEND
 };
 

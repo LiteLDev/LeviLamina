@@ -8,15 +8,9 @@ class ConnectRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk2efad2;
-    ::ll::UntypedStorage<8, 32> mUnk95985f;
+    ::ll::TypedStorage<8, 8, uint64>         mSessionId;
+    ::ll::TypedStorage<8, 32, ::std::string> mSdp;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ConnectRequest& operator=(ConnectRequest const&);
-    ConnectRequest(ConnectRequest const&);
-    ConnectRequest();
 };
 
 } // namespace NetherNet

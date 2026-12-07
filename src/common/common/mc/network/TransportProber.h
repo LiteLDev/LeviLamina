@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/threading/AsyncResultBase.h"
+#include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/platform/Result.h"
 
@@ -17,22 +18,27 @@ namespace Bedrock::Http { class DispatcherInterface; }
 
 class TransportProber : public ::Bedrock::Threading::AsyncResultBase<::Bedrock::Result<::std::string>> {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24>  mUnk29e78d;
-    ::ll::UntypedStorage<8, 24>  mUnk5c25fd;
-    ::ll::UntypedStorage<8, 336> mUnk515969;
-    ::ll::UntypedStorage<8, 16>  mUnk53b114;
-    ::ll::UntypedStorage<8, 32>  mUnk63fb9c;
-    ::ll::UntypedStorage<4, 4>   mUnk5c56fe;
-    // NOLINTEND
+    // TransportProber inner types define
+    using DispatcherPtr = ::Bedrock::NotNullNonOwnerPtr<::Bedrock::Http::DispatcherInterface>;
 
 public:
+    // member variables
+    // NOLINTBEGIN
+    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                                        mUrls;
+    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Bedrock::Http::DispatcherInterface>> mDispatcher;
+    ::ll::TypedStorage<8, 336, ::TaskGroup>                                                        mTaskGroup;
+    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::TransportEndpointCache>>                         mEndpointCache;
+    ::ll::TypedStorage<8, 32, ::std::string>                                                       mCacheHost;
+    ::ll::TypedStorage<4, 4, int>                                                                  mCachePort;
+    // NOLINTEND
+
+#ifdef LL_PLAT_S
+#else // LL_PLAT_C
+public:
     // prevent constructor by default
-    TransportProber& operator=(TransportProber const&);
-    TransportProber(TransportProber const&);
     TransportProber();
 
+#endif
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -53,9 +59,9 @@ public:
         int                                                                 cachePort
     );
 
-    MCNAPI void _tryUrlBatch(::std::vector<::std::string> urls, ::std::vector<::std::string> fallbackUrls);
+    MCAPI void _tryUrlBatch(::std::vector<::std::string> urls, ::std::vector<::std::string> fallbackUrls);
 
-    MCNAPI void start();
+    MCAPI void start();
 #endif
     // NOLINTEND
 
