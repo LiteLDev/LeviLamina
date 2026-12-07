@@ -1426,7 +1426,7 @@ public:
         ::PlayerJoinWorldContext               context
     );
 
-    MCNAPI void $onStartLocalServer(::std::string const& worldName);
+    MCAPI void $onStartLocalServer(::std::string const& worldName);
 
     MCAPI void $onCancelJoinGame();
 
@@ -2079,9 +2079,9 @@ public:
 
     MCNAPI ::IGameConnectionListener& $getGameConnectionListener();
 
-    MCNAPI void $connectToThirdPartyServer(::std::string const& ipAddress, int port);
+    MCAPI void $connectToThirdPartyServer(::std::string const& ipAddress, int port);
 
-    MCNAPI void $startExternalNetworkWorld(
+    MCAPI void $startExternalNetworkWorld(
         ::Social::GameConnectionInfo connection,
         ::std::string const&         serverName,
         ::PlayerJoinWorldContext     context

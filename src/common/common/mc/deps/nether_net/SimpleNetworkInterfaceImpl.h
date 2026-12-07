@@ -145,9 +145,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::webrtc::PeerConnectionInterface::RTCConfiguration GetRTCConfig(::NetherNet::NetworkID peerId) const;
+    MCAPI ::webrtc::PeerConnectionInterface::RTCConfiguration GetRTCConfig(::NetherNet::NetworkID peerId) const;
 
-    MCNAPI void Initialize(::NetherNet::INetherNetTransportInterfaceCallbacks* pCallbacks);
+    MCAPI void Initialize(::NetherNet::INetherNetTransportInterfaceCallbacks* pCallbacks);
 
     MCAPI void ReceiveFromSignalingChannel(
         ::NetherNet::NetworkID          from,
@@ -165,7 +165,7 @@ public:
         ::std::optional<::NetherNet::SignalingChannelId> preference
     );
 
-    MCNAPI SimpleNetworkInterfaceImpl(
+    MCAPI SimpleNetworkInterfaceImpl(
         ::NetherNet::ContextProxy const&           ctx,
         ::NetherNet::NetworkID const&              networkID,
         ::NetherNet::TransportConfiguration const& configuration
@@ -175,7 +175,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCAPI void* $ctor(
         ::NetherNet::ContextProxy const&           ctx,
         ::NetherNet::NetworkID const&              networkID,
         ::NetherNet::TransportConfiguration const& configuration
@@ -197,27 +197,27 @@ public:
     MCNAPI bool
     $ReadPacket(::NetherNet::NetworkID remoteId, uint64 connectionId, void* pubDest, uint cbDest, uint* pcbMessageSize);
 
-    MCNAPI bool $OpenSessionWithUser(
+    MCAPI bool $OpenSessionWithUser(
         ::NetherNet::NetworkID                                      networkIDRemote,
         ::std::shared_ptr<::NetherNet::IIdentityAssertionGenerator> identityGenerator
     );
 
     MCNAPI void $SetIdentityGenerator(::std::shared_ptr<::NetherNet::IIdentityAssertionGenerator> identityGenerator);
 
-    MCNAPI bool $CloseSessionWithUser(::NetherNet::NetworkID networkIDRemote, uint64 connectionId);
+    MCAPI bool $CloseSessionWithUser(::NetherNet::NetworkID networkIDRemote, uint64 connectionId);
 
-    MCNAPI bool $GetSessionState(
+    MCAPI bool $GetSessionState(
         ::NetherNet::NetworkID     networkIDRemote,
         uint64                     connectionId,
         ::NetherNet::SessionState* pConnectionState
     );
 
-    MCNAPI void
+    MCAPI void
     $SetSignalingInterface(::std::shared_ptr<::NetherNet::ISignalingInterface> const& pWebRTCSignalingInterface);
 
-    MCNAPI void $SetRelayConfig(::std::vector<::NetherNet::StunRelayServer> const& config);
+    MCAPI void $SetRelayConfig(::std::vector<::NetherNet::StunRelayServer> const& config);
 
-    MCNAPI ::Bedrock::PubSub::Subscription $RegisterEventHandler(::NetherNet::ISignalingEventHandler* handler);
+    MCAPI ::Bedrock::PubSub::Subscription $RegisterEventHandler(::NetherNet::ISignalingEventHandler* handler);
 
     MCNAPI ::Bedrock::PubSub::Subscription $RegisterEventHandler(::NetherNet::ILanEventHandler* handler);
 
@@ -235,11 +235,11 @@ public:
 
     MCNAPI void $DisableLANSignaling();
 
-    MCNAPI void $EnableTrickleIce();
+    MCAPI void $EnableTrickleIce();
 
-    MCNAPI void $DisableTrickleIce();
+    MCAPI void $DisableTrickleIce();
 
-    MCNAPI void $OnSignalingEvent(::NetherNet::SignalingEvents::MessageReceived const& event);
+    MCAPI void $OnSignalingEvent(::NetherNet::SignalingEvents::MessageReceived const& event);
 
     MCNAPI void $OnLanEvent(::NetherNet::LanEvents::MessageReceived const& event);
 

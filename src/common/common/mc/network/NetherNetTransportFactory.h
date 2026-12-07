@@ -50,7 +50,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI ::std::unique_ptr<
+    MCAPI ::std::unique_ptr<
         ::NetherNet::INetherNetTransportInterface,
         ::std::function<void(::NetherNet::INetherNetTransportInterface*)>>
     $createTransport(

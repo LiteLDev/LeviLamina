@@ -8,12 +8,12 @@ class ServiceError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk67b4f1;
-    ::ll::UntypedStorage<8, 32> mUnka18608;
-    ::ll::UntypedStorage<8, 32> mUnk277444;
-    ::ll::UntypedStorage<8, 16> mUnk6295e3;
-    ::ll::UntypedStorage<8, 40> mUnk731bd2;
-    ::ll::UntypedStorage<8, 16> mUnk7eb6de;
+    ::ll::TypedStorage<8, 32, ::std::string>                              mNameSpace;
+    ::ll::TypedStorage<8, 32, ::std::string>                              mCode;
+    ::ll::TypedStorage<8, 32, ::std::string>                              mMessage;
+    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>   mCustomData;
+    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>             mStackTrace;
+    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::JsonRpc::ServiceError>> mInnerError;
     // NOLINTEND
 
 public:

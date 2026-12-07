@@ -4,30 +4,35 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/threading/Async.h"
+#include "mc/deps/core/threading/SharedAsync.h"
+#include "mc/network/services/signaling/player_messaging/NetworkID.h"
 
 // auto generated forward declare list
 // clang-format off
+class SignalingConsumerRefCount;
 class SignalingService;
-namespace PlayerMessaging { struct NetworkID; }
+class TaskGroup;
 // clang-format on
 
 class SignalingConsumerSignInOwner {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk87492c;
-    ::ll::UntypedStorage<8, 16> mUnk162295;
-    ::ll::UntypedStorage<8, 8>  mUnk348f01;
-    ::ll::UntypedStorage<8, 16> mUnkf57375;
-    ::ll::UntypedStorage<8, 16> mUnk251788;
+    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SignalingService> const>    mSignalingService;
+    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SignalingConsumerRefCount>> mSignalingConsumerRefCount;
+    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup> const>            mTaskGroup;
+    ::ll::TypedStorage<8, 16, ::PlayerMessaging::NetworkID>                   mId;
+    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::SharedAsync<::std::optional<::PlayerMessaging::NetworkID>>>
+        mPlayerMessagingIdAsync;
     // NOLINTEND
 
+#ifdef LL_PLAT_S
+#else // LL_PLAT_C
 public:
     // prevent constructor by default
-    SignalingConsumerSignInOwner& operator=(SignalingConsumerSignInOwner const&);
-    SignalingConsumerSignInOwner(SignalingConsumerSignInOwner const&);
     SignalingConsumerSignInOwner();
 
+#endif
 public:
     // member functions
     // NOLINTBEGIN

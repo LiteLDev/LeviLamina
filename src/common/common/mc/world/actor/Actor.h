@@ -1162,7 +1162,7 @@ public:
     MCAPI void
     $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
 
-    MCNAPI void $lerpMotion(::Vec3 const& delta);
+    MCAPI void $lerpMotion(::Vec3 const& delta);
 
     MCNAPI ::std::unique_ptr<::Packet> $tryCreateAddActorPacket();
 

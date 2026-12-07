@@ -28,20 +28,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI NetworkServerConfig(::NetworkServerConfig const&);
+    MCAPI NetworkServerConfig(::NetworkServerConfig const&);
 
-    MCNAPI ~NetworkServerConfig();
+    MCAPI ~NetworkServerConfig();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::NetworkServerConfig const&);
+    MCAPI void* $ctor(::NetworkServerConfig const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCAPI void $dtor();
     // NOLINTEND
 };

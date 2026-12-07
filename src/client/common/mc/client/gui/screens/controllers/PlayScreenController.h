@@ -142,7 +142,7 @@ public:
 
     MCNAPI ::std::string _getGeneralMultiplayerWarningText();
 
-    MCNAPI ::ui::ViewRequest _handleStartNetworkItem(int index, ::NetworkWorldType nwt);
+    MCAPI ::ui::ViewRequest _handleStartNetworkItem(int index, ::NetworkWorldType nwt);
 
     MCNAPI void _navigatePlayScreenTechStack(::PlayScreenDefaultTab tab);
 
@@ -160,7 +160,7 @@ public:
 
     MCNAPI ::ui::ViewRequest _startLocalWorld(::LocalWorldInfo const& world);
 
-    MCNAPI ::ui::ViewRequest _startNetworkWorld(::NetworkWorldInfo const& world, ::NetworkWorldType worldType);
+    MCAPI ::ui::ViewRequest _startNetworkWorld(::NetworkWorldInfo const& world, ::NetworkWorldType worldType);
 
     MCNAPI bool _worldHasHeader(::NetworkWorldType type, int collectionIndex);
 
@@ -170,7 +170,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::NetworkWorldType _getNetworkWorldTypeFromCollection(::std::string const& collectionName);
+    MCAPI static ::NetworkWorldType _getNetworkWorldTypeFromCollection(::std::string const& collectionName);
     // NOLINTEND
 
 public:

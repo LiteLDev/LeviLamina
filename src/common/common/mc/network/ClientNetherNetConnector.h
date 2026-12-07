@@ -77,20 +77,20 @@ public:
         ::std::optional<::Social::ResolvedExperienceInfo> const& resolvedExperienceInfo
     );
 
-    MCNAPI bool $connect(
+    MCAPI bool $connect(
         ::Social::GameConnectionInfo const&                         primaryConnection,
         ::Social::GameConnectionInfo const&                         backupConnection,
         ::std::shared_ptr<::NetherNet::IIdentityAssertionGenerator> identityGenerator
     );
 
-    MCNAPI void $disconnect();
+    MCAPI void $disconnect();
 
     MCNAPI bool $isServer() const;
 
     MCNAPI ::Bedrock::Threading::Async<bool>
     $OnSessionRequested(::NetherNet::NetworkID, uint64, ::std::string_view, ::std::string_view, bool);
 
-    MCNAPI ::Bedrock::Threading::Async<bool> $OnSessionResponse(
+    MCAPI ::Bedrock::Threading::Async<bool> $OnSessionResponse(
         ::NetherNet::NetworkID networkID,
         uint64                 sessionId,
         ::std::string_view     assertion,
@@ -98,7 +98,7 @@ public:
         bool                   isLan
     );
 
-    MCNAPI void $OnSessionOpen(::NetherNet::NetworkID networkID, uint64 sessionId, ::std::string_view, bool isLan);
+    MCAPI void $OnSessionOpen(::NetherNet::NetworkID networkID, uint64 sessionId, ::std::string_view, bool isLan);
 #endif
 
 

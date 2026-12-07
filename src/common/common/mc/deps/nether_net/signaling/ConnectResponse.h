@@ -8,15 +8,9 @@ class ConnectResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk6205dd;
-    ::ll::UntypedStorage<8, 32> mUnkc2d6fb;
+    ::ll::TypedStorage<8, 8, uint64>         mSessionId;
+    ::ll::TypedStorage<8, 32, ::std::string> mSdp;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ConnectResponse& operator=(ConnectResponse const&);
-    ConnectResponse(ConnectResponse const&);
-    ConnectResponse();
 };
 
 } // namespace NetherNet

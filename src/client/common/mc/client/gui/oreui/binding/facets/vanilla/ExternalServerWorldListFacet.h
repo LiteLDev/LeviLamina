@@ -55,7 +55,7 @@ public:
 
     MCNAPI int const getAddedServerId() const;
 
-    MCNAPI ::std::vector<::OreUI::NetworkWorldData> const& getExternalServerWorlds() const;
+    MCFOLD ::std::vector<::OreUI::NetworkWorldData> const& getExternalServerWorlds() const;
 
     MCNAPI ::std::optional<::World::ExternalServerWorldError> removeExternalServerWorld(int id);
     // NOLINTEND

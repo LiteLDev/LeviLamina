@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/UUID.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace Json { class Value; }
@@ -13,19 +16,13 @@ struct NetworkID {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk16c1ef;
+    ::ll::TypedStorage<8, 16, ::mce::UUID> mValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkID& operator=(NetworkID const&);
-    NetworkID(NetworkID const&);
-    NetworkID();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::Json::Value toJson() const;
+    MCAPI ::Json::Value toJson() const;
     // NOLINTEND
 };
 

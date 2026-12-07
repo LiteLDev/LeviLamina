@@ -327,7 +327,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static bool _useClientSideChunkGeneration(::LevelData* levelData);
 
-    MCNAPI static ::brstd::move_only_function<bool(::ServerInstanceInitArguments::HostMultiplayerArguments&&) const>
+    MCAPI static ::brstd::move_only_function<bool(::ServerInstanceInitArguments::HostMultiplayerArguments&&) const>
     createHostMultiplayerCallback(
         ::ServerInstance&                  instance,
         ::NetworkServerConfig              networkServerConfig,

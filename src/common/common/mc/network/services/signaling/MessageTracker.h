@@ -4,11 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/threading/Async.h"
+#include "mc/deps/core/threading/AsyncPromise.h"
 #include "mc/deps/nether_net/ESessionError.h"
 #include "mc/network/services/signaling/MessagePerformance.h"
+#include "mc/platform/brstd/flat_map.h"
 
 // auto generated forward declare list
 // clang-format off
+class ISignalingServiceTelemetry;
 namespace JsonRpc { class JsonRpcError; }
 namespace PlayerMessaging { struct NetworkID; }
 namespace mce { class UUID; }
@@ -24,39 +27,51 @@ public:
     // MessageTracker inner types define
     struct MessageStatus {
     public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnke1b276;
-        ::ll::UntypedStorage<8, 16> mUnkc4ec43;
-        ::ll::UntypedStorage<8, 16> mUnkff686d;
-        ::ll::UntypedStorage<8, 24> mUnk8e645e;
-        ::ll::UntypedStorage<1, 1>  mUnk8a6cb0;
-        // NOLINTEND
+        // MessageStatus inner types define
+        using time_point = ::std::chrono::steady_clock::time_point;
 
     public:
-        // prevent constructor by default
-        MessageStatus& operator=(MessageStatus const&);
-        MessageStatus(MessageStatus const&);
-        MessageStatus();
+        // member variables
+        // NOLINTBEGIN
+        ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::steady_clock::time_point>>       mSentAt;
+        ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::steady_clock::time_point>>       mAcceptedAt;
+        ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::steady_clock::time_point>>       mDeliveredAt;
+        ::ll::TypedStorage<8, 24, ::Bedrock::Threading::AsyncPromise<::NetherNet::ESessionError>> mDeliveryPromise;
+        ::ll::TypedStorage<1, 1, bool>                                                            mIsP2P;
+        // NOLINTEND
     };
+
+    using AsyncDeliveryResult = ::Bedrock::Threading::Async<::NetherNet::ESessionError>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk3969f8;
-    ::ll::UntypedStorage<8, 80> mUnka39c88;
-    ::ll::UntypedStorage<8, 80> mUnk80568d;
-    ::ll::UntypedStorage<8, 48> mUnkbcdda6;
-    ::ll::UntypedStorage<8, 48> mUnkdc3254;
-    ::ll::UntypedStorage<8, 8>  mUnkc75976;
-    ::ll::UntypedStorage<8, 8>  mUnk11e362;
+    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::ISignalingServiceTelemetry>> const> mTelemetry;
+    ::ll::TypedStorage<8, 80, ::std::mutex> mTrackedMessageLock;
+    ::ll::TypedStorage<8, 80, ::std::mutex> mIgnoredMessagesLock;
+    ::ll::TypedStorage<
+        8,
+        48,
+        ::brstd::flat_map<
+            ::mce::UUID,
+            ::MessageTracker::MessageStatus,
+            ::std::less<::mce::UUID>,
+            ::std::vector<::mce::UUID>,
+            ::std::vector<::MessageTracker::MessageStatus>>>
+        mTrackedMessages;
+    ::ll::TypedStorage<
+        8,
+        48,
+        ::brstd::flat_map<
+            ::mce::UUID,
+            ::std::chrono::steady_clock::time_point,
+            ::std::less<::mce::UUID>,
+            ::std::vector<::mce::UUID>,
+            ::std::vector<::std::chrono::steady_clock::time_point>>>
+                                                                      mIgnoredMessages;
+    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>              mIgnoredMessageDuration;
+    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mNextIgnoredMessageCleanupTime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MessageTracker& operator=(MessageTracker const&);
-    MessageTracker(MessageTracker const&);
-    MessageTracker();
 
 public:
     // member functions

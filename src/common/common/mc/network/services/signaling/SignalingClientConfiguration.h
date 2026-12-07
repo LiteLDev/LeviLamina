@@ -2,19 +2,16 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/core/http/Url.h"
+
 struct SignalingClientConfiguration {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk899023;
-    ::ll::UntypedStorage<8, 8>  mUnka457c0;
+    ::ll::TypedStorage<8, 32, ::Bedrock::Http::Url>  mSignalingUri;
+    ::ll::TypedStorage<8, 8, ::std::chrono::seconds> mPingFrequency;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SignalingClientConfiguration& operator=(SignalingClientConfiguration const&);
-    SignalingClientConfiguration(SignalingClientConfiguration const&);
-    SignalingClientConfiguration();
 
 public:
     // member functions

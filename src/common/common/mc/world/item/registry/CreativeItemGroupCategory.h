@@ -41,9 +41,9 @@ public:
     // NOLINTBEGIN
     MCNAPI ::CreativeGroupInfo* addAnonymousGroup();
 
-    MCNAPI ::CreativeGroupInfo* addChildGroup(::HashedString const& name, ::ItemInstance const& icon);
+    MCAPI ::CreativeGroupInfo* addChildGroup(::HashedString const& name, ::ItemInstance const& icon);
 
-    MCNAPI ::CreativeGroupInfo* getChildGroup(::HashedString const& name);
+    MCAPI ::CreativeGroupInfo* getChildGroup(::HashedString const& name);
     // NOLINTEND
 
 public:

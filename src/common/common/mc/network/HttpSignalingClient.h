@@ -4,33 +4,47 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/threading/Async.h"
+#include "mc/deps/core/threading/TaskGroup.h"
+#include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/nether_net/ESessionError.h"
 #include "mc/deps/nether_net/ISignalingInterface.h"
+#include "mc/deps/nether_net/NetworkID.h"
+#include "mc/deps/nether_net/signaling/MessageReceived.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::Http { class DispatcherInterface; }
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace NetherNet { struct ISignalingEventHandler; }
-namespace NetherNet { struct NetworkID; }
 // clang-format on
 
 class HttpSignalingClient : public ::NetherNet::ISignalingInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 336> mUnkabb525;
-    ::ll::UntypedStorage<8, 24>  mUnkae26d7;
-    ::ll::UntypedStorage<8, 32>  mUnkaf4e7e;
-    ::ll::UntypedStorage<8, 24>  mUnk4ffa8d;
-    ::ll::UntypedStorage<8, 128> mUnk2992c8;
+    ::ll::TypedStorage<8, 336, ::TaskGroup>                                                        mTaskGroup;
+    ::ll::TypedStorage<8, 24, ::NetherNet::NetworkID>                                              mRemoteId;
+    ::ll::TypedStorage<8, 32, ::std::string>                                                       mServerUrl;
+    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Bedrock::Http::DispatcherInterface>> mDispatcher;
+    ::ll::TypedStorage<
+        8,
+        128,
+        ::Bedrock::PubSub::Publisher<
+            void(::std::variant<::NetherNet::SignalingEvents::MessageReceived> const&),
+            ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+            0>>
+        mEventDispatcher;
     // NOLINTEND
 
+#ifdef LL_PLAT_S
+#else // LL_PLAT_C
 public:
     // prevent constructor by default
-    HttpSignalingClient& operator=(HttpSignalingClient const&);
-    HttpSignalingClient(HttpSignalingClient const&);
     HttpSignalingClient();
 
+#endif
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -47,7 +61,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #ifdef LL_PLAT_C
-    MCNAPI explicit HttpSignalingClient(::std::string serverUrl);
+    MCAPI explicit HttpSignalingClient(::std::string serverUrl);
 #endif
     // NOLINTEND
 
@@ -55,7 +69,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::string serverUrl);
+    MCAPI void* $ctor(::std::string serverUrl);
 #endif
     // NOLINTEND
 
@@ -63,10 +77,10 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
 #ifdef LL_PLAT_C
-    MCNAPI ::Bedrock::Threading::Async<::NetherNet::ESessionError>
+    MCAPI ::Bedrock::Threading::Async<::NetherNet::ESessionError>
     $SendSignal(::NetherNet::NetworkID from, ::NetherNet::NetworkID to, ::std::string const& signal);
 
-    MCNAPI ::Bedrock::PubSub::Subscription $RegisterEventHandler(::NetherNet::ISignalingEventHandler* handler);
+    MCAPI ::Bedrock::PubSub::Subscription $RegisterEventHandler(::NetherNet::ISignalingEventHandler* handler);
 #endif
 
 

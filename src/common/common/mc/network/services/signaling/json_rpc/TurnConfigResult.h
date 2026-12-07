@@ -16,30 +16,18 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnkeafb0b;
-        ::ll::UntypedStorage<8, 32> mUnk6adfd9;
-        ::ll::UntypedStorage<8, 24> mUnka4596c;
+        ::ll::TypedStorage<8, 32, ::std::string>                mUsername;
+        ::ll::TypedStorage<8, 32, ::std::string>                mPassword;
+        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mUrls;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        TurnAuthServer& operator=(TurnAuthServer const&);
-        TurnAuthServer(TurnAuthServer const&);
-        TurnAuthServer();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk44be47;
-    ::ll::UntypedStorage<8, 24> mUnk2b2519;
+    ::ll::TypedStorage<4, 4, int>                                                         mExpiration;
+    ::ll::TypedStorage<8, 24, ::std::vector<::JsonRpc::TurnConfigResult::TurnAuthServer>> mServers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TurnConfigResult& operator=(TurnConfigResult const&);
-    TurnConfigResult(TurnConfigResult const&);
-    TurnConfigResult();
 };
 
 } // namespace JsonRpc

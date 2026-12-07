@@ -28,7 +28,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void createNetworkSession(::TransportLayer transportLayer);
+    MCAPI void createNetworkSession(::TransportLayer transportLayer);
     // NOLINTEND
 
 public:

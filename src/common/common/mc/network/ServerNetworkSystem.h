@@ -75,9 +75,9 @@ public:
     );
 #endif
 
-    MCNAPI ::NetworkIdentifier getLocalNetworkId() const;
+    MCAPI ::NetworkIdentifier getLocalNetworkId() const;
 
-    MCNAPI bool host(::ConnectionDefinition const& definition, ::PrivateKeyManager const& keys);
+    MCAPI bool host(::ConnectionDefinition const& definition, ::PrivateKeyManager const& keys);
 
 #ifdef LL_PLAT_S
     MCNAPI void reloadPacketLimitConfig(::PacketGroupDefinition::PacketGroupBuilder&& packetGroupBuilder);

@@ -56,9 +56,9 @@ public:
     MCNAPI ::std::optional<::World::ExternalServerWorldError>
     editExternalServerWorld(int id, ::std::string const& name, ::std::string const& address, int port);
 
-    MCNAPI ::std::optional<::NetworkWorldInfo> getWorld(::std::string const& id);
+    MCAPI ::std::optional<::NetworkWorldInfo> getWorld(::std::string const& id);
 
-    MCNAPI ::Bedrock::PubSub::Subscription registerListener(::std::function<void()> callback);
+    MCAPI ::Bedrock::PubSub::Subscription registerListener(::std::function<void()> callback);
     // NOLINTEND
 
 public:

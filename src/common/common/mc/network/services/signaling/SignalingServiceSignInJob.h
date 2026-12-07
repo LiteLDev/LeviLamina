@@ -6,11 +6,14 @@
 #include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/AsyncPromise.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/nether_net/ILanEventHandler.h"
+#include "mc/network/services/signaling/SignalingConsumerSignInOwner.h"
 
 // auto generated forward declare list
 // clang-format off
 class SignalingService;
+class TaskGroup;
 struct NetherNetConnector;
 namespace NetherNet { struct StunRelayServer; }
 namespace NetherNet::LanEvents { struct MessageReceived; }
@@ -23,19 +26,20 @@ class SignalingServiceSignInJob : public ::NetherNet::ILanEventHandler,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk5e1ef6;
-    ::ll::UntypedStorage<8, 16> mUnk503029;
-    ::ll::UntypedStorage<8, 72> mUnk7fb513;
-    ::ll::UntypedStorage<8, 8>  mUnk83278f;
-    ::ll::UntypedStorage<8, 16> mUnk3ab861;
+    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::NetherNetConnector> const> mNetherNetConnector;
+    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SignalingService> const>               mSignalingService;
+    ::ll::TypedStorage<8, 72, ::SignalingConsumerSignInOwner>                            mSignalingConsumerSignInOwner;
+    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup> const>                       mTaskGroup;
+    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                           mLanEvents;
     // NOLINTEND
 
+#ifdef LL_PLAT_S
+#else // LL_PLAT_C
 public:
     // prevent constructor by default
-    SignalingServiceSignInJob& operator=(SignalingServiceSignInJob const&);
-    SignalingServiceSignInJob(SignalingServiceSignInJob const&);
     SignalingServiceSignInJob();
 
+#endif
 public:
     // virtual functions
     // NOLINTBEGIN

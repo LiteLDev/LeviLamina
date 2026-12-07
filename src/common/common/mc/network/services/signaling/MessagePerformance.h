@@ -14,19 +14,15 @@ public:
         FailedWaitingToDeliver = 5,
     };
 
+    using milliseconds = ::std::chrono::milliseconds;
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk885f91;
-    ::ll::UntypedStorage<1, 1>  mUnk694795;
-    ::ll::UntypedStorage<1, 1>  mUnkc9271b;
-    ::ll::UntypedStorage<8, 16> mUnk4dbff2;
-    ::ll::UntypedStorage<8, 16> mUnkb42124;
+    ::ll::TypedStorage<8, 32, ::std::string>                                mMessageId;
+    ::ll::TypedStorage<1, 1, ::MessagePerformance::Status>                  mResult;
+    ::ll::TypedStorage<1, 1, bool>                                          mIsP2P;
+    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::milliseconds>> mTimeToAccept;
+    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::milliseconds>> mTimeToDeliver;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MessagePerformance& operator=(MessagePerformance const&);
-    MessagePerformance(MessagePerformance const&);
-    MessagePerformance();
 };

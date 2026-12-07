@@ -210,9 +210,9 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI ::std::shared_ptr<::TransportEndpointCache> $getTransportEndpointCache() const;
+    MCAPI ::std::shared_ptr<::TransportEndpointCache> $getTransportEndpointCache() const;
 
-    MCNAPI void $startAnnouncingServer(
+    MCAPI void $startAnnouncingServer(
         ::std::string const&                 playerName,
         ::std::string const&                 worldName,
         ::GameType                           gameType,
@@ -225,7 +225,7 @@ public:
         ::Social::Nonce const&               nonce
     );
 
-    MCNAPI void $stopAnnouncingServer();
+    MCAPI void $stopAnnouncingServer();
 
     MCNAPI void $startServerDiscovery(::PortPair ports);
 
@@ -233,7 +233,7 @@ public:
 
     MCNAPI void $addCustomServer(::AsynchronousIPResolver const& futureIP, int port);
 
-    MCNAPI ::Bedrock::PubSub::Subscription $acquireHttpProbePermission();
+    MCAPI ::Bedrock::PubSub::Subscription $acquireHttpProbePermission();
 
     MCNAPI ::std::vector<::PingedCompatibleServer> $getServerList() const;
 

@@ -274,15 +274,15 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $host(::ConnectionDefinition const& definition, ::PrivateKeyManager const&);
+    MCAPI bool $host(::ConnectionDefinition const& definition, ::PrivateKeyManager const&);
 
-    MCNAPI bool $connect(
+    MCAPI bool $connect(
         ::Social::GameConnectionInfo const& primaryConnection,
         ::Social::GameConnectionInfo const& backupConnection,
         ::std::shared_ptr<::NetherNet::IIdentityAssertionGenerator>
     );
 
-    MCNAPI void $disconnect();
+    MCAPI void $disconnect();
 
     MCNAPI void $tick();
 
@@ -296,7 +296,7 @@ public:
 
     MCNAPI ::std::string $getLocalIp();
 
-    MCNAPI ushort $getPort() const;
+    MCAPI ushort $getPort() const;
 
     MCNAPI ::Social::GameConnectionInfo const& $getConnectedGameInfo() const;
 
@@ -308,9 +308,9 @@ public:
 
     MCNAPI bool $isIPv6Supported() const;
 
-    MCNAPI ushort $getIPv4Port() const;
+    MCAPI ushort $getIPv4Port() const;
 
-    MCNAPI ushort $getIPv6Port() const;
+    MCAPI ushort $getIPv6Port() const;
 
     MCNAPI ::NetworkIdentifier $getNetworkIdentifier() const;
 
@@ -318,7 +318,7 @@ public:
 
     MCNAPI ::RakNet::RakPeerInterface const* $getPeer() const;
 
-    MCNAPI ::TransportLayer $getNetworkType() const;
+    MCFOLD ::TransportLayer $getNetworkType() const;
 
     MCNAPI void $setDisableLanSignaling(bool);
 
