@@ -63,11 +63,11 @@ end
 
 if is_server then
     if is_windows then
-        add_requires("bedrockdata v26.60.6-server.20")
+        add_requires("bedrockdata v26.60.6-server.21")
     end
 else
     if is_windows then
-        add_requires("bedrockdata v26.60.5-client.21")
+        add_requires("bedrockdata v26.60.5-client.22")
     end
 end
 
