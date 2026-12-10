@@ -47,6 +47,7 @@ side = "client"
 platform = "win-x64"
 
 [variants."".deps]
+"github.com/LiteLDev/minecraft" = "1.26.60"
 "github.com/LiteLDev/CrashLogger" = "1.4.*"
 "github.com/LiteLDev/levilamina-loc" = "1.7.*"
 "github.com/LiteLDev/PeEditor" = "3.9.*"

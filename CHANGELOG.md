@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Declared the client game `github.com/LiteLDev/minecraft` 1.26.60 as a dependency of the client build in `lip.toml`
+
 ## [26.60.14] - 2026-12-07
 
 ### Changed
