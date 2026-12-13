@@ -31,6 +31,7 @@ struct TargetedConfig {
         bool disconnectClient            = true;
         bool limitIPFrequency            = true;
         bool simulatedPlayerChunkLoading = true;
+        bool loadingScreenAbilityLayer   = true;
     } vulnerabilityFixes;
 };
 } // namespace ll
