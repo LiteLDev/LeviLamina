@@ -14,7 +14,19 @@ class DepthBasedBlockSupplier {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::XoroshiroPositionalRandomFactory const> mRandomFactory;
-    ::ll::TypedStorage<8, 8, ::Block const*>                            mBlock;
+    ::XoroshiroPositionalRandomFactory const mRandomFactory;
+    ::Block const*                           mBlock;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DepthBasedBlockSupplier(::XoroshiroPositionalRandomFactory, ::Block const*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DepthBasedBlockSupplier();
     // NOLINTEND
 };

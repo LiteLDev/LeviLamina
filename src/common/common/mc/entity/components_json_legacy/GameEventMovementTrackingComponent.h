@@ -16,18 +16,30 @@ class GameEventMovementTrackingComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Tick>  mNextFlapTick;
-    ::ll::TypedStorage<4, 12, ::Vec3> mPrevPos;
-    ::ll::TypedStorage<4, 4, float>   mStep;
-    ::ll::TypedStorage<4, 4, float>   mNextStep;
-    ::ll::TypedStorage<4, 4, float>   mMoveDist;
-    ::ll::TypedStorage<1, 1, bool>    mConsiderVerticalComponentForAmphibiousMovement;
-    ::ll::TypedStorage<1, 4, ::std::optional<::GameEventMovementTrackingSettings>> mSettings;
+    ::Tick                                               mNextFlapTick;
+    ::Vec3                                               mPrevPos;
+    float                                                mStep;
+    float                                                mNextStep;
+    float                                                mMoveDist;
+    bool                                                 mConsiderVerticalComponentForAmphibiousMovement;
+    ::std::optional<::GameEventMovementTrackingSettings> mSettings;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void initializeFromCode(::Actor& actor, bool considerVerticalComponentForAmphibiousMovement);
+#endif
+
     MCNAPI void initializeFromData(::Actor& actor, ::GameEventMovementTrackingSettings settings);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldEmitEntityMoveGameEvent();
+
+    MCNAPI bool shouldEmitFlapGameEvent();
+
+    MCNAPI bool shouldEmitSwimGameEvent();
+#endif
     // NOLINTEND
 };

@@ -12,6 +12,7 @@ class Block;
 // clang-format on
 
 namespace NeighborAwareBlockUpgrade {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::NeighborAwareBlockUpdateType getLegacyStructureUpgradeType(::Block const& block, int dataVersion);

@@ -11,13 +11,10 @@ class FrozenOceanBuilderNoises {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const>
-        mIcebergPillarNoise;
-    ::ll::TypedStorage<8, 56, ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const>
-        mIcebergSurfaceNoise;
-    ::ll::TypedStorage<8, 56, ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const>
-                                                                        mIcebergPillarRoofNoise;
-    ::ll::TypedStorage<8, 24, ::XoroshiroPositionalRandomFactory const> mRandomFactory;
+    ::ll::UntypedStorage<8, 56>              mIcebergPillarNoise;
+    ::ll::UntypedStorage<8, 56>              mIcebergSurfaceNoise;
+    ::ll::UntypedStorage<8, 56>              mIcebergPillarRoofNoise;
+    ::XoroshiroPositionalRandomFactory const mRandomFactory;
     // NOLINTEND
 
 public:
@@ -27,8 +24,25 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FrozenOceanBuilderNoises(
+        ::XoroshiroPositionalRandomFactory,
+        ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>>,
+        ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>>,
+        ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FrozenOceanBuilderNoises();
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

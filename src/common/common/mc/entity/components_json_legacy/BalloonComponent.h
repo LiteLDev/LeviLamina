@@ -16,17 +16,31 @@ class BalloonComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mAttachedID;
-    ::ll::TypedStorage<4, 4, float>           mMaxHeight;
-    ::ll::TypedStorage<1, 1, bool>            mShouldDropAttached;
+    ::ActorUniqueID mAttachedID;
+    float           mMaxHeight;
+    bool            mShouldDropAttached;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BalloonComponent();
+#endif
+
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void computeMaxHeight(::Actor& owner);
+#endif
+
     MCNAPI void detach(::Actor& owner);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Actor* getAttachedActor(::Actor& owner);
+
+    MCNAPI float getMaxHeight() const;
+#endif
 
     MCNAPI void integrate(::Actor& owner);
 
@@ -37,6 +51,14 @@ public:
     MCNAPI void setAttachedActor(::Actor& owner, ::Actor& toAttach);
 
     MCNAPI bool shouldPop(::Actor& owner, bool& removeAttached);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BalloonComponent() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -53,5 +75,13 @@ public:
     MCNAPI static ::std::string const& MAX_HEIGHT_TAG();
 
     MCNAPI static ::std::string const& SHOULD_DROP_TAG();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

@@ -12,8 +12,24 @@ struct CrackRenderObject {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::Mesh>> mMesh;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*>       mCrackMat;
-    ::ll::TypedStorage<1, 1, bool>                            mAlphaTest;
+    ::std::shared_ptr<::mce::Mesh> mMesh;
+    ::mce::MaterialPtr const*      mCrackMat;
+    bool                           mAlphaTest;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~CrackRenderObject();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

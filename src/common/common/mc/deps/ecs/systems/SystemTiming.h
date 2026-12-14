@@ -2,21 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/utility/typeid_t.h"
-
-// auto generated forward declare list
-// clang-format off
-struct SystemCategory;
-// clang-format on
-
 struct SystemTiming {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                        mSystemName;
-    ::ll::TypedStorage<8, 8, uint64>                                mEntityCount;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>            mTime;
-    ::ll::TypedStorage<2, 2, ::Bedrock::typeid_t<::SystemCategory>> mCategory;
+    ::std::string              mSystemName;
+    uint64                     mEntityCount;
+    ::std::chrono::nanoseconds mTime;
+    ::ll::UntypedStorage<2, 2> mCategory;
     // NOLINTEND
 };

@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/application/device/DeviceIdManager.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -18,17 +21,11 @@ class DeviceIdManager_Common : public ::Bedrock::DeviceIdManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>  mUnk64126c;
-    ::ll::UntypedStorage<8, 32>  mUnkae3728;
-    ::ll::UntypedStorage<8, 120> mUnkf13734;
-    ::ll::UntypedStorage<8, 120> mUnk66feb1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                      mUnk22e3f6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                      mUnk37c703;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(120, 96)>                     mUnke41e19;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(120, 128)> mUnk7d3b78;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DeviceIdManager_Common& operator=(DeviceIdManager_Common const&);
-    DeviceIdManager_Common(DeviceIdManager_Common const&);
-    DeviceIdManager_Common();
 
 public:
     // virtual functions
@@ -46,6 +43,8 @@ public:
     virtual bool isDeviceIdValid() const /*override*/;
 
     virtual void _initializePlatform(::Bedrock::DeviceIDPlatformEnvironment const& environment) = 0;
+
+    virtual ~DeviceIdManager_Common() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,9 +54,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeviceIdManager_Common& operator=(DeviceIdManager_Common const&);
+    DeviceIdManager_Common();
+    DeviceIdManager_Common(DeviceIdManager_Common const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::DeviceIdEnvironment&& environment);
+    MCNAPI void* $constructor(::Bedrock::DeviceIdEnvironment&& environment);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -74,16 +89,20 @@ public:
     MCNAPI ::Bedrock::DeviceIdContext const& $getDeviceIdContext() const;
 
     MCNAPI bool $isDeviceIdValid() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
 
     MCNAPI static void** $vftableForImplBase();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

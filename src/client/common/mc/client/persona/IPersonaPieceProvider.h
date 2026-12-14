@@ -8,9 +8,9 @@
 // auto generated forward declare list
 // clang-format off
 class PersonaPiece;
-struct PersonaCharacter;
 namespace persona { class PieceHandle; }
 namespace persona { struct PersonaCharacterHandle; }
+struct PersonaCharacter;
 // clang-format on
 
 class IPersonaPieceProvider {

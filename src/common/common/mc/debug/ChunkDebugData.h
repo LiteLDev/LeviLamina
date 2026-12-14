@@ -8,15 +8,15 @@ struct ChunkDebugData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnk2a7f4b;
-    ::ll::UntypedStorage<1, 1> mUnk39857d;
+    ::ll::UntypedStorage<1, 1> mUnk55ee56;
+    ::ll::UntypedStorage<1, 1> mUnk8e4a28;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ChunkDebugData& operator=(ChunkDebugData const&);
-    ChunkDebugData(ChunkDebugData const&);
-    ChunkDebugData();
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChunkDebugData() = default;
+    // NOLINTEND
 };
 
 } // namespace Bedrock

@@ -15,13 +15,27 @@ class BrewingStandInputContainerValidation : public ::ContainerValidationBase {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BrewingStandInputContainerValidation() /*override*/ = default;
+    virtual ~BrewingStandInputContainerValidation() /*override*/;
 
     virtual bool
     isItemAllowedInSlot(::ContainerScreenContext const&, int const, ::ItemStackBase const& item, int const, bool) const
         /*override*/;
 
     virtual int getContainerOffset(::ContainerScreenContext const& screenContext) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BrewingStandInputContainerValidation() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -36,7 +50,13 @@ public:
     ) const;
 
     MCNAPI int $getContainerOffset(::ContainerScreenContext const& screenContext) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

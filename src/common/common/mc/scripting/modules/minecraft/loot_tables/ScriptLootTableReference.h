@@ -9,6 +9,7 @@
 // clang-format off
 class LootPoolEntry;
 class LootTableReference;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptLootTableReference : public ::ScriptModuleMinecraft::ScriptLootPoolE
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LootTableReference const&> mLootTableReference;
+    ::LootTableReference const& mLootTableReference;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptLootTableReference& operator=(ScriptLootTableReference const&);
-    ScriptLootTableReference(ScriptLootTableReference const&);
-    ScriptLootTableReference();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootPoolEntry const& _getEntry() const /*override*/;
+
+    virtual ~ScriptLootTableReference() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptLootTableReference(::Scripting::WeakLifetimeScope const&, ::LootTableReference const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptLootTableReference& operator=(ScriptLootTableReference const&);
+    ScriptLootTableReference();
+    ScriptLootTableReference(ScriptLootTableReference const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootPoolEntry const& $_getEntry() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

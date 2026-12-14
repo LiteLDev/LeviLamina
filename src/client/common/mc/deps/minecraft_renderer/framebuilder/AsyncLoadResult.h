@@ -4,6 +4,9 @@
 
 namespace mce::framebuilder {
 
-enum class AsyncLoadResult : int {};
+enum class AsyncLoadResult : int {
+    Pending   = 0,
+    Completed = 1,
+};
 
 }

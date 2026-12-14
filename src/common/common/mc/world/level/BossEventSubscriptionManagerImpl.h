@@ -3,35 +3,25 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#endif
 #include "mc/world/actor/ai/util/BossEventUpdateType.h"
 #include "mc/world/level/BossEventSubscriptionManager.h"
 
 // auto generated forward declare list
 // clang-format off
 class BossEventPacket;
-struct ActorUniqueID;
 namespace Bedrock::PubSub { class Subscription; }
-namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
+struct ActorUniqueID;
 // clang-format on
 
 class BossEventSubscriptionManagerImpl : public ::BossEventSubscriptionManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::BossEventUpdateType), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mOnBossEvent;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<
-            void(::BossEventUpdateType, ::ActorUniqueID const&, ::BossEventPacket const&),
-            ::Bedrock::PubSub::ThreadModel::MultiThreaded,
-            0>>
-        mOnBossEventWithPacket;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnBossEvent;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnBossEventWithPacket;
     // NOLINTEND
 
 public:
@@ -53,6 +43,16 @@ public:
     ) /*override*/;
 
     virtual bool areBossEventSubscribersReady() const /*override*/;
+
+    virtual ~BossEventSubscriptionManagerImpl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -70,7 +70,15 @@ public:
     $broadcastBossEvent(::BossEventUpdateType type, ::ActorUniqueID const& id, ::BossEventPacket const& packet);
 
     MCNAPI bool $areBossEventSubscribersReady() const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForImplBase();
+#endif
     // NOLINTEND
 };

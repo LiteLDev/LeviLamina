@@ -11,8 +11,20 @@ struct LocatorBarWaypointPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ServerWaypoint::Payload>      mPayload;
-    ::ll::TypedStorage<8, 16, ::WaypointGroup::WaypointHandle> mHandle;
-    ::ll::TypedStorage<1, 1, ::ServerWaypointGroup::Action>    mAction;
+    ::ServerWaypoint::Payload       mPayload;
+    ::WaypointGroup::WaypointHandle mHandle;
+    ::ServerWaypointGroup::Action   mAction;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LocatorBarWaypointPayload() = default;
+
+    LocatorBarWaypointPayload(
+        ::ServerWaypoint::Payload const&,
+        ::WaypointGroup::WaypointHandle const&,
+        ::ServerWaypointGroup::Action
+    );
     // NOLINTEND
 };

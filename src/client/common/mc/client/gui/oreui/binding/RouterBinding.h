@@ -8,6 +8,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace OreUI { class Router; }
 namespace cohtml { class View; }
 // clang-format on
 
@@ -17,18 +18,12 @@ class RouterBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 312, ::OreUI::RouterHistoryAdapter>  mRouterHistoryAdapter;
-    ::ll::TypedStorage<8, 8, ::cohtml::View&>                  mView;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mSubscription;
-    ::ll::TypedStorage<8, 24, ::std::vector<void*>>            mEventHandles;
-    ::ll::TypedStorage<1, 1, bool>                             mDirty;
+    ::OreUI::RouterHistoryAdapter   mRouterHistoryAdapter;
+    ::cohtml::View&                 mView;
+    ::Bedrock::PubSub::Subscription mSubscription;
+    ::std::vector<void*>            mEventHandles;
+    bool                            mDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RouterBinding& operator=(RouterBinding const&);
-    RouterBinding(RouterBinding const&);
-    RouterBinding();
 
 public:
     // member functions
@@ -36,6 +31,19 @@ public:
     MCNAPI void bind();
 
     MCNAPI void update();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RouterBinding(::OreUI::Router&, ::cohtml::View&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RouterBinding& operator=(RouterBinding const&);
+    RouterBinding();
     // NOLINTEND
 };
 

@@ -2,4 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct ClientToServerHandshakePacketPayload {};
+struct ClientToServerHandshakePacketPayload {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientToServerHandshakePacketPayload() = default;
+    // NOLINTEND
+};

@@ -20,14 +20,44 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ServerWaypointGroup>> mWaypointGroup;
+        ::std::shared_ptr<::ServerWaypointGroup> mWaypointGroup;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ::ServerWaypointGroup* get() const;
+
+        MCNAPI operator bool() const;
+
+        MCNAPI ::ServerWaypointGroup* operator->() const;
+
+        MCNAPI void reset();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        GroupStrongHandle() = default;
+
+        GroupStrongHandle(::ServerLocatorBar::GroupStrongHandle const&) = default;
+
+        GroupStrongHandle(::ServerLocatorBar::GroupStrongHandle&&) = default;
+
+        explicit GroupStrongHandle(::std::shared_ptr<::ServerWaypointGroup>);
+
+        ::ServerLocatorBar::GroupStrongHandle& operator=(::ServerLocatorBar::GroupStrongHandle const&) = default;
+
+        ::ServerLocatorBar::GroupStrongHandle& operator=(::ServerLocatorBar::GroupStrongHandle&&) = default;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ServerWaypointGroup>>> mWaypointGroups;
+    ::std::vector<::std::shared_ptr<::ServerWaypointGroup>> mWaypointGroups;
     // NOLINTEND
 
 public:
@@ -36,5 +66,17 @@ public:
     MCNAPI ::ServerLocatorBar::GroupStrongHandle createGroupHandle();
 
     MCNAPI void update(::Player& player);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ServerLocatorBar();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

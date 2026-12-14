@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/block/BlockVolumeBase.h"
 
@@ -12,22 +11,22 @@
 class BaseBlockLocationIterator;
 class BoundingBox;
 class ChunkPos;
+#if defined(LL_PLAT_A)
+class ListBlockVolumeIterator;
+#endif
 class Vec3;
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 class ListBlockVolume : public ::BlockVolumeBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockPos>> mBlockPositions;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                       mMin;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                       mMax;
-    ::ll::TypedStorage<8, 8, uint64>                            mChangeCount;
+    ::std::unordered_set<::BlockPos> mBlockPositions;
+    ::BlockPos                       mMin;
+    ::BlockPos                       mMax;
+    uint64                           mChangeCount;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ListBlockVolume();
 
 public:
     // virtual functions
@@ -53,26 +52,72 @@ public:
     virtual ::std::unordered_set<::BlockPos> getFlattenedBlockPositions() const /*override*/;
 
     virtual ::std::unique_ptr<::BaseBlockLocationIterator> getIterator() const /*override*/;
+
+    virtual ~ListBlockVolume() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ListBlockVolume(::ListBlockVolume const& rhs);
+#endif
+
     MCNAPI explicit ListBlockVolume(::std::vector<::BlockPos> const& blockPositions);
 
     MCNAPI explicit ListBlockVolume(::std::vector<::Vec3> const& blockPositions);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ListBlockVolumeIterator begin() const;
+#endif
+
     MCNAPI void erase(::std::vector<::Vec3> const& blockPositions);
 
     MCNAPI void insert(::std::vector<::Vec3> const& blockPositions);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ListBlockVolume& operator=(::ListBlockVolume const& rhs);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ListBlockVolume() = default;
+
+    explicit ListBlockVolume(::BlockVolumeBase const&);
+
+#if !defined(LL_PLAT_A)
+    ListBlockVolume(::ListBlockVolume const& rhs) = default;
+#endif
+
+    explicit ListBlockVolume(::std::unordered_set<::BlockPos> const&);
+
+    explicit ListBlockVolume(::std::unordered_set<::BlockPos>&&);
+
+#if !defined(LL_PLAT_A)
+    ::ListBlockVolume& operator=(::ListBlockVolume const& rhs) = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::vector<::BlockPos> const& blockPositions);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ListBlockVolume const& rhs);
+#endif
 
-    MCNAPI void* $ctor(::std::vector<::Vec3> const& blockPositions);
+    MCNAPI void* $constructor(::std::vector<::BlockPos> const& blockPositions);
+
+    MCNAPI void* $constructor(::std::vector<::Vec3> const& blockPositions);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -99,8 +144,6 @@ public:
     MCNAPI ::std::unordered_set<::BlockPos> $getFlattenedBlockPositions() const;
 
     MCNAPI ::std::unique_ptr<::BaseBlockLocationIterator> $getIterator() const;
-
-
     // NOLINTEND
 
 public:

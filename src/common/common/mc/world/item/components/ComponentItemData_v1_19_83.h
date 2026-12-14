@@ -14,7 +14,7 @@ struct ComponentItemData_v1_19_83 {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::IItemComponentLegacyFactoryData::Components> mItemComponents;
+    ::IItemComponentLegacyFactoryData::Components mItemComponents;
     // NOLINTEND
 
 public:

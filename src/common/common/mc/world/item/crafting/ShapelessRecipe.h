@@ -30,30 +30,68 @@ public:
         /*override*/;
 
     virtual int size() const /*override*/;
+
+    virtual ~ShapelessRecipe() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ShapelessRecipe(::Recipe::ConstructionContext&& context);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ShapelessRecipe(::ShapelessRecipe const&) = default;
+
+    ShapelessRecipe(::ShapelessRecipe&&) = default;
+
+#if !defined(LL_PLAT_A)
+    explicit ShapelessRecipe(::Recipe::ConstructionContext&& context);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShapelessRecipe& operator=(ShapelessRecipe const&);
+    ShapelessRecipe();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Recipe::ConstructionContext&& context);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::std::vector<::ItemInstance> const&
-    $assemble(::CraftingContainer& craftingContainer, ::CraftingContext& craftingContext) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::vector<::ItemInstance> const& $assemble(
+        ::CraftingContainer& craftingContainer,
+        ::CraftingContext&   craftingContext
+    ) const;
 
-    MCAPI int $getCraftingSize() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getCraftingSize() const;
 
-    MCFOLD ::RecipeIngredient const& $getIngredient(int x, int y) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::RecipeIngredient const& $getIngredient(int x, int y) const;
 
-    MCFOLD bool $isShapeless() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isShapeless() const;
 
-    MCAPI bool $matches(::CraftingContainer const& craftingContainer, ::CraftingContext const& craftingContext) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $matches(::CraftingContainer const& craftingContainer, ::CraftingContext const& craftingContext) const;
 
-    MCAPI int $size() const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $size() const;
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

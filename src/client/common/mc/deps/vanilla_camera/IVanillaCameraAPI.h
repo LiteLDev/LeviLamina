@@ -16,32 +16,24 @@ class IVanillaCameraAPI {
 public:
     // IVanillaCameraAPI inner types declare
     // clang-format off
-    struct PortalData;
     struct DamageBobParameters;
     struct MovementBobParameters;
+    struct PortalData;
     struct VehicleRotationInformation;
     struct VehicleSeatCameraOptions;
     // clang-format on
 
     // IVanillaCameraAPI inner types define
-    struct PortalData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mTime;
-        ::ll::TypedStorage<4, 4, float> mRotation;
-        ::ll::TypedStorage<4, 4, float> mIntensity;
-        // NOLINTEND
-    };
+    using PlayerViewMode = ::SharedTypes::v1_21_100::PlayerViewMode;
 
     struct DamageBobParameters {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mFractionalFramesSinceDeath;
-        ::ll::TypedStorage<4, 4, float> mDamagedFromDirectionYawRadians;
-        ::ll::TypedStorage<4, 4, float> mDamageCountdownRemaining;
-        ::ll::TypedStorage<4, 4, float> mDamageBobStrength;
+        float mFractionalFramesSinceDeath;
+        float mDamagedFromDirectionYawRadians;
+        float mDamageCountdownRemaining;
+        float mDamageBobStrength;
         // NOLINTEND
     };
 
@@ -49,9 +41,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 8, ::Vec2> mMovementDirectionEulerAnglesRadians;
-        ::ll::TypedStorage<4, 4, float>  mMovementDistance;
-        ::ll::TypedStorage<4, 4, float>  mBobFactor;
+        ::Vec2 mMovementDirectionEulerAnglesRadians;
+        float  mMovementDistance;
+        float  mBobFactor;
+        // NOLINTEND
+    };
+
+    struct PortalData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        float mTime;
+        float mRotation;
+        float mIntensity;
         // NOLINTEND
     };
 
@@ -59,9 +61,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mCenterDirectionRadians;
-        ::ll::TypedStorage<4, 4, float> mHalfAngleRadians;
-        ::ll::TypedStorage<4, 4, float> mVehicleRotationRadians;
+        float mCenterDirectionRadians;
+        float mHalfAngleRadians;
+        float mVehicleRotationRadians;
         // NOLINTEND
     };
 
@@ -69,17 +71,21 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 8, ::std::optional<float>> mThirdPersonCameraDistanceOverride;
-        ::ll::TypedStorage<4, 8, ::std::optional<float>> mCameraRelaxDistanceSmoothingOverride;
+        ::std::optional<float> mThirdPersonCameraDistanceOverride;
+        ::std::optional<float> mCameraRelaxDistanceSmoothingOverride;
         // NOLINTEND
     };
-
-    using PlayerViewMode = ::SharedTypes::v1_21_100::PlayerViewMode;
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~IVanillaCameraAPI() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IVanillaCameraAPI();
+#endif
 
     virtual ::std::optional<::IVanillaCameraAPI::DamageBobParameters>
     tryGetDamageBobParameters(::WeakRef<::EntityContext> const actorRef, float frameInterpolation) const = 0;
@@ -98,5 +104,13 @@ public:
     virtual ::SharedTypes::v1_21_100::PlayerViewMode getPlayerViewPerspectiveOption() const = 0;
 
     virtual ::std::optional<bool> isPlayerSleeping() const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

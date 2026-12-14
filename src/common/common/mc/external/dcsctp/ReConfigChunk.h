@@ -19,14 +19,8 @@ class ReConfigChunk : public ::dcsctp::Chunk, public ::dcsctp::TLVTrait<::dcsctp
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk95ebb5;
+    ::ll::UntypedStorage<8, 24> mUnk9176d4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ReConfigChunk& operator=(ReConfigChunk const&);
-    ReConfigChunk(ReConfigChunk const&);
-    ReConfigChunk();
 
 public:
     // virtual functions
@@ -41,7 +35,25 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit ReConfigChunk(::dcsctp::Parameters parameters);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit ReConfigChunk(::dcsctp::Parameters parameters);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ReConfigChunk& operator=(ReConfigChunk const&);
+    ReConfigChunk();
+    ReConfigChunk(ReConfigChunk const&);
     // NOLINTEND
 
 public:
@@ -53,13 +65,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::dcsctp::Parameters parameters);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::dcsctp::Parameters parameters);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -68,8 +82,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

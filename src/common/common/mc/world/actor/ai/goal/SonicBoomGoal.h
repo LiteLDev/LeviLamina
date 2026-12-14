@@ -10,36 +10,31 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class SonicBoomGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                 mMob;
-    ::ll::TypedStorage<4, 4, float>                                  mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float>                                  mAttackDamage;
-    ::ll::TypedStorage<4, 4, float>                                  mAttackRangeHorizontal;
-    ::ll::TypedStorage<4, 4, float>                                  mAttackRangeVertical;
-    ::ll::TypedStorage<4, 4, float>                                  mKnockbackHorizontalStrength;
-    ::ll::TypedStorage<4, 4, float>                                  mKnockbackVerticalStrength;
-    ::ll::TypedStorage<4, 4, float>                                  mKnockbackHeightCap;
-    ::ll::TypedStorage<2, 2, ushort>                                 mAttackCooldownTicks;
-    ::ll::TypedStorage<2, 2, ushort>                                 mDurationTicks;
-    ::ll::TypedStorage<2, 2, ushort>                                 mDurationTicksUntilAttackSound;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mAttackSound;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mChargeSound;
-    ::ll::TypedStorage<8, 24, ::std::optional<::ExpiringTick>>       mAnimationLength;
-    ::ll::TypedStorage<8, 24, ::std::optional<::ExpiringTick>>       mSoundCooldown;
-    ::ll::TypedStorage<8, 24, ::std::optional<::ExpiringTick>>       mSoundDelay;
-    ::ll::TypedStorage<8, 24, ::std::optional<::ExpiringTick>>       mSonicBoomCooldown;
+    ::Mob&                                 mMob;
+    float                                  mSpeedMultiplier;
+    float                                  mAttackDamage;
+    float                                  mAttackRangeHorizontal;
+    float                                  mAttackRangeVertical;
+    float                                  mKnockbackHorizontalStrength;
+    float                                  mKnockbackVerticalStrength;
+    float                                  mKnockbackHeightCap;
+    ushort                                 mAttackCooldownTicks;
+    ushort                                 mDurationTicks;
+    ushort                                 mDurationTicksUntilAttackSound;
+    ::SharedTypes::Legacy::LevelSoundEvent mAttackSound;
+    ::SharedTypes::Legacy::LevelSoundEvent mChargeSound;
+    ::std::optional<::ExpiringTick>        mAnimationLength;
+    ::std::optional<::ExpiringTick>        mSoundCooldown;
+    ::std::optional<::ExpiringTick>        mSoundDelay;
+    ::std::optional<::ExpiringTick>        mSonicBoomCooldown;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SonicBoomGoal& operator=(SonicBoomGoal const&);
-    SonicBoomGoal(SonicBoomGoal const&);
-    SonicBoomGoal();
 
 public:
     // virtual functions
@@ -55,6 +50,42 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~SonicBoomGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SonicBoomGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SonicBoomGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    SonicBoomGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SonicBoomGoal& operator=(SonicBoomGoal const&);
+    SonicBoomGoal();
+    SonicBoomGoal(SonicBoomGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -71,8 +102,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

@@ -9,19 +9,21 @@ namespace Scripting {
 
 struct EngineError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    EngineError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit EngineError(::std::string const& message);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EngineError();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& message);
+    MCNAPI void* $constructor(::std::string const& message);
     // NOLINTEND
 };
 

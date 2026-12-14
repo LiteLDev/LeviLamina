@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/ContainerID.h"
 #include "mc/world/containers/managers/models/ContainerManagerModel.h"
 #include "mc/world/level/BlockPos.h"
 
@@ -10,13 +11,14 @@
 // clang-format off
 class ContainerScreenContext;
 class ItemStack;
+class Player;
 // clang-format on
 
 class MaterialReducerContainerManagerModel : public ::ContainerManagerModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mBlockPos;
+    ::BlockPos mBlockPos;
     // NOLINTEND
 
 public:
@@ -35,13 +37,44 @@ public:
     virtual void broadcastChanges() /*override*/;
 
     virtual ::ContainerScreenContext _postInit() /*override*/;
+
+    virtual ~MaterialReducerContainerManagerModel() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI
+    MaterialReducerContainerManagerModel(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+
+    MCNAPI ::ItemStack const& getInput();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::ItemStack const& getOutput(int slot);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MaterialReducerContainerManagerModel(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MaterialReducerContainerManagerModel();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
 #endif
     // NOLINTEND
 
@@ -61,8 +94,6 @@ public:
     MCNAPI void $broadcastChanges();
 
     MCNAPI ::ContainerScreenContext $_postInit();
-
-
     // NOLINTEND
 
 public:

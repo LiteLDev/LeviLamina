@@ -17,8 +17,8 @@ class RandomPoolAliasBinding : public ::PoolAliasBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                             mId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Core::SimpleWeightedEntry<::std::string>>> mTargets;
+    ::std::string                                             mId;
+    ::std::vector<::Core::SimpleWeightedEntry<::std::string>> mTargets;
     // NOLINTEND
 
 public:
@@ -30,6 +30,28 @@ public:
 
     virtual void forAllTargets(::std::function<void(::std::string const&, ::std::string const&)> const& fn) const
         /*override*/;
+
+    virtual ~RandomPoolAliasBinding() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RandomPoolAliasBinding(::std::string&&, ::std::vector<::Core::SimpleWeightedEntry<::std::string>>&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RandomPoolAliasBinding();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -39,8 +61,6 @@ public:
     $appendResolvedAliases(::IRandom& random, ::PoolAliasBinding::PoolAliasLookup& inOutResolvedAliases) const;
 
     MCNAPI void $forAllTargets(::std::function<void(::std::string const&, ::std::string const&)> const& fn) const;
-
-
     // NOLINTEND
 
 public:

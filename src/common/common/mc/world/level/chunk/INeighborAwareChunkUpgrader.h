@@ -17,7 +17,13 @@ class INeighborAwareChunkUpgrader {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~INeighborAwareChunkUpgrader() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~INeighborAwareChunkUpgrader();
+#endif
 
     virtual ::NeighborAwareBlockUpdateType
     getUpdateType(::Block const& block, ::NeighborAwareBlockUpgradeVersionType neighborAwareUpgradeVersion) const = 0;
@@ -28,5 +34,13 @@ public:
         ::Block const&                 block,
         ::BlockPos const&              blockPos
     ) const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

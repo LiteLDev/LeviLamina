@@ -17,28 +17,26 @@ struct ActorUniqueID;
 class Trade2ContainerManagerModel : public ::LevelContainerManagerModel {
 public:
     // Trade2ContainerManagerModel inner types define
+#if !defined(LL_PLAT_A)
     enum class Slot : int {
-        Item1 = 0,
-        Item2 = 1,
-        Sell  = 2,
-        Count = 3,
+        ITEM_1 = 0,
+        ITEM_2 = 1,
+        SELL   = 2,
+        _count = 3,
     };
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mSelectedTrade;
-    ::ll::TypedStorage<4, 4, int> mTraderVariant;
+    int mSelectedTrade;
+    int mTraderVariant;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Trade2ContainerManagerModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Trade2ContainerManagerModel() /*override*/ = default;
+    virtual ~Trade2ContainerManagerModel() /*override*/;
 
     virtual ::std::vector<::ItemStack> getItemCopies() const /*override*/;
 
@@ -58,14 +56,14 @@ public:
     // NOLINTBEGIN
     MCNAPI Trade2ContainerManagerModel(::ContainerID containerId, ::Player& player, ::ActorUniqueID const& uniqueId);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI int getCurrentTradeExp() const;
 
     MCNAPI ::std::string getDisplayName();
 
     MCNAPI ::std::string getDisplayNameTag() const;
 
-    MCAPI int getEntityTradeTier() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getEntityTradeTier() const;
 
     MCNAPI ::std::vector<int> getNumberOfTradesByTier() const;
 
@@ -73,16 +71,28 @@ public:
 
     MCNAPI int getTradeExpToNextRequirement(uint currentExp) const;
 
-    MCAPI int getTradeIndex(int tier, int index) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getTradeIndex(int tier, int index) const;
 
     MCNAPI bool hasAvailableTradeWithSecondItem() const;
 #endif
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Trade2ContainerManagerModel();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ContainerID containerId, ::Player& player, ::ActorUniqueID const& uniqueId);
+    MCNAPI void* $constructor(::ContainerID containerId, ::Player& player, ::ActorUniqueID const& uniqueId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -99,13 +109,11 @@ public:
     MCNAPI void $broadcastChanges();
 
     MCNAPI ::ContainerScreenContext $_postInit();
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

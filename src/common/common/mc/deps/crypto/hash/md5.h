@@ -11,20 +11,20 @@ class md5 : public ::Crypto::Hash::IHash {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>       _lo;
-    ::ll::TypedStorage<4, 4, uint>       _hi;
-    ::ll::TypedStorage<4, 4, uint>       _a;
-    ::ll::TypedStorage<4, 4, uint>       _b;
-    ::ll::TypedStorage<4, 4, uint>       _c;
-    ::ll::TypedStorage<4, 4, uint>       _d;
-    ::ll::TypedStorage<1, 64, uchar[64]> _buffer;
-    ::ll::TypedStorage<4, 64, uint[16]>  _block;
+    uint  _lo;
+    uint  _hi;
+    uint  _a;
+    uint  _b;
+    uint  _c;
+    uint  _d;
+    uchar _buffer[64];
+    uint  _block[16];
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~md5() /*override*/ = default;
+    virtual ~md5() /*override*/;
 
     virtual void reset() /*override*/;
 
@@ -38,7 +38,35 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI md5();
+#endif
+
     MCNAPI void const* _body(void const* data, uint size);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    md5() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -51,8 +79,6 @@ public:
     MCNAPI void $final(uchar* result);
 
     MCNAPI uint64 $resultSize() const;
-
-
     // NOLINTEND
 
 public:

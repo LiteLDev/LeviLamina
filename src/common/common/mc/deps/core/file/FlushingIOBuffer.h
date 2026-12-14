@@ -4,7 +4,7 @@
 
 namespace Bedrock {
 
-template <int T0>
+template <uint64 T0>
 class FlushingIOBuffer {};
 
 } // namespace Bedrock

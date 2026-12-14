@@ -19,18 +19,18 @@ class ButtonComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mDefaultStateControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mHoverStateControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mPressedStateControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mLockedStateControl;
-    ::ll::TypedStorage<1, 1, bool>                          mPressed;
-    ::ll::TypedStorage<1, 1, bool>                          mConsumeEvents;
+    ::std::weak_ptr<::UIControl> mDefaultStateControl;
+    ::std::weak_ptr<::UIControl> mHoverStateControl;
+    ::std::weak_ptr<::UIControl> mPressedStateControl;
+    ::std::weak_ptr<::UIControl> mLockedStateControl;
+    bool                         mPressed;
+    bool                         mConsumeEvents;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ButtonComponent() /*override*/ = default;
+    virtual ~ButtonComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -55,7 +55,59 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ButtonComponent(::UIControl& owner);
+#endif
+
     MCNAPI void _updateControlVisibility();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::weak_ptr<::UIControl> getDefaultStateControl() const;
+
+    MCNAPI ::std::weak_ptr<::UIControl> getHoverStateControl() const;
+
+    MCNAPI ::std::weak_ptr<::UIControl> getLockedStateControl() const;
+
+    MCNAPI ::std::weak_ptr<::UIControl> getPressedStateControl() const;
+
+    MCNAPI void setConsumeEvents(bool consumeEvents);
+
+    MCNAPI void setDefaultStateControl(::std::weak_ptr<::UIControl> control);
+
+    MCNAPI void setHoverStateControl(::std::weak_ptr<::UIControl> control);
+
+    MCNAPI void setLockedStateControl(::std::weak_ptr<::UIControl> control);
+
+    MCNAPI void setPressedStateControl(::std::weak_ptr<::UIControl> control);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit ButtonComponent(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ButtonComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

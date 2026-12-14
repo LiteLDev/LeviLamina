@@ -16,6 +16,12 @@ namespace Scripting {
 
 class CommonModuleFactory : public ::Scripting::GenericModuleBindingFactory {
 public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CommonModuleFactory() /*override*/ = default;
+    // NOLINTEND
+
+public:
     // member functions
     // NOLINTBEGIN
     MCNAPI CommonModuleFactory();
@@ -32,7 +38,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static char const*& ModuleName();
+#endif
 
     MCNAPI static ::mce::UUID const& ModuleUUID();
     // NOLINTEND
@@ -40,7 +48,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:

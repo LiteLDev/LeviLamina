@@ -16,12 +16,12 @@ class ShooterComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                   mThrowPower;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ShooterProjectileData>> mShooterProjectileData;
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier>           mDefaultActorDef;
-    ::ll::TypedStorage<4, 4, int>                                     mDefaultAuxValue;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>  mSoundEvent;
-    ::ll::TypedStorage<1, 1, bool>                                    mMagicAttacks;
+    float                                  mThrowPower;
+    ::std::vector<::ShooterProjectileData> mShooterProjectileData;
+    ::ActorDefinitionIdentifier            mDefaultActorDef;
+    int                                    mDefaultAuxValue;
+    ::SharedTypes::Legacy::LevelSoundEvent mSoundEvent;
+    bool                                   mMagicAttacks;
     // NOLINTEND
 
 public:
@@ -29,6 +29,34 @@ public:
     // NOLINTBEGIN
     MCNAPI void _shootProjectile(::Actor& owner, ::ActorDefinitionIdentifier const& actorDef, int auxVal);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasMagicAttacks() const;
+#endif
+
     MCNAPI void onShoot(::Actor& owner);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ShooterComponent();
+
+    MCNAPI ::ShooterComponent& operator=(::ShooterComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ShooterComponent& operator=(ShooterComponent const&);
+    ShooterComponent();
+    ShooterComponent(ShooterComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

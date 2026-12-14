@@ -12,30 +12,27 @@ struct SpawnActorParameters {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                    mSpawnTimeMin;
-    ::ll::TypedStorage<4, 4, int>                                    mSpawnTimeMax;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mSpawnSound;
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor>                      mItemDescriptor;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mEntityDefinition;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mSpawnMethod;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>             mOnItemSpawnEvent;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                    mFilters;
-    ::ll::TypedStorage<1, 1, bool>                                   mSingleUse;
-    ::ll::TypedStorage<1, 1, bool>                                   mShouldLeash;
-    ::ll::TypedStorage<4, 4, int>                                    mNumToSpawn;
+    int                                    mSpawnTimeMin;
+    int                                    mSpawnTimeMax;
+    ::SharedTypes::Legacy::LevelSoundEvent mSpawnSound;
+    ::ItemDescriptor                       mItemDescriptor;
+    ::std::string                          mEntityDefinition;
+    ::std::string                          mSpawnMethod;
+    ::ActorDefinitionTrigger               mOnItemSpawnEvent;
+    ::ActorFilterGroup                     mFilters;
+    bool                                   mSingleUse;
+    bool                                   mShouldLeash;
+    int                                    mNumToSpawn;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SpawnActorParameters& operator=(SpawnActorParameters const&);
-    SpawnActorParameters();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI SpawnActorParameters(::SpawnActorParameters const&);
+
     MCNAPI SpawnActorParameters(::SpawnActorParameters&&);
 
-    MCNAPI SpawnActorParameters(::SpawnActorParameters const&);
+    MCNAPI ~SpawnActorParameters();
 
     MCNAPI void setItem(::ItemDescriptor const& itemDescriptor);
 
@@ -49,20 +46,34 @@ public:
 
     MCNAPI void setSpawnTimeMin(int const& value);
 
-    MCNAPI ~SpawnActorParameters();
+#if defined(LL_PLAT_A)
+    MCNAPI bool spawnsItemStack() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SpawnActorParameters() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SpawnActorParameters& operator=(SpawnActorParameters const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SpawnActorParameters&&);
+    MCNAPI void* $constructor(::SpawnActorParameters const&);
 
-    MCNAPI void* $ctor(::SpawnActorParameters const&);
+    MCNAPI void* $constructor(::SpawnActorParameters&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

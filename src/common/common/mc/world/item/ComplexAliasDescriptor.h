@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
-#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/item/ItemDescriptor.h"
 
 // auto generated forward declare list
@@ -12,19 +11,16 @@
 class BinaryStream;
 class CompoundTag;
 class Item;
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 struct ComplexAliasDescriptor : public ::ItemDescriptor::BaseDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>              mFullName;
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor::ItemEntry> mDefaultItem;
+    ::HashedString              mFullName;
+    ::ItemDescriptor::ItemEntry mDefaultItem;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ComplexAliasDescriptor();
 
 public:
     // virtual functions
@@ -50,6 +46,8 @@ public:
     virtual ::ItemDescriptor::InternalType getType() const /*override*/;
 
     virtual uint64 getHash() const /*override*/;
+
+    virtual ~ComplexAliasDescriptor() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -59,9 +57,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ComplexAliasDescriptor();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& fullName);
+    MCNAPI void* $constructor(::std::string const& fullName);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -88,7 +100,13 @@ public:
     MCNAPI ::ItemDescriptor::InternalType $getType() const;
 
     MCNAPI uint64 $getHash() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

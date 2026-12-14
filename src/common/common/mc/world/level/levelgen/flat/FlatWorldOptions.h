@@ -17,22 +17,46 @@ class FlatWorldOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                          mEncodingVersion;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockLayer>> mBlockLayers;
-    ::ll::TypedStorage<2, 2, ::BiomeIdType>                mBiomeId;
-    ::ll::TypedStorage<8, 16, ::Json::Value>               mStructureOptions;
-    ::ll::TypedStorage<1, 1, ::WorldVersion>               mWorldVersion;
+    int                         mEncodingVersion;
+    ::std::vector<::BlockLayer> mBlockLayers;
+    ::BiomeIdType               mBiomeId;
+    ::Json::Value               mStructureOptions;
+    ::WorldVersion              mWorldVersion;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI bool _load(::Json::Value const& root, ::LevelData const& levelData);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~FlatWorldOptions();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FlatWorldOptions(::Json::Value const&, ::LevelData const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FlatWorldOptions();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Json::Value getLayers(::LevelData const& levelData);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -4,11 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/GameplayModelBase.h"
+#include "mc/client/gui/oreui/binding/gameplay_models/IGameplayModel.h"
+#include "mc/client/gui/oreui/input/GamepadButton.h"
+#include "mc/client/gui/oreui/input/InputLegendEntry.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace OreUI { class FocusShortcutRegistry; }
-namespace OreUI { struct InputLegendEntry; }
 // clang-format on
 
 namespace OreUI {
@@ -17,22 +19,30 @@ class InputLegendGameplayModel : public ::OreUI::Experimental::GameplayModelBase
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::InputLegendEntry>> mEntries;
-    ::ll::TypedStorage<1, 1, bool>                                      mHasEntries;
-    ::ll::TypedStorage<8, 8, ::OreUI::FocusShortcutRegistry&>           mShortcuts;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::InputLegendEntry>> mScratch;
+    ::std::vector<::OreUI::InputLegendEntry> mEntries;
+    bool                                     mHasEntries;
+    ::OreUI::FocusShortcutRegistry&          mShortcuts;
+    ::std::vector<::OreUI::InputLegendEntry> mScratch;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InputLegendGameplayModel& operator=(InputLegendGameplayModel const&);
-    InputLegendGameplayModel(InputLegendGameplayModel const&);
-    InputLegendGameplayModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit InputLegendGameplayModel(::OreUI::FocusShortcutRegistry&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InputLegendGameplayModel& operator=(InputLegendGameplayModel const&);
+    InputLegendGameplayModel();
+    InputLegendGameplayModel(InputLegendGameplayModel const&);
     // NOLINTEND
 };
 

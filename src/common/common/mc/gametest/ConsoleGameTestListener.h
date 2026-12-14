@@ -19,6 +19,8 @@ public:
     virtual void onTestPassed(::gametest::BaseGameTestInstance& test) /*override*/;
 
     virtual void onTestFailed(::gametest::BaseGameTestInstance& test) /*override*/;
+
+    virtual ~ConsoleGameTestListener() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -29,7 +31,13 @@ public:
     MCNAPI void $onTestPassed(::gametest::BaseGameTestInstance& test);
 
     MCNAPI void $onTestFailed(::gametest::BaseGameTestInstance& test);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -25,6 +25,32 @@ public:
     virtual ::StructurePoolBlockPredicateType getType() const /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~StructurePoolBlockPredicateAlwaysTrue() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI StructurePoolBlockPredicateAlwaysTrue();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StructurePoolBlockPredicateAlwaysTrue() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
@@ -37,8 +63,6 @@ public:
     MCNAPI ::StructurePoolBlockPredicateType $getType() const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

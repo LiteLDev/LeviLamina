@@ -9,7 +9,7 @@ struct ConnectGamepadScreenControllerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::GameControllerErrorType()>> mHandleGetControllerError;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                      mCloseModalDialog;
+    ::std::function<::GameControllerErrorType()> mHandleGetControllerError;
+    ::std::function<void()>                      mCloseModalDialog;
     // NOLINTEND
 };

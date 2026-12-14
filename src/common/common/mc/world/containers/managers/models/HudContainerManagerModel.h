@@ -26,23 +26,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>> mLastSlots;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::
-            Publisher<void(::std::vector<::std::string> const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mOnDynamicContainerRemovalPublisher;
+    ::std::vector<::ItemStack>                      mLastSlots;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnDynamicContainerRemovalPublisher;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HudContainerManagerModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HudContainerManagerModel() /*override*/ = default;
+    virtual ~HudContainerManagerModel() /*override*/;
 
     virtual ::std::vector<::ItemStack> getItemCopies() const /*override*/;
 
@@ -60,9 +51,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI HudContainerManagerModel(::ContainerID containerId, ::Player& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) HudContainerManagerModel(::ContainerID containerId, ::Player& player);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void cleanUpDynamicContainers();
 
     MCNAPI void refreshHotbar();
@@ -70,9 +61,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HudContainerManagerModel();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::ContainerID containerId, ::Player& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ContainerID containerId, ::Player& player);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -89,8 +92,6 @@ public:
     MCNAPI void $broadcastChanges();
 
     MCNAPI ::ContainerScreenContext $_postInit();
-
-
     // NOLINTEND
 
 public:

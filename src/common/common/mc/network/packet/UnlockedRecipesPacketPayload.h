@@ -16,7 +16,31 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::UnlockedRecipesPacketPayload::PacketType> mPacketType;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>              mUnlockedRecipes;
+    ::UnlockedRecipesPacketPayload::PacketType mPacketType;
+    ::std::vector<::std::string>               mUnlockedRecipes;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~UnlockedRecipesPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UnlockedRecipesPacketPayload() = default;
+
+    UnlockedRecipesPacketPayload(::std::vector<::std::string>, ::UnlockedRecipesPacketPayload::PacketType);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

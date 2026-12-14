@@ -20,7 +20,7 @@ class LayoutRule {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::LayoutRuleTerm>> mTerms;
+    ::std::vector<::LayoutRuleTerm> mTerms;
     // NOLINTEND
 
 public:
@@ -57,5 +57,13 @@ public:
         ::LayoutVariableType  dimensionType,
         ::ui::OrientationType rescalingType
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LayoutRule() = default;
+
+    ~LayoutRule() = default;
     // NOLINTEND
 };

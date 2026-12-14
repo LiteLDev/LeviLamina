@@ -26,6 +26,20 @@ public:
     virtual ::ItemStack& use(::ItemStack& instance, ::Player& player, ::HandSlot handSlot) const /*override*/;
 
     virtual float getViewDamping() const /*override*/;
+
+    virtual ~SpyglassItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SpyglassItem(::std::string const& nameId, short id);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SpyglassItem();
     // NOLINTEND
 
 public:
@@ -38,8 +52,6 @@ public:
     MCNAPI ::ItemStack& $use(::ItemStack& instance, ::Player& player, ::HandSlot handSlot) const;
 
     MCNAPI float $getViewDamping() const;
-
-
     // NOLINTEND
 
 public:

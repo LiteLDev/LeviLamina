@@ -17,32 +17,61 @@ class BlockBreakSensorComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                               mSensorRadius;
-    ::ll::TypedStorage<4, 12, ::Vec3>                             mSensorPos;
-    ::ll::TypedStorage<8, 32, ::BlockEventDispatcherToken>        mListener;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockListEventMap>> mBlockSets;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorFilterGroup>>  mSourceFilters;
+    float                              mSensorRadius;
+    ::Vec3                             mSensorPos;
+    ::BlockEventDispatcherToken        mListener;
+    ::std::vector<::BlockListEventMap> mBlockSets;
+    ::std::vector<::ActorFilterGroup>  mSourceFilters;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockBreakSensorComponent& operator=(BlockBreakSensorComponent const&);
-    BlockBreakSensorComponent(BlockBreakSensorComponent const&);
-    BlockBreakSensorComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void initialize(::Actor& actor);
-
-    MCNAPI ::BlockBreakSensorComponent& operator=(::BlockBreakSensorComponent&&);
+#if defined(LL_PLAT_A)
+    MCNAPI BlockBreakSensorComponent();
+#endif
 
     MCNAPI ~BlockBreakSensorComponent();
+
+    MCNAPI void initialize(::Actor& actor);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::BlockBreakSensorComponent& operator=(::BlockBreakSensorComponent&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updateSensorPos(::Vec3 const& newPos);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockBreakSensorComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockBreakSensorComponent& operator=(BlockBreakSensorComponent const&);
+    BlockBreakSensorComponent(BlockBreakSensorComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

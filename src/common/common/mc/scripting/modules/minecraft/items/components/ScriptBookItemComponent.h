@@ -3,16 +3,19 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/scripting/modules/minecraft/items/components/ScriptItemComponent.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptItemStack; }
 namespace ScriptModuleMinecraft { struct ScriptBookError; }
 namespace ScriptModuleMinecraft { struct ScriptBookPageContentError; }
 namespace ScriptModuleMinecraft { struct ScriptInvalidItemStackError; }
 namespace ScriptModuleMinecraft { struct ScriptRawMessageInterface; }
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -28,7 +31,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptBookItemComponent() /*override*/ = default;
+    virtual ~ScriptBookItemComponent() /*override*/;
     // NOLINTEND
 
 public:
@@ -68,9 +71,38 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBookItemComponent(
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>,
+        ::Scripting::WeakLifetimeScope const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBookItemComponent();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

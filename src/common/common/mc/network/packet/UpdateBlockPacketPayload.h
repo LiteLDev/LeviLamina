@@ -5,13 +5,49 @@
 // auto generated inclusion list
 #include "mc/world/level/BlockPos.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class Block;
+class ILevel;
+#endif
+// clang-format on
+
 struct UpdateBlockPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mPos;
-    ::ll::TypedStorage<4, 4, uint>        mLayer;
-    ::ll::TypedStorage<1, 1, uchar>       mUpdateFlags;
-    ::ll::TypedStorage<4, 4, uint>        mRuntimeId;
+    ::BlockPos mPos;
+    uint       mLayer;
+    uchar      mUpdateFlags;
+    uint       mRuntimeId;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI UpdateBlockPacketPayload(::BlockPos const& pos, uint layer, uint const runtimeId, uchar updateFlags);
+
+    MCNAPI ::Block const& getBlock(::ILevel const& level) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UpdateBlockPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    UpdateBlockPacketPayload(::BlockPos const& pos, uint layer, uint const runtimeId, uchar updateFlags);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPos const& pos, uint layer, uint const runtimeId, uchar updateFlags);
+#endif
     // NOLINTEND
 };

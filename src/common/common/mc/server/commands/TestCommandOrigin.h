@@ -17,6 +17,7 @@ class BlockPos;
 class CompoundTag;
 class Dimension;
 class Level;
+class Player;
 class Vec2;
 class Vec3;
 struct CommandOriginData;
@@ -26,10 +27,10 @@ class TestCommandOrigin : public ::CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>       mPlayerId;
-    ::ll::TypedStorage<8, 8, ::Level*>              mLevel;
-    ::ll::TypedStorage<8, 176, ::NetworkIdentifier> mSourceId;
-    ::ll::TypedStorage<1, 1, ::SubClientId>         mSourceSubId;
+    ::ActorUniqueID     mPlayerId;
+    ::Level*            mLevel;
+    ::NetworkIdentifier mSourceId;
+    ::SubClientId       mSourceSubId;
     // NOLINTEND
 
 public:
@@ -72,5 +73,19 @@ public:
     virtual ::CompoundTag serialize() const /*override*/;
 
     virtual bool isValid() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit TestCommandOrigin(::Player&);
+
+    TestCommandOrigin(::ActorUniqueID, ::Level*, ::NetworkIdentifier, ::SubClientId);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TestCommandOrigin();
     // NOLINTEND
 };

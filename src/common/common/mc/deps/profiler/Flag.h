@@ -3,9 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace Bedrock::Profiler::details::AnnotationFlags::Flag {
-// inner types
+
 enum : uchar {
-    // bitfield representation
     None       = 0,
     RetailLite = 1 << 0,
     RetailPlus = 1 << 1,
@@ -17,4 +16,4 @@ enum : uchar {
     Baseline   = 1 << 7,
 };
 
-} // namespace Bedrock::Profiler::details::AnnotationFlags::Flag
+}

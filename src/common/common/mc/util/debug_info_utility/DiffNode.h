@@ -8,17 +8,20 @@ struct DiffNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk757f89;
-    ::ll::UntypedStorage<8, 32> mUnk3176bd;
-    ::ll::UntypedStorage<8, 24> mUnk10615d;
-    ::ll::UntypedStorage<8, 8>  mUnk76a3fb;
+    ::ll::UntypedStorage<4, 4>                     mUnk45f722;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk71d3c6;
+    ::ll::UntypedStorage<8, 24>                    mUnk8fb733;
+    ::ll::UntypedStorage<8, 8>                     mUnk6a82bc;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     DiffNode& operator=(DiffNode const&);
-    DiffNode(DiffNode const&);
     DiffNode();
+#endif
+    // NOLINTEND
 };
 
 } // namespace DebugInfoUtility

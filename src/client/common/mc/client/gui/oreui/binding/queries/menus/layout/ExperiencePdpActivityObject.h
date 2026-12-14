@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/ImageObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/LocalizedStringObject.h"
@@ -19,17 +18,18 @@ class ExperiencePdpActivityObject : public ::OreUI::PropertyObject<::OreUI::Expe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 440, ::OreUI::LocalizedStringObject> mTitle;
-    ::ll::TypedStorage<8, 440, ::OreUI::LocalizedStringObject> mSubtitle;
-    ::ll::TypedStorage<8, 440, ::OreUI::LocalizedStringObject> mDescription;
-    ::ll::TypedStorage<8, 440, ::OreUI::ImageObject>           mImage;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-        mWorldId;
+    ::OreUI::LocalizedStringObject                   mTitle;
+    ::OreUI::LocalizedStringObject                   mSubtitle;
+    ::OreUI::LocalizedStringObject                   mDescription;
+    ::OreUI::ImageObject                             mImage;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mWorldId;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ExperiencePdpActivityObject();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ExperiencePdpActivityObject() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -41,9 +41,32 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExperiencePdpActivityObject();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, ::Bedrock::Services::layout::model::ExperiencePdpActivity const& src);
+    MCNAPI void*
+    $constructor(::std::string const& name, ::Bedrock::Services::layout::model::ExperiencePdpActivity const& src);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

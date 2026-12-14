@@ -9,6 +9,7 @@ struct EntitySystemTickingMode;
 // clang-format on
 
 namespace ResetVelocityOnCollisionSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerSystems(::EntitySystems& systems, ::EntitySystemTickingMode const& tickingMode);

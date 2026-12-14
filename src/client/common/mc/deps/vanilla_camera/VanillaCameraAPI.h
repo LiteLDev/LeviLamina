@@ -11,22 +11,18 @@
 // clang-format off
 class EntityContext;
 class IClientInstance;
+#if defined(LL_PLAT_C)
 class Mob;
+#endif
 // clang-format on
 
 class VanillaCameraAPI : public ::IVanillaCameraAPI {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>           mClientInstance;
-    ::ll::TypedStorage<4, 8, ::std::optional<float> const> mLegacySneakOffset;
+    ::IClientInstance&           mClientInstance;
+    ::std::optional<float> const mLegacySneakOffset;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VanillaCameraAPI& operator=(VanillaCameraAPI const&);
-    VanillaCameraAPI(VanillaCameraAPI const&);
-    VanillaCameraAPI();
 
 public:
     // virtual functions
@@ -48,12 +44,44 @@ public:
     virtual ::SharedTypes::v1_21_100::PlayerViewMode getPlayerViewPerspectiveOption() const /*override*/;
 
     virtual ::std::optional<bool> isPlayerSleeping() const /*override*/;
+
+    virtual ~VanillaCameraAPI() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit VanillaCameraAPI(::IClientInstance& client);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::Mob* _getMob(::WeakRef<::EntityContext> const actorRef) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit VanillaCameraAPI(::IClientInstance& client);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VanillaCameraAPI& operator=(VanillaCameraAPI const&);
+    VanillaCameraAPI();
+    VanillaCameraAPI(VanillaCameraAPI const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IClientInstance& client);
+#endif
     // NOLINTEND
 
 public:
@@ -71,7 +99,7 @@ public:
     MCNAPI ::IVanillaCameraAPI::VehicleSeatCameraOptions
     $getVehicleSeatCameraOptions(::WeakRef<::EntityContext> const actorId) const;
 
-    MCAPI ::std::optional<::IVanillaCameraAPI::PortalData> $tryGetPortalData() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::optional<::IVanillaCameraAPI::PortalData> $tryGetPortalData() const;
 
     MCNAPI ::SharedTypes::v1_21_100::PlayerViewMode $getPlayerViewPerspectiveOption() const;
 

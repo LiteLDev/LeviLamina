@@ -14,7 +14,17 @@ struct ScriptType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Poi::Type const*> mType;
+    ::Poi::Type const* mType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI uchar tickets() const;
+
+    MCNAPI uchar usableRange() const;
+#endif
     // NOLINTEND
 
 public:

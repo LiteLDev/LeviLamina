@@ -23,26 +23,22 @@ class RealmsStoriesPostsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Re
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::RealmsStories::FacetStoryData>>      mStories;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::FetchStatus>                              mStoryFeedPrevStatus;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::FetchStatus>                              mEventsPrevStatus;
-    ::ll::TypedStorage<4, 4, ::Realms::Stories::PostStatus>                               mPostStoryPrevStatus;
-    ::ll::TypedStorage<4, 4, int const>                                                   STORIES_PER_PAGE;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::Stories::FacetStateManager>>    mStoriesFacetStateManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::DateManager const>>         mDateManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>>          mProfanityContext;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<1, 1, bool>                                                        mDirty;
+    ::std::vector<::OreUI::RealmsStories::FacetStoryData>      mStories;
+    ::Realms::Stories::FetchStatus                             mStoryFeedPrevStatus;
+    ::Realms::Stories::FetchStatus                             mEventsPrevStatus;
+    ::Realms::Stories::PostStatus                              mPostStoryPrevStatus;
+    int const                                                  STORIES_PER_PAGE;
+    ::std::shared_ptr<::Realms::Stories::FacetStateManager>    mStoriesFacetStateManager;
+    ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         mDateManager;
+    ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>          mProfanityContext;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    bool                                                       mDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsStoriesPostsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsStoriesPostsFacet() /*override*/ = default;
+    virtual ~RealmsStoriesPostsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -75,15 +71,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsStoriesPostsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[30]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::Realms::Stories::FacetStateManager>    provider,
         ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager,
         ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>          profanityContext,
@@ -92,9 +100,23 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

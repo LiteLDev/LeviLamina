@@ -20,6 +20,8 @@ public:
 
     virtual ::std::unique_ptr<::OceanMonumentPiece>
     create(int& orientation, ::std::shared_ptr<::RoomDefinition> definition, ::Random& random) /*override*/;
+
+    virtual ~FitDoubleYZRoom() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -29,7 +31,13 @@ public:
 
     MCNAPI ::std::unique_ptr<::OceanMonumentPiece>
     $create(int& orientation, ::std::shared_ptr<::RoomDefinition> definition, ::Random& random);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

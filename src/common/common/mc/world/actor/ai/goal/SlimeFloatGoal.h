@@ -8,22 +8,17 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class SlimeFloatGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&> mMob;
-    ::ll::TypedStorage<4, 4, float>  mJumpChancePercentage;
-    ::ll::TypedStorage<4, 4, float>  mSpeedMultiplier;
+    ::Mob& mMob;
+    float  mJumpChancePercentage;
+    float  mSpeedMultiplier;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SlimeFloatGoal& operator=(SlimeFloatGoal const&);
-    SlimeFloatGoal(SlimeFloatGoal const&);
-    SlimeFloatGoal();
 
 public:
     // virtual functions
@@ -33,6 +28,42 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~SlimeFloatGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SlimeFloatGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SlimeFloatGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    SlimeFloatGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SlimeFloatGoal& operator=(SlimeFloatGoal const&);
+    SlimeFloatGoal();
+    SlimeFloatGoal(SlimeFloatGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -43,8 +74,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

@@ -15,10 +15,18 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SystemRendererSettings() = default;
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     SystemRendererSettings& operator=(SystemRendererSettings const&);
-    SystemRendererSettings(SystemRendererSettings const&);
-    SystemRendererSettings();
+#endif
+    // NOLINTEND
 };
 
 } // namespace cohtml

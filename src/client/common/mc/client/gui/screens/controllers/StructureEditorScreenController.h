@@ -17,57 +17,53 @@ class ClientInstanceScreenModel;
 class MinecraftglTFExporter;
 class Player;
 class StructureTemplate;
+namespace Json { class Value; }
 struct ActorUniqueID;
 struct TextEditScreenEventData;
-namespace Json { class Value; }
 // clang-format on
 
 class StructureEditorScreenController : public ::BlockScreenController {
 public:
     // StructureEditorScreenController inner types define
     enum class FilePickerType : uchar {
-        Export = 0,
-        Import = 1,
+        EXPORT = 0,
+        IMPORT = 1,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                           mBlockPos;
-    ::ll::TypedStorage<1, 1, bool>                                        mAnimationModeDropdownActive;
-    ::ll::TypedStorage<1, 1, bool>                                        mRedstoneDropdownActive;
-    ::ll::TypedStorage<1, 1, bool>                                        mModeDropDownActive;
-    ::ll::TypedStorage<1, 1, bool>                                        mTextBoxEditing;
-    ::ll::TypedStorage<1, 1, bool>                                        mExportCompleted;
-    ::ll::TypedStorage<1, 1, bool>                                        mExportSucceeded;
-    ::ll::TypedStorage<1, 1, bool>                                        mRenderedStructure;
-    ::ll::TypedStorage<1, 1, bool>                                        mIsExporting;
-    ::ll::TypedStorage<1, 1, bool>                                        mIsImporting;
-    ::ll::TypedStorage<1, 1, bool>                                        mNeedsBindsUpdate;
-    ::ll::TypedStorage<1, 1, bool>                                        mMirrorX;
-    ::ll::TypedStorage<1, 1, bool>                                        mMirrorZ;
-    ::ll::TypedStorage<1, 1, bool>                                        mStructureExists;
-    ::ll::TypedStorage<1, 1, bool>                                        mHasOpened;
-    ::ll::TypedStorage<1, 1, bool>                                        mTrigger3dExport;
-    ::ll::TypedStorage<1, 1, bool const>                                  m3DExportSupport;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MinecraftglTFExporter>> mglTFExporter;
-    ::ll::TypedStorage<8, 216, ::StructureEditorData>                     mStructureEditorData;
-    ::ll::TypedStorage<8, 8, ::StructureTemplate*>                        mImportingStructureTemplate;
-    ::ll::TypedStorage<4, 16, ::StructureTelemetryClientData>             mTelemetryClientData;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mAnimationTimeString;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mSeedString;
-    ::ll::TypedStorage<1, 1, bool>                                        mShouldUseFilteredMessage;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mProfanityToggleSubscription;
+    ::BlockPos const                           mBlockPos;
+    bool                                       mAnimationModeDropdownActive;
+    bool                                       mRedstoneDropdownActive;
+    bool                                       mModeDropDownActive;
+    bool                                       mTextBoxEditing;
+    bool                                       mExportCompleted;
+    bool                                       mExportSucceeded;
+    bool                                       mRenderedStructure;
+    bool                                       mIsExporting;
+    bool                                       mIsImporting;
+    bool                                       mNeedsBindsUpdate;
+    bool                                       mMirrorX;
+    bool                                       mMirrorZ;
+    bool                                       mStructureExists;
+    bool                                       mHasOpened;
+    bool                                       mTrigger3dExport;
+    bool const                                 m3DExportSupport;
+    ::std::shared_ptr<::MinecraftglTFExporter> mglTFExporter;
+    ::StructureEditorData                      mStructureEditorData;
+    ::StructureTemplate*                       mImportingStructureTemplate;
+    ::StructureTelemetryClientData             mTelemetryClientData;
+    ::std::string                              mAnimationTimeString;
+    ::std::string                              mSeedString;
+    bool                                       mShouldUseFilteredMessage;
+    ::Bedrock::PubSub::Subscription            mProfanityToggleSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StructureEditorScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StructureEditorScreenController() /*override*/ = default;
+    virtual ~StructureEditorScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -85,12 +81,23 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI StructureEditorScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI StructureEditorScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId
+    );
+#endif
 
     MCNAPI void _filePicker(::StructureEditorScreenController::FilePickerType op);
 
@@ -99,25 +106,56 @@ public:
     MCNAPI void _initiateFileGeneration();
 
     MCNAPI void _setSeedFromString();
+
+#if defined(LL_PLAT_A)
+    MCNAPI float _getTextEditValueAsFloat(::TextEditScreenEventData& textEditEvent) const;
+
+    MCNAPI int _getTextEditValueAsInt(::TextEditScreenEventData& textEditEvent) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructureEditorScreenController();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static float _getTextEditValueAsFloat(::TextEditScreenEventData& textEditEvent);
 
     MCNAPI static int _getTextEditValueAsInt(::TextEditScreenEventData& textEditEvent);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -134,5 +172,15 @@ public:
     MCNAPI ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
 
     MCNAPI ::std::string $_getButtonADescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

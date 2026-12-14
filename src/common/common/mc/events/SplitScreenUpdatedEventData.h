@@ -13,10 +13,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                           mIsSplitScreenActive;
-    ::ll::TypedStorage<4, 4, int>                                            mClientInstanceCount;
-    ::ll::TypedStorage<4, 4, int>                                            mClientSubId;
-    ::ll::TypedStorage<4, 4, uint>                                           mUserId;
-    ::ll::TypedStorage<4, 4, ::SplitScreenUpdatedEventData::SplitScreenMode> mSplitscreenDirection;
+    bool                                           mIsSplitScreenActive;
+    int                                            mClientInstanceCount;
+    int                                            mClientSubId;
+    uint                                           mUserId;
+    ::SplitScreenUpdatedEventData::SplitScreenMode mSplitscreenDirection;
     // NOLINTEND
 };

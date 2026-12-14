@@ -13,6 +13,7 @@ class Vec3;
 // clang-format on
 
 namespace TeleportCommandHelpers {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::TeleportAnalysis

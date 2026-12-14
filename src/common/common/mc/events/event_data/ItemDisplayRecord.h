@@ -8,17 +8,42 @@ struct ItemDisplayRecord {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkf0a695;
-    ::ll::UntypedStorage<8, 32> mUnk7b47b2;
-    ::ll::UntypedStorage<1, 1>  mUnkda2605;
-    ::ll::UntypedStorage<1, 1>  mUnkb36690;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk9708ae;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkbd3747;
+    ::ll::UntypedStorage<1, 1>                     mUnkda2605;
+    ::ll::UntypedStorage<1, 1>                     mUnkb36690;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ItemDisplayRecord();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ItemDisplayRecord& operator=(ItemDisplayRecord const&);
-    ItemDisplayRecord(ItemDisplayRecord const&);
     ItemDisplayRecord();
+#endif
+
+#if defined(LL_PLAT_A)
+    ItemDisplayRecord& operator=(ItemDisplayRecord const&);
+    ItemDisplayRecord();
+    ItemDisplayRecord(ItemDisplayRecord const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Social::Events

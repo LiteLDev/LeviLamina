@@ -9,12 +9,12 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::PubSub { class Subscription; }
+namespace World { struct PendingPackAction; }
 struct ContentSource;
 struct PackContentItem;
 struct PackSettingsInfo;
 struct WorldContentItemCollectionsModel;
-namespace Bedrock::PubSub { class Subscription; }
-namespace World { struct PendingPackAction; }
 // clang-format on
 
 namespace World {

@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntitySystems;
@@ -14,9 +11,11 @@ struct AABBShapeComponent;
 struct MovementAbilitiesComponent;
 struct MovementEffectsComponent;
 struct StateVectorComponent;
+template <typename T0> class Optional;
 // clang-format on
 
 namespace GeyserBoostSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerSystems(::EntitySystems& systems);

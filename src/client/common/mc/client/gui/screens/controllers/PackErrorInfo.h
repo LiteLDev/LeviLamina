@@ -6,8 +6,24 @@ struct PackErrorInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> type;
-    ::ll::TypedStorage<8, 32, ::std::string> file;
-    ::ll::TypedStorage<8, 32, ::std::string> text;
+    ::std::string type;
+    ::std::string file;
+    ::std::string text;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PackErrorInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -16,13 +16,49 @@ struct NetworkID {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID> mValue;
+    ::mce::UUID mValue;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::Json::Value toJson() const;
+#if defined(LL_PLAT_A)
+    MCNAPI explicit NetworkID(::mce::UUID const& value);
+
+    MCNAPI explicit NetworkID(::std::string const& str);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value toJson() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string toString() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit NetworkID(::mce::UUID const& value);
+
+    explicit NetworkID(::std::string const& str);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkID();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::mce::UUID const& value);
+
+    MCNAPI void* $constructor(::std::string const& str);
+#endif
     // NOLINTEND
 };
 

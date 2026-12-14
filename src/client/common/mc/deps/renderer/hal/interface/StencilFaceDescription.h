@@ -12,10 +12,36 @@ struct StencilFaceDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::mce::ComparisonFunc> stencilFunc;
-    ::ll::TypedStorage<1, 1, ::mce::StencilOp>      stencilDepthFailOp;
-    ::ll::TypedStorage<1, 1, ::mce::StencilOp>      stencilPassOp;
-    ::ll::TypedStorage<1, 1, ::mce::StencilOp>      stencilFailOp;
+    ::mce::ComparisonFunc stencilFunc;
+    ::mce::StencilOp      stencilDepthFailOp;
+    ::mce::StencilOp      stencilPassOp;
+    ::mce::StencilOp      stencilFailOp;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI StencilFaceDescription();
+
+    MCNAPI bool operator==(::mce::StencilFaceDescription const& rhs) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    StencilFaceDescription() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };
 

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class OptionResetFlags : int {
-    // bitfield representation
     None          = 1 << 0,
     KeyboardMouse = 1 << 1,
     Controller    = 1 << 2,

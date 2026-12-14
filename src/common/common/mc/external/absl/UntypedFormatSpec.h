@@ -8,14 +8,20 @@ class UntypedFormatSpec {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk66dac3;
+    ::ll::UntypedStorage<8, 16> mUnk610d03;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    UntypedFormatSpec& operator=(UntypedFormatSpec const&);
-    UntypedFormatSpec(UntypedFormatSpec const&);
-    UntypedFormatSpec();
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UntypedFormatSpec() = default;
+
+    UntypedFormatSpec(::absl::UntypedFormatSpec const&) = default;
+
+    explicit UntypedFormatSpec(::std::string_view);
+
+    ::absl::UntypedFormatSpec& operator=(::absl::UntypedFormatSpec const&) = default;
+    // NOLINTEND
 };
 
 } // namespace absl

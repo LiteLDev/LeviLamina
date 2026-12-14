@@ -9,22 +9,17 @@
 // clang-format off
 class ItemDescriptor;
 class Mob;
+struct GoalId;
 // clang-format on
 
 class ChargeHeldItemGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                           mMob;
-    ::ll::TypedStorage<4, 4, int>                              mUsingTime;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>> mChargeItemList;
+    ::Mob&                          mMob;
+    int                             mUsingTime;
+    ::std::vector<::ItemDescriptor> mChargeItemList;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChargeHeldItemGoal& operator=(ChargeHeldItemGoal const&);
-    ChargeHeldItemGoal(ChargeHeldItemGoal const&);
-    ChargeHeldItemGoal();
 
 public:
     // virtual functions
@@ -40,6 +35,50 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~ChargeHeldItemGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ChargeHeldItemGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ChargeHeldItemGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    ChargeHeldItemGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChargeHeldItemGoal& operator=(ChargeHeldItemGoal const&);
+    ChargeHeldItemGoal();
+    ChargeHeldItemGoal(ChargeHeldItemGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,8 +95,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

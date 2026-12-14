@@ -11,8 +11,8 @@ struct Till {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::AgentComponents::Direction> dir;
-    ::ll::TypedStorage<8, 32, ::std::string>               item;
+    ::AgentComponents::Direction dir;
+    ::std::string                item;
     // NOLINTEND
 };
 

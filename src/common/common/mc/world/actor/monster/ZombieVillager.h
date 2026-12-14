@@ -3,8 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/ActorEvent.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
+#include "mc/world/actor/Mob.h"
+#include "mc/world/actor/monster/HumanoidMonster.h"
+#include "mc/world/actor/monster/Monster.h"
 #include "mc/world/actor/monster/Zombie.h"
 
 // auto generated forward declare list
@@ -21,13 +25,9 @@ class ZombieVillager : public ::Zombie {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  villagerConversionTime;
-    ::ll::TypedStorage<1, 1, bool> mSpawnedFromVillage;
+    int  villagerConversionTime;
+    bool mSpawnedFromVillage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ZombieVillager();
 
 public:
     // virtual functions
@@ -39,6 +39,8 @@ public:
     virtual void addAdditionalSaveData(::CompoundTag& tag) const /*override*/;
 
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
+
+    virtual ~ZombieVillager() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -52,9 +54,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ZombieVillager();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -71,8 +79,6 @@ public:
     MCNAPI void $addAdditionalSaveData(::CompoundTag& tag) const;
 
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
-
-
     // NOLINTEND
 
 public:

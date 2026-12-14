@@ -4,9 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/renderer/block/tessellation_pipeline/client_block_pipeline/ISchematicsMapper.h"
-#include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/ArrayCache.h"
 #include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/CustomGeometryBlock.h"
-#include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/VectorCache.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -21,6 +19,8 @@ namespace ClientBlockPipeline { struct BlockLookupId; }
 namespace ClientBlockPipeline { struct BlockVolumeArea; }
 namespace ClientBlockPipeline { struct CustomGeometryBox; }
 namespace ClientBlockPipeline { struct CustomGeometryFace; }
+namespace ClientBlockPipeline { template <typename T0, typename T1> struct VectorCache; }
+namespace ClientBlockPipeline { template <typename T0> struct ArrayCache; }
 namespace ClientBlockPipeline::WorldView { class Interface; }
 // clang-format on
 
@@ -30,22 +30,12 @@ struct DefaultPlusEmbeddedSchematicsMapper : public ::ClientBlockPipeline::ISche
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mHasEmbeddedBlock;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::ClientBlockPipeline::
-            VectorCache<::ClientBlockPipeline::BlockLookupData, ::ClientBlockPipeline::BlockLookupId>&>
-                                                                          mBlockLookupCache;
-    ::ll::TypedStorage<8, 56, ::ClientBlockPipeline::CustomGeometryBlock> mEmbeddedCustomBlock;
-    ::ll::TypedStorage<8, 8, ::Matrix const&>                             mTransformationMatrix;
+    bool mHasEmbeddedBlock;
+    ::ClientBlockPipeline::VectorCache<::ClientBlockPipeline::BlockLookupData, ::ClientBlockPipeline::BlockLookupId>&
+                                               mBlockLookupCache;
+    ::ClientBlockPipeline::CustomGeometryBlock mEmbeddedCustomBlock;
+    ::Matrix const&                            mTransformationMatrix;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DefaultPlusEmbeddedSchematicsMapper& operator=(DefaultPlusEmbeddedSchematicsMapper const&);
-    DefaultPlusEmbeddedSchematicsMapper(DefaultPlusEmbeddedSchematicsMapper const&);
-    DefaultPlusEmbeddedSchematicsMapper();
 
 public:
     // virtual functions
@@ -61,6 +51,8 @@ public:
         ::BlockPos const& relativePos,
         ::Matrix const&   blockPosTransform
     ) const /*override*/;
+
+    virtual ~DefaultPlusEmbeddedSchematicsMapper() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -78,9 +70,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DefaultPlusEmbeddedSchematicsMapper& operator=(DefaultPlusEmbeddedSchematicsMapper const&);
+    DefaultPlusEmbeddedSchematicsMapper();
+    DefaultPlusEmbeddedSchematicsMapper(DefaultPlusEmbeddedSchematicsMapper const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ClientBlockPipeline::
             VectorCache<::ClientBlockPipeline::BlockLookupData, ::ClientBlockPipeline::BlockLookupId>& blockLookupCache,
         ::ClientBlockPipeline::WorldView::Interface const&                                             worldView,
@@ -89,6 +89,14 @@ public:
         ::BlockPos const&                                                                              relativePos,
         ::Matrix const& transformationMatrix
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -105,6 +113,14 @@ public:
         ::BlockPos const& relativePos,
         ::Matrix const&   blockPosTransform
     ) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

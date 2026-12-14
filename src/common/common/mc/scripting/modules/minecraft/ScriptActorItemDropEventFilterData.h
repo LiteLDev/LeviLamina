@@ -17,15 +17,31 @@ struct ScriptActorItemDropEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope>           mScope;
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mActorData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>>               mItems;
+    ::Scripting::WeakLifetimeScope           mScope;
+    ::ScriptModuleMinecraft::ScriptActorData mActorData;
+    ::std::vector<::ItemStack>               mItems;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~ScriptActorItemDropEventFilterData();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptActorItemDropEventFilterData(
+        ::Scripting::WeakLifetimeScope,
+        ::ScriptModuleMinecraft::ScriptActorData,
+        ::std::vector<::ItemStack>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorItemDropEventFilterData();
     // NOLINTEND
 
 public:
@@ -41,7 +57,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

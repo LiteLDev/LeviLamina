@@ -17,18 +17,18 @@ class WaterBoundPathNavigation : public ::PathNavigation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>  mAllowRiverFollow;
-    ::ll::TypedStorage<1, 1, bool>  mFollowingRiver;
-    ::ll::TypedStorage<4, 4, int>   mHeadingTicks;
-    ::ll::TypedStorage<4, 4, float> mCenteredThreshold;
-    ::ll::TypedStorage<4, 4, float> mLookAheadDistance;
-    ::ll::TypedStorage<4, 4, float> mMinDepth;
-    ::ll::TypedStorage<4, 4, float> mMaxDepth;
-    ::ll::TypedStorage<4, 4, float> mSteerDampening;
-    ::ll::TypedStorage<4, 4, float> mTerrainAvoidDistance;
-    ::ll::TypedStorage<4, 4, float> mXBodyRotation;
-    ::ll::TypedStorage<4, 4, float> mYBodyRotation;
-    ::ll::TypedStorage<4, 4, float> mZBodyRotation;
+    bool  mAllowRiverFollow;
+    bool  mFollowingRiver;
+    int   mHeadingTicks;
+    float mCenteredThreshold;
+    float mLookAheadDistance;
+    float mMinDepth;
+    float mMaxDepth;
+    float mSteerDampening;
+    float mTerrainAvoidDistance;
+    float mXBodyRotation;
+    float mYBodyRotation;
+    float mZBodyRotation;
     // NOLINTEND
 
 public:
@@ -45,6 +45,8 @@ public:
     virtual bool canUpdatePath(::Mob const& mob) const /*override*/;
 
     virtual void updatePath(::NavigationComponent& parent, ::Mob& mob) /*override*/;
+
+    virtual ~WaterBoundPathNavigation() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -61,8 +63,6 @@ public:
     MCNAPI bool $canUpdatePath(::Mob const& mob) const;
 
     MCNAPI void $updatePath(::NavigationComponent& parent, ::Mob& mob);
-
-
     // NOLINTEND
 
 public:

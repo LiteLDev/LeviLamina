@@ -16,16 +16,11 @@ struct CameraAimAssistPresetExclusionDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Reference<0>>> mBlockExclusionList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Reference<1>>> mActorExclusionList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>               mBlockTagExclusionList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>               mEntityTypeFamilyExclusionList;
+    ::std::vector<::SharedTypes::Reference<(::SharedTypes::AssetType)0>> mBlockExclusionList;
+    ::std::vector<::SharedTypes::Reference<(::SharedTypes::AssetType)1>> mActorExclusionList;
+    ::std::vector<::std::string>                                         mBlockTagExclusionList;
+    ::std::vector<::std::string>                                         mEntityTypeFamilyExclusionList;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CameraAimAssistPresetExclusionDefinition& operator=(CameraAimAssistPresetExclusionDefinition const&);
-    CameraAimAssistPresetExclusionDefinition();
 
 public:
     // member functions
@@ -33,9 +28,20 @@ public:
     MCNAPI
     CameraAimAssistPresetExclusionDefinition(::SharedTypes::v1_21_120::CameraAimAssistPresetExclusionDefinition const&);
 
+    MCNAPI ~CameraAimAssistPresetExclusionDefinition();
+
     MCNAPI bool operator==(::SharedTypes::v1_21_120::CameraAimAssistPresetExclusionDefinition const& rhs) const;
 
-    MCNAPI ~CameraAimAssistPresetExclusionDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_120::CameraAimAssistPresetExclusionDefinition&
+    operator=(::SharedTypes::v1_21_120::CameraAimAssistPresetExclusionDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CameraAimAssistPresetExclusionDefinition& operator=(CameraAimAssistPresetExclusionDefinition const&);
     // NOLINTEND
 
 public:
@@ -47,13 +53,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_120::CameraAimAssistPresetExclusionDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_120::CameraAimAssistPresetExclusionDefinition const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

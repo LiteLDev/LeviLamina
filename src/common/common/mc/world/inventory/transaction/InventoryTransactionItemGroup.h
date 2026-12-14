@@ -12,16 +12,36 @@ class InventoryTransactionItemGroup {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                              mItemId;
-    ::ll::TypedStorage<4, 4, int>                              mItemAux;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompoundTag>> mTag;
-    ::ll::TypedStorage<4, 4, int>                              mCount;
-    ::ll::TypedStorage<1, 1, bool>                             mOverflow;
+    int                              mItemId;
+    int                              mItemAux;
+    ::std::unique_ptr<::CompoundTag> mTag;
+    int                              mCount;
+    bool                             mOverflow;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::ItemStack getItemInstance() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack getItemInstance() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InventoryTransactionItemGroup(::InventoryTransactionItemGroup const&) = default;
+
+    InventoryTransactionItemGroup(::InventoryTransactionItemGroup&&) = default;
+
+    InventoryTransactionItemGroup(::ItemStack const&, int);
+
+    ~InventoryTransactionItemGroup() = default;
+
+    ::InventoryTransactionItemGroup& operator=(::InventoryTransactionItemGroup const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InventoryTransactionItemGroup();
     // NOLINTEND
 };

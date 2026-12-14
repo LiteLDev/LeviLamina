@@ -23,27 +23,21 @@ class PlayerAchievementsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Pl
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                        mDirty;
-    ::ll::TypedStorage<8, 16, ::std::optional<::Social::XUID>>                            mXuid;
-    ::ll::TypedStorage<1, 1, ::OreUI::AchievementsFacet::AchievementFacetStatus>          mStatus;
-    ::ll::TypedStorage<8, 40, ::OreUI::FacetPlayerAchievementData>                        mData;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<4, 4, int>                                                    mAchievementUpdateListenerToken;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::XboxLiveUserAchievements>> mAchievements;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const> mUserManager;
-    ::ll::TypedStorage<8, 8, ::persona::AchievementOfferCollectionManager&> mAchievementOfferCollectionManager;
+    bool                                                        mDirty;
+    ::std::optional<::Social::XUID>                             mXuid;
+    ::OreUI::AchievementsFacet::AchievementFacetStatus          mStatus;
+    ::OreUI::FacetPlayerAchievementData                         mData;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>  mResourceAllowList;
+    int                                                         mAchievementUpdateListenerToken;
+    ::std::shared_ptr<::Social::XboxLiveUserAchievements>       mAchievements;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const mUserManager;
+    ::persona::AchievementOfferCollectionManager&               mAchievementOfferCollectionManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerAchievementsFacet& operator=(PlayerAchievementsFacet const&);
-    PlayerAchievementsFacet(PlayerAchievementsFacet const&);
-    PlayerAchievementsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerAchievementsFacet() /*override*/ = default;
+    virtual ~PlayerAchievementsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -51,11 +45,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI PlayerAchievementsFacet(
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>      userManager,
         ::persona::AchievementOfferCollectionManager&              achievementOfferCollectionManager
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI PlayerAchievementsFacet(
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>  resourceAllowList,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager,
+        ::persona::AchievementOfferCollectionManager&               achievementOfferCollectionManager
+    );
+#endif
 
     MCNAPI ::OreUI::FacetPlayerAchievementData const& getData();
 
@@ -65,25 +69,63 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerAchievementsFacet& operator=(PlayerAchievementsFacet const&);
+    PlayerAchievementsFacet();
+    PlayerAchievementsFacet(PlayerAchievementsFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[27]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>      userManager,
         ::persona::AchievementOfferCollectionManager&              achievementOfferCollectionManager
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>  resourceAllowList,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager,
+        ::persona::AchievementOfferCollectionManager&               achievementOfferCollectionManager
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

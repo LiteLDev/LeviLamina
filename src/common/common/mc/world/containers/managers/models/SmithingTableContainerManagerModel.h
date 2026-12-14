@@ -3,29 +3,37 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/ContainerID.h"
 #include "mc/world/containers/managers/models/ContainerManagerModel.h"
+#if !defined(LL_PLAT_S)
 #include "mc/world/inventory/network/TypedServerNetId.h"
+#endif
 #include "mc/world/level/BlockPos.h"
 
 // auto generated forward declare list
 // clang-format off
 class ContainerScreenContext;
+#if !defined(LL_PLAT_S)
 class ItemInstance;
+#endif
 class ItemStack;
+class Player;
+#if !defined(LL_PLAT_S)
 struct RecipeNetIdTag;
+#endif
 // clang-format on
 
 class SmithingTableContainerManagerModel : public ::ContainerManagerModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mBlockPos;
+    ::BlockPos mBlockPos;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SmithingTableContainerManagerModel() /*override*/ = default;
+    virtual ~SmithingTableContainerManagerModel() /*override*/;
 
     virtual ::std::vector<::ItemStack> getItemCopies() const /*override*/;
 
@@ -45,7 +53,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI SmithingTableContainerManagerModel(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void fireItemAcquiredEvent(::ItemInstance const& instance, int count);
 
     MCNAPI ::std::pair<::ItemInstance, ::RecipeNetId> getResultForItems(
@@ -54,6 +66,34 @@ public:
         ::ItemStack const& materialStack
     );
 #endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SmithingTableContainerManagerModel(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SmithingTableContainerManagerModel();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -72,8 +112,6 @@ public:
     MCNAPI void $broadcastChanges();
 
     MCNAPI ::ContainerScreenContext $_postInit();
-
-
     // NOLINTEND
 
 public:

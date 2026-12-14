@@ -9,7 +9,15 @@ struct MapCreateLockedCopyPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mOriginalMapId;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mNewMapId;
+    ::ActorUniqueID mOriginalMapId;
+    ::ActorUniqueID mNewMapId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MapCreateLockedCopyPacketPayload() = default;
+
+    MapCreateLockedCopyPacketPayload(::ActorUniqueID, ::ActorUniqueID);
     // NOLINTEND
 };

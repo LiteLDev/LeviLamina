@@ -15,16 +15,18 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptWorldClockInvalidTimeMarkerError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptWorldClockInvalidTimeMarkerError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptWorldClockInvalidTimeMarkerError(
         ::ScriptModuleMinecraft::ErrorMemberType memberType,
         ::std::string_view                       propertyName
     );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldClockInvalidTimeMarkerError();
     // NOLINTEND
 
 public:
@@ -36,7 +38,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ErrorMemberType memberType, ::std::string_view propertyName);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ErrorMemberType memberType, ::std::string_view propertyName);
     // NOLINTEND
 };
 

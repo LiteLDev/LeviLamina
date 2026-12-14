@@ -8,9 +8,10 @@
 #include "mc/external/webrtc/DataChannelInterface.h"
 #include "mc/external/webrtc/PeerConnectionInterface.h"
 #include "mc/external/webrtc/PeerConnectionSdpMethods.h"
-#include "mc/external/webrtc/RtpTransceiverProxyWithInternal.h"
+#if !defined(LL_PLAT_A)
+#include "mc/external/webrtc/RefCountInterface.h"
+#endif
 #include "mc/external/webrtc/SSLRole.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -21,6 +22,8 @@ namespace webrtc { class SSLCertChain; }
 namespace webrtc { class Thread; }
 namespace webrtc { struct DataChannelStats; }
 namespace webrtc { struct TransportStats; }
+namespace webrtc { template <typename T0> class RtpTransceiverProxyWithInternal; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -66,13 +69,17 @@ public:
 
     virtual void OnSctpDataChannelStateChanged(int channel_id, ::webrtc::DataChannelInterface::DataState state);
 
+#if !defined(LL_PLAT_A)
     virtual ~PeerConnectionInternal() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

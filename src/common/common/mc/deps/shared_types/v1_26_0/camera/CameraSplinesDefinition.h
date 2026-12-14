@@ -13,7 +13,7 @@ struct CameraSplinesDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_0::CameraSplineDefinition>> mSplines;
+    ::std::vector<::SharedTypes::v1_26_0::CameraSplineDefinition> mSplines;
     // NOLINTEND
 };
 

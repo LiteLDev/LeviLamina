@@ -9,6 +9,7 @@ class BlockType;
 // clang-format on
 
 namespace CreakingHeartConversionUtils {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::function<::std::optional<int>(::BlockType const&, int)>& CreakingHeartStateGetter();

@@ -4,6 +4,10 @@
 
 namespace Realms::Service {
 
-enum class RealmsForbiddenResult : uchar {};
+enum class RealmsForbiddenResult : uchar {
+    NonMember = 0,
+    Suspended = 1,
+    Banned    = 2,
+};
 
 }

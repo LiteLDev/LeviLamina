@@ -8,6 +8,7 @@
 // auto generated forward declare list
 // clang-format off
 namespace Scripting { struct ClassBinding; }
+namespace SharedTypes::v1_21_120 { struct CameraAimAssistPresetDefinition; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -16,17 +17,19 @@ class ScriptAimAssistPresetSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                mIdentifier;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::string>>           mItemSettings;
-    ::ll::TypedStorage<8, 128, ::ScriptModuleMinecraft::ScriptAimAssistPresetExclusionData> mExcludedTargets;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>>                mLiquidTargetingItems;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                               mDefaultItemSettings;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                               mHandSettings;
+    ::std::string                                               mIdentifier;
+    ::std::unordered_map<::std::string, ::std::string>          mItemSettings;
+    ::ScriptModuleMinecraft::ScriptAimAssistPresetExclusionData mExcludedTargets;
+    ::std::optional<::std::vector<::std::string>>               mLiquidTargetingItems;
+    ::std::optional<::std::string>                              mDefaultItemSettings;
+    ::std::optional<::std::string>                              mHandSettings;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptAimAssistPresetSettings();
+
     MCNAPI ::std::optional<::std::vector<::std::string>> _getExcludedBlockTagTargets() const;
 
     MCNAPI ::std::optional<::std::vector<::std::string>> _getExcludedBlockTargets() const;
@@ -50,9 +53,34 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptAimAssistPresetSettings(::ScriptModuleMinecraft::ScriptAimAssistPresetSettings const&) = default;
+
+    explicit ScriptAimAssistPresetSettings(::std::string);
+
+    explicit ScriptAimAssistPresetSettings(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition const&);
+
+    ::ScriptModuleMinecraft::ScriptAimAssistPresetSettings&
+    operator=(::ScriptModuleMinecraft::ScriptAimAssistPresetSettings const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptAimAssistPresetSettings();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

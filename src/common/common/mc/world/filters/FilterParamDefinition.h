@@ -17,19 +17,13 @@ struct FilterParamDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk4b4f37;
-    ::ll::UntypedStorage<4, 4>  mUnk3c8bc4;
-    ::ll::UntypedStorage<8, 32> mUnk559569;
-    ::ll::UntypedStorage<8, 48> mUnk87f316;
-    ::ll::UntypedStorage<8, 64> mUnked9a86;
-    ::ll::UntypedStorage<1, 1>  mUnk87e752;
+    ::ll::UntypedStorage<4, 4>                     mUnk68867f;
+    ::ll::UntypedStorage<4, 4>                     mUnk2c624a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkbd62c1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnk32c0c3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkd40bbd;
+    ::ll::UntypedStorage<1, 1>                     mUnkf1baa3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FilterParamDefinition& operator=(FilterParamDefinition const&);
-    FilterParamDefinition(FilterParamDefinition const&);
-    FilterParamDefinition();
 
 public:
     // member functions
@@ -50,12 +44,31 @@ public:
         ::FilterInput            def,
         ::FilterStringMap        stringMap
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~FilterParamDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FilterParamDefinition& operator=(FilterParamDefinition const&);
+    FilterParamDefinition();
+#endif
+
+#if defined(LL_PLAT_A)
+    FilterParamDefinition& operator=(FilterParamDefinition const&);
+    FilterParamDefinition();
+    FilterParamDefinition(FilterParamDefinition const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::FilterParamType        type,
         ::FilterParamRequirement requirement,
         ::std::string            description,
@@ -63,7 +76,7 @@ public:
         ::FilterStringMap        stringMap
     );
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::FilterParamType        type,
         ::FilterParamRequirement requirement,
         ::std::string            description,
@@ -71,5 +84,13 @@ public:
         ::FilterInput            def,
         ::FilterStringMap        stringMap
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

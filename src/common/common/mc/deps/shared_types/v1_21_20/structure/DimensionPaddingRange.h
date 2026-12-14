@@ -8,8 +8,8 @@ struct DimensionPaddingRange {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mTop;
-    ::ll::TypedStorage<4, 4, uint> mBottom;
+    uint mTop;
+    uint mBottom;
     // NOLINTEND
 };
 

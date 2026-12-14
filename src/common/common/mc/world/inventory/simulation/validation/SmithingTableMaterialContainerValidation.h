@@ -24,6 +24,8 @@ public:
     ) const /*override*/;
 
     virtual int getContainerOffset(::ContainerScreenContext const& screenContext) const /*override*/;
+
+    virtual ~SmithingTableMaterialContainerValidation() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -38,7 +40,13 @@ public:
     ) const;
 
     MCNAPI int $getContainerOffset(::ContainerScreenContext const& screenContext) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

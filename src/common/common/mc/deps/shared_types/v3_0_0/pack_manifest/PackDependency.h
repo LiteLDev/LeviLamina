@@ -12,14 +12,16 @@ struct PackDependency {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID>  mUUID;
-    ::ll::TypedStorage<8, 24, ::SemVersion> mVersion;
+    ::mce::UUID  mUUID;
+    ::SemVersion mVersion;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v3_0_0::PackManifestDefinition::PackDependency const& other) const;
+#endif
     // NOLINTEND
 };
 

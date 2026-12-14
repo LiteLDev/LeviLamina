@@ -8,6 +8,7 @@ class BaseGameVersion;
 // clang-format on
 
 namespace FollowOwnerGoalVersions {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::BaseGameVersion const& KEEP_FOLLOWING_AFTER_TELEPORTING();

@@ -5,11 +5,16 @@
 // auto generated inclusion list
 #include "mc/world/level/biome/surface/ISurfaceBuilder.h"
 #include "mc/world/level/block/BlockColor.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/levelgen/synth/MesaSurfaceBuilderNoises.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class LevelSeed64;
+#if defined(LL_PLAT_A)
 class MesaSurfaceBuilderNoises;
+#endif
 class SurfaceBuilderData;
 // clang-format on
 
@@ -19,8 +24,8 @@ class MesaSurfaceBuilder : public ::ISurfaceBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 192, ::std::array<::BlockColor, 192>>             mColorBands;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::MesaSurfaceBuilderNoises>> mNoises;
+    ::std::array<::BlockColor, 192>               mColorBands;
+    ::std::unique_ptr<::MesaSurfaceBuilderNoises> mNoises;
     // NOLINTEND
 
 public:
@@ -39,6 +44,16 @@ public:
     ) const /*override*/;
 
     virtual bool getUsesDepthValue() const /*override*/;
+
+    virtual ~MesaSurfaceBuilder() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -57,8 +72,14 @@ public:
     ) const;
 
     MCNAPI bool $getUsesDepthValue() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

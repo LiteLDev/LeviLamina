@@ -8,6 +8,7 @@
 // auto generated forward declare list
 // clang-format off
 class BoneOrientation;
+class ExpressionNode;
 class KeyFrameTransform;
 class RenderParams;
 struct BoneAnimationChannelPlayer;
@@ -17,18 +18,36 @@ class BoneAnimationChannel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::BoneTransformType>                 mBoneTransformType;
-    ::ll::TypedStorage<8, 24, ::std::vector<::KeyFrameTransform>> mKeyFrames;
+    ::BoneTransformType                mBoneTransformType;
+    ::std::vector<::KeyFrameTransform> mKeyFrames;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void animate(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void animate(
         ::RenderParams&               renderParams,
         ::BoneOrientation&            destBoneOrientation,
         float                         scale,
         ::BoneAnimationChannelPlayer* boneAnimationChannelPlayer
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BoneAnimationChannel() = default;
+
+    explicit BoneAnimationChannel(::BoneTransformType);
+
+    BoneAnimationChannel(::BoneTransformType, ::ExpressionNode const&);
+
+    BoneAnimationChannel(
+        ::BoneTransformType,
+        ::ExpressionNode const&,
+        ::ExpressionNode const&,
+        ::ExpressionNode const&
+    );
     // NOLINTEND
 };

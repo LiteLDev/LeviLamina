@@ -6,12 +6,25 @@
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/legacy/ActorRuntimeID.h"
 
+// auto generated forward declare list
+// clang-format off
+class Actor;
+// clang-format on
+
 struct MotionPredictionHintsPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID> mRuntimeId;
-    ::ll::TypedStorage<4, 12, ::Vec3>          mMotion;
-    ::ll::TypedStorage<1, 1, bool>             mOnGround;
+    ::ActorRuntimeID mRuntimeId;
+    ::Vec3           mMotion;
+    bool             mOnGround;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MotionPredictionHintsPacketPayload() = default;
+
+    explicit MotionPredictionHintsPacketPayload(::Actor const&);
     // NOLINTEND
 };

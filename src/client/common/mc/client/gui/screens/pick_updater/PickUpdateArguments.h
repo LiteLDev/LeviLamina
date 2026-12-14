@@ -16,21 +16,23 @@ struct PickUpdateArguments {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor&>              mPlayer;
-    ::ll::TypedStorage<8, 8, ::Actor const&>        mCameraActor;
-    ::ll::TypedStorage<8, 8, ::IBlockSource const&> mBlockSource;
-    ::ll::TypedStorage<4, 4, float>                 mRange;
-    ::ll::TypedStorage<4, 4, float>                 mFrameAlpha;
-    ::ll::TypedStorage<1, 1, bool>                  mUseFreeformPickDirection;
-    ::ll::TypedStorage<8, 64, ::std::function<bool(float, ::Vec3&, ::Vec3&, ::HitResult&, ::HitResult&)>>
-        mUpdateFreeformPickDirection;
+    ::Actor&                                                                   mPlayer;
+    ::Actor const&                                                             mCameraActor;
+    ::IBlockSource const&                                                      mBlockSource;
+    float                                                                      mRange;
+    float                                                                      mFrameAlpha;
+    bool                                                                       mUseFreeformPickDirection;
+    ::std::function<bool(float, ::Vec3&, ::Vec3&, ::HitResult&, ::HitResult&)> mUpdateFreeformPickDirection;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     PickUpdateArguments& operator=(PickUpdateArguments const&);
-    PickUpdateArguments(PickUpdateArguments const&);
     PickUpdateArguments();
+#endif
+    // NOLINTEND
 };
 
 } // namespace PickUpdater

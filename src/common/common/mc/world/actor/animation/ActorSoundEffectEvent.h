@@ -9,7 +9,19 @@ class ActorSoundEffectEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ActorSoundEffect> mSoundEffect;
-    ::ll::TypedStorage<4, 4, float>               mTime;
+    ::ActorSoundEffect mSoundEffect;
+    float              mTime;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ActorSoundEffectEvent(float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorSoundEffectEvent();
     // NOLINTEND
 };

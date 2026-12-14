@@ -10,7 +10,6 @@
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/network/NetworkIdentifier.h"
 #include "mc/network/connection/DisconnectFailReason.h"
-#include "mc/platform/brstd/move_only_function.h"
 #include "mc/world/actor/player/SkinMemThresholds.h"
 #include "mc/world/level/LevelListener.h"
 #include "mc/world/level/dimension/DimensionDefinitionGroup.h"
@@ -30,7 +29,6 @@ class BlockEventPacket;
 class BlockPos;
 class ChangeDimensionPacket;
 class ClientCacheMissResponsePacket;
-class ClientLevel;
 class ContainerClosePacket;
 class ContainerOpenPacket;
 class ContainerRegistryCleanupPacket;
@@ -85,52 +83,43 @@ class UpdateAbilitiesPacket;
 class UpdateAdventureSettingsPacket;
 class UpdateBlockPacket;
 class UpdateBlockSyncedPacket;
-struct ActorBlockSyncMessage;
-struct ClientCreateLevelArguments;
-struct LegacyClientNetworkHandlerArguments;
 namespace Parties { class PartySystem; }
 namespace cereal { struct ReflectionCtx; }
 namespace mce { class UUID; }
+struct ActorBlockSyncMessage;
+struct LegacyClientNetworkHandlerArguments;
 // clang-format on
 
 class LegacyClientNetworkHandler : public ::ClientNetworkHandler, public ::LevelListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::DimensionDefinitionGroup>                             mDimensionDefinitionGroup;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ILevel>>                   mClientLevel;
-    ::ll::TypedStorage<4, 4, int>                                                     mPendingTime;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mServerIdentifier;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::NetworkChunkInserter>>               mChunkInsertQueue;
-    ::ll::TypedStorage<8, 176, ::NetworkIdentifier>                                   mServerGuid;
-    ::ll::TypedStorage<4, 4, ::PlayerAuthenticationType>                              mPlayerAuthenticationType;
-    ::ll::TypedStorage<8, 32, ::RawGameServerToken>                                   mGameServerToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                        mPackSettingChangeSubscriber;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                 mNextChunkRequestDrainTime;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                                mExistanceTracker;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPersonaNetworkHandlerDelegate>>     mPersonaNetworkHandlerDelegate;
-    ::ll::TypedStorage<8, 24, ::SkinMemThresholds>                                    mSkinMemThresholds;
-    ::ll::TypedStorage<1, 1, bool>                                                    mIsConnectedToApplicationLayer;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::cereal::ReflectionCtx>> mCtx;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::EntityOverrides>>                    mEntityOverrides;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<::std::unique_ptr<::ClientLevel>(::ClientCreateLevelArguments&&) const>>
-                                                                                  mCreateLevel;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::AppPlatform>>       mAppPlatform;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Parties::PartySystem>> mPartySystem;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<bool() const>>          mDidLocalPlayerCancelJoin;
+    ::DimensionDefinitionGroup                             mDimensionDefinitionGroup;
+    ::Bedrock::NonOwnerPointer<::ILevel>                   mClientLevel;
+    int                                                    mPendingTime;
+    ::std::string                                          mServerIdentifier;
+    ::std::unique_ptr<::NetworkChunkInserter>              mChunkInsertQueue;
+    ::NetworkIdentifier                                    mServerGuid;
+    ::PlayerAuthenticationType                             mPlayerAuthenticationType;
+    ::RawGameServerToken                                   mGameServerToken;
+    ::Bedrock::PubSub::Subscription                        mPackSettingChangeSubscriber;
+    ::std::chrono::steady_clock::time_point                mNextChunkRequestDrainTime;
+    ::std::shared_ptr<bool>                                mExistanceTracker;
+    ::std::unique_ptr<::IPersonaNetworkHandlerDelegate>    mPersonaNetworkHandlerDelegate;
+    ::SkinMemThresholds                                    mSkinMemThresholds;
+    bool                                                   mIsConnectedToApplicationLayer;
+    ::Bedrock::NotNullNonOwnerPtr<::cereal::ReflectionCtx> mCtx;
+    ::std::unique_ptr<::EntityOverrides>                   mEntityOverrides;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>         mCreateLevel;
+    ::Bedrock::NotNullNonOwnerPtr<::AppPlatform>           mAppPlatform;
+    ::Bedrock::NonOwnerPointer<::Parties::PartySystem>     mPartySystem;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>         mDidLocalPlayerCancelJoin;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacyClientNetworkHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LegacyClientNetworkHandler() /*override*/ = default;
+    virtual ~LegacyClientNetworkHandler() /*override*/;
 
     virtual void onPlayerReady(::Player& player) /*override*/;
 
@@ -281,6 +270,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LegacyClientNetworkHandler();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void handleUpdateBlock(
@@ -296,7 +291,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::LegacyClientNetworkHandlerArguments&& args);
+    MCNAPI void* $constructor(::LegacyClientNetworkHandlerArguments&& args);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -314,9 +315,9 @@ public:
 
     MCNAPI bool $getIsConnectedToApplicationLayer() const;
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::AddActorPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::AddActorPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::AddItemActorPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::AddItemActorPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::AddPaintingPacket const& packet);
 
@@ -324,45 +325,53 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::AnimatePacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::BlockActorDataPacket> packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::BlockActorDataPacket> packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::BlockEventPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::BlockEventPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::ChangeDimensionPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::ContainerClosePacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::ContainerClosePacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::ContainerOpenPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::ContainerOpenPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::ContainerRegistryCleanupPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::ContainerSetDataPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::ContainerSetDataPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::DisconnectPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::DisconnectPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::LevelChunkPacket> packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::LevelChunkPacket> packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::ClientCacheMissResponsePacket> packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::GameRulesChangedPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::GameRulesChangedPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::HurtArmorPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::InventoryContentPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::InventoryContentPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::InventorySlotPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::InventorySlotPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const&, ::std::shared_ptr<::InventoryTransactionPacket> packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const&, ::std::shared_ptr<::InventoryTransactionPacket> packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::MobArmorEquipmentPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::MobEffectPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::MobEquipmentPacket> packetPtr);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::MobEquipmentPacket> packetPtr);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::MoveActorAbsolutePacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::MoveActorAbsolutePacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::MoveActorDeltaPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::MoveActorDeltaPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::MovementEffectPacket const& packet);
 
@@ -372,7 +381,7 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::NetworkStackLatencyPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::PlayerHotbarPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::PlayerHotbarPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::PlayerListPacket const& packet);
 
@@ -380,9 +389,9 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::PlayerUpdateEntityOverridesPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::RemoveActorPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::RemoveActorPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::SetActorDataPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::SetActorDataPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::SetActorLinkPacket const& packet);
 
@@ -394,7 +403,7 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::SetDefaultGameTypePacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::SetDifficultyPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::SetDifficultyPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::SetHealthPacket const& packet);
 
@@ -402,19 +411,21 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::SetSpawnPositionPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::SetTimePacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::SetTimePacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::SetHudPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::SpawnParticleEffectPacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::StartGamePacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::StartGamePacket const& packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::UpdateBlockPacket> packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::UpdateBlockPacket> packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::UpdateBlockSyncedPacket> packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::UpdateBlockSyncedPacket> packet);
 
-    MCAPI void $handle(::NetworkIdentifier const& source, ::CreativeContentPacket const& packet);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::CreativeContentPacket const& packet);
 
     MCNAPI void $handle(::NetworkIdentifier const&, ::ItemRegistryPacket const& packet);
 
@@ -431,5 +442,15 @@ public:
     MCNAPI void $onEntityRemoved(::Actor& entity);
 
     MCNAPI void $onLevelDestruction(::std::string const&);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForLevelListener();
+#endif
     // NOLINTEND
 };

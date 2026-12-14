@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/actor/ActorDefinitionIdentifier.h"
 
@@ -17,10 +18,10 @@ struct BlockPatternEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier const>           mEntityType;
-    ::ll::TypedStorage<4, 12, ::Vec3 const>                                 mPos;
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext> const>             mEntity;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BlockSourceHandle> const> mBlockSourceHandle;
+    ::ActorDefinitionIdentifier const            mEntityType;
+    ::Vec3 const                                 mPos;
+    ::WeakRef<::EntityContext> const             mEntity;
+    ::std::shared_ptr<::BlockSourceHandle> const mBlockSourceHandle;
     // NOLINTEND
 
 public:
@@ -32,6 +33,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

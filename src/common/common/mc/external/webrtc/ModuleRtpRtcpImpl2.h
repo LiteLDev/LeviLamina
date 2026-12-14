@@ -18,6 +18,7 @@ namespace webrtc { class RTPSender; }
 namespace webrtc { class ReportBlockData; }
 namespace webrtc { class RtpPacketToSend; }
 namespace webrtc { class RtpSendRates; }
+namespace webrtc { class TaskQueueBase; }
 namespace webrtc { class TimeDelta; }
 namespace webrtc { class Timestamp; }
 namespace webrtc { class VideoBitrateAllocation; }
@@ -43,45 +44,82 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 344> mUnk5e9bb6;
-        ::ll::UntypedStorage<1, 1>   mUnkaf31e8;
-        ::ll::UntypedStorage<8, 64>  mUnk35434b;
-        ::ll::UntypedStorage<8, 616> mUnkb717e8;
-        ::ll::UntypedStorage<8, 48>  mUnk15cbc0;
-        ::ll::UntypedStorage<8, 280> mUnkec2288;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(344, 352)> mUnkb4c442;
+        ::ll::UntypedStorage<1, 1>                       mUnk79208b;
+        ::ll::UntypedStorage<8, 64>                      mUnk7e1242;
+        ::ll::UntypedStorage<8, 616>                     mUnk32ee4f;
+        ::ll::UntypedStorage<8, 48>                      mUnk182d5e;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(280, 272)> mUnk78f02c;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI RtpSenderContext(
+            ::webrtc::Environment const&                     env,
+            ::webrtc::TaskQueueBase&                         worker_queue,
+            ::webrtc::RtpRtcpInterface::Configuration const& config
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        RtpSenderContext(
+            ::webrtc::Environment const&                     env,
+            ::webrtc::TaskQueueBase&                         worker_queue,
+            ::webrtc::RtpRtcpInterface::Configuration const& config
+        );
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         RtpSenderContext& operator=(RtpSenderContext const&);
-        RtpSenderContext(RtpSenderContext const&);
         RtpSenderContext();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(
+            ::webrtc::Environment const&                     env,
+            ::webrtc::TaskQueueBase&                         worker_queue,
+            ::webrtc::RtpRtcpInterface::Configuration const& config
+        );
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>  mUnkacf0a4;
-    ::ll::UntypedStorage<8, 8>   mUnk909e53;
-    ::ll::UntypedStorage<1, 1>   mUnkdb6f5b;
-    ::ll::UntypedStorage<8, 8>   mUnk56245f;
-    ::ll::UntypedStorage<8, 664> mUnke4397b;
-    ::ll::UntypedStorage<8, 560> mUnke545e2;
-    ::ll::UntypedStorage<2, 2>   mUnk693b30;
-    ::ll::UntypedStorage<8, 8>   mUnkd32067;
-    ::ll::UntypedStorage<2, 2>   mUnk400446;
-    ::ll::UntypedStorage<8, 8>   mUnk52edea;
-    ::ll::UntypedStorage<8, 8>   mUnkcf7fd5;
-    ::ll::UntypedStorage<8, 40>  mUnkcd70d0;
-    ::ll::UntypedStorage<8, 8>   mUnke906ef;
-    ::ll::UntypedStorage<8, 8>   mUnk32ab75;
+    ::ll::UntypedStorage<8, 40> mUnk33257b;
+    ::ll::UntypedStorage<8, 8>  mUnk4fe389;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1> mUnk571ce3;
+#endif
+#if defined(LL_PLAT_A)
+    LL_NO_UNIQUE_ADDRESS struct {
+    } mUnk571ce3;
+#endif
+    ::ll::UntypedStorage<8, 8>                                          mUnk2079da;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(664, 672)> mUnk4c476e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(560, 512)>                    mUnk863063;
+    ::ll::UntypedStorage<2, 2>                                          mUnk8f4de9;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd32067;
+    ::ll::UntypedStorage<2, 2>                                          mUnkb8b94b;
+    ::ll::UntypedStorage<8, 8>                                          mUnkd6ae16;
+    ::ll::UntypedStorage<8, 8>                                          mUnke55051;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), 40>                       mUnkd15eeb;
+    ::ll::UntypedStorage<8, 8>                                          mUnke906ef;
+    ::ll::UntypedStorage<8, 8>                                          mUnk53364f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ModuleRtpRtcpImpl2& operator=(ModuleRtpRtcpImpl2 const&);
-    ModuleRtpRtcpImpl2(ModuleRtpRtcpImpl2 const&);
-    ModuleRtpRtcpImpl2();
 
 public:
     // virtual functions
@@ -252,42 +290,74 @@ public:
 
     virtual void SetVideoBitrateAllocation(::webrtc::VideoBitrateAllocation const& bitrate) /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual ::webrtc::RTPSender* RtpSender() /*override*/;
+#endif
+
     virtual ::webrtc::RTPSender const* RtpSender() const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::webrtc::RTPSender* RtpSender() /*override*/;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::webrtc::RTCPSender::FeedbackState GetFeedbackState();
-
-    MCNAPI void MaybeSendRtcp();
-
     MCNAPI ModuleRtpRtcpImpl2(
         ::webrtc::Environment const&                     env,
         ::webrtc::RtpRtcpInterface::Configuration const& configuration
     );
+
+    MCNAPI ::webrtc::RTCPSender::FeedbackState GetFeedbackState();
+
+    MCNAPI void MaybeSendRtcp();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void MaybeSendRtcpAtOrAfterTimestamp(::webrtc::Timestamp execution_time);
+#endif
 
     MCNAPI void PeriodicUpdate();
 
     MCNAPI void
     ScheduleMaybeSendRtcpAtOrAfterTimestamp(::webrtc::Timestamp execution_time, ::webrtc::TimeDelta duration);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void ScheduleRtcpSendEvaluation(::webrtc::TimeDelta duration);
+
+    MCNAPI bool StorePackets() const;
+
+    MCNAPI bool TimeToSendFullNackList(int64 now) const;
+
+    MCNAPI uint local_media_ssrc() const;
+#endif
+
     MCNAPI int64 rtt_ms() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void set_rtt_ms(int64 rtt_ms);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ModuleRtpRtcpImpl2& operator=(ModuleRtpRtcpImpl2 const&);
+    ModuleRtpRtcpImpl2();
+    ModuleRtpRtcpImpl2(ModuleRtpRtcpImpl2 const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::webrtc::Environment const& env, ::webrtc::RtpRtcpInterface::Configuration const& configuration);
+    $constructor(::webrtc::Environment const& env, ::webrtc::RtpRtcpInterface::Configuration const& configuration);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -449,19 +519,29 @@ public:
 
     MCNAPI void $SetVideoBitrateAllocation(::webrtc::VideoBitrateAllocation const& bitrate);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::RTPSender* $RtpSender();
+#endif
+
     MCNAPI ::webrtc::RTPSender const* $RtpSender() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::webrtc::RTPSender* $RtpSender();
-
-
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForRtpRtcpInterface();
-
     MCNAPI static void** $vftableForModuleRtpRtcp();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForRtpRtcpInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

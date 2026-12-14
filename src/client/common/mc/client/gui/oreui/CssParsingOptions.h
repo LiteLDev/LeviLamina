@@ -8,9 +8,9 @@ struct CssParsingOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mAddImportant;
-    ::ll::TypedStorage<1, 1, bool> mAddNewLines;
-    ::ll::TypedStorage<1, 1, bool> mAddBaseProperties;
+    bool mAddImportant;
+    bool mAddNewLines;
+    bool mAddBaseProperties;
     // NOLINTEND
 };
 

@@ -9,11 +9,23 @@ namespace cohtml { class View; }
 
 namespace OreUI {
 
-class FacetBinder {
+class FacetBinder : public ::ll::IndirectReturn<FacetBinder> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::cohtml::View*> mView;
+    ::cohtml::View* mView;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FacetBinder(::cohtml::View*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FacetBinder();
     // NOLINTEND
 };
 

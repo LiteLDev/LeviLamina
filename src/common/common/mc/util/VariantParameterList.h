@@ -11,21 +11,32 @@ class Actor;
 class BlockPos;
 class Mob;
 class Player;
+#if defined(LL_PLAT_A)
+struct VariantParameterListConst;
+#endif
 // clang-format on
 
 struct VariantParameterList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor*>          mSelf;
-    ::ll::TypedStorage<8, 8, ::Actor*>          mOther;
-    ::ll::TypedStorage<8, 8, ::Player*>         mPlayer;
-    ::ll::TypedStorage<8, 8, ::Actor*>          mTarget;
-    ::ll::TypedStorage<8, 8, ::Actor*>          mParent;
-    ::ll::TypedStorage<8, 8, ::Mob*>            mBaby;
-    ::ll::TypedStorage<8, 8, ::BlockPos const*> mBlock;
-    ::ll::TypedStorage<8, 8, ::Actor*>          mDamager;
-    ::ll::TypedStorage<8, 8, ::Actor*>          mHolder;
-    ::ll::TypedStorage<1, 1, ::HandSlot>        mHandSlot;
+    ::Actor*          mSelf;
+    ::Actor*          mOther;
+    ::Player*         mPlayer;
+    ::Actor*          mTarget;
+    ::Actor*          mParent;
+    ::Mob*            mBaby;
+    ::BlockPos const* mBlock;
+    ::Actor*          mDamager;
+    ::Actor*          mHolder;
+    ::HandSlot        mHandSlot;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI operator ::VariantParameterListConst() const;
+#endif
     // NOLINTEND
 };

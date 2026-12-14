@@ -13,22 +13,28 @@ struct ClientStoreEntryPointConfiguration {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk255c6c;
-    ::ll::UntypedStorage<8, 32> mUnk555114;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk7adb56;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc999a9;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ClientStoreEntryPointConfiguration& operator=(ClientStoreEntryPointConfiguration const&);
-    ClientStoreEntryPointConfiguration();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ClientStoreEntryPointConfiguration(::ServerConfiguration::ClientStoreEntryPointConfiguration const&);
 
     MCNAPI ::ServerConfiguration::ClientStoreEntryPointConfiguration&
     operator=(::ServerConfiguration::ClientStoreEntryPointConfiguration&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ClientStoreEntryPointConfiguration& operator=(ClientStoreEntryPointConfiguration const&);
+    ClientStoreEntryPointConfiguration();
+#endif
     // NOLINTEND
 
 public:
@@ -40,7 +46,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ServerConfiguration::ClientStoreEntryPointConfiguration const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ServerConfiguration::ClientStoreEntryPointConfiguration const&);
+#endif
     // NOLINTEND
 };
 

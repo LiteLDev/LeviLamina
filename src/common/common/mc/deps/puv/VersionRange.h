@@ -16,38 +16,40 @@ class VersionRange {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk1a868c;
-    ::ll::UntypedStorage<8, 24> mUnk7084e3;
+    ::ll::UntypedStorage<8, 24> mUnka8cf29;
+    ::ll::UntypedStorage<8, 24> mUnka2ac35;
     ::ll::UntypedStorage<1, 1>  mUnkd68461;
     ::ll::UntypedStorage<1, 1>  mUnk9d6c21;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VersionRange& operator=(VersionRange const&);
-    VersionRange(VersionRange const&);
-    VersionRange();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI VersionRange(::SemVersion const& min, ::SemVersion const& max, ::Puv::RangeType type);
 
-    MCNAPI bool contains(::SemVersion const& v) const;
-
     MCNAPI ~VersionRange();
+
+    MCNAPI bool contains(::SemVersion const& v) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VersionRange& operator=(VersionRange const&);
+    VersionRange();
+    VersionRange(VersionRange const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SemVersion const& min, ::SemVersion const& max, ::Puv::RangeType type);
+    MCNAPI void* $constructor(::SemVersion const& min, ::SemVersion const& max, ::Puv::RangeType type);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

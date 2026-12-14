@@ -12,6 +12,10 @@
 class ContainerScreenContext;
 class ItemStack;
 class ItemStackRequestActionCraftBase;
+class ItemStackRequestActionCraftHandler;
+#if defined(LL_PLAT_A)
+class MerchantRecipe;
+#endif
 struct FullContainerName;
 struct RecipeNetIdTag;
 // clang-format on
@@ -20,22 +24,16 @@ class CraftHandlerTrade : public ::CraftHandlerBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ContainerScreenContext const&> mScreenContext;
-    ::ll::TypedStorage<1, 1, bool>                            mIsTrade2;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>        mTradeIndex;
-    ::ll::TypedStorage<4, 4, int>                             mNumCrafts;
+    ::ContainerScreenContext const& mScreenContext;
+    bool                            mIsTrade2;
+    ::std::optional<uint64>         mTradeIndex;
+    int                             mNumCrafts;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CraftHandlerTrade& operator=(CraftHandlerTrade const&);
-    CraftHandlerTrade(CraftHandlerTrade const&);
-    CraftHandlerTrade();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CraftHandlerTrade() /*override*/ = default;
+    virtual ~CraftHandlerTrade() /*override*/;
 
     virtual ::ItemStackNetResult
     _handleCraftAction(::ItemStackRequestActionCraftBase const& requestAction) /*override*/;
@@ -52,9 +50,37 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::ItemStackNetResult _initResultItem(::RecipeNetId const& tradeRecipeNetId, uchar const numCrafts);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::tuple<::ItemStackNetResult, ::MerchantRecipe const*>
+    _getMerchantRecipeFromNetId(::RecipeNetId const& tradeRecipeNetId);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStackNetResult _initResultItem(
+        ::RecipeNetId const& tradeRecipeNetId,
+        uchar const          numCrafts
+    );
 
     MCNAPI ::ItemStackNetResult _initTrade2Consumes();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CraftHandlerTrade(::ContainerScreenContext const&, ::ItemStackRequestActionCraftHandler&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CraftHandlerTrade& operator=(CraftHandlerTrade const&);
+    CraftHandlerTrade();
+    CraftHandlerTrade(CraftHandlerTrade const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -69,7 +95,13 @@ public:
     );
 
     MCNAPI void $_postCraftRequest(bool const wasSuccess);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

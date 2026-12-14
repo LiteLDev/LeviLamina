@@ -24,20 +24,20 @@ class CherryTreeTrunk : public ::ITreeTrunk {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>                                 mTrunkBlockDescriptor;
-    ::ll::TypedStorage<4, 4, int>                                                 mBaseHeight;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                                 mHeightIntervals;
-    ::ll::TypedStorage<8, 24, ::std::vector<::WeightedRandom::WeighedRandomItem>> mTreeTypeWeights;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                          mBranchHorizontalLength;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                          mBranchStartOffsetFromTop;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                          mBranchEndOffsetFromTop;
-    ::ll::TypedStorage<8, 8, ::ITreeCanopyWrapper>                                mBranchCanopy;
+    ::BlockDescriptor                                  mTrunkBlockDescriptor;
+    int                                                mBaseHeight;
+    ::std::vector<int>                                 mHeightIntervals;
+    ::std::vector<::WeightedRandom::WeighedRandomItem> mTreeTypeWeights;
+    ::IntRange                                         mBranchHorizontalLength;
+    ::IntRange                                         mBranchStartOffsetFromTop;
+    ::IntRange                                         mBranchEndOffsetFromTop;
+    ::ITreeCanopyWrapper                               mBranchCanopy;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CherryTreeTrunk() /*override*/ = default;
+    virtual ~CherryTreeTrunk() /*override*/;
 
     virtual int getTreeHeight(::Random& random) const /*override*/;
 
@@ -70,6 +70,14 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI int $getTreeHeight(::Random& random) const;
@@ -83,7 +91,13 @@ public:
         ::TreeHelper::TreeParams const& treeParams,
         ::ITreeCanopy const*            canopy
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

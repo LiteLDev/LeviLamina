@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace Scripting { struct ErrorBinding; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraftNet {
@@ -21,15 +23,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptWebSocketLimitExceededError(uint64, uint64);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptWebSocketLimitExceededError& operator=(ScriptWebSocketLimitExceededError const&);
-    ScriptWebSocketLimitExceededError(ScriptWebSocketLimitExceededError const&);
     ScriptWebSocketLimitExceededError();
+    // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::ErrorBinding bind();
+#endif
     // NOLINTEND
 };
 

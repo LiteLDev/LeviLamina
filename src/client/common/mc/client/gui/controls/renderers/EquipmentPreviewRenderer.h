@@ -14,6 +14,7 @@ class IClientInstance;
 class MinecraftUIRenderContext;
 class UIControl;
 class UICustomRenderer;
+class UIPropertyBag;
 class UIResolvedDef;
 class UIScene;
 // clang-format on
@@ -30,12 +31,12 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, short>          mItemId;
-        ::ll::TypedStorage<4, 4, int>            mAuxValue;
-        ::ll::TypedStorage<4, 4, int>            mCustomColor;
-        ::ll::TypedStorage<1, 1, bool>           mIsEnchanted;
-        ::ll::TypedStorage<8, 32, ::std::string> mTrimPattern;
-        ::ll::TypedStorage<8, 32, ::std::string> mTrimMaterial;
+        short         mItemId;
+        int           mAuxValue;
+        int           mCustomColor;
+        bool          mIsEnchanted;
+        ::std::string mTrimPattern;
+        ::std::string mTrimMaterial;
         // NOLINTEND
 
     public:
@@ -45,29 +46,33 @@ public:
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ItemProperties() = default;
+
+        explicit ItemProperties(::UIPropertyBag const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::Vec2>                                      mRotation;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                            mDisplayArmorStand;
-    ::ll::TypedStorage<8, 80, ::EquipmentPreviewRenderer::ItemProperties> mItemProperties;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                               mItemStack;
+    ::Vec2                                     mRotation;
+    ::WeakEntityRef                            mDisplayArmorStand;
+    ::EquipmentPreviewRenderer::ItemProperties mItemProperties;
+    ::ItemStack                                mItemStack;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EquipmentPreviewRenderer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EquipmentPreviewRenderer() /*override*/ = default;
+    virtual ~EquipmentPreviewRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -84,9 +89,27 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit EquipmentPreviewRenderer(::Vec2 const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EquipmentPreviewRenderer();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIResolvedDef const& definition);
+    MCNAPI void* $constructor(::UIResolvedDef const& definition);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/client/gui/oreui/binding/facets/vanilla/data/PartyPresence.h"
+#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -49,6 +52,11 @@ public:
         ::std::shared_ptr<::Parties::Party> const&                 party,
         ::std::string const&                                       currentXuid
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::OreUI::PartyPresence
+    getPartyPresence(::std::string const& xuid, ::std::shared_ptr<::Parties::Party> const& party);
+#endif
     // NOLINTEND
 };
 

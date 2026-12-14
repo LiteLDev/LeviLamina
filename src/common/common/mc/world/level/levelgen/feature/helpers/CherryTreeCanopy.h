@@ -22,20 +22,20 @@ class CherryTreeCanopy : public ::ITreeCanopy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>  mLeavesBlockDescriptor;
-    ::ll::TypedStorage<4, 8, ::IntRange>           mHeight;
-    ::ll::TypedStorage<4, 8, ::IntRange>           mRadius;
-    ::ll::TypedStorage<4, 4, int>                  mTrunkWidth;
-    ::ll::TypedStorage<4, 12, ::ChanceInformation> mWideBottomLayerHoleChance;
-    ::ll::TypedStorage<4, 12, ::ChanceInformation> mCornerHoleChance;
-    ::ll::TypedStorage<4, 12, ::ChanceInformation> mHangingLeavesChance;
-    ::ll::TypedStorage<4, 12, ::ChanceInformation> mHangingLeavesExtensionChance;
+    ::BlockDescriptor   mLeavesBlockDescriptor;
+    ::IntRange          mHeight;
+    ::IntRange          mRadius;
+    int                 mTrunkWidth;
+    ::ChanceInformation mWideBottomLayerHoleChance;
+    ::ChanceInformation mCornerHoleChance;
+    ::ChanceInformation mHangingLeavesChance;
+    ::ChanceInformation mHangingLeavesExtensionChance;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CherryTreeCanopy() /*override*/ = default;
+    virtual ~CherryTreeCanopy() /*override*/;
 
     virtual ::std::optional<::BlockPos> placeCanopy(
         ::IBlockWorldGenAPI&             target,
@@ -74,6 +74,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $placeCanopy(
@@ -86,7 +92,13 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const&
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -9,14 +9,14 @@
 
 // auto generated forward declare list
 // clang-format off
-struct LevelSummary;
-struct PackIdVersion;
 namespace World { struct PackCheckResult; }
 namespace World { struct PackCollection; }
 namespace World { struct PackDetails; }
 namespace World { struct PackDownloadProgressInfo; }
 namespace World { struct PackViewAndItem; }
 namespace World { struct WorldPacks; }
+struct LevelSummary;
+struct PackIdVersion;
 // clang-format on
 
 namespace World {

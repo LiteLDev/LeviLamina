@@ -8,7 +8,6 @@
 #include "mc/deps/profiler/FileExtension.h"
 #include "mc/deps/profiler/LegacyCounterFlags.h"
 #include "mc/deps/profiler/ThreadFrameType.h"
-#include "mc/platform/brstd/basic_cstring_view.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,15 +19,26 @@ namespace Core::Profile { class GPUProfileToken; }
 namespace Core::Profile { class LogMessageToken; }
 namespace Core::Profile { class ScopeToken; }
 namespace brstd { struct source_location; }
+namespace brstd { template <typename T0, typename T1> class basic_cstring_view; }
 // clang-format on
 
 namespace Core::Profile {
 
 class ProfileClient {
 public:
+    // ProfileClient inner types define
+    using GPUEvent = uint;
+
+public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ProfileClient() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ProfileClient();
+#endif
 
     virtual void initializeProfile();
 
@@ -164,6 +174,20 @@ public:
     virtual int64 getProfilerTimestamp();
 
     virtual void dumpFile(char const*, ::Core::Profile::FileExtension);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ProfileClient() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -303,8 +327,6 @@ public:
     MCNAPI int64 $getProfilerTimestamp();
 
     MCNAPI void $dumpFile(char const*, ::Core::Profile::FileExtension);
-
-
     // NOLINTEND
 };
 

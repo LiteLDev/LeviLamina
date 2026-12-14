@@ -16,7 +16,13 @@ struct ExternalDataInterface {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ExternalDataInterface() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ExternalDataInterface();
+#endif
 
     virtual bool isInWorldAndNotShowingAnyMenuScreens() const = 0;
 
@@ -31,5 +37,13 @@ public:
     virtual ::GameType getDefaultGameType() const = 0;
 
     virtual float getSmoothRotationSpeed() const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -16,19 +16,15 @@ class AsyncTaskProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                              mTitle;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::std::function<void()>>> mAsyncTaskWorkCallbackSharedPtr;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>              mAsyncTaskGroup;
+    ::std::string                              mTitle;
+    ::std::shared_ptr<::std::function<void()>> mAsyncTaskWorkCallbackSharedPtr;
+    ::std::unique_ptr<::TaskGroup>             mAsyncTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncTaskProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AsyncTaskProgressHandler() /*override*/ = default;
+    virtual ~AsyncTaskProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -54,9 +50,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncTaskProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& title, ::std::function<void()> asyncTaskWorkCallback);
+    MCNAPI void* $constructor(::std::string const& title, ::std::function<void()> asyncTaskWorkCallback);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -77,5 +85,13 @@ public:
     MCNAPI ::std::string $getTitleText() const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

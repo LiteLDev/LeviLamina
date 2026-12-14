@@ -11,9 +11,9 @@ struct ElementBox {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::glm::vec3>                             mOrigin;
-    ::ll::TypedStorage<4, 12, ::glm::vec3>                             mSize;
-    ::ll::TypedStorage<8, 384, ::std::array<::BlockGeometry::Face, 6>> mFaces;
+    ::glm::vec3                            mOrigin;
+    ::glm::vec3                            mSize;
+    ::std::array<::BlockGeometry::Face, 6> mFaces;
     // NOLINTEND
 };
 

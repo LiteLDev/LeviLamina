@@ -17,14 +17,21 @@ class ScriptPassengerOfActorCondition : public ::ScriptModuleMinecraft::ScriptLo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LootItemPassengerOfActorCondition const&> mCondition;
+    ::LootItemPassengerOfActorCondition const& mCondition;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptPassengerOfActorCondition(::LootItemPassengerOfActorCondition&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptPassengerOfActorCondition& operator=(ScriptPassengerOfActorCondition const&);
-    ScriptPassengerOfActorCondition(ScriptPassengerOfActorCondition const&);
     ScriptPassengerOfActorCondition();
+    // NOLINTEND
 
 public:
     // static functions

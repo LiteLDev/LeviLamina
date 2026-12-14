@@ -12,16 +12,17 @@ class BlockSource;
 class BoundingBox;
 class Random;
 class StructurePiece;
+struct MineshaftData;
 // clang-format on
 
 class MineshaftCorridor : public ::MineshaftPiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> hasRails;
-    ::ll::TypedStorage<1, 1, bool> spiderCorridor;
-    ::ll::TypedStorage<1, 1, bool> hasPlacedSpider;
-    ::ll::TypedStorage<4, 4, int>  numSections;
+    bool hasRails;
+    bool spiderCorridor;
+    bool hasPlacedSpider;
+    int  numSections;
     // NOLINTEND
 
 public:
@@ -38,6 +39,8 @@ public:
     virtual bool postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB) /*override*/;
 
     virtual void postProcessMobsAt(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB) /*override*/;
+
+    virtual ~MineshaftCorridor() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -51,7 +54,8 @@ public:
         ::BoundingBox const& chunkBB
     );
 
-    MCAPI void _placeCobWeb(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _placeCobWeb(
         ::BlockSource&       region,
         ::BoundingBox const& chunkBB,
         ::Random&            random,
@@ -60,6 +64,20 @@ public:
         int const            y1,
         int                  z
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MineshaftCorridor(::MineshaftData&);
+
+    MineshaftCorridor(::MineshaftData&, int, ::Random&, ::BoundingBox const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MineshaftCorridor();
     // NOLINTEND
 
 public:
@@ -76,7 +94,13 @@ public:
     MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
 
     MCNAPI void $postProcessMobsAt(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

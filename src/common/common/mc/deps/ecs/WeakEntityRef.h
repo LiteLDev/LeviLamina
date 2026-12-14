@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 
 // auto generated forward declare list
@@ -14,6 +15,53 @@ class WeakEntityRef {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mWeakEntity;
+    ::WeakRef<::EntityContext> mWeakEntity;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCAPI explicit WeakEntityRef(::WeakRef<::EntityContext> entityRef);
+
+    MCNAPI operator ::WeakRef<::EntityContext>() const;
+
+    MCNAPI bool operator!=(::WeakEntityRef entityRef) const;
+
+    MCNAPI bool operator==(::WeakEntityRef entityRef) const;
+
+    MCNAPI bool operator==(::WeakRef<::EntityContext> entityRef) const;
+
+    MCNAPI ::WeakEntityRef& operator=(::WeakEntityRef&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WeakEntityRef() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit WeakEntityRef(::WeakRef<::EntityContext> entityRef);
+#endif
+
+    explicit WeakEntityRef(::std::nullptr_t);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    WeakEntityRef& operator=(WeakEntityRef const&);
+    WeakEntityRef(WeakEntityRef const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCAPI void* $constructor(::WeakRef<::EntityContext> entityRef);
+#endif
     // NOLINTEND
 };

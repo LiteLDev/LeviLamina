@@ -9,8 +9,19 @@ namespace Scripting { class RuntimeConditions; }
 namespace Scripting { class TypeMapBuilder; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct ConstantFactory; }
+#if defined(LL_PLAT_A)
+namespace Scripting { struct EnumBinding; }
+namespace Scripting { struct ErrorBinding; }
+#endif
 namespace Scripting { struct FunctionBinding; }
+#if defined(LL_PLAT_A)
+namespace Scripting { struct InterfaceBinding; }
+#endif
 namespace Scripting { struct ModuleBinding; }
+#if defined(LL_PLAT_A)
+namespace Scripting { struct ModuleDependency; }
+#endif
+namespace Scripting { struct ModuleDescriptor; }
 namespace Scripting { struct ObjectFactory; }
 namespace Scripting { struct TaggedBinding; }
 namespace Scripting { struct Version; }
@@ -31,25 +42,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 1>  mUnk791e57;
-        ::ll::UntypedStorage<8, 96> mUnk7003d2;
-        ::ll::UntypedStorage<8, 24> mUnk4e5f71;
-        ::ll::UntypedStorage<8, 24> mUnk8da241;
-        ::ll::UntypedStorage<8, 24> mUnkc9781f;
-        ::ll::UntypedStorage<8, 24> mUnkce8547;
-        ::ll::UntypedStorage<8, 24> mUnk497dc8;
-        ::ll::UntypedStorage<8, 24> mUnk143183;
-        ::ll::UntypedStorage<8, 24> mUnk9f2b94;
-        ::ll::UntypedStorage<8, 24> mUnk985790;
-        ::ll::UntypedStorage<8, 24> mUnkcbd8d1;
-        ::ll::UntypedStorage<8, 32> mUnkbcacb4;
+        ::ll::UntypedStorage<1, 1>                     mUnk791e57;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 80)> mUnk2a11ea;
+        ::ll::UntypedStorage<8, 24>                    mUnkdc1802;
+        ::ll::UntypedStorage<8, 24>                    mUnkfa9692;
+        ::ll::UntypedStorage<8, 24>                    mUnk911a56;
+        ::ll::UntypedStorage<8, 24>                    mUnka79316;
+        ::ll::UntypedStorage<8, 24>                    mUnk278d72;
+        ::ll::UntypedStorage<8, 24>                    mUnk24c31f;
+        ::ll::UntypedStorage<8, 24>                    mUnk53d038;
+        ::ll::UntypedStorage<8, 24>                    mUnk2b66a5;
+        ::ll::UntypedStorage<8, 24>                    mUnk212290;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk451576;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        BuilderData& operator=(BuilderData const&);
-        BuilderData(BuilderData const&);
-        BuilderData();
 
     public:
         // member functions
@@ -58,33 +63,37 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        BuilderData& operator=(BuilderData const&);
+        BuilderData();
+        BuilderData(BuilderData const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 352> mUnkd4febe;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(352, 328)> mUnkebedca;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ModuleBindingBuilder& operator=(ModuleBindingBuilder const&);
-    ModuleBindingBuilder(ModuleBindingBuilder const&);
-    ModuleBindingBuilder();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ModuleBindingBuilder(
         ::mce::UUID                 uuid,
         ::std::string const&        name,
         ::Scripting::Version const& version,
         bool                        importRestricted
     );
+#endif
 
     MCNAPI bool _allowed(
         ::std::vector<::Scripting::Release> const& releases,
@@ -98,7 +107,49 @@ public:
         ::Scripting::RuntimeConditions const& currentRuntimeConditions
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Scripting::ModuleBindingBuilder& classBinding(::Scripting::ClassBinding&& classBinding);
+#endif
+
     MCNAPI ::Scripting::ModuleBindingBuilder& createTypeMap(::Scripting::TypeMapBuilder& typeMapBuilder);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Scripting::ModuleBindingBuilder& enumBinding(::Scripting::EnumBinding&& enumBinding);
+
+    MCNAPI ::Scripting::ModuleBindingBuilder& errorBinding(::Scripting::ErrorBinding&& errorBinding);
+
+    MCNAPI ::std::vector<::Scripting::ModuleDependency> getDependencies() const;
+
+    MCNAPI ::Scripting::ModuleDescriptor getModuleDescriptor() const;
+
+    MCNAPI ::Scripting::ModuleBindingBuilder& interfaceBinding(::Scripting::InterfaceBinding&& interfaceBinding);
+
+    MCNAPI void setImportRestricted();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ModuleBindingBuilder(
+        ::mce::UUID                 uuid,
+        ::std::string const&        name,
+        ::Scripting::Version const& version,
+        bool                        importRestricted
+    );
+#endif
+
+    ModuleBindingBuilder(::Scripting::ModuleDescriptor, bool);
+
+    ~ModuleBindingBuilder() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ModuleBindingBuilder& operator=(ModuleBindingBuilder const&);
+    ModuleBindingBuilder();
     // NOLINTEND
 
 public:
@@ -130,8 +181,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::mce::UUID uuid, ::std::string const& name, ::Scripting::Version const& version, bool importRestricted);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::mce::UUID                 uuid,
+        ::std::string const&        name,
+        ::Scripting::Version const& version,
+        bool                        importRestricted
+    );
+#endif
     // NOLINTEND
 };
 

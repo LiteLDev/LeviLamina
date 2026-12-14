@@ -9,7 +9,11 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace dcsctp { class ReconfigRequestSNTag; }
+namespace dcsctp { class StreamIDTag; }
+namespace dcsctp { class TSNTag; }
 namespace dcsctp { struct OutgoingSSNResetRequestParameterConfig; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
@@ -19,17 +23,11 @@ class OutgoingSSNResetRequestParameter : public ::dcsctp::Parameter,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk9ddbde;
-    ::ll::UntypedStorage<4, 4>  mUnkc1ba54;
-    ::ll::UntypedStorage<4, 4>  mUnkce31a0;
-    ::ll::UntypedStorage<8, 24> mUnk532f63;
+    ::ll::UntypedStorage<4, 4>  mUnk1513a8;
+    ::ll::UntypedStorage<4, 4>  mUnka8101c;
+    ::ll::UntypedStorage<4, 4>  mUnk5a3772;
+    ::ll::UntypedStorage<8, 24> mUnka41c88;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OutgoingSSNResetRequestParameter& operator=(OutgoingSSNResetRequestParameter const&);
-    OutgoingSSNResetRequestParameter(OutgoingSSNResetRequestParameter const&);
-    OutgoingSSNResetRequestParameter();
 
 public:
     // virtual functions
@@ -42,6 +40,25 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OutgoingSSNResetRequestParameter(
+        ::webrtc::StrongAlias<::dcsctp::ReconfigRequestSNTag, uint>,
+        ::webrtc::StrongAlias<::dcsctp::ReconfigRequestSNTag, uint>,
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        ::std::vector<::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OutgoingSSNResetRequestParameter& operator=(OutgoingSSNResetRequestParameter const&);
+    OutgoingSSNResetRequestParameter();
+    OutgoingSSNResetRequestParameter(OutgoingSSNResetRequestParameter const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::dcsctp::OutgoingSSNResetRequestParameter>
@@ -51,7 +68,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -60,8 +77,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

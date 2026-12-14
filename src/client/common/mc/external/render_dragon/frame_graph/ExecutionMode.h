@@ -4,6 +4,9 @@
 
 namespace dragon::framegraph::detail {
 
-enum class ExecutionMode : int {};
+enum class ExecutionMode : int {
+    Deferred = 0,
+    Native   = 1,
+};
 
 }

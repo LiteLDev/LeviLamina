@@ -8,6 +8,7 @@ namespace BlockTraitConversionUtils { struct ConvertedSet; }
 // clang-format on
 
 namespace BlockTraitConversionUtils::DirectionToCardinalDirection {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::BlockTraitConversionUtils::ConvertedSet& R20();

@@ -5,7 +5,6 @@
 namespace OreUI {
 
 enum class RouteMode : int {
-    // bitfield representation
     None                 = 0,
     GrabMouse            = 1 << 0,
     Overlay              = 1 << 1,

@@ -16,7 +16,7 @@ struct OnHurtActorTriggerItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::std::optional<::SharedTypes::Legacy::DefinitionTrigger>> mOnHurtActor;
+    ::std::optional<::SharedTypes::Legacy::DefinitionTrigger> mOnHurtActor;
     // NOLINTEND
 
 public:

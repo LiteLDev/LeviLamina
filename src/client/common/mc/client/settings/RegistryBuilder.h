@@ -9,6 +9,7 @@ namespace Settings::RegistryBuilder { class IBuilderContext; }
 // clang-format on
 
 namespace Settings::RegistryBuilder {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::shared_ptr<::Settings::IRegistry>

@@ -3,18 +3,30 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/scripting/modules/minecraft/Listener.h"
+#endif
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
-#include "mc/world/events/LevelEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
 class Level;
+class LevelEventListener;
 class Player;
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { class IScriptWorldAfterEvents; }
+namespace ScriptModuleMinecraft { class ScriptV010Events; }
+namespace ScriptModuleMinecraft { class ScriptWorldAfterEvents; }
+namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils { struct Listener; }
+namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
+#endif
 struct LevelGameRuleChangeEvent;
 struct ScriptingWorldInitializeEvent;
-namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils { struct Listener; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -23,8 +35,7 @@ class ScriptLevelGlobalEventListener : public ::EventListenerDispatcher<::LevelE
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener>>
-        mListeners;
+    ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener> mListeners;
     // NOLINTEND
 
 public:
@@ -49,6 +60,35 @@ public:
     ) /*override*/;
 
     virtual ::EventResult onLevelRemovedActor(::Actor& actor) /*override*/;
+
+    virtual ~ScriptLevelGlobalEventListener() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void registerListener(
+        ::Scripting::WeakLifetimeScope const&                                     scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptV010Events> handle
+    );
+
+    MCNAPI void registerListener(
+        ::Scripting::WeakLifetimeScope const&                                           scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldAfterEvents> handle
+    );
+
+    MCNAPI void
+    unregisterListener(::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldAfterEvents> handle);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -60,9 +100,9 @@ public:
 
     MCNAPI ::EventResult $onLevelTick(::Level& level);
 
-    MCNAPI ::EventResult $onLevelAddedPlayer(::Player& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onLevelAddedPlayer(::Player& player);
 
-    MCNAPI ::EventResult $onLevelRemovedPlayer(::Player& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onLevelRemovedPlayer(::Player& player);
 
     MCNAPI ::EventResult $onLevelWeatherChange(
         ::std::string const& dimension,
@@ -72,9 +112,15 @@ public:
         bool                 isLightning
     );
 
-    MCNAPI ::EventResult $onLevelRemovedActor(::Actor& actor);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onLevelRemovedActor(::Actor& actor);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -9,16 +9,16 @@ struct SerializedNoiseBlockSpecifier {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>            mNoise;
-    ::ll::TypedStorage<4, 4, float>                     mThreshold;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mRange;
-    ::ll::TypedStorage<4, 4, uint>                      mBlockRuntimeId;
+    ::std::string             mNoise;
+    float                     mThreshold;
+    ::SharedTypes::FloatRange mRange;
+    uint                      mBlockRuntimeId;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ~SerializedNoiseBlockSpecifier();
 #endif
     // NOLINTEND
@@ -26,8 +26,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

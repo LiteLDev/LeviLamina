@@ -25,6 +25,21 @@ public:
 
     virtual void destroy() = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IGameplayModel() = default;
+
+    IGameplayModel(::OreUI::Experimental::Detail::IGameplayModel const&) = default;
+
+    IGameplayModel(::OreUI::Experimental::Detail::IGameplayModel&&) = default;
+
+    ::OreUI::Experimental::Detail::IGameplayModel&
+    operator=(::OreUI::Experimental::Detail::IGameplayModel const&) = default;
+
+    ::OreUI::Experimental::Detail::IGameplayModel& operator=(::OreUI::Experimental::Detail::IGameplayModel&&) = default;
+    // NOLINTEND
 };
 
 } // namespace OreUI::Experimental::Detail

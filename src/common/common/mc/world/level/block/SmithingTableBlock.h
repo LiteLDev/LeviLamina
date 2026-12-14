@@ -7,6 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class Material;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 // clang-format on
 
@@ -17,12 +18,40 @@ public:
     virtual bool isCraftingBlock() const /*override*/;
 
     virtual bool isInteractiveBlock() const /*override*/;
+
+    virtual ~SmithingTableBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SmithingTableBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SmithingTableBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SmithingTableBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
+#endif
     // NOLINTEND
 
 public:
@@ -31,8 +60,6 @@ public:
     MCNAPI bool $isCraftingBlock() const;
 
     MCNAPI bool $isInteractiveBlock() const;
-
-
     // NOLINTEND
 
 public:

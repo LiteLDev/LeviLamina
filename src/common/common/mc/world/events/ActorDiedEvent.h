@@ -15,8 +15,24 @@ struct ActorDiedEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                        mEntity;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ActorDamageSource>> mSource;
-    ::ll::TypedStorage<4, 4, ::ActorType>                             mDamageChildType;
+    ::WeakEntityRef                        mEntity;
+    ::std::shared_ptr<::ActorDamageSource> mSource;
+    ::ActorType                            mDamageChildType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ActorDiedEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

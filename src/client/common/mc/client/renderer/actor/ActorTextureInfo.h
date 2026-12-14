@@ -11,20 +11,20 @@ struct ActorTextureInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 112, ::PBRTexturePtrs>                  mTexturePtrs;
-    ::ll::TypedStorage<8, 184, ::ActorTextureResourceLocations>   mResourceLocations;
-    ::ll::TypedStorage<4, 20, ::std::optional<::MERSUniformData>> mMERSUniforms;
+    ::PBRTexturePtrs                   mTexturePtrs;
+    ::ActorTextureResourceLocations    mResourceLocations;
+    ::std::optional<::MERSUniformData> mMERSUniforms;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~ActorTextureInfo();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~ActorTextureInfo();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

@@ -3,6 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/container/DenseEnumMap.h"
+#include "mc/deps/shared_types/legacy/Difficulty.h"
+#endif
 #include "mc/world/level/storage/loot/predicates/LootItemCondition.h"
 
 // auto generated forward declare list
@@ -16,14 +20,8 @@ class LootItemRandomDifficultyChanceCondition : public ::LootItemCondition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 16> mUnkf0e81e;
+    ::ll::UntypedStorage<4, 16> mUnk74c2a1;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LootItemRandomDifficultyChanceCondition& operator=(LootItemRandomDifficultyChanceCondition const&);
-    LootItemRandomDifficultyChanceCondition(LootItemRandomDifficultyChanceCondition const&);
-    LootItemRandomDifficultyChanceCondition();
 
 public:
     // virtual functions
@@ -31,6 +29,32 @@ public:
     virtual ::LootItemCondition::ConditionType getConditionType() const /*override*/;
 
     virtual bool _applies(::Random& random, ::LootTableContext& context) /*override*/;
+
+    virtual ~LootItemRandomDifficultyChanceCondition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::
+        DenseEnumMap<::SharedTypes::Legacy::Difficulty, float, (::SharedTypes::Legacy::Difficulty)4> const&
+        getChances() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LootItemRandomDifficultyChanceCondition(::Json::Value const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootItemRandomDifficultyChanceCondition& operator=(LootItemRandomDifficultyChanceCondition const&);
+    LootItemRandomDifficultyChanceCondition();
+    LootItemRandomDifficultyChanceCondition(LootItemRandomDifficultyChanceCondition const&);
     // NOLINTEND
 
 public:
@@ -45,7 +69,13 @@ public:
     MCNAPI ::LootItemCondition::ConditionType $getConditionType() const;
 
     MCNAPI bool $_applies(::Random& random, ::LootTableContext& context);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -3,26 +3,28 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_S)
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/input/InputMode.h"
+#endif
 #include "mc/network/BaseConnectionRequest.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class AppPlatform;
+#endif
 class WebToken;
+namespace Json { class Value; }
+#if !defined(LL_PLAT_S)
+namespace Social { struct Nonce; }
 struct ConnectionAuthInfo;
 struct ConnectionSkinInfo;
 struct SyncedClientOptionsComponent;
-namespace Json { class Value; }
-namespace Social { struct Nonce; }
+#endif
 // clang-format on
 
 class SubClientConnectionRequest : public ::BaseConnectionRequest {
-public:
-    // prevent constructor by default
-    SubClientConnectionRequest();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -34,15 +36,34 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SubClientConnectionRequest(::SubClientConnectionRequest const& other);
+#endif
+
     MCNAPI SubClientConnectionRequest(::std::optional<::WebToken> rawToken, ::Json::Value const& authentication);
 
     MCNAPI ::std::string getPrimaryPlayFabId() const;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SubClientConnectionRequest(::SubClientConnectionRequest const& other) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SubClientConnectionRequest& operator=(SubClientConnectionRequest const&);
+    SubClientConnectionRequest();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::SubClientConnectionRequest create(
         ::Bedrock::NonOwnerPointer<::AppPlatform> appPlatform,
         ::ConnectionAuthInfo const&               authInfo,
@@ -68,21 +89,23 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::optional<::WebToken> rawToken, ::Json::Value const& authentication);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SubClientConnectionRequest const& other);
+#endif
+
+    MCNAPI void* $constructor(::std::optional<::WebToken> rawToken, ::Json::Value const& authentication);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $_isAuthTypeWellFormed() const;
-
-
     // NOLINTEND
 
 public:

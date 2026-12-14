@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -19,18 +18,20 @@ class AccountCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::AccountCom
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::AccountSystem>>          mAccountSystem;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                     mSignInStatusSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                     mCommandSignInSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                                 mSignInInFlight;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>> mSignInToXboxLive;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                mCancelSignInToXboxLive;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                mSignInToPlatformNetwork;
+    ::std::shared_ptr<::Social::AccountSystem>                          mAccountSystem;
+    ::Bedrock::PubSub::Subscription                                     mSignInStatusSubscription;
+    ::Bedrock::PubSub::Subscription                                     mCommandSignInSubscription;
+    bool                                                                mSignInInFlight;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSignInToXboxLive;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mCancelSignInToXboxLive;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSignInToPlatformNetwork;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    AccountCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~AccountCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -39,9 +40,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AccountCommandGroup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

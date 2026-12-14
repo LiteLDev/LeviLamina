@@ -18,12 +18,8 @@ class MossBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mOnFertilizeFeature;
+    ::std::optional<::std::string> mOnFertilizeFeature;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MossBlock();
 
 public:
     // virtual functions
@@ -34,6 +30,8 @@ public:
 
     virtual bool canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const
         /*override*/;
+
+    virtual ~MossBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -43,9 +41,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MossBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::std::optional<::std::string> onFertilizeFeature);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::std::optional<::std::string> onFertilizeFeature);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -55,8 +67,6 @@ public:
     $onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fType) const;
 
     MCNAPI bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
-
-
     // NOLINTEND
 
 public:

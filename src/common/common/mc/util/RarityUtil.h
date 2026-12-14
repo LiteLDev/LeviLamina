@@ -6,9 +6,14 @@
 #include "mc/world/item/Rarity.h"
 
 namespace RarityUtil {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Rarity getRarityFromName(::std::string const& name);
+
+#if defined(LL_PLAT_A)
+MCNAPI ::std::string const& getTitleColor(::Rarity const rarity);
+#endif
 // NOLINTEND
 
 // static variables

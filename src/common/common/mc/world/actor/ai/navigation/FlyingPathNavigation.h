@@ -19,9 +19,9 @@ class FlyingPathNavigation : public ::PathNavigation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>        mHadGravity;
-    ::ll::TypedStorage<1, 1, bool>        mCanPathFromAir;
-    ::ll::TypedStorage<4, 4, float const> mMinWaypointRadius;
+    bool        mHadGravity;
+    bool        mCanPathFromAir;
+    float const mMinWaypointRadius;
     // NOLINTEND
 
 public:
@@ -44,6 +44,8 @@ public:
     virtual bool canUpdatePath(::Mob const& mob) const /*override*/;
 
     virtual void updatePath(::NavigationComponent& parent, ::Mob& mob) /*override*/;
+
+    virtual ~FlyingPathNavigation() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -78,8 +80,6 @@ public:
     MCNAPI bool $canUpdatePath(::Mob const& mob) const;
 
     MCNAPI void $updatePath(::NavigationComponent& parent, ::Mob& mob);
-
-
     // NOLINTEND
 
 public:

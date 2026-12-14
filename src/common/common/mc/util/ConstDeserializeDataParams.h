@@ -8,59 +8,77 @@
 
 // auto generated forward declare list
 // clang-format off
-struct DeserializeDataParams;
 namespace Json { class Value; }
+struct DeserializeDataParams;
 // clang-format on
 
 struct ConstDeserializeDataParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Json::Value const&>      mValue;
-    ::ll::TypedStorage<8, 24, ::SemVersion const>       mFormatVersion;
-    ::ll::TypedStorage<8, 32, ::MinEngineVersion const> mMinEngineVersion;
+    ::Json::Value const&     mValue;
+    ::SemVersion const       mFormatVersion;
+    ::MinEngineVersion const mMinEngineVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ConstDeserializeDataParams& operator=(ConstDeserializeDataParams const&);
-    ConstDeserializeDataParams(ConstDeserializeDataParams const&);
-    ConstDeserializeDataParams();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ConstDeserializeDataParams(::Json::Value const& value, ::SemVersion const& formatVersion, ::MinEngineVersion const& minEngineVersion);
+
+    MCNAPI ConstDeserializeDataParams(::Json::Value const& value, ::ConstDeserializeDataParams const& parent);
+#endif
+
     MCNAPI explicit ConstDeserializeDataParams(::DeserializeDataParams const& deserializeDataParams);
 
-#ifdef LL_PLAT_C
-    MCNAPI ConstDeserializeDataParams(::Json::Value const& value, ::ConstDeserializeDataParams const& parent);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ConstDeserializeDataParams();
+    // NOLINTEND
 
-    MCAPI ConstDeserializeDataParams(
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    ConstDeserializeDataParams(
         ::Json::Value const&      value,
         ::SemVersion const&       formatVersion,
         ::MinEngineVersion const& minEngineVersion
     );
+
+    ConstDeserializeDataParams(::Json::Value const& value, ::ConstDeserializeDataParams const& parent);
 #endif
 
-    MCAPI ~ConstDeserializeDataParams();
+    ConstDeserializeDataParams(::Json::Value const&, ::DeserializeDataParams const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ConstDeserializeDataParams& operator=(ConstDeserializeDataParams const&);
+    ConstDeserializeDataParams();
+    ConstDeserializeDataParams(ConstDeserializeDataParams const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::DeserializeDataParams const& deserializeDataParams);
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
+        ::Json::Value const&      value,
+        ::SemVersion const&       formatVersion,
+        ::MinEngineVersion const& minEngineVersion
+    );
 
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Json::Value const& value, ::ConstDeserializeDataParams const& parent);
-
-    MCAPI void*
-    $ctor(::Json::Value const& value, ::SemVersion const& formatVersion, ::MinEngineVersion const& minEngineVersion);
+    MCNAPI void* $constructor(::Json::Value const& value, ::ConstDeserializeDataParams const& parent);
 #endif
+
+    MCNAPI void* $constructor(::DeserializeDataParams const& deserializeDataParams);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

@@ -6,44 +6,44 @@ struct JSFunctionBytecode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkfc4530;
-    ::ll::UntypedStorage<1, 1>  mUnkc7595d;
-    uchar                       mUnk856c52 : 1;
-    uchar                       mUnk378010 : 1;
-    uchar                       mUnk1e8abf : 1;
-    uchar                       mUnkf89f32 : 1;
-    uchar                       mUnk503551 : 2;
-    uchar                       mUnk40a2e6 : 1;
-    uchar                       mUnke7a036 : 1;
-    uchar                       mUnk4d3fe0 : 1;
-    uchar                       mUnk8a51e3 : 1;
-    uchar                       mUnkbdea0c : 1;
-    uchar                       mUnk1462b3 : 1;
-    uchar                       mUnke7829f : 1;
-    ::ll::UntypedStorage<8, 8>  mUnk540546;
-    ::ll::UntypedStorage<4, 4>  mUnk9dfd7b;
-    ::ll::UntypedStorage<4, 4>  mUnk4d3c20;
-    ::ll::UntypedStorage<8, 8>  mUnkb55ce2;
-    ::ll::UntypedStorage<8, 8>  mUnke52929;
-    ::ll::UntypedStorage<2, 2>  mUnk8b74ee;
-    ::ll::UntypedStorage<2, 2>  mUnka437f5;
-    ::ll::UntypedStorage<2, 2>  mUnk170ba5;
-    ::ll::UntypedStorage<2, 2>  mUnk9af784;
-    ::ll::UntypedStorage<8, 8>  mUnk4e5cff;
-    ::ll::UntypedStorage<8, 8>  mUnk677b67;
-    ::ll::UntypedStorage<4, 4>  mUnk539aea;
-    ::ll::UntypedStorage<4, 4>  mUnk2ed5b8;
-#ifdef LL_PLAT_S
-    ::ll::UntypedStorage<8, 40> mUnk72c542;
-#else // LL_PLAT_C
-    ::ll::UntypedStorage<8, 40> mUnkb42f61;
-#endif
-    ::ll::UntypedStorage<8, 16> mUnke75f9d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka7007d;
+    ::ll::UntypedStorage<1, 1>                     mUnk195fbf;
+    uchar                                          mUnkfd9b7b : 1;
+    uchar                                          mUnkdefa6e : 1;
+    uchar                                          mUnke49f5d : 1;
+    uchar                                          mUnk323a35 : 1;
+    uchar                                          mUnkc9dea5 : 2;
+    uchar                                          mUnkb7960d : 1;
+    uchar                                          mUnk3f09e0 : 1;
+    uchar                                          mUnkf92558 : 1;
+    uchar                                          mUnk5558bf : 1;
+    uchar                                          mUnk33a11a : 1;
+    uchar                                          mUnk2cf365 : 1;
+    uchar                                          mUnkeafa0c : 1;
+    ::ll::UntypedStorage<8, 8>                     mUnk523a5b;
+    ::ll::UntypedStorage<4, 4>                     mUnkf57bb6;
+    ::ll::UntypedStorage<4, 4>                     mUnk38dab1;
+    ::ll::UntypedStorage<8, 8>                     mUnke2ca80;
+    ::ll::UntypedStorage<8, 8>                     mUnk8209fe;
+    ::ll::UntypedStorage<2, 2>                     mUnk45800d;
+    ::ll::UntypedStorage<2, 2>                     mUnk35db34;
+    ::ll::UntypedStorage<2, 2>                     mUnk409bbc;
+    ::ll::UntypedStorage<2, 2>                     mUnk4d16de;
+    ::ll::UntypedStorage<8, 8>                     mUnk5cdc47;
+    ::ll::UntypedStorage<8, 8>                     mUnk87a8a1;
+    ::ll::UntypedStorage<4, 4>                     mUnkf84132;
+    ::ll::UntypedStorage<4, 4>                     mUnk6be485;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(LL_PLATVAL_SC(560, 4896), 40)>
+                                LL_PLATVAL_CA(LL_PLATVAL_SC(mUnke6a549, mUnke6a549), mUnk4a2c3d);
+    ::ll::UntypedStorage<8, 16> mUnk4ccb52;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSFunctionBytecode& operator=(JSFunctionBytecode const&);
-    JSFunctionBytecode(JSFunctionBytecode const&);
     JSFunctionBytecode();
+#endif
+    // NOLINTEND
 };

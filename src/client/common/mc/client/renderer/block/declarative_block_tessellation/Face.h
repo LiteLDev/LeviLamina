@@ -13,9 +13,21 @@ struct Face {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Facing::Name>                              mFace;
-    ::ll::TypedStorage<4, 16, ::DeclarativeBlockTessellation::UVMap>      mUVMap;
-    ::ll::TypedStorage<8, 8, ::DeclarativeBlockTessellation::TextureSlot> mTextureSlot;
+    ::Facing::Name                              mFace;
+    ::DeclarativeBlockTessellation::UVMap       mUVMap;
+    ::DeclarativeBlockTessellation::TextureSlot mTextureSlot;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Face(::Facing::Name, ::DeclarativeBlockTessellation::UVMap, ::DeclarativeBlockTessellation::TextureSlot);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Face();
     // NOLINTEND
 };
 

@@ -9,41 +9,71 @@
 #include "mc/deps/shared_types/v1_21_120/actor/ActorDefinitionTrigger.h"
 #include "mc/deps/shared_types/v1_21_120/actor/EntityTypes.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_26_10 {
 
 struct DropItemForGoalDefinition : public ::SharedTypes::BaseMoveToBlockGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                              mSecondsBeforePickup;
-    ::ll::TypedStorage<4, 4, float>                                              mTotalCooldownSeconds;
-    ::ll::TypedStorage<4, 4, float>                                              mDropItemChance;
-    ::ll::TypedStorage<4, 4, float>                                              mOfferingDistance;
-    ::ll::TypedStorage<4, 4, float>                                              mMinimumTeleportDistance;
-    ::ll::TypedStorage<4, 4, float>                                              mLookAtTargetMaxHeadHeight;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                            mTargetRange;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                            mTeleportDistanceFromTarget;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                          mTimeOfDayRange;
-    ::ll::TypedStorage<8, 32, ::std::string>                                     mLootTable;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnDropAttempt;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_21_120::EntityTypes>             mTargetFilter;
+    float                                            mSecondsBeforePickup;
+    float                                            mTotalCooldownSeconds;
+    float                                            mDropItemChance;
+    float                                            mOfferingDistance;
+    float                                            mMinimumTeleportDistance;
+    float                                            mLookAtTargetMaxHeadHeight;
+    ::Vec3                                           mTargetRange;
+    ::Vec3                                           mTeleportDistanceFromTarget;
+    ::SharedTypes::FloatRange                        mTimeOfDayRange;
+    ::std::string                                    mLootTable;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnDropAttempt;
+    ::SharedTypes::v1_21_120::EntityTypes            mTargetFilter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DropItemForGoalDefinition& operator=(DropItemForGoalDefinition const&);
-    DropItemForGoalDefinition(DropItemForGoalDefinition const&);
-    DropItemForGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DropItemForGoalDefinition();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI DropItemForGoalDefinition(::SharedTypes::v1_26_10::DropItemForGoalDefinition&&);
+#endif
+
+    MCNAPI ~DropItemForGoalDefinition();
 
     MCNAPI ::SharedTypes::v1_26_10::DropItemForGoalDefinition&
     operator=(::SharedTypes::v1_26_10::DropItemForGoalDefinition&&);
+    // NOLINTEND
 
-    MCNAPI ~DropItemForGoalDefinition();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DropItemForGoalDefinition() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DropItemForGoalDefinition& operator=(DropItemForGoalDefinition const&);
+    DropItemForGoalDefinition(DropItemForGoalDefinition const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
@@ -53,19 +83,27 @@ public:
 
     MCNAPI static ::Vec3 const& DEFAULT_TELEPORT_DISTANCE_FROM_TARGET();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_10::DropItemForGoalDefinition&&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_10::DropItemForGoalDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

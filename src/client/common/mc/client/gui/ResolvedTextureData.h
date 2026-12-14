@@ -8,23 +8,47 @@ struct ResolvedTextureData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> identifier;
-    ::ll::TypedStorage<8, 32, ::std::string> path;
-    ::ll::TypedStorage<8, 32, ::std::string> uvSize;
-    ::ll::TypedStorage<8, 32, ::std::string> uvScale;
-    ::ll::TypedStorage<8, 32, ::std::string> nineSliceSize;
+    ::std::string identifier;
+    ::std::string path;
+    ::std::string uvSize;
+    ::std::string uvScale;
+    ::std::string nineSliceSize;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~ResolvedTextureData();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ResolvedTextureData(::UI::Resources::ResolvedTextureData const&);
+
+    MCNAPI ResolvedTextureData(::UI::Resources::ResolvedTextureData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ResolvedTextureData& operator=(ResolvedTextureData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UI::Resources::ResolvedTextureData const&);
+
+    MCNAPI void* $constructor(::UI::Resources::ResolvedTextureData&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

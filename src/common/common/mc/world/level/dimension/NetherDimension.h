@@ -14,16 +14,17 @@ class CompoundTag;
 class LevelChunk;
 class Vec3;
 class WorldGenerator;
-struct BiomeIdType;
-struct DimensionType;
 namespace br::worldgen { class StructureSetRegistry; }
+struct BiomeIdType;
+struct DerivedDimensionArguments;
+struct DimensionType;
 // clang-format on
 
 class NetherDimension : public ::Dimension {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NetherDimension() /*override*/ = default;
+    virtual ~NetherDimension() /*override*/;
 
     virtual void init(::br::worldgen::StructureSetRegistry const& structureSetRegistry) /*override*/;
 
@@ -59,6 +60,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit NetherDimension(::DerivedDimensionArguments&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetherDimension();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $init(::br::worldgen::StructureSetRegistry const& structureSetRegistry);
@@ -80,17 +99,29 @@ public:
     MCNAPI ::std::unique_ptr<::WorldGenerator>
     $createGenerator(::br::worldgen::StructureSetRegistry const& structureSetRegistry);
 
-    MCAPI bool $levelChunkNeedsUpgrade(::LevelChunk const& lc) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $levelChunkNeedsUpgrade(::LevelChunk const& lc) const;
 
     MCNAPI void $upgradeLevelChunk(::ChunkSource& source, ::LevelChunk& lc, ::LevelChunk& generatedChunk);
 
-    MCAPI void $fixWallChunk(::ChunkSource& source, ::LevelChunk& lc);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $fixWallChunk(::ChunkSource& source, ::LevelChunk& lc);
 
-    MCAPI void $_upgradeOldLimboEntity(::CompoundTag& tag, ::LimboEntitiesVersion vers);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $_upgradeOldLimboEntity(::CompoundTag& tag, ::LimboEntitiesVersion vers);
 
     MCNAPI ::std::unique_ptr<::ChunkSource>
     $_wrapStorageForVersionCompatibility(::std::unique_ptr<::ChunkSource> storageSource, ::StorageVersion levelVersion);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForLevelListener();
+
+    MCNAPI static void** $vftableForSavedData();
+#endif
     // NOLINTEND
 };

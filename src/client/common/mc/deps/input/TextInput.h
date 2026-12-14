@@ -6,19 +6,35 @@ class TextInput {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> text;
-    ::ll::TypedStorage<4, 4, int>            controllerId;
+    ::std::string text;
+    int           controllerId;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ~TextInput();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TextInput(::std::string const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextInput();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

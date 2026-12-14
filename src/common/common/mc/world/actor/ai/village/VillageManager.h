@@ -14,6 +14,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Actor;
+#endif
 class Block;
 class BlockSource;
 class Dimension;
@@ -40,13 +43,45 @@ public:
         NoneAvailable = 2,
     };
 
+    using POIBlueprintMap = ::std::unordered_map<::BlockType const*, ::std::unique_ptr<::POIBlueprint>>;
+
+#if !defined(LL_PLAT_A)
+    using POIMap = ::std::unordered_map<::BlockPos, ::std::shared_ptr<::POIInstance>>;
+#endif
+
+    using VillageMap = ::std::unordered_map<::mce::UUID, ::std::shared_ptr<::Village>>;
+
     struct VillageInfo {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Village>> village;
-        ::ll::TypedStorage<1, 1, bool>                          positionIsWithinVillageBounds;
-        ::ll::TypedStorage<4, 4, float>                         distanceToClosestEdgeOfVillage;
+        ::std::shared_ptr<::Village> village;
+        bool                         positionIsWithinVillageBounds;
+        float                        distanceToClosestEdgeOfVillage;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~VillageInfo();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        VillageInfo() = default;
+
+        VillageInfo(::std::shared_ptr<::Village>, bool, float);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -54,47 +89,41 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::VillageManager::BedAvailabilityState> bedAvailability;
+        ::VillageManager::BedAvailabilityState bedAvailability;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        DwellerTestVillageInfo() = default;
+
+        DwellerTestVillageInfo(::std::shared_ptr<::Village>, bool, float, ::VillageManager::BedAvailabilityState);
         // NOLINTEND
     };
-
-    using POIBlueprintMap = ::std::unordered_map<::BlockType const*, ::std::unique_ptr<::POIBlueprint>>;
-
-    using POIMap = ::std::unordered_map<::BlockPos, ::std::shared_ptr<::POIInstance>>;
-
-    using VillageMap = ::std::unordered_map<::mce::UUID, ::std::shared_ptr<::Village>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Dimension&>                                                     mDimension;
-    ::ll::TypedStorage<8, 40, ::std::deque<::ActorUniqueID>>                                   mFindPOIQueries;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::POIInstance>>>                 mUnclusteredPOIs;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::mce::UUID, ::std::shared_ptr<::Village>>> mVillages;
-    ::ll::TypedStorage<8, 192, ::std::array<::std::unordered_map<::BlockPos, ::std::shared_ptr<::POIInstance>>, 3>>
-        mClusteredPOIs;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockType const*, ::std::unique_ptr<::POIBlueprint>>>
-                                                               mPOIBlueprints;
-    ::ll::TypedStorage<8, 8, ::Tick>                           mTickCount;
-    ::ll::TypedStorage<8, 32, ::WanderingTraderScheduler>      mWanderingTraderScheduler;
-    ::ll::TypedStorage<1, 1, bool>                             mFinishedQueryScan;
-    ::ll::TypedStorage<4, 4, int>                              mCurrentXScan;
-    ::ll::TypedStorage<4, 4, int>                              mCurrentYScan;
-    ::ll::TypedStorage<4, 4, int>                              mCurrentZScan;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnSaveSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnLevelStorageManagerStartLeaveGameSubscription;
+    ::Dimension&                                                                        mDimension;
+    ::std::deque<::ActorUniqueID>                                                       mFindPOIQueries;
+    ::std::vector<::std::shared_ptr<::POIInstance>>                                     mUnclusteredPOIs;
+    ::std::unordered_map<::mce::UUID, ::std::shared_ptr<::Village>>                     mVillages;
+    ::std::array<::std::unordered_map<::BlockPos, ::std::shared_ptr<::POIInstance>>, 3> mClusteredPOIs;
+    ::std::unordered_map<::BlockType const*, ::std::unique_ptr<::POIBlueprint>>         mPOIBlueprints;
+    ::Tick                                                                              mTickCount;
+    ::WanderingTraderScheduler                                                          mWanderingTraderScheduler;
+    bool                                                                                mFinishedQueryScan;
+    int                                                                                 mCurrentXScan;
+    int                                                                                 mCurrentYScan;
+    int                                                                                 mCurrentZScan;
+    ::Bedrock::PubSub::Subscription                                                     mOnSaveSubscription;
+    ::Bedrock::PubSub::Subscription mOnLevelStorageManagerStartLeaveGameSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VillageManager& operator=(VillageManager const&);
-    VillageManager(VillageManager const&);
-    VillageManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~VillageManager() /*override*/ = default;
+    virtual ~VillageManager() /*override*/;
 
     virtual ::std::weak_ptr<::Village>
     fetchClosestVillage(::BlockPos const& position, int maxDistFromVillageBounds, uint searchRadius) const /*override*/;
@@ -109,15 +138,27 @@ public:
 
     MCNAPI void _assignPOIOnly(::std::shared_ptr<::POIInstance>&& pi);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool _hasPOIQuery(::ActorUniqueID const& actorID) const;
+#endif
+
     MCNAPI void _loadPOIBlueprints();
 
     MCNAPI void _processNextUnclusteredPOIQuery();
 
     MCNAPI void _removeEligibleVillages();
 
-    MCAPI void _saveAllVillages(::LevelStorage& levelStorage);
+#if defined(LL_PLAT_A)
+    MCNAPI void _removeVillage(::Village& village);
+#endif
 
-    MCAPI void _tryAssignPOIOrCreateVillage(::std::shared_ptr<::POIInstance>&& pi);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _saveAllVillages(::LevelStorage& levelStorage);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _tryAssignPOIOrCreateVillage(::std::shared_ptr<::POIInstance>&& pi);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _unclusterDerelictPOIs(::std::vector<::std::weak_ptr<::POIInstance>>& pois);
+#endif
 
     MCNAPI ::std::weak_ptr<::Village> fetchClosestVillageMostSuitableForDweller(
         ::BlockPos const& position,
@@ -125,24 +166,44 @@ public:
         uint              searchRadius
     ) const;
 
-    MCAPI ::std::weak_ptr<::Village> getClosestVillageWithRaid(::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::weak_ptr<::Village> getClosestVillageWithRaid(::BlockPos const& pos);
 
     MCNAPI void
     initializeWithLevelStorageManagerConnector(::ILevelStorageManagerConnector& levelStorageManagerConnector);
 
     MCNAPI bool isValidPOIType(::BlockPos const& pos, ::Block const& block) const;
 
-    MCAPI void submitFindPOIQuery(::ActorUniqueID const& actorID);
+#if defined(LL_PLAT_A)
+    MCNAPI bool isWanderingTraderManagedByScheduler(::Actor const& actor);
+
+    MCNAPI void loadAllVillages();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void submitFindPOIQuery(::ActorUniqueID const& actorID);
 
     MCNAPI void tick(::Tick const& tick);
 
-    MCAPI void tickVillages(::Tick const& tick, ::Vec3 const& position, ::BlockSource& region);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void tickVillages(::Tick const& tick, ::Vec3 const& position, ::BlockSource& region);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VillageManager& operator=(VillageManager const&);
+    VillageManager();
+    VillageManager(VillageManager const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Dimension& dimension);
+    MCNAPI void* $constructor(::Dimension& dimension);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -152,7 +213,13 @@ public:
     $fetchClosestVillage(::BlockPos const& position, int maxDistFromVillageBounds, uint searchRadius) const;
 
     MCNAPI ::std::weak_ptr<::Village> $getVillageByID(::mce::UUID const& villageID) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

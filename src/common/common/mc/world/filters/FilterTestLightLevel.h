@@ -17,6 +17,8 @@ public:
     virtual bool evaluate(::FilterContext const& context) const /*override*/;
 
     virtual ::std::string_view getName() const /*override*/;
+
+    virtual ~FilterTestLightLevel() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -25,7 +27,13 @@ public:
     MCNAPI bool $evaluate(::FilterContext const& context) const;
 
     MCNAPI ::std::string_view $getName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

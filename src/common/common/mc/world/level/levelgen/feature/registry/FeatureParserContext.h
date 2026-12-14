@@ -15,14 +15,21 @@ struct FeatureParserContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IWorldRegistriesProvider&>  mLookupProvider;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager const&> mRpm;
-    ::ll::TypedStorage<8, 32, ::MinEngineVersion>          mMinEngineVersion;
+    ::IWorldRegistriesProvider&  mLookupProvider;
+    ::ResourcePackManager const& mRpm;
+    ::MinEngineVersion           mMinEngineVersion;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FeatureParserContext(::IWorldRegistriesProvider&, ::ResourcePackManager const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     FeatureParserContext& operator=(FeatureParserContext const&);
-    FeatureParserContext(FeatureParserContext const&);
     FeatureParserContext();
+    // NOLINTEND
 };

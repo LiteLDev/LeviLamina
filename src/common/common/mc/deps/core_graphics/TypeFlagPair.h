@@ -11,8 +11,8 @@ struct TypeFlagPair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::cg::TextureSetLayerType> type;
-    ::ll::TypedStorage<8, 8, char const*>               desc;
+    ::cg::TextureSetLayerType type;
+    char const*               desc;
     // NOLINTEND
 };
 

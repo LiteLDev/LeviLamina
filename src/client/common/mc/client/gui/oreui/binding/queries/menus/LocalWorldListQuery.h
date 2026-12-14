@@ -4,9 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
-#include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
-#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -26,38 +23,66 @@ public:
     // clang-format on
 
     // LocalWorldListQuery inner types define
-    struct Entry : public ::OreUI::PropertyObject<::OreUI::LocalWorldListQuery::Entry> {
+    struct Entry : public ::ll::UntypedStorage<8, LL_PLATVAL_SC(208, 232)> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mId;
-        ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mName;
-        ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                   mAllContentOwned;
-        ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                   mIsMarioMashUp;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mId;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mName;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mAllContentOwned;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsMarioMashUp;
+        // NOLINTEND
+
+    public:
+        // virtual functions
+        // NOLINTBEGIN
+        virtual ~Entry() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Entry(::std::string, ::std::string, bool, bool);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Entry();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::World::LocalWorldList>>                     mLocalWorldList;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentAccessibilityProvider>> mAccessibilityProvider;
-    ::ll::TypedStorage<
-        8,
-        120,
-        ::OreUI::PropertyVector<::OreUI::LocalWorldListQuery::Entry, ::OreUI::LocalWorldListQuery::Entry>>
-                                                              mWorlds;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mOtherStorageTypeHasWorlds;
+    ::std::shared_ptr<::World::LocalWorldList>                     mLocalWorldList;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentAccessibilityProvider> mAccessibilityProvider;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>               mWorlds;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mOtherStorageTypeHasWorlds;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LocalWorldListQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double) /*override*/;
+
+    virtual ~LocalWorldListQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -69,15 +94,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalWorldListQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update(double);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

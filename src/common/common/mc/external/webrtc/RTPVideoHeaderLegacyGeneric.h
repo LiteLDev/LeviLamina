@@ -8,14 +8,8 @@ struct RTPVideoHeaderLegacyGeneric {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2> mUnka9a5c1;
+    ::ll::UntypedStorage<2, 2> mUnk2ac9c6;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTPVideoHeaderLegacyGeneric& operator=(RTPVideoHeaderLegacyGeneric const&);
-    RTPVideoHeaderLegacyGeneric(RTPVideoHeaderLegacyGeneric const&);
-    RTPVideoHeaderLegacyGeneric();
 };
 
 } // namespace webrtc

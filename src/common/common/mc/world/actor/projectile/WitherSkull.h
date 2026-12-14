@@ -3,8 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Actor.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
 #include "mc/world/actor/projectile/Fireball.h"
+#include "mc/world/actor/projectile/PredictableProjectile.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -22,12 +25,8 @@ class WitherSkull : public ::Fireball {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mLifetime;
+    int mLifetime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WitherSkull();
 
 public:
     // virtual functions
@@ -45,6 +44,8 @@ public:
     _hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters) /*override*/;
 
     virtual float getInertia() /*override*/;
+
+    virtual ~WitherSkull() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -58,9 +59,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WitherSkull();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -82,8 +89,6 @@ public:
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
 
     MCNAPI float $getInertia();
-
-
     // NOLINTEND
 
 public:

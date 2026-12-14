@@ -2,12 +2,25 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/actor/PaletteColor.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
 namespace mce { class Color; }
 // clang-format on
 
 namespace VanillaMapColor {
+
+// functions
+// NOLINTBEGIN
+#if defined(LL_PLAT_A)
+MCNAPI ::mce::Color getColorFromPaletteColor(::SharedTypes::Legacy::PaletteColor const color);
+#endif
+// NOLINTEND
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::mce::Color const& CLAY();
@@ -40,7 +53,9 @@ MCNAPI ::mce::Color const& COLOR_PURPLE();
 
 MCNAPI ::mce::Color const& COLOR_RED();
 
+#if !defined(LL_PLAT_A)
 MCNAPI ::mce::Color const& COLOR_WHITE();
+#endif
 
 MCNAPI ::mce::Color const& COLOR_YELLOW();
 
@@ -92,7 +107,9 @@ MCNAPI ::mce::Color const& ICE();
 
 MCNAPI ::mce::Color const& LAPIS();
 
+#if !defined(LL_PLAT_A)
 MCNAPI ::mce::Color const& LEAVES();
+#endif
 
 MCNAPI ::mce::Color const& METAL();
 
@@ -148,7 +165,9 @@ MCNAPI ::mce::Color const& TERRACOTTA_WHITE();
 
 MCNAPI ::mce::Color const& TERRACOTTA_YELLOW();
 
+#if !defined(LL_PLAT_A)
 MCNAPI ::mce::Color const& VINE();
+#endif
 
 MCNAPI ::mce::Color const& WARPED_HYPHAE();
 
@@ -158,7 +177,9 @@ MCNAPI ::mce::Color const& WARPED_STEM();
 
 MCNAPI ::mce::Color const& WARPED_WART_BLOCK();
 
+#if !defined(LL_PLAT_A)
 MCNAPI ::mce::Color const& WATER();
+#endif
 
 MCNAPI ::mce::Color const& WATERLOGGED();
 

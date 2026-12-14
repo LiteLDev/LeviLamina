@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/world/item/ComplexItem.h"
 #include "mc/world/item/HandSlot.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/item/Item.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -27,6 +30,30 @@ public:
 
     virtual ::std::string buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const*) const
         /*override*/;
+
+    virtual ~EmptyMapItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI EmptyMapItem(::std::string const& nameId, short id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EmptyMapItem(::std::string const& nameId, short id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EmptyMapItem();
     // NOLINTEND
 
 public:
@@ -35,6 +62,14 @@ public:
     MCNAPI static void addPlayerMarker(::ItemStackBase& map);
 
     MCNAPI static bool isLocatorMap(::ItemStackBase const& map);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, short id);
+#endif
     // NOLINTEND
 
 public:
@@ -47,8 +82,6 @@ public:
     MCNAPI ::std::string $getInteractText(::Player const& player) const;
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const*) const;
-
-
     // NOLINTEND
 
 public:

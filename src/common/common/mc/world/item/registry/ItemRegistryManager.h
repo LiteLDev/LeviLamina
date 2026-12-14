@@ -22,54 +22,103 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>               mIsSet;
-        ::ll::TypedStorage<8, 16, ::ItemRegistryRef> mPreviousRegistry;
+        bool              mIsSet;
+        ::ItemRegistryRef mPreviousRegistry;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ScopedItemRegistry();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI explicit ScopedItemRegistry(::ItemRegistryRef const registryRef);
+#endif
+
+#if !defined(LL_PLAT_A)
         MCAPI explicit ScopedItemRegistry(::std::weak_ptr<::ItemRegistry> registry);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI explicit ScopedItemRegistry(::std::weak_ptr<::ItemRegistry> const registry);
+#endif
+
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~ScopedItemRegistry();
 
         MCNAPI void _reset();
 
+#if !defined(LL_PLAT_A)
         MCNAPI void construct(::ItemRegistryRef registryRef);
+#endif
 
-        MCAPI ~ScopedItemRegistry();
+#if defined(LL_PLAT_A)
+        MCNAPI void construct(::ItemRegistryRef const registryRef);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ScopedItemRegistry() = default;
+
+        ScopedItemRegistry(::ItemRegistryManager::ScopedItemRegistry const&) = default;
+
+        ScopedItemRegistry(::ItemRegistryManager::ScopedItemRegistry&&) = default;
+
+#if !defined(LL_PLAT_A)
+        explicit ScopedItemRegistry(::ItemRegistryRef const registryRef);
+#endif
+
+        ::ItemRegistryManager::ScopedItemRegistry&
+        operator=(::ItemRegistryManager::ScopedItemRegistry const&) = default;
+
+        ::ItemRegistryManager::ScopedItemRegistry& operator=(::ItemRegistryManager::ScopedItemRegistry&&) = default;
         // NOLINTEND
 
     public:
         // static functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI static ::std::shared_ptr<void> create(::ItemRegistryRef registryRef);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI static ::std::shared_ptr<void> create(::ItemRegistryRef const registryRef);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCAPI void* $ctor(::std::weak_ptr<::ItemRegistry> registry);
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::ItemRegistryRef const registryRef);
+#endif
+
+#if !defined(LL_PLAT_A)
+        MCAPI void* $constructor(::std::weak_ptr<::ItemRegistry> registry);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::std::weak_ptr<::ItemRegistry> const registry);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCAPI void $dtor();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
         // NOLINTEND
     };
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::ItemRegistryRef getItemRegistry();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::ItemRegistryRef getItemRegistry();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::weak_ptr<::ItemRegistry>& mThreadLocalRegistry();
+#endif
     // NOLINTEND
 };

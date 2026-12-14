@@ -7,9 +7,12 @@
 
 // auto generated forward declare list
 // clang-format off
-struct BlockMaterialInstancesComponent;
 namespace ClientBlockPipeline { class Material; }
 namespace ClientBlockPipeline { struct BlockSchematic; }
+#if defined(LL_PLAT_A)
+struct BlockBakedMaterialDataComponent;
+#endif
+struct BlockMaterialInstancesComponent;
 // clang-format on
 
 namespace ClientBlockPipeline {
@@ -22,14 +25,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ClientBlockPipeline::Material const>>>
-                                           mResolvedMaterials;
-    ::ll::TypedStorage<1, 1, ::TintMethod> mSingleTintMethod;
-    ::ll::TypedStorage<1, 1, bool>         mIsOpaqueForOccluding;
-    ::ll::TypedStorage<1, 1, bool>         mHasIsotropicMaterial;
-    ::ll::TypedStorage<1, 1, bool>         mHasTextureVariations;
-    ::ll::TypedStorage<1, 1, bool>         mHasAlphaMaskedTint;
-    ::ll::TypedStorage<1, 1, bool>         mHasTextureShifts;
+    ::std::vector<::std::shared_ptr<::ClientBlockPipeline::Material const>> mResolvedMaterials;
+    ::TintMethod                                                            mSingleTintMethod;
+    bool                                                                    mIsOpaqueForOccluding;
+    bool                                                                    mHasIsotropicMaterial;
+    bool                                                                    mHasTextureVariations;
+    bool                                                                    mHasAlphaMaskedTint;
+    bool                                                                    mHasTextureShifts;
     // NOLINTEND
 
 public:
@@ -45,6 +47,34 @@ public:
         ::ClientBlockPipeline::BlockSchematic const& blockSchematic,
         ::BlockMaterialInstancesComponent const&     materialInstance
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasAlphaMaskedTint() const;
+
+    MCNAPI bool hasIsotropicMaterial() const;
+
+    MCNAPI bool hasTextureVariations() const;
+
+    MCNAPI bool isOpaqueForOccluding() const;
+
+    MCNAPI uint64 materialCount() const;
+
+    MCNAPI ::ClientBlockPipeline::Material const* resolveMaterial(int materialInstanceId, uchar facing) const;
+
+    MCNAPI ::TintMethod singleTintMethod() const;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bake(
+        ::BlockBakedMaterialDataComponent&           bakedMaterialData,
+        ::BlockMaterialInstancesComponent const*     materialInstancesComponent,
+        ::ClientBlockPipeline::BlockSchematic const* blockSchematic
+    );
+#endif
     // NOLINTEND
 
 public:

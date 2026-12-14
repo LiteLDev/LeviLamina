@@ -3,13 +3,40 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/shared_types/legacy/ContainerType.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/containers/ContainerEnumName.h"
+#include "mc/world/containers/FullContainerName.h"
+#include "mc/world/containers/IContainerTransfer.h"
+#endif
 #include "mc/world/containers/SlotData.h"
 #include "mc/world/containers/managers/controllers/ContainerManagerController.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/containers/managers/controllers/ContainerSplitControl.h"
+#include "mc/world/inventory/network/ContainerScreenContext.h"
+#include "mc/world/inventory/simulation/AutoPlaceTarget.h"
+#include "mc/world/inventory/simulation/ContainerScreenSimulation.h"
+#include "mc/world/inventory/simulation/ContainerScreenValidation.h"
+#include "mc/world/inventory/simulation/ContainerSimulationSplitStack.h"
+#include "mc/world/inventory/simulation/ContainerValidationSlotData.h"
+#endif
 #include "mc/world/item/ItemInstance.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/item/ItemStackBase.h"
+#include "mc/world/level/BlockPos.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BannerPattern;
+#endif
+#if !defined(LL_PLAT_S)
 class ItemStackBase;
+#endif
 class LoomContainerManagerModel;
 struct AutoPlaceItem;
 struct AutoPlaceResult;
@@ -22,26 +49,25 @@ class LoomContainerManagerController : public ::ContainerManagerController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::LoomContainerManagerModel>> mLoomContainerManagerModel;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                           mFilteredPatterns;
-    ::ll::TypedStorage<4, 4, int>                                           mSelectedPatternIndex;
-    ::ll::TypedStorage<1, 1, bool>                                          mCurrentlyCrafting;
-    ::ll::TypedStorage<8, 40, ::SlotData const>                             mCreatedItemOutputSlot;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                              mResultItemPreview;
-    ::ll::TypedStorage<8, 32, ::std::string>                                mResultPatternNameId;
+    ::std::weak_ptr<::LoomContainerManagerModel> mLoomContainerManagerModel;
+    ::std::vector<int>                           mFilteredPatterns;
+    int                                          mSelectedPatternIndex;
+    bool                                         mCurrentlyCrafting;
+    ::SlotData const                             mCreatedItemOutputSlot;
+    ::ItemInstance                               mResultItemPreview;
+    ::std::string                                mResultPatternNameId;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    LoomContainerManagerController();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~LoomContainerManagerController() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~LoomContainerManagerController() /*override*/;
+#endif
 
     virtual bool isOutputSlot(::std::string const& collectionName) const /*override*/;
 
@@ -73,13 +99,27 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit LoomContainerManagerController(::std::weak_ptr<::LoomContainerManagerModel> containerManagerModel);
 
     MCNAPI ::ItemInstance _buildResultItem();
 
     MCNAPI bool _handleTransferCraft(::SlotData const& srcSlot, ::SlotData const& dstSlot);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getNumberOfPatterns() const;
+
+    MCNAPI ::BannerPattern const* getPattern(int collectionIndex) const;
+
+    MCNAPI ::BannerPattern const* getSelectedPattern() const;
+
+    MCNAPI int getSelectedPatternIndex() const;
+
+    MCNAPI bool isSelectedPattern(int collectionIndex) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void pullInPatternItemForPattern();
 
     MCNAPI void setSelectedPattern(int collectionIndex);
@@ -87,17 +127,39 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit LoomContainerManagerController(::std::weak_ptr<::LoomContainerManagerModel> containerManagerModel);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LoomContainerManagerController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::weak_ptr<::LoomContainerManagerModel> containerManagerModel);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::weak_ptr<::LoomContainerManagerModel> containerManagerModel);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool $isOutputSlot(::std::string const& collectionName) const;
 
     MCNAPI bool $handleTakeAmount(::SlotData const& dstSlot, int amount, ::SlotData const& srcSlot);
@@ -124,7 +186,13 @@ public:
 
     MCNAPI void $_onItemAcquired(::ItemInstance const& instance, ::SlotData const& srcSlot);
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

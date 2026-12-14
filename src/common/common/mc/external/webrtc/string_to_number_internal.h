@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace webrtc::string_to_number_internal {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::optional<int64> ParseSigned(::std::string_view str, int base);

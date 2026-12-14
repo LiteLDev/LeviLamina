@@ -13,23 +13,17 @@ struct Components {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk765e7d;
-    ::ll::UntypedStorage<8, 32> mUnkd60fb8;
-    ::ll::UntypedStorage<8, 32> mUnke6f14c;
-    ::ll::UntypedStorage<8, 32> mUnk27a341;
-    ::ll::UntypedStorage<8, 32> mUnk93f566;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk64936b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk59b2e2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk538282;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk74cf29;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkdf1da7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Components& operator=(Components const&);
-    Components(Components const&);
-    Components();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit Components(::Util::Url::ComponentsView const& other);
 #endif
 
@@ -37,17 +31,41 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Components(
+        ::std::string const&,
+        ::std::string const&,
+        ::std::string const&,
+        ::std::string const&,
+        ::std::string const&
+    );
+
+#if defined(LL_PLAT_S)
+    explicit Components(::Util::Url::ComponentsView const& other);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Components& operator=(Components const&);
+    Components();
+    Components(Components const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Util::Url::ComponentsView const& other);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Util::Url::ComponentsView const& other);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

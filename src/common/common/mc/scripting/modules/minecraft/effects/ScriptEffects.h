@@ -2,14 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraft { class ScriptEffectType; }
 namespace Scripting { class ModuleBindingBuilder; }
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -18,12 +16,7 @@ class ScriptEffects {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::string,
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptEffectType>>>
+    ::std::unordered_map<::std::string, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptEffectType>>
         mEffects;
     // NOLINTEND
 
@@ -34,6 +27,12 @@ public:
 
     MCNAPI ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptEffectType>>
     get(::Scripting::WeakLifetimeScope& scope, ::std::string const& effectName);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptEffects() = default;
     // NOLINTEND
 
 public:

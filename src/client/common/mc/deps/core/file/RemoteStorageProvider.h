@@ -3,15 +3,19 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
 #include "mc/deps/core/file/StorageResult.h"
-#include "mc/platform/ErrorInfo.h"
-#include "mc/util/CallbackTokenContext.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 class CallbackToken;
+namespace Bedrock { template <typename T0> struct ErrorInfo; }
 namespace Core { class RemoteStorageManifest; }
 namespace Core { struct ContainerOutInfo; }
+template <typename T0> class CallbackTokenContext;
+#endif
 // clang-format on
 
 namespace Core {
@@ -20,18 +24,15 @@ class RemoteStorageProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk4791cb;
+#if defined(LL_PLAT_C)
+    ::ll::UntypedStorage<8, 16> mUnk7d4e9e;
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RemoteStorageProvider& operator=(RemoteStorageProvider const&);
-    RemoteStorageProvider(RemoteStorageProvider const&);
-    RemoteStorageProvider();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~RemoteStorageProvider() = default;
 
     virtual void shutdown();
@@ -94,12 +95,25 @@ public:
     virtual int64 getQuotaRemaining() const = 0;
 
     virtual int64 getQuotaTotal() const = 0;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void mapContainerToRoot(::std::string const& containerName, ::std::string const& root);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RemoteStorageProvider& operator=(RemoteStorageProvider const&);
+    RemoteStorageProvider();
+    RemoteStorageProvider(RemoteStorageProvider const&);
+#endif
     // NOLINTEND
 };
 

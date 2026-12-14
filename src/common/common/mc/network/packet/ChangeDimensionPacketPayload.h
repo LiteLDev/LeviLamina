@@ -11,9 +11,17 @@ struct ChangeDimensionPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::DimensionType>   mDimensionId;
-    ::ll::TypedStorage<4, 12, ::Vec3>           mPos;
-    ::ll::TypedStorage<1, 1, bool>              mRespawn;
-    ::ll::TypedStorage<4, 8, ::LoadingScreenId> mLoadingScreenId;
+    ::DimensionType   mDimensionId;
+    ::Vec3            mPos;
+    bool              mRespawn;
+    ::LoadingScreenId mLoadingScreenId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChangeDimensionPacketPayload() = default;
+
+    ChangeDimensionPacketPayload(::DimensionType, ::Vec3, bool, ::LoadingScreenId);
     // NOLINTEND
 };

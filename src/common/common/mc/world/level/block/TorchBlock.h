@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/comprehensive/ParticleType.h"
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/TorchFacing.h"
 
@@ -19,16 +18,17 @@ class Experiments;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
 class Vec3;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+struct BlockAnimateTickData;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class TorchBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ParticleType> mFlameParticle;
+    ::ParticleType mFlameParticle;
     // NOLINTEND
 
 public:
@@ -57,11 +57,21 @@ public:
     virtual bool canSurvive(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
 
     virtual void _addHardCodedBlockComponents(::Experiments const& experiments) /*override*/;
+
+    virtual ~TorchBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI TorchBlock(::std::string const& nameId, int id);
+
+    MCNAPI TorchBlock(::std::string const& nameId, int id, ::ParticleType flameParticle);
+
+    MCNAPI ::Vec3 _flameParticlePos(::BlockPos const& pos, ::TorchFacing dir) const;
+#endif
+
     MCNAPI bool canBePlacedOn(::BlockSource& region, ::BlockPos const& pos, uchar facing) const;
 
     MCNAPI void onPlaceTorchBlock(::BlockEvents::BlockPlaceEvent& eventData) const;
@@ -70,11 +80,37 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TorchBlock(::std::string const& nameId, int id);
+
+    TorchBlock(::std::string const& nameId, int id, ::ParticleType flameParticle);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TorchBlock();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<::TorchFacing const[6]> DATA_FROM_FACING();
 
     MCNAPI static ::std::add_lvalue_reference_t<ushort const[6]> FACING_FROM_DATA();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::ParticleType flameParticle);
+#endif
     // NOLINTEND
 
 public:
@@ -106,8 +142,6 @@ public:
     MCNAPI bool $canSurvive(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const& experiments);
-
-
     // NOLINTEND
 
 public:

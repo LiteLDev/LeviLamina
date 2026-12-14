@@ -8,8 +8,10 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace cereal { class ComponentStorage; }
 namespace cereal { class SerializerContext; }
+#endif
 namespace cereal::internal { struct ConstraintDescription; }
 // clang-format on
 
@@ -27,8 +29,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::std::string>>                     mKeys;
-    ::ll::TypedStorage<1, 1, ::cereal::ComponentStorageConstraint::ConstraintKeysMode> mKeysMode;
+    ::std::unordered_set<::std::string>                      mKeys;
+    ::cereal::ComponentStorageConstraint::ConstraintKeysMode mKeysMode;
     // NOLINTEND
 
 public:
@@ -36,29 +38,35 @@ public:
     // NOLINTBEGIN
     virtual ::cereal::internal::ConstraintDescription doDescription(::cereal::ContextArea) const /*override*/;
 
-    virtual ~ComponentStorageConstraint() /*override*/;
+    virtual ~ComponentStorageConstraint() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::cereal::ComponentStorageConstraint& minSize(uint64 size);
+
+    MCNAPI ::cereal::ComponentStorageConstraint& rejectKeys(::std::initializer_list<::std::string> keys);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::cereal::ComponentStorageConstraint& rejectKeys(::std::unordered_set<::std::string> keys);
 
     MCNAPI void validateValue(::cereal::ComponentStorage const& storage, ::cereal::SerializerContext& context) const;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::cereal::internal::ConstraintDescription $doDescription(::cereal::ContextArea) const;
-
-
     // NOLINTEND
 
 public:

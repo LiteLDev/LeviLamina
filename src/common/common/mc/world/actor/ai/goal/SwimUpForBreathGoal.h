@@ -10,27 +10,22 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class SwimUpForBreathGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                 mSpeedMod;
-    ::ll::TypedStorage<4, 4, int>                                   mSearchRadius;
-    ::ll::TypedStorage<4, 4, int>                                   mSearchHeight;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::MaterialType> mMaterialType;
-    ::ll::TypedStorage<8, 8, ::Mob&>                                mMob;
-    ::ll::TypedStorage<4, 12, ::Vec3>                               mWanted;
-    ::ll::TypedStorage<4, 4, int>                                   mStartBreath;
-    ::ll::TypedStorage<1, 1, bool>                                  mEndsInAir;
+    float                                 mSpeedMod;
+    int                                   mSearchRadius;
+    int                                   mSearchHeight;
+    ::SharedTypes::v1_26_20::MaterialType mMaterialType;
+    ::Mob&                                mMob;
+    ::Vec3                                mWanted;
+    int                                   mStartBreath;
+    bool                                  mEndsInAir;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SwimUpForBreathGoal& operator=(SwimUpForBreathGoal const&);
-    SwimUpForBreathGoal(SwimUpForBreathGoal const&);
-    SwimUpForBreathGoal();
 
 public:
     // virtual functions
@@ -46,14 +41,46 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~SwimUpForBreathGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SwimUpForBreathGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI int _determineApproximateLiquidDepthOfMob() const;
 
     MCNAPI void _findAirPosition();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SwimUpForBreathGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    SwimUpForBreathGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SwimUpForBreathGoal& operator=(SwimUpForBreathGoal const&);
+    SwimUpForBreathGoal();
+    SwimUpForBreathGoal(SwimUpForBreathGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -70,8 +97,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

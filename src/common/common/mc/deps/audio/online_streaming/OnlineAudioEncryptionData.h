@@ -8,47 +8,60 @@ class OnlineAudioEncryptionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk35dea3;
-    ::ll::UntypedStorage<8, 32> mUnk816a9d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk4a62eb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf81349;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    OnlineAudioEncryptionData& operator=(OnlineAudioEncryptionData const&);
-    OnlineAudioEncryptionData(OnlineAudioEncryptionData const&);
-    OnlineAudioEncryptionData();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    OnlineAudioEncryptionData& operator=(OnlineAudioEncryptionData const&);
-    OnlineAudioEncryptionData();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI OnlineAudioEncryptionData(::Audio::OnlineAudioEncryptionData const&);
-
+#if !defined(LL_PLAT_S)
     MCNAPI ~OnlineAudioEncryptionData();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI OnlineAudioEncryptionData(::Audio::OnlineAudioEncryptionData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OnlineAudioEncryptionData(::std::string, ::std::string);
+
+#if defined(LL_PLAT_S)
+    ~OnlineAudioEncryptionData() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    OnlineAudioEncryptionData& operator=(OnlineAudioEncryptionData const&);
+    OnlineAudioEncryptionData();
+#endif
+
+#if defined(LL_PLAT_A)
+    OnlineAudioEncryptionData& operator=(OnlineAudioEncryptionData const&);
+    OnlineAudioEncryptionData();
+    OnlineAudioEncryptionData(OnlineAudioEncryptionData const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Audio::OnlineAudioEncryptionData const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Audio::OnlineAudioEncryptionData const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

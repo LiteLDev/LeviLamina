@@ -4,11 +4,11 @@
 
 namespace cohtml::InputEventPhase {
 
-enum class PhaseType : int {
-    None           = 0,
-    CapturingPhase = 1,
-    AtTarget       = 2,
-    BubblingPhase  = 3,
+enum class PhaseType : LL_PLATVAL_SC(uint, int){
+    NONE            = 0,
+    CAPTURING_PHASE = 1,
+    AT_TARGET       = 2,
+    BUBBLING_PHASE  = 3,
 };
 
 }

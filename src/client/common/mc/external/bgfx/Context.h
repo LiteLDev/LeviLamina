@@ -3,47 +3,33 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/bgfx/ClearQuad.h"
-#include "mc/external/bgfx/DynamicIndexBuffer.h"
-#include "mc/external/bgfx/DynamicIndexBufferHandle.h"
-#include "mc/external/bgfx/DynamicVertexBuffer.h"
-#include "mc/external/bgfx/DynamicVertexBufferHandle.h"
+#include "mc/external/bgfx/AccelerationStructureBuildFlags.h"
+#include "mc/external/bgfx/BackbufferRatio.h"
 #include "mc/external/bgfx/Frame.h"
-#include "mc/external/bgfx/GuardedHandleAllocPagedT.h"
-#include "mc/external/bgfx/GuardedPagedHeapBackedArray.h"
-#include "mc/external/bgfx/IndexBuffer.h"
-#include "mc/external/bgfx/Init.h"
 #include "mc/external/bgfx/InitResult.h"
 #include "mc/external/bgfx/InitState.h"
-#include "mc/external/bgfx/NonLocalAllocator.h"
-#include "mc/external/bgfx/OcclusionQueryHandle.h"
-#include "mc/external/bgfx/ShaderHandle.h"
-#include "mc/external/bgfx/Stats.h"
-#include "mc/external/bgfx/TextVideoMemBlitter.h"
-#include "mc/external/bgfx/TextureHandle.h"
+#include "mc/external/bgfx/RenderFrame.h"
+#include "mc/external/bgfx/RendererType.h"
+#include "mc/external/bgfx/TextureFormat.h"
+#include "mc/external/bgfx/UniformType.h"
 #include "mc/external/bgfx/UpdateBatchT.h"
 #include "mc/external/bgfx/VertexBuffer.h"
 #include "mc/external/bgfx/VertexDeclRef.h"
 #include "mc/external/bgfx/View.h"
 #include "mc/external/bgfx/ViewStats.h"
-#include "mc/external/bgfx/acceleration_structure_build_flags/Enum.h"
-#include "mc/external/bgfx/backbuffer_ratio/Enum.h"
-#include "mc/external/bgfx/render_frame/Enum.h"
-#include "mc/external/bgfx/renderer_type/Enum.h"
-#include "mc/external/bgfx/texture_format/Enum.h"
-#include "mc/external/bgfx/uniform_type/Enum.h"
-#include "mc/external/bx/HandleAllocT.h"
 #include "mc/external/bx/HandleHashMapT.h"
 #include "mc/external/bx/Mutex.h"
 #include "mc/external/bx/Semaphore.h"
+#include "mc/external/bx/StringT.h"
 #include "mc/external/bx/Thread.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace bgfx { class CommandBuffer; }
 namespace bgfx { struct AccelerationStructureHandle; }
-namespace bgfx { struct AllocationContext; }
 namespace bgfx { struct Attachment; }
+namespace bgfx { struct DynamicIndexBufferHandle; }
+namespace bgfx { struct DynamicVertexBufferHandle; }
 namespace bgfx { struct Encoder; }
 namespace bgfx { struct EncoderImpl; }
 namespace bgfx { struct EncoderStats; }
@@ -53,6 +39,9 @@ namespace bgfx { struct Memory; }
 namespace bgfx { struct ProgramHandle; }
 namespace bgfx { struct RendererContextI; }
 namespace bgfx { struct ShaderBufferHandle; }
+namespace bgfx { struct ShaderHandle; }
+namespace bgfx { struct Stats; }
+namespace bgfx { struct TextureHandle; }
 namespace bgfx { struct TextureInfo; }
 namespace bgfx { struct TopLevelInstanceDesc; }
 namespace bgfx { struct TransientIndexBuffer; }
@@ -63,7 +52,6 @@ namespace bgfx { struct VertexBufferHandle; }
 namespace bgfx { struct VertexDecl; }
 namespace bgfx { struct VertexDeclHandle; }
 namespace bx { class HandleAlloc; }
-namespace bx { class StringT; }
 namespace bx { class StringView; }
 // clang-format on
 
@@ -74,34 +62,55 @@ public:
     // Context inner types declare
     // clang-format off
     struct DynamicVertexAllocation;
-    struct ShaderRef;
-    struct ProgramRef;
-    struct UniformRef;
-    struct TextureRef;
-    struct ShaderBufferRef;
     struct FrameBufferRef;
+    struct ProgramRef;
+    struct ShaderBufferRef;
+    struct ShaderRef;
+    struct TextureRef;
+    struct UniformRef;
     // clang-format on
 
     // Context inner types define
+    using ProgramHashMap = ::bx::HandleHashMapT<4096, uint>;
+
+    using ShaderHashMap = ::bx::HandleHashMapT<8192, uint>;
+
+    using TextureUpdateBatch = ::bgfx::UpdateBatchT<256>;
+
+    using UniformHashMap = ::bx::HandleHashMapT<1024, uint>;
+
     struct DynamicVertexAllocation {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64> m_ptr;
-        ::ll::TypedStorage<4, 4, uint>   m_offset;
-        ::ll::TypedStorage<8, 8, uint64> m_totalSize;
+        uint64 m_ptr;
+        uint   m_offset;
+        uint64 m_totalSize;
         // NOLINTEND
     };
 
-    struct ShaderRef {
+    struct FrameBufferRef {
+    public:
+        // FrameBufferRef inner types declare
+        // clang-format off
+        union un;
+        // clang-format on
+
+        // FrameBufferRef inner types define
+        union un {
+        public:
+            // member variables
+            // NOLINTBEGIN
+            ::ll::UntypedStorage<2, 16> m_th;
+            void*                       m_nwh;
+            // NOLINTEND
+        };
+
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::bgfx::UniformHandle*> m_uniforms;
-        ::ll::TypedStorage<8, 16, ::bx::StringT>         m_name;
-        ::ll::TypedStorage<4, 4, uint>                   m_hash;
-        ::ll::TypedStorage<2, 2, short>                  m_refCount;
-        ::ll::TypedStorage<2, 2, ushort>                 m_num;
+        ::bgfx::Context::FrameBufferRef::un un;
+        bool                                m_window;
         // NOLINTEND
     };
 
@@ -109,38 +118,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, ::bgfx::ShaderHandle> m_vsh;
-        ::ll::TypedStorage<2, 2, ::bgfx::ShaderHandle> m_fsh;
-        ::ll::TypedStorage<2, 2, short>                m_refCount;
-        // NOLINTEND
-    };
-
-    struct UniformRef {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::bx::StringT>            m_name;
-        ::ll::TypedStorage<4, 4, ::bgfx::UniformType::Enum> m_type;
-        ::ll::TypedStorage<2, 2, ushort>                    m_num;
-        ::ll::TypedStorage<2, 2, short>                     m_refCount;
-        // NOLINTEND
-    };
-
-    struct TextureRef {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::bx::StringT> m_name;
-        ::ll::TypedStorage<8, 8, void*>          m_ptr;
-        ::ll::TypedStorage<4, 4, uint>           m_storageSize;
-        ::ll::TypedStorage<2, 2, short>          m_refCount;
-        ::ll::TypedStorage<1, 1, uchar>          m_bbRatio;
-        ::ll::TypedStorage<1, 1, uchar>          m_format;
-        ::ll::TypedStorage<1, 1, uchar>          m_numMips;
-        ::ll::TypedStorage<2, 2, ushort>         m_numLayers;
-        ::ll::TypedStorage<1, 1, bool>           m_owned;
-        ::ll::TypedStorage<1, 1, bool>           m_immutable;
-        ::ll::TypedStorage<1, 1, bool>           m_rt;
+        ::ll::UntypedStorage<2, 2> m_vsh;
+        ::ll::UntypedStorage<2, 2> m_fsh;
+        short                      m_refCount;
         // NOLINTEND
     };
 
@@ -148,129 +128,194 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::bx::StringT> m_name;
-        ::ll::TypedStorage<8, 8, void*>          m_ptr;
-        ::ll::TypedStorage<4, 4, uint>           m_stride;
-        ::ll::TypedStorage<4, 4, uint>           m_count;
-        ::ll::TypedStorage<2, 2, short>          m_refCount;
+        ::bx::StringT m_name;
+        void*         m_ptr;
+        uint          m_stride;
+        uint          m_count;
+        short         m_refCount;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ShaderBufferRef();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
-    struct FrameBufferRef {
-    public:
-        // FrameBufferRef inner types define
-        union un {
-        public:
-            // member variables
-            // NOLINTBEGIN
-            ::ll::TypedStorage<2, 16, ::bgfx::TextureHandle[8]> m_th;
-            ::ll::TypedStorage<8, 16, void*>                    m_nwh;
-            // NOLINTEND
-        };
-
+    struct ShaderRef {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::bgfx::Context::FrameBufferRef::un> un;
-        ::ll::TypedStorage<1, 1, bool>                                 m_window;
+        ::bgfx::UniformHandle* m_uniforms;
+        ::bx::StringT          m_name;
+        uint                   m_hash;
+        short                  m_refCount;
+        ushort                 m_num;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ShaderRef();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
-    using UniformHashMap = ::bx::HandleHashMapT<1024, uint>;
+    struct TextureRef {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::bx::StringT m_name;
+        void*         m_ptr;
+        uint          m_storageSize;
+        short         m_refCount;
+        uchar         m_bbRatio;
+        uchar         m_format;
+        uchar         m_numMips;
+        ushort        m_numLayers;
+        bool          m_owned;
+        bool          m_immutable;
+        bool          m_rt;
+        // NOLINTEND
+    };
 
-    using ShaderHashMap = ::bx::HandleHashMapT<8192, uint>;
+    struct UniformRef {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::bx::StringT             m_name;
+        ::bgfx::UniformType::Enum m_type;
+        ushort                    m_num;
+        short                     m_refCount;
+        // NOLINTEND
 
-    using ProgramHashMap = ::bx::HandleHashMapT<4096, uint>;
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~UniformRef();
+#endif
+        // NOLINTEND
 
-    using TextureUpdateBatch = ::bgfx::UpdateBatchT<256>;
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 128, ::bx::Semaphore>                          m_renderSem;
-    ::ll::TypedStorage<1, 128, ::bx::Semaphore>                          m_apiSem;
-    ::ll::TypedStorage<1, 128, ::bx::Semaphore>                          m_encoderEndSem;
-    ::ll::TypedStorage<1, 64, ::bx::Mutex>                               m_encoderApiLock;
-    ::ll::TypedStorage<1, 64, ::bx::Mutex>                               m_resourceApiLock;
-    ::ll::TypedStorage<8, 464, ::bx::Thread>                             m_thread;
-    ::ll::TypedStorage<1, 64, ::bx::Mutex>                               m_perfStatsApiLock;
-    ::ll::TypedStorage<8, 216, ::bgfx::Stats>                            m_lastPerfStats;
-    ::ll::TypedStorage<2, 2, ushort>                                     m_lastNumViewStats;
-    ::ll::TypedStorage<8, 79872, ::bgfx::ViewStats[256]>                 m_lastViewStats;
-    ::ll::TypedStorage<2, 2, ushort>                                     m_lastNumEncoderStats;
-    ::ll::TypedStorage<8, 8, ::bgfx::EncoderStats*>                      m_lastEncoderStats;
-    ::ll::TypedStorage<2, 2, ushort>                                     m_numEncoderStats;
-    ::ll::TypedStorage<8, 8, ::bgfx::EncoderStats*>                      m_encoderStats;
-    ::ll::TypedStorage<8, 8, ::bgfx::Encoder*>                           m_encoder0;
-    ::ll::TypedStorage<8, 8, ::bgfx::EncoderImpl*>                       m_encoder;
-    ::ll::TypedStorage<8, 32, ::bx::HandleAlloc*>                        m_encoderHandle;
-    ::ll::TypedStorage<8, 30315392, ::bgfx::Frame[2]>                    m_frame;
-    ::ll::TypedStorage<8, 8, ::bgfx::Frame*>                             m_render;
-    ::ll::TypedStorage<8, 8, ::bgfx::Frame*>                             m_submit;
-    ::ll::TypedStorage<8, 524280, uint64[65535]>                         m_tempKeys;
-    ::ll::TypedStorage<2, 131070, ushort[65535]>                         m_tempValues;
-    ::ll::TypedStorage<4, 16384, ::bgfx::IndexBuffer[4096]>              m_indexBuffers;
-    ::ll::TypedStorage<4, 32768, ::bgfx::VertexBuffer[4096]>             m_vertexBuffers;
-    ::ll::TypedStorage<4, 81920, ::bgfx::DynamicIndexBuffer[4096]>       m_dynamicIndexBuffers;
-    ::ll::TypedStorage<4, 114688, ::bgfx::DynamicVertexBuffer[4096]>     m_dynamicVertexBuffers;
-    ::ll::TypedStorage<2, 2, ushort>                                     m_numFreeDynamicIndexBufferHandles;
-    ::ll::TypedStorage<2, 2, ushort>                                     m_numFreeDynamicVertexBufferHandles;
-    ::ll::TypedStorage<2, 2, ushort>                                     m_numFreeOcclusionQueryHandles;
-    ::ll::TypedStorage<2, 8192, ::bgfx::DynamicIndexBufferHandle[4096]>  m_freeDynamicIndexBufferHandle;
-    ::ll::TypedStorage<2, 8192, ::bgfx::DynamicVertexBufferHandle[4096]> m_freeDynamicVertexBufferHandle;
-    ::ll::TypedStorage<2, 512, ::bgfx::OcclusionQueryHandle[256]>        m_freeOcclusionQueryHandle;
-    ::ll::TypedStorage<8, 56, ::bgfx::NonLocalAllocator>                 m_dynIndexBufferAllocator;
-    ::ll::TypedStorage<2, 16388, ::bx::HandleAllocT<4096>>               m_dynamicIndexBufferHandle;
-    ::ll::TypedStorage<8, 56, ::bgfx::NonLocalAllocator>                 m_dynVertexBufferAllocator;
-    ::ll::TypedStorage<2, 16388, ::bx::HandleAllocT<4096>>               m_dynamicVertexBufferHandle;
-    ::ll::TypedStorage<2, 16388, ::bx::HandleAllocT<4096>>               m_indexBufferHandle;
-    ::ll::TypedStorage<2, 260, ::bx::HandleAllocT<64>>                   m_vertexDeclHandle;
-    ::ll::TypedStorage<2, 16388, ::bx::HandleAllocT<4096>>               m_vertexBufferHandle;
-    ::ll::TypedStorage<2, 16388, ::bx::HandleAllocT<4096>>               m_shaderHandle;
-    ::ll::TypedStorage<2, 8196, ::bx::HandleAllocT<2048>>                m_programHandle;
-    ::ll::TypedStorage<8, 16424, ::bgfx::GuardedHandleAllocPagedT<4096, 4096, ushort, ::bgfx::AllocationContext>>
-                                                                    m_textureHandle;
-    ::ll::TypedStorage<2, 16388, ::bx::HandleAllocT<4096>>          m_shaderBufferHandle;
-    ::ll::TypedStorage<2, 516, ::bx::HandleAllocT<128>>             m_frameBufferHandle;
-    ::ll::TypedStorage<2, 2052, ::bx::HandleAllocT<512>>            m_uniformHandle;
-    ::ll::TypedStorage<2, 1028, ::bx::HandleAllocT<256>>            m_occlusionQueryHandle;
-    ::ll::TypedStorage<2, 131076, ::bx::HandleAllocT<32768>>        m_accelerationStructureBufferHandle;
-    ::ll::TypedStorage<4, 6152, ::bx::HandleHashMapT<1024, uint>>   m_uniformHashMap;
-    ::ll::TypedStorage<8, 12288, ::bgfx::Context::UniformRef[512]>  m_uniformRef;
-    ::ll::TypedStorage<4, 49160, ::bx::HandleHashMapT<8192, uint>>  m_shaderHashMap;
-    ::ll::TypedStorage<8, 131072, ::bgfx::Context::ShaderRef[4096]> m_shaderRef;
-    ::ll::TypedStorage<4, 24584, ::bx::HandleHashMapT<4096, uint>>  m_programHashMap;
-    ::ll::TypedStorage<2, 12288, ::bgfx::Context::ProgramRef[2048]> m_programRef;
-    ::ll::TypedStorage<8, 163872, ::bgfx::GuardedPagedHeapBackedArray<::bgfx::Context::TextureRef, 4096>> m_textureRef;
-    ::ll::TypedStorage<8, 163840, ::bgfx::Context::ShaderBufferRef[4096]> m_shaderBufferRef;
-    ::ll::TypedStorage<8, 3072, ::bgfx::Context::FrameBufferRef[128]>     m_frameBufferRef;
-    ::ll::TypedStorage<4, 17288, ::bgfx::VertexDeclRef>                   m_declRef;
-    ::ll::TypedStorage<2, 512, ushort[256]>                               m_viewRemap;
-    ::ll::TypedStorage<4, 1056, uint[256]>                                m_seq;
-    ::ll::TypedStorage<4, 81920, ::bgfx::View[256]>                       m_view;
-    ::ll::TypedStorage<4, 256, float[16][4]>                              m_clearColor;
-    ::ll::TypedStorage<1, 1, uchar>                                       m_colorPaletteDirty;
-    ::ll::TypedStorage<8, 64, ::bgfx::Init>                               m_init;
-    ::ll::TypedStorage<8, 8, int64>                                       m_frameTimeLast;
-    ::ll::TypedStorage<4, 4, uint>                                        m_debug;
-    ::ll::TypedStorage<8, 8, int64>                                       m_rtMemoryUsed;
-    ::ll::TypedStorage<8, 8, int64>                                       m_textureMemoryUsed;
-    ::ll::TypedStorage<8, 8, int64>                                       m_shaderBufferMemoryUsed;
-    ::ll::TypedStorage<8, 112, ::bgfx::TextVideoMemBlitter>               m_textVideoMemBlitter;
-    ::ll::TypedStorage<8, 112, ::bgfx::ClearQuad>                         m_clearQuad;
-    ::ll::TypedStorage<8, 8, ::bgfx::RendererContextI*>                   m_renderCtx;
-    ::ll::TypedStorage<8, 8, ::bgfx::RendererContextI*>                   m_renderMain;
-    ::ll::TypedStorage<8, 8, ::bgfx::RendererContextI*>                   m_renderNoop;
-    ::ll::TypedStorage<4, 4, ::bgfx::InitState>                           m_initState;
-    ::ll::TypedStorage<1, 1, bool>                                        m_rendererInitialized;
-    ::ll::TypedStorage<1, 1, bool>                                        m_skipFlip;
-    ::ll::TypedStorage<1, 1, bool>                                        m_suspended;
-    ::ll::TypedStorage<1, 1, bool>                                        m_exit;
-    ::ll::TypedStorage<1, 1, bool>                                        m_flipAfterRender;
-    ::ll::TypedStorage<1, 1, bool>                                        m_singleThreaded;
-    ::ll::TypedStorage<1, 1, bool>                                        m_initSyncOptional;
-    ::ll::TypedStorage<1, 13, bool>                                       m_texturesGuarded;
-    ::ll::TypedStorage<4, 2112, ::bgfx::UpdateBatchT<256>>                m_textureUpdateBatch;
+    ::bx::Semaphore                                      m_renderSem;
+    ::bx::Semaphore                                      m_apiSem;
+    ::bx::Semaphore                                      m_encoderEndSem;
+    ::bx::Mutex                                          m_encoderApiLock;
+    ::bx::Mutex                                          m_resourceApiLock;
+    ::bx::Thread                                         m_thread;
+    ::bx::Mutex                                          m_perfStatsApiLock;
+    ::ll::UntypedStorage<8, 216>                         m_lastPerfStats;
+    ushort                                               m_lastNumViewStats;
+    ::bgfx::ViewStats                                    m_lastViewStats[256];
+    ushort                                               m_lastNumEncoderStats;
+    ::bgfx::EncoderStats*                                m_lastEncoderStats;
+    ushort                                               m_numEncoderStats;
+    ::bgfx::EncoderStats*                                m_encoderStats;
+    ::bgfx::Encoder*                                     m_encoder0;
+    ::bgfx::EncoderImpl*                                 m_encoder;
+    ::bx::HandleAlloc*                                   m_encoderHandle;
+    ::bgfx::Frame                                        m_frame[2];
+    ::bgfx::Frame*                                       m_render;
+    ::bgfx::Frame*                                       m_submit;
+    uint64                                               m_tempKeys[65535];
+    ushort                                               m_tempValues[65535];
+    ::ll::UntypedStorage<4, LL_PLATVAL_SC(65536, 16384)> m_indexBuffers;
+#if defined(LL_PLAT_C)
+    ::bgfx::VertexBuffer m_vertexBuffers[4096];
+#endif
+#if defined(LL_PLAT_A)
+    ::bgfx::VertexBuffer m_vertexBuffers[16384];
+#endif
+    ::ll::UntypedStorage<4, LL_PLATVAL_SC(327680, 81920)>  m_dynamicIndexBuffers;
+    ::ll::UntypedStorage<4, LL_PLATVAL_SC(458752, 114688)> m_dynamicVertexBuffers;
+    ushort                                                 m_numFreeDynamicIndexBufferHandles;
+    ushort                                                 m_numFreeDynamicVertexBufferHandles;
+    ushort                                                 m_numFreeOcclusionQueryHandles;
+    ::ll::UntypedStorage<2, LL_PLATVAL_SC(32768, 8192)>    m_freeDynamicIndexBufferHandle;
+    ::ll::UntypedStorage<2, LL_PLATVAL_SC(32768, 8192)>    m_freeDynamicVertexBufferHandle;
+    ::ll::UntypedStorage<2, 512>                           m_freeOcclusionQueryHandle;
+    ::ll::UntypedStorage<8, 56>                            m_dynIndexBufferAllocator;
+    ::ll::UntypedStorage<2, LL_PLATVAL_SC(65540, 16388)>   m_dynamicIndexBufferHandle;
+    ::ll::UntypedStorage<8, 56>                            m_dynVertexBufferAllocator;
+    ::ll::UntypedStorage<2, LL_PLATVAL_SC(65540, 16388)>   m_dynamicVertexBufferHandle;
+    ::ll::UntypedStorage<2, LL_PLATVAL_SC(65540, 16388)>   m_indexBufferHandle;
+    ::ll::UntypedStorage<2, 260>                           m_vertexDeclHandle;
+    ::ll::UntypedStorage<2, LL_PLATVAL_SC(65540, 16388)>   m_vertexBufferHandle;
+    ::ll::UntypedStorage<2, 16388>                         m_shaderHandle;
+    ::ll::UntypedStorage<2, 8196>                          m_programHandle;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(16416, 16424)>   m_textureHandle;
+    ::ll::UntypedStorage<2, 16388>                         m_shaderBufferHandle;
+    ::ll::UntypedStorage<2, 516>                           m_frameBufferHandle;
+    ::ll::UntypedStorage<2, 2052>                          m_uniformHandle;
+    ::ll::UntypedStorage<2, 1028>                          m_occlusionQueryHandle;
+    ::ll::UntypedStorage<2, 131076>                        m_accelerationStructureBufferHandle;
+    ::ll::UntypedStorage<4, 6152>                          m_uniformHashMap;
+    ::bgfx::Context::UniformRef                            m_uniformRef[512];
+    ::ll::UntypedStorage<4, 49160>                         m_shaderHashMap;
+    ::bgfx::Context::ShaderRef                             m_shaderRef[4096];
+    ::ll::UntypedStorage<4, 24584>                         m_programHashMap;
+    ::bgfx::Context::ProgramRef                            m_programRef[2048];
+    ::ll::UntypedStorage<8, 163872>                        m_textureRef;
+    ::bgfx::Context::ShaderBufferRef                       m_shaderBufferRef[4096];
+    ::bgfx::Context::FrameBufferRef                        m_frameBufferRef[128];
+    ::bgfx::VertexDeclRef                                  m_declRef;
+    ushort                                                 m_viewRemap[256];
+    uint                                                   m_seq[256];
+    ::bgfx::View                                           m_view[256];
+    float                                                  m_clearColor[16][4];
+    uchar                                                  m_colorPaletteDirty;
+    ::ll::UntypedStorage<8, 64>                            m_init;
+    int64                                                  m_frameTimeLast;
+    uint                                                   m_debug;
+    int64                                                  m_rtMemoryUsed;
+    int64                                                  m_textureMemoryUsed;
+    int64                                                  m_shaderBufferMemoryUsed;
+    ::ll::UntypedStorage<8, 112>                           m_textVideoMemBlitter;
+    ::ll::UntypedStorage<8, 112>                           m_clearQuad;
+    ::bgfx::RendererContextI*                              m_renderCtx;
+    ::bgfx::RendererContextI*                              m_renderMain;
+    ::bgfx::RendererContextI*                              m_renderNoop;
+    ::bgfx::InitState                                      m_initState;
+    bool                                                   m_rendererInitialized;
+    bool                                                   m_skipFlip;
+    bool                                                   m_suspended;
+    bool                                                   m_exit;
+    bool                                                   m_flipAfterRender;
+    bool                                                   m_singleThreaded;
+    bool                                                   m_initSyncOptional;
+    bool                                                   m_texturesGuarded;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(64, 16), 2052>      m_textureUpdateBatch;
     // NOLINTEND
 
 public:
@@ -278,13 +323,15 @@ public:
     // NOLINTBEGIN
     MCNAPI Context();
 
+    MCNAPI ~Context();
+
     MCNAPI void _initBegin();
 
-    MCAPI bool _initFinalize();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool _initFinalize();
 
     MCNAPI void _initPending(bool async);
 
-    MCNAPI void _shutdownBegin();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _shutdownBegin();
 
     MCNAPI void _shutdownFinalize();
 
@@ -392,7 +439,7 @@ public:
 
     MCNAPI void flushTextureUpdateBatch(::bgfx::CommandBuffer& _cmdbuf);
 
-    MCAPI uint frame(uint _flags);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) uint frame(uint _flags);
 
     MCNAPI ::bgfx::Stats const getPerfStats();
 
@@ -408,9 +455,9 @@ public:
 
     MCNAPI void reset(uint _width, uint _height, uint _flags);
 
-    MCNAPI void setName(::bgfx::ShaderHandle _handle, ::bx::StringView const& _name);
-
     MCNAPI void setName(::bgfx::ShaderBufferHandle _handle, ::bx::StringView const& _name);
+
+    MCNAPI void setName(::bgfx::ShaderHandle _handle, ::bx::StringView const& _name);
 
     MCNAPI void setViewName(ushort _id, char const* _name);
 
@@ -422,11 +469,11 @@ public:
 
     MCNAPI void textureDecRef(::bgfx::TextureHandle _handle);
 
-    MCNAPI void update(::bgfx::ShaderBufferHandle _handle, uint _offset, ::bgfx::Memory const* _mem);
-
     MCNAPI void update(::bgfx::DynamicIndexBufferHandle _handle, uint _startIndex, ::bgfx::Memory const* _mem);
 
     MCNAPI void update(::bgfx::DynamicVertexBufferHandle _handle, uint _startVertex, ::bgfx::Memory const* _mem);
+
+    MCNAPI void update(::bgfx::ShaderBufferHandle _handle, uint _offset, ::bgfx::Memory const* _mem);
 
     MCNAPI void
     updateOffset(::bgfx::DynamicIndexBufferHandle _handle, uint _offset, uint _declStride, ::bgfx::Memory const* _mem);
@@ -449,8 +496,6 @@ public:
     );
 
     MCNAPI ::bgfx::TextureHandle wrapExternalTexture(::bgfx::RendererType::Enum _type, void* _texturePtr);
-
-    MCNAPI ~Context();
     // NOLINTEND
 
 public:
@@ -462,13 +507,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

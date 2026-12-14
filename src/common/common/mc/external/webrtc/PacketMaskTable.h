@@ -12,36 +12,46 @@ class PacketMaskTable {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnk581c3c;
-    ::ll::UntypedStorage<1, 288> mUnkfa290d;
+    ::ll::UntypedStorage<8, 8>   mUnk706eab;
+    ::ll::UntypedStorage<1, 288> mUnkd57b8d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PacketMaskTable& operator=(PacketMaskTable const&);
-    PacketMaskTable(PacketMaskTable const&);
-    PacketMaskTable();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::webrtc::ArrayView<uchar const> LookUp(int num_media_packets, int num_fec_packets);
-
     MCNAPI PacketMaskTable(::webrtc::FecMaskType fec_mask_type, int num_media_packets);
 
     MCNAPI ~PacketMaskTable();
+
+    MCNAPI ::webrtc::ArrayView<uchar const> LookUp(int num_media_packets, int num_fec_packets);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PacketMaskTable& operator=(PacketMaskTable const&);
+    PacketMaskTable();
+    PacketMaskTable(PacketMaskTable const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static uchar const* PickTable(::webrtc::FecMaskType fec_mask_type, int num_media_packets);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::FecMaskType fec_mask_type, int num_media_packets);
+    MCNAPI void* $constructor(::webrtc::FecMaskType fec_mask_type, int num_media_packets);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

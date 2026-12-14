@@ -16,8 +16,20 @@ struct ScriptWorldClockTimeMarkerAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::WorldClock*> const> mClock;
-    ::ll::TypedStorage<8, 48, ::HashedString>                      mTimeMarkerName;
+    ::gsl::not_null<::WorldClock*> const mClock;
+    ::HashedString                       mTimeMarkerName;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptWorldClockTimeMarkerAfterEventIntermediateData(::gsl::not_null<::WorldClock*> const, ::HashedString const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldClockTimeMarkerAfterEventIntermediateData();
     // NOLINTEND
 };
 

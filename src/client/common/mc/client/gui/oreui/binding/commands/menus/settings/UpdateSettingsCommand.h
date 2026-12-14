@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/TelemetryBatcher.h"
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,24 +18,20 @@ class UpdateSettingsCommand : public ::OreUI::CommandGroupBase<::OreUI::UpdateSe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::Settings::IRegistry>()>>        mSettingsRegistryFunc;
-    ::ll::TypedStorage<8, 72, ::OreUI::TelemetryBatcher>                                          mTelemetryBatcher;
-    ::ll::TypedStorage<1, 1, bool>                                                                mIsPreGame;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, bool>>          mUpdateBoolean;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, int>>           mUpdateOption;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string>> mUpdateString;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, double>>        mUpdateNumber;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>>                mCommitString;
+    ::std::function<::std::shared_ptr<::Settings::IRegistry>()>         mSettingsRegistryFunc;
+    ::OreUI::TelemetryBatcher                                           mTelemetryBatcher;
+    bool                                                                mIsPreGame;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mUpdateBoolean;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mUpdateOption;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mUpdateString;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mUpdateNumber;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mCommitString;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UpdateSettingsCommand();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UpdateSettingsCommand() /*override*/ = default;
+    virtual ~UpdateSettingsCommand() /*override*/;
     // NOLINTEND
 
 public:
@@ -46,9 +41,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UpdateSettingsCommand();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

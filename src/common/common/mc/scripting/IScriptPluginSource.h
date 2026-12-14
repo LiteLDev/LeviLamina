@@ -21,4 +21,10 @@ public:
 
     virtual ::std::string removeRootFromPath(::std::string const& path) = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IScriptPluginSource() = default;
+    // NOLINTEND
 };

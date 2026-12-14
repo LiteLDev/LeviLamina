@@ -11,7 +11,7 @@ struct DeprecatedFallOnComponent : public ::SharedTypes::v1_26_20::BlockDefiniti
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mMinimumFallDistance;
+    float mMinimumFallDistance;
     // NOLINTEND
 
 public:

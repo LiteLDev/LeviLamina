@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/item/FertilizerType.h"
 #include "mc/world/level/block/BlockType.h"
 
@@ -19,13 +18,10 @@ class IConstBlockSource;
 class Vec3;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class PaleHangingMossBlock : public ::BlockType {
-public:
-    // prevent constructor by default
-    PaleHangingMossBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -59,6 +55,8 @@ public:
     virtual bool
     onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fType) const
         /*override*/;
+
+    virtual ~PaleHangingMossBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -72,9 +70,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PaleHangingMossBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -110,8 +114,6 @@ public:
 
     MCNAPI bool
     $onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fType) const;
-
-
     // NOLINTEND
 
 public:

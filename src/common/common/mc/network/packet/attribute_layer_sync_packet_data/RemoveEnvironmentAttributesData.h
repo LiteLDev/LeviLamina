@@ -16,9 +16,9 @@ struct RemoveEnvironmentAttributesData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                mLayerName;
-    ::ll::TypedStorage<4, 4, ::DimensionType>               mLayerDimensionId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mAttributes;
+    ::std::string                mLayerName;
+    ::DimensionType              mLayerDimensionId;
+    ::std::vector<::std::string> mAttributes;
     // NOLINTEND
 
 public:

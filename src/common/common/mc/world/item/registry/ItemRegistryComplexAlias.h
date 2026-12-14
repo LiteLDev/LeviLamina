@@ -11,9 +11,9 @@ struct ItemRegistryComplexAlias {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::HashedString(short)>>                        mCallback;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::reference_wrapper<::HashedString const>>> mSplitNames;
-    ::ll::TypedStorage<1, 1, bool>                                                           allowCommands;
+    ::std::function<::HashedString(short)>                        mCallback;
+    ::std::vector<::std::reference_wrapper<::HashedString const>> mSplitNames;
+    bool                                                          allowCommands;
     // NOLINTEND
 
 public:
@@ -25,6 +25,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

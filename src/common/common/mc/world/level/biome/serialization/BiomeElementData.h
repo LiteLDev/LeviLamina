@@ -6,17 +6,48 @@
 #include "mc/util/molang/ExpressionOp.h"
 #include "mc/world/level/biome/serialization/BiomeSurfaceMaterialData.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class BinaryStream;
+class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+#endif
+// clang-format on
+
 struct BiomeElementData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                       mNoiseFreqScale;
-    ::ll::TypedStorage<4, 4, float>                       mNoiseLowerBound;
-    ::ll::TypedStorage<4, 4, float>                       mNoiseUpperBound;
-    ::ll::TypedStorage<2, 2, ::ExpressionOp>              mHeightMinType;
-    ::ll::TypedStorage<2, 2, ushort>                      mHeightMin;
-    ::ll::TypedStorage<2, 2, ::ExpressionOp>              mHeightMaxType;
-    ::ll::TypedStorage<2, 2, ushort>                      mHeightMax;
-    ::ll::TypedStorage<4, 24, ::BiomeSurfaceMaterialData> mAdjustedMaterials;
+    float                      mNoiseFreqScale;
+    float                      mNoiseLowerBound;
+    float                      mNoiseUpperBound;
+    ::ExpressionOp             mHeightMinType;
+    ushort                     mHeightMin;
+    ::ExpressionOp             mHeightMaxType;
+    ushort                     mHeightMax;
+    ::BiomeSurfaceMaterialData mAdjustedMaterials;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void write(::BinaryStream& stream) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BiomeElementData() = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Bedrock::Result<::BiomeElementData> read(::ReadOnlyBinaryStream& stream);
+#endif
     // NOLINTEND
 };

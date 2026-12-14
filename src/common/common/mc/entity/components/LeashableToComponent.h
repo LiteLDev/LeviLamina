@@ -16,8 +16,8 @@ struct LeashableToComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCanRetrieveFrom;
-    ::ll::TypedStorage<1, 1, bool> mCanLeashToWithoutSneaking;
+    bool mCanRetrieveFrom;
+    bool mCanLeashToWithoutSneaking;
     // NOLINTEND
 
 public:

@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/world/level/newbiome/operation_node_details/NeighborhoodReader.h"
+#endif
 #include "mc/world/level/newbiome/operation_node_filters/FilterBase.h"
 
 // auto generated forward declare list
@@ -16,8 +19,40 @@ class PromoteCenter : public ::OperationNodeFilters::FilterBase<3, 3, ::Biome co
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Biome const*> mFrom;
-    ::ll::TypedStorage<8, 8, ::Biome const*> mTo;
+    ::Biome const* mFrom;
+    ::Biome const* mTo;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PromoteCenter(::Biome const& from, ::Biome const& to);
+
+    MCNAPI ::Biome const* operator()(::OperationNodeDetails::NeighborhoodReader<::Biome const*, 1, 1>& reader) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PromoteCenter(::Biome const& from, ::Biome const& to);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PromoteCenter();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Biome const& from, ::Biome const& to);
+#endif
     // NOLINTEND
 };
 

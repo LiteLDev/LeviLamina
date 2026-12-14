@@ -11,8 +11,8 @@
 // clang-format off
 class INetworkGameConnector;
 class ResourcePackManager;
-struct StoreDataDrivenScreenParams;
 namespace Social { class IUserManager; }
+struct StoreDataDrivenScreenParams;
 // clang-format on
 
 class IMinecraftScreenModel {

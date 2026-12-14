@@ -8,9 +8,10 @@ struct ItemTag;
 // clang-format on
 
 namespace VanillaItemTags {
+
 // static variables
 // NOLINTBEGIN
-MCAPI ::ItemTag const& Armor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& Armor();
 
 MCNAPI ::ItemTag const& Arrows();
 
@@ -52,13 +53,13 @@ MCNAPI ::ItemTag const& GoldenTier();
 
 MCNAPI ::ItemTag const& HangingActor();
 
-MCAPI ::ItemTag const& HangingSign();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& HangingSign();
 
 MCNAPI ::ItemTag const& Harness();
 
 MCNAPI ::ItemTag const& Hatchet();
 
-MCAPI ::ItemTag const& Hoe();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& Hoe();
 
 MCNAPI ::ItemTag const& HorseArmor();
 
@@ -68,7 +69,7 @@ MCNAPI ::ItemTag const& LeatherTier();
 
 MCNAPI ::ItemTag const& LecternBooks();
 
-MCAPI ::ItemTag const& Logs();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& Logs();
 
 MCNAPI ::ItemTag const& LogsThatBurn();
 
@@ -88,21 +89,21 @@ MCNAPI ::ItemTag const& NautilusArmor();
 
 MCNAPI ::ItemTag const& NetheriteTier();
 
-MCAPI ::ItemTag const& Pickaxe();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& Pickaxe();
 
 MCNAPI ::ItemTag const& PiglinLoved();
 
 MCNAPI ::ItemTag const& PiglinRepellents();
 
-MCAPI ::ItemTag const& Planks();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& Planks();
 
 MCNAPI ::ItemTag const& Sand();
 
-MCAPI ::ItemTag const& Shears();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& Shears();
 
-MCAPI ::ItemTag const& Shovel();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& Shovel();
 
-MCAPI ::ItemTag const& Sign();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& Sign();
 
 MCNAPI ::ItemTag const& SoulFireBaseBlocks();
 
@@ -142,15 +143,15 @@ MCNAPI ::ItemTag const& SulfurCubeArchetypeSlowSliding();
 
 MCNAPI ::ItemTag const& SulfurCubeArchetypeSticky();
 
-MCAPI ::ItemTag const& Sword();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& Sword();
 
 MCNAPI ::ItemTag const& Tool();
 
-MCAPI ::ItemTag const& TransformMaterials();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& TransformMaterials();
 
-MCAPI ::ItemTag const& TransformTemplates();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& TransformTemplates();
 
-MCAPI ::ItemTag const& TransformableItems();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemTag const& TransformableItems();
 
 MCNAPI ::ItemTag const& Trident();
 

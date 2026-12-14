@@ -19,14 +19,8 @@ class UserInitiatedAbortCause : public ::dcsctp::Parameter,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkcbf4a2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkcc844f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UserInitiatedAbortCause& operator=(UserInitiatedAbortCause const&);
-    UserInitiatedAbortCause(UserInitiatedAbortCause const&);
-    UserInitiatedAbortCause();
 
 public:
     // virtual functions
@@ -39,6 +33,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit UserInitiatedAbortCause(::std::string_view);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UserInitiatedAbortCause& operator=(UserInitiatedAbortCause const&);
+    UserInitiatedAbortCause();
+    UserInitiatedAbortCause(UserInitiatedAbortCause const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::dcsctp::UserInitiatedAbortCause> Parse(::webrtc::ArrayView<uchar const> data);
@@ -47,7 +55,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -56,8 +64,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

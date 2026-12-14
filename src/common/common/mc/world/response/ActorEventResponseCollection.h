@@ -2,22 +2,20 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 class ActorEventResponse;
 class SemVersion;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+template <typename T0, typename... T1> class Factory;
 // clang-format on
 
 struct ActorEventResponseCollection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ActorEventResponse>>> mResponses;
+    ::std::vector<::std::shared_ptr<::ActorEventResponse>> mResponses;
     // NOLINTEND
 
 public:

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/util/FloatRange.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
 #include "mc/world/actor/ActorFilterGroup.h"
 
@@ -14,35 +13,52 @@ class AngryComponent;
 class EntityContext;
 class HashedString;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 class AngryDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                            mDuration;
-    ::ll::TypedStorage<4, 4, int>                            mDurationDelta;
-    ::ll::TypedStorage<1, 1, bool>                           mBroadcastAnger;
-    ::ll::TypedStorage<1, 1, bool>                           mBroadcastOnAttack;
-    ::ll::TypedStorage<1, 1, bool>                           mBroadcastOnBeingAttacked;
-    ::ll::TypedStorage<1, 1, bool>                           mBroadcastAngerWhenDying;
-    ::ll::TypedStorage<4, 4, int>                            mBroadcastRange;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>            mBroadcastFilter;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>     mOnCalm;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>> mBroadcastTargets;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>            mSubjectFilter;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mAngrySound;
-    ::ll::TypedStorage<4, 8, ::FloatRange>                   mSoundInterval;
+    int                           mDuration;
+    int                           mDurationDelta;
+    bool                          mBroadcastAnger;
+    bool                          mBroadcastOnAttack;
+    bool                          mBroadcastOnBeingAttacked;
+    bool                          mBroadcastAngerWhenDying;
+    int                           mBroadcastRange;
+    ::ActorFilterGroup            mBroadcastFilter;
+    ::ActorDefinitionTrigger      mOnCalm;
+    ::std::vector<::HashedString> mBroadcastTargets;
+    ::ActorFilterGroup            mSubjectFilter;
+    ::std::string                 mAngrySound;
+    ::FloatRange                  mSoundInterval;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AngryDefinition();
+#endif
+
     MCNAPI void addBroadcastTargetByName(::std::string const& name);
 
     MCNAPI void initialize(::EntityContext& entity, ::AngryComponent& component) const;
 
     MCNAPI void uninitialize(::EntityContext& entity, ::AngryComponent&) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~AngryDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AngryDefinition() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -50,5 +66,21 @@ public:
     // NOLINTBEGIN
     MCNAPI static void
     buildSchema(::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::AngryDefinition>>& root);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

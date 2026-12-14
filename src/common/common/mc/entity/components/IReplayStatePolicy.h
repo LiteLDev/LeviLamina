@@ -16,7 +16,13 @@ struct IReplayStatePolicy {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IReplayStatePolicy() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IReplayStatePolicy();
+#endif
 
     virtual bool isReplayNeeded(::AdvanceFrameResult result) const = 0;
 
@@ -24,5 +30,13 @@ public:
     shouldCorrectMovement(::EntityContext&, ::PlayerAuthInputPacket const&, uint64, uchar, bool) = 0;
 
     virtual void notifyOfExternalCorrection(uint64 frame) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

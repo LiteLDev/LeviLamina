@@ -9,6 +9,7 @@
 // clang-format off
 class ExplosionDecayFunction;
 class LootItemFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptExplosionDecayFunction : public ::ScriptModuleMinecraft::ScriptLootI
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ExplosionDecayFunction const&> mFunction;
+    ::ExplosionDecayFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptExplosionDecayFunction& operator=(ScriptExplosionDecayFunction const&);
-    ScriptExplosionDecayFunction(ScriptExplosionDecayFunction const&);
-    ScriptExplosionDecayFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptExplosionDecayFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptExplosionDecayFunction(::Scripting::WeakLifetimeScope const&, ::ExplosionDecayFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptExplosionDecayFunction& operator=(ScriptExplosionDecayFunction const&);
+    ScriptExplosionDecayFunction();
+    ScriptExplosionDecayFunction(ScriptExplosionDecayFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

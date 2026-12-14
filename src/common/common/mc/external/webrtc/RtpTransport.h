@@ -6,11 +6,11 @@
 #include "mc/external/webrtc/EcnMarking.h"
 #include "mc/external/webrtc/RtpTransportInternal.h"
 #include "mc/external/webrtc/Socket.h"
-#include "mc/external/webrtc/flat_tree.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class CopyOnWriteBuffer; }
+namespace webrtc { class FieldTrialsView; }
 namespace webrtc { class PacketTransportInternal; }
 namespace webrtc { class ReceivedIpPacket; }
 namespace webrtc { class RtpDemuxerCriteria; }
@@ -21,6 +21,7 @@ namespace webrtc { struct NetworkRoute; }
 namespace webrtc { struct RtpExtension; }
 namespace webrtc { struct SentPacketInfo; }
 namespace webrtc { struct identity; }
+namespace webrtc::flat_containers_internal { template <typename T0, typename T1, typename T2, typename T3> class flat_tree; }
 // clang-format on
 
 namespace webrtc {
@@ -29,24 +30,18 @@ class RtpTransport : public ::webrtc::RtpTransportInternal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>   mUnk8562fd;
-    ::ll::UntypedStorage<8, 8>   mUnk5a98c3;
-    ::ll::UntypedStorage<8, 8>   mUnkbd7226;
-    ::ll::UntypedStorage<1, 1>   mUnk97e80b;
-    ::ll::UntypedStorage<1, 1>   mUnkae4dea;
-    ::ll::UntypedStorage<1, 1>   mUnk267e0f;
-    ::ll::UntypedStorage<8, 248> mUnkdfc999;
-    ::ll::UntypedStorage<1, 23>  mUnk8b2dfc;
-    ::ll::UntypedStorage<1, 1>   mUnkb355f1;
-    ::ll::UntypedStorage<1, 1>   mUnk86a616;
-    ::ll::UntypedStorage<8, 8>   mUnkf5a1f2;
+    ::ll::UntypedStorage<1, 1>                       mUnk8562fd;
+    ::ll::UntypedStorage<8, 8>                       mUnkde82e1;
+    ::ll::UntypedStorage<8, 8>                       mUnk5c427f;
+    ::ll::UntypedStorage<1, 1>                       mUnk97e80b;
+    ::ll::UntypedStorage<1, 1>                       mUnkae4dea;
+    ::ll::UntypedStorage<1, 1>                       mUnk267e0f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(248, 200)> mUnk848f47;
+    ::ll::UntypedStorage<1, 23>                      mUnk2f29fd;
+    ::ll::UntypedStorage<1, 1>                       mUnkb355f1;
+    ::ll::UntypedStorage<1, 1>                       mUnk86a616;
+    ::ll::UntypedStorage<8, 8>                       mUnk99619b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpTransport& operator=(RtpTransport const&);
-    RtpTransport(RtpTransport const&);
-    RtpTransport();
 
 public:
     // virtual functions
@@ -110,6 +105,10 @@ public:
         flat_tree<uint, ::webrtc::identity, ::std::less<void>, ::std::vector<uint>>
         GetSsrcsForSink(::webrtc::RtpPacketSinkInterface* sink);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsTransportWritable();
+#endif
+
     MCNAPI void MaybeSignalReadyToSend();
 
     MCNAPI void
@@ -127,15 +126,35 @@ public:
         int                                       flags
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void SetReadyToSend(bool rtcp, bool ready);
+#endif
+
     MCNAPI void SetRtcpPacketTransport(::webrtc::PacketTransportInternal* new_packet_transport);
 
     MCNAPI void SetRtpPacketTransport(::webrtc::PacketTransportInternal* new_packet_transport);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtpTransport(bool rtcp_mux_enabled, ::webrtc::FieldTrialsView const& field_trials);
+
+    RtpTransport(::webrtc::RtpTransport const&) = default;
+
+    ::webrtc::RtpTransport& operator=(::webrtc::RtpTransport const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpTransport();
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -177,8 +196,6 @@ public:
     MCNAPI void $OnRtcpPacketReceived(::webrtc::ReceivedIpPacket const& received_packet);
 
     MCNAPI void $OnWritableState(::webrtc::PacketTransportInternal* packet_transport);
-
-
     // NOLINTEND
 
 public:

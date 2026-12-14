@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockSupportType.h"
 #include "mc/world/level/block/BlockType.h"
 
@@ -18,6 +17,7 @@ class GetCollisionShapeInterface;
 class IConstBlockSource;
 class NeighborBlockDirections;
 namespace BlockEvents { class BlockQueuedTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class ChorusPlantBlock : public ::BlockType {
@@ -51,17 +51,37 @@ public:
     virtual bool isLavaBlocking() const /*override*/;
 
     virtual bool canProvideSupport(::Block const&, uchar, ::BlockSupportType) const /*override*/;
+
+    virtual ~ChorusPlantBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_A)
+    MCNAPI ChorusPlantBlock(::std::string const& nameId, int id);
+#endif
+
+#if !defined(LL_PLAT_C)
     MCNAPI ::AABB const&
     _getShape(::Block const& block, ::IConstBlockSource const&, ::BlockPos const& pos, ::AABB& bufferValue) const;
 #endif
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChorusPlantBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChorusPlantBlock();
     // NOLINTEND
 
 public:
@@ -74,8 +94,16 @@ public:
         ::NeighborBlockDirections  directionsToCheck
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::NeighborBlockDirections getConnectionsFromState(::Block const& block);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
 #endif
     // NOLINTEND
 
@@ -107,8 +135,6 @@ public:
     MCNAPI bool $isLavaBlocking() const;
 
     MCNAPI bool $canProvideSupport(::Block const&, uchar, ::BlockSupportType) const;
-
-
     // NOLINTEND
 
 public:

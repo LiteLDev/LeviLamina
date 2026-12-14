@@ -2,15 +2,32 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class Vec3;
+#endif
+// clang-format on
+
 namespace BlockTransformationSerializer {
 
 struct RotationBindingType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> x;
-    ::ll::TypedStorage<4, 4, int> y;
-    ::ll::TypedStorage<4, 4, int> z;
+    int x;
+    int y;
+    int z;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::BlockTransformationSerializer::RotationBindingType getRotationTypeFromVec3(::Vec3 const& arr);
+
+    MCNAPI static ::Vec3 getVec3FromXYZRotation(int x, int y, int z);
+#endif
     // NOLINTEND
 };
 

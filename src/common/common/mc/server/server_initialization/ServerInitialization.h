@@ -3,17 +3,18 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
 class ServerNetworkSystem;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace ServerInitialization { class IServerInitializer; }
 namespace ServerInitialization { struct ServerInitResult; }
 // clang-format on
 
 namespace ServerInitialization {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::unique_ptr<::ServerInitialization::IServerInitializer> createServerInitializer(uchar asyncCount);

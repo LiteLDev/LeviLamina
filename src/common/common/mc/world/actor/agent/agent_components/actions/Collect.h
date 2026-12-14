@@ -11,8 +11,8 @@ struct Collect {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::AgentComponents::CollectionSpecification> spec;
-    ::ll::TypedStorage<4, 4, int>                                        itemId;
+    ::AgentComponents::CollectionSpecification spec;
+    int                                        itemId;
     // NOLINTEND
 };
 

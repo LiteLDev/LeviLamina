@@ -10,8 +10,18 @@ namespace webrtc {
 
 class VideoContentTypeExtension {
 public:
+    // VideoContentTypeExtension inner types define
+#if !defined(LL_PLAT_A)
+    using value_type = ::webrtc::VideoContentType;
+#endif
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool Parse(::webrtc::ArrayView<uchar const> data, ::webrtc::VideoContentType* content_type);
+#endif
+
     MCNAPI static bool Write(::webrtc::ArrayView<uchar> data, ::webrtc::VideoContentType content_type);
     // NOLINTEND
 };

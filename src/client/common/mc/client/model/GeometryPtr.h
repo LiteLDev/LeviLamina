@@ -4,6 +4,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Geometry;
+#endif
 class GeometryGroup;
 class GeometryInfo;
 class HashedString;
@@ -13,12 +16,8 @@ class GeometryPtr {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GeometryInfo>> mGeometryInfoPtr;
+    ::std::shared_ptr<::GeometryInfo> mGeometryInfoPtr;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GeometryPtr();
 
 public:
     // virtual functions
@@ -29,7 +28,31 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI GeometryPtr(::GeometryGroup& group, ::HashedString const& name);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) GeometryPtr(::GeometryGroup& group, ::HashedString const& name);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::HashedString const& getName() const;
+
+    MCNAPI bool isNull() const;
+
+    MCNAPI ::Geometry* operator->();
+
+    MCNAPI ::Geometry const* operator->() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GeometryPtr() = default;
+
+    GeometryPtr(::GeometryPtr const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GeometryPtr& operator=(GeometryPtr const&);
     // NOLINTEND
 
 public:
@@ -41,13 +64,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::GeometryGroup& group, ::HashedString const& name);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::GeometryGroup& group, ::HashedString const& name);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 
 public:

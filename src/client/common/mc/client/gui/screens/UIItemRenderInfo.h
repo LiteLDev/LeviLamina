@@ -6,7 +6,6 @@ struct UIItemRenderInfo {
 public:
     // UIItemRenderInfo inner types define
     enum class Flags : uchar {
-        // bitfield representation
         Default          = 0,
         NeedsDepth       = 1 << 0,
         DoubleSidedAlpha = 1 << 1,
@@ -17,6 +16,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar> info;
+    uchar info;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit UIItemRenderInfo(uchar const);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIItemRenderInfo();
     // NOLINTEND
 };

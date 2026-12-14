@@ -17,14 +17,14 @@ class ScriptServerGraphicsModuleFactory : public ::Scripting::GenericModuleBindi
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkfdad11;
+    ::ll::UntypedStorage<8, 8> mUnk7f495a;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptServerGraphicsModuleFactory& operator=(ScriptServerGraphicsModuleFactory const&);
-    ScriptServerGraphicsModuleFactory(ScriptServerGraphicsModuleFactory const&);
-    ScriptServerGraphicsModuleFactory();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScriptServerGraphicsModuleFactory() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -41,9 +41,19 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptServerGraphicsModuleFactory& operator=(ScriptServerGraphicsModuleFactory const&);
+    ScriptServerGraphicsModuleFactory();
+    ScriptServerGraphicsModuleFactory(ScriptServerGraphicsModuleFactory const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static char const*& ModuleName();
+#endif
 
     MCNAPI static ::mce::UUID& ModuleUUID();
     // NOLINTEND
@@ -51,7 +61,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ServerLevel* serverLevel);
+    MCNAPI void* $constructor(::ServerLevel* serverLevel);
     // NOLINTEND
 
 public:

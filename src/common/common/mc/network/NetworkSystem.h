@@ -4,22 +4,33 @@
 
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/BinaryStream.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
+#if defined(LL_PLAT_A)
+#include "mc/network/DevConnectionQuality.h"
+#endif
 #include "mc/network/NetworkEnableDisableListener.h"
 #include "mc/network/NetworkSettingOptions.h"
 #include "mc/network/PacketGroupDefinition.h"
 #include "mc/network/RakNetConnector.h"
 #include "mc/network/RakPeerHelper.h"
+#if defined(LL_PLAT_A)
+#include "mc/network/TransportLayer.h"
+#endif
 #include "mc/network/connection/DisconnectFailReason.h"
 
 // auto generated forward declare list
 // clang-format off
 class AppPlatform;
+#if defined(LL_PLAT_A)
+class CompressedNetworkPeer;
+class EncryptedNetworkPeer;
+#endif
 class IPacketObserver;
+#if !defined(LL_PLAT_A)
 class IPacketSecurityController;
+#endif
 class IPacketSerializationController;
 class LocalConnector;
 class NetEventCallback;
@@ -35,9 +46,15 @@ class ServerLocator;
 class TaskGroup;
 class WeakEntityRef;
 class WebKey;
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
+#endif
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Json { class Value; }
 namespace cereal { struct ReflectionCtx; }
+#if defined(LL_PLAT_A)
+struct NetworkIdentifierWithSubId;
+#endif
 // clang-format on
 
 class NetworkSystem : public ::RakNetConnector::ConnectionCallbacks,
@@ -51,17 +68,19 @@ public:
     // clang-format on
 
     // NetworkSystem inner types define
+    using IncomingPacketQueueArray = ::std::unique_ptr<::NetworkSystem::IncomingPacketQueue>[4];
+
     struct Dependencies {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::Scheduler>>                 receiveThread;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RemoteConnector>>                  remoteConnector;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ServerLocator>>                    serverLocator;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::AppPlatform>>            appPlatform;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner>> networkSessionOwner;
-        ::ll::TypedStorage<4, 20, ::NetworkSettingOptions>                              networkSettingOptions;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPacketSerializationController>>   serializationController;
+        ::std::reference_wrapper<::Scheduler>                receiveThread;
+        ::std::unique_ptr<::RemoteConnector>                 remoteConnector;
+        ::std::unique_ptr<::ServerLocator>                   serverLocator;
+        ::Bedrock::NonOwnerPointer<::AppPlatform>            appPlatform;
+        ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner> networkSessionOwner;
+        ::NetworkSettingOptions                              networkSettingOptions;
+        ::std::unique_ptr<::IPacketSerializationController>  serializationController;
         // NOLINTEND
 
     public:
@@ -73,7 +92,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -81,61 +100,56 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::NetEventCallback&> mCallbacksObj;
+        ::NetEventCallback& mCallbacksObj;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit IncomingPacketQueue(::NetEventCallback&);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         IncomingPacketQueue& operator=(IncomingPacketQueue const&);
-        IncomingPacketQueue(IncomingPacketQueue const&);
         IncomingPacketQueue();
+        // NOLINTEND
     };
-
-    using IncomingPacketQueueArray = ::std::unique_ptr<::NetworkSystem::IncomingPacketQueue>[4];
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner>>           mNetworkSessionOwner;
-    ::ll::TypedStorage<8, 80, ::std::recursive_mutex>                                         mConnectionsMutex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::NetworkConnection>>>          mConnections;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LocalConnector>>                            mLocalConnector;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PacketGroupDefinition::PacketGroupBuilder>> mPacketGroupBuilder;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RemoteConnector>>                            mRemoteConnector;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ServerLocator>>                              mServerLocator;
-    ::ll::TypedStorage<8, 8, uint64>                                                          mCurrentConnection;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<void>>                              mReceiveTask;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                                  mReceiveTaskGroup;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IPacketObserver>>                  mPacketObserver;
-    ::ll::TypedStorage<8, 8, ::Scheduler&>                                                    mMainThread;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                  mReceiveBuffer;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                  mSendBuffer;
-    ::ll::TypedStorage<8, 80, ::BinaryStream>                                                 mSendStream;
-    ::ll::TypedStorage<8, 32, ::std::unique_ptr<::NetworkSystem::IncomingPacketQueue>[4]>     mIncomingPackets;
-    ::ll::TypedStorage<1, 1, bool>                                                            mUseIPv6Only;
-    ::ll::TypedStorage<2, 2, ushort>                                                          mDefaultGamePort;
-    ::ll::TypedStorage<2, 2, ushort>                                                          mDefaultGamePortv6;
-    ::ll::TypedStorage<1, 1, bool>                                                            mIsLanDiscoveryEnabled;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::NetworkStatistics>>                          mNetworkStatistics;
-    ::ll::TypedStorage<1, 1, bool>                                                            mWebsocketsEnabled;
-    ::ll::TypedStorage<4, 20, ::NetworkSettingOptions>                                        mNetworkSettingOptions;
-    ::ll::TypedStorage<1, 1, bool>                                                            mRawRecordingEnabled;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::cereal::ReflectionCtx>>>     mReflectionCtx;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IPacketSerializationController>>> mPacketOverrides;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::gsl::not_null<::std::unique_ptr<
-            ::Bedrock::PubSub::
-                Publisher<void(::Json::Value const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>>>
+    ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner>                 mNetworkSessionOwner;
+    ::std::recursive_mutex                                               mConnectionsMutex;
+    ::std::vector<::std::unique_ptr<::NetworkConnection>>                mConnections;
+    ::std::shared_ptr<::LocalConnector>                                  mLocalConnector;
+    ::std::shared_ptr<::PacketGroupDefinition::PacketGroupBuilder>       mPacketGroupBuilder;
+    ::std::unique_ptr<::RemoteConnector>                                 mRemoteConnector;
+    ::std::unique_ptr<::ServerLocator>                                   mServerLocator;
+    uint64                                                               mCurrentConnection;
+    ::ll::UntypedStorage<8, 16>                                          mReceiveTask;
+    ::std::unique_ptr<::TaskGroup>                                       mReceiveTaskGroup;
+    ::Bedrock::NonOwnerPointer<::IPacketObserver>                        mPacketObserver;
+    ::Scheduler&                                                         mMainThread;
+    ::std::string                                                        mReceiveBuffer;
+    ::std::string                                                        mSendBuffer;
+    ::BinaryStream                                                       mSendStream;
+    ::std::unique_ptr<::NetworkSystem::IncomingPacketQueue>              mIncomingPackets[4];
+    bool                                                                 mUseIPv6Only;
+    ushort                                                               mDefaultGamePort;
+    ushort                                                               mDefaultGamePortv6;
+    bool                                                                 mIsLanDiscoveryEnabled;
+    ::std::unique_ptr<::NetworkStatistics>                               mNetworkStatistics;
+    bool                                                                 mWebsocketsEnabled;
+    ::NetworkSettingOptions                                              mNetworkSettingOptions;
+    bool                                                                 mRawRecordingEnabled;
+    ::gsl::not_null<::std::unique_ptr<::cereal::ReflectionCtx>>          mReflectionCtx;
+    ::gsl::not_null<::std::unique_ptr<::IPacketSerializationController>> mPacketOverrides;
+    ::gsl::not_null<::std::unique_ptr<
+        ::Bedrock::PubSub::Publisher<void(::Json::Value const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>>
         mSessionSummaryPublisher;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkSystem& operator=(NetworkSystem const&);
-    NetworkSystem(NetworkSystem const&);
-    NetworkSystem();
 
 public:
     // virtual functions
@@ -192,14 +206,29 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit NetworkSystem(::NetworkSystem::Dependencies&& deps);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit NetworkSystem(::NetworkSystem::Dependencies&& deps);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::shared_ptr<::IPacketSecurityController>
     _createPacketSecurityController(::NetworkIdentifier const& id);
+#endif
 
-    MCAPI void _sendInternal(::NetworkIdentifier const& id, ::Packet const& packet, ::std::string const& data);
+#if defined(LL_PLAT_A)
+    MCNAPI ::TransportLayer _getTransportLayer() const;
 
-#ifdef LL_PLAT_C
+    MCNAPI void _initNetworkStatistics(::std::unique_ptr<::NetworkStatistics>&& stats);
+
+    MCNAPI bool _isUsingNetherNetTransportLayer() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _sendInternal(::NetworkIdentifier const& id, ::Packet const& packet, ::std::string const& data);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _setDisableLanSignaling(bool disableLanSignaling);
+#endif
+
+#if defined(LL_PLAT_C)
     MCAPI void closeConnection(
         ::NetworkIdentifier const&         id,
         ::Connection::DisconnectFailReason discoReason,
@@ -207,34 +236,104 @@ public:
     );
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void closeConnection(
+        ::NetworkIdentifier const&               id,
+        ::Connection::DisconnectFailReason const discoReason,
+        ::std::string const&                     messageFromServer
+    );
+#endif
+
     MCNAPI void disconnect();
 
     MCNAPI void enableAsyncFlush(::NetworkIdentifier const& id);
 
-    MCAPI ::NetworkPeer* getPeerForUser(::NetworkIdentifier const& id);
+#if defined(LL_PLAT_A)
+    MCNAPI void flush(::NetworkIdentifier const& id, ::std::function<void()>&& callback);
+
+    MCNAPI ::std::weak_ptr<::CompressedNetworkPeer> getCompressedPeerForUser(::NetworkIdentifier const& id);
+
+    MCNAPI ::std::vector<::std::unique_ptr<::NetworkConnection>> const& getConnections() const;
+
+    MCNAPI ::std::weak_ptr<::EncryptedNetworkPeer> getEncryptedPeerForUser(::NetworkIdentifier const& id);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::NetworkPeer* getPeerForUser(::NetworkIdentifier const& id);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::WebKey> getPeerPublicKey(::NetworkIdentifier const& id) const;
+
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::RemoteConnector> getRemoteConnector();
+
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::RemoteConnector const> getRemoteConnector() const;
+
+    MCNAPI ::ServerLocator& getServerLocator();
+
+    MCNAPI ::ServerLocator const& getServerLocator() const;
+
+    MCNAPI ::Bedrock::PubSub::Connector<void(::Json::Value const&)>& getSessionSummaryCallback();
+
+    MCNAPI bool hasNetworkSession() const;
+#endif
 
     MCNAPI bool isServer() const;
 
-    MCAPI void runEvents(bool networkIsCritical);
+#if defined(LL_PLAT_A)
+    MCNAPI void registerClientInstance(::NetEventCallback& callback, ::SubClientId subID);
 
+    MCNAPI void registerServerInstance(::NetEventCallback& callback);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void runEvents(bool networkIsCritical);
+
+#if !defined(LL_PLAT_A)
     MCAPI void send(::NetworkIdentifier const& id, ::Packet const& packet, ::SubClientId recipientSubId);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void send(::NetworkIdentifier const& id, ::Packet const& packet, ::SubClientId const recipientSubId);
+
+    MCNAPI void sendToMultiple(::std::vector<::NetworkIdentifierWithSubId> const& ids, ::Packet const& packet);
+#endif
 
     MCNAPI void
     setCloseConnection(::NetworkIdentifier const& id, ::Connection::DisconnectFailReason closeConnectionReason);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setConnectionChannelPaused(::NetworkIdentifier const& id, uint channel, bool paused);
+
+    MCNAPI void setDefaultGamePort(ushort defaultPort);
+
+    MCNAPI void setDefaultGamePortv6(ushort defaultPortv6);
+
+    MCNAPI void setDevConnectionQuality(::DevConnectionQuality quality);
+
+    MCNAPI void setUseIPv6Only(bool useIPv6Only);
+
+    MCNAPI void unregisterClientOrServerInstance(::SubClientId const& subID);
+#endif
 
     MCNAPI void update(::std::vector<::WeakEntityRef> const* userList);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkSystem& operator=(NetworkSystem const&);
+    NetworkSystem();
+    NetworkSystem(NetworkSystem const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::NetworkSystem::Dependencies&& deps);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::NetworkSystem::Dependencies&& deps);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
@@ -252,7 +351,8 @@ public:
 
     MCNAPI void $_onEnable();
 
-    MCAPI bool $onNewIncomingConnection(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $onNewIncomingConnection(
         ::NetworkIdentifier const&         id,
         ::std::shared_ptr<::NetworkPeer>&& peer,
         ::std::optional<::WebKey>          identityPublicKey
@@ -260,7 +360,8 @@ public:
 
     MCNAPI bool $onNewOutgoingConnection(::NetworkIdentifier const& id, ::std::shared_ptr<::NetworkPeer>&& peer);
 
-    MCAPI void $onConnectionClosed(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $onConnectionClosed(
         ::NetworkIdentifier const&               id,
         ::Connection::DisconnectFailReason const discoReason,
         ::std::string const&                     messageFromServer,
@@ -281,7 +382,17 @@ public:
         ::std::string const&    payload,
         ::std::function<void()> errorCallback
     );
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForNetworkEnableDisableListener();
+
+    MCNAPI static void** $vftableForIPSupportInterface();
+#endif
     // NOLINTEND
 };

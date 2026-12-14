@@ -9,12 +9,20 @@ struct CrashDumpPlayerDataArray : public ::CrashDumpLogBlobHeader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 256> mUnk69c1ae;
+    ::ll::UntypedStorage<1, 256> mUnkb48392;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CrashDumpPlayerDataArray() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     CrashDumpPlayerDataArray& operator=(CrashDumpPlayerDataArray const&);
-    CrashDumpPlayerDataArray(CrashDumpPlayerDataArray const&);
-    CrashDumpPlayerDataArray();
+#endif
+    // NOLINTEND
 };

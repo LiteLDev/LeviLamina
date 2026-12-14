@@ -19,14 +19,8 @@ class SctpTransportFactory : public ::webrtc::SctpTransportFactoryInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk88d634;
+    ::ll::UntypedStorage<8, 8> mUnkdbeb60;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SctpTransportFactory& operator=(SctpTransportFactory const&);
-    SctpTransportFactory(SctpTransportFactory const&);
-    SctpTransportFactory();
 
 public:
     // virtual functions
@@ -44,9 +38,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SctpTransportFactory& operator=(SctpTransportFactory const&);
+    SctpTransportFactory();
+    SctpTransportFactory(SctpTransportFactory const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::Thread* network_thread);
+    MCNAPI void* $constructor(::webrtc::Thread* network_thread);
     // NOLINTEND
 
 public:
@@ -54,8 +56,6 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::webrtc::SctpTransportInternal>
     $CreateSctpTransport(::webrtc::Environment const& env, ::webrtc::DtlsTransportInternal* transport);
-
-
     // NOLINTEND
 
 public:

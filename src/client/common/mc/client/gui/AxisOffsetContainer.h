@@ -16,8 +16,14 @@ struct AxisOffsetContainer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ui::AxisOffset>>    axisOffsets;
-    ::ll::TypedStorage<4, 4, ::ui::LayoutAxisOffsetContainerType> containerType;
+    ::std::vector<::ui::AxisOffset>     axisOffsets;
+    ::ui::LayoutAxisOffsetContainerType containerType;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AxisOffsetContainer() = default;
     // NOLINTEND
 };
 

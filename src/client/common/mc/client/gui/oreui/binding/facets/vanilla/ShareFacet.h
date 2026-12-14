@@ -4,7 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/utility/NonOwnerPointer.h"
+#endif
 #include "mc/deps/core/utility/ServiceReference.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/threading/SharedLock.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -17,13 +25,15 @@ class ShareFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::ShareFacet> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::ServiceReference<::AppPlatform>> mAppPlatform;
+    ::ServiceReference<::AppPlatform> mAppPlatform;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~ShareFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -42,13 +52,27 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[14]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

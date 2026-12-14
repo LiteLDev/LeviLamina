@@ -15,18 +15,14 @@ class UpdateWorldHeightScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool)>> mStartWorldCallback;
-    ::ll::TypedStorage<1, 1, bool>                         mBackupWorld;
+    ::std::function<void(bool)> mStartWorldCallback;
+    bool                        mBackupWorld;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UpdateWorldHeightScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UpdateWorldHeightScreenController() /*override*/ = default;
+    virtual ~UpdateWorldHeightScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -40,12 +36,31 @@ public:
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::std::function<void(bool)>               startWorldCallback
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerEventHandlers();
+
+    MCNAPI void _registerProgressBindings();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UpdateWorldHeightScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model, ::std::function<void(bool)> startWorldCallback);
+    MCNAPI void*
+    $constructor(::std::shared_ptr<::MinecraftScreenModel> model, ::std::function<void(bool)> startWorldCallback);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -54,5 +69,15 @@ public:
     MCNAPI void $onOpen();
 
     MCNAPI ::ui::SceneType $getSceneType() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

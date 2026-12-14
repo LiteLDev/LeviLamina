@@ -2,26 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 struct ScaleDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk849fdc;
+    ::ll::UntypedStorage<4, 4> mUnka8c0bc;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScaleDefinition& operator=(ScaleDefinition const&);
-    ScaleDefinition(ScaleDefinition const&);
-    ScaleDefinition();
 
 public:
     // static functions

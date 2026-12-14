@@ -8,6 +8,7 @@ struct LeashablePreset;
 // clang-format on
 
 namespace Leashable::Defaults {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::LeashablePreset const& PRESET();

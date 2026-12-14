@@ -6,9 +6,9 @@ struct DimensionTransferTelemetryData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>            mFromId;
-    ::ll::TypedStorage<4, 4, int>            mToId;
-    ::ll::TypedStorage<8, 32, ::std::string> mPackId;
-    ::ll::TypedStorage<8, 8, int64>          mLoadTimeMs;
+    int           mFromId;
+    int           mToId;
+    ::std::string mPackId;
+    int64         mLoadTimeMs;
     // NOLINTEND
 };

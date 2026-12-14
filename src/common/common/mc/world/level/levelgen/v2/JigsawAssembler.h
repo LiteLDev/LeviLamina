@@ -24,7 +24,8 @@ struct JigsawAssembler {
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::std::optional<::br::worldgen::GenerationStub> construct(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::optional<::br::worldgen::GenerationStub> construct(
         ::br::worldgen::GenerationContext&        context,
         ::br::worldgen::WorldGenContext const&    worldGenContext,
         ::std::string_view                        startPool,

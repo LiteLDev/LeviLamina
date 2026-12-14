@@ -13,8 +13,16 @@ struct INISection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                              name;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::cereal::INIProperty>> properties;
+    ::std::string                                              name;
+    ::std::unordered_map<::std::string, ::cereal::INIProperty> properties;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    INISection() = default;
+
+    explicit INISection(::std::string);
     // NOLINTEND
 };
 

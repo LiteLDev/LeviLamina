@@ -9,8 +9,8 @@ struct ScreenSizeData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::Vec2> totalScreenSize;
-    ::ll::TypedStorage<4, 8, ::Vec2> clientScreenSize;
-    ::ll::TypedStorage<4, 8, ::Vec2> clientUIScreenSize;
+    ::Vec2 totalScreenSize;
+    ::Vec2 clientScreenSize;
+    ::Vec2 clientUIScreenSize;
     // NOLINTEND
 };

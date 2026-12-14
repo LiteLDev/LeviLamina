@@ -20,27 +20,23 @@ class RealmRegionSettingsQueriesFacet : public ::OreUI::FacetBase_DEPRECATED<::O
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Realms::RealmsRegionSettings>> mRealmsRegionSettings;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                 mRealmsWorldEditorStateSubscriber;
-    ::ll::TypedStorage<4, 4, ::Realms::RealmsWorldEditorStateStatus>           mStatus;
-    ::ll::TypedStorage<1, 1, bool>                                             mIsDirty;
-    ::ll::TypedStorage<4, 4, ::Realms::RealmsRegionSettingsState>              mRealmRegionSettingsState;
-    ::ll::TypedStorage<4, 4, int>                                              mRegionSelectedIndex;
-    ::ll::TypedStorage<1, 1, bool>                                             mTriggerLowPingWarning;
-    ::ll::TypedStorage<1, 1, bool>                                             mDoNotLowPingWarning;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Realms::ServerRegion>>           mRegionData;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                 mRealmRegionSettingsUpdateSubscriber;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                 mRealmEditorStatusUpdateSubscriber;
+    ::std::weak_ptr<::Realms::RealmsRegionSettings> mRealmsRegionSettings;
+    ::Bedrock::PubSub::Subscription                 mRealmsWorldEditorStateSubscriber;
+    ::Realms::RealmsWorldEditorStateStatus          mStatus;
+    bool                                            mIsDirty;
+    ::Realms::RealmsRegionSettingsState             mRealmRegionSettingsState;
+    int                                             mRegionSelectedIndex;
+    bool                                            mTriggerLowPingWarning;
+    bool                                            mDoNotLowPingWarning;
+    ::std::vector<::Realms::ServerRegion>           mRegionData;
+    ::Bedrock::PubSub::Subscription                 mRealmRegionSettingsUpdateSubscriber;
+    ::Bedrock::PubSub::Subscription                 mRealmEditorStatusUpdateSubscriber;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmRegionSettingsQueriesFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmRegionSettingsQueriesFacet() /*override*/ = default;
+    virtual ~RealmRegionSettingsQueriesFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -66,21 +62,47 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmRegionSettingsQueriesFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[36]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::weak_ptr<::Realms::RealmsRegionSettings> realmsRegionSettings);
+    MCNAPI void* $constructor(::std::weak_ptr<::Realms::RealmsRegionSettings> realmsRegionSettings);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

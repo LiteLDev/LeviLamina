@@ -27,12 +27,32 @@ public:
     // clang-format on
 
     // AngerLevelComponent inner types define
+#if !defined(LL_PLAT_A)
+    using ActorNuisance = ::std::pair<::Actor*, int>;
+#endif
+
     struct ConditionalSound {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mSoundEvent;
-        ::ll::TypedStorage<8, 16, ::ExpressionNode>                      mCondition;
+        ::SharedTypes::Legacy::LevelSoundEvent mSoundEvent;
+        ::ExpressionNode                       mCondition;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ConditionalSound();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -40,9 +60,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ActorUniqueID> mActorId;
-        ::ll::TypedStorage<4, 4, int>             mAnger;
-        ::ll::TypedStorage<1, 1, uchar>           mPriority;
+        ::ActorUniqueID mActorId;
+        int             mAnger;
+        uchar           mPriority;
         // NOLINTEND
     };
 
@@ -50,39 +70,53 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mAngerThreshold;
+        int mAngerThreshold;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool
+        operator()(::AngerLevelComponent::Nuisance const& lhs, ::AngerLevelComponent::Nuisance const& rhs) const;
+#endif
         // NOLINTEND
     };
-
-    using ActorNuisance = ::std::pair<::Actor*, int>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Tick>                               mNextAngerDecrementTick;
-    ::ll::TypedStorage<4, 4, int>                                  mDefaultAnnoyingness;
-    ::ll::TypedStorage<4, 4, int>                                  mDefaultProjectileAnnoyingness;
-    ::ll::TypedStorage<4, 4, int>                                  mAngerDecrementIntervalTicks;
-    ::ll::TypedStorage<4, 4, int>                                  mMaxAngerLevel;
-    ::ll::TypedStorage<4, 4, int>                                  mAngryThreshold;
-    ::ll::TypedStorage<1, 1, bool>                                 mRemoveTargetWhenBelowAngryThreshold;
-    ::ll::TypedStorage<4, 4, int>                                  mAngryBoost;
-    ::ll::TypedStorage<4, 4, int>                                  mTopAnger;
-    ::ll::TypedStorage<8, 72, ::std::optional<::ActorFilterGroup>> mNuisanceFilter;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AngerLevelComponent::ConditionalSound>> mOnIncreaseSoundDefinitions;
-    ::ll::TypedStorage<4, 4, ::AngerLevelComponent::NuisanceCompare>                  mNuisanceCompare;
-    ::ll::TypedStorage<8, 24, ::std::multiset<::AngerLevelComponent::Nuisance, ::AngerLevelComponent::NuisanceCompare>>
-        mNuisances;
+    ::Tick                                                 mNextAngerDecrementTick;
+    int                                                    mDefaultAnnoyingness;
+    int                                                    mDefaultProjectileAnnoyingness;
+    int                                                    mAngerDecrementIntervalTicks;
+    int                                                    mMaxAngerLevel;
+    int                                                    mAngryThreshold;
+    bool                                                   mRemoveTargetWhenBelowAngryThreshold;
+    int                                                    mAngryBoost;
+    int                                                    mTopAnger;
+    ::std::optional<::ActorFilterGroup>                    mNuisanceFilter;
+    ::std::vector<::AngerLevelComponent::ConditionalSound> mOnIncreaseSoundDefinitions;
+    ::AngerLevelComponent::NuisanceCompare                 mNuisanceCompare;
+    ::std::multiset<::AngerLevelComponent::Nuisance, ::AngerLevelComponent::NuisanceCompare> mNuisances;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~AngerLevelComponent();
+
     MCNAPI void _decrementAnger(::Actor* owner, ::ILevel const& level);
 
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool belowAngryThreshold(::ActorUniqueID id) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool belowAngryThreshold(::ActorUniqueID const id) const;
+#endif
 
     MCNAPI bool canBeNuisance(::Actor* owner, ::Actor* target) const;
 
@@ -91,16 +125,44 @@ public:
     MCNAPI ::std::optional<::std::pair<::Actor*, int>>
     getTopActiveNuisance(::Actor* owner, ::ILevel const& level) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isAngry() const;
+#endif
+
     MCNAPI void readAdditionalSaveData(::Actor&, ::CompoundTag const& tag, ::DataLoadHelper&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tick(::Actor* owner, ::ILevel const& level);
+#endif
 
     MCNAPI void tryIncreaseAngerAt(::Actor& owner, ::Actor& nuisance, int anger, bool playSounds);
 
-    MCNAPI ~AngerLevelComponent();
+#if defined(LL_PLAT_A)
+    MCNAPI AngerLevelComponent(::AngerLevelComponent const&);
+
+    MCNAPI ::AngerLevelComponent& operator=(::AngerLevelComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    AngerLevelComponent& operator=(AngerLevelComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::AngerLevelComponent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

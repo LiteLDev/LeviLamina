@@ -11,14 +11,11 @@ struct ConstantHeight {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        2,
-        4,
-        ::std::variant<
-            ::SharedTypes::v1_21_20::VerticalAnchorValue<0>,
-            ::SharedTypes::v1_21_20::VerticalAnchorValue<1>,
-            ::SharedTypes::v1_21_20::VerticalAnchorValue<2>,
-            ::SharedTypes::v1_21_20::VerticalAnchorValue<3>>>
+    ::std::variant<
+        ::SharedTypes::v1_21_20::VerticalAnchorValue<(::SharedTypes::v1_21_20::VerticalAnchorLocation)0>,
+        ::SharedTypes::v1_21_20::VerticalAnchorValue<(::SharedTypes::v1_21_20::VerticalAnchorLocation)1>,
+        ::SharedTypes::v1_21_20::VerticalAnchorValue<(::SharedTypes::v1_21_20::VerticalAnchorLocation)2>,
+        ::SharedTypes::v1_21_20::VerticalAnchorValue<(::SharedTypes::v1_21_20::VerticalAnchorLocation)3>>
         mValue;
     // NOLINTEND
 };

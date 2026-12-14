@@ -31,31 +31,42 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                                        identifier;
-        ::ll::TypedStorage<8, 32, ::std::string>                                        control;
-        ::ll::TypedStorage<8, 24, ::std::vector<::UI::Resources::ResolvedTextureData>>  textureData;
-        ::ll::TypedStorage<8, 24, ::std::vector<::UI::Resources::ResolvedPropertyData>> propertyData;
+        ::std::string                                        identifier;
+        ::std::string                                        control;
+        ::std::vector<::UI::Resources::ResolvedTextureData>  textureData;
+        ::std::vector<::UI::Resources::ResolvedPropertyData> propertyData;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~FacetDefinitionData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, double>                                 mLastUpdated;
-    ::ll::TypedStorage<8, 72, ::UI::Resources::ResourcePackResolver> mResourcePackResolver;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::ResourcePackOverridesFacet::FacetDefinitionData>>
-                                                                                       mFacetDefinitionData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::UI::Resources::DefinitionPropertyNames>> mDefinitionsToResolve;
+    double                                                                  mLastUpdated;
+    ::UI::Resources::ResourcePackResolver                                   mResourcePackResolver;
+    ::std::vector<::OreUI::ResourcePackOverridesFacet::FacetDefinitionData> mFacetDefinitionData;
+    ::std::vector<::UI::Resources::DefinitionPropertyNames>                 mDefinitionsToResolve;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourcePackOverridesFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ResourcePackOverridesFacet() /*override*/ = default;
+    virtual ~ResourcePackOverridesFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -71,15 +82,39 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResourcePackOverridesFacet(::OreUI::ResourcePackOverridesFacet const&) = default;
+
+    ResourcePackOverridesFacet(::OreUI::ResourcePackOverridesFacet&&) = default;
+
+    ::OreUI::ResourcePackOverridesFacet& operator=(::OreUI::ResourcePackOverridesFacet const&) = default;
+
+    ::OreUI::ResourcePackOverridesFacet& operator=(::OreUI::ResourcePackOverridesFacet&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourcePackOverridesFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[30]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IUIDefRepository const> defRepository,
         ::Bedrock::NotNullNonOwnerPtr<::IUIRepository>          uiRepository,
         ::ResourcePackManager&                                  resourcePackManager
@@ -87,9 +122,23 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

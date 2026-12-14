@@ -13,9 +13,9 @@ struct PhysicsComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mHasGravity;
-    ::ll::TypedStorage<1, 1, bool> mHasCollision;
-    ::ll::TypedStorage<1, 1, bool> mPushTowardsClosestSpace;
+    bool mHasGravity;
+    bool mHasCollision;
+    bool mPushTowardsClosestSpace;
     // NOLINTEND
 
 public:
@@ -27,7 +27,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool const& DEFAULT_HAS_COLLISION();
+
+    MCNAPI static bool const& DEFAULT_HAS_GRAVITY();
+
+    MCNAPI static bool const& DEFAULT_PUSH_TOWARDS_CLOSEST_SPACE();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

@@ -10,7 +10,23 @@ struct ActorRemoveEffectEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>            mEntity;
-    ::ll::TypedStorage<8, 168, ::MobEffectInstance const> mMobEffect;
+    ::WeakEntityRef           mEntity;
+    ::MobEffectInstance const mMobEffect;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ActorRemoveEffectEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

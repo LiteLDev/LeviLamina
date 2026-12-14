@@ -33,34 +33,38 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>             mDist;
-        ::ll::TypedStorage<8, 8, ::ChunkPos>      mPosition;
-        ::ll::TypedStorage<4, 4, ::DimensionType> mDimensionId;
+        int             mDist;
+        ::ChunkPos      mPosition;
+        ::DimensionType mDimensionId;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        LevelChunkQueuedSavingElement(::ChunkPos, ::DimensionType, int);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        LevelChunkQueuedSavingElement();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::ILevelChunkSaveManagerProxy>> const>
-        mLevelChunkSaveManagerProxy;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::priority_queue<
-            ::LevelChunkSaveManager::LevelChunkQueuedSavingElement,
-            ::std::vector<::LevelChunkSaveManager::LevelChunkQueuedSavingElement>,
-            ::LevelChunkSaveManager::CompareLevelChunkQueuedSavingElement>>
-                                                                                          mLevelChunkSaveQueue;
-    ::ll::TypedStorage<1, 1, bool>                                                        mChunkSaveInProgress;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> const> mGameplayUserManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::DimensionManager> const>    mDimensionManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mOnChunkLoadedSubscription;
+    ::gsl::not_null<::std::unique_ptr<::ILevelChunkSaveManagerProxy>> const mLevelChunkSaveManagerProxy;
+    ::std::priority_queue<
+        ::LevelChunkSaveManager::LevelChunkQueuedSavingElement,
+        ::std::vector<::LevelChunkSaveManager::LevelChunkQueuedSavingElement>,
+        ::LevelChunkSaveManager::CompareLevelChunkQueuedSavingElement>
+                                                               mLevelChunkSaveQueue;
+    bool                                                       mChunkSaveInProgress;
+    ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> const mGameplayUserManager;
+    ::Bedrock::NotNullNonOwnerPtr<::DimensionManager> const    mDimensionManager;
+    ::Bedrock::PubSub::Subscription                            mOnChunkLoadedSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelChunkSaveManager();
 
 public:
     // member functions
@@ -71,19 +75,39 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::DimensionManager>    dimensionManager
     );
 
+    MCNAPI ~LevelChunkSaveManager();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _findRandomChunkToSave();
+#endif
+
     MCNAPI void _onChunkLoaded(::ChunkSource& chunkSource, ::LevelChunk& levelChunk, int closestPlayerDistanceSquared);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _shouldDoSave() const;
+
+    MCNAPI bool isChunkSaveInProgress();
+#endif
 
     MCNAPI void registerForLevelChunkManagerEvents(::ILevelChunkEventManagerConnector& levelChunkEventManagerConnector);
 
-    MCNAPI void trySaveChunks();
+#if defined(LL_PLAT_A)
+    MCNAPI void startLeaveGame();
+#endif
 
-    MCNAPI ~LevelChunkSaveManager();
+    MCNAPI void trySaveChunks();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelChunkSaveManager();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::ILevelChunkSaveManagerProxy>     levelChunkSaverProxy,
         ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> gameplayUserManager,
         ::Bedrock::NotNullNonOwnerPtr<::DimensionManager>    dimensionManager
@@ -93,6 +117,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

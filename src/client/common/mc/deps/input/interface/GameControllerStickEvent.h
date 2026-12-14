@@ -9,9 +9,9 @@ struct GameControllerStickEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                        id;
-    ::ll::TypedStorage<4, 4, ::GameControllerStickState> state;
-    ::ll::TypedStorage<4, 4, float>                      x;
-    ::ll::TypedStorage<4, 4, float>                      y;
+    int                        id;
+    ::GameControllerStickState state;
+    float                      x;
+    float                      y;
     // NOLINTEND
 };

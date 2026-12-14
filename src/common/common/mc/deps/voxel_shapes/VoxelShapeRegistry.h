@@ -17,33 +17,74 @@ class VoxelShapeRegistry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                                 mInitialized;
-    ::ll::TypedStorage<2, 2, ::VoxelShapes::RegistryHandle>                                        mEmptyShapeHandle;
-    ::ll::TypedStorage<2, 2, ::VoxelShapes::RegistryHandle>                                        mUnitCubeShapeHandle;
-    ::ll::TypedStorage<8, 8, uint64>                                                               mVanillaShapes;
-    ::ll::TypedStorage<8, 8, uint64>                                                               mCustomShapes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::VoxelShapes::VoxelShape>>                            mVoxelShapes;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::VoxelShapes::RegistryHandle>> mNameMap;
+    bool                                                                mInitialized;
+    ::VoxelShapes::RegistryHandle                                       mEmptyShapeHandle;
+    ::VoxelShapes::RegistryHandle                                       mUnitCubeShapeHandle;
+    uint64                                                              mVanillaShapes;
+    uint64                                                              mCustomShapes;
+    ::std::vector<::VoxelShapes::VoxelShape>                            mVoxelShapes;
+    ::std::unordered_map<::HashedString, ::VoxelShapes::RegistryHandle> mNameMap;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::VoxelShapes::RegistryHandle _insertOrFindDuplicate(::VoxelShapes::VoxelShape&& shape, bool isVanillaShape);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::VoxelShapes::RegistryHandle
+    _insertOrFindDuplicate(::VoxelShapes::VoxelShape&& shape, bool const isVanillaShape);
+
+    MCNAPI ::VoxelShapes::RegistryHandle addShape(::VoxelShapes::VoxelShape&& shape, bool const isVanillaShape);
+
+    MCNAPI ::VoxelShapes::RegistryHandle
+    addShapeForIdentifier(::HashedString const& name, ::VoxelShapes::VoxelShape&& shape, bool const isVanillaShape);
+
+    MCNAPI uint64 getCustomShapeCount() const;
+
+    MCNAPI ::VoxelShapes::RegistryHandle getEmptyShapeHandle() const;
+#endif
 
     MCNAPI ::VoxelShapes::RegistryHandle getHandleByName(::HashedString const& name) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unordered_map<::HashedString, ::VoxelShapes::RegistryHandle> const&
+    getNameMapForSerialization() const;
+
+    MCNAPI ::VoxelShapes::VoxelShape const* getShapeByHandle(::VoxelShapes::RegistryHandle registryHandle) const;
+
+    MCNAPI ::std::vector<::VoxelShapes::VoxelShape> const& getShapesForSerialization() const;
+
+    MCNAPI ::VoxelShapes::RegistryHandle getUnitCubeHandle() const;
+#endif
+
     MCNAPI bool hasName(::HashedString const& name) const;
 
-    MCAPI void initialize();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void initialize();
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI void initializeFromNetwork(
         ::std::vector<::VoxelShapes::VoxelShape> const&                            shapes,
         ::std::unordered_map<::HashedString, ::VoxelShapes::RegistryHandle> const& nameMap,
         ushort                                                                     customShapeCount
     );
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void initializeFromNetwork(
+        ::std::vector<::VoxelShapes::VoxelShape> const&                            shapes,
+        ::std::unordered_map<::HashedString, ::VoxelShapes::RegistryHandle> const& nameMap,
+        ushort const                                                               customShapeCount
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VoxelShapeRegistry() = default;
     // NOLINTEND
 
 public:

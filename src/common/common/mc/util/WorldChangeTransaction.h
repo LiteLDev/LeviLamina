@@ -7,6 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Block;
+#endif
 class IBlockWorldGenAPI;
 struct BlockChange;
 // clang-format on
@@ -23,22 +26,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockPos, ::BlockChange>> changes;
+        ::std::unordered_map<::BlockPos, ::BlockChange> changes;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IBlockWorldGenAPI&>                              mTarget;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::WorldChangeTransaction::Data>> mData;
+    ::IBlockWorldGenAPI&                              mTarget;
+    ::std::unique_ptr<::WorldChangeTransaction::Data> mData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldChangeTransaction& operator=(WorldChangeTransaction const&);
-    WorldChangeTransaction(WorldChangeTransaction const&);
-    WorldChangeTransaction();
 
 public:
     // member functions
@@ -46,17 +43,39 @@ public:
     MCNAPI explicit WorldChangeTransaction(::IBlockWorldGenAPI& target);
 
     MCNAPI ~WorldChangeTransaction();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool apply() const;
+
+    MCNAPI ::Block const& getBlock(::BlockPos const& pos) const;
+
+    MCNAPI void setBlock(::BlockPos const& pos, ::Block const& newBlock, int updateFlags);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WorldChangeTransaction(::WorldChangeTransaction const&) = default;
+
+    ::WorldChangeTransaction& operator=(::WorldChangeTransaction const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldChangeTransaction();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IBlockWorldGenAPI& target);
+    MCNAPI void* $constructor(::IBlockWorldGenAPI& target);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

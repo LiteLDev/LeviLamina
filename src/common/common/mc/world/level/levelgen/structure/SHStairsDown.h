@@ -18,7 +18,7 @@ class SHStairsDown : public ::StrongholdPiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> isSource;
+    bool isSource;
     // NOLINTEND
 
 public:
@@ -33,6 +33,18 @@ public:
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random
     ) /*override*/;
+
+    virtual ~SHStairsDown() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SHStairsDown() = default;
+
+    SHStairsDown(int, ::Random&, ::BoundingBox const&, int);
+
+    SHStairsDown(int, ::Random&, int, int);
     // NOLINTEND
 
 public:
@@ -47,7 +59,13 @@ public:
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random
     );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

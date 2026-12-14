@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 #include "mc/client/storagemanager/ContentType.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -21,23 +20,17 @@ class StorageContentDependencyQuery : public ::OreUI::QueryBase<::OreUI::Storage
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mContentItemSelectionSubscription;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::StorageManager::ContentItemProvider>> mStorageContentItemProvider;
-    ::ll::TypedStorage<1, 1, ::StorageManager::ContentType>                             mType;
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                        mLevelListCache;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::std::string, ::std::string>>   mAffectedWorlds;
+    ::Bedrock::PubSub::Subscription                          mContentItemSelectionSubscription;
+    ::std::shared_ptr<::StorageManager::ContentItemProvider> mStorageContentItemProvider;
+    ::StorageManager::ContentType                            mType;
+    ::ILevelListCache&                                       mLevelListCache;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>         mAffectedWorlds;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StorageContentDependencyQuery& operator=(StorageContentDependencyQuery const&);
-    StorageContentDependencyQuery(StorageContentDependencyQuery const&);
-    StorageContentDependencyQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StorageContentDependencyQuery() /*override*/ = default;
+    virtual ~StorageContentDependencyQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -47,9 +40,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StorageContentDependencyQuery& operator=(StorageContentDependencyQuery const&);
+    StorageContentDependencyQuery();
+    StorageContentDependencyQuery(StorageContentDependencyQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::std::string const& type);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::std::string const& type);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

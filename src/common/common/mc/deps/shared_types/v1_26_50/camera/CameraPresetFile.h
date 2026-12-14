@@ -17,8 +17,16 @@ struct CameraPresetFile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                          mVersion;
-    ::ll::TypedStorage<8, 304, ::SharedTypes::v1_26_50::CameraPreset> mPreset;
+    ::std::string                         mVersion;
+    ::SharedTypes::v1_26_50::CameraPreset mPreset;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~CameraPresetFile();
+#endif
     // NOLINTEND
 
 public:
@@ -31,6 +39,14 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::SemVersionConstant const& VERSION();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -3,14 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/checked_resource_service/ClientResourcePointer.h"
-#include "mc/deps/renderer/hal/interface/Texture.h"
-#include "mc/external/render_dragon/resources/ResourcePointer.h"
 #include "mc/external/render_dragon/resources/ServerResourcePointer.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dragon { class ResolvedTextureResource; }
+namespace mce { class Texture; }
+namespace mce { template <typename T0> class ClientResourcePointer; }
+namespace mce { template <typename T0> class ResourcePointer; }
 // clang-format on
 
 namespace mce {
@@ -26,29 +26,62 @@ public:
             variant<::std::monostate, ::mce::Texture, ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>>>;
 
 public:
-    // prevent constructor by default
-    ServerTexture();
-
-public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit ServerTexture(
         ::mce::ResourcePointer<::std::variant<
             ::std::monostate,
             ::mce::Texture,
             ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>>> const&
     );
-    // NOLINTEND
+#endif
 
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI void ServerResourcePointer(
         ::mce::ResourcePointer<::std::variant<
             ::std::monostate,
             ::mce::Texture,
             ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>>> const&
     );
+
+    MCNAPI void ServerResourcePointer(
+        ::mce::ResourcePointer<::std::variant<
+            ::std::monostate,
+            ::mce::Texture,
+            ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>>>&&
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ServerTexture(
+        ::mce::ServerResourcePointer<::std::variant<
+            ::std::monostate,
+            ::mce::Texture,
+            ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>>>&&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerTexture();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::mce::ResourcePointer<::std::variant<
+            ::std::monostate,
+            ::mce::Texture,
+            ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>>> const&
+    );
+#endif
     // NOLINTEND
 };
 

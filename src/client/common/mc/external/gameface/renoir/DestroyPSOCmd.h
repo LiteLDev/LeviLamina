@@ -4,18 +4,12 @@
 
 namespace renoir {
 
-struct DestroyPSOCmd {
+struct alignas(8) DestroyPSOCmd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 8> mUnk92b5f4;
+    ::ll::UntypedStorage<8, 8> mUnk806f54;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DestroyPSOCmd& operator=(DestroyPSOCmd const&);
-    DestroyPSOCmd(DestroyPSOCmd const&);
-    DestroyPSOCmd();
 };
 
 } // namespace renoir

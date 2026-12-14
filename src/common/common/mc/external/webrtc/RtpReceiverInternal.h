@@ -3,14 +3,18 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/external/webrtc/FrameTransformerHost.h"
+#include "mc/external/webrtc/RefCountInterface.h"
+#endif
 #include "mc/external/webrtc/RtpReceiverInterface.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class DtlsTransportInterface; }
 namespace webrtc { class MediaReceiveChannelInterface; }
 namespace webrtc { class MediaStreamInterface; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -39,7 +43,9 @@ public:
 
     virtual int AttachmentId() const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~RtpReceiverInternal() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
@@ -54,7 +60,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

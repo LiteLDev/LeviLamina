@@ -9,7 +9,7 @@ class BrushEffectsCooldownComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ExpiringTick> mCooldown;
+    ::ExpiringTick mCooldown;
     // NOLINTEND
 
 public:

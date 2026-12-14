@@ -15,14 +15,14 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ContainerValidationResult tryActivate() /*override*/;
+
+    virtual ~ContainerScreenValidationActivate() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ContainerValidationResult $tryActivate();
-
-
     // NOLINTEND
 
 public:

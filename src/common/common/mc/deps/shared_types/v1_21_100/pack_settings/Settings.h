@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::v1_21_100::PackSettingsDefinition {
@@ -16,15 +18,17 @@ struct Settings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID>                                                           mPackId;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>                                               mLastUsed;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::variant<float, bool, ::std::string>>> mNamedValueMap;
+    ::mce::UUID                                                           mPackId;
+    ::std::optional<uint64>                                               mLastUsed;
+    ::std::map<::std::string, ::std::variant<float, bool, ::std::string>> mNamedValueMap;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 };
 

@@ -11,12 +11,12 @@ struct ContainerInteractionsContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 304, ::GameplayUI::ContainerItem> slotItem;
-    ::ll::TypedStorage<8, 304, ::GameplayUI::ContainerItem> cursorItem;
-    ::ll::TypedStorage<8, 304, ::GameplayUI::ContainerItem> selectedItem;
-    ::ll::TypedStorage<1, 1, bool>                          isCreativeMode;
-    ::ll::TypedStorage<1, 1, bool>                          isDoubleClick;
-    ::ll::TypedStorage<1, 1, bool>                          isShiftClick;
+    ::GameplayUI::ContainerItem slotItem;
+    ::GameplayUI::ContainerItem cursorItem;
+    ::GameplayUI::ContainerItem selectedItem;
+    bool                        isCreativeMode;
+    bool                        isDoubleClick;
+    bool                        isShiftClick;
     // NOLINTEND
 
 public:
@@ -28,7 +28,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

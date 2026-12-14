@@ -16,20 +16,27 @@ class LayoutScheduler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::cohtml::Library&> mLibrary;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>      mTaskGroup;
+    ::cohtml::Library& mLibrary;
+    ::TaskGroup        mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LayoutScheduler& operator=(LayoutScheduler const&);
-    LayoutScheduler(LayoutScheduler const&);
-    LayoutScheduler();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void waitUntilLayoutIsCompleted();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LayoutScheduler(::cohtml::Library&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LayoutScheduler& operator=(LayoutScheduler const&);
+    LayoutScheduler();
     // NOLINTEND
 };
 

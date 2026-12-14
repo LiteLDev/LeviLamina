@@ -13,19 +13,13 @@ class Symmetric : public ::Crypto::Symmetric::ISystemInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk4a8b4c;
+    ::ll::UntypedStorage<8, 8> mUnk2673b1;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Symmetric& operator=(Symmetric const&);
-    Symmetric(Symmetric const&);
-    Symmetric();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Symmetric() /*override*/ = default;
+    virtual ~Symmetric() /*override*/;
 
     virtual void init(::std::string const& key, ::std::string const& IV) /*override*/;
 
@@ -39,29 +33,65 @@ public:
 
     virtual uint64 getEncryptionBufferSize(uint64 inputSize) const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual bool
     encryptToBuffer(::gsl::span<char const> input, ::gsl::span<char> output, uint64& bytesWritten) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool
+    encryptToBuffer(::gsl::span<char const> input, ::gsl::span<char> output, uint64& bytesWritten) /*override*/;
+#endif
 
     virtual uint64 getDecryptionBufferSize(uint64 inputSize) const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual bool
     decryptToBuffer(::gsl::span<char const> input, ::gsl::span<char> output, uint64& bytesWritten) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool
+    decryptToBuffer(::gsl::span<char const> input, ::gsl::span<char> output, uint64& bytesWritten) /*override*/;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI Symmetric(::Crypto::Symmetric::System system, ::Crypto::Symmetric::OperationMode mode);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    Symmetric(::Crypto::Symmetric::System system, ::Crypto::Symmetric::OperationMode mode);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Symmetric& operator=(Symmetric const&);
+    Symmetric();
+    Symmetric(Symmetric const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Crypto::Symmetric::System system, ::Crypto::Symmetric::OperationMode mode);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Crypto::Symmetric::System system, ::Crypto::Symmetric::OperationMode mode);
 #endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -79,13 +109,23 @@ public:
 
     MCNAPI uint64 $getEncryptionBufferSize(uint64 inputSize) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool $encryptToBuffer(::gsl::span<char const> input, ::gsl::span<char> output, uint64& bytesWritten);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $encryptToBuffer(::gsl::span<char const> input, ::gsl::span<char> output, uint64& bytesWritten);
+#endif
 
     MCNAPI uint64 $getDecryptionBufferSize(uint64 inputSize) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool $decryptToBuffer(::gsl::span<char const> input, ::gsl::span<char> output, uint64& bytesWritten);
+#endif
 
-
+#if defined(LL_PLAT_A)
+    MCNAPI bool $decryptToBuffer(::gsl::span<char const> input, ::gsl::span<char> output, uint64& bytesWritten);
+#endif
     // NOLINTEND
 
 public:

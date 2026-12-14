@@ -3,7 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#endif
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/commands/CommandPosition.h"
 
 // auto generated forward declare list
@@ -38,22 +45,30 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::TickingAreaCommand::Mode>             mMode;
-    ::ll::TypedStorage<4, 4, ::TickingAreaCommand::AddAreaType>      mAddAreaType;
-    ::ll::TypedStorage<4, 4, ::TickingAreaCommand::TargetDimensions> mTargetDimensions;
-    ::ll::TypedStorage<4, 16, ::CommandPosition>                     mPosition;
-    ::ll::TypedStorage<4, 16, ::CommandPosition>                     mMax;
-    ::ll::TypedStorage<8, 32, ::std::string>                         mName;
-    ::ll::TypedStorage<4, 4, int>                                    mRadius;
-    ::ll::TypedStorage<1, 1, bool>                                   mUsePosition;
-    ::ll::TypedStorage<1, 1, bool>                                   mPreloadValue;
-    ::ll::TypedStorage<1, 1, bool>                                   mPreloadValueSet;
+    ::TickingAreaCommand::Mode             mMode;
+    ::TickingAreaCommand::AddAreaType      mAddAreaType;
+    ::TickingAreaCommand::TargetDimensions mTargetDimensions;
+    ::CommandPosition                      mPosition;
+    ::CommandPosition                      mMax;
+    ::std::string                          mName;
+    int                                    mRadius;
+    bool                                   mUsePosition;
+    bool                                   mPreloadValue;
+    bool                                   mPreloadValueSet;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~TickingAreaCommand() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TickingAreaCommand() = default;
     // NOLINTEND
 
 public:
@@ -61,14 +76,28 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::string formatTickingAreaList(::std::vector<::TickingAreaDescription> const& tickingAreas);
 
-    MCAPI static void setup(::CommandRegistry& registry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

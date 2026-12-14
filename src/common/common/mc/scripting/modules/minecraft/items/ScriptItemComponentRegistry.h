@@ -18,19 +18,48 @@ class ScriptItemComponentRegistry
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ScriptModuleMinecraft::IScriptItemCustomComponentWriter&> mCustomComponentWriter;
+    ::ScriptModuleMinecraft::IScriptItemCustomComponentWriter& mCustomComponentWriter;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ScriptItemComponentRegistry(
+        ::ScriptModuleMinecraft::IScriptItemCustomComponentWriter& customComponentWriter
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ScriptItemComponentRegistry(
+        ::ScriptModuleMinecraft::IScriptItemCustomComponentWriter& customComponentWriter
+    );
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptItemComponentRegistry& operator=(ScriptItemComponentRegistry const&);
-    ScriptItemComponentRegistry(ScriptItemComponentRegistry const&);
     ScriptItemComponentRegistry();
+    // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::IScriptItemCustomComponentWriter& customComponentWriter);
+#endif
     // NOLINTEND
 };
 

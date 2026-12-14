@@ -18,7 +18,7 @@ class SculkShriekerVibrationConfig : public ::VibrationListenerConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mPosition;
+    ::BlockPos mPosition;
     // NOLINTEND
 
 public:
@@ -42,6 +42,20 @@ public:
     virtual bool canReceiveOnlyIfAdjacentChunksAreTicking() const /*override*/;
 
     virtual bool isValidVibration(::GameEvent const& gameEvent) /*override*/;
+
+    virtual ~SculkShriekerVibrationConfig() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SculkShriekerVibrationConfig(::BlockPos);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SculkShriekerVibrationConfig();
     // NOLINTEND
 
 public:
@@ -64,8 +78,6 @@ public:
     MCNAPI bool $canReceiveOnlyIfAdjacentChunksAreTicking() const;
 
     MCNAPI bool $isValidVibration(::GameEvent const& gameEvent);
-
-
     // NOLINTEND
 
 public:

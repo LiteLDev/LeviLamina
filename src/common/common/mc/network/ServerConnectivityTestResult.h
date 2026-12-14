@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class ServerConnectivityTestResult : int {
-    Unknown = 0,
-    Passed  = 1,
-    Failed  = -1,
+    UNKNOWN = 0,
+    PASSED  = 1,
+    FAILED  = -1,
 };

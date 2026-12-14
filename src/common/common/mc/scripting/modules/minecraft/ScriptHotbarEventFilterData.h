@@ -8,7 +8,19 @@ struct ScriptHotbarEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mSlot;
+    int mSlot;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptHotbarEventFilterData(int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptHotbarEventFilterData();
     // NOLINTEND
 };
 

@@ -17,17 +17,41 @@ struct BlockPatternData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mPattern;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            char,
-            ::brstd::move_only_function<bool(::BlockSource&, ::BlockPos const&, ::Block const&) const>,
-            ::std::less<char>,
-            ::std::vector<char>,
-            ::std::vector<::brstd::move_only_function<bool(::BlockSource&, ::BlockPos const&, ::Block const&) const>>>>
-                                  mLookup;
-    ::ll::TypedStorage<4, 4, int> mPatternLength;
+    ::std::vector<::std::string> mPattern;
+#if !defined(LL_PLAT_A)
+    ::brstd::flat_map<
+        char,
+        ::brstd::move_only_function<bool(::BlockSource&, ::BlockPos const&, ::Block const&) const>,
+        ::std::less<char>,
+        ::std::vector<char>,
+        ::std::vector<::brstd::move_only_function<bool(::BlockSource&, ::BlockPos const&, ::Block const&) const>>>
+        mLookup;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::flat_map<
+        char,
+        ::brstd::move_only_function<bool(::BlockSource&, ::BlockPos const&, ::Block const&) const>,
+        ::std::less<char>,
+        ::std::vector<char>,
+        ::std::vector<::brstd::move_only_function<bool(::BlockSource&, ::BlockPos const&, ::Block const&) const>>>
+        mLookup;
+#endif
+    int mPatternLength;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~BlockPatternData();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

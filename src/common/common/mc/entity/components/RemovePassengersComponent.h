@@ -11,6 +11,6 @@ struct RemovePassengersComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::StrictEntityContext>> mPassengersToRemove;
+    ::std::vector<::StrictEntityContext> mPassengersToRemove;
     // NOLINTEND
 };

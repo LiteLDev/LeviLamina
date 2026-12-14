@@ -12,20 +12,26 @@ struct UrlAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::npc::ActionValue> action;
-    ::ll::TypedStorage<8, 64, ::npc::Button>      button;
+    ::npc::ActionValue action;
+    ::npc::Button      button;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~UrlAction();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator!=(::npc::UrlAction const& rhs) const;
+
+    MCNAPI bool operator==(::npc::UrlAction const& rhs) const;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -4,15 +4,18 @@
 
 // auto generated forward declare list
 // clang-format off
-struct DeserializeDataParams;
 namespace SharedTypes::v1_21_100 { struct TickWorldDefinition; }
 namespace cereal { struct ReflectionCtx; }
+struct DeserializeDataParams;
 // clang-format on
 
 namespace SharedTypes::v1_21_100 {
+
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
 MCNAPI void bindAll(::cereal::ReflectionCtx& ctx);
+#endif
 
 MCNAPI void bindPlayerViewMode(::cereal::ReflectionCtx& ctx);
 

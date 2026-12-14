@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/game_refs/StackRefResult.h"
+#endif
 #include "mc/scripting/PluginExecutionGroup.h"
 #include "mc/scripting/RegisterDiagnosticsStatsTypes.h"
 #include "mc/scripting/ScriptSettings.h"
@@ -12,8 +15,6 @@
 #include "mc/scripting/modules/FilterResult.h"
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
-#include "mc/world/events/LevelEventListener.h"
-#include "mc/world/events/ServerInstanceEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -27,6 +28,7 @@ class IScriptServerNetworkInterface;
 class IScriptTelemetryLogger;
 class ItemRegistryRef;
 class LevelEventHandlerRegistrar;
+class LevelEventListener;
 class LocalProfilerControlBroker;
 class MinecraftCommands;
 class PackManifest;
@@ -44,10 +46,8 @@ class ScriptTaskGroup;
 class ScriptTickListener;
 class ScriptWatchdog;
 class ServerInstance;
+class ServerInstanceEventListener;
 class ServerLevel;
-struct InstanceIdGenerator;
-struct LevelStartLeaveGameEvent;
-struct ServerInstanceRequestResourceReload;
 namespace ScriptModuleMinecraft { class CustomCommandRegistry; }
 namespace ScriptModuleMinecraft { class IScriptItemCustomComponentRegistry; }
 namespace ScriptModuleMinecraft { class ScriptBlockCustomComponentsRegistry; }
@@ -62,6 +62,9 @@ namespace Scripting { class RegistryManager; }
 namespace Scripting { class ScriptEngine; }
 namespace Scripting { struct ModuleDescriptor; }
 namespace cereal { struct ReflectionCtx; }
+struct InstanceIdGenerator;
+struct LevelStartLeaveGameEvent;
+struct ServerInstanceRequestResourceReload;
 // clang-format on
 
 class ServerScriptManager : public ::EventListenerDispatcher<::ServerInstanceEventListener>,
@@ -69,78 +72,62 @@ class ServerScriptManager : public ::EventListenerDispatcher<::ServerInstanceEve
 public:
     // ServerScriptManager inner types define
     enum class RuntimeVersion : int {
-        V1 = 1,
-        V2 = 2,
+        v1 = 1,
+        v2 = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 144, ::ServerScriptManagerEvents>                          mScriptStateEvents;
-    ::ll::TypedStorage<8, 800, ::ScriptSettings>                                     mSettings;
-    ::ll::TypedStorage<8, 8, ::ServerLevel&>                                         mServerLevel;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ScriptPackSettingsCache>>          mPackSettingsCache;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Scheduler>>               mServerScheduler;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::cereal::ReflectionCtx>>             mCerealContext;
-    ::ll::TypedStorage<1, 1, ::RegisterDiagnosticsStatsTypes>                        mRegisterDiagnosticsStatsTypes;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IScriptTelemetryLogger>>            mTelemetryLogger;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DebuggerClientDiagnosticsListener>> mClientDiagnosticsListener;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LevelEventHandlerRegistrar>>        mLevelEventHandlerRegistrar;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptModuleMinecraft::CustomCommandRegistry>> mCustomCommandRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptModuleMinecraft::ScriptCustomComponentParameterCache>>
-        mCustomComponentParameterCache;
-    ::ll::TypedStorage<8, 16, ::OwnerPtr<::ScriptModuleMinecraft::ScriptBlockCustomComponentsRegistry>>
-        mBlockCustomComponentsRegistry;
-    ::ll::TypedStorage<8, 16, ::OwnerPtr<::ScriptModuleMinecraft::IScriptItemCustomComponentRegistry>>
-        mItemCustomComponentRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptModuleMinecraft::ScriptCustomSpawnRulesRegistry>>
-        mCustomSpawnRulesRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptModuleMinecraft::ScriptCustomDimensionRegistry>>
-        mCustomDimensionRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptModuleMinecraft::ScriptCustomWorldClockRegistry>>
-        mCustomWorldClockRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptModuleMinecraft::ScriptGlobalEventListeners>>
-                                                                                       mGlobalEventListeners;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IScriptServerNetworkInterface>>       mServerNetworkInterface;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Scripting::ScriptEngine>>             mScriptEngine;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptPluginManager>>                 mScriptPluginManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptAsyncJobCoordinator>>           mAsyncJobCoordinator;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptFormPromiseTracker>>            mFormPromiseTracker;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptDebuggerWatchdog>>              mScriptDebuggerWatchdog;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptDebugger>>                      mScriptDebugger;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::DebuggerDiagnostics>>       mDiagnostics;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DebuggerDiagnosticsPublishToFile>>    mDiagnosticsPublishToFile;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DebuggerDiagnosticsCollectors>>       mScriptDiagnosticsCollectors;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptTickListener>>                  mScriptTickListener;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptTaskGroup>>                     mScriptTaskGroup;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptContentLogEndPoint>>            mScriptContentLogEndPoint;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptWatchdog>>                      mScriptWatchdog;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::AsyncJoinRegistrar>>                  mAsyncJoinRegistrar;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::InstanceIdGenerator>>                 mInstanceIdGenerator;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Scripting::DependencyLocator>>        mDependencyLocator;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::Scripting::IRuntime>>> mSharedRuntimes;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::function<::ScriptModuleFilters::FilterResult(
-            ::PackManifest const&,
-            ::Scripting::ModuleDescriptor const&,
-            ::Scripting::ModuleDescriptor const&,
-            ::ScriptPluginResult&
-        )>>>
+    ::ServerScriptManagerEvents                                                     mScriptStateEvents;
+    ::ScriptSettings                                                                mSettings;
+    ::ServerLevel&                                                                  mServerLevel;
+    ::std::shared_ptr<::ScriptPackSettingsCache>                                    mPackSettingsCache;
+    ::Bedrock::NonOwnerPointer<::Scheduler>                                         mServerScheduler;
+    ::std::unique_ptr<::cereal::ReflectionCtx>                                      mCerealContext;
+    ::RegisterDiagnosticsStatsTypes                                                 mRegisterDiagnosticsStatsTypes;
+    ::std::unique_ptr<::IScriptTelemetryLogger>                                     mTelemetryLogger;
+    ::std::unique_ptr<::DebuggerClientDiagnosticsListener>                          mClientDiagnosticsListener;
+    ::std::unique_ptr<::LevelEventHandlerRegistrar>                                 mLevelEventHandlerRegistrar;
+    ::std::unique_ptr<::ScriptModuleMinecraft::CustomCommandRegistry>               mCustomCommandRegistry;
+    ::std::unique_ptr<::ScriptModuleMinecraft::ScriptCustomComponentParameterCache> mCustomComponentParameterCache;
+    ::OwnerPtr<::ScriptModuleMinecraft::ScriptBlockCustomComponentsRegistry>        mBlockCustomComponentsRegistry;
+    ::OwnerPtr<::ScriptModuleMinecraft::IScriptItemCustomComponentRegistry>         mItemCustomComponentRegistry;
+    ::std::unique_ptr<::ScriptModuleMinecraft::ScriptCustomSpawnRulesRegistry>      mCustomSpawnRulesRegistry;
+    ::std::unique_ptr<::ScriptModuleMinecraft::ScriptCustomDimensionRegistry>       mCustomDimensionRegistry;
+    ::std::unique_ptr<::ScriptModuleMinecraft::ScriptCustomWorldClockRegistry>      mCustomWorldClockRegistry;
+    ::std::unique_ptr<::ScriptModuleMinecraft::ScriptGlobalEventListeners>          mGlobalEventListeners;
+    ::std::unique_ptr<::IScriptServerNetworkInterface>                              mServerNetworkInterface;
+    ::std::unique_ptr<::Scripting::ScriptEngine>                                    mScriptEngine;
+    ::std::unique_ptr<::ScriptPluginManager>                                        mScriptPluginManager;
+    ::std::unique_ptr<::ScriptAsyncJobCoordinator>                                  mAsyncJobCoordinator;
+    ::std::unique_ptr<::ScriptFormPromiseTracker>                                   mFormPromiseTracker;
+    ::std::unique_ptr<::ScriptDebuggerWatchdog>                                     mScriptDebuggerWatchdog;
+    ::std::unique_ptr<::ScriptDebugger>                                             mScriptDebugger;
+    ::Bedrock::NonOwnerPointer<::DebuggerDiagnostics>                               mDiagnostics;
+    ::std::unique_ptr<::DebuggerDiagnosticsPublishToFile>                           mDiagnosticsPublishToFile;
+    ::std::unique_ptr<::DebuggerDiagnosticsCollectors>                              mScriptDiagnosticsCollectors;
+    ::std::unique_ptr<::ScriptTickListener>                                         mScriptTickListener;
+    ::std::unique_ptr<::ScriptTaskGroup>                                            mScriptTaskGroup;
+    ::std::unique_ptr<::ScriptContentLogEndPoint>                                   mScriptContentLogEndPoint;
+    ::std::unique_ptr<::ScriptWatchdog>                                             mScriptWatchdog;
+    ::std::unique_ptr<::AsyncJoinRegistrar>                                         mAsyncJoinRegistrar;
+    ::std::unique_ptr<::InstanceIdGenerator>                                        mInstanceIdGenerator;
+    ::std::unique_ptr<::Scripting::DependencyLocator>                               mDependencyLocator;
+    ::std::vector<::std::shared_ptr<::Scripting::IRuntime>>                         mSharedRuntimes;
+    ::std::vector<::std::function<::ScriptModuleFilters::FilterResult(
+        ::PackManifest const&,
+        ::Scripting::ModuleDescriptor const&,
+        ::Scripting::ModuleDescriptor const&,
+        ::ScriptPluginResult&
+    )>>
         mModuleFilters;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ServerScriptManager& operator=(ServerScriptManager const&);
-    ServerScriptManager(ServerScriptManager const&);
-    ServerScriptManager();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ServerScriptManager() /*override*/ = default;
+    virtual ~ServerScriptManager() /*override*/;
 
     virtual ::EventResult onServerUpdateEnd(::ServerInstance& instance) /*override*/;
 
@@ -175,6 +162,11 @@ public:
 
     MCNAPI void _runPlugins(::PluginExecutionGroup exeGroup, ::ServerInstance& serverInstance);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _sendScriptModuleStartupEvent(::ServerLevel& level) const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void addModuleFilter(
         ::std::function<::ScriptModuleFilters::FilterResult(
             ::PackManifest const&,
@@ -183,14 +175,40 @@ public:
             ::ScriptPluginResult&
         )> moduleFilter
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::StackRefResult<::ScriptModuleMinecraft::ScriptBlockCustomComponentsRegistry>
+    getBlockCustomComponentRegistry() const;
+
+    MCNAPI ::ScriptDebugger& getScriptDebugger();
+
+    MCNAPI void onMainThreadStartLeaveGame();
+
+    MCNAPI void onThreadMoved();
+#endif
 
     MCNAPI void setBlockCustomComponentCerealContext(::cereal::ReflectionCtx& ctx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setItemCustomComponentCerealContext(::cereal::ReflectionCtx& ctx);
+
+    MCNAPI void setServerNetworkInterface(::std::unique_ptr<::IScriptServerNetworkInterface>&& serverNetworkInterface);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerScriptManager& operator=(ServerScriptManager const&);
+    ServerScriptManager();
+    ServerScriptManager(ServerScriptManager const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ScriptSettings&&                                       settings,
         ::ServerLevel&                                           serverLevel,
         ::std::shared_ptr<::ScriptPackSettingsCache>             packSettingsCache,
@@ -207,6 +225,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::EventResult $onServerUpdateEnd(::ServerInstance& instance);
@@ -216,7 +240,15 @@ public:
     MCNAPI ::EventResult $onEvent(::ServerInstanceRequestResourceReload const& reloadEvent);
 
     MCNAPI ::EventResult $onEvent(::LevelStartLeaveGameEvent const& levelStartLeaveGameEvent);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForEventListenerDispatcher();
+#endif
     // NOLINTEND
 };

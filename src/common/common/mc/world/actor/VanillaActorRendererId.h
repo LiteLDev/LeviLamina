@@ -8,35 +8,40 @@ class HashedString;
 // clang-format on
 
 namespace VanillaActorRendererId {
+
 // static variables
 // NOLINTBEGIN
-#ifdef LL_PLAT_C
 MCNAPI ::HashedString const& _map();
 
 MCNAPI ::HashedString const& _photo();
-#endif
 
 MCNAPI ::HashedString const& _query();
 
-#ifdef LL_PLAT_C
 MCNAPI ::HashedString const& elderGuardian();
-#endif
 
 MCNAPI ::HashedString const& elderGuardianGhost();
 
-#ifdef LL_PLAT_C
-MCNAPI ::HashedString const& itemEntity();
+#if !defined(LL_PLAT_A)
+MCNAPI ::HashedString const& guardian();
 #endif
+
+MCNAPI ::HashedString const& itemEntity();
 
 MCNAPI ::HashedString const& lingeringPotion();
 
-MCNAPI ::HashedString const& player();
-
-#ifdef LL_PLAT_C
-MCNAPI ::HashedString const& shield();
+#if !defined(LL_PLAT_A)
+MCNAPI ::HashedString const& npc();
 #endif
 
+MCNAPI ::HashedString const& player();
+
+MCNAPI ::HashedString const& shield();
+
 MCNAPI ::HashedString const& thrownPotion();
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::HashedString const& trident();
+#endif
 // NOLINTEND
 
 } // namespace VanillaActorRendererId

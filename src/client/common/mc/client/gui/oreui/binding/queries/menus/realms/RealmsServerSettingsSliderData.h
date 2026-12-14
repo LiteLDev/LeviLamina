@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/network/realms/ServerSettings.h"
 
@@ -18,15 +17,17 @@ class RealmsServerSettingsSliderData : public ::OreUI::PropertyObject<::OreUI::R
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>> mMin;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>> mMax;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>> mDefaultValue;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>> mCurrent;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mMin;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mMax;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mDefaultValue;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mCurrent;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RealmsServerSettingsSliderData();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RealmsServerSettingsSliderData() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -41,13 +42,35 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsServerSettingsSliderData();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string                                name,
         ::OreUI::Detail::IPropertyObject*            parent,
         ::Realms::ServerSettings::SliderValue const& values
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

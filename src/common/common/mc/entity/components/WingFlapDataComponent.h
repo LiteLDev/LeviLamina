@@ -6,9 +6,9 @@ struct WingFlapDataComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mFlapO;
-    ::ll::TypedStorage<4, 4, float> mFlap;
-    ::ll::TypedStorage<4, 4, float> mFlapSpeed;
-    ::ll::TypedStorage<4, 4, float> mFlapping;
+    float mFlapO;
+    float mFlap;
+    float mFlapSpeed;
+    float mFlapping;
     // NOLINTEND
 };

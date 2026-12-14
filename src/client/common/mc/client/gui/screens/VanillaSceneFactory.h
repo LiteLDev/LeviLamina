@@ -25,21 +25,13 @@ class VanillaSceneFactory : public ::SceneFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<::std::shared_ptr<::BaseScreen>(::SceneCreationUtils::ScreenCreator&)>>
-        mDevConsoleScreenFactory;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mDevConsoleScreenFactory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VanillaSceneFactory();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~VanillaSceneFactory() /*override*/ = default;
+    virtual ~VanillaSceneFactory() /*override*/;
 
     virtual ::Json::Value createGlobalVars(::Bedrock::NotNullNonOwnerPtr<::IUIDefRepository const> defRepository) const
         /*override*/;
@@ -62,9 +54,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VanillaSceneFactory();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::ISceneFactoryImpl> impl,
         ::IMinecraftGame&                      minecraft,
         ::ILayoutServiceProvider&              layoutServiceProvider,
@@ -76,10 +74,24 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Json::Value $createGlobalVars(::Bedrock::NotNullNonOwnerPtr<::IUIDefRepository const> defRepository) const;
 
     MCNAPI ::std::shared_ptr<::AbstractScene> $createDevConsole();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

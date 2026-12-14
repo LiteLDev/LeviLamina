@@ -11,28 +11,23 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class RaiderCelebrationGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                 mMob;
-    ::ll::TypedStorage<4, 4, int>                                    mNextJumpTickTimer;
-    ::ll::TypedStorage<4, 4, int>                                    mNextSoundTickTimer;
-    ::ll::TypedStorage<4, 4, int>                                    mRuntimeTicks;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mSoundEvent;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>              mSoundIntervalRange;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>              mJumpIntervalRange;
-    ::ll::TypedStorage<4, 4, float>                                  mDuration;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>             mCelebrationEndEvent;
+    ::Mob&                                 mMob;
+    int                                    mNextJumpTickTimer;
+    int                                    mNextSoundTickTimer;
+    int                                    mRuntimeTicks;
+    ::SharedTypes::Legacy::LevelSoundEvent mSoundEvent;
+    ::SharedTypes::FloatRange              mSoundIntervalRange;
+    ::SharedTypes::FloatRange              mJumpIntervalRange;
+    float                                  mDuration;
+    ::ActorDefinitionTrigger               mCelebrationEndEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RaiderCelebrationGoal& operator=(RaiderCelebrationGoal const&);
-    RaiderCelebrationGoal(RaiderCelebrationGoal const&);
-    RaiderCelebrationGoal();
 
 public:
     // virtual functions
@@ -48,6 +43,50 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~RaiderCelebrationGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RaiderCelebrationGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RaiderCelebrationGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    RaiderCelebrationGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RaiderCelebrationGoal& operator=(RaiderCelebrationGoal const&);
+    RaiderCelebrationGoal();
+    RaiderCelebrationGoal(RaiderCelebrationGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -64,8 +103,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

@@ -8,36 +8,49 @@ struct VideoMediaReceiveInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk22fb3b;
-    ::ll::UntypedStorage<8, 16> mUnk880087;
+    ::ll::UntypedStorage<8, 24>                    mUnk25a4fc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk611f13;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VideoMediaReceiveInfo& operator=(VideoMediaReceiveInfo const&);
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI VideoMediaReceiveInfo();
 
+#if !defined(LL_PLAT_A)
     MCNAPI VideoMediaReceiveInfo(::webrtc::VideoMediaReceiveInfo const&);
+#endif
 
     MCNAPI ~VideoMediaReceiveInfo();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    VideoMediaReceiveInfo& operator=(VideoMediaReceiveInfo const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    VideoMediaReceiveInfo& operator=(VideoMediaReceiveInfo const&);
+    VideoMediaReceiveInfo(VideoMediaReceiveInfo const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::VideoMediaReceiveInfo const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::VideoMediaReceiveInfo const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

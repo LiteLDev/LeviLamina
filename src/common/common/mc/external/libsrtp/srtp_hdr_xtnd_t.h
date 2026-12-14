@@ -6,13 +6,7 @@ struct srtp_hdr_xtnd_t {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2> mUnk5390dd;
-    ::ll::UntypedStorage<2, 2> mUnk252b4f;
+    ::ll::UntypedStorage<2, 2> mUnkeb4740;
+    ::ll::UntypedStorage<2, 2> mUnke3869c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    srtp_hdr_xtnd_t& operator=(srtp_hdr_xtnd_t const&);
-    srtp_hdr_xtnd_t(srtp_hdr_xtnd_t const&);
-    srtp_hdr_xtnd_t();
 };

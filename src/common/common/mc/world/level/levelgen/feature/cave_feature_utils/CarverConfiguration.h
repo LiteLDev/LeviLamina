@@ -15,13 +15,13 @@ struct CarverConfiguration {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                     mIs_1_16_terrainGen;
-    ::ll::TypedStorage<4, 4, int>                                      mMinHeight;
-    ::ll::TypedStorage<8, 8, float (*)(::Random&)>                     mGetTunnelThickness;
-    ::ll::TypedStorage<8, 8, int (*)(::Random&)>                       mGetDistance;
-    ::ll::TypedStorage<8, 8, bool (*)(::Block const&, ::Block const&)> mIsDiggable;
-    ::ll::TypedStorage<8, 8, bool (*)(::BlockType const&)>             mIsSurface;
-    ::ll::TypedStorage<8, 8, int (*)(::Random&, int const)>            mGetRandomY;
+    bool mIs_1_16_terrainGen;
+    int  mMinHeight;
+    float (*mGetTunnelThickness)(::Random&);
+    int (*mGetDistance)(::Random&);
+    bool (*mIsDiggable)(::Block const&, ::Block const&);
+    bool (*mIsSurface)(::BlockType const&);
+    int (*mGetRandomY)(::Random&, int const);
     // NOLINTEND
 };
 

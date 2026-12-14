@@ -2,34 +2,30 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/platform/brstd/move_only_function.h"
-
 // auto generated forward declare list
 // clang-format off
-namespace Social::Events { class EventManager; }
 class IBrazeEventListener;
+#if defined(LL_PLAT_A)
+class IEventFilter;
+class IEventRecorder;
+class IEventTime;
+#endif
 class IPurchaseEventing;
-class IRealmsTelemetry;
 class IWorldLoadPerformanceEventing;
+namespace Social::Events { class EventManager; }
 // clang-format on
 
 struct MinecraftEventingDependencies {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::Social::Events::EventManager>>> mEventManager;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<uint>>>                           mPrimaryLocalUser;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IBrazeEventListener>>                           mBraze;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPurchaseEventing>>                              mPurchaseEventing;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IWorldLoadPerformanceEventing>> mWorldLoadPerformanceEventing;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<::std::unique_ptr<::IRealmsTelemetry>() const>>
-        mRealmsTelemetryFactory;
+    ::gsl::not_null<::std::shared_ptr<::Social::Events::EventManager>> mEventManager;
+    ::gsl::not_null<::std::shared_ptr<uint>>                           mPrimaryLocalUser;
+    ::std::shared_ptr<::IBrazeEventListener>                           mBraze;
+    ::std::unique_ptr<::IPurchaseEventing>                             mPurchaseEventing;
+    ::std::unique_ptr<::IWorldLoadPerformanceEventing>                 mWorldLoadPerformanceEventing;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>                     mRealmsTelemetryFactory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftEventingDependencies();
 
 public:
     // member functions
@@ -37,17 +33,39 @@ public:
     MCNAPI explicit MinecraftEventingDependencies(::std::shared_ptr<::Social::Events::EventManager> events);
 
     MCNAPI ~MinecraftEventingDependencies();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::IEventFilter> createEventFilter();
+
+    MCNAPI ::std::unique_ptr<::IEventRecorder> createEventRecorder();
+
+    MCNAPI ::std::unique_ptr<::IEventTime> createTime();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MinecraftEventingDependencies(::MinecraftEventingDependencies&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftEventingDependencies& operator=(MinecraftEventingDependencies const&);
+    MinecraftEventingDependencies();
+    MinecraftEventingDependencies(MinecraftEventingDependencies const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Social::Events::EventManager> events);
+    MCNAPI void* $constructor(::std::shared_ptr<::Social::Events::EventManager> events);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

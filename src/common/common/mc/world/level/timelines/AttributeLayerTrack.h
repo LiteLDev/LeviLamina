@@ -14,45 +14,61 @@ public:
     // clang-format on
 
     // AttributeLayerTrack inner types define
-    class Builder {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24>  mUnk51ad10;
-        ::ll::UntypedStorage<4, 8>   mUnk68fc11;
-        ::ll::UntypedStorage<8, 112> mUnk70b049;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Builder& operator=(Builder const&);
-        Builder(Builder const&);
-        Builder();
-    };
-
     struct TrackEntry {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk68e12f;
-        ::ll::UntypedStorage<8, 80> mUnke84c76;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk4e1cb1;
+        ::ll::UntypedStorage<8, 80>                    mUnkde36b3;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         TrackEntry& operator=(TrackEntry const&);
-        TrackEntry(TrackEntry const&);
         TrackEntry();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::AttributeLayerTrack::TrackEntry>> mTracks;
-    ::ll::TypedStorage<4, 4, int>                                               mPriority;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mAttributeLayerName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mNoiseName;
-    ::ll::TypedStorage<4, 4, uint>                                              mLocalTransitionTicks;
-    ::ll::TypedStorage<4, 8, ::EAS::NoiseAlignment>                             mNoiseAlignment;
+    ::std::vector<::AttributeLayerTrack::TrackEntry> mTracks;
+    int                                              mPriority;
+    ::std::string                                    mAttributeLayerName;
+    ::std::string                                    mNoiseName;
+    uint                                             mLocalTransitionTicks;
+    ::EAS::NoiseAlignment                            mNoiseAlignment;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AttributeLayerTrack() = default;
+    // NOLINTEND
+};
+
+class AttributeLayerTrack::Builder {
+public:
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 24>                     mUnk4f7869;
+    ::ll::UntypedStorage<4, 8>                      mUnkd52e26;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(112, 96)> mUnk8fc386;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit Builder(::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Builder& operator=(Builder const&);
+    Builder();
     // NOLINTEND
 };

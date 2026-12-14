@@ -12,66 +12,118 @@ public:
     // clang-format on
 
     // AttributeRequestComponent inner types define
+#if !defined(LL_PLAT_A)
+    using Variant = ::std::variant<
+        ::AttributeRequestComponent::AddModifier,
+        ::AttributeRequestComponent::RemoveModifier,
+        ::AttributeRequestComponent::AddBuffModifier>;
+#endif
+
     struct AddBuffModifier {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk960a83;
-        ::ll::UntypedStorage<4, 4> mUnkb25e71;
+        ::ll::UntypedStorage<8, 8> mUnk968189;
+        ::ll::UntypedStorage<4, 4> mUnk9fa1d6;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         AddBuffModifier& operator=(AddBuffModifier const&);
-        AddBuffModifier(AddBuffModifier const&);
         AddBuffModifier();
+#endif
+        // NOLINTEND
     };
 
     struct AddModifier {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnk2d8334;
-        ::ll::UntypedStorage<8, 8>  mUnka2b80d;
+        ::ll::UntypedStorage<8, 16> mUnkbb965f;
+        ::ll::UntypedStorage<8, 8>  mUnk733be8;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~AddModifier();
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         AddModifier& operator=(AddModifier const&);
-        AddModifier(AddModifier const&);
         AddModifier();
+#endif
+
+#if defined(LL_PLAT_A)
+        AddModifier& operator=(AddModifier const&);
+        AddModifier();
+        AddModifier(AddModifier const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     struct RemoveModifier {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnkc70f2c;
-        ::ll::UntypedStorage<8, 8>  mUnkde8f14;
+        ::ll::UntypedStorage<8, 16> mUnkfc6c58;
+        ::ll::UntypedStorage<8, 8>  mUnk418dfa;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~RemoveModifier();
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         RemoveModifier& operator=(RemoveModifier const&);
-        RemoveModifier(RemoveModifier const&);
         RemoveModifier();
-    };
+#endif
 
-    using Variant = ::std::variant<
-        ::AttributeRequestComponent::AddModifier,
-        ::AttributeRequestComponent::RemoveModifier,
-        ::AttributeRequestComponent::AddBuffModifier>;
+#if defined(LL_PLAT_A)
+        RemoveModifier& operator=(RemoveModifier const&);
+        RemoveModifier();
+        RemoveModifier(RemoveModifier const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::variant<
-            ::AttributeRequestComponent::AddModifier,
-            ::AttributeRequestComponent::RemoveModifier,
-            ::AttributeRequestComponent::AddBuffModifier>>>
+    ::std::vector<::std::variant<
+        ::AttributeRequestComponent::AddModifier,
+        ::AttributeRequestComponent::RemoveModifier,
+        ::AttributeRequestComponent::AddBuffModifier>>
         mRequests;
     // NOLINTEND
 };

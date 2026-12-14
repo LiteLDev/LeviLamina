@@ -16,9 +16,9 @@ struct ScatterChanceData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                     mNumerator;
-    ::ll::TypedStorage<4, 4, int>                                                     mDenominator;
-    ::ll::TypedStorage<8, 56, ::std::optional<::SharedTypes::Legacy::ExpressionNode>> mChancePercent;
+    int                                                    mNumerator;
+    int                                                    mDenominator;
+    ::std::optional<::SharedTypes::Legacy::ExpressionNode> mChancePercent;
     // NOLINTEND
 
 public:
@@ -36,7 +36,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

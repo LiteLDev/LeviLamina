@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
@@ -21,18 +20,15 @@ class Vec3;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class ButtonBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const> mSensitive;
+    bool const mSensitive;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ButtonBlock();
 
 public:
     // virtual functions
@@ -90,6 +86,8 @@ public:
     virtual void _addHardCodedBlockComponents(::Experiments const&) /*override*/;
 
     virtual void _onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor*) const /*override*/;
+
+    virtual ~ButtonBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -102,6 +100,10 @@ public:
 
     MCNAPI void _checkPressed(::BlockSource& region, ::BlockPos const& pos) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::AABB _getShape(bool pressed, uchar facingDirection, bool ignorePressedState) const;
+#endif
+
     MCNAPI void
     buttonPressed(::BlockSource& region, ::Block const& buttonBlock, ::Vec3 const& pos, ::Actor* sourceActor) const;
 
@@ -113,6 +115,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ButtonBlock();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool canAttachTo(::BlockSource& region, ::BlockPos const& pos, uchar facing);
@@ -121,7 +129,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::Material const& material, bool sensitive);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material, bool sensitive);
     // NOLINTEND
 
 public:
@@ -180,13 +188,11 @@ public:
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const&);
 
     MCNAPI void $_onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor*) const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

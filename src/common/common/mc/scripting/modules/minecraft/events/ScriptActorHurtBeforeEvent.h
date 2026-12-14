@@ -3,13 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/actor/ScriptActorDamageSource.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
-namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
@@ -20,29 +18,51 @@ struct ScriptActorHurtBeforeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mHurtActor;
-    ::ll::TypedStorage<8, 88, ::ScriptModuleMinecraft::ScriptActorDamageSource>                           mDamageSource;
-    ::ll::TypedStorage<1, 1, bool>                                                                        mCancel;
-    ::ll::TypedStorage<1, 1, bool>                                                                        mWasModified;
-    ::ll::TypedStorage<4, 4, float>                                                                       mDamage;
+    ::ll::UntypedStorage<8, 32>                      mHurtActor;
+    ::ScriptModuleMinecraft::ScriptActorDamageSource mDamageSource;
+    bool                                             mCancel;
+    bool                                             mWasModified;
+    float                                            mDamage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorHurtBeforeEvent& operator=(ScriptActorHurtBeforeEvent const&);
-    ScriptActorHurtBeforeEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptActorHurtBeforeEvent(::ScriptModuleMinecraft::ScriptActorHurtBeforeEvent const&);
-
     MCNAPI ScriptActorHurtBeforeEvent(
         ::Actor const&                                   actor,
         ::ScriptModuleMinecraft::ScriptActorDamageSource actorDamageSource,
         float                                            damage,
         ::Scripting::WeakLifetimeScope&                  scope
     );
+
+    MCNAPI ScriptActorHurtBeforeEvent(::ScriptModuleMinecraft::ScriptActorHurtBeforeEvent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI float getDamage() const;
+
+    MCNAPI bool wasModified() const;
+
+    MCNAPI ScriptActorHurtBeforeEvent(::ScriptModuleMinecraft::ScriptActorHurtBeforeEvent&&);
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptActorHurtBeforeEvent&
+    operator=(::ScriptModuleMinecraft::ScriptActorHurtBeforeEvent const&);
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptActorHurtBeforeEvent&
+    operator=(::ScriptModuleMinecraft::ScriptActorHurtBeforeEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptActorHurtBeforeEvent& operator=(ScriptActorHurtBeforeEvent const&);
+    ScriptActorHurtBeforeEvent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptActorHurtBeforeEvent();
+#endif
     // NOLINTEND
 
 public:
@@ -54,14 +74,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptActorHurtBeforeEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Actor const&                                   actor,
         ::ScriptModuleMinecraft::ScriptActorDamageSource actorDamageSource,
         float                                            damage,
         ::Scripting::WeakLifetimeScope&                  scope
     );
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptActorHurtBeforeEvent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptActorHurtBeforeEvent&&);
+#endif
     // NOLINTEND
 };
 

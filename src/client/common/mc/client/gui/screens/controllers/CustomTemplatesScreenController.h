@@ -17,22 +17,16 @@ class CustomTemplatesScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayScreenModel>>     mPlayScreenModel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DlcUIWrapper>>         mDlcUIWrapper;
-    ::ll::TypedStorage<1, 1, bool>                                      mDirty;
-    ::ll::TypedStorage<8, 8, ::std::vector<::WorldTemplateInfo> const&> mCustomTemplates;
+    ::std::shared_ptr<::PlayScreenModel>      mPlayScreenModel;
+    ::std::unique_ptr<::DlcUIWrapper>         mDlcUIWrapper;
+    bool                                      mDirty;
+    ::std::vector<::WorldTemplateInfo> const& mCustomTemplates;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CustomTemplatesScreenController& operator=(CustomTemplatesScreenController const&);
-    CustomTemplatesScreenController(CustomTemplatesScreenController const&);
-    CustomTemplatesScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CustomTemplatesScreenController() /*override*/ = default;
+    virtual ~CustomTemplatesScreenController() /*override*/;
 
     virtual void onCreation() /*override*/;
 
@@ -51,10 +45,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CustomTemplatesScreenController& operator=(CustomTemplatesScreenController const&);
+    CustomTemplatesScreenController();
+    CustomTemplatesScreenController(CustomTemplatesScreenController const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::std::shared_ptr<::PlayScreenModel> model, ::std::vector<::WorldTemplateInfo> const& customTemplates);
+    $constructor(::std::shared_ptr<::PlayScreenModel> model, ::std::vector<::WorldTemplateInfo> const& customTemplates);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -70,6 +78,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

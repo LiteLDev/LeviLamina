@@ -10,6 +10,7 @@ class LevelChunk;
 // clang-format on
 
 namespace NeighborAwareChunkUpgrade {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void doLevelChunkNeighborAwareUpgrade(

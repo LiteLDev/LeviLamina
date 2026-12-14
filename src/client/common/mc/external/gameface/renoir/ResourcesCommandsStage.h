@@ -4,12 +4,12 @@
 
 namespace renoir {
 
-enum class ResourcesCommandsStage : int {
-    PreExecuteRendering          = 0,
-    PostExecuteRendering         = 1,
-    DestroyAllRenderingResources = 2,
-    CreateGlyphResources         = 3,
-    DestroyGlyphAtlases          = 4,
+enum class ResourcesCommandsStage : LL_PLATVAL_SC(uint, int){
+    RCS_PreExecuteRendering          = 0,
+    RCS_PostExecuteRendering         = 1,
+    RCS_DestroyAllRenderingResources = 2,
+    RCS_CreateGlyphResources         = 3,
+    RCS_DestroyGlyphAtlases          = 4,
 };
 
 }

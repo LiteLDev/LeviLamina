@@ -3,12 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/actor/ScriptActorDamageSource.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace ScriptModuleMinecraft { struct ScriptActorDieAfterEventIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
@@ -19,29 +17,50 @@ namespace ScriptModuleMinecraft {
 struct ScriptActorDieAfterEvent {
 public:
     // ScriptActorDieAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptActorDieAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mDeadActor;
-    ::ll::TypedStorage<8, 88, ::ScriptModuleMinecraft::ScriptActorDamageSource>                           mDamageSource;
+    ::ll::UntypedStorage<8, 32>                      mDeadActor;
+    ::ScriptModuleMinecraft::ScriptActorDamageSource mDamageSource;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorDieAfterEvent& operator=(ScriptActorDieAfterEvent const&);
-    ScriptActorDieAfterEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptActorDieAfterEvent(::ScriptModuleMinecraft::ScriptActorDieAfterEvent const&);
-
     MCNAPI ScriptActorDieAfterEvent(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorDieAfterEventIntermediateData> const& eventData,
         ::Scripting::WeakLifetimeScope const&                                                       scope
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptActorDieAfterEvent(::ScriptModuleMinecraft::ScriptActorDieAfterEvent const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptActorDieAfterEvent&
+    operator=(::ScriptModuleMinecraft::ScriptActorDieAfterEvent const&);
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptActorDieAfterEvent&
+    operator=(::ScriptModuleMinecraft::ScriptActorDieAfterEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptActorDieAfterEvent& operator=(ScriptActorDieAfterEvent const&);
+    ScriptActorDieAfterEvent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptActorDieAfterEvent();
+    ScriptActorDieAfterEvent(ScriptActorDieAfterEvent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -53,12 +72,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptActorDieAfterEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorDieAfterEventIntermediateData> const& eventData,
         ::Scripting::WeakLifetimeScope const&                                                       scope
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptActorDieAfterEvent const&);
+#endif
     // NOLINTEND
 };
 

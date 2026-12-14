@@ -8,15 +8,18 @@ struct ScriptAllowListEntryData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnka3a846;
-    ::ll::UntypedStorage<8, 40> mUnkc21ddb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk7585a3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk2e5766;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptAllowListEntryData& operator=(ScriptAllowListEntryData const&);
-    ScriptAllowListEntryData(ScriptAllowListEntryData const&);
     ScriptAllowListEntryData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraftRealmsAdmin

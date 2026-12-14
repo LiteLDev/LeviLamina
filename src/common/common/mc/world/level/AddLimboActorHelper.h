@@ -13,14 +13,17 @@ struct AddLimboActorHelper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IAddActorEntityProxy&>       mAddActorEntityProxy;
-    ::ll::TypedStorage<8, 8, ::DimensionHeightRange const&> mHeightRange;
-    ::ll::TypedStorage<8, 8, ::PlayerLimboActorManager&>    mPlayerLimboActorManager;
+    ::IAddActorEntityProxy&       mAddActorEntityProxy;
+    ::DimensionHeightRange const& mHeightRange;
+    ::PlayerLimboActorManager&    mPlayerLimboActorManager;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     AddLimboActorHelper& operator=(AddLimboActorHelper const&);
-    AddLimboActorHelper(AddLimboActorHelper const&);
     AddLimboActorHelper();
+#endif
+    // NOLINTEND
 };

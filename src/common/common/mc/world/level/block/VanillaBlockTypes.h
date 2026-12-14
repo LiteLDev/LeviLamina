@@ -9,11 +9,17 @@ class Experiments;
 // clang-format on
 
 namespace VanillaBlockTypes {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerBlockMappings();
 
-MCAPI void registerBlocks(::BaseGameVersion const& baseGameVersion, ::Experiments const& experiments);
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void registerBlocks(::BaseGameVersion const& baseGameVersion, ::Experiments const& experiments);
+
+#if defined(LL_PLAT_A)
+MCNAPI void unregisterBlocks();
+#endif
 // NOLINTEND
 
 } // namespace VanillaBlockTypes

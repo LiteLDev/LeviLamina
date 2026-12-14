@@ -4,11 +4,11 @@
 
 namespace webrtc {
 
-enum class IceConnectionState : int {
-    KIceConnectionConnecting = 0,
-    KIceConnectionFailed     = 1,
-    KIceConnectionConnected  = 2,
-    KIceConnectionCompleted  = 3,
+enum class IceConnectionState : LL_PLATVAL_CA(int, uint){
+    kIceConnectionConnecting = 0,
+    kIceConnectionFailed     = 1,
+    kIceConnectionConnected  = 2,
+    kIceConnectionCompleted  = 3,
 };
 
 }

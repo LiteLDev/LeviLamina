@@ -14,9 +14,12 @@ namespace Json { class Value; }
 // clang-format on
 
 namespace ClientBlockPipeline::ItemTransforms {
+
 // functions
 // NOLINTBEGIN
+#if defined(LL_PLAT_C)
 MCNAPI ::Matrix _constructFixSpaceTransform(::ItemTransformType const& type);
+#endif
 
 MCNAPI ::Matrix constructTransform(::ItemTransformType const& type, ::Geometry::ItemDisplayTransform const& transforms);
 
@@ -30,11 +33,15 @@ MCNAPI ::ItemTransformType getTypeFromString(::std::string_view type);
 
 MCNAPI ::Geometry::ItemDisplayTransform
 parseItemDisplayTransform(::Json::Value const& itemTransform, ::ItemTransformType const& type);
+
+#if defined(LL_PLAT_A)
+MCNAPI ::Matrix _constructFixSpaceTransform(::ItemTransformType const& type);
+#endif
 // NOLINTEND
 
 // static variables
 // NOLINTBEGIN
-MCNAPI ::Bedrock::DenseEnumMap<::ItemTransformType, ::std::string_view, 10> const& mTypeNames();
+MCNAPI ::Bedrock::DenseEnumMap<::ItemTransformType, ::std::string_view, (::ItemTransformType)10> const& mTypeNames();
 // NOLINTEND
 
 } // namespace ClientBlockPipeline::ItemTransforms

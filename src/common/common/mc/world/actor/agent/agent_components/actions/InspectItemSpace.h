@@ -8,7 +8,7 @@ struct InspectItemSpace {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> slot;
+    int slot;
     // NOLINTEND
 };
 

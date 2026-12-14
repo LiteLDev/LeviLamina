@@ -21,20 +21,16 @@ class HudHorseJumpRenderer : public ::MinecraftUICustomRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mHorseJumpEmpty;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mHorseJumpFull;
-    ::ll::TypedStorage<1, 1, bool>               mHasLoadedTextures;
-    ::ll::TypedStorage<1, 1, bool>               mIsReplacedWhileInactive;
+    ::mce::TexturePtr mHorseJumpEmpty;
+    ::mce::TexturePtr mHorseJumpFull;
+    bool              mHasLoadedTextures;
+    bool              mIsReplacedWhileInactive;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HudHorseJumpRenderer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HudHorseJumpRenderer() /*override*/ = default;
+    virtual ~HudHorseJumpRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -55,6 +51,12 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    HudHorseJumpRenderer() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool
@@ -64,7 +66,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIResolvedDef const& def);
+    MCNAPI void* $constructor(::UIResolvedDef const& def);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

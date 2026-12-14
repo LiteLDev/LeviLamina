@@ -11,38 +11,62 @@ class LevelDbWritableFile : public ::leveldb::WritableFile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 72> mUnk289cca;
-    ::ll::UntypedStorage<8, 32> mUnk7f131b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 64)> mUnkc02d2d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkb8c560;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelDbWritableFile& operator=(LevelDbWritableFile const&);
-    LevelDbWritableFile(LevelDbWritableFile const&);
-    LevelDbWritableFile();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ::leveldb::Status Append(::leveldb::Slice const& slice) /*override*/;
+    virtual ::leveldb::Status Append(::leveldb::Slice const& slice);
 
-    virtual ::leveldb::Status Close() /*override*/;
+    virtual ::leveldb::Status Close();
 
-    virtual ::leveldb::Status Flush() /*override*/;
+    virtual ::leveldb::Status Flush();
 
-    virtual ::leveldb::Status Sync() /*override*/;
+    virtual ::leveldb::Status Sync();
+
+    virtual ~LevelDbWritableFile() = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI LevelDbWritableFile(::std::string filename, ::LevelDbLazyFile&& file);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    LevelDbWritableFile(::std::string filename, ::LevelDbLazyFile&& file);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelDbWritableFile& operator=(LevelDbWritableFile const&);
+    LevelDbWritableFile();
+    LevelDbWritableFile(LevelDbWritableFile const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string filename, ::LevelDbLazyFile&& file);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string filename, ::LevelDbLazyFile&& file);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -55,7 +79,13 @@ public:
     MCNAPI ::leveldb::Status $Flush();
 
     MCNAPI ::leveldb::Status $Sync();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

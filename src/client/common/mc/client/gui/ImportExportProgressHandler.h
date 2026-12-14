@@ -17,19 +17,15 @@ class ImportExportProgressHandler : public ::EmptyProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::FileArchiver::ProgressReporter>> mFileArchiverProgress;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   mDefaultTitleText;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   mDefaultProgressMessage;
+    ::Bedrock::NotNullNonOwnerPtr<::FileArchiver::ProgressReporter> mFileArchiverProgress;
+    ::std::string                                                   mDefaultTitleText;
+    ::std::string                                                   mDefaultProgressMessage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ImportExportProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ImportExportProgressHandler() /*override*/ = default;
+    virtual ~ImportExportProgressHandler() /*override*/;
 
     virtual ::LoadingState getLoadingState(::MinecraftScreenModel& minecraftScreenModel) const /*override*/;
 
@@ -53,13 +49,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ImportExportProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                                            defaultTitle,
         ::std::string const&                                            defaultProgressMessage,
         ::Bedrock::NotNullNonOwnerPtr<::FileArchiver::ProgressReporter> archiverProgress
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -74,5 +82,13 @@ public:
     MCNAPI ::std::string $getProgressMessage(::MinecraftScreenModel& minecraftScreenModel) const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

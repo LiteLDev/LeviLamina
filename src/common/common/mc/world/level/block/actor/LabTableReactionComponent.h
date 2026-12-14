@@ -27,7 +27,5 @@ public:
     MCNAPI void $_onStart(::LabTableReaction&, ::BlockSource&);
 
     MCNAPI void $_onTick(::LabTableReaction&, ::BlockSource&);
-
-
     // NOLINTEND
 };

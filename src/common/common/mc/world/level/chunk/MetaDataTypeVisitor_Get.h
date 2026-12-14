@@ -18,47 +18,66 @@ struct MetaDataTypeVisitor_Get {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::CompoundTag const&> mSource;
-    ::ll::TypedStorage<8, 32, ::std::string const> mMetaDataTag;
+    ::CompoundTag const& mSource;
+    ::std::string const  mMetaDataTag;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MetaDataTypeVisitor_Get& operator=(MetaDataTypeVisitor_Get const&);
-    MetaDataTypeVisitor_Get(MetaDataTypeVisitor_Get const&);
-    MetaDataTypeVisitor_Get();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::optional<::std::variant<
-        ::BaseGameVersion,
-        ::std::string,
-        ::LevelSeed64,
-        ::GeneratorType,
-        bool,
-        short,
-        ::DimensionHeightRange,
-        ::NeighborAwareBlockUpgradeVersionType>>
-    operator()(::std::string const&) const;
-
-    MCNAPI ::std::optional<::std::variant<
-        ::BaseGameVersion,
-        ::std::string,
-        ::LevelSeed64,
-        ::GeneratorType,
-        bool,
-        short,
-        ::DimensionHeightRange,
-        ::NeighborAwareBlockUpgradeVersionType>>
-    operator()(::BaseGameVersion const&) const;
-
+#if !defined(LL_PLAT_A)
     MCNAPI ~MetaDataTypeVisitor_Get();
+#endif
+
+    MCNAPI ::std::optional<::std::variant<
+        ::BaseGameVersion,
+        ::std::string,
+        ::LevelSeed64,
+        ::GeneratorType,
+        bool,
+        short,
+        ::DimensionHeightRange,
+        ::NeighborAwareBlockUpgradeVersionType>> operator()(::BaseGameVersion const&) const;
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::std::variant<
+        ::BaseGameVersion,
+        ::std::string,
+        ::LevelSeed64,
+        ::GeneratorType,
+        bool,
+        short,
+        ::DimensionHeightRange,
+        ::NeighborAwareBlockUpgradeVersionType>> operator()(::std::string const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MetaDataTypeVisitor_Get(::CompoundTag const&, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MetaDataTypeVisitor_Get& operator=(MetaDataTypeVisitor_Get const&);
+    MetaDataTypeVisitor_Get();
+    MetaDataTypeVisitor_Get(MetaDataTypeVisitor_Get const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MetaDataTypeVisitor_Get& operator=(MetaDataTypeVisitor_Get const&);
+    MetaDataTypeVisitor_Get();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

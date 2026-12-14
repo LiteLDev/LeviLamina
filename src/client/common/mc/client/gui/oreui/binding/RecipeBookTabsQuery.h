@@ -3,15 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/gameplay/api/gameplayui/RecipeBookTab.h"
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
-#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace GameplayUI { struct GameplayUIContext; }
+namespace OreUI { class ClientDependencies; }
+namespace OreUI { class GameDependencies; }
 // clang-format on
 
 namespace OreUI {
@@ -20,16 +19,29 @@ class RecipeBookTabsQuery : public ::OreUI::QueryBase<::OreUI::RecipeBookTabsQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::GameplayUI::RecipeBookTab, ::GameplayUI::RecipeBookTab>>
-                                                                                              mAvailableTabs;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mCanFilterCraftable;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext>> mContext;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>               mAvailableTabs;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mCanFilterCraftable;
+    ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double) /*override*/;
+
+    virtual ~RecipeBookTabsQuery() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RecipeBookTabsQuery(::OreUI::GameDependencies const&, ::OreUI::ClientDependencies const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RecipeBookTabsQuery();
     // NOLINTEND
 
 public:
@@ -39,9 +51,27 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update(double);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

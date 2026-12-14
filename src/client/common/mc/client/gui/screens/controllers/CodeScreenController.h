@@ -15,8 +15,8 @@
 // clang-format off
 class ClientInstanceScreenModel;
 class ScreenControllerProxy;
-struct WebviewError;
 namespace Json { class Value; }
+struct WebviewError;
 // clang-format on
 
 class CodeScreenController : public ::ClientInstanceScreenController,
@@ -37,27 +37,23 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::UriData>                        mChosenUrl;
-    ::ll::TypedStorage<4, 4, ::CodeScreenController::ModalView> mModalView;
-    ::ll::TypedStorage<4, 4, ::OpenCodeMethod>                  mOpenMethod;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mMakeCodeUri;
-    ::ll::TypedStorage<1, 1, bool>                              mNeedsRefresh;
-    ::ll::TypedStorage<1, 1, bool>                              mWebviewLoading;
-    ::ll::TypedStorage<1, 1, bool>                              mHasDefaultUri;
-    ::ll::TypedStorage<1, 1, bool>                              mHasOverrideUri;
-    ::ll::TypedStorage<1, 1, bool>                              mShowMenu;
-    ::ll::TypedStorage<1, 1, bool>                              mShowTynkerDeprecated;
-    ::ll::TypedStorage<1, 1, bool>                              mShowAZNBDeprecated;
+    ::UriData                         mChosenUrl;
+    ::CodeScreenController::ModalView mModalView;
+    ::OpenCodeMethod                  mOpenMethod;
+    ::std::string                     mMakeCodeUri;
+    bool                              mNeedsRefresh;
+    bool                              mWebviewLoading;
+    bool                              mHasDefaultUri;
+    bool                              mHasOverrideUri;
+    bool                              mShowMenu;
+    bool                              mShowTynkerDeprecated;
+    bool                              mShowAZNBDeprecated;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CodeScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CodeScreenController() /*override*/ = default;
+    virtual ~CodeScreenController() /*override*/;
 
     virtual void onInit() /*override*/;
 
@@ -89,15 +85,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CodeScreenController();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool _validateAllowedUriInternal(::std::string const& uri);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool validateUri(::std::string const& uri);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::OpenCodeMethod openMethod);
+    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::OpenCodeMethod openMethod);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -122,5 +134,19 @@ public:
     MCNAPI void $onError(::WebviewError const& error);
 
     MCNAPI void $onWebviewChanged();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForCodeScreenControllerProxy();
+
+    MCNAPI static void** $vftableForWebviewObserver();
+#endif
     // NOLINTEND
 };

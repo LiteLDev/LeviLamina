@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/level/levelgen/feature/IFeature.h"
+#include "mc/world/level/levelgen/feature/gamerefs_feature/GameRefsFeature.h"
 #include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
@@ -27,25 +28,45 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::IFeature>>      mFeatureRef;
-    ::ll::TypedStorage<4, 24, ::AABB>                     mSearchVolume;
-    ::ll::TypedStorage<4, 4, ::SearchFeature::SearchAxis> mSearchAxis;
-    ::ll::TypedStorage<4, 4, int>                         mRequiredSuccesses;
+    ::WeakRef<::IFeature>       mFeatureRef;
+    ::AABB                      mSearchVolume;
+    ::SearchFeature::SearchAxis mSearchAxis;
+    int                         mRequiredSuccesses;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SearchFeature() /*override*/ = default;
+    virtual ~SearchFeature() /*override*/;
 
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SearchFeature() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

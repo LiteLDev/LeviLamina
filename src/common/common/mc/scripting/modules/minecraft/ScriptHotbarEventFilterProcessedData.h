@@ -8,7 +8,7 @@ struct ScriptHotbarEventFilterProcessedData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<int>> mProcessedAllowedSlots;
+    ::std::unordered_set<int> mProcessedAllowedSlots;
     // NOLINTEND
 
 public:
@@ -20,7 +20,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

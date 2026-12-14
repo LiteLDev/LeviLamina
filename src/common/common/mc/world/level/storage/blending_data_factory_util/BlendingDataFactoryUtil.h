@@ -9,11 +9,12 @@
 // clang-format off
 class BlendingData;
 class ChunkLocalHeight;
-struct SubChunk;
 namespace BlendingDataFactoryUtil { struct BorderCellEntry; }
+struct SubChunk;
 // clang-format on
 
 namespace BlendingDataFactoryUtil {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void calculateSurfaceDensity(::BlendingData& blendingData, uint64 index);

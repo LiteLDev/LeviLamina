@@ -12,15 +12,22 @@ struct ActorBeforeHurtEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor const&>             mEntity;
-    ::ll::TypedStorage<8, 8, ::ActorDamageSource const&> mSource;
-    ::ll::TypedStorage<4, 4, float>                      mDamage;
-    ::ll::TypedStorage<1, 1, bool>                       mWasModified;
+    ::Actor const&             mEntity;
+    ::ActorDamageSource const& mSource;
+    float                      mDamage;
+    bool                       mWasModified;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorBeforeHurtEvent(::Actor const&, ::ActorDamageSource const&, float);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ActorBeforeHurtEvent& operator=(ActorBeforeHurtEvent const&);
-    ActorBeforeHurtEvent(ActorBeforeHurtEvent const&);
     ActorBeforeHurtEvent();
+    // NOLINTEND
 };

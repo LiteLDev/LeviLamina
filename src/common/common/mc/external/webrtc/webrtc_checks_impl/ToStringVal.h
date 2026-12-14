@@ -8,27 +8,35 @@ struct ToStringVal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkfdc4e9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk55c22a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ToStringVal& operator=(ToStringVal const&);
-    ToStringVal(ToStringVal const&);
-    ToStringVal();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::string const* GetVal() const;
-
+#if !defined(LL_PLAT_A)
     MCNAPI ~ToStringVal();
+
+    MCNAPI ::std::string const* GetVal() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ToStringVal& operator=(ToStringVal const&);
+    ToStringVal();
+    ToStringVal(ToStringVal const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

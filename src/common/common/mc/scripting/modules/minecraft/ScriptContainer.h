@@ -3,10 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 #include "mc/scripting/modules/minecraft/ScriptContainerRules.h"
 
 // auto generated forward declare list
@@ -17,8 +14,14 @@ namespace ScriptModuleMinecraft { class ScriptContainerSlot; }
 namespace ScriptModuleMinecraft { class ScriptContainerWrapper; }
 namespace ScriptModuleMinecraft { class ScriptItemStack; }
 namespace ScriptModuleMinecraft { struct ScriptContainerRulesError; }
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { struct ScriptInvalidContainerError; }
+#endif
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct Error; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -27,14 +30,14 @@ class ScriptContainer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::std::optional<::ScriptModuleMinecraft::ScriptContainerRules>> mContainerRules;
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope>                                 mScope;
+    ::std::optional<::ScriptModuleMinecraft::ScriptContainerRules> mContainerRules;
+    ::Scripting::WeakLifetimeScope                                 mScope;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptContainer() = default;
+    virtual ~ScriptContainer();
 
     virtual ::Scripting::Result_deprecated<int> getSize() const;
 
@@ -89,11 +92,57 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ScriptContainer(::Scripting::WeakLifetimeScope const& scope);
+#endif
+
+    MCNAPI ::Scripting::Result<
+        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>>,
+        ::ScriptModuleMinecraft::ScriptContainerRulesError,
+        ::Scripting::Error> addItem(::ScriptModuleMinecraft::ScriptItemStack const& scriptItemStack) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Scripting::Result<bool, ::ScriptModuleMinecraft::ScriptInvalidContainerError>
+    contains(::ScriptModuleMinecraft::ScriptItemStack const& scriptItemStack) const;
+
+    MCNAPI ::Scripting::Result<::std::optional<int>, ::ScriptModuleMinecraft::ScriptInvalidContainerError>
+    find(::ScriptModuleMinecraft::ScriptItemStack const& scriptItemStack) const;
+
+    MCNAPI ::Scripting::Result<::std::optional<int>, ::ScriptModuleMinecraft::ScriptInvalidContainerError>
+    findLast(::ScriptModuleMinecraft::ScriptItemStack const& scriptItemStack) const;
+
+    MCNAPI ::Scripting::Result<::std::optional<int>, ::ScriptModuleMinecraft::ScriptInvalidContainerError>
+    firstEmptySlot() const;
+
+    MCNAPI ::Scripting::Result<::std::optional<int>, ::ScriptModuleMinecraft::ScriptInvalidContainerError>
+    firstItem() const;
+
+    MCNAPI ::std::optional<::ScriptModuleMinecraft::ScriptContainerRules> const& getContainerRules() const;
+
+    MCNAPI ::Scripting::Result<int, ::ScriptModuleMinecraft::ScriptInvalidContainerError> getWeight() const;
+
+    MCNAPI bool isValid() const;
+
     MCNAPI ::Scripting::Result<
         ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>>,
         ::ScriptModuleMinecraft::ScriptContainerRulesError,
         ::Scripting::Error>
-    addItem(::ScriptModuleMinecraft::ScriptItemStack const& scriptItemStack) const;
+    transferItem(int fromSlot, ::ScriptModuleMinecraft::ScriptContainerWrapper& toScriptContainer) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ScriptContainer(::Scripting::WeakLifetimeScope const& scope);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptContainer();
     // NOLINTEND
 
 public:
@@ -104,6 +153,20 @@ public:
     MCNAPI static ::std::optional<::Scripting::Error> _isSlotInvalid(::Container& container, int slot);
 
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Scripting::WeakLifetimeScope const& scope);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -153,8 +216,6 @@ public:
     MCNAPI ::Scripting::Result_deprecated<void> $clearAll() const;
 
     MCNAPI void $_onContainerChanged() const;
-
-
     // NOLINTEND
 
 public:

@@ -25,21 +25,46 @@ class GameControllerMapper : public ::InputDeviceMapper {
 public:
     // GameControllerMapper inner types declare
     // clang-format off
-    struct TriggerState;
-    struct DirectionAttributes;
     struct ButtonAttributes;
-    struct GameControllerMappingData;
+    struct DirectionAttributes;
     struct GamepadStickTurnData;
+    struct TriggerState;
+    struct GameControllerMappingData;
     // clang-format on
 
     // GameControllerMapper inner types define
-    struct TriggerState {
+#if defined(LL_PLAT_C)
+    using GameControllerButtonId = int;
+#endif
+
+    using GamePadButtonToButtonIdMap = ::std::unordered_multimap<int, ::GameControllerMapper::ButtonAttributes>;
+
+    using GamePadExclusiveButtonIdSet = ::std::set<uint>;
+
+    using GamePadStickDirectionToButtonIdMap = ::std::unordered_multimap<::DirectionId, uint>;
+
+    using GamePadStickEvents = ::std::unordered_map<int, ::GameControllerStickEvent>;
+
+#if defined(LL_PLAT_C)
+    using GamePadStickId = int;
+#endif
+
+    using GamePadStickToButtonIdMap = ::std::unordered_multimap<int, uint>;
+
+    using GamePadStickToDirectionIdMap = ::std::unordered_multimap<int, ::GameControllerMapper::DirectionAttributes>;
+
+#if defined(LL_PLAT_C)
+    using GamePadTriggerId = int;
+#endif
+
+    using GamePadTriggerToButtonIdMap = ::std::unordered_multimap<int, ::GameControllerMapper::TriggerState>;
+
+    struct ButtonAttributes {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>          id;
-        ::ll::TypedStorage<1, 1, ::ButtonState> currentState;
-        ::ll::TypedStorage<4, 4, float>         triggerThreshold;
+        uint  nameId;
+        float repeatInterval;
         // NOLINTEND
     };
 
@@ -47,37 +72,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::DirectionId> id;
-        ::ll::TypedStorage<4, 4, int>           xAxis;
-        ::ll::TypedStorage<4, 4, int>           yAxis;
-        ::ll::TypedStorage<1, 1, bool>          raiseTurnEvents;
-        // NOLINTEND
-    };
-
-    struct ButtonAttributes {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>  nameId;
-        ::ll::TypedStorage<4, 4, float> repeatInterval;
-        // NOLINTEND
-    };
-
-    struct GameControllerMappingData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::std::unordered_multimap<int, ::GameControllerMapper::ButtonAttributes>>
-            mGamePadButtonToButtonIdMap;
-        ::ll::TypedStorage<8, 64, ::std::unordered_multimap<int, ::GameControllerMapper::TriggerState>>
-            mTriggerToButtonIdMap;
-        ::ll::TypedStorage<8, 64, ::std::unordered_multimap<int, ::GameControllerMapper::DirectionAttributes>>
-                                                                                         mStickToDirectionIdMap;
-        ::ll::TypedStorage<8, 64, ::std::unordered_multimap<int, uint>>                  mStickToButtonIdMap;
-        ::ll::TypedStorage<8, 64, ::std::unordered_multimap<::DirectionId, uint>>        mStickDirectionToButtonIdMap;
-        ::ll::TypedStorage<8, 16, ::std::set<uint>>                                      mExclusiveButtonIdSet;
-        ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::GameControllerStickEvent>> mPreviousStickEvents;
-        ::ll::TypedStorage<1, 1, bool>                                                   mMappingChanged;
+        ::DirectionId id;
+        int           xAxis;
+        int           yAxis;
+        bool          raiseTurnEvents;
         // NOLINTEND
     };
 
@@ -85,40 +83,73 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>        turnStickActive;
-        ::ll::TypedStorage<4, 8, ::glm::vec2> lastTurnStickPos;
-        ::ll::TypedStorage<4, 4, int>         controllerId;
+        bool        turnStickActive;
+        ::glm::vec2 lastTurnStickPos;
+        int         controllerId;
         // NOLINTEND
     };
 
-    using GameControllerButtonId = int;
+    struct TriggerState {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        uint          id;
+        ::ButtonState currentState;
+        float         triggerThreshold;
+        // NOLINTEND
+    };
 
-    using GamePadTriggerId = int;
+    struct GameControllerMappingData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::unordered_multimap<int, ::GameControllerMapper::ButtonAttributes>    mGamePadButtonToButtonIdMap;
+        ::std::unordered_multimap<int, ::GameControllerMapper::TriggerState>        mTriggerToButtonIdMap;
+        ::std::unordered_multimap<int, ::GameControllerMapper::DirectionAttributes> mStickToDirectionIdMap;
+        ::std::unordered_multimap<int, uint>                                        mStickToButtonIdMap;
+        ::std::unordered_multimap<::DirectionId, uint>                              mStickDirectionToButtonIdMap;
+        ::std::set<uint>                                                            mExclusiveButtonIdSet;
+        ::std::unordered_map<int, ::GameControllerStickEvent>                       mPreviousStickEvents;
+        bool                                                                        mMappingChanged;
+        // NOLINTEND
 
-    using GamePadStickId = int;
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~GameControllerMappingData();
 
-    using GamePadButtonToButtonIdMap = ::std::unordered_multimap<int, ::GameControllerMapper::ButtonAttributes>;
+        MCNAPI ::GameControllerMapper::GameControllerMappingData&
+        operator=(::GameControllerMapper::GameControllerMappingData&&);
+#endif
+        // NOLINTEND
 
-    using GamePadTriggerToButtonIdMap = ::std::unordered_multimap<int, ::GameControllerMapper::TriggerState>;
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        GameControllerMappingData& operator=(GameControllerMappingData const&);
+        GameControllerMappingData();
+        GameControllerMappingData(GameControllerMappingData const&);
+#endif
+        // NOLINTEND
 
-    using GamePadStickToDirectionIdMap = ::std::unordered_multimap<int, ::GameControllerMapper::DirectionAttributes>;
-
-    using GamePadStickToButtonIdMap = ::std::unordered_multimap<int, uint>;
-
-    using GamePadStickDirectionToButtonIdMap = ::std::unordered_multimap<::DirectionId, uint>;
-
-    using GamePadExclusiveButtonIdSet = ::std::set<uint>;
-
-    using GamePadStickEvents = ::std::unordered_map<int, ::GameControllerStickEvent>;
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, double>                                                       mLastTime;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, double>>                           mLastTurnButtonTimeSeconds;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GameControllerMapper::GamepadStickTurnData>> mStickTurnData;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::GameControllerMapper::GameControllerMappingData>>
-        mPerIdMappings;
+    double                                                                       mLastTime;
+    ::std::unordered_map<int, double>                                            mLastTurnButtonTimeSeconds;
+    ::std::vector<::GameControllerMapper::GamepadStickTurnData>                  mStickTurnData;
+    ::std::unordered_map<int, ::GameControllerMapper::GameControllerMappingData> mPerIdMappings;
     // NOLINTEND
 
 public:
@@ -145,12 +176,16 @@ public:
     virtual ::std::vector<::std::weak_ptr<::IGameController>> _getGameControllers() = 0;
 
     virtual ::GameControllerInputMapping const& getGameControllerMapping(::InputMapping const& inputMapping) = 0;
+
+    virtual ~GameControllerMapper() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI GameControllerMapper();
+#endif
 
     MCNAPI void _enqueueButtonDownUpEvents(
         ::InputEventQueue&                            eventQueue,
@@ -170,9 +205,27 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    GameControllerMapper() = default;
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

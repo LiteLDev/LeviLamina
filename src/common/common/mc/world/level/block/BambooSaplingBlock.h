@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FoliageBlock.h"
 
 // auto generated forward declare list
@@ -18,10 +19,6 @@ namespace BlockEvents { class BlockRandomTickEvent; }
 // clang-format on
 
 class BambooSaplingBlock : public ::FoliageBlock {
-public:
-    // prevent constructor by default
-    BambooSaplingBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -44,6 +41,8 @@ public:
     virtual ::ItemInstance asItemInstance(::Block const&, ::BlockActor const*) const /*override*/;
 
     virtual bool isValidAuxValue(int auxValue) const /*override*/;
+
+    virtual ~BambooSaplingBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -52,18 +51,30 @@ public:
     MCNAPI BambooSaplingBlock(::std::string const& nameId, int id);
 
     MCNAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _grow(::BlockSource& region, ::BlockPos const& pos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BambooSaplingBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI static bool _grow(::BlockSource& region, ::BlockPos const& pos);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -85,8 +96,6 @@ public:
     MCNAPI ::ItemInstance $asItemInstance(::Block const&, ::BlockActor const*) const;
 
     MCNAPI bool $isValidAuxValue(int auxValue) const;
-
-
     // NOLINTEND
 
 public:

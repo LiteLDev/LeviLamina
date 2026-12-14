@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
 #include "mc/external/webrtc/DiffServCodePoint.h"
 #include "mc/external/webrtc/IceCandidateType.h"
 #include "mc/external/webrtc/IceRole.h"
@@ -12,6 +11,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class Candidate; }
 namespace webrtc { class Connection; }
 namespace webrtc { class IceMessage; }
@@ -29,25 +29,20 @@ namespace webrtc {
 class PortInterface {
 public:
     // PortInterface inner types define
-    enum class CandidateOrigin : int {
-        ThisPort  = 0,
-        OtherPort = 1,
-        Message   = 2,
+    enum class CandidateOrigin : LL_PLATVAL_CA(int, uint){
+        ORIGIN_THIS_PORT  = 0,
+        ORIGIN_OTHER_PORT = 1,
+        ORIGIN_MESSAGE    = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnkab312d;
-    ::ll::UntypedStorage<8, 48> mUnkee30a4;
-    ::ll::UntypedStorage<8, 48> mUnkc28818;
-    ::ll::UntypedStorage<8, 48> mUnk730f28;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk665b3a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk6594f0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk5217b4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnkc31def;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PortInterface& operator=(PortInterface const&);
-    PortInterface(PortInterface const&);
 
 public:
     // virtual functions
@@ -168,15 +163,22 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PortInterface& operator=(PortInterface const&);
+    PortInterface(PortInterface const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

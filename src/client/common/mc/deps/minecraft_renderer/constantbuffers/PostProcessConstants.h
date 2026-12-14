@@ -17,16 +17,42 @@ class PostProcessConstants : public ::mce::ConstantBufferConstantsBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantInt1*>   GaussianBlurSize;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat1*> DepthOfFieldNearEndDepth;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat1*> DepthOfFieldFarStartDepth;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat1*> DepthOfFieldFarEndDepth;
+    ::mce::ShaderConstantInt1*   GaussianBlurSize;
+    ::mce::ShaderConstantFloat1* DepthOfFieldNearEndDepth;
+    ::mce::ShaderConstantFloat1* DepthOfFieldFarStartDepth;
+    ::mce::ShaderConstantFloat1* DepthOfFieldFarEndDepth;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~PostProcessConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PostProcessConstants();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PostProcessConstants() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

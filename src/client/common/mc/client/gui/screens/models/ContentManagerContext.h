@@ -17,15 +17,15 @@ class ContentManagerContext : public ::IContentManagerContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::std::shared_ptr<::ContentItem const>)>> mContextPredicate;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ContentView>>>               mContentViews;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::IContentManager>>                            mManager;
+    ::std::function<bool(::std::shared_ptr<::ContentItem const>)> mContextPredicate;
+    ::std::vector<::std::unique_ptr<::ContentView>>               mContentViews;
+    ::std::weak_ptr<::IContentManager>                            mManager;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ContentManagerContext() /*override*/ = default;
+    virtual ~ContentManagerContext() /*override*/;
 
     virtual ::ContentView& getContentView(
         ::brstd::move_only_function<bool(::std::shared_ptr<::ContentItem const> const&)> predicate
@@ -37,6 +37,27 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContentManagerContext(
+        ::std::weak_ptr<::IContentManager>,
+        ::std::function<bool(::std::shared_ptr<::ContentItem const> const&)>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContentManagerContext();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ContentView&
@@ -45,5 +66,13 @@ public:
     MCNAPI ::std::vector<::std::unique_ptr<::ContentView>> const& $getContentViews() const;
 
     MCNAPI void $onLanguageChanged();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

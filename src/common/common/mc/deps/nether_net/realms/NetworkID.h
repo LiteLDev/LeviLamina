@@ -11,7 +11,21 @@ struct NetworkID {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID> mValue;
+    ::mce::UUID mValue;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit NetworkID(::mce::UUID const&);
+
+    explicit NetworkID(::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkID();
     // NOLINTEND
 };
 

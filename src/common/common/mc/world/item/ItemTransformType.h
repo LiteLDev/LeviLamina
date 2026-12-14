@@ -13,5 +13,5 @@ enum class ItemTransformType : uint {
     Head                 = 7,
     Embedded             = 8,
     Shelf                = 9,
-    Count                = 10,
+    _count               = 10,
 };

@@ -27,36 +27,39 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mBakeFaceShading;
-        ::ll::TypedStorage<1, 1, bool> mBrightShadingForEmissiveBlocks;
+        bool mBakeFaceShading;
+        bool mBrightShadingForEmissiveBlocks;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                              mTintSides;
-    ::ll::TypedStorage<1, 1, bool>                              mDoSeasons;
-    ::ll::TypedStorage<1, 1, bool>                              mTouchEdge;
-    ::ll::TypedStorage<4, 24, float[6]>                         mFaceShading;
-    ::ll::TypedStorage<8, 8, ::BlockTessellatorCache&>          mCache;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                 mCenterPos;
-    ::ll::TypedStorage<8, 8, ::Block const&>                    mCenterBlock;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                     mBaseColor;
-    ::ll::TypedStorage<8, 8, ::BrightnessPair*>                 mOutputLightTexturePositons;
-    ::ll::TypedStorage<8, 8, ::mce::Color*>                     mOutputColors;
-    ::ll::TypedStorage<8, 624, ::std::array<::AOBlockData, 26>> mAOBlockCacheData;
+    bool                            mTintSides;
+    bool                            mDoSeasons;
+    bool                            mTouchEdge;
+    float                           mFaceShading[6];
+    ::BlockTessellatorCache&        mCache;
+    ::BlockPos const                mCenterPos;
+    ::Block const&                  mCenterBlock;
+    ::mce::Color                    mBaseColor;
+    ::BrightnessPair*               mOutputLightTexturePositons;
+    ::mce::Color*                   mOutputColors;
+    ::std::array<::AOBlockData, 26> mAOBlockCacheData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AmbientOcclusionCalculator& operator=(AmbientOcclusionCalculator const&);
-    AmbientOcclusionCalculator(AmbientOcclusionCalculator const&);
-    AmbientOcclusionCalculator();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AmbientOcclusionCalculator(
+        ::BlockPos const&                                     centerPos,
+        ::Block const&                                        centerBlock,
+        ::BlockTessellatorCache&                              cache,
+        ::AmbientOcclusionCalculator::AocConfiguration const& configuration
+    );
+#endif
+
     MCNAPI ::PrecompCache _getCache();
 
     MCNAPI void calculate(uchar face);
@@ -64,5 +67,56 @@ public:
     MCNAPI void calculateBoxAverage(bool);
 
     MCNAPI void calculateWithCache(uchar face);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::Color getShadingForFace(uchar face) const;
+
+    MCNAPI bool isTranslucent(::BlockPos const& pos);
+
+    MCNAPI void setBaseColor(::mce::Color const& color);
+
+    MCNAPI void setOutputColors(::mce::Color* colors);
+
+    MCNAPI void setOutputLightTexturePositions(::BrightnessPair* lightTexturePositions);
+
+    MCNAPI void setSeasons(bool seasons);
+
+    MCNAPI void setTintSides(bool tint);
+
+    MCNAPI void setTouchEdge(bool touch);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    AmbientOcclusionCalculator(
+        ::BlockPos const&                                     centerPos,
+        ::Block const&                                        centerBlock,
+        ::BlockTessellatorCache&                              cache,
+        ::AmbientOcclusionCalculator::AocConfiguration const& configuration
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AmbientOcclusionCalculator& operator=(AmbientOcclusionCalculator const&);
+    AmbientOcclusionCalculator();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::BlockPos const&                                     centerPos,
+        ::Block const&                                        centerBlock,
+        ::BlockTessellatorCache&                              cache,
+        ::AmbientOcclusionCalculator::AocConfiguration const& configuration
+    );
+#endif
     // NOLINTEND
 };

@@ -3,8 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/renderer/chunks/VisibilityNode.h"
-#include "mc/deps/core/utility/buffer_span.h"
+#if defined(LL_PLAT_A)
+#include "mc/client/renderer/block/BakedBlockLightType.h"
+#endif
 #include "mc/deps/minecraft_renderer/framebuilder/dragon/RenderMetadata.h"
 #include "mc/world/level/ActorBlockSyncMessage.h"
 #include "mc/world/level/BlockActorBlockSyncMessage.h"
@@ -17,8 +18,22 @@ class RenderChunkBuilder;
 class RenderChunkGeometry;
 class SubChunkPos;
 class Vec3;
+#if defined(LL_PLAT_A)
+class VisibilityNode;
+#endif
 namespace RenderChunkVertexStreaming { class RenderChunkVertexStreamPlanRegistry; }
 namespace mce { struct BufferResourceService; }
+#if defined(LL_PLAT_A)
+namespace mce::framebuilder { struct FrameLightingModelCapabilities; }
+#endif
+struct ActorUniqueID;
+#if defined(LL_PLAT_A)
+struct Bounds;
+struct Tick;
+#endif
+#if defined(LL_PLAT_C)
+template <typename T0> class buffer_span;
+#endif
 // clang-format on
 
 class RenderChunkShared {
@@ -30,6 +45,19 @@ public:
     // clang-format on
 
     // RenderChunkShared inner types define
+    enum class BuildState : int {
+        Building            = 0,
+        NotBuldingOrSorting = 1,
+    };
+
+#if defined(LL_PLAT_C)
+    enum class DataState : int {
+        WontLoad = 0,
+        Loading  = 1,
+        Loaded   = 2,
+    };
+#endif
+
     enum class VisibilityBuildState : int {
         Dirty            = 0,
         Building         = 1,
@@ -37,23 +65,26 @@ public:
         Ready            = 3,
     };
 
-    enum class DataState : int {
-        WontLoad = 0,
-        Loading  = 1,
-        Loaded   = 2,
-    };
-
-    enum class BuildState : int {
-        Building            = 0,
-        NotBuldingOrSorting = 1,
-    };
-
     struct ActorBlockSyncMessageWithVersion {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::ActorBlockSyncMessage> mEntityBlockSyncMessage;
-        ::ll::TypedStorage<1, 1, uchar>                    mRenderChunkGeometryVersion;
+        ::ActorBlockSyncMessage mEntityBlockSyncMessage;
+        uchar                   mRenderChunkGeometryVersion;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ActorBlockSyncMessageWithVersion(::ActorBlockSyncMessage const&, uchar);
+
+        ActorBlockSyncMessageWithVersion(::ActorUniqueID const&, ::ActorBlockSyncMessage::MessageId const&, uchar);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ActorBlockSyncMessageWithVersion();
         // NOLINTEND
     };
 
@@ -61,46 +92,68 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 16, ::BlockActorBlockSyncMessage> mBlockEntityBlockSyncMessage;
-        ::ll::TypedStorage<1, 1, uchar>                         mRenderChunkGeometryVersion;
+        ::ll::UntypedStorage<4, 16> mBlockEntityBlockSyncMessage;
+        uchar                       mRenderChunkGeometryVersion;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        BlockActorBlockSyncMessageWithVersion(::BlockPos const&, ::BlockActorBlockSyncMessage::MessageId const&, uchar);
+
+        BlockActorBlockSyncMessageWithVersion(::BlockActorBlockSyncMessage const&, uchar);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        BlockActorBlockSyncMessageWithVersion();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                     mEmpty;
-    ::ll::TypedStorage<1, 1, bool>                                                     mSkyLit;
-    ::ll::TypedStorage<1, 1, bool>                                                     mAllDark;
-    ::ll::TypedStorage<1, 1, bool>                                                     mImmediateChangeRequested;
-    ::ll::TypedStorage<4, 4, ::std::atomic<::RenderChunkShared::BuildState>>           mBuildState;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                              mCenter;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                              mPosition;
-    ::ll::TypedStorage<4, 4, ::std::atomic<::RenderChunkShared::VisibilityBuildState>> mVisibilityBuildState;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::RenderChunkGeometry>>                mCurrentRenderChunkGeometry;
-    ::ll::TypedStorage<1, 6, ::VisibilityNode>                                         mVisibility;
-    ::ll::TypedStorage<1, 1, bool>                                                     mVisibilityMatrixChanged;
-    ::ll::TypedStorage<1, 1, uchar>                                                    mVisibleCameraSet;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::RenderChunkGeometry>>                mBuildingRenderChunkGeometry;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RenderChunkShared::ActorBlockSyncMessageWithVersion>>
-        mEntityBlockMessageList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RenderChunkShared::BlockActorBlockSyncMessageWithVersion>>
-                                                        mBlockEntityBlockMessageList;
-    ::ll::TypedStorage<8, 56, ::dragon::RenderMetadata> mRenderMetadata;
+    bool                                                                      mEmpty;
+    bool                                                                      mSkyLit;
+    bool                                                                      mAllDark;
+    bool                                                                      mImmediateChangeRequested;
+    ::std::atomic<::RenderChunkShared::BuildState>                            mBuildState;
+    ::BlockPos                                                                mCenter;
+    ::BlockPos                                                                mPosition;
+    ::std::atomic<::RenderChunkShared::VisibilityBuildState>                  mVisibilityBuildState;
+    ::std::shared_ptr<::RenderChunkGeometry>                                  mCurrentRenderChunkGeometry;
+    ::ll::UntypedStorage<1, 6>                                                mVisibility;
+    bool                                                                      mVisibilityMatrixChanged;
+    uchar                                                                     mVisibleCameraSet;
+    ::std::shared_ptr<::RenderChunkGeometry>                                  mBuildingRenderChunkGeometry;
+    ::std::vector<::RenderChunkShared::ActorBlockSyncMessageWithVersion>      mEntityBlockMessageList;
+    ::std::vector<::RenderChunkShared::BlockActorBlockSyncMessageWithVersion> mBlockEntityBlockMessageList;
+    ::dragon::RenderMetadata                                                  mRenderMetadata;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RenderChunkShared();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit RenderChunkShared(::SubChunkPos const& rcp);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) explicit RenderChunkShared(::SubChunkPos const& rcp);
 
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~RenderChunkShared();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::RenderChunkGeometry> acquireRenderChunkBuildingGeometry() const;
+
+    MCNAPI ::std::shared_ptr<::RenderChunkGeometry> acquireRenderChunkGeometry() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void addBlockEntityBlockSyncMessages(::buffer_span<::BlockActorBlockSyncMessage> syncMsgList);
 
     MCNAPI void addEntityBlockSyncMessages(::buffer_span<::ActorBlockSyncMessage> syncMsgList);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool doesRenderChunkGeometryExist() const;
+#endif
 
     MCNAPI void endRebuild(
         ::RenderChunkBuilder&                                                    builder,
@@ -113,24 +166,77 @@ public:
 
     MCNAPI ::std::vector<::ActorBlockSyncMessage> getAndPruneEntityBlockSyncMessages(uchar version);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockPos getCenter() const;
+
+    MCNAPI ::Bounds getDataBounds() const;
+
+    MCNAPI ::BlockPos const& getPosition() const;
+
+    MCNAPI ::RenderChunkGeometry* getRenderChunkGeometry() const;
+
+    MCNAPI ::VisibilityNode const& getVisibilityNode() const;
+
+    MCNAPI uchar getVisibleCameras() const;
+
+    MCNAPI bool hasImmediateChange() const;
+
+    MCNAPI bool isBuildState(::RenderChunkShared::BuildState s) const;
+
+    MCNAPI bool isDirty(::Tick now, uint minTicksSinceLastChange, uint minTicksSinceFirstChange) const;
+
+    MCNAPI bool isEmptyVisibility() const;
+
+    MCNAPI bool isSkyLit() const;
+
+    MCNAPI void rebuild(
+        ::RenderChunkBuilder&                                      builder,
+        bool                                                       transparentLeaves,
+        ::BakedBlockLightType                                      lightingType,
+        bool                                                       forExport,
+        ::mce::framebuilder::FrameLightingModelCapabilities const& lightingModelCapabilities
+    );
+#endif
+
     MCNAPI void rebuildVisbility(::BlockSource& region);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setDirty(::Tick now, bool immediateChange);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void setVisibilityToEmptyAndSkyLit();
+#endif
 
-    MCAPI void startRebuild(::RenderChunkBuilder& builder, ::Vec3 const& currentCameraPosition);
+#if defined(LL_PLAT_A)
+    MCNAPI void setVisibleCameras(::std::bitset<4> const& visibleCameras);
+#endif
 
-    MCAPI ~RenderChunkShared();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void startRebuild(::RenderChunkBuilder& builder, ::Vec3 const& currentCameraPosition);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RenderChunkShared(::RenderChunkShared const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderChunkShared& operator=(RenderChunkShared const&);
+    RenderChunkShared();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::SubChunkPos const& rcp);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::SubChunkPos const& rcp);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

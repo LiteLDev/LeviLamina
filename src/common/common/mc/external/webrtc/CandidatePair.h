@@ -16,15 +16,9 @@ struct CandidatePair : public ::webrtc::CandidatePairInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 528> mUnk854129;
-    ::ll::UntypedStorage<8, 528> mUnk903c5f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(528, 432)> mUnk46a584;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(528, 432)> mUnkcc50f0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CandidatePair& operator=(CandidatePair const&);
-    CandidatePair(CandidatePair const&);
-    CandidatePair();
 
 public:
     // virtual functions
@@ -37,9 +31,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CandidatePair& operator=(CandidatePair const&);
+    CandidatePair();
+    CandidatePair(CandidatePair const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -48,8 +50,6 @@ public:
     MCNAPI ::webrtc::Candidate const& $local_candidate() const;
 
     MCNAPI ::webrtc::Candidate const& $remote_candidate() const;
-
-
     // NOLINTEND
 
 public:

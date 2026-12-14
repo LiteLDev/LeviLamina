@@ -16,13 +16,39 @@ class UITransformsConstants : public ::mce::ConstantBufferConstantsBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantMatrix4x4*> TRANSFORM;
+    ::mce::ShaderConstantMatrix4x4* TRANSFORM;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~UITransformsConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI UITransformsConstants();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    UITransformsConstants() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

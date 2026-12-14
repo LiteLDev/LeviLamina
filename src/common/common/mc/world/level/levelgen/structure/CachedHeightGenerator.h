@@ -11,6 +11,7 @@ class Dimension;
 // clang-format on
 
 namespace CachedHeightGenerator {
+
 // functions
 // NOLINTBEGIN
 MCNAPI short cachedGenerationOfTerrainHeight(

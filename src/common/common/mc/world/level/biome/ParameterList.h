@@ -14,31 +14,33 @@ class ParameterList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeNoiseTarget>> mNoiseTargets;
-    ::ll::TypedStorage<8, 168, ::std::optional<::RTree>>         mTree;
+    ::std::vector<::BiomeNoiseTarget> mNoiseTargets;
+    ::std::optional<::RTree>          mTree;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ParameterList();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit ParameterList(::std::vector<::BiomeNoiseTarget> const& targets);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit ParameterList(::std::vector<::BiomeNoiseTarget> const& targets);
 
     MCNAPI ~ParameterList();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ParameterList();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::vector<::BiomeNoiseTarget> const& targets);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::vector<::BiomeNoiseTarget> const& targets);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -11,23 +11,27 @@ class ActorInfoRegistry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, uint>>      mActorInfoNameMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::ActorInfo>> mActorInfoMap;
-    ::ll::TypedStorage<4, 4, uint>                                     mLastId;
+    ::std::unordered_map<uint64, uint>      mActorInfoNameMap;
+    ::std::unordered_map<uint, ::ActorInfo> mActorInfoMap;
+    uint                                    mLastId;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void digestInfoFromServer(::std::vector<::ActorInfo> const& infoList);
 #endif
 
-    MCAPI ::ActorInfo const& getActorInfo(uint infoRuntimeId) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorInfo const& getActorInfo(uint infoRuntimeId) const;
 
-    MCAPI uint getActorInfoId(::std::string const& name) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) uint getActorInfoId(::std::string const& name) const;
 
-    MCAPI ::std::vector<::ActorInfo> getActorInfoList() const;
+#if defined(LL_PLAT_A)
+    MCNAPI uint getActorInfoId(uint64 const& name) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::ActorInfo> getActorInfoList() const;
 
     MCNAPI bool isSpawnEggAvailable(::std::string identifier);
 

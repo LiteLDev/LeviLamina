@@ -15,13 +15,13 @@ class RectangleArea;
 class ResourceLocation;
 class UIMeasureStrategy;
 class UITextureInfoPtr;
-struct CaretMeasureData;
-struct NinesliceInfo;
-struct TextMeasureData;
 namespace Core { class Path; }
 namespace mce { class Color; }
 namespace mce { class TexturePtr; }
 namespace mce { struct ClientTexture; }
+struct CaretMeasureData;
+struct NinesliceInfo;
+struct TextMeasureData;
 // clang-format on
 
 class UIRenderContext {

@@ -17,9 +17,9 @@ class SubtreeNode : public ::BehaviorNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::BehaviorTreeDefinitionPtr>      mSubtreePtr;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BehaviorNode>> mSubtreeHead;
-    ::ll::TypedStorage<8, 88, ::BehaviorData>                   mSubtreeData;
+    ::BehaviorTreeDefinitionPtr       mSubtreePtr;
+    ::std::unique_ptr<::BehaviorNode> mSubtreeHead;
+    ::BehaviorData                    mSubtreeData;
     // NOLINTEND
 
 public:
@@ -28,6 +28,8 @@ public:
     virtual ::BehaviorStatus tick(::Actor& owner) /*override*/;
 
     virtual void initializeFromDefinition(::Actor& owner) /*override*/;
+
+    virtual ~SubtreeNode() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -39,7 +41,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -48,8 +58,6 @@ public:
     MCNAPI ::BehaviorStatus $tick(::Actor& owner);
 
     MCNAPI void $initializeFromDefinition(::Actor& owner);
-
-
     // NOLINTEND
 
 public:

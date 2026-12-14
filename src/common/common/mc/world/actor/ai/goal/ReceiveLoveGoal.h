@@ -7,21 +7,17 @@
 
 // auto generated forward declare list
 // clang-format off
+class Mob;
 class VillagerBase;
+struct GoalId;
 // clang-format on
 
 class ReceiveLoveGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::VillagerBase&> mVillager;
+    ::VillagerBase& mVillager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ReceiveLoveGoal& operator=(ReceiveLoveGoal const&);
-    ReceiveLoveGoal(ReceiveLoveGoal const&);
-    ReceiveLoveGoal();
 
 public:
     // virtual functions
@@ -33,6 +29,24 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~ReceiveLoveGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ReceiveLoveGoal(::Mob&);
+
+    ReceiveLoveGoal(::Mob&, ::std::string, ::GoalId const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ReceiveLoveGoal& operator=(ReceiveLoveGoal const&);
+    ReceiveLoveGoal();
+    ReceiveLoveGoal(ReceiveLoveGoal const&);
     // NOLINTEND
 
 public:
@@ -45,7 +59,13 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -5,8 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/gui/DirtyFlag.h"
 #include "mc/client/gui/screens/controllers/MinecraftScreenController.h"
-#include "mc/client/network/realms/World.h"
-#include "mc/client/social/PlatformUserProfileData.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -22,18 +20,35 @@ class InviteScreenController : public ::MinecraftScreenController {
 public:
     // InviteScreenController inner types declare
     // clang-format off
-    struct XboxLiveUserEntryData;
-    struct PlatformUserEntryData;
     struct LinkedUserEntryData;
+    struct PlatformUserEntryData;
+    struct XboxLiveUserEntryData;
     // clang-format on
 
     // InviteScreenController inner types define
-    struct XboxLiveUserEntryData {
+    struct LinkedUserEntryData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Social::XboxLiveUserProfileData const*> mUserProfileData;
-        ::ll::TypedStorage<1, 1, bool>                                     mToggleState;
+        ::Social::XboxLiveUserProfileData const*         mXboxUserProfileData;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 192)> mPlatformUserProfileData;
+        bool                                             mToggleState;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~LinkedUserEntryData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -41,59 +56,70 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 192, ::Social::PlatformUserProfileData> mUserProfileData;
-        ::ll::TypedStorage<1, 1, bool>                                mToggleState;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 192)> mUserProfileData;
+        bool                                             mToggleState;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~PlatformUserEntryData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
-    struct LinkedUserEntryData {
+    struct XboxLiveUserEntryData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Social::XboxLiveUserProfileData const*> mXboxUserProfileData;
-        ::ll::TypedStorage<8, 192, ::Social::PlatformUserProfileData>      mPlatformUserProfileData;
-        ::ll::TypedStorage<1, 1, bool>                                     mToggleState;
+        ::Social::XboxLiveUserProfileData const* mUserProfileData;
+        bool                                     mToggleState;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::InviteScreenController::XboxLiveUserEntryData>> mXboxLiveEntries;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InviteScreenController::PlatformUserEntryData>> mPlatformEntries;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InviteScreenController::LinkedUserEntryData>>   mLinkedEntries;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                            mDataRequestExistenceTracker;
-    ::ll::TypedStorage<4, 4, int>                                                 mSelectedXboxCount;
-    ::ll::TypedStorage<4, 4, int>                                                 mSelectedPlatformCount;
-    ::ll::TypedStorage<4, 4, int>                                                 mSelectedLinkedAccountCount;
-    ::ll::TypedStorage<4, 4, uint>                                                mXboxOnlineOffset;
-    ::ll::TypedStorage<4, 4, uint>                                                mPlatformOnlineOffset;
-    ::ll::TypedStorage<4, 4, uint>                                                mLinkedAccountOnlineOffset;
-    ::ll::TypedStorage<4, 24, ::std::array<uint, 6>>                              mEntryPages;
-    ::ll::TypedStorage<1, 1, bool>                                                mDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                mInRealm;
-    ::ll::TypedStorage<1, 1, bool>                                                mCanManageRealmMembers;
-    ::ll::TypedStorage<8, 720, ::Realms::World>                                   mCurrentRealm;
-    ::ll::TypedStorage<1, 1, bool>                                                mDataRefresh;
-    ::ll::TypedStorage<1, 1, bool>                                                mIsLoadingFriends;
-    ::ll::TypedStorage<4, 4, int>                                                 mNumFriendsToLoad;
-    ::ll::TypedStorage<1, 1, bool>                                                mShowLinkedAccounts;
-    ::ll::TypedStorage<1, 1, bool>                                                mShowPlatformInvites;
-    ::ll::TypedStorage<1, 1, bool>                                                mUsePagination;
-    ::ll::TypedStorage<1, 1, bool>                                                mMakePartyInvite;
-    ::ll::TypedStorage<4, 4, uint>                                                mEntriesPerPage;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Parties::PartySystem>> mPartySystem;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                       mTaskGroup;
+    ::std::vector<::InviteScreenController::XboxLiveUserEntryData> mXboxLiveEntries;
+    ::std::vector<::InviteScreenController::PlatformUserEntryData> mPlatformEntries;
+    ::std::vector<::InviteScreenController::LinkedUserEntryData>   mLinkedEntries;
+    ::std::shared_ptr<bool>                                        mDataRequestExistenceTracker;
+    int                                                            mSelectedXboxCount;
+    int                                                            mSelectedPlatformCount;
+    int                                                            mSelectedLinkedAccountCount;
+    uint                                                           mXboxOnlineOffset;
+    uint                                                           mPlatformOnlineOffset;
+    uint                                                           mLinkedAccountOnlineOffset;
+    ::std::array<uint, 6>                                          mEntryPages;
+    bool                                                           mDirty;
+    bool                                                           mInRealm;
+    bool                                                           mCanManageRealmMembers;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(608, 720)>               mCurrentRealm;
+    bool                                                           mDataRefresh;
+    bool                                                           mIsLoadingFriends;
+    int                                                            mNumFriendsToLoad;
+    bool                                                           mShowLinkedAccounts;
+    bool                                                           mShowPlatformInvites;
+    bool                                                           mUsePagination;
+    bool                                                           mMakePartyInvite;
+    uint                                                           mEntriesPerPage;
+    ::Bedrock::NonOwnerPointer<::Parties::PartySystem>             mPartySystem;
+    ::TaskGroup                                                    mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InviteScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InviteScreenController() /*override*/ = default;
+    virtual ~InviteScreenController() /*override*/;
 
     virtual void queueTitleNarration() /*override*/;
 
@@ -116,8 +142,13 @@ public:
         ::Bedrock::NonOwnerPointer<::Parties::PartySystem> partySystem
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _addToDataList(::Social::XboxLiveUserProfileData const& user);
+#endif
+
     MCNAPI ::std::string _getHoverText(::Social::XboxLiveUserProfileData const* xboxUserProfileData) const;
 
+#if defined(LL_PLAT_C)
     MCNAPI ::std::string _getLinkedAccountFirstDisplayName(int const collectionIndex) const;
 
     MCNAPI ::std::string _getLinkedAccountFriendTitleName(int const collectionIndex) const;
@@ -127,21 +158,40 @@ public:
     MCNAPI ::std::string _getPlatformFriendTitleName(int const collectionIndex) const;
 
     MCNAPI ::std::string _getXboxFriendTitleName(int const collectionIndex) const;
+#endif
 
     MCNAPI ::std::string _getXboxLiveDisplayName(::Social::XboxLiveUserProfileData const* xboxUserProfileData) const;
 
+#if defined(LL_PLAT_C)
     MCNAPI void _refreshXboxLiveFriendsData();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+#endif
 
     MCNAPI void _sortDataList();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InviteScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>          model,
         ::Bedrock::NonOwnerPointer<::Parties::PartySystem> partySystem
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -158,5 +208,15 @@ public:
     MCNAPI ::std::string $_getButtonXDescription();
 
     MCNAPI ::std::string $_getButtonYDescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

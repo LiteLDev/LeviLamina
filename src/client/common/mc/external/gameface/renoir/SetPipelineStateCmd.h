@@ -4,18 +4,12 @@
 
 namespace renoir {
 
-struct SetPipelineStateCmd {
+struct alignas(8) SetPipelineStateCmd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 8> mUnkdbfb60;
+    ::ll::UntypedStorage<8, 8> mUnkff062b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetPipelineStateCmd& operator=(SetPipelineStateCmd const&);
-    SetPipelineStateCmd(SetPipelineStateCmd const&);
-    SetPipelineStateCmd();
 };
 
 } // namespace renoir

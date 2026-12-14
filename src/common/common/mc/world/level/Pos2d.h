@@ -6,7 +6,19 @@ class Pos2d {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> x;
-    ::ll::TypedStorage<4, 4, int> z;
+    int x;
+    int z;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Pos2d() = default;
+
+    explicit Pos2d(int);
+
+    Pos2d(int, int);
+
+    Pos2d(int, int, int);
     // NOLINTEND
 };

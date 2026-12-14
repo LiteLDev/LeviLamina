@@ -4,7 +4,7 @@
 
 namespace Util::_detail {
 
-template <int... T0>
+template <uint64 T0, uint64... T1>
 struct Dimension {};
 
 } // namespace Util::_detail

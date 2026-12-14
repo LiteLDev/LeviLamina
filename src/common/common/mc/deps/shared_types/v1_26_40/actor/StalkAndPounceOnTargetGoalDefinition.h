@@ -17,16 +17,24 @@ struct StalkAndPounceOnTargetGoalDefinition : public ::SharedTypes::BaseGoalDefi
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                      mStalkSpeed;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxStalkDist;
-    ::ll::TypedStorage<4, 4, float>                                      mLeapHeight;
-    ::ll::TypedStorage<4, 4, float>                                      mLeapDist;
-    ::ll::TypedStorage<4, 4, float>                                      mPounceMaxDist;
-    ::ll::TypedStorage<4, 4, float>                                      mStrikeDist;
-    ::ll::TypedStorage<4, 4, float>                                      mInterestTime;
-    ::ll::TypedStorage<4, 4, float>                                      mStuckTime;
-    ::ll::TypedStorage<1, 1, bool>                                       mSetPersistent;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mStuckBlocks;
+    float                                    mStalkSpeed;
+    float                                    mMaxStalkDist;
+    float                                    mLeapHeight;
+    float                                    mLeapDist;
+    float                                    mPounceMaxDist;
+    float                                    mStrikeDist;
+    float                                    mInterestTime;
+    float                                    mStuckTime;
+    bool                                     mSetPersistent;
+    ::SharedTypes::v1_21_20::FilterGroupData mStuckBlocks;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~StalkAndPounceOnTargetGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -38,7 +46,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

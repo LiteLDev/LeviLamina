@@ -17,18 +17,14 @@ class EduDiscoveryDialogScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::EduDiscovery::Dialog>> mDialog;
-    ::ll::TypedStorage<8, 128, ::EduDiscoveryDialogCallbacks>           mCallbacks;
+    ::std::unique_ptr<::EduDiscovery::Dialog> mDialog;
+    ::EduDiscoveryDialogCallbacks             mCallbacks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduDiscoveryDialogScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EduDiscoveryDialogScreenController() /*override*/ = default;
+    virtual ~EduDiscoveryDialogScreenController() /*override*/;
     // NOLINTEND
 
 public:
@@ -47,8 +43,30 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduDiscoveryDialogScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model, ::EduDiscoveryDialogCallbacks callbacks);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model, ::EduDiscoveryDialogCallbacks callbacks);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

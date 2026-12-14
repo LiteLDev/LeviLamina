@@ -6,19 +6,23 @@ struct MissingBlobData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>         mBlobId;
-    ::ll::TypedStorage<8, 32, ::std::string> mBlobData;
+    uint64        mBlobId;
+    ::std::string mBlobData;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~MissingBlobData();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

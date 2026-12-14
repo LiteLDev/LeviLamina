@@ -11,7 +11,19 @@ class IScriptCustomComponentAfterEventSignal : public ::ScriptModuleMinecraft::I
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mEventType;
+    uint64 mEventType;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit IScriptCustomComponentAfterEventSignal(uint64);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IScriptCustomComponentAfterEventSignal();
     // NOLINTEND
 };
 

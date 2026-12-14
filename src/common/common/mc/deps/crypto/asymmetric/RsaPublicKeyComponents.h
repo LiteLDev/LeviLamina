@@ -8,15 +8,9 @@ struct RsaPublicKeyComponents {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkc93a89;
-    ::ll::UntypedStorage<8, 32> mUnk753b59;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd6b752;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd02979;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RsaPublicKeyComponents& operator=(RsaPublicKeyComponents const&);
-    RsaPublicKeyComponents(RsaPublicKeyComponents const&);
-    RsaPublicKeyComponents();
 
 public:
     // member functions
@@ -25,9 +19,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RsaPublicKeyComponents& operator=(RsaPublicKeyComponents const&);
+    RsaPublicKeyComponents();
+    RsaPublicKeyComponents(RsaPublicKeyComponents const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

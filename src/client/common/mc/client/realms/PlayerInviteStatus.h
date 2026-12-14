@@ -4,6 +4,10 @@
 
 namespace Realms {
 
-enum class PlayerInviteStatus : int {};
+enum class PlayerInviteStatus : int {
+    NotInvited = 0,
+    Invited    = 1,
+    Blocked    = 2,
+};
 
 }

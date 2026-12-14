@@ -2,45 +2,63 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_26_40::PersonaPieceMetaDef {
 
 struct TextureSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                  mTexture;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mTintMap;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>           mAnimated;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>            mFrames;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>           mUseFaceUv;
+    ::std::string                  mTexture;
+    ::std::optional<::std::string> mTintMap;
+    ::std::optional<bool>          mAnimated;
+    ::std::optional<int>           mFrames;
+    ::std::optional<bool>          mUseFaceUv;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    TextureSource(TextureSource const&);
-    TextureSource();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
+    MCNAPI bool operator==(::SharedTypes::v1_26_40::PersonaPieceMetaDef::TextureSource const&) const;
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ~TextureSource();
+
     MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::TextureSource&
     operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::TextureSource const&);
+#endif
+    // NOLINTEND
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_40::PersonaPieceMetaDef::TextureSource const&) const;
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TextureSource();
+    TextureSource(TextureSource const&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~TextureSource();
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

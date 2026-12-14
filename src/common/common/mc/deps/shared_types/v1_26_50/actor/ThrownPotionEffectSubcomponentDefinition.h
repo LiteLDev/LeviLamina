@@ -11,13 +11,15 @@ struct ThrownPotionEffectSubcomponentDefinition : public ::SharedTypes::v1_26_50
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mPotionEffect;
+    int mPotionEffect;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::string_view const getName() const /*override*/;
+
+    virtual ~ThrownPotionEffectSubcomponentDefinition() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -30,8 +32,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string_view const $getName() const;
-
-
     // NOLINTEND
 
 public:

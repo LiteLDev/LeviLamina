@@ -15,7 +15,15 @@ struct Document {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_40::PackSettingsDefinition::Settings>> mSettingsList;
+    ::std::vector<::SharedTypes::v1_26_40::PackSettingsDefinition::Settings> mSettingsList;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~Document();
+#endif
     // NOLINTEND
 
 public:
@@ -27,9 +35,19 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
 
     MCNAPI static ::SemVersionConstant const& VERSION();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

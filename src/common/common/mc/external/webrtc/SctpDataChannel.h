@@ -3,15 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
 #include "mc/external/webrtc/DataChannelInterface.h"
 #include "mc/external/webrtc/DataChannelObserver.h"
 #include "mc/external/webrtc/DataMessageType.h"
-#include "mc/external/webrtc/WeakPtr.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class CopyOnWriteBuffer; }
 namespace webrtc { class PendingTaskSafetyFlag; }
 namespace webrtc { class PriorityValue; }
@@ -22,6 +20,8 @@ namespace webrtc { class Thread; }
 namespace webrtc { struct DataBuffer; }
 namespace webrtc { struct DataChannelStats; }
 namespace webrtc { struct InternalDataChannelInit; }
+namespace webrtc { template <typename T0> class WeakPtr; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -34,12 +34,12 @@ public:
     // clang-format on
 
     // SctpDataChannel inner types define
-    enum class HandshakeState : int {
-        KHandshakeInit           = 0,
-        KHandshakeShouldSendOpen = 1,
-        KHandshakeShouldSendAck  = 2,
-        KHandshakeWaitingForAck  = 3,
-        KHandshakeReady          = 4,
+    enum class HandshakeState : LL_PLATVAL_CA(int, uint){
+        kHandshakeInit           = 0,
+        kHandshakeShouldSendOpen = 1,
+        kHandshakeShouldSendAck  = 2,
+        kHandshakeWaitingForAck  = 3,
+        kHandshakeReady          = 4,
     };
 
     class ObserverAdapter : public ::webrtc::DataChannelObserver {
@@ -54,35 +54,38 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, 8>  mUnke9c609;
-            ::ll::UntypedStorage<1, 1>  mUnkab083b;
-            ::ll::UntypedStorage<4, 4>  mUnk62ccd6;
-            ::ll::UntypedStorage<8, 48> mUnkeb9e32;
+            ::ll::UntypedStorage<8, 8>                     mUnkb27304;
+            ::ll::UntypedStorage<1, 1>                     mUnkab083b;
+            ::ll::UntypedStorage<4, 4>                     mUnkb1d701;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnkd3545b;
+            // NOLINTEND
+
+        public:
+            // special member functions without symbols
+            // NOLINTBEGIN
+            explicit CachedGetters(::webrtc::SctpDataChannel::ObserverAdapter*);
+
+            ~CachedGetters() = default;
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
             CachedGetters& operator=(CachedGetters const&);
-            CachedGetters(CachedGetters const&);
             CachedGetters();
+            // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnkeeafcb;
-        ::ll::UntypedStorage<8, 8> mUnka1f486;
-        ::ll::UntypedStorage<8, 8> mUnk85bcfe;
-        ::ll::UntypedStorage<8, 8> mUnkb40647;
-        ::ll::UntypedStorage<8, 8> mUnk4bf475;
-        ::ll::UntypedStorage<8, 8> mUnk307686;
+        ::ll::UntypedStorage<8, 8> mUnkb1ff46;
+        ::ll::UntypedStorage<8, 8> mUnk8994f7;
+        ::ll::UntypedStorage<8, 8> mUnkd21ea6;
+        ::ll::UntypedStorage<8, 8> mUnkac1af6;
+        ::ll::UntypedStorage<8, 8> mUnke9ddb8;
+        ::ll::UntypedStorage<8, 8> mUnk308e34;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ObserverAdapter& operator=(ObserverAdapter const&);
-        ObserverAdapter(ObserverAdapter const&);
-        ObserverAdapter();
 
     public:
         // virtual functions
@@ -105,6 +108,28 @@ public:
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ObserverAdapter(::webrtc::SctpDataChannel*, ::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag>);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ObserverAdapter& operator=(ObserverAdapter const&);
+        ObserverAdapter();
+        ObserverAdapter(ObserverAdapter const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI void $OnStateChange();
@@ -114,8 +139,6 @@ public:
         MCNAPI void $OnBufferedAmountChange(uint64 sent_data_size);
 
         MCNAPI bool $IsOkToCallOnTheNetworkThread();
-
-
         // NOLINTEND
 
     public:
@@ -128,38 +151,32 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk13bccf;
-    ::ll::UntypedStorage<8, 8>  mUnk107b95;
-    ::ll::UntypedStorage<2, 4>  mUnkab3466;
-    ::ll::UntypedStorage<4, 4>  mUnk9256c4;
-    ::ll::UntypedStorage<8, 32> mUnkcca8c1;
-    ::ll::UntypedStorage<8, 32> mUnk9b2333;
-    ::ll::UntypedStorage<4, 8>  mUnkffae17;
-    ::ll::UntypedStorage<4, 8>  mUnkb09717;
-    ::ll::UntypedStorage<2, 4>  mUnkc3da2a;
-    ::ll::UntypedStorage<1, 1>  mUnk269941;
-    ::ll::UntypedStorage<1, 1>  mUnk4cf2fb;
-    ::ll::UntypedStorage<8, 8>  mUnkf28c17;
-    ::ll::UntypedStorage<8, 8>  mUnkd0441c;
-    ::ll::UntypedStorage<8, 8>  mUnk77c8bd;
-    ::ll::UntypedStorage<4, 4>  mUnka12f55;
-    ::ll::UntypedStorage<8, 48> mUnk321db7;
-    ::ll::UntypedStorage<4, 4>  mUnk94579e;
-    ::ll::UntypedStorage<8, 8>  mUnkc1e3df;
-    ::ll::UntypedStorage<4, 4>  mUnkc2f6a8;
-    ::ll::UntypedStorage<8, 8>  mUnk11159a;
-    ::ll::UntypedStorage<8, 16> mUnk3c0d8e;
-    ::ll::UntypedStorage<4, 4>  mUnke0f8f0;
-    ::ll::UntypedStorage<1, 1>  mUnkdfae7e;
-    ::ll::UntypedStorage<8, 48> mUnkc9a510;
-    ::ll::UntypedStorage<8, 8>  mUnkdb0ebb;
+    ::ll::UntypedStorage<8, 8>                     mUnk984bad;
+    ::ll::UntypedStorage<8, 8>                     mUnkaf1216;
+    ::ll::UntypedStorage<2, 4>                     mUnk3937d6;
+    ::ll::UntypedStorage<4, 4>                     mUnkbc3bb9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk440582;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc9c381;
+    ::ll::UntypedStorage<4, 8>                     mUnkccb6bf;
+    ::ll::UntypedStorage<4, 8>                     mUnka91727;
+    ::ll::UntypedStorage<2, 4>                     mUnkdc0e2a;
+    ::ll::UntypedStorage<1, 1>                     mUnk269941;
+    ::ll::UntypedStorage<1, 1>                     mUnk4cf2fb;
+    ::ll::UntypedStorage<8, 8>                     mUnkf28c17;
+    ::ll::UntypedStorage<8, 8>                     mUnk697c9d;
+    ::ll::UntypedStorage<8, 8>                     mUnkf4c9ec;
+    ::ll::UntypedStorage<4, 4>                     mUnk1c7ac0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnk565561;
+    ::ll::UntypedStorage<4, 4>                     mUnk283a31;
+    ::ll::UntypedStorage<8, 8>                     mUnkc1e3df;
+    ::ll::UntypedStorage<4, 4>                     mUnk810b97;
+    ::ll::UntypedStorage<8, 8>                     mUnk11159a;
+    ::ll::UntypedStorage<8, 16>                    mUnkc77880;
+    ::ll::UntypedStorage<4, 4>                     mUnk70bde8;
+    ::ll::UntypedStorage<1, 1>                     mUnkdfae7e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnkd20cf2;
+    ::ll::UntypedStorage<8, 8>                     mUnkabb624;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SctpDataChannel& operator=(SctpDataChannel const&);
-    SctpDataChannel(SctpDataChannel const&);
-    SctpDataChannel();
 
 public:
     // virtual functions
@@ -215,6 +232,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI SctpDataChannel(
+        ::webrtc::InternalDataChannelInit const&                        config,
+        ::webrtc::WeakPtr<::webrtc::SctpDataChannelControllerInterface> controller,
+        ::std::string const&                                            label,
+        bool                                                            connected_to_transport,
+        ::webrtc::Thread*                                               signaling_thread,
+        ::webrtc::Thread*                                               network_thread
+    );
+
     MCNAPI void CloseAbruptlyWithDataChannelFailure(::std::string const& message);
 
     MCNAPI void CloseAbruptlyWithError(::webrtc::RTCError error);
@@ -239,15 +265,6 @@ public:
 
     MCNAPI void OnTransportReady();
 
-    MCNAPI SctpDataChannel(
-        ::webrtc::InternalDataChannelInit const&                        config,
-        ::webrtc::WeakPtr<::webrtc::SctpDataChannelControllerInterface> controller,
-        ::std::string const&                                            label,
-        bool                                                            connected_to_transport,
-        ::webrtc::Thread*                                               signaling_thread,
-        ::webrtc::Thread*                                               network_thread
-    );
-
     MCNAPI bool SendControlMessage(::webrtc::CopyOnWriteBuffer const& buffer);
 
     MCNAPI ::webrtc::RTCError SendDataMessage(::webrtc::DataBuffer const& buffer, bool queue_if_blocked);
@@ -259,6 +276,14 @@ public:
     MCNAPI void SetState(::webrtc::DataChannelInterface::DataState state);
 
     MCNAPI void UpdateState();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SctpDataChannel& operator=(SctpDataChannel const&);
+    SctpDataChannel();
+    SctpDataChannel(SctpDataChannel const&);
     // NOLINTEND
 
 public:
@@ -277,12 +302,16 @@ public:
         ::webrtc::scoped_refptr<::webrtc::SctpDataChannel>       channel,
         ::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag> signaling_safety
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void ResetInternalIdAllocatorForTesting(int new_value);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::InternalDataChannelInit const&                        config,
         ::webrtc::WeakPtr<::webrtc::SctpDataChannelControllerInterface> controller,
         ::std::string const&                                            label,
@@ -295,7 +324,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -344,8 +373,6 @@ public:
     MCNAPI bool $Send(::webrtc::DataBuffer const& buffer);
 
     MCNAPI void $SendAsync(::webrtc::DataBuffer buffer, ::absl::AnyInvocable<void(::webrtc::RTCError) &&> on_complete);
-
-
     // NOLINTEND
 
 public:

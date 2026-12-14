@@ -8,10 +8,4 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnkd4dad8;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SaveToCloudConfig& operator=(SaveToCloudConfig const&);
-    SaveToCloudConfig(SaveToCloudConfig const&);
-    SaveToCloudConfig();
 };

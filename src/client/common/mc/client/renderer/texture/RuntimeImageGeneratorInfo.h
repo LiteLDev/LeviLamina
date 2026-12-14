@@ -15,8 +15,24 @@ struct RuntimeImageGeneratorInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                         mImageName;
-    ::ll::TypedStorage<8, 56, ::ResourceLocation>                                                    mImageLocation;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::AbstractTextureAccessor&, ::cg::ImageBuffer&)>> mImageGenerator;
+    ::std::string                                                         mImageName;
+    ::ResourceLocation                                                    mImageLocation;
+    ::std::function<void(::AbstractTextureAccessor&, ::cg::ImageBuffer&)> mImageGenerator;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RuntimeImageGeneratorInfo(
+        ::std::string const&,
+        ::ResourceLocation const&,
+        ::std::function<void(::AbstractTextureAccessor&, ::cg::ImageBuffer&)> const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RuntimeImageGeneratorInfo();
     // NOLINTEND
 };

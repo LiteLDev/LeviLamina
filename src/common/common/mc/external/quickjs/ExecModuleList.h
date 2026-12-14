@@ -6,14 +6,17 @@ struct ExecModuleList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk3ceb6a;
-    ::ll::UntypedStorage<4, 4> mUnkfdfce0;
-    ::ll::UntypedStorage<4, 4> mUnked182a;
+    ::ll::UntypedStorage<8, 8> mUnk86a319;
+    ::ll::UntypedStorage<4, 4> mUnk3952ac;
+    ::ll::UntypedStorage<4, 4> mUnk3d3359;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ExecModuleList& operator=(ExecModuleList const&);
-    ExecModuleList(ExecModuleList const&);
     ExecModuleList();
+#endif
+    // NOLINTEND
 };

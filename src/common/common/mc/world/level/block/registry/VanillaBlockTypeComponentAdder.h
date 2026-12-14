@@ -5,18 +5,30 @@
 // auto generated forward declare list
 // clang-format off
 class BlockType;
+class HashedString;
 // clang-format on
 
-class VanillaBlockTypeComponentAdder {
+class VanillaBlockTypeComponentAdder : public ::ll::IndirectReturn<VanillaBlockTypeComponentAdder> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockType&> mBlockType;
+    ::BlockType& mBlockType;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit VanillaBlockTypeComponentAdder(::BlockType&);
+
+    explicit VanillaBlockTypeComponentAdder(::HashedString const&);
+
+    ~VanillaBlockTypeComponentAdder() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     VanillaBlockTypeComponentAdder& operator=(VanillaBlockTypeComponentAdder const&);
-    VanillaBlockTypeComponentAdder(VanillaBlockTypeComponentAdder const&);
     VanillaBlockTypeComponentAdder();
+    // NOLINTEND
 };

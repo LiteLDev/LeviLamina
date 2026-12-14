@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/systems/ISystem.h"
+#endif
 #include "mc/deps/ecs/systems/ITickingSystem.h"
 #include "mc/world/events/EventResult.h"
 #include "mc/world/events/LevelEventListener.h"
@@ -20,6 +23,16 @@ public:
     virtual void tick(::EntityRegistry& registry) /*override*/;
 
     virtual ::EventResult onLevelAddedPlayer(::Player& player) /*override*/;
+
+    virtual ~WardenSpawnTrackerSystem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -28,7 +41,15 @@ public:
     MCNAPI void $tick(::EntityRegistry& registry);
 
     MCNAPI ::EventResult $onLevelAddedPlayer(::Player& player);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForLevelEventListener();
+#endif
     // NOLINTEND
 };

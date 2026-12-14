@@ -11,7 +11,7 @@ struct StructureKey {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::br::ChunkEntity> id;
+    ::br::ChunkEntity id;
     // NOLINTEND
 };
 

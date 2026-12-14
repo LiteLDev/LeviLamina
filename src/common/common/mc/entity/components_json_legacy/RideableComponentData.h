@@ -16,44 +16,53 @@ struct RideableComponentData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                        mSeatCount;
-    ::ll::TypedStorage<4, 4, int>                                                        mControllingSeat;
-    ::ll::TypedStorage<1, 1, bool>                                                       mSkipInteractIfCrouching;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SeatDescription>>                          mSeats;
-    ::ll::TypedStorage<8, 16, ::std::set<::HashedString, ::Util::HashStringHashGreater>> mFamilyTypes;
-    ::ll::TypedStorage<8, 32, ::std::string>                                             mInteractText;
-    ::ll::TypedStorage<1, 1, bool>                                                       mPullInEntities;
-    ::ll::TypedStorage<1, 1, bool>                                                       mPassengerCanPick;
-    ::ll::TypedStorage<4, 4, float>                                                      mPassengerMaxWidth;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_60::RideableComponentDefinition::DismountMode> mDismountMode;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                     mOnRiderEnterEvent;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                     mOnRiderExitEvent;
+    int                                                                mSeatCount;
+    int                                                                mControllingSeat;
+    bool                                                               mSkipInteractIfCrouching;
+    ::std::vector<::SeatDescription>                                   mSeats;
+    ::std::set<::HashedString, ::Util::HashStringHashGreater>          mFamilyTypes;
+    ::std::string                                                      mInteractText;
+    bool                                                               mPullInEntities;
+    bool                                                               mPassengerCanPick;
+    float                                                              mPassengerMaxWidth;
+    ::SharedTypes::v1_26_60::RideableComponentDefinition::DismountMode mDismountMode;
+    ::std::string                                                      mOnRiderEnterEvent;
+    ::std::string                                                      mOnRiderExitEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RideableComponentData& operator=(RideableComponentData const&);
-    RideableComponentData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RideableComponentData(::RideableComponentData const&);
 
+    MCNAPI ~RideableComponentData();
+
     MCNAPI ::RideableComponentData& operator=(::RideableComponentData&&);
 
-    MCNAPI ~RideableComponentData();
+#if defined(LL_PLAT_A)
+    MCNAPI RideableComponentData();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RideableComponentData& operator=(RideableComponentData const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::RideableComponentData const&);
+    MCNAPI void* $constructor(::RideableComponentData const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

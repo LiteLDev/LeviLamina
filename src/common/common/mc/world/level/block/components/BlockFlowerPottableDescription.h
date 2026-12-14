@@ -10,13 +10,16 @@
 class BlockComponentStorage;
 class CompoundTag;
 class SemVersion;
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 struct BlockFlowerPottableDescription : public ::NetworkedBlockComponentDescription<::BlockFlowerPottableDescription> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mUsePreR26U2FlowerPotOffset;
+    bool mUsePreR26U2FlowerPotOffset;
     // NOLINTEND
 
 public:
@@ -33,12 +36,52 @@ public:
     virtual ::CompoundTag buildUnboundDataNetworkTag() const /*override*/;
 
     virtual void initializeUnboundDataFromNetwork(::CompoundTag const& tag) /*override*/;
+
+    virtual ~BlockFlowerPottableDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BlockFlowerPottableDescription(bool hardcoded);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit BlockFlowerPottableDescription(bool hardcoded);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockFlowerPottableDescription();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string const& NameID();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool hardcoded);
+#endif
     // NOLINTEND
 
 public:
@@ -55,8 +98,6 @@ public:
     MCNAPI ::CompoundTag $buildUnboundDataNetworkTag() const;
 
     MCNAPI void $initializeUnboundDataFromNetwork(::CompoundTag const& tag);
-
-
     // NOLINTEND
 
 public:

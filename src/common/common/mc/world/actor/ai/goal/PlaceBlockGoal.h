@@ -27,31 +27,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 176, ::BlockDescriptor> mBlock;
-        ::ll::TypedStorage<8, 64, ::ActorFilterGroup> mFilter;
-        ::ll::TypedStorage<4, 4, int>                 mWeight;
+        ::BlockDescriptor  mBlock;
+        ::ActorFilterGroup mFilter;
+        int                mWeight;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                                    mMob;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>                         mPlaceableCarriedBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PlaceBlockGoal::WeightedBlockDescriptor>> mRandomlyPlaceableBlocks;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                                       mCanPlace;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>                                mOnPlace;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                                mXZRange;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                                mYRange;
-    ::ll::TypedStorage<4, 4, float>                                                     mChance;
-    ::ll::TypedStorage<1, 1, bool>                                                      mAffectedByGriefingRule;
+    ::Mob&                                                   mMob;
+    ::std::vector<::BlockDescriptor>                         mPlaceableCarriedBlocks;
+    ::std::vector<::PlaceBlockGoal::WeightedBlockDescriptor> mRandomlyPlaceableBlocks;
+    ::ActorFilterGroup                                       mCanPlace;
+    ::ActorDefinitionTrigger                                 mOnPlace;
+    ::IntRange                                               mXZRange;
+    ::IntRange                                               mYRange;
+    float                                                    mChance;
+    bool                                                     mAffectedByGriefingRule;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlaceBlockGoal& operator=(PlaceBlockGoal const&);
-    PlaceBlockGoal(PlaceBlockGoal const&);
-    PlaceBlockGoal();
 
 public:
     // virtual functions
@@ -61,6 +55,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~PlaceBlockGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -70,21 +66,41 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PlaceBlockGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlaceBlockGoal& operator=(PlaceBlockGoal const&);
+    PlaceBlockGoal();
+    PlaceBlockGoal(PlaceBlockGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $canUse();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canUse();
 
-    MCAPI void $tick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

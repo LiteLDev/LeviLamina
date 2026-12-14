@@ -10,17 +10,31 @@ struct CameraAimAssistActorPriorityServerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                           mTick;
-    ::ll::TypedStorage<1, 1, bool>                                                          mDirty;
-    ::ll::TypedStorage<8, 16, ::std::map<::CameraAimAssistActorPriority::PriorityKey, int>> mActorPriorities;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, int>>                    mPresetIds;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, int>>                    mCategoryIds;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, int>>                    mActorIds;
+    int                                                          mTick;
+    bool                                                         mDirty;
+    ::std::map<::CameraAimAssistActorPriority::PriorityKey, int> mActorPriorities;
+    ::std::unordered_map<::HashedString, int>                    mPresetIds;
+    ::std::unordered_map<::HashedString, int>                    mCategoryIds;
+    ::std::unordered_map<::HashedString, int>                    mActorIds;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void clearDirty();
+
+    MCNAPI ::std::map<::CameraAimAssistActorPriority::PriorityKey, int> const& getActorPriorities() const;
+
+    MCNAPI int getOrCreateActorIndex(::HashedString const& actorId);
+
+    MCNAPI int getOrCreateCategoryIndex(::HashedString const& categoryId);
+
+    MCNAPI int getOrCreatePresetIndex(::HashedString const& presetId);
+
+    MCNAPI bool isDirty() const;
+#endif
+
     MCNAPI void setExclusion(::HashedString const& presetId, ::HashedString const& actorId, bool isExcluded);
 
     MCNAPI void setPriority(

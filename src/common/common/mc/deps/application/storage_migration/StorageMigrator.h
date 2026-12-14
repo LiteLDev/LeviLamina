@@ -22,25 +22,56 @@ public:
     // clang-format on
 
     // StorageMigrator inner types define
+    using CompletionCallback = ::std::function<void(::Bedrock::StorageMigration::MigrationResult)>;
+
+    using MigrationTask = ::std::function<::TaskResult()>;
+
+    using ProgressCallback = ::std::function<void(::Bedrock::StorageMigration::StorageMigrator::MigrationProgress)>;
+
     class MigrationProgress {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4>   mUnkdd4c51;
-        ::ll::UntypedStorage<4, 4>   mUnk43a903;
-        ::ll::UntypedStorage<4, 4>   mUnk1ca0e6;
-        ::ll::UntypedStorage<8, 8>   mUnk6b5656;
-        ::ll::UntypedStorage<8, 8>   mUnkcb3610;
-        ::ll::UntypedStorage<8, 32>  mUnkc298e1;
-        ::ll::UntypedStorage<8, 32>  mUnkaeacc9;
-        ::ll::UntypedStorage<8, 136> mUnkaff333;
+        ::ll::UntypedStorage<4, 4>                       mUnk8a717d;
+        ::ll::UntypedStorage<4, 4>                       mUnke452f9;
+        ::ll::UntypedStorage<4, 4>                       mUnkdbbc84;
+        ::ll::UntypedStorage<8, 8>                       mUnk6b5656;
+        ::ll::UntypedStorage<8, 8>                       mUnkcb3610;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnk252965;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnke581c7;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(136, 112)> mUnk82a914;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~MigrationProgress();
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MigrationProgress& operator=(MigrationProgress const&);
-        MigrationProgress(MigrationProgress const&);
         MigrationProgress();
+#endif
+
+#if defined(LL_PLAT_A)
+        MigrationProgress& operator=(MigrationProgress const&);
+        MigrationProgress();
+        MigrationProgress(MigrationProgress const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
@@ -61,7 +92,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::function<::TaskResult()> createMigrationTask(
         ::std::shared_ptr<::Bedrock::StorageMigration::ManifestData>                           manifest,
         ::std::shared_ptr<::Bedrock::StorageMigration::FoundFiles>                             filesToMigrate,

@@ -4,22 +4,31 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 namespace mce { class Color; }
+#endif
 // clang-format on
 
 namespace ColorFormat {
+
 // functions
 // NOLINTBEGIN
-#ifdef LL_PLAT_C
+MCNAPI ::std::string_view const FormatCodeFromName(::std::string const& str);
+
+#if !defined(LL_PLAT_S)
 MCNAPI ::std::string ColorCodeFromColor(::mce::Color const& color);
 
 MCNAPI ::mce::Color const* ColorFromColorCode(::std::string const& colorCode);
+
+MCNAPI ::std::string NameFromFormatCode(::std::string const& formatCode);
 #endif
 
-MCNAPI ::std::string_view const FormatCodeFromName(::std::string const& str);
+#if defined(LL_PLAT_A)
+MCNAPI ::mce::Color const* ColorFromChar(char colorCode);
 
-#ifdef LL_PLAT_C
-MCNAPI ::std::string NameFromFormatCode(::std::string const& formatCode);
+MCNAPI bool IsColorCode(char c);
+
+MCNAPI void setColors(::std::array<::mce::Color, 29> const& colors);
 #endif
 // NOLINTEND
 
@@ -27,11 +36,15 @@ MCNAPI ::std::string NameFromFormatCode(::std::string const& formatCode);
 // NOLINTBEGIN
 MCNAPI ::std::string const& AQUA();
 
+MCNAPI ::std::string const& BLACK();
+
 MCNAPI ::std::string const& BLUE();
 
-#ifdef LL_PLAT_C
 MCNAPI ::std::string const& BOLD();
-#endif
+
+MCNAPI ::std::string const& DARK_AQUA();
+
+MCNAPI ::std::string const& DARK_BLUE();
 
 MCNAPI ::std::string const& DARK_GRAY();
 
@@ -39,11 +52,11 @@ MCNAPI ::std::string const& DARK_GREEN();
 
 MCNAPI ::std::string const& DARK_PURPLE();
 
-#ifdef LL_PLAT_C
+MCNAPI ::std::string const& DARK_RED();
+
 MCNAPI ::std::string const& ESCAPE();
 
 MCNAPI ::std::string const& GOLD();
-#endif
 
 MCNAPI ::std::string const& GRAY();
 
@@ -75,9 +88,11 @@ MCNAPI ::std::string const& MATERIAL_REDSTONE();
 
 MCNAPI ::std::string const& MATERIAL_RESIN();
 
-#ifdef LL_PLAT_C
+MCNAPI ::std::string const& MINECOIN_GOLD();
+
 MCNAPI ::std::string const& OBFUSCATED();
-#endif
+
+MCNAPI ::std::string const& PARTY_BLUE();
 
 MCNAPI ::std::string const& RED();
 

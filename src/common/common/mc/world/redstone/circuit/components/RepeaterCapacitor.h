@@ -19,24 +19,24 @@ class RepeaterCapacitor : public ::SidePoweredComponent {
 public:
     // RepeaterCapacitor inner types define
     enum class States : int {
-        Off       = 0,
-        On        = 1,
-        OffLocked = 2,
-        OnLocked  = 3,
+        OFF        = 0,
+        ON         = 1,
+        OFF_LOCKED = 2,
+        ON_LOCKED  = 3,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 20, ::RepeaterCapacitor::States[5]> mOnStates;
-    ::ll::TypedStorage<4, 4, int>                             mInsertAt;
-    ::ll::TypedStorage<1, 1, bool>                            mPowered;
-    ::ll::TypedStorage<1, 1, bool>                            mNextPower;
-    ::ll::TypedStorage<1, 1, bool>                            mLocked;
-    ::ll::TypedStorage<4, 4, int>                             mPulseCount;
-    ::ll::TypedStorage<1, 1, bool>                            mPulse;
-    ::ll::TypedStorage<1, 1, bool>                            mNextPulse;
-    ::ll::TypedStorage<8, 8, ::CircuitComponentType const>    mCircuitComponentType;
+    ::RepeaterCapacitor::States  mOnStates[5];
+    int                          mInsertAt;
+    bool                         mPowered;
+    bool                         mNextPower;
+    bool                         mLocked;
+    int                          mPulseCount;
+    bool                         mPulse;
+    bool                         mNextPulse;
+    ::CircuitComponentType const mCircuitComponentType;
     // NOLINTEND
 
 public:
@@ -64,18 +64,24 @@ public:
     virtual ::RedstoneLogicExecutionFlags getLogicExecutionFlags() const /*override*/;
 
     virtual ::CircuitComponentType getCircuitComponentType() const /*override*/;
+
+    virtual ~RepeaterCapacitor() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RepeaterCapacitor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setDelay(int delay);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
@@ -99,8 +105,6 @@ public:
     MCNAPI ::RedstoneLogicExecutionFlags $getLogicExecutionFlags() const;
 
     MCNAPI ::CircuitComponentType $getCircuitComponentType() const;
-
-
     // NOLINTEND
 
 public:

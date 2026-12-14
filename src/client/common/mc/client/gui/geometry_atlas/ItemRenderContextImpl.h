@@ -22,15 +22,9 @@ class ItemRenderContextImpl : public ::GeometryAtlas::details::IInventoryItemRen
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::InventoryItemRenderer&>  mRenderer;
-    ::ll::TypedStorage<8, 8, ::BaseActorRenderContext&> mContext;
+    ::InventoryItemRenderer&  mRenderer;
+    ::BaseActorRenderContext& mContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemRenderContextImpl& operator=(ItemRenderContextImpl const&);
-    ItemRenderContextImpl(ItemRenderContextImpl const&);
-    ItemRenderContextImpl();
 
 public:
     // virtual functions
@@ -56,6 +50,22 @@ public:
         ::MinecraftUIPersistentMeshItem&     persistentMeshItem,
         ::OffscreenCaptureDescription const& capture
     ) /*override*/;
+
+    virtual ~ItemRenderContextImpl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemRenderContextImpl(::InventoryItemRenderer&, ::BaseActorRenderContext&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemRenderContextImpl& operator=(ItemRenderContextImpl const&);
+    ItemRenderContextImpl();
+    ItemRenderContextImpl(ItemRenderContextImpl const&);
     // NOLINTEND
 
 public:
@@ -81,6 +91,14 @@ public:
         ::MinecraftUIPersistentMeshItem&     persistentMeshItem,
         ::OffscreenCaptureDescription const& capture
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

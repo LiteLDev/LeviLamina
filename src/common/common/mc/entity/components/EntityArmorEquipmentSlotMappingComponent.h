@@ -9,6 +9,6 @@ struct EntityArmorEquipmentSlotMappingComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ArmorSlot> mArmorSlot;
+    ::SharedTypes::Legacy::ArmorSlot mArmorSlot;
     // NOLINTEND
 };

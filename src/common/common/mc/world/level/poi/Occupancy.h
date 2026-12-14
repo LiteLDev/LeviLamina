@@ -8,6 +8,7 @@ namespace Poi { struct PoiInstance; }
 // clang-format on
 
 namespace Poi::Occupancy {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool alwaysTrue(::Poi::PoiInstance const&);

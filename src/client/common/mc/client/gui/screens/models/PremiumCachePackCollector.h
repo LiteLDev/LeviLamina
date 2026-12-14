@@ -21,22 +21,15 @@ class PremiumCachePackCollector : public ::SkinPackCollector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SkinRepository&> mSkinRepo;
-    ::ll::TypedStorage<4, 4, int>               mPremiumCachePacks;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPremiumCachePackEntitlementValidator>>
-        mPremiumCachePackEntitlementValidator;
+    ::SkinRepository&                                          mSkinRepo;
+    int                                                        mPremiumCachePacks;
+    ::std::unique_ptr<::IPremiumCachePackEntitlementValidator> mPremiumCachePackEntitlementValidator;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PremiumCachePackCollector& operator=(PremiumCachePackCollector const&);
-    PremiumCachePackCollector(PremiumCachePackCollector const&);
-    PremiumCachePackCollector();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PremiumCachePackCollector() /*override*/ = default;
+    virtual ~PremiumCachePackCollector() /*override*/;
 
     virtual bool exhausted() const /*override*/;
 
@@ -48,6 +41,26 @@ public:
         ::std::vector<::std::shared_ptr<::SkinPackModel>>&   skinPacks,
         ::std::unordered_set<::mce::UUID>&                   handledPackSet
     ) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PremiumCachePackCollector(::SkinRepository&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PremiumCachePackCollector& operator=(PremiumCachePackCollector const&);
+    PremiumCachePackCollector();
+    PremiumCachePackCollector(PremiumCachePackCollector const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -63,5 +76,13 @@ public:
         ::std::vector<::std::shared_ptr<::SkinPackModel>>&   skinPacks,
         ::std::unordered_set<::mce::UUID>&                   handledPackSet
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

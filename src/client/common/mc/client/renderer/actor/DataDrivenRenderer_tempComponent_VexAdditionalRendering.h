@@ -24,12 +24,12 @@ class DataDrivenRenderer_tempComponent_VexAdditionalRendering : public ::DataDri
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::DataDrivenRenderer>> mRenderer;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                           mRightArm;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                           mRightItem;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                           mLeftArm;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                  mHeldItemIgnoresLighting;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                  mRenderLeftHandItem;
+    ::std::weak_ptr<::DataDrivenRenderer> mRenderer;
+    ::ModelPart*                          mRightArm;
+    ::ModelPart*                          mRightItem;
+    ::ModelPart*                          mLeftArm;
+    ::std::optional<bool>                 mHeldItemIgnoresLighting;
+    ::std::optional<bool>                 mRenderLeftHandItem;
     // NOLINTEND
 
 public:
@@ -42,6 +42,8 @@ public:
         ::ActorRenderData&        actorRenderData,
         ::RenderParams&           renderParams
     ) /*override*/;
+
+    virtual ~DataDrivenRenderer_tempComponent_VexAdditionalRendering() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -58,11 +60,39 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DataDrivenRenderer_tempComponent_VexAdditionalRendering(::std::shared_ptr<::DataDrivenRenderer>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_VexAdditionalRendering();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::V2TempComponentRequirements $getV2Requirements() const;
 
     MCNAPI void
     $render(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData, ::RenderParams& renderParams);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

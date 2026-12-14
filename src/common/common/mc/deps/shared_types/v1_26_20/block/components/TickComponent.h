@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/cereal/ConstraintHandle.h"
+#include "mc/deps/cereal/Constraint.h"
 #include "mc/deps/cereal/ContextArea.h"
 
 // auto generated forward declare list
@@ -27,27 +27,27 @@ public:
         Max = 1,
     };
 
-    class FirstSmallerConstraint
-    : public ::cereal::ConstraintHandle<
-          ::SharedTypes::v1_26_20::BlockDefinition::TickComponent::FirstSmallerConstraint> {
+    class FirstSmallerConstraint : public ::cereal::Constraint {
     public:
         // virtual functions
         // NOLINTBEGIN
         virtual ::cereal::internal::ConstraintDescription doDescription(::cereal::ContextArea) const /*override*/;
+
+        virtual ~FirstSmallerConstraint() /*override*/ = default;
         // NOLINTEND
 
     public:
         // static variables
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI static ::std::string_view const& ConstraintDescription();
+#endif
         // NOLINTEND
 
     public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI ::cereal::internal::ConstraintDescription $doDescription(::cereal::ContextArea) const;
-
-
         // NOLINTEND
 
     public:
@@ -60,8 +60,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::array<uint, 2>> mDelayIntervalRange;
-    ::ll::TypedStorage<1, 1, bool>                  mLooping;
+    ::std::array<uint, 2> mDelayIntervalRange;
+    bool                  mLooping;
     // NOLINTEND
 
 public:
@@ -73,9 +73,11 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& IntervalRangeId();
 
     MCNAPI static ::std::string_view const& LoopingId();
+#endif
 
     MCNAPI static ::std::string_view const& NameId();
     // NOLINTEND

@@ -7,6 +7,9 @@
 #include "mc/world/item/Item.h"
 #include "mc/world/item/ItemUseMethod.h"
 #include "mc/world/item/alchemy/PotionType.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/item/alchemy/PotionVariant.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -21,9 +24,12 @@ class ItemStack;
 class ItemStackBase;
 class Level;
 class Player;
+#if defined(LL_PLAT_A)
+class ThrownPotion;
+#endif
 class Vec3;
-struct ResolvedItemIconInfo;
 namespace Bedrock::Safety { class RedactableString; }
+struct ResolvedItemIconInfo;
 // clang-format on
 
 class PotionItem : public ::Item {
@@ -69,6 +75,48 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const /*override*/;
+
+    virtual ~PotionItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PotionItem(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PotionItem(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PotionItem();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void applyEffect(::ThrownPotion* potion, ::ItemStack const& slotItem);
+
+    MCNAPI static bool isDestructivePotion(::PotionVariant potionVariant);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -80,7 +128,8 @@ public:
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const*) const;
 
-    MCAPI void $appendFormattedHovertext(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
@@ -95,9 +144,13 @@ public:
 
     MCNAPI ::ItemStack& $use(::ItemStack& instance, ::Player& player, ::HandSlot handSlot) const;
 
-    MCNAPI ::ItemUseMethod $useTimeDepleted(::ItemStack& instance, ::Level* level, ::Player* player) const;
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::ItemUseMethod $useTimeDepleted(::ItemStack& instance, ::Level* level, ::Player* player) const;
 
-    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
     MCNAPI bool $isValidAuxValue(int auxValue) const;
 
@@ -111,8 +164,6 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const;
-
-
     // NOLINTEND
 
 public:

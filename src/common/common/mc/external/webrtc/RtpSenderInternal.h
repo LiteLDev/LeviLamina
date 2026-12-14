@@ -3,18 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
+#if !defined(LL_PLAT_A)
+#include "mc/external/webrtc/FrameTransformerHost.h"
+#include "mc/external/webrtc/RefCountInterface.h"
+#endif
 #include "mc/external/webrtc/RtpSenderInterface.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class DtlsTransportInterface; }
 namespace webrtc { class MediaSendChannelInterface; }
 namespace webrtc { class RTCError; }
 namespace webrtc { struct Codec; }
 namespace webrtc { struct RtpEncodingParameters; }
 namespace webrtc { struct RtpParameters; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -61,13 +65,17 @@ public:
 
     virtual void NotifyFirstPacketSent() = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~RtpSenderInternal() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

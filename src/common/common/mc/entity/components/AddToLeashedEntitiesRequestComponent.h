@@ -9,6 +9,6 @@ struct AddToLeashedEntitiesRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mLeashHolder;
+    ::ActorUniqueID mLeashHolder;
     // NOLINTEND
 };

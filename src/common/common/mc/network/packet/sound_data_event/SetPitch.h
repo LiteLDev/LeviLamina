@@ -8,7 +8,7 @@ struct SetPitch {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mPitch;
+    float mPitch;
     // NOLINTEND
 };
 

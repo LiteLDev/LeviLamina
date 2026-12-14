@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace webrtc { class AudioTransport; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -20,46 +22,52 @@ public:
     // clang-format on
 
     // AudioDeviceModule inner types define
+#if !defined(LL_PLAT_A)
     enum class AudioLayer : int {
-        KPlatformDefaultAudio                   = 0,
-        KWindowsCoreAudio                       = 1,
-        KWindowsCoreAudio2                      = 2,
-        KLinuxAlsaAudio                         = 3,
-        KLinuxPulseAudio                        = 4,
-        KAndroidJavaAudio                       = 5,
-        KAndroidOpenSLESAudio                   = 6,
-        KAndroidJavaInputAndOpenSLESOutputAudio = 7,
-        KAndroidAAudioAudio                     = 8,
-        KAndroidJavaInputAndAAudioOutputAudio   = 9,
-        KDummyAudio                             = 10,
+        kPlatformDefaultAudio                   = 0,
+        kWindowsCoreAudio                       = 1,
+        kWindowsCoreAudio2                      = 2,
+        kLinuxAlsaAudio                         = 3,
+        kLinuxPulseAudio                        = 4,
+        kAndroidJavaAudio                       = 5,
+        kAndroidOpenSLESAudio                   = 6,
+        kAndroidJavaInputAndOpenSLESOutputAudio = 7,
+        kAndroidAAudioAudio                     = 8,
+        kAndroidJavaInputAndAAudioOutputAudio   = 9,
+        kDummyAudio                             = 10,
     };
 
     enum class WindowsDeviceType : int {
-        KDefaultCommunicationDevice = -1,
-        KDefaultDevice              = -2,
+        kDefaultCommunicationDevice = -1,
+        kDefaultDevice              = -2,
     };
+#endif
 
     struct Stats {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk2b7b49;
+        ::ll::UntypedStorage<8, 8> mUnk5c32d9;
         ::ll::UntypedStorage<8, 8> mUnk64a256;
-        ::ll::UntypedStorage<8, 8> mUnk827bf3;
-        ::ll::UntypedStorage<8, 8> mUnk98d5a9;
+        ::ll::UntypedStorage<8, 8> mUnk9962ed;
+        ::ll::UntypedStorage<8, 8> mUnk6c8a16;
         ::ll::UntypedStorage<8, 8> mUnka88a3f;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Stats& operator=(Stats const&);
-        Stats(Stats const&);
         Stats();
+#endif
+        // NOLINTEND
     };
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual int ActiveAudioLayer(::webrtc::AudioDeviceModule::AudioLayer*) const = 0;
 
     virtual int RegisterAudioCallback(::webrtc::AudioTransport*) = 0;
@@ -181,6 +189,7 @@ public:
     virtual ::std::optional<::webrtc::AudioDeviceModule::Stats> GetStats() const;
 
     virtual ~AudioDeviceModule() /*override*/ = default;
+#endif
     // NOLINTEND
 };
 

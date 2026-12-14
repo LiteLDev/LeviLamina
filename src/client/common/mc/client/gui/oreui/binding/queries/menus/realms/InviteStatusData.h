@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/realms/PlayerInviteStatus.h"
 
@@ -13,8 +12,42 @@ class InviteStatusData : public ::OreUI::PropertyObject<::OreUI::InviteStatusDat
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                               mXuid;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::PlayerInviteStatus, ::Realms::PlayerInviteStatus>> mStatus;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mXuid;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mStatus;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~InviteStatusData() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InviteStatusData(::std::string const, ::Realms::PlayerInviteStatus const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InviteStatusData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

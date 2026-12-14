@@ -17,7 +17,35 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::std::vector<::mce::Image> const>> mImages;
+    ::std::shared_ptr<::std::vector<::mce::Image> const> mImages;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~GeometryAtlasCapture();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GeometryAtlasCapture(::GeometryAtlas::GeometryAtlasCapture const&) = default;
+
+    explicit GeometryAtlasCapture(::std::vector<::mce::Image>&&);
+
+    ::GeometryAtlas::GeometryAtlasCapture& operator=(::GeometryAtlas::GeometryAtlasCapture const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GeometryAtlasCapture();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

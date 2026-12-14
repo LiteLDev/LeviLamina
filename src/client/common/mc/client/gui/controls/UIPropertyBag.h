@@ -8,8 +8,14 @@
 // auto generated forward declare list
 // clang-format off
 class UIControl;
+#if defined(LL_PLAT_A)
+class UiExpression;
+#endif
 namespace Json { class Value; }
 namespace mce { class Color; }
+#if defined(LL_PLAT_A)
+template <typename T0> class buffer_span;
+#endif
 // clang-format on
 
 class UIPropertyBag : public ::PropertyBag {
@@ -21,50 +27,6 @@ public:
     // clang-format on
 
     // UIPropertyBag inner types define
-    struct ContextObject {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> count;
-        // NOLINTEND
-    };
-
-    struct PropertyChangedNotificationInfo {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                targetPropertyName;
-        ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> targetControl;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::std::function<void(
-                ::std::weak_ptr<::UIControl> const&,
-                ::std::string_view,
-                ::Json::Value const&,
-                ::UIPropertyBag::ContextObject
-            )>>
-            callback;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        PropertyChangedNotificationInfo& operator=(PropertyChangedNotificationInfo const&);
-        PropertyChangedNotificationInfo();
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI PropertyChangedNotificationInfo(::UIPropertyBag::PropertyChangedNotificationInfo const&);
-        // NOLINTEND
-
-    public:
-        // constructor thunks
-        // NOLINTBEGIN
-        MCNAPI void* $ctor(::UIPropertyBag::PropertyChangedNotificationInfo const&);
-        // NOLINTEND
-    };
-
     using PropertyChangedNotificationCallback = ::std::function<void(
         ::std::weak_ptr<::UIControl> const&,
         ::std::string_view,
@@ -77,13 +39,70 @@ public:
     using PropertyInfoList =
         ::std::map<::std::string, ::std::vector<::UIPropertyBag::PropertyChangedNotificationInfo>, ::std::less<void>>;
 
+    struct ContextObject {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int count;
+        // NOLINTEND
+    };
+
+    struct PropertyChangedNotificationInfo {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string                targetPropertyName;
+        ::std::weak_ptr<::UIControl> targetControl;
+        ::std::function<void(
+            ::std::weak_ptr<::UIControl> const&,
+            ::std::string_view,
+            ::Json::Value const&,
+            ::UIPropertyBag::ContextObject
+        )>
+            callback;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI PropertyChangedNotificationInfo(::UIPropertyBag::PropertyChangedNotificationInfo const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI ~PropertyChangedNotificationInfo();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        PropertyChangedNotificationInfo& operator=(PropertyChangedNotificationInfo const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::UIPropertyBag::PropertyChangedNotificationInfo const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::map<::std::string, ::std::vector<::UIPropertyBag::PropertyChangedNotificationInfo>, ::std::less<void>>>
+    ::std::map<::std::string, ::std::vector<::UIPropertyBag::PropertyChangedNotificationInfo>, ::std::less<void>>
         mPropertyChangedNotificationInfoMap;
     // NOLINTEND
 
@@ -96,7 +115,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI UIPropertyBag();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) UIPropertyBag();
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit UIPropertyBag(::Json::Value const& jsonValue);
+#endif
 
     MCNAPI void _handlePropertyChangedNotifications(
         ::std::string_view             sourcePropertyName,
@@ -110,6 +133,20 @@ public:
 
     MCNAPI void clearWeakRegistrations();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void registerForPropertyChangedNotification(
+        ::UiExpression const&        sourcePropertyName,
+        ::std::string const&         targetPropertyName,
+        ::std::weak_ptr<::UIControl> targetControl,
+        ::std::function<void(
+            ::std::weak_ptr<::UIControl> const&,
+            ::std::string_view,
+            ::Json::Value const&,
+            ::UIPropertyBag::ContextObject
+        )> const                     callback
+    );
+#endif
+
     MCNAPI void registerForPropertyChangedNotification(
         ::std::string const&         sourcePropertyName,
         ::std::string const&         targetPropertyName,
@@ -122,23 +159,43 @@ public:
         )> const                     callback
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void set(::std::string_view key, ::Json::Value const& val, ::UIPropertyBag::ContextObject context);
+
+    MCNAPI void set(::std::string_view key, ::buffer_span<::std::string> val);
+
+    MCNAPI void set(::std::string_view key, ::buffer_span<int> val);
+#endif
+
     MCNAPI void set(::std::string_view key, ::mce::Color color);
 
-    MCNAPI void set(::std::string_view key, ::glm::ivec2 gridSize);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void set(::std::string_view key, ::glm::vec2 uv);
 
-    MCAPI void set(::std::string_view key, ::glm::vec2 uv);
+    MCNAPI void set(::std::string_view key, ::glm::ivec2 gridSize);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit UIPropertyBag(::Json::Value const& jsonValue);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Json::Value const& jsonValue);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 
 public:

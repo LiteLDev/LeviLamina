@@ -7,6 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace gametest { class BaseGameTestBatchRunner; }
 namespace gametest { class BaseGameTestInstance; }
 // clang-format on
 
@@ -16,14 +17,8 @@ class GameTestBatchRunnerGameTestListener : public ::gametest::IGameTestListener
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkb2fb6a;
+    ::ll::UntypedStorage<8, 8> mUnke07707;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameTestBatchRunnerGameTestListener& operator=(GameTestBatchRunnerGameTestListener const&);
-    GameTestBatchRunnerGameTestListener(GameTestBatchRunnerGameTestListener const&);
-    GameTestBatchRunnerGameTestListener();
 
 public:
     // virtual functions
@@ -35,6 +30,22 @@ public:
     virtual void onTestFailed(::gametest::BaseGameTestInstance&) /*override*/;
 
     virtual void onTestRetryFinished(::gametest::BaseGameTestInstance&) /*override*/;
+
+    virtual ~GameTestBatchRunnerGameTestListener() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit GameTestBatchRunnerGameTestListener(::gametest::BaseGameTestBatchRunner&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameTestBatchRunnerGameTestListener& operator=(GameTestBatchRunnerGameTestListener const&);
+    GameTestBatchRunnerGameTestListener();
+    GameTestBatchRunnerGameTestListener(GameTestBatchRunnerGameTestListener const&);
     // NOLINTEND
 
 public:
@@ -47,8 +58,14 @@ public:
     MCNAPI void $onTestFailed(::gametest::BaseGameTestInstance&);
 
     MCNAPI void $onTestRetryFinished(::gametest::BaseGameTestInstance&);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

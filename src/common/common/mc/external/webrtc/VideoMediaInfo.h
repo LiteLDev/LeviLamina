@@ -2,22 +2,24 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace webrtc { struct VideoMediaReceiveInfo; }
+namespace webrtc { struct VideoMediaSendInfo; }
+// clang-format on
+
 namespace webrtc {
 
 struct VideoMediaInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk7f6e68;
-    ::ll::UntypedStorage<8, 24> mUnka6b9ce;
-    ::ll::UntypedStorage<8, 24> mUnk3e2ab5;
-    ::ll::UntypedStorage<8, 16> mUnkcb9591;
-    ::ll::UntypedStorage<8, 16> mUnk6ac799;
+    ::ll::UntypedStorage<8, 24>                    mUnk7d00f6;
+    ::ll::UntypedStorage<8, 24>                    mUnkf8dfec;
+    ::ll::UntypedStorage<8, 24>                    mUnke4408b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk615e44;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnkdc96d7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VideoMediaInfo& operator=(VideoMediaInfo const&);
 
 public:
     // member functions
@@ -30,17 +32,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VideoMediaInfo(::webrtc::VideoMediaSendInfo&&, ::webrtc::VideoMediaReceiveInfo&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VideoMediaInfo& operator=(VideoMediaInfo const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::VideoMediaInfo const&);
+    MCNAPI void* $constructor(::webrtc::VideoMediaInfo const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -20,27 +20,36 @@ struct ItemDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 88, ::SharedTypes::v1_21_110::ItemDescription>              mDescription;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_26_50::ItemComponents>                mComponents;
-    ::ll::TypedStorage<8, 1048, ::SharedTypes::v1_26_30::ItemDeprecatedComponentData> mDeprecatedComponentData;
-    ::ll::TypedStorage<8, 264, ::SharedTypes::Legacy::ComponentItemData>              mLegacyData;
+    ::SharedTypes::v1_21_110::ItemDescription            mDescription;
+    ::SharedTypes::v1_26_50::ItemComponents              mComponents;
+    ::SharedTypes::v1_26_30::ItemDeprecatedComponentData mDeprecatedComponentData;
+    ::SharedTypes::Legacy::ComponentItemData             mLegacyData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemDocument& operator=(ItemDocument const&);
-    ItemDocument();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ItemDocument(::SharedTypes::v1_26_50::ItemDocument const&);
+
     MCNAPI ItemDocument(::SharedTypes::v1_26_50::ItemDocument&&);
 
-    MCNAPI ItemDocument(::SharedTypes::v1_26_50::ItemDocument const&);
+    MCNAPI ~ItemDocument();
 
     MCNAPI ::SharedTypes::v1_26_50::ItemDocument& operator=(::SharedTypes::v1_26_50::ItemDocument&&);
 
-    MCNAPI ~ItemDocument();
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_26_50::ItemDocument const&) const;
+
+    MCNAPI ::SharedTypes::v1_26_50::ItemDocument& operator=(::SharedTypes::v1_26_50::ItemDocument const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ItemDocument& operator=(ItemDocument const&);
+#endif
     // NOLINTEND
 
 public:
@@ -58,15 +67,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_50::ItemDocument&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_50::ItemDocument const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_50::ItemDocument const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_50::ItemDocument&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

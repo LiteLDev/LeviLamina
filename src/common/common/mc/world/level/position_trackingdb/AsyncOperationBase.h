@@ -26,8 +26,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PositionTrackingDB::AsyncOperationBase::InternalState> mInternalState;
-    ::ll::TypedStorage<1, 1, bool>                                                    mErrored;
+    ::PositionTrackingDB::AsyncOperationBase::InternalState mInternalState;
+    bool                                                    mErrored;
     // NOLINTEND
 
 public:
@@ -55,6 +55,12 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AsyncOperationBase() = default;
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $tick(
@@ -68,8 +74,6 @@ public:
 
     MCNAPI bool
     $_quit(::std::weak_ptr<::PositionTrackingDB::PositionTrackingDBServer>, ::PositionTrackingDB::TrackingRecord&);
-
-
     // NOLINTEND
 };
 

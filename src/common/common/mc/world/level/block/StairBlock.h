@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/ShapeType.h"
 #include "mc/world/level/block/BlockType.h"
 
@@ -23,22 +22,17 @@ class IConstBlockSource;
 class Player;
 class Vec3;
 struct BlockAnimateTickData;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class StairBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockType const&> mBase;
-    ::ll::TypedStorage<1, 1, bool const>         mLeakyCornersFix;
-    ::ll::TypedStorage<1, 1, bool const>         mStairConnectionsCauseNeighborUpdates;
+    ::BlockType const& mBase;
+    bool const         mLeakyCornersFix;
+    bool const         mStairConnectionsCauseNeighborUpdates;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StairBlock& operator=(StairBlock const&);
-    StairBlock(StairBlock const&);
-    StairBlock();
 
 public:
     // virtual functions
@@ -115,6 +109,8 @@ public:
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
 
     virtual void _addHardCodedBlockComponents(::Experiments const&) /*override*/;
+
+    virtual ~StairBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -134,7 +130,7 @@ public:
         int                                                       directionToCheck
     ) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void setBaseShape(::Block const& block, ::AABB& shape, bool shrink) const;
 #endif
 
@@ -151,6 +147,22 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StairBlock& operator=(StairBlock const&);
+    StairBlock();
+    StairBlock(StairBlock const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static uchar stairDirectionToFacing(int stairDirection);
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<int const[8][2]> DEAD_SPACES();
@@ -159,7 +171,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const& nameId,
         int                  id,
         ::BlockType const&   base,
@@ -244,8 +256,6 @@ public:
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const&);
-
-
     // NOLINTEND
 
 public:

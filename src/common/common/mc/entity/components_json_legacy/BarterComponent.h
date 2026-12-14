@@ -14,16 +14,20 @@ class BarterComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mItemOriginationActorUniqueID;
-    ::ll::TypedStorage<8, 32, ::std::string>  mBarterItemsTable;
-    ::ll::TypedStorage<4, 4, int>             mCooldown;
-    ::ll::TypedStorage<2, 2, short>           mBarterItemId;
-    ::ll::TypedStorage<1, 1, bool>            mExecuteTrade;
+    ::ActorUniqueID mItemOriginationActorUniqueID;
+    ::std::string   mBarterItemsTable;
+    int             mCooldown;
+    short           mBarterItemId;
+    bool            mExecuteTrade;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void onBarterItemPickedUp(::Actor const& owner, ::ActorUniqueID actorUniqueID, short barterItemId);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void stopBarter();
+#endif
     // NOLINTEND
 };

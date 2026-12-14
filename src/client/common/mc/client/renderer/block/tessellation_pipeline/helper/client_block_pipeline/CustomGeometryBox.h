@@ -20,13 +20,29 @@ struct CustomGeometryBox {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 64, ::Matrix>                                                mMatrix;
-    ::ll::TypedStorage<2, 2, ::ClientBlockPipeline::BlockLookupId>                     mBlockId;
-    ::ll::TypedStorage<1, 1, ::ClientBlockPipeline::CustomGeometryBoxMask>             mMask;
-    ::ll::TypedStorage<1, 1, ::Flip>                                                   mFlipRotation;
-    ::ll::TypedStorage<4, 4, float>                                                    mPosRandom;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ClientBlockPipeline::IResolvedTint>> mResolvedTint;
-    ::ll::TypedStorage<1, 3, ::ClientBlockPipeline::PackedPosition>                    mPosition;
+    ::Matrix                                                mMatrix;
+    ::ClientBlockPipeline::BlockLookupId                    mBlockId;
+    ::ClientBlockPipeline::CustomGeometryBoxMask            mMask;
+    ::Flip                                                  mFlipRotation;
+    float                                                   mPosRandom;
+    ::std::shared_ptr<::ClientBlockPipeline::IResolvedTint> mResolvedTint;
+    ::ClientBlockPipeline::PackedPosition                   mPosition;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~CustomGeometryBox();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -11,8 +11,8 @@ struct LookAtEntityIntent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mEntity;
-    ::ll::TypedStorage<4, 4, int>              mCountdown;
+    ::WeakEntityRef mEntity;
+    int             mCountdown;
     // NOLINTEND
 };
 

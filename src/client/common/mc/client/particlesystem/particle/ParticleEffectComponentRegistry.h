@@ -16,20 +16,19 @@ class ParticleEffectComponentRegistry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::
-            unordered_map<::HashedString, ::std::function<::std::unique_ptr<::ParticleSystem::EffectComponentBase>()>>>
+    ::std::unordered_map<::HashedString, ::std::function<::std::unique_ptr<::ParticleSystem::EffectComponentBase>()>>
         mComponentRegistry;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI ::std::unique_ptr<::ParticleSystem::EffectComponentBase> generateComponent(::HashedString const& name) const;
+#endif
 
-    MCAPI void registerComponent(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void registerComponent(
         ::HashedString const&                                                       name,
         ::std::function<::std::unique_ptr<::ParticleSystem::EffectComponentBase>()> createFunc
     );

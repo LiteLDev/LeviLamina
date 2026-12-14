@@ -8,7 +8,7 @@ struct StructureType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> type;
+    ::std::string type;
     // NOLINTEND
 };
 

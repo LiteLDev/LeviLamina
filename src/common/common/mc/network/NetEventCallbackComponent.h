@@ -14,12 +14,14 @@ class NetEventCallbackComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::NetEventCallback>> mCallback;
+    ::Bedrock::NonOwnerPointer<::NetEventCallback> mCallback;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void set(::Bedrock::NonOwnerPointer<::NetEventCallback> callback);
+#endif
     // NOLINTEND
 };

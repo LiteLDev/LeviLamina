@@ -16,32 +16,32 @@ class ActorDefinitionDiffList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorDefinitionGroup&>                        mDefinitions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DiffListPair>>                 mDefinitionStack;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorDefinitionDescriptor>> mChangedDescription;
-    ::ll::TypedStorage<1, 1, bool>                                           mChanged;
-    ::ll::TypedStorage<8, 72, ::DefinitionInstanceGroup>                     mAddedDefinitionGroup;
-    ::ll::TypedStorage<8, 72, ::DefinitionInstanceGroup>                     mRemovedDefinitionGroup;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::std::variant<int, float, bool, uint64>>>
-                                                                               mPendingPropertyChanges;
-    ::ll::TypedStorage<1, 1, bool>                                             mLockedChanges;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<bool, ::std::string>>> mPendingChanges;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::std::variant<int, float, bool, uint64>>>
-        mDeferredPropertyChanges;
+    ::ActorDefinitionGroup&                                                mDefinitions;
+    ::std::vector<::DiffListPair>                                          mDefinitionStack;
+    ::std::unique_ptr<::ActorDefinitionDescriptor>                         mChangedDescription;
+    bool                                                                   mChanged;
+    ::DefinitionInstanceGroup                                              mAddedDefinitionGroup;
+    ::DefinitionInstanceGroup                                              mRemovedDefinitionGroup;
+    ::std::unordered_map<uint64, ::std::variant<int, float, bool, uint64>> mPendingPropertyChanges;
+    bool                                                                   mLockedChanges;
+    ::std::vector<::std::pair<bool, ::std::string>>                        mPendingChanges;
+    ::std::unordered_map<uint64, ::std::variant<int, float, bool, uint64>> mDeferredPropertyChanges;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDefinitionDiffList& operator=(ActorDefinitionDiffList const&);
-    ActorDefinitionDiffList(ActorDefinitionDiffList const&);
-    ActorDefinitionDiffList();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ActorDefinitionDiffList(::ActorDefinitionGroup& definitions);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _addDefinition(::ActorDefinitionDescriptor& def);
+#endif
+
     MCNAPI ::std::unique_ptr<::ActorDefinitionDescriptor> _getDescriptionFrom(uint64 start, uint64 end);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _removeDefinition(::ActorDefinitionDescriptor& def);
+#endif
 
     MCNAPI void _updateStack();
 
@@ -51,9 +51,17 @@ public:
 
     MCNAPI void clearChangedDescription();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string definitionListToString(::std::string const& delimiter) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorDefinitionDescriptor& getChangedDescription();
+
+    MCNAPI ::std::vector<::DiffListPair> const& getDefinitionStack() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::std::unique_ptr<::ActorDefinitionDescriptor> getDescription(bool needsUpdate);
 
     MCNAPI bool hasDefinition(::std::string const& def) const;
@@ -61,16 +69,43 @@ public:
 
     MCNAPI void removeDefinition(::std::string const& def);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI void setDefinitionStack(::std::vector<::DiffListPair>& stack);
 
     MCNAPI void unlockChanges();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ActorDefinitionDiffList();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActorDefinitionDiffList& operator=(ActorDefinitionDiffList const&);
+    ActorDefinitionDiffList();
+#endif
+
+#if defined(LL_PLAT_A)
+    ActorDefinitionDiffList& operator=(ActorDefinitionDiffList const&);
+    ActorDefinitionDiffList();
+    ActorDefinitionDiffList(ActorDefinitionDiffList const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ActorDefinitionGroup& definitions);
+    MCNAPI void* $constructor(::ActorDefinitionGroup& definitions);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

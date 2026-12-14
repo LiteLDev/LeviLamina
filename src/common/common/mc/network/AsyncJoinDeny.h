@@ -9,19 +9,23 @@ struct AsyncJoinDeny {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::AsyncJoinDenyReason>           denyReason;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> customDisconnectionString;
+    ::AsyncJoinDenyReason          denyReason;
+    ::std::optional<::std::string> customDisconnectionString;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~AsyncJoinDeny();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -11,8 +11,18 @@ struct RespawnPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>              mPos;
-    ::ll::TypedStorage<1, 1, ::PlayerRespawnState> mState;
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>     mRuntimeId;
+    ::Vec3               mPos;
+    ::PlayerRespawnState mState;
+    ::ActorRuntimeID     mRuntimeId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RespawnPacketPayload() = default;
+
+    RespawnPacketPayload(::Vec3 const&, ::PlayerRespawnState const&);
+
+    RespawnPacketPayload(::Vec3 const&, ::PlayerRespawnState const&, ::ActorRuntimeID);
     // NOLINTEND
 };

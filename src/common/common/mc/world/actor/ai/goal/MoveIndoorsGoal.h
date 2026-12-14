@@ -11,28 +11,23 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class MoveIndoorsGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>        mUsingPOI;
-    ::ll::TypedStorage<1, 1, bool>        mPathingInvalid;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mInsidePos;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mStartPos;
-    ::ll::TypedStorage<4, 24, ::AABB>     mPOIBoundingBox;
-    ::ll::TypedStorage<8, 8, ::Tick>      mCooldownTimer;
-    ::ll::TypedStorage<8, 8, ::Mob&>      mMob;
-    ::ll::TypedStorage<8, 8, ::Tick>      mTimeoutCooldown;
-    ::ll::TypedStorage<4, 4, float>       mSpeedModifier;
+    bool       mUsingPOI;
+    bool       mPathingInvalid;
+    ::BlockPos mInsidePos;
+    ::BlockPos mStartPos;
+    ::AABB     mPOIBoundingBox;
+    ::Tick     mCooldownTimer;
+    ::Mob&     mMob;
+    ::Tick     mTimeoutCooldown;
+    float      mSpeedModifier;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MoveIndoorsGoal& operator=(MoveIndoorsGoal const&);
-    MoveIndoorsGoal(MoveIndoorsGoal const&);
-    MoveIndoorsGoal();
 
 public:
     // virtual functions
@@ -48,12 +43,44 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~MoveIndoorsGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MoveIndoorsGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI void _startPathfinding();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MoveIndoorsGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    MoveIndoorsGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MoveIndoorsGoal& operator=(MoveIndoorsGoal const&);
+    MoveIndoorsGoal();
+    MoveIndoorsGoal(MoveIndoorsGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -70,8 +97,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

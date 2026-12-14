@@ -9,20 +9,36 @@ struct ServerboundPackSettingChangePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID>                                                              mPackId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                            mSettingName;
-    ::ll::TypedStorage<8, 40, ::std::variant<float, bool, ::std::string, ::std::vector<::std::string>>> mSettingValue;
+    ::mce::UUID                                                              mPackId;
+    ::std::string                                                            mSettingName;
+    ::std::variant<float, bool, ::std::string, ::std::vector<::std::string>> mSettingValue;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~ServerboundPackSettingChangePacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerboundPackSettingChangePacketPayload() = default;
+
+    ServerboundPackSettingChangePacketPayload(
+        ::mce::UUID const&,
+        ::std::string const&,
+        ::std::variant<float, bool, ::std::string, ::std::vector<::std::string>>
+    );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

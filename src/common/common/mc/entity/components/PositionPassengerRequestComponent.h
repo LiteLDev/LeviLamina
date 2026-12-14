@@ -6,7 +6,7 @@ struct PositionPassengerRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mVehicleRelativeSeatRotation;
-    ::ll::TypedStorage<4, 4, float> mPassengerRelativeSeatRotation;
+    float mVehicleRelativeSeatRotation;
+    float mPassengerRelativeSeatRotation;
     // NOLINTEND
 };

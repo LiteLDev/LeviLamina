@@ -17,18 +17,34 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float>        mStartValue;
-        ::ll::TypedStorage<4, 4, float>        mTargetValue;
-        ::ll::TypedStorage<4, 4, float>        mElapsedTime;
-        ::ll::TypedStorage<4, 4, float>        mTotalTime;
-        ::ll::TypedStorage<4, 4, ::EasingType> mEasingType;
+        float        mStartValue;
+        float        mTargetValue;
+        float        mElapsedTime;
+        float        mTotalTime;
+        ::EasingType mEasingType;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                             mCurrentMultiplier;
-    ::ll::TypedStorage<4, 24, ::std::optional<::VolumeMultiplier::EasingState>> mEasingState;
+    float                                            mCurrentMultiplier;
+    ::std::optional<::VolumeMultiplier::EasingState> mEasingState;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool advanceTime(float elapsedTime);
+
+    MCNAPI void setMultiplier(
+        float        unclampedMultiplier,
+        float        increaseTime,
+        ::EasingType increaseEasing,
+        float        decreaseTime,
+        ::EasingType decreaseEasing
+    );
+#endif
     // NOLINTEND
 };

@@ -9,7 +9,15 @@ struct RopeAABB {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::AABB> mBB;
-    ::ll::TypedStorage<1, 1, bool>    mDenyListed;
+    ::AABB mBB;
+    bool   mDenyListed;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RopeAABB() = default;
+
+    RopeAABB(::AABB const&, bool);
     // NOLINTEND
 };

@@ -13,7 +13,10 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PortMappingParseOptions& operator=(PortMappingParseOptions const&);
-    PortMappingParseOptions(PortMappingParseOptions const&);
     PortMappingParseOptions();
+#endif
+    // NOLINTEND
 };

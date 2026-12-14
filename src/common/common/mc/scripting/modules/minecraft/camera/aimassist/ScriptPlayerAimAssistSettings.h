@@ -17,10 +17,10 @@ struct ScriptPlayerAimAssistSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mPresetId;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>>                       mViewAngle;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                         mDistance;
-    ::ll::TypedStorage<1, 2, ::std::optional<::CameraAimAssist::TargetMode>> mTargetMode;
+    ::std::string                                  mPresetId;
+    ::std::optional<::Vec2>                        mViewAngle;
+    ::std::optional<float>                         mDistance;
+    ::std::optional<::CameraAimAssist::TargetMode> mTargetMode;
     // NOLINTEND
 
 public:

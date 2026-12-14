@@ -21,22 +21,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::VoxelShapes::IterableIndexMerger const&> source;
-        ::ll::TypedStorage<1, 2, ::VoxelShapes::MergerIndexPair>            indices;
-        ::ll::TypedStorage<4, 4, float>                                     coord;
+        ::VoxelShapes::IterableIndexMerger const& source;
+        ::VoxelShapes::MergerIndexPair            indices;
+        float                                     coord;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Iterator& operator=(Iterator const&);
-        Iterator(Iterator const&);
-        Iterator();
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
         MCNAPI ::VoxelShapes::IterableIndexMerger::Iterator& operator++();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Iterator& operator=(Iterator const&);
+        Iterator();
 #endif
         // NOLINTEND
     };
@@ -45,28 +48,49 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, schar> first;
-        ::ll::TypedStorage<1, 1, schar> second;
-        ::ll::TypedStorage<4, 4, float> coord;
+        schar first;
+        schar second;
+        float coord;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Bedrock::small_vector<float, 12> const&>            mFirst;
-    ::ll::TypedStorage<8, 8, ::Bedrock::small_vector<float, 12> const&>            mSecond;
-    ::ll::TypedStorage<1, 1, bool>                                                 mCanTrimExcessOfFirst;
-    ::ll::TypedStorage<1, 1, bool>                                                 mCanTrimExcessOfSecond;
-    ::ll::TypedStorage<4, 8, ::VoxelShapes::IterableIndexMerger::StartPoint const> mStart;
-    ::ll::TypedStorage<1, 1, uchar>                                                mEndOffset;
+    ::Bedrock::small_vector<float, 12> const&            mFirst;
+    ::Bedrock::small_vector<float, 12> const&            mSecond;
+    bool                                                 mCanTrimExcessOfFirst;
+    bool                                                 mCanTrimExcessOfSecond;
+    ::VoxelShapes::IterableIndexMerger::StartPoint const mStart;
+    uchar                                                mEndOffset;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::VoxelShapes::IterableIndexMerger::StartPoint findStart() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IterableIndexMerger(
+        ::Bedrock::small_vector<float, 12> const&,
+        ::Bedrock::small_vector<float, 12> const&,
+        bool,
+        bool,
+        bool
+    );
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     IterableIndexMerger& operator=(IterableIndexMerger const&);
-    IterableIndexMerger(IterableIndexMerger const&);
     IterableIndexMerger();
+    // NOLINTEND
 };
 
 } // namespace VoxelShapes

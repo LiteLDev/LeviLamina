@@ -8,17 +8,20 @@ struct SystemDiagnosticTimingInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk715bb0;
-    ::ll::UntypedStorage<8, 8>  mUnk8edfc5;
-    ::ll::UntypedStorage<8, 8>  mUnk7b35b7;
-    ::ll::UntypedStorage<1, 1>  mUnkaae32a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd2d7b5;
+    ::ll::UntypedStorage<8, 8>                     mUnk8edfc5;
+    ::ll::UntypedStorage<8, 8>                     mUnk7b35b7;
+    ::ll::UntypedStorage<1, 1>                     mUnk7d1c07;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     SystemDiagnosticTimingInfo& operator=(SystemDiagnosticTimingInfo const&);
-    SystemDiagnosticTimingInfo(SystemDiagnosticTimingInfo const&);
     SystemDiagnosticTimingInfo();
+#endif
+    // NOLINTEND
 };
 
 } // namespace ECS::Profiling::Diagnostics

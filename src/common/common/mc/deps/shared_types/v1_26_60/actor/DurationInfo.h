@@ -11,8 +11,8 @@ struct DurationInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_60::Sound::DurationMode> mMode;
-    ::ll::TypedStorage<4, 4, float>                                        mSeconds;
+    ::SharedTypes::v1_26_60::Sound::DurationMode mMode;
+    float                                        mSeconds;
     // NOLINTEND
 };
 

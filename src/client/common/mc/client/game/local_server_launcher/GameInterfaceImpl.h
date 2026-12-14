@@ -4,8 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/game/local_server_launcher/IGameInterface.h"
-#include "mc/client/game/local_server_launcher/InterfaceDependencies.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
 #include "mc/network/TransportLayer.h"
 
@@ -15,6 +13,8 @@ class ContentIdentity;
 class LevelData;
 class LevelStorage;
 class Scheduler;
+namespace Core { template <typename T0> class PathBuffer; }
+namespace LocalServerLauncher::Impl { struct InterfaceDependencies; }
 // clang-format on
 
 namespace LocalServerLauncher::Impl {
@@ -23,7 +23,7 @@ class GameInterfaceImpl : public ::LocalServerLauncher::IGameInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 136, ::LocalServerLauncher::Impl::InterfaceDependencies> mDependencies;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(128, 136)> mDependencies;
     // NOLINTEND
 
 public:
@@ -51,6 +51,28 @@ public:
     virtual void tryStopServerDiscovery() /*override*/;
 
     virtual void createNetworkSession(::TransportLayer layer) /*override*/;
+
+    virtual ~GameInterfaceImpl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit GameInterfaceImpl(::LocalServerLauncher::Impl::InterfaceDependencies&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameInterfaceImpl();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

@@ -19,21 +19,16 @@ class CartographyScreenController : public ::ContainerScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::CartographyContainerManagerController>>
-                                                               mCartographyContainerManagerController;
-    ::ll::TypedStorage<1, 1, bool>                             mTextBoxEditing;
-    ::ll::TypedStorage<1, 1, bool>                             mShouldUseFilteredMessage;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mProfanityToggleSubscription;
+    ::std::shared_ptr<::CartographyContainerManagerController> mCartographyContainerManagerController;
+    bool                                                       mTextBoxEditing;
+    bool                                                       mShouldUseFilteredMessage;
+    ::Bedrock::PubSub::Subscription                            mProfanityToggleSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CartographyScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CartographyScreenController() /*override*/ = default;
+    virtual ~CartographyScreenController() /*override*/;
 
     virtual bool _isStillValid() const /*override*/;
 
@@ -47,23 +42,57 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI CartographyScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI CartographyScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CartographyScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -76,5 +105,15 @@ public:
     MCNAPI void $_registerCoalesceOrder();
 
     MCNAPI void $_registerAutoPlaceOrder();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

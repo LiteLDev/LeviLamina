@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/actor/ActorType.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -27,32 +30,30 @@ class Vec2;
 class Vec3;
 struct ActorDefinitionIdentifier;
 struct ActorFactoryData;
+#if !defined(LL_PLAT_S)
 struct ActorInfo;
+#endif
 // clang-format on
 
 class ActorFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Level>>                  mLevel;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IEntityInitializer>>                 mEntityInitializer;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ActorDefinitionGroup>>      mDefinitions;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::ActorFactoryData>> mFactoryFunctions;
-    ::ll::TypedStorage<8, 16, ::std::set<::std::string>>                               mExperimentalEntities;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorFactoryData>>                       mVanillaActors;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorComponentFactory>>               mComponentFactory;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorGoalFactory>>                    mGoalFactory;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorMigratedDefinitionFactory>>      mActorMigratedFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::Level>                  mLevel;
+    ::std::shared_ptr<::IEntityInitializer>                 mEntityInitializer;
+    ::Bedrock::NonOwnerPointer<::ActorDefinitionGroup>      mDefinitions;
+    ::std::unordered_map<::std::string, ::ActorFactoryData> mFactoryFunctions;
+    ::std::set<::std::string>                               mExperimentalEntities;
+    ::std::vector<::ActorFactoryData>                       mVanillaActors;
+    ::std::unique_ptr<::ActorComponentFactory>              mComponentFactory;
+    ::std::unique_ptr<::ActorGoalFactory>                   mGoalFactory;
+    ::std::unique_ptr<::ActorMigratedDefinitionFactory>     mActorMigratedFactory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorFactory();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ActorFactory() = default;
+    virtual ~ActorFactory();
     // NOLINTEND
 
 public:
@@ -65,7 +66,7 @@ public:
         ::std::function<void(::std::string const&, ::ActorFactoryData const&)> callback
     ) const;
 
-    MCAPI ::OwnerPtr<::EntityContext> _constructActor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::OwnerPtr<::EntityContext> _constructActor(
         ::ActorDefinitionIdentifier const&  identifier,
         ::Vec3 const&                       position,
         ::Vec2 const&                       rotation,
@@ -74,18 +75,27 @@ public:
 
     MCNAPI void _loadDefinitionGroups(::ActorDefinitionGroup* group);
 
+#if !defined(LL_PLAT_A)
     MCAPI void _loadDefinitionsHelper();
+#endif
 
     MCNAPI void applyEntityInitializer(::std::unique_ptr<::Actor> actor, ::EntityContext& entity) const;
 
-    MCAPI ::OwnerPtr<::EntityContext> clientCreateDisplayActor(
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::pair<::std::string, ::ActorDefinitionIdentifier const*>>
+    buildSummonEntityTypeEnum(::Experiments const& experiments) const;
+
+    MCNAPI void clearDefinitionGroup();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::OwnerPtr<::EntityContext> clientCreateDisplayActor(
         ::ActorDefinitionIdentifier const& identifier,
         ::Actor*                           spawner,
         ::Vec3 const&                      position,
         ::Vec2 const&                      rotation
     );
 
-    MCAPI ::OwnerPtr<::EntityContext> createActor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::OwnerPtr<::EntityContext> createActor(
         ::std::string const&               method,
         ::ActorDefinitionIdentifier const& identifier,
         ::Actor*                           spawner,
@@ -93,41 +103,78 @@ public:
         ::Vec2 const&                      rotation
     );
 
-    MCAPI ::OwnerPtr<::EntityContext> createBornActor(::ActorDefinitionIdentifier const& identifier, ::Actor* parent);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::OwnerPtr<::EntityContext> createBornActor(
+        ::ActorDefinitionIdentifier const& identifier,
+        ::Actor*                           parent
+    );
 
     MCNAPI ::OwnerPtr<::EntityContext>
     createBornActor(::ActorDefinitionIdentifier const& identifier, ::BlockPos const& pos);
 
-    MCAPI ::OwnerPtr<::EntityContext> createSpawnedActor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::OwnerPtr<::EntityContext> createSpawnedActor(
         ::ActorDefinitionIdentifier const& identifier,
         ::Actor*                           spawner,
         ::Vec3 const&                      position,
         ::Vec2 const&                      rotation
     );
 
-    MCAPI ::OwnerPtr<::EntityContext>
-    createTransformedActor(::ActorDefinitionIdentifier const& identifier, ::Actor* from);
+#if defined(LL_PLAT_A)
+    MCNAPI ::OwnerPtr<::EntityContext>
+    createSummonedActor(::ActorDefinitionIdentifier const& identifier, ::Actor* spawner, ::Vec3 const& position);
+#endif
 
-#ifdef LL_PLAT_C
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::OwnerPtr<::EntityContext> createTransformedActor(
+        ::ActorDefinitionIdentifier const& identifier,
+        ::Actor*                           from
+    );
+
+#if !defined(LL_PLAT_S)
     MCNAPI void digestIdentifierListFromServer(::std::vector<::ActorInfo> const& identifierList);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorGoalFactory& getGoalFactory();
+
+    MCNAPI ::ActorMigratedDefinitionFactory& getMigratedDefinitionFactory();
 #endif
 
     MCNAPI void init(::Experiments const& experiments);
 
-    MCAPI ::OwnerPtr<::EntityContext> loadActor(
+#if defined(LL_PLAT_A)
+    MCNAPI ::OwnerPtr<::EntityContext> loadActor(::CompoundTag* tag, ::DataLoadHelper& dataLoadHelper);
+
+    MCNAPI ::OwnerPtr<::EntityContext>
+    loadActor(::CompoundTag* tag, ::DataLoadHelper& dataLoadHelper, ::DimensionHeightRange const& heightRange);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::OwnerPtr<::EntityContext> loadActor(
         ::CompoundTag*                tag,
         ::DataLoadHelper&             dataLoadHelper,
         ::DimensionHeightRange const& heightRange,
         ::LevelChunk const*           levelChunk
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorType lookupEntityType(::ActorDefinitionIdentifier const& identifier) const;
+
+    MCNAPI void setDefinitionGroup(::ActorDefinitionGroup* group);
+
+    MCNAPI void setEntityInitializer(::std::shared_ptr<::IEntityInitializer> entityInitializer);
+#endif
+
     MCNAPI void setVanillaActors(::std::vector<::ActorFactoryData> vanillaActors);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorFactory();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void fillFactoryData(
         ::ActorDefinitionIdentifier const&                             identifier,
         ::ActorDefinitionIdentifier const&                             baseIdentifier,
@@ -142,6 +189,20 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::Level> level, ::Experiments const& experiments);
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::Level> level, ::Experiments const& experiments);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

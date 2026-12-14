@@ -12,18 +12,18 @@
 // clang-format off
 class Biome;
 class BiomeRegistry;
-struct TerrainInfo;
+class ChunkPos;
 namespace ChunkBlenderUtil { struct AttenuationData; }
+struct TerrainInfo;
 // clang-format on
 
 class ChunkBlender {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::array<::ChunkBlenderUtil::AttenuationData, 4>>>
-                                                      mChunkAttenuationData;
-    ::ll::TypedStorage<4, 8, ::DividedPos2d<4> const> mMinPos;
-    ::ll::TypedStorage<2, 2, short const>             mMinHeight;
+    ::std::vector<::std::array<::ChunkBlenderUtil::AttenuationData, 4>> mChunkAttenuationData;
+    ::ll::UntypedStorage<4, 8>                                          mMinPos;
+    short const                                                         mMinHeight;
     // NOLINTEND
 
 public:
@@ -37,5 +37,19 @@ public:
         ::BiomeRegistry const&                                                               biomeRegistry,
         ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const& shiftNoise
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChunkBlender(::ChunkPos const, ::std::vector<::std::array<::ChunkBlenderUtil::AttenuationData, 4>>&&, short const);
+
+    ~ChunkBlender() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChunkBlender();
     // NOLINTEND
 };

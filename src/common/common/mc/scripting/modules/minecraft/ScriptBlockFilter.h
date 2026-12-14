@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 #include "mc/world/level/block/BlockDescriptor.h"
 
 // auto generated forward declare list
@@ -15,6 +13,8 @@ class HashedString;
 namespace ScriptModuleMinecraft { class ScriptBlockPermutation; }
 namespace Scripting { struct Error; }
 namespace Scripting { struct InterfaceBinding; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -23,23 +23,25 @@ class ScriptBlockFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>                       mIncludeTypes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>                       mExcludeTypes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::reference_wrapper<::Block const>>> mIncludePermutations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::reference_wrapper<::Block const>>> mExcludePermutations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>>                          mIncludeTags;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>>                          mExcludeTags;
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope>                         mScope;
+    ::std::vector<::BlockDescriptor>                       mIncludeTypes;
+    ::std::vector<::BlockDescriptor>                       mExcludeTypes;
+    ::std::vector<::std::reference_wrapper<::Block const>> mIncludePermutations;
+    ::std::vector<::std::reference_wrapper<::Block const>> mExcludePermutations;
+    ::std::vector<::HashedString>                          mIncludeTags;
+    ::std::vector<::HashedString>                          mExcludeTags;
+    ::Scripting::WeakLifetimeScope                         mScope;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBlockFilter();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptBlockFilter();
+#endif
+
     MCNAPI ScriptBlockFilter(::ScriptModuleMinecraft::ScriptBlockFilter const&);
+
+    MCNAPI ~ScriptBlockFilter();
 
     MCNAPI ::Scripting::Result_deprecated<::std::optional<
         ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation>>>>
@@ -57,13 +59,17 @@ public:
 
     MCNAPI ::Scripting::Result_deprecated<::std::optional<::std::vector<::std::string>>> getIncludeTypes() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEmpty() const;
+#endif
+
     MCNAPI bool isValid(::Scripting::Error& error) const;
 
     MCNAPI bool operator()(::Block const& block) const;
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptBlockFilter& operator=(::ScriptModuleMinecraft::ScriptBlockFilter&&);
-
     MCNAPI ::ScriptModuleMinecraft::ScriptBlockFilter& operator=(::ScriptModuleMinecraft::ScriptBlockFilter const&);
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptBlockFilter& operator=(::ScriptModuleMinecraft::ScriptBlockFilter&&);
 
     MCNAPI ::Scripting::Result_deprecated<void> setExcludePermutations(
         ::std::optional<
@@ -84,8 +90,16 @@ public:
     MCNAPI ::Scripting::Result_deprecated<void> setIncludeTags(::std::optional<::std::vector<::std::string>> strings);
 
     MCNAPI ::Scripting::Result_deprecated<void> setIncludeTypes(::std::optional<::std::vector<::std::string>> strings);
+    // NOLINTEND
 
-    MCNAPI ~ScriptBlockFilter();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBlockFilter() = default;
+#endif
+
+    explicit ScriptBlockFilter(::Scripting::WeakLifetimeScope);
     // NOLINTEND
 
 public:
@@ -97,13 +111,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptBlockFilter const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockFilter const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

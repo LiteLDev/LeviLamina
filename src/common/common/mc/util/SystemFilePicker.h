@@ -7,15 +7,15 @@
 
 // auto generated forward declare list
 // clang-format off
-struct FileInfo;
 namespace Core { class Path; }
+struct FileInfo;
 // clang-format on
 
 class SystemFilePicker : public ::IFilePicker, public ::std::enable_shared_from_this<::SystemFilePicker> {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SystemFilePicker() /*override*/ = default;
+    virtual ~SystemFilePicker() /*override*/;
 
     virtual void
     initFilePick(::Core::Path const& filePath, ::std::function<void(bool, ::FileInfo)> callback) /*override*/;
@@ -32,6 +32,36 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SystemFilePicker();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SystemFilePicker() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $initFilePick(::Core::Path const& filePath, ::std::function<void(bool, ::FileInfo)> callback);
@@ -40,8 +70,6 @@ public:
 
     MCNAPI bool
     $writeBytes(::FileInfo const& file, uint64 offset, uint64 bufferSize, ::std::vector<uchar> const& buffer);
-
-
     // NOLINTEND
 
 public:

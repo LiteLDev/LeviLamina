@@ -16,17 +16,10 @@ class StructurePoolBlockTagPredicateBlockTagStringMatches : public ::IStructureP
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const&>       mBlock;
-    ::ll::TypedStorage<8, 32, ::std::string const> mTagKey;
-    ::ll::TypedStorage<8, 32, ::std::string const> mTagValue;
+    ::Block const&      mBlock;
+    ::std::string const mTagKey;
+    ::std::string const mTagValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StructurePoolBlockTagPredicateBlockTagStringMatches&
-    operator=(StructurePoolBlockTagPredicateBlockTagStringMatches const&);
-    StructurePoolBlockTagPredicateBlockTagStringMatches(StructurePoolBlockTagPredicateBlockTagStringMatches const&);
-    StructurePoolBlockTagPredicateBlockTagStringMatches();
 
 public:
     // virtual functions
@@ -34,6 +27,8 @@ public:
     virtual bool test(::Block const& block, ::CompoundTag const& tag) const /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~StructurePoolBlockTagPredicateBlockTagStringMatches() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -44,9 +39,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructurePoolBlockTagPredicateBlockTagStringMatches&
+    operator=(StructurePoolBlockTagPredicateBlockTagStringMatches const&);
+    StructurePoolBlockTagPredicateBlockTagStringMatches();
+    StructurePoolBlockTagPredicateBlockTagStringMatches(StructurePoolBlockTagPredicateBlockTagStringMatches const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Block const& block, ::std::string tag, ::std::string value);
+    MCNAPI void* $constructor(::Block const& block, ::std::string tag, ::std::string value);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -55,8 +67,6 @@ public:
     MCNAPI bool $test(::Block const& block, ::CompoundTag const& tag) const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

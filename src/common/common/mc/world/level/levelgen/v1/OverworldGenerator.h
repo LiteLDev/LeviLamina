@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/InstancedThreadLocal.h"
 #include "mc/util/MultidimensionalArray.h"
 #include "mc/util/Random.h"
 #include "mc/world/level/levelgen/WorldGenerator.h"
@@ -24,6 +23,7 @@ class BoundingBox;
 class ChunkLocalNoiseCache;
 class ChunkPos;
 class ChunkViewSource;
+class Dimension;
 class LevelChunk;
 class PerlinSimplexNoise;
 class SurfaceLevelCache;
@@ -38,42 +38,37 @@ public:
     // clang-format on
 
     // OverworldGenerator inner types define
+    using NoiseBuffer = ::Util::MultidimensionalArray<float, 5, 5, 41>;
+
     struct ThreadData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4096, ::std::array<float, 1024>>             buffer;
-        ::ll::TypedStorage<4, 1024, ::std::array<float, 256>>              depthBuffer;
-        ::ll::TypedStorage<4, 1024, ::std::array<float, 256>>              dataBuffer;
-        ::ll::TypedStorage<8, 655360, ::std::array<::Block const*, 81920>> blockBuffer;
-        ::ll::TypedStorage<8, 8, float*>                                   fi;
-        ::ll::TypedStorage<8, 8, float*>                                   fis;
-        ::ll::TypedStorage<8, 2560, ::Random>                              random;
+        ::std::array<float, 1024>           buffer;
+        ::std::array<float, 256>            depthBuffer;
+        ::std::array<float, 256>            dataBuffer;
+        ::std::array<::Block const*, 81920> blockBuffer;
+        float*                              fi;
+        float*                              fis;
+        ::Random                            random;
         // NOLINTEND
     };
-
-    using NoiseBuffer = ::Util::MultidimensionalArray<float, 5, 5, 41>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 36, float[9]>  mBiomeBlendKernel;
-    ::ll::TypedStorage<1, 1, bool const> mIsLegacyWorld;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::Bedrock::Threading::
-            InstancedThreadLocal<::OverworldGenerator::ThreadData, ::std::allocator<::OverworldGenerator::ThreadData>>>
-                                                         generatorHelpersPool;
-    ::ll::TypedStorage<8, 32, ::MonsterRoomFeature>      monsterRoomFeature;
-    ::ll::TypedStorage<8, 16, ::CanyonFeature>           canyonFeature;
-    ::ll::TypedStorage<8, 16, ::UnderwaterCanyonFeature> underwaterCanyonFeature;
+    float                                                               mBiomeBlendKernel[9];
+    bool const                                                          mIsLegacyWorld;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(168, 112)> generatorHelpersPool;
+    ::MonsterRoomFeature                                                monsterRoomFeature;
+    ::CanyonFeature                                                     canyonFeature;
+    ::UnderwaterCanyonFeature                                           underwaterCanyonFeature;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OverworldGenerator() /*override*/ = default;
+    virtual ~OverworldGenerator() /*override*/;
 
     virtual void loadChunk(::LevelChunk& lc, bool forceImmediateReplacementDataLoad) /*override*/;
 
@@ -133,13 +128,51 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI OverworldGenerator(::Dimension& dimension, bool isLegacyWorld);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    OverworldGenerator(::Dimension& dimension, bool isLegacyWorld);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OverworldGenerator();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Dimension& dimension, bool isLegacyWorld);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $loadChunk(::LevelChunk& lc, bool forceImmediateReplacementDataLoad);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $loadChunk(::LevelChunk& lc, bool forceImmediateReplacementDataLoad);
 
-    MCAPI bool $structurePostProcessChunk(::ChunkViewSource& neighborhoodIn);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $structurePostProcessChunk(::ChunkViewSource& neighborhoodIn);
 
-    MCAPI bool $decorationPostProcessChunk(::ChunkViewSource& neighborhoodIn);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $decorationPostProcessChunk(::ChunkViewSource& neighborhoodIn);
 
     MCNAPI ::WorldGenerator::BlockVolumeDimensions $getBlockVolumeDimensions() const;
 
@@ -160,7 +193,8 @@ public:
         short                      seaLevel
     ) const;
 
-    MCAPI void $decorateWorldGenLoadChunk(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $decorateWorldGenLoadChunk(
         ::Biome const&       biome,
         ::LevelChunk&        lc,
         ::BlockVolumeTarget& target,
@@ -169,7 +203,15 @@ public:
     ) const;
 
     MCNAPI ::ChunkLocalNoiseCache $createNoiseCache(::ChunkPos chunkPos) const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIPreliminarySurfaceProvider();
+#endif
     // NOLINTEND
 };

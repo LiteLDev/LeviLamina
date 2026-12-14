@@ -3,12 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/file/file_system/FileImpl.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Core { class FileOpenMode; }
+namespace Core { class FileSystemImpl; }
+namespace Core { class PathView; }
 namespace Core { class Result; }
+namespace Core { template <typename T0> class PathBuffer; }
+namespace Core::Internal { class FileData; }
 // clang-format on
 
 namespace Core {
@@ -17,17 +21,11 @@ class ThrottledFile : public ::Core::FileImpl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk468c9b;
-    ::ll::UntypedStorage<8, 64> mUnka37d46;
-    ::ll::UntypedStorage<8, 32> mUnk1ae51b;
-    ::ll::UntypedStorage<8, 8>  mUnk185bc8;
+    ::ll::UntypedStorage<8, 16>                                       mUnkf785ab;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk5a8a0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnka5a48b;
+    ::ll::UntypedStorage<8, 8>                                        mUnk185bc8;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ThrottledFile& operator=(ThrottledFile const&);
-    ThrottledFile(ThrottledFile const&);
-    ThrottledFile();
 
 public:
     // virtual functions
@@ -61,6 +59,28 @@ public:
     virtual ::Core::Result _getSize(uint64*) /*override*/;
 
     virtual ::Core::Result _getRemainingSize(uint64*) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ThrottledFile(
+        ::Core::FileSystemImpl*,
+        ::Core::PathView,
+        ::std::shared_ptr<::Core::Internal::FileData>,
+        ::Core::FileOpenMode,
+        ::std::function<void(::std::function<void()> const&)>
+    );
+
+    ThrottledFile(::Core::ThrottledFile const&) = default;
+
+    ::Core::ThrottledFile& operator=(::Core::ThrottledFile const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ThrottledFile();
     // NOLINTEND
 };
 

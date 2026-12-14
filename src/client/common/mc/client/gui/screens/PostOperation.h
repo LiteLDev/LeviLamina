@@ -14,9 +14,25 @@ struct PostOperation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LayoutComponent*>        mLayout;
-    ::ll::TypedStorage<8, 40, ::VariableRef>            mVariableRef;
-    ::ll::TypedStorage<8, 64, ::std::function<float()>> mOperation;
-    ::ll::TypedStorage<4, 4, float>                     postOpValue;
+    ::LayoutComponent*       mLayout;
+    ::VariableRef            mVariableRef;
+    ::std::function<float()> mOperation;
+    float                    postOpValue;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PostOperation();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

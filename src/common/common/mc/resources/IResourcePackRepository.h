@@ -4,10 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/screens/controllers/PackCategory.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/resource/PackOrigin.h"
 #include "mc/deps/core/resource/PackType.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/resources/ResourcePackSelectionPolicy.h"
@@ -25,12 +23,14 @@ class PackSourceReport;
 class ResourceLocation;
 class ResourcePack;
 class ResourcePackStack;
+namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace Core { class Path; }
+namespace Core { template <typename T0> class PathBuffer; }
+namespace mce { class UUID; }
 struct InvalidPack;
 struct InvalidPacksFilterGroup;
 struct PackIdVersion;
 struct PackInstanceId;
-namespace Core { class Path; }
-namespace mce { class UUID; }
 // clang-format on
 
 class IResourcePackRepository : public ::Bedrock::EnableNonOwnerReferences {
@@ -154,8 +154,14 @@ public:
 
     virtual ::std::vector<::InvalidPack> getInvalidPacks(::PackOrigin origin) const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void
     deletePacks(::gsl::span<::ResourceLocation const> packLocations, ::std::string_view deletionReason) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void deletePacks(::gsl::span<::ResourceLocation const>, ::std::string_view) = 0;
+#endif
 
     virtual void deletePack(::ResourceLocation const& packLocation, ::std::string_view deletionReason) = 0;
 

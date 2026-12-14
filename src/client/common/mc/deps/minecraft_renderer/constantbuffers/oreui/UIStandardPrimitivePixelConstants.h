@@ -16,13 +16,39 @@ class UIStandardPrimitivePixelConstants : public ::mce::ConstantBufferConstantsB
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantInt1*> SHADER_TYPE;
+    ::mce::ShaderConstantInt1* SHADER_TYPE;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~UIStandardPrimitivePixelConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI UIStandardPrimitivePixelConstants();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    UIStandardPrimitivePixelConstants() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

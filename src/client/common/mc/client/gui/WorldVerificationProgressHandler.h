@@ -24,21 +24,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::LoadingState>                                              mState;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::WorldVerificationResult)>>           mCallback;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PackAccessStrategy>>                     mLevelAccess;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::unique_ptr<::PackAccessStrategy>()>> mCreateLevelAccess;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                              mIOTaskGroup;
+    ::LoadingState                                             mState;
+    ::std::function<void(::WorldVerificationResult)>           mCallback;
+    ::std::unique_ptr<::PackAccessStrategy>                    mLevelAccess;
+    ::std::function<::std::unique_ptr<::PackAccessStrategy>()> mCreateLevelAccess;
+    ::std::unique_ptr<::TaskGroup>                             mIOTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldVerificationProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldVerificationProgressHandler() /*override*/ = default;
+    virtual ~WorldVerificationProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -55,26 +51,59 @@ public:
         ::std::function<void(::WorldVerificationResult)>           callback
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI WorldVerificationProgressHandler(
         ::std::function<::std::unique_ptr<::PackAccessStrategy>()> createAccess,
         ::std::unique_ptr<::PackAccessStrategy>                    levelAccess,
         ::std::function<void(::WorldVerificationResult)>           callback
     );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    WorldVerificationProgressHandler(
+        ::std::function<::std::unique_ptr<::PackAccessStrategy>()> createAccess,
+        ::std::unique_ptr<::PackAccessStrategy>                    levelAccess,
+        ::std::function<void(::WorldVerificationResult)>           callback
+    );
+#endif
+
+    WorldVerificationProgressHandler(
+        ::std::unique_ptr<::PackAccessStrategy>,
+        ::std::function<void(::WorldVerificationResult)>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldVerificationProgressHandler();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<::std::unique_ptr<::PackAccessStrategy>()> createAccess,
         ::std::function<void(::WorldVerificationResult)>           callback
     );
 
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::function<::std::unique_ptr<::PackAccessStrategy>()> createAccess,
         ::std::unique_ptr<::PackAccessStrategy>                    levelAccess,
         ::std::function<void(::WorldVerificationResult)>           callback
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -85,5 +114,13 @@ public:
     MCNAPI ::LoadingState $getLoadingState(::MinecraftScreenModel& minecraftScreenModel) const;
 
     MCNAPI ::std::string $getTitleText() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

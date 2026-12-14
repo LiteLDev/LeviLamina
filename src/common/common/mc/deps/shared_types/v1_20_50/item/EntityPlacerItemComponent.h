@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/BlockDescriptor.h"
-#include "mc/deps/shared_types/util/Reference.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,27 +16,38 @@ struct EntityPlacerItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<1>>                           mEntity;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>> mDispenseOn;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>> mUseOn;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>        mEntity;
+    ::std::vector<::SharedTypes::Legacy::BlockDescriptor> mDispenseOn;
+    ::std::vector<::SharedTypes::Legacy::BlockDescriptor> mUseOn;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EntityPlacerItemComponent& operator=(EntityPlacerItemComponent const&);
-    EntityPlacerItemComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI EntityPlacerItemComponent(::SharedTypes::v1_20_50::EntityPlacerItemComponent const&);
+#endif
+
+    MCNAPI ~EntityPlacerItemComponent();
 
     MCNAPI ::SharedTypes::v1_20_50::EntityPlacerItemComponent&
     operator=(::SharedTypes::v1_20_50::EntityPlacerItemComponent&&);
 
     MCNAPI bool operator==(::SharedTypes::v1_20_50::EntityPlacerItemComponent const&) const;
+    // NOLINTEND
 
-    MCNAPI ~EntityPlacerItemComponent();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EntityPlacerItemComponent& operator=(EntityPlacerItemComponent const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    EntityPlacerItemComponent& operator=(EntityPlacerItemComponent const&);
+    EntityPlacerItemComponent();
+    EntityPlacerItemComponent(EntityPlacerItemComponent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -49,19 +59,23 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_50::EntityPlacerItemComponent const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_50::EntityPlacerItemComponent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

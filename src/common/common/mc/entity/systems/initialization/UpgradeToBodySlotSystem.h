@@ -2,15 +2,16 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/strict/EntityModifier.h"
-
 // auto generated forward declare list
 // clang-format off
 class ActorOwnerComponent;
 class StrictEntityContext;
 struct NeedsUpgradeToBodySlotFlagComponent;
 struct SkipBodySlotUpgradeFlagComponent;
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 class UpgradeToBodySlotSystem {
@@ -22,5 +23,9 @@ public:
         ::ActorOwnerComponent& actorOwnerComponent,
         ::EntityModifier<::NeedsUpgradeToBodySlotFlagComponent, ::SkipBodySlotUpgradeFlagComponent> const& modifier
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createSystem();
+#endif
     // NOLINTEND
 };

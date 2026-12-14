@@ -40,35 +40,62 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SummonShape>  mShape;
-        ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SummonTarget> mTarget;
-        ::ll::TypedStorage<4, 4, float>                                                            mSize;
-        ::ll::TypedStorage<4, 4, float>                                                            mBaseDelay;
-        ::ll::TypedStorage<4, 4, float>                                                            mDelayPerSummon;
-        ::ll::TypedStorage<4, 4, int>                                                              mSummonCap;
-        ::ll::TypedStorage<4, 4, float>                                                            mSummonCapRadius;
-        ::ll::TypedStorage<8, 32, ::std::string>                                                   mEntityType;
-        ::ll::TypedStorage<4, 4, float>                                                            mEntityLifespan;
-        ::ll::TypedStorage<4, 4, int>                                                              mNumEntitiesSpawned;
-        ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>                           mSoundEvent;
-        ::ll::TypedStorage<8, 32, ::std::string>                                                   mSummonEvent;
+        ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SummonShape  mShape;
+        ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SummonTarget mTarget;
+        float                                                            mSize;
+        float                                                            mBaseDelay;
+        float                                                            mDelayPerSummon;
+        int                                                              mSummonCap;
+        float                                                            mSummonCapRadius;
+        ::std::string                                                    mEntityType;
+        float                                                            mEntityLifespan;
+        int                                                              mNumEntitiesSpawned;
+        ::SharedTypes::Legacy::LevelSoundEvent                           mSoundEvent;
+        ::std::string                                                    mSummonEvent;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SpellStage& operator=(SpellStage const&);
-        SpellStage();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI SpellStage(::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellStage const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI ~SpellStage();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        SpellStage& operator=(SpellStage const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // static functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellStage const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellStage const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -76,32 +103,37 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float>                                      mMinActivationRange;
-        ::ll::TypedStorage<4, 4, float>                                      mMaxActivationRange;
-        ::ll::TypedStorage<4, 4, float>                                      mCooldownTime;
-        ::ll::TypedStorage<4, 4, float>                                      mWeight;
-        ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilters;
-        ::ll::TypedStorage<4, 4, float>                                      mCastDuration;
-        ::ll::TypedStorage<1, 1, bool>                                       mDoCasting;
-        ::ll::TypedStorage<4, 16, ::SharedTypes::Color255RGBA>               mParticleColor;
-        ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>     mStartSoundEvent;
-        ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellStage>>
-            mSequence;
+        float                                                                         mMinActivationRange;
+        float                                                                         mMaxActivationRange;
+        float                                                                         mCooldownTime;
+        float                                                                         mWeight;
+        ::SharedTypes::v1_21_20::FilterGroupData                                      mFilters;
+        float                                                                         mCastDuration;
+        bool                                                                          mDoCasting;
+        ::SharedTypes::Color255RGBA                                                   mParticleColor;
+        ::SharedTypes::Legacy::LevelSoundEvent                                        mStartSoundEvent;
+        ::std::vector<::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellStage> mSequence;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SpellData& operator=(SpellData const&);
-        SpellData();
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI SpellData(::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellData const&);
 
+        MCNAPI ~SpellData();
+
         MCNAPI bool operator==(::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellData const&) const;
 
-        MCNAPI ~SpellData();
+#if defined(LL_PLAT_A)
+        MCNAPI ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellData&
+        operator=(::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellData&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        SpellData& operator=(SpellData const&);
         // NOLINTEND
 
     public:
@@ -113,21 +145,28 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellData const&);
+        MCNAPI void* $constructor(::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellData const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellData>>
-        mSummonChoices;
+    ::std::vector<::SharedTypes::v1_26_40::SummonActorGoalDefinition::SpellData> mSummonChoices;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~SummonActorGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -139,7 +178,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

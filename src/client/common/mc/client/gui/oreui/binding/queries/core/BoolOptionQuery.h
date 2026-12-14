@@ -4,8 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/OptionProperty.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,13 +16,15 @@ class BoolOptionQuery : public ::OreUI::QueryBase<::OreUI::BoolOptionQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::std::optional<::OreUI::OptionProperty<bool>>> mValue;
-    ::ll::TypedStorage<8, 184, ::std::optional<::OreUI::Property<bool, bool>>> mDefault;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(112, 128)> mValue;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(160, 184)> mDefault;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    BoolOptionQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~BoolOptionQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -33,9 +33,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BoolOptionQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::std::string const& optionName);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::std::string const& optionName);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

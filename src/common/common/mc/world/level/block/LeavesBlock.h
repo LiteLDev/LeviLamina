@@ -6,6 +6,9 @@
 #include "mc/comprehensive/ParticleType.h"
 #include "mc/deps/core/math/Color.h"
 #include "mc/deps/core/string/HashedString.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/block/BlockProperty.h"
+#endif
 #include "mc/world/level/block/BlockRenderLayer.h"
 #include "mc/world/level/block/BlockSupportType.h"
 #include "mc/world/level/block/BlockType.h"
@@ -18,8 +21,8 @@ class Block;
 class BlockPos;
 class BlockSource;
 class Vec3;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockRandomTickEvent; }
+struct BlockAnimateTickData;
 struct BlockGraphicsModeChangeContext;
 // clang-format on
 
@@ -44,26 +47,18 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            4,
-            20,
-            ::std::variant<::ParticleType, ::mce::Color, ::LeavesBlock::ParticleParams::BiomeTintedColor>>
-                                      mParticle;
-        ::ll::TypedStorage<4, 4, int> mOneOutOfChance;
+        ::std::variant<::ParticleType, ::mce::Color, ::LeavesBlock::ParticleParams::BiomeTintedColor> mParticle;
+        int                                                                                           mOneOutOfChance;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                            mHasTransparentLeaves;
-    ::ll::TypedStorage<8, 48, ::HashedString>                                 mSapling;
-    ::ll::TypedStorage<4, 28, ::std::optional<::LeavesBlock::ParticleParams>> mParticleParams;
+    bool                                           mHasTransparentLeaves;
+    ::HashedString                                 mSapling;
+    ::std::optional<::LeavesBlock::ParticleParams> mParticleParams;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LeavesBlock();
 
 public:
     // virtual functions
@@ -92,6 +87,8 @@ public:
     virtual bool canProvideSupport(::Block const&, uchar, ::BlockSupportType) const /*override*/;
 
     virtual bool canProvideMultifaceSupport(::Block const& block, uchar face) const /*override*/;
+
+    virtual ~LeavesBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -104,7 +101,21 @@ public:
         ::std::optional<::LeavesBlock::ParticleParams> particleParams
     );
 
-    MCAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LeavesBlock();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool _isDeepLeavesInducing(::Block const& block, ::BlockProperty const& propertyCheck);
+#endif
     // NOLINTEND
 
 public:
@@ -116,7 +127,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                           nameId,
         int                                            id,
         ::HashedString const&                          sapling,
@@ -125,9 +136,17 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $onRemove(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $onRemove(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI int $getVariant(::Block const& block) const;
 
@@ -154,8 +173,6 @@ public:
     MCNAPI bool $canProvideSupport(::Block const&, uchar, ::BlockSupportType) const;
 
     MCNAPI bool $canProvideMultifaceSupport(::Block const& block, uchar face) const;
-
-
     // NOLINTEND
 
 public:

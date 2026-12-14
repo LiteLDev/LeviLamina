@@ -6,7 +6,7 @@
 #include "mc/world/Direction.h"
 #include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockSupportType.h"
-#include "mc/world/level/block/BlockType.h"
+#include "mc/world/level/block/actor/BlockActorType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -14,18 +14,19 @@ class Actor;
 class Block;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class EntityContext;
-struct BlockAnimateTickData;
-struct Brightness;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+struct BlockAnimateTickData;
+struct Brightness;
 // clang-format on
 
 class SculkSensorBlock : public ::ActorBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mActiveTicks;
+    int mActiveTicks;
     // NOLINTEND
 
 public:
@@ -61,26 +62,50 @@ public:
         ::std::function<::Block const&(::BlockPos const&)> const& getBlock,
         ::BlockPos const&                                         pos
     ) const /*override*/;
+
+    virtual ~SculkSensorBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SculkSensorBlock(::std::string const& nameId, int id);
+
+    MCNAPI SculkSensorBlock(::std::string const& nameId, int id, ::BlockActorType type, int activeTicks);
+#endif
+
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SculkSensorBlock(::std::string const& nameId, int id);
+
+    SculkSensorBlock(::std::string const& nameId, int id, ::BlockActorType type, int activeTicks);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SculkSensorBlock();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static bool isActive(::Block const& block);
 #endif
 
     MCNAPI static bool isActive(::BlockSource& region, ::BlockPos const& pos);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static bool isInactive(::Block const& block);
 #endif
 
@@ -93,6 +118,16 @@ public:
         int               redstoneStrength,
         int               vibrationFrequency
     );
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::BlockActorType type, int activeTicks);
+#endif
     // NOLINTEND
 
 public:
@@ -127,8 +162,6 @@ public:
         ::std::function<::Block const&(::BlockPos const&)> const& getBlock,
         ::BlockPos const&                                         pos
     ) const;
-
-
     // NOLINTEND
 
 public:

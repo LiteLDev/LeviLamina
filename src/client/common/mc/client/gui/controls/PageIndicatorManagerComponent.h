@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/gui/controls/ComponentReceiveActionType.h"
 #include "mc/client/gui/controls/UIComponent.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/input/InputMode.h"
 
 // auto generated forward declare list
@@ -14,14 +13,16 @@ class ScreenInputContext;
 class UIAnimationController;
 class UIControl;
 class VisualTree;
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { class Subscription; }
+#endif
 struct ScreenEvent;
-namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class PageIndicatorManagerComponent : public ::UIComponent {
 public:
     // PageIndicatorManagerComponent inner types define
-    enum class PageIndicatorDirection : uchar {
+    enum class PageIndicatorDirection : bool {
         Left  = 0,
         Right = 1,
     };
@@ -29,24 +30,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mControlWithManagerToCompare;
-    ::ll::TypedStorage<8, 8, uint64>                        mSubPage;
-    ::ll::TypedStorage<8, 8, uint64>                        mNumPages;
-    ::ll::TypedStorage<4, 4, uint>                          mNextSubPageBinding;
-    ::ll::TypedStorage<4, 4, uint>                          mPrevSubPageBinding;
-    ::ll::TypedStorage<4, 4, ::InputMode>                   mInputMode;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(uint64), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-                                   mPublisher;
-    ::ll::TypedStorage<1, 1, bool> mConsumeEvents;
+    ::std::weak_ptr<::UIControl>                    mControlWithManagerToCompare;
+    uint64                                          mSubPage;
+    uint64                                          mNumPages;
+    uint                                            mNextSubPageBinding;
+    uint                                            mPrevSubPageBinding;
+    ::InputMode                                     mInputMode;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)> mPublisher;
+    bool                                            mConsumeEvents;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PageIndicatorManagerComponent() /*override*/ = default;
+    virtual ~PageIndicatorManagerComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -60,6 +57,51 @@ public:
         ::UIAnimationController& animationController,
         ::ScreenEvent const&     screenEvent
     ) /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PageIndicatorManagerComponent(::UIControl& owner);
+
+    MCNAPI ::Bedrock::PubSub::Subscription
+    registerListenerWithExpectedPageCount(uint64 const expectedPageCount, ::std::function<void(uint64)> callback);
+
+    MCNAPI void setNextSubPageBinding(uint binding);
+
+    MCNAPI void setPrevSubPageBinding(uint binding);
+
+    MCNAPI void setTargetManagerToCompare(::std::shared_ptr<::UIControl> targetControlWithManagerToCompare);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit PageIndicatorManagerComponent(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PageIndicatorManagerComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -77,5 +119,13 @@ public:
         ::UIAnimationController& animationController,
         ::ScreenEvent const&     screenEvent
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -8,8 +8,8 @@ struct BufferDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mStride;
-    ::ll::TypedStorage<4, 4, uint> mCount;
+    uint mStride;
+    uint mCount;
     // NOLINTEND
 };
 

@@ -22,47 +22,52 @@ class Option;
 class PushNotificationMessage;
 class RecipeToastDataViewer;
 class ResourcePackManager;
+#if defined(LL_PLAT_A)
+struct ToastIconData;
+#endif
 // clang-format on
 
+#if defined(LL_PLAT_C)
 class ToastManager : public ::IToastManager,
                      public ::Bedrock::Threading::EnableQueueForMainThread,
                      public ::ResourcePackListener,
-                     public ::std::enable_shared_from_this<::ToastManager> {
+                     public ::std::enable_shared_from_this<::ToastManager>
+#else
+class ToastManager : public ::IToastManager,
+                     public ::Bedrock::Threading::EnableQueueForMainThread,
+                     public ::std::enable_shared_from_this<::ToastManager>,
+                     public ::ResourcePackListener
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>                                             mClient;
-    ::ll::TypedStorage<4, 4, ::ToastState>                                                   mState;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ResourcePackManager>>          mResourcePackManager;
-    ::ll::TypedStorage<8, 384, ::std::optional<::ToastMessage>>                              mCurrentMessage;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ToastMessage>>                                 mQueuedToastMessages;
-    ::ll::TypedStorage<8, 384, ::std::optional<::ToastMessage>>                              mPersistentToastMessage;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::ToastChannel, ::IToastListener*>>> mListeners;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::IToastEventListener*>>>        mEventListeners;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RecipeToastDataViewer>>                     mIconsViewer;
-    ::ll::TypedStorage<1, 1, bool>                                                           mToastClicked;
-    ::ll::TypedStorage<1, 1, bool>                                                           mToastsEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                                           mRefreshPendingInvites;
-    ::ll::TypedStorage<1, 1, bool>                                                           mDestroyToast;
-    ::ll::TypedStorage<1, 1, bool>                                    mMatchmakingJoiningToastExpired;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mToastStartTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mToastEndTime;
-    ::ll::TypedStorage<4, 4, float>                                   mDeltaTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastUpdateTimePoint;
-    ::ll::TypedStorage<8, 8, ::Option*>                               mEnableDebugToastsOption;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mLongestRecipeText;
+    ::IClientInstance&                                            mClient;
+    ::ToastState                                                  mState;
+    ::Bedrock::NotNullNonOwnerPtr<::ResourcePackManager>          mResourcePackManager;
+    ::std::optional<::ToastMessage>                               mCurrentMessage;
+    ::std::vector<::ToastMessage>                                 mQueuedToastMessages;
+    ::std::optional<::ToastMessage>                               mPersistentToastMessage;
+    ::std::vector<::std::pair<::ToastChannel, ::IToastListener*>> mListeners;
+    ::std::vector<::gsl::not_null<::IToastEventListener*>>        mEventListeners;
+    ::std::unique_ptr<::RecipeToastDataViewer>                    mIconsViewer;
+    bool                                                          mToastClicked;
+    bool                                                          mToastsEnabled;
+    bool                                                          mRefreshPendingInvites;
+    bool                                                          mDestroyToast;
+    bool                                                          mMatchmakingJoiningToastExpired;
+    ::std::chrono::steady_clock::time_point                       mToastStartTime;
+    ::std::chrono::steady_clock::time_point                       mToastEndTime;
+    float                                                         mDeltaTime;
+    ::std::chrono::steady_clock::time_point                       mLastUpdateTimePoint;
+    ::Option*                                                     mEnableDebugToastsOption;
+    ::std::string                                                 mLongestRecipeText;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ToastManager& operator=(ToastManager const&);
-    ToastManager(ToastManager const&);
-    ToastManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ToastManager() /*override*/ = default;
+    virtual ~ToastManager() /*override*/;
 
     virtual void pushToast(::ToastMessage&& message) /*override*/;
 
@@ -96,6 +101,10 @@ public:
 
     MCNAPI void _reportClick();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _sendRemoveToast();
+#endif
+
     MCNAPI void _sendShowToast(bool const animateIn);
 
     MCNAPI void _sendTTS(bool useIndication, ::std::string const& message) const;
@@ -108,13 +117,57 @@ public:
 
     MCNAPI void _updatePersistentToast();
 
+#if defined(LL_PLAT_A)
+    MCNAPI float getCurrentToastDisplaySeconds() const;
+
+    MCNAPI float getCurrentToastRemainingDuration() const;
+
+    MCNAPI float getCurrentToastTotalDuration() const;
+
+    MCNAPI ::ToastIconData getIconData();
+
+    MCNAPI ::std::string const& getLongestRecipeText() const;
+#endif
+
     MCNAPI ::std::string getMoreRecipesTitle() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string getRecipeTitle() const;
+#endif
 
     MCNAPI ::std::string getRecipeTranslationText();
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool getRefreshPendingInvites() const;
+
+    MCNAPI ::ToastMessageType getToastMessageType() const;
+#endif
+
     MCNAPI ::ui::ViewRequest handleToastButton();
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasActiveToast() const;
+
+    MCNAPI bool isToastAllowed(::ToastMessageType messageType) const;
+#endif
+
     MCNAPI void pushNotificationReceived(::PushNotificationMessage const& msg);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void registerEventListener(::gsl::not_null<::IToastEventListener*> eventListener);
+
+    MCNAPI void registerListener(::IToastListener* listener, ::ToastChannel channel);
+
+    MCNAPI void setRefreshPendingInvites(bool flag);
+
+    MCNAPI void setToastsEnabled(bool toastsEnabled);
+
+    MCNAPI void toastAnimatedInEvent();
+
+    MCNAPI void toastAnimatedOutEvent();
+
+    MCNAPI void unregisterEventListener(::gsl::not_null<::IToastEventListener*> eventListener);
+#endif
 
     MCNAPI void unregisterListener(::IToastListener* listener);
 
@@ -122,13 +175,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ToastManager& operator=(ToastManager const&);
+    ToastManager();
+    ToastManager(ToastManager const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::IClientInstance&                                   client,
         ::Option*                                            enableDebugToastsOption,
         ::Bedrock::NotNullNonOwnerPtr<::ResourcePackManager> resourcePackManager
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -143,5 +210,17 @@ public:
     MCNAPI bool $isEditorModeEnabled() const;
 
     MCNAPI void $onActiveResourcePacksChanged(::ResourcePackManager&);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableQueueForMainThread();
+
+    MCNAPI static void** $vftableForResourcePackListener();
+#endif
     // NOLINTEND
 };

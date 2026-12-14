@@ -10,6 +10,7 @@
 // auto generated forward declare list
 // clang-format off
 class BaseActorRenderContext;
+namespace mce { class TextureGroup; }
 struct BlockActorRenderData;
 // clang-format on
 
@@ -17,8 +18,8 @@ class LecternRenderer : public ::BlockActorRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 320, ::ActorTextureInfo>     mBookTex;
-    ::ll::TypedStorage<8, 4376, ::EnchantingBookModel> mBook;
+    ::ActorTextureInfo    mBookTex;
+    ::EnchantingBookModel mBook;
     // NOLINTEND
 
 public:
@@ -26,11 +27,59 @@ public:
     // NOLINTBEGIN
     virtual void
     render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData) /*override*/;
+
+    virtual ~LecternRenderer() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit LecternRenderer(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit LecternRenderer(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LecternRenderer();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -6,13 +6,11 @@
 #include "mc/deps/core/file/DirectoryIterationFlags.h"
 #include "mc/deps/core/file/FileBufferingMode.h"
 #include "mc/deps/core/file/FileSystem.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/string/BasicStackString.h"
-#include "mc/platform/Result.h"
-#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Core { class File; }
 namespace Core { class FileOpenMode; }
 namespace Core { class FileSizePresetToken; }
@@ -21,6 +19,8 @@ namespace Core { class PathView; }
 namespace Core { class Result; }
 namespace Core { struct DirectoryIterationItem; }
 namespace Core { struct ExcludedPath; }
+namespace Core { template <typename T0> class PathBuffer; }
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace Core {
@@ -29,13 +29,8 @@ class StandardFileSystem : public ::Core::FileSystem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkef3570;
+    ::ll::UntypedStorage<8, 8> mUnk8ac1c3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StandardFileSystem& operator=(StandardFileSystem const&);
-    StandardFileSystem(StandardFileSystem const&);
 
 public:
     // virtual functions
@@ -221,6 +216,8 @@ public:
     ) /*override*/;
 
     virtual ::std::optional<uint64> _checkFileInitialSize(::Core::PathView path) /*override*/;
+
+    virtual ~StandardFileSystem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -230,9 +227,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StandardFileSystem& operator=(StandardFileSystem const&);
+    StandardFileSystem(StandardFileSystem const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -411,8 +423,6 @@ public:
     );
 
     MCNAPI ::std::optional<uint64> $_checkFileInitialSize(::Core::PathView path);
-
-
     // NOLINTEND
 
 public:

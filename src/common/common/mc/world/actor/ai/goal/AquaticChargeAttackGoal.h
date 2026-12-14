@@ -13,29 +13,24 @@
 // clang-format off
 class Actor;
 class Mob;
+struct GoalId;
 // clang-format on
 
 class AquaticChargeAttackGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                            mMob;
-    ::ll::TypedStorage<4, 36, ::AquaticChargeAttackSettings>    mSettings;
-    ::ll::TypedStorage<8, 16, ::std::optional<::ActorUniqueID>> mTargetId;
-    ::ll::TypedStorage<1, 1, bool>                              mHasAttacked;
-    ::ll::TypedStorage<1, 1, bool>                              mHasMissed;
-    ::ll::TypedStorage<4, 12, ::Vec3>                           mLockedTargetPosition;
-    ::ll::TypedStorage<8, 8, ::Tick>                            mNextChargeTick;
-    ::ll::TypedStorage<4, 12, ::Vec3>                           mRandomSwimTarget;
-    ::ll::TypedStorage<4, 12, ::Vec3>                           mRandomSwimLastPosition;
-    ::ll::TypedStorage<8, 8, ::Tick>                            mRandomSwimNoProgressTicks;
+    ::Mob&                           mMob;
+    ::AquaticChargeAttackSettings    mSettings;
+    ::std::optional<::ActorUniqueID> mTargetId;
+    bool                             mHasAttacked;
+    bool                             mHasMissed;
+    ::Vec3                           mLockedTargetPosition;
+    ::Tick                           mNextChargeTick;
+    ::Vec3                           mRandomSwimTarget;
+    ::Vec3                           mRandomSwimLastPosition;
+    ::Tick                           mRandomSwimNoProgressTicks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AquaticChargeAttackGoal& operator=(AquaticChargeAttackGoal const&);
-    AquaticChargeAttackGoal(AquaticChargeAttackGoal const&);
-    AquaticChargeAttackGoal();
 
 public:
     // virtual functions
@@ -51,16 +46,48 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~AquaticChargeAttackGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AquaticChargeAttackGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI bool _isCloseEnoughToAttack() const;
 
     MCNAPI void _performKnockbackAttack(::Actor& target);
 
     MCNAPI void _transitionToCooldown(bool hasAttacked);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit AquaticChargeAttackGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    AquaticChargeAttackGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AquaticChargeAttackGoal& operator=(AquaticChargeAttackGoal const&);
+    AquaticChargeAttackGoal();
+    AquaticChargeAttackGoal(AquaticChargeAttackGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -77,8 +104,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

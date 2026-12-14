@@ -12,12 +12,12 @@ struct BoxFaceSchematic {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                        mExists;
-    ::ll::TypedStorage<1, 1, uchar>                                                       mCullAgainst;
-    ::ll::TypedStorage<4, 32, ::ClientBlockPipeline::UvTransform>                         mUvTransform;
-    ::ll::TypedStorage<1, 2, ::std::optional<::BlockCullingData::CullingRule::Condition>> mCullCondition;
-    ::ll::TypedStorage<1, 1, bool>                                                        mCullAgainstFullAndOpaque;
-    ::ll::TypedStorage<4, 4, int>                                                         mMaterialInstanceId;
+    bool                                                        mExists;
+    uchar                                                       mCullAgainst;
+    ::ClientBlockPipeline::UvTransform                          mUvTransform;
+    ::std::optional<::BlockCullingData::CullingRule::Condition> mCullCondition;
+    bool                                                        mCullAgainstFullAndOpaque;
+    int                                                         mMaterialInstanceId;
     // NOLINTEND
 };
 

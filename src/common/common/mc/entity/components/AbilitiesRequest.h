@@ -13,7 +13,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::AbilitiesIndex>            mIDToSet;
-    ::ll::TypedStorage<4, 8, ::std::variant<bool, float>> mDesiredValue;
+    ::AbilitiesIndex            mIDToSet;
+    ::std::variant<bool, float> mDesiredValue;
     // NOLINTEND
 };

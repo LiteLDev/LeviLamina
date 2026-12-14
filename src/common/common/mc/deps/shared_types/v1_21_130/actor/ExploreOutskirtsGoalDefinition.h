@@ -17,17 +17,17 @@ struct ExploreOutskirtsGoalDefinition : public ::SharedTypes::BaseGoalDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>     mNextXZDistance;
-    ::ll::TypedStorage<4, 4, int>     mNextYDistance;
-    ::ll::TypedStorage<4, 4, float>   mMinimumWaitTimeSeconds;
-    ::ll::TypedStorage<4, 4, float>   mMaximumWaitTimeSeconds;
-    ::ll::TypedStorage<4, 4, float>   mMaximumTravelTimeSeconds;
-    ::ll::TypedStorage<4, 4, float>   mSpeedModifier;
-    ::ll::TypedStorage<4, 4, float>   mExploreDistance;
-    ::ll::TypedStorage<4, 4, float>   mMinimumPerimeter;
-    ::ll::TypedStorage<4, 4, float>   mMinimumDistanceFromTarget;
-    ::ll::TypedStorage<4, 4, float>   mWaitTimerRatio;
-    ::ll::TypedStorage<4, 12, ::Vec3> mDistanceFromBoundary;
+    int    mNextXZDistance;
+    int    mNextYDistance;
+    float  mMinimumWaitTimeSeconds;
+    float  mMaximumWaitTimeSeconds;
+    float  mMaximumTravelTimeSeconds;
+    float  mSpeedModifier;
+    float  mExploreDistance;
+    float  mMinimumPerimeter;
+    float  mMinimumDistanceFromTarget;
+    float  mWaitTimerRatio;
+    ::Vec3 mDistanceFromBoundary;
     // NOLINTEND
 
 public:
@@ -41,7 +41,9 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::Vec3 const& DEFAULT_DISTANCE_FROM_BOUNDARY();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

@@ -10,8 +10,8 @@ struct BossInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::Bedrock::Safety::RedactableString> mName;
-    ::ll::TypedStorage<4, 4, float>                                mHealth;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                        mBarColor;
+    ::Bedrock::Safety::RedactableString mName;
+    float                               mHealth;
+    ::mce::Color                        mBarColor;
     // NOLINTEND
 };

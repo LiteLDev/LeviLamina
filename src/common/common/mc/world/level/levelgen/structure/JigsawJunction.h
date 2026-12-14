@@ -10,10 +10,22 @@ struct JigsawJunction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>  mSourceBlockPos;
-    ::ll::TypedStorage<4, 4, int>          mDeltaSourceY;
-    ::ll::TypedStorage<4, 4, int>          mDeltaTargetY;
-    ::ll::TypedStorage<1, 1, ::Projection> mSourceProjection;
-    ::ll::TypedStorage<1, 1, ::Projection> mTargetProjection;
+    ::BlockPos   mSourceBlockPos;
+    int          mDeltaSourceY;
+    int          mDeltaTargetY;
+    ::Projection mSourceProjection;
+    ::Projection mTargetProjection;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    JigsawJunction(int, int, int, int, ::Projection, ::Projection);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JigsawJunction();
     // NOLINTEND
 };

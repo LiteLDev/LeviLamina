@@ -9,6 +9,6 @@ struct DataDrivenRendererContinuousData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 144, ::PreviousTransformationData> mPreviousTransformationData;
+    ::PreviousTransformationData mPreviousTransformationData;
     // NOLINTEND
 };

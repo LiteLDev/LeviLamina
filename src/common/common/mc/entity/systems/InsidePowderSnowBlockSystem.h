@@ -8,6 +8,7 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace InsidePowderSnowBlockSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::TickingSystemWithInfo createClientSideSpawnParticleSystem();

@@ -4,9 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#endif
 #include "mc/server/commands/CommandOperator.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/commands/CommandWildcardInt.h"
-#include "mc/server/commands/WildcardCommandSelector.h"
 #include "mc/world/scores/ObjectiveSortOrder.h"
 #include "mc/world/scores/PlayerScoreSetFunction.h"
 
@@ -18,8 +23,10 @@ class CommandOutput;
 class CommandRegistry;
 class Objective;
 class Scoreboard;
+class ServerLevel;
 struct ActorUniqueID;
 struct ScoreboardId;
+template <typename T0> class WildcardCommandSelector;
 // clang-format on
 
 class ScoreboardCommand : public ::Command {
@@ -49,66 +56,97 @@ public:
         Players    = 1,
     };
 
-    struct InitProxy {
+    struct InitProxy : public ::ll::IndirectReturn<InitProxy> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Scoreboard&> mScoreboard;
+        ::Scoreboard& mScoreboard;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI explicit InitProxy(::ServerLevel& level);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit InitProxy(::Scoreboard&);
+
+#if !defined(LL_PLAT_A)
+        explicit InitProxy(::ServerLevel& level);
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         InitProxy& operator=(InitProxy const&);
-        InitProxy(InitProxy const&);
         InitProxy();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::ServerLevel& level);
+#endif
+        // NOLINTEND
     };
 
     struct SetScoreOutput {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>            mSuccessCount;
-        ::ll::TypedStorage<4, 4, int>            mFirstNewScore;
-        ::ll::TypedStorage<8, 32, ::std::string> mFirstSuccess;
+        int           mSuccessCount;
+        int           mFirstNewScore;
+        ::std::string mFirstSuccess;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScoreboardCommand::Category>        mCategory;
-    ::ll::TypedStorage<4, 4, ::ScoreboardCommand::Action>          mAction;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mObjective;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mSourceObjective;
-    ::ll::TypedStorage<1, 1, ::ObjectiveSortOrder>                 mOrder;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mCriteria;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mDisplayName;
-    ::ll::TypedStorage<8, 200, ::WildcardCommandSelector<::Actor>> mTargets;
-    ::ll::TypedStorage<8, 200, ::WildcardCommandSelector<::Actor>> mSources;
-    ::ll::TypedStorage<1, 1, ::CommandOperator>                    mOperator;
-    ::ll::TypedStorage<4, 8, ::CommandWildcardInt>                 mMin;
-    ::ll::TypedStorage<4, 8, ::CommandWildcardInt>                 mMax;
-    ::ll::TypedStorage<4, 4, int>                                  mRandMin;
-    ::ll::TypedStorage<4, 4, int>                                  mRandMax;
-    ::ll::TypedStorage<4, 4, int>                                  mValue;
-    ::ll::TypedStorage<1, 1, bool>                                 mTargetsSet;
+    ::ScoreboardCommand::Category mCategory;
+    ::ScoreboardCommand::Action   mAction;
+    ::std::string                 mObjective;
+    ::std::string                 mSourceObjective;
+    ::ObjectiveSortOrder          mOrder;
+    ::std::string                 mCriteria;
+    ::std::string                 mName;
+    ::std::string                 mDisplayName;
+    ::ll::UntypedStorage<8, 200>  mTargets;
+    ::ll::UntypedStorage<8, 200>  mSources;
+    ::CommandOperator             mOperator;
+    ::CommandWildcardInt          mMin;
+    ::CommandWildcardInt          mMax;
+    int                           mRandMin;
+    int                           mRandMax;
+    int                           mValue;
+    bool                          mTargetsSet;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~ScoreboardCommand() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void _generateCumulativeOutput(
         ::ScoreboardCommand::SetScoreOutput const& cumulativeOutput,
         ::Objective const&                         objective,
         ::CommandOutput&                           output
     ) const;
+#endif
 
     MCNAPI ::Objective* _getObjective(
         ::Scoreboard const&  scoreboard,
@@ -139,18 +177,41 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScoreboardCommand() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::vector<::std::string> _getNonSortableDisplaySlots(::Scoreboard& scoreboard);
+#endif
 
-    MCAPI static void setup(::CommandRegistry& registry, ::ScoreboardCommand::InitProxy&& dependencies);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void setup(::CommandRegistry& registry, ::ScoreboardCommand::InitProxy&& dependencies);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

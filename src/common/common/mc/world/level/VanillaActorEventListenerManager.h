@@ -14,10 +14,9 @@ class VanillaActorEventListenerManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::KnockbackArmorUpdater>>> mKnockbackArmorUpdater;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::NetheriteArmorEquippedListener>>>
-        mNetheriteArmorEquippedListener;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::ActorHeldItemUpdater>>> mActorHeldItemUpdater;
+    ::gsl::not_null<::std::unique_ptr<::KnockbackArmorUpdater>>          mKnockbackArmorUpdater;
+    ::gsl::not_null<::std::unique_ptr<::NetheriteArmorEquippedListener>> mNetheriteArmorEquippedListener;
+    ::gsl::not_null<::std::unique_ptr<::ActorHeldItemUpdater>>           mActorHeldItemUpdater;
     // NOLINTEND
 
 public:
@@ -25,12 +24,32 @@ public:
     // NOLINTBEGIN
     MCNAPI VanillaActorEventListenerManager();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ~VanillaActorEventListenerManager();
+#endif
+
     MCNAPI void registerWithActorEventCoordinator(::ActorEventCoordinator& actorEventCoordinator);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ~VanillaActorEventListenerManager() = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

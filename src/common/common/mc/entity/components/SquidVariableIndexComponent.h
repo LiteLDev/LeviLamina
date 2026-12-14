@@ -9,6 +9,12 @@ struct SquidVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mSquid;
+    ::MolangVariableIndex mSquid;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SquidVariableIndexComponent() = default;
     // NOLINTEND
 };

@@ -18,17 +18,43 @@ class TextConstants : public ::mce::ConstantBufferConstantsBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat1*> GLYPH_SMOOTH_RADIUS;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat1*> OUTLINE_CUTOFF;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat1*> SHADOW_SMOOTH_RADIUS;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat4*> SHADOW_COLOR;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat2*> SHADOW_OFFSET;
+    ::mce::ShaderConstantFloat1* GLYPH_SMOOTH_RADIUS;
+    ::mce::ShaderConstantFloat1* OUTLINE_CUTOFF;
+    ::mce::ShaderConstantFloat1* SHADOW_SMOOTH_RADIUS;
+    ::mce::ShaderConstantFloat4* SHADOW_COLOR;
+    ::mce::ShaderConstantFloat2* SHADOW_OFFSET;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~TextConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI TextConstants();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TextConstants() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

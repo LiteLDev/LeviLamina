@@ -8,6 +8,7 @@ class EntitySystems;
 // clang-format on
 
 namespace ServerCatchupMovementTrackerSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerSystems(::EntitySystems& systems);

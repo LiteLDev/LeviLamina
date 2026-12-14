@@ -12,42 +12,76 @@ struct DeserializeDataSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk921597;
-    ::ll::UntypedStorage<8, 32> mUnk31758d;
+    ::ll::UntypedStorage<8, 24> mUnk75854a;
+    ::ll::UntypedStorage<8, 32> mUnkaed7a7;
     ::ll::UntypedStorage<1, 1>  mUnk66d3bd;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    DeserializeDataSettings& operator=(DeserializeDataSettings const&);
-    DeserializeDataSettings();
-
-public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI DeserializeDataSettings(::DeserializeDataSettings const&);
-
+#if !defined(LL_PLAT_A)
     MCNAPI DeserializeDataSettings(
         ::SemVersion const&       formatVersion,
         ::MinEngineVersion const& minEngineVersion,
         bool                      isBaseGamePack
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI DeserializeDataSettings(
+        ::SemVersion const&       formatVersion,
+        ::MinEngineVersion const& minEngineVersion,
+        bool const                isBaseGamePack
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI DeserializeDataSettings(::DeserializeDataSettings const&);
+#endif
 
     MCNAPI ~DeserializeDataSettings();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DeserializeDataSettings& operator=(DeserializeDataSettings const&);
+    DeserializeDataSettings();
+#endif
+
+#if defined(LL_PLAT_A)
+    DeserializeDataSettings& operator=(DeserializeDataSettings const&);
+    DeserializeDataSettings();
+    DeserializeDataSettings(DeserializeDataSettings const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::DeserializeDataSettings const&);
-
+#if !defined(LL_PLAT_A)
     MCNAPI void*
-    $ctor(::SemVersion const& formatVersion, ::MinEngineVersion const& minEngineVersion, bool isBaseGamePack);
+    $constructor(::SemVersion const& formatVersion, ::MinEngineVersion const& minEngineVersion, bool isBaseGamePack);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::SemVersion const&       formatVersion,
+        ::MinEngineVersion const& minEngineVersion,
+        bool const                isBaseGamePack
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::DeserializeDataSettings const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

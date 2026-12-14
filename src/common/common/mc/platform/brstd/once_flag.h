@@ -4,18 +4,22 @@
 
 namespace brstd {
 
-struct once_flag {
+struct once_flag : public ::ll::IndirectReturn<once_flag> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkc91192;
+    ::ll::UntypedStorage<4, 4> mUnk946e6e;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    once_flag& operator=(once_flag const&);
-    once_flag(once_flag const&);
-    once_flag();
+    // special member functions without symbols
+    // NOLINTBEGIN
+    once_flag() = default;
+
+    once_flag(::brstd::once_flag const&) = default;
+
+    ::brstd::once_flag& operator=(::brstd::once_flag const&) = default;
+    // NOLINTEND
 };
 
 } // namespace brstd

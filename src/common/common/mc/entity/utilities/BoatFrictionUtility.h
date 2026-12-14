@@ -9,6 +9,7 @@ class IConstBlockSource;
 // clang-format on
 
 namespace BoatFrictionUtility {
+
 // functions
 // NOLINTBEGIN
 MCNAPI float getFrictionBasedOnCollision(::IConstBlockSource const& region, ::BlockPos const& pos);

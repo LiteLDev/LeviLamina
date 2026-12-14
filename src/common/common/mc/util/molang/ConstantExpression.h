@@ -11,30 +11,20 @@
 // clang-format off
 class HashedString;
 class RenderParams;
-struct MolangScriptArg;
 namespace Json { class Value; }
 namespace Molang::details { class ExpressionNode; }
 namespace Molang::details { class SourceTree; }
+struct MolangScriptArg;
 // clang-format on
 
 namespace Molang::details {
 
 class ConstantExpression : public ::Molang::details::IComplexExpression {
 public:
-// member variables
-// NOLINTBEGIN
-#ifdef LL_PLAT_S
-    ::ll::UntypedStorage<8, 88> mUnk181be6;
-#else // LL_PLAT_C
-    ::ll::UntypedStorage<8, 96> mUnk181be6;
-#endif
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 96)> mUnkf354fb;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ConstantExpression& operator=(ConstantExpression const&);
-    ConstantExpression(ConstantExpression const&);
-    ConstantExpression();
 
 public:
     // virtual functions
@@ -69,6 +59,48 @@ public:
     virtual ::std::optional<::MolangScriptArg> getValueIfConstant() const /*override*/;
 
     virtual ::Molang::details::SourceTree* getSource() /*override*/;
+
+    virtual ~ConstantExpression() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ConstantExpression(::MolangScriptArg const& value);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ConstantExpression(::MolangScriptArg const& value);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ConstantExpression& operator=(ConstantExpression const&);
+    ConstantExpression();
+    ConstantExpression(ConstantExpression const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::MolangScriptArg const& value);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -103,14 +135,14 @@ public:
     MCNAPI ::std::optional<::MolangScriptArg> $getValueIfConstant() const;
 
     MCNAPI ::Molang::details::SourceTree* $getSource();
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

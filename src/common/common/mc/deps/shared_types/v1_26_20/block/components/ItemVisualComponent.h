@@ -17,14 +17,32 @@ struct ItemVisualComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 296, ::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent>          mGeometry;
-    ::ll::TypedStorage<8, 128, ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent> mMaterialInstances;
+    ::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent          mGeometry;
+    ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent mMaterialInstances;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::ItemVisualComponent const&) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ItemVisualComponent(::SharedTypes::v1_26_20::BlockDefinition::ItemVisualComponent const&);
+
+    MCNAPI ItemVisualComponent(::SharedTypes::v1_26_20::BlockDefinition::ItemVisualComponent&&);
+
+    MCNAPI ~ItemVisualComponent();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ItemVisualComponent& operator=(ItemVisualComponent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -36,11 +54,31 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& GeometryId();
 
     MCNAPI static ::std::string_view const& MaterialInstancesId();
+#endif
 
     MCNAPI static ::std::string_view const& NameId();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::ItemVisualComponent const&);
+
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::ItemVisualComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -13,12 +13,16 @@ struct TradeResupplyComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mHasResupplied;
+    bool mHasResupplied;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
+#endif
+
     MCNAPI void readAdditionalSaveData(::Actor&, ::CompoundTag const& tag, ::DataLoadHelper&);
 
     MCNAPI void reloadComponent(::Actor& actor);

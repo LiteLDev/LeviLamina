@@ -6,9 +6,28 @@ class ResetEventObj {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::std::condition_variable> mCondition;
-    ::ll::TypedStorage<8, 80, ::std::mutex>              mMutex;
-    ::ll::TypedStorage<1, 1, ::std::atomic<bool>>        mSet;
-    ::ll::TypedStorage<1, 1, bool>                       mAutoReset;
+#if !defined(LL_PLAT_A)
+    ::std::condition_variable mCondition;
+#endif
+#if defined(LL_PLAT_A)
+    alignas(8)::std::condition_variable mCondition;
+#endif
+    ::std::mutex        mMutex;
+    ::std::atomic<bool> mSet;
+    bool                mAutoReset;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResetEventObj(bool, bool);
+
+    ::ResetEventObj& operator=(::ResetEventObj const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResetEventObj();
     // NOLINTEND
 };

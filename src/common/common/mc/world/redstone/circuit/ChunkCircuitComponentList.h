@@ -23,16 +23,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::BaseCircuitComponent*>       mComponent;
-        ::ll::TypedStorage<4, 12, ::BlockPos>                   mPos;
-        ::ll::TypedStorage<1, 1, ::RedstoneLogicExecutionFlags> cachedExecutionFlags;
+        ::BaseCircuitComponent*       mComponent;
+        ::BlockPos                    mPos;
+        ::RedstoneLogicExecutionFlags cachedExecutionFlags;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                              bShouldEvaluate;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ChunkCircuitComponentList::Item>> mComponents;
+    bool                                             bShouldEvaluate;
+    ::std::vector<::ChunkCircuitComponentList::Item> mComponents;
     // NOLINTEND
 };

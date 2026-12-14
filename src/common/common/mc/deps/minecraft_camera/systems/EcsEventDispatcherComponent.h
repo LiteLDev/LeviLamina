@@ -14,6 +14,6 @@ struct EcsEventDispatcherComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::WeakRef<::EcsEventDispatcher>> mDispatcher;
+    ::WeakRef<::EcsEventDispatcher> mDispatcher;
     // NOLINTEND
 };

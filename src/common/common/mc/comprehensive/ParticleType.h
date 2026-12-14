@@ -109,5 +109,5 @@ enum class ParticleType : int {
     RedPoplarLeaves       = 103,
     YellowPoplarLeaves    = 104,
     IceBallBreak          = 105,
-    Count                 = 106,
+    _count                = 106,
 };

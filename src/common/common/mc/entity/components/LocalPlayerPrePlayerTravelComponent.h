@@ -6,6 +6,6 @@ struct LocalPlayerPrePlayerTravelComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mFlySpeed;
+    float mFlySpeed;
     // NOLINTEND
 };

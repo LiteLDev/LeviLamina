@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/shared_types/util/Identifier.h"
 #include "mc/deps/shared_types/v1_21_110/biome/BiomeComponents.h"
 
 // auto generated forward declare list
@@ -34,13 +33,15 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::TypedStorage<8, 32, ::SharedTypes::Identifier<3>> mIdentifier;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mIdentifier;
             // NOLINTEND
 
         public:
             // member functions
             // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
             MCNAPI ~BiomeDescription();
+#endif
             // NOLINTEND
 
         public:
@@ -52,62 +53,80 @@ public:
         public:
             // destructor thunk
             // NOLINTBEGIN
-            MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+            MCNAPI void $destructor();
+#endif
             // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::SharedTypes::v1_21_110::BiomeJsonDocument::BiomeJsonObject::BiomeDescription>
-                                                                             mDescription;
-        ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_110::BiomeComponents> mComponents;
+        ::SharedTypes::v1_21_110::BiomeJsonDocument::BiomeJsonObject::BiomeDescription mDescription;
+        ::SharedTypes::v1_21_110::BiomeComponents                                      mComponents;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        BiomeJsonObject& operator=(BiomeJsonObject const&);
-        BiomeJsonObject();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI BiomeJsonObject(::SharedTypes::v1_21_110::BiomeJsonDocument::BiomeJsonObject const&);
+#endif
 
         MCNAPI ~BiomeJsonObject();
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        BiomeJsonObject& operator=(BiomeJsonObject const&);
+#endif
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::SharedTypes::v1_21_110::BiomeJsonDocument::BiomeJsonObject const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::SharedTypes::v1_21_110::BiomeJsonDocument::BiomeJsonObject const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::SharedTypes::v1_21_110::BiomeJsonDocument::BiomeJsonObject> mBiomeJsonObject;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                mFormatVersion;
+    ::SharedTypes::v1_21_110::BiomeJsonDocument::BiomeJsonObject mBiomeJsonObject;
+    ::std::string                                                mFormatVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BiomeJsonDocument(BiomeJsonDocument const&);
-    BiomeJsonDocument();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::SharedTypes::v1_21_110::BiomeJsonDocument& operator=(::SharedTypes::v1_21_110::BiomeJsonDocument&&);
-
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_110::BiomeJsonDocument& operator=(::SharedTypes::v1_21_110::BiomeJsonDocument const&);
+
+    MCNAPI ::SharedTypes::v1_21_110::BiomeJsonDocument& operator=(::SharedTypes::v1_21_110::BiomeJsonDocument&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~BiomeJsonDocument();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BiomeJsonDocument();
+    BiomeJsonDocument(BiomeJsonDocument const&);
+#endif
     // NOLINTEND
 
 public:
@@ -119,9 +138,19 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& REGEX_BIOME_IDENTIFIER();
+#endif
 
     MCNAPI static ::SemVersionConstant const& VERSION();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

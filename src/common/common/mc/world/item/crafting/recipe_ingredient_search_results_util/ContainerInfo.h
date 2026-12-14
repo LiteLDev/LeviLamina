@@ -13,8 +13,20 @@ struct ContainerInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ContainerModel*> mContainer;
-    ::ll::TypedStorage<8, 8, uint64>            mContainerIndex;
+    ::ContainerModel* mContainer;
+    uint64            mContainerIndex;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerInfo(::ContainerModel*, uint64);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerInfo();
     // NOLINTEND
 };
 

@@ -17,9 +17,25 @@ struct PlayerCraftRecipeAfterEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>             mPlayer;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                mItem;
-    ::ll::TypedStorage<8, 16, ::WeakRef<::Dimension>>      mDimension;
-    ::ll::TypedStorage<4, 16, ::std::optional<::BlockPos>> mBlockPos;
+    ::WeakEntityRef             mPlayer;
+    ::ItemStack                 mItem;
+    ::WeakRef<::Dimension>      mDimension;
+    ::std::optional<::BlockPos> mBlockPos;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PlayerCraftRecipeAfterEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

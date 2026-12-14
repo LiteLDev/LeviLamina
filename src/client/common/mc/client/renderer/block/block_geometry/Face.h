@@ -8,14 +8,20 @@ struct Face {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>          u0;
-    ::ll::TypedStorage<4, 4, float>          v0;
-    ::ll::TypedStorage<4, 4, float>          u1;
-    ::ll::TypedStorage<4, 4, float>          v1;
-    ::ll::TypedStorage<4, 4, int>            rotation;
-    ::ll::TypedStorage<8, 32, ::std::string> texture;
-    ::ll::TypedStorage<4, 4, int>            textureIndex;
-    ::ll::TypedStorage<1, 1, bool>           enabled;
+    float         u0;
+    float         v0;
+    float         u1;
+    float         v1;
+    int           rotation;
+    ::std::string texture;
+    int           textureIndex;
+    bool          enabled;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Face() = default;
     // NOLINTEND
 };
 

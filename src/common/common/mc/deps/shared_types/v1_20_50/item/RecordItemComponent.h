@@ -16,9 +16,9 @@ struct RecordItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mSoundEvent;
-    ::ll::TypedStorage<4, 4, float>                                  mDuration;
-    ::ll::TypedStorage<4, 4, int>                                    mComparatorSignal;
+    ::SharedTypes::Legacy::LevelSoundEvent mSoundEvent;
+    float                                  mDuration;
+    int                                    mComparatorSignal;
     // NOLINTEND
 
 public:
@@ -30,7 +30,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

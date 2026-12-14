@@ -3,23 +3,28 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/scripting/modules/minecraft/events/IScriptAfterEventSignal.h"
+#endif
 #include "mc/scripting/modules/minecraft/events/IScriptItemCustomComponentSignalCollection.h"
-#include "mc/scripting/modules/minecraft/events/ScriptCustomComponentPubSubAdapter.h"
+#if defined(LL_PLAT_A)
+#include "mc/scripting/modules/minecraft/events/metadata/IScriptCustomComponentAfterEventSignal.h"
+#endif
 #include "mc/scripting/modules/minecraft/events/metadata/ScriptCustomComponentAfterEventList.h"
-#include "mc/scripting/modules/minecraft/events/metadata/ScriptCustomComponentEventMetadata.h"
+#include "mc/world/events/ScriptDeferredEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
 class ComponentItem;
 class HashedString;
 class ScriptDeferredFlushTracker;
-struct ItemCustomComponentData;
 namespace Json { class Value; }
 namespace ScriptModuleMinecraft { class ScriptCustomComponentParameterCache; }
 namespace ScriptModuleMinecraft { class ScriptItemCustomComponentInterface; }
-namespace ScriptModuleMinecraft::Detail { struct BeforeEventExecutor; }
+namespace ScriptModuleMinecraft { template <typename T0> class ScriptCustomComponentEventMetadata; }
 namespace Scripting { class ModuleBindingBuilder; }
 namespace Scripting { struct ModuleDescriptor; }
+struct ItemCustomComponentData;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -29,20 +34,9 @@ class ScriptItemCustomComponentSignalCollection
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::ScriptModuleMinecraft::ScriptCustomComponentAfterEventList> mAfterEventSignals;
-    ::ll::TypedStorage<
-        8,
-        96,
-        ::ScriptModuleMinecraft::ScriptCustomComponentPubSubAdapter<
-            ::ScriptModuleMinecraft::ScriptItemCustomComponentInterface,
-            ::ComponentItem,
-            ::ScriptModuleMinecraft::Detail::BeforeEventExecutor>>
-        mAdapter;
+    ::ScriptModuleMinecraft::ScriptCustomComponentAfterEventList mAfterEventSignals;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 72)>               mAdapter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptItemCustomComponentSignalCollection();
 
 public:
     // virtual functions
@@ -64,6 +58,8 @@ public:
     virtual void onFlushItemCustomComponentAfterEvents(::ScriptDeferredFlushTracker& deferredTracker) /*override*/;
 
     virtual void onPostFlushAfterEvents() /*override*/;
+
+    virtual ~ScriptItemCustomComponentSignalCollection() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -72,6 +68,12 @@ public:
     MCNAPI explicit ScriptItemCustomComponentSignalCollection(
         ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache& parameterCache
     );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptItemCustomComponentSignalCollection();
     // NOLINTEND
 
 public:
@@ -92,7 +94,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptCustomComponentParameterCache& parameterCache);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptCustomComponentParameterCache& parameterCache);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -113,8 +123,6 @@ public:
     MCNAPI void $onFlushItemCustomComponentAfterEvents(::ScriptDeferredFlushTracker& deferredTracker);
 
     MCNAPI void $onPostFlushAfterEvents();
-
-
     // NOLINTEND
 
 public:

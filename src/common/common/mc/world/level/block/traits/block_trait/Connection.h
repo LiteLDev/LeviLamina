@@ -14,6 +14,9 @@ class BlockType;
 class CompoundTag;
 class IConstBlockSource;
 class NeighborBlockDirections;
+#if defined(LL_PLAT_A)
+namespace BlockTrait { class IConnectionUpdateCallback; }
+#endif
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -30,7 +33,7 @@ public:
     enum class EnabledConnectionStates : int {
         Cardinal = 0,
         Vertical = 1,
-        Count    = 2,
+        _Count   = 2,
     };
 
     enum class Type : int {
@@ -41,22 +44,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::Bedrock::EnumSet<::BlockTrait::Connection::EnabledConnectionStates, 2>> mStates;
+        ::ll::UntypedStorage<1, 1> mStates;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                        mUpdateFlags;
-    ::ll::TypedStorage<4, 4, ::BlockTrait::Connection::Type>                             mType;
-    ::ll::TypedStorage<1, 1, ::BlockTrait::Connection::EnabledConnectionStatesContainer> mEnabledConnectionStates;
+    int                                                        mUpdateFlags;
+    ::BlockTrait::Connection::Type                             mType;
+    ::BlockTrait::Connection::EnabledConnectionStatesContainer mEnabledConnectionStates;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Connection() /*override*/ = default;
+    virtual ~Connection() /*override*/;
 
     virtual void applyToBlockType(::BlockType& blockType) const /*override*/;
 
@@ -68,8 +71,55 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::
+        EnumSet<::BlockTrait::Connection::EnabledConnectionStates, (::BlockTrait::Connection::EnabledConnectionStates)2>
+        getEnabledConnectionStates() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Connection() = default;
+
+    Connection(
+        ::BlockTrait::Connection::Type,
+        ::Bedrock::EnumSet<
+            ::BlockTrait::Connection::EnabledConnectionStates,
+            (::BlockTrait::Connection::EnabledConnectionStates)2>,
+        int
+    );
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void applyConnectionToBlockType(
+        ::BlockType&                                               blockType,
+        ::NeighborBlockDirections const&                           directions,
+        ::std::unique_ptr<::BlockTrait::IConnectionUpdateCallback> callback,
+        int                                                        updateFlags
+    );
+
+    MCNAPI static void applyCustomConnectionToBlockType(
+        ::BlockType& blockType,
+        ::Bedrock::EnumSet<
+            ::BlockTrait::Connection::EnabledConnectionStates,
+            (::BlockTrait::Connection::EnabledConnectionStates)2> enabledConnectionStates,
+        ::Block const& (*updateFunction)(
+            ::IConstBlockSource const&,
+            ::Block const&,
+            ::BlockPos const&,
+            ::NeighborBlockDirections
+        ),
+        int updateFlags
+    );
+#endif
+
     MCNAPI static void applyCustomConnectionToBlockType(
         ::BlockType&              blockType,
         ::NeighborBlockDirections enabledDirections,
@@ -82,12 +132,31 @@ public:
         int updateFlags
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::BlockTrait::Connection createStandardConnectionTrait(
+        ::Bedrock::EnumSet<
+            ::BlockTrait::Connection::EnabledConnectionStates,
+            (::BlockTrait::Connection::EnabledConnectionStates)2> enabledConnectionStates,
+        int                                                       updateFlags
+    );
+#endif
+
     MCNAPI static ::NeighborBlockDirections getConnectedDirections(
         ::IConstBlockSource const& region,
         ::Block const&             block,
         ::BlockPos const&          pos,
         ::NeighborBlockDirections  directionsToCheck
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string const& getName();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -100,8 +169,6 @@ public:
     MCNAPI ::std::unique_ptr<::CompoundTag> $_buildNetworkTag(::cereal::ReflectionCtx const&) const;
 
     MCNAPI ::std::string const& $_getName() const;
-
-
     // NOLINTEND
 
 public:

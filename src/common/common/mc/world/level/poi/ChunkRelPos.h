@@ -8,14 +8,22 @@ struct ChunkRelPos {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2> mUnkaf6c8c;
+    ::ll::UntypedStorage<2, 2> mUnkbda12a;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChunkRelPos() = default;
+
+    explicit ChunkRelPos(ushort);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ChunkRelPos& operator=(ChunkRelPos const&);
-    ChunkRelPos(ChunkRelPos const&);
-    ChunkRelPos();
+    // NOLINTEND
 };
 
 } // namespace Poi

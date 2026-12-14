@@ -4,6 +4,10 @@
 
 namespace Social {
 
-enum class NsaLinkingFeatureFlagState : int {};
+enum class NsaLinkingFeatureFlagState : int {
+    Unknown  = 0,
+    Disabled = 1,
+    Enabled  = 2,
+};
 
 }

@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-
 // auto generated forward declare list
 // clang-format off
 class HashedString;
@@ -14,6 +11,7 @@ namespace ScriptModuleMinecraft { struct ScriptItemCustomComponentAlreadyRegiste
 namespace ScriptModuleMinecraft { struct ScriptItemCustomComponentReloadNewComponentError; }
 namespace ScriptModuleMinecraft { struct ScriptItemCustomComponentReloadNewEventError; }
 namespace ScriptModuleMinecraft { struct ScriptItemCustomComponentReloadVersionError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -22,7 +20,7 @@ class IScriptItemCustomComponentWriter {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IScriptItemCustomComponentWriter() = default;
+    virtual ~IScriptItemCustomComponentWriter();
 
     virtual ::Scripting::Result<
         void,
@@ -47,6 +45,20 @@ public:
         ::HashedString const&                                         componentName,
         ::ScriptModuleMinecraft::ScriptItemCustomComponentInterface&& closures
     ) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

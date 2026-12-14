@@ -22,14 +22,8 @@ class BasicPacketSocketFactory : public ::webrtc::PacketSocketFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk567ae1;
+    ::ll::UntypedStorage<8, 8> mUnk7bf2b9;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BasicPacketSocketFactory& operator=(BasicPacketSocketFactory const&);
-    BasicPacketSocketFactory(BasicPacketSocketFactory const&);
-    BasicPacketSocketFactory();
 
 public:
     // virtual functions
@@ -72,15 +66,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BasicPacketSocketFactory& operator=(BasicPacketSocketFactory const&);
+    BasicPacketSocketFactory();
+    BasicPacketSocketFactory(BasicPacketSocketFactory const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::SocketFactory* socket_factory);
+    MCNAPI void* $constructor(::webrtc::SocketFactory* socket_factory);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -102,8 +104,6 @@ public:
     );
 
     MCNAPI ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface> $CreateAsyncDnsResolver();
-
-
     // NOLINTEND
 
 public:

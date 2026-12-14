@@ -2,28 +2,29 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/strict/EntityModifier.h"
-
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if !defined(LL_PLAT_S)
 class EntityContext;
 class StrictEntityContext;
+#endif
 struct PassengerOfBlockArguments;
+#if !defined(LL_PLAT_S)
 struct PassengerOfBlockComponent;
+template <typename... T0> class EntityModifier;
+#endif
 // clang-format on
 
 namespace PassengerOfBlockUtil {
+
 // functions
 // NOLINTBEGIN
-#ifdef LL_PLAT_C
-MCNAPI bool isPassengerOfBlock(::EntityContext const& entity);
-#endif
-
 MCNAPI void startPassengerOfBlock(::Actor& actor, bool sendPacket, ::PassengerOfBlockArguments const& arguments);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
+MCNAPI bool isPassengerOfBlock(::EntityContext const& entity);
+
 MCNAPI void stopPassengerOfBlock(
     ::StrictEntityContext const&                         entity,
     ::EntityModifier<::PassengerOfBlockComponent> const& modifier

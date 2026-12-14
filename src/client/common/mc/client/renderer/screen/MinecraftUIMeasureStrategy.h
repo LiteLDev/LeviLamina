@@ -19,7 +19,7 @@ class MinecraftUIMeasureStrategy : public ::UIMeasureStrategy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const> mProfanityContext;
+    ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const mProfanityContext;
     // NOLINTEND
 
 public:
@@ -69,6 +69,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MinecraftUIMeasureStrategy(::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const& context);
+
+    MCNAPI void _fillCaretOffsets(::std::vector<int>& caretOffsets, int numberOfEntries, int offset) const;
+#endif
+
     MCNAPI ::MeasureResult _measureText(
         ::Bedrock::NotNullNonOwnerPtr<::FontHandle const> const& fontHandle,
         ::std::string const&                                     text,
@@ -80,9 +86,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit MinecraftUIMeasureStrategy(::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const& context);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftUIMeasureStrategy();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const& context);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

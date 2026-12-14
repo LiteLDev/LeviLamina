@@ -16,20 +16,41 @@ class DifferencePromptProfileEntryPromptData : public ::IProfileEntryPromptData 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::MinecraftScreenController>> mScreenController;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::persona::Profile>>                      mPersonaProfile;
+    ::Bedrock::NotNullNonOwnerPtr<::MinecraftScreenController> mScreenController;
+    ::std::shared_ptr<::persona::Profile>                      mPersonaProfile;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DifferencePromptProfileEntryPromptData() /*override*/ = default;
+    virtual ~DifferencePromptProfileEntryPromptData() /*override*/;
 
     virtual bool allowedToOpenCheck() const /*override*/;
 
     virtual void callOnOpen() /*override*/;
 
     virtual void callOnClose() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DifferencePromptProfileEntryPromptData(
+        ::Bedrock::NotNullNonOwnerPtr<::MinecraftScreenController>,
+        ::std::shared_ptr<::persona::Profile>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DifferencePromptProfileEntryPromptData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -40,5 +61,13 @@ public:
     MCNAPI void $callOnOpen();
 
     MCNAPI void $callOnClose();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

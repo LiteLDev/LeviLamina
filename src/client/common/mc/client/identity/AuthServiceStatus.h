@@ -4,6 +4,9 @@
 
 namespace Social {
 
-enum class AuthServiceStatus : int {};
+enum class AuthServiceStatus : int {
+    Success = 0,
+    Fail    = 1,
+};
 
 }

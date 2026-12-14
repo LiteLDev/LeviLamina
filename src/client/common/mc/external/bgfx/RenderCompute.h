@@ -4,6 +4,6 @@
 
 namespace bgfx {
 
-struct RenderCompute {};
+struct alignas(LL_PLATVAL_SC(64, 32)) RenderCompute {};
 
 } // namespace bgfx

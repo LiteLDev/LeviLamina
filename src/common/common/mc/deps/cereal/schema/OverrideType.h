@@ -5,8 +5,8 @@
 namespace cereal::internal {
 
 enum class OverrideType : int {
-    Deprecated = 0,
-    Overridden = 1,
+    deprecated = 0,
+    overridden = 1,
 };
 
 }

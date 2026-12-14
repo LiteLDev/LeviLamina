@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/cereal/schema/dynamic/DynamicValue.h"
-#include "mc/deps/cereal/schema/dynamic/NullType.h"
 #include "mc/deps/shared_types/legacy/actor/ActorDefinitions.h"
 
 // auto generated forward declare list
 // clang-format off
 class SemVersionConstant;
+namespace cereal { struct NullType; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -19,29 +19,25 @@ struct ActorDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::cereal::DynamicValue>                  mDescription;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ActorDefinitions> mDefinitions;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::
-            unordered_map<::std::string, ::std::variant<::cereal::NullType, ::SharedTypes::Legacy::ActorDefinitions>>>
-                                                      mDefinitionGroups;
-    ::ll::TypedStorage<8, 72, ::cereal::DynamicValue> mEvents;
+    ::cereal::DynamicValue                  mDescription;
+    ::SharedTypes::Legacy::ActorDefinitions mDefinitions;
+    ::std::unordered_map<::std::string, ::std::variant<::cereal::NullType, ::SharedTypes::Legacy::ActorDefinitions>>
+                           mDefinitionGroups;
+    ::cereal::DynamicValue mEvents;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDocument();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ActorDocument(::SharedTypes::Legacy::ActorDocument const&);
 
+    MCNAPI ~ActorDocument();
+
     MCNAPI ::SharedTypes::Legacy::ActorDocument& operator=(::SharedTypes::Legacy::ActorDocument const&);
 
-    MCNAPI ~ActorDocument();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::Legacy::ActorDocument& operator=(::SharedTypes::Legacy::ActorDocument&&);
+#endif
     // NOLINTEND
 
 public:
@@ -59,13 +55,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::Legacy::ActorDocument const&);
+    MCNAPI void* $constructor(::SharedTypes::Legacy::ActorDocument const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

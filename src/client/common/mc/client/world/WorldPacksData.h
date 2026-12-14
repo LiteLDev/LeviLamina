@@ -11,8 +11,8 @@ struct WorldPacksData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::World::PackCollection> resourcePack;
-    ::ll::TypedStorage<8, 128, ::World::PackCollection> behaviorPack;
+    ::World::PackCollection resourcePack;
+    ::World::PackCollection behaviorPack;
     // NOLINTEND
 };
 

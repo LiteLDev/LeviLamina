@@ -8,7 +8,7 @@ struct IsAbove {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mMaxHeight;
+    float mMaxHeight;
     // NOLINTEND
 };
 

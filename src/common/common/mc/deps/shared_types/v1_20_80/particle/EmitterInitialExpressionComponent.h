@@ -17,14 +17,35 @@ struct EmitterInitialExpressionComponent : public ::SharedTypes::v1_20_80::Parti
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode> mSetupExpr;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode> mUpdateExpr;
+    ::SharedTypes::Legacy::ExpressionNode mSetupExpr;
+    ::SharedTypes::Legacy::ExpressionNode mUpdateExpr;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+    virtual ~EmitterInitialExpressionComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_80::EmitterInitialExpressionComponent&
+    operator=(::SharedTypes::v1_20_80::EmitterInitialExpressionComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    EmitterInitialExpressionComponent& operator=(EmitterInitialExpressionComponent const&);
+    EmitterInitialExpressionComponent();
+    EmitterInitialExpressionComponent(EmitterInitialExpressionComponent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -36,8 +57,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -45,14 +66,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

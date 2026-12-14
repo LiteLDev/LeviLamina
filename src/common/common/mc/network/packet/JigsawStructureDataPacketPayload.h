@@ -14,12 +14,8 @@ struct JigsawStructureDataPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::CompoundTag> mJigsawStructureDataTag;
+    ::CompoundTag mJigsawStructureDataTag;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JigsawStructureDataPacketPayload();
 
 public:
     // member functions
@@ -28,14 +24,28 @@ public:
         ::SharedTypes::v1_21_20::JigsawStructureData const& jigsawStructureData
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::unique_ptr<::SharedTypes::v1_21_20::JigsawStructureData> getJigsawStrutureData() const;
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    JigsawStructureDataPacketPayload() = default;
+
+    JigsawStructureDataPacketPayload(::JigsawStructureDataPacketPayload const&) = default;
+
+    JigsawStructureDataPacketPayload(::JigsawStructureDataPacketPayload&&) = default;
+
+    ::JigsawStructureDataPacketPayload& operator=(::JigsawStructureDataPacketPayload const&) = default;
+
+    ::JigsawStructureDataPacketPayload& operator=(::JigsawStructureDataPacketPayload&&) = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_20::JigsawStructureData const& jigsawStructureData);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::JigsawStructureData const& jigsawStructureData);
     // NOLINTEND
 };

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/world/level/dimension/DimensionType.h"
 
 // auto generated forward declare list
@@ -11,6 +10,7 @@
 class DimensionManager;
 namespace Scripting { class ModuleBindingBuilder; }
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -27,15 +27,37 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::DimensionType> mDimensionType;
+        ::DimensionType mDimensionType;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::DimensionType> mDimensionType;
-    ::ll::TypedStorage<8, 32, ::std::string>  mTypeId;
+    ::DimensionType mDimensionType;
+    ::std::string   mTypeId;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::DimensionType getDimensionType() const;
+
+    MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptDimensionType const& other) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptDimensionType(::DimensionType, ::std::string);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptDimensionType();
     // NOLINTEND
 
 public:

@@ -10,6 +10,7 @@
 // clang-format off
 namespace webrtc { class OpenSSLKeyPair; }
 namespace webrtc { struct SSLIdentityParams; }
+struct x509_st;
 // clang-format on
 
 namespace webrtc {
@@ -18,14 +19,8 @@ class OpenSSLCertificate : public ::webrtc::SSLCertificate {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk136a75;
+    ::ll::UntypedStorage<8, 8> mUnkb5771a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OpenSSLCertificate& operator=(OpenSSLCertificate const&);
-    OpenSSLCertificate(OpenSSLCertificate const&);
-    OpenSSLCertificate();
 
 public:
     // virtual functions
@@ -49,11 +44,35 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit OpenSSLCertificate(::x509_st* x509);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator!=(::webrtc::OpenSSLCertificate const& other) const;
+
+    MCNAPI bool operator==(::webrtc::OpenSSLCertificate const& other) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OpenSSLCertificate(::webrtc::OpenSSLCertificate const&) = default;
+
+    ::webrtc::OpenSSLCertificate& operator=(::webrtc::OpenSSLCertificate const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OpenSSLCertificate();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::webrtc::OpenSSLCertificate> FromPEMString(::std::string_view pem_string);
+#endif
+
     MCNAPI static ::std::unique_ptr<::webrtc::OpenSSLCertificate>
     Generate(::webrtc::OpenSSLKeyPair* key_pair, ::webrtc::SSLIdentityParams const& params);
     // NOLINTEND
@@ -61,13 +80,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::x509_st* x509);
+    MCNAPI void* $constructor(::x509_st* x509);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -84,8 +103,6 @@ public:
     MCNAPI bool $GetSignatureDigestAlgorithm(::std::string* algorithm) const;
 
     MCNAPI int64 $CertificateExpirationTime() const;
-
-
     // NOLINTEND
 
 public:

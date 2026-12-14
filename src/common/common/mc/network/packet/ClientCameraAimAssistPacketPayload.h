@@ -9,31 +9,46 @@ struct ClientCameraAimAssistPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                      mCameraPresetId;
-    ::ll::TypedStorage<1, 1, ::ClientCameraAimAssistPacketAction> mAction;
-    ::ll::TypedStorage<1, 1, bool>                                mAllowAimAssist;
+    ::std::string                       mCameraPresetId;
+    ::ClientCameraAimAssistPacketAction mAction;
+    bool                                mAllowAimAssist;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ClientCameraAimAssistPacketPayload();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ClientCameraAimAssistPacketPayload(::std::string const& cameraPresetId, bool allowAimAssist);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ClientCameraAimAssistPacketPayload(::ClientCameraAimAssistPacketAction action, bool allowAimAssist);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientCameraAimAssistPacketPayload() = default;
+
+#if defined(LL_PLAT_S)
+    ClientCameraAimAssistPacketPayload(::std::string const& cameraPresetId, bool allowAimAssist);
+#endif
+
+#if !defined(LL_PLAT_A)
+    ClientCameraAimAssistPacketPayload(::ClientCameraAimAssistPacketAction action, bool allowAimAssist);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::string const& cameraPresetId, bool allowAimAssist);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::string const& cameraPresetId, bool allowAimAssist);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ClientCameraAimAssistPacketAction action, bool allowAimAssist);
 #endif
     // NOLINTEND
 };

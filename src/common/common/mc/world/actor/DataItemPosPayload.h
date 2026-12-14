@@ -9,6 +9,6 @@ struct DataItemPosPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mValue;
+    ::BlockPos mValue;
     // NOLINTEND
 };

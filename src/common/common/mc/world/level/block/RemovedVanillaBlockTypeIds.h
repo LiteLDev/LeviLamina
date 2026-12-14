@@ -8,6 +8,7 @@ class HashedString;
 // clang-format on
 
 namespace RemovedVanillaBlockTypeIds {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::HashedString const& LavaCauldron();

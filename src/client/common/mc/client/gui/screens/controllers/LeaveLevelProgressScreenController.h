@@ -5,13 +5,13 @@
 // auto generated inclusion list
 #include "mc/client/gui/DirtyFlag.h"
 #include "mc/client/gui/GameEventNotification.h"
+#include "mc/client/gui/ProgressHandler.h"
 #include "mc/client/gui/SceneType.h"
 #include "mc/client/gui/screens/controllers/MinecraftScreenController.h"
 
 // auto generated forward declare list
 // clang-format off
 class MinecraftScreenModel;
-class ProgressHandler;
 namespace Json { class Value; }
 // clang-format on
 
@@ -19,32 +19,28 @@ class LeaveLevelProgressScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                mNext;
-    ::ll::TypedStorage<1, 1, bool>                                                mForceRenderBelow;
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mCalledFrom;
-    ::ll::TypedStorage<8, 8, int64>                                               mLastAudioProgressNotificationUpdate;
-    ::ll::TypedStorage<8, 8, int64 const>                                         mProgressMessageInterval;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ProgressHandler>>                mProgressHandler;
-    ::ll::TypedStorage<8, 40, ::std::deque<::std::unique_ptr<::ProgressHandler>>> mProgressHandlerList;
-    ::ll::TypedStorage<1, 1, bool>                                                mHasTicked;
-    ::ll::TypedStorage<1, 1, bool>                                                mPostInitEventFired;
-    ::ll::TypedStorage<1, 1, bool>                                                mRunStandaloneProgressHandler;
-    ::ll::TypedStorage<1, 1, bool>                                                mShouldExitScreen;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>             mEduCloudUploadFinishTime;
-    ::ll::TypedStorage<1, 1, bool>                                                mEduCloudUploadTimerActive;
-    ::ll::TypedStorage<1, 1, bool>                                                mEduCloudConflictPopupShown;
-    ::ll::TypedStorage<1, 1, bool>                                                mQueueCloudDownload;
-    ::ll::TypedStorage<8, 8, int64>                                               mLastSaved;
+    bool                                               mNext;
+    bool                                               mForceRenderBelow;
+    ::std::string                                      mCalledFrom;
+    int64                                              mLastAudioProgressNotificationUpdate;
+    int64 const                                        mProgressMessageInterval;
+    ::std::unique_ptr<::ProgressHandler>               mProgressHandler;
+    ::std::deque<::std::unique_ptr<::ProgressHandler>> mProgressHandlerList;
+    bool                                               mHasTicked;
+    bool                                               mPostInitEventFired;
+    bool                                               mRunStandaloneProgressHandler;
+    bool                                               mShouldExitScreen;
+    ::std::chrono::steady_clock::time_point            mEduCloudUploadFinishTime;
+    bool                                               mEduCloudUploadTimerActive;
+    bool                                               mEduCloudConflictPopupShown;
+    bool                                               mQueueCloudDownload;
+    int64                                              mLastSaved;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LeaveLevelProgressScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LeaveLevelProgressScreenController() /*override*/ = default;
+    virtual ~LeaveLevelProgressScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag handleGameEventNotification(::ui::GameEventNotification notification) /*override*/;
 
@@ -70,29 +66,43 @@ public:
         ::std::shared_ptr<::MinecraftScreenModel>          model,
         ::std::string const&                               calledFrom,
         ::std::deque<::std::unique_ptr<::ProgressHandler>> progressInterfaces,
-        bool                                               loadAssets,
+        bool const                                         loadAssets,
         bool                                               forceRenderBelow
     );
 
     MCNAPI void _closeEduCloudConflictPopup();
 
+#if defined(LL_PLAT_C)
     MCNAPI bool _exitingErrorScreen() const;
 
     MCNAPI ::std::chrono::milliseconds const _getEduCloudIsDoneInterval() const;
+#endif
 
     MCNAPI void _showEduCloudConflictPopup();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LeaveLevelProgressScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>          model,
         ::std::string const&                               calledFrom,
         ::std::deque<::std::unique_ptr<::ProgressHandler>> progressInterfaces,
-        bool                                               loadAssets,
+        bool const                                         loadAssets,
         bool                                               forceRenderBelow
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -113,5 +123,15 @@ public:
     MCNAPI void $onReload();
 
     MCNAPI ::std::string $_getButtonADescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

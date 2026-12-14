@@ -5,8 +5,47 @@
 // auto generated inclusion list
 #include "mc/scripting/modules/minecraft/debugdrawer/ScriptDebugShape.h"
 
+// auto generated forward declare list
+// clang-format off
+class Vec3;
+namespace ScriptModuleMinecraft { struct ScriptDimensionLocation; }
+namespace Scripting { class WeakLifetimeScope; }
+// clang-format on
+
 namespace ScriptModuleDebugUtilities {
 
-class ScriptCircleShape : public ::ScriptModuleDebugUtilities::ScriptDebugShape {};
+class ScriptCircleShape : public ::ScriptModuleDebugUtilities::ScriptDebugShape {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScriptCircleShape() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptCircleShape(::ScriptModuleDebugUtilities::ScriptCircleShape const&) = default;
+
+    ScriptCircleShape(
+        ::Scripting::WeakLifetimeScope const&,
+        ::std::variant<::ScriptModuleMinecraft::ScriptDimensionLocation, ::Vec3> const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCircleShape& operator=(ScriptCircleShape const&);
+    ScriptCircleShape();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
+    // NOLINTEND
+};
 
 } // namespace ScriptModuleDebugUtilities

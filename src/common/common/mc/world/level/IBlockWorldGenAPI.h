@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/world/level/BlockDataFetchResult.h"
-
 // auto generated forward declare list
 // clang-format off
 class Biome;
@@ -20,6 +17,7 @@ class Random;
 class StructureSettings;
 class StructureTemplate;
 struct WorldGenContext;
+template <typename T0> class BlockDataFetchResult;
 // clang-format on
 
 class IBlockWorldGenAPI {
@@ -45,9 +43,17 @@ public:
 
     virtual bool hasBiomeTag(uint64 tagNameHash, ::BlockPos const& pos) const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual bool hasAnyBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const = 0;
 
     virtual bool hasAllBiomeTags(::gsl::span<uint64 const> tagNameHashes, ::BlockPos const& pos) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool hasAnyBiomeTags(::gsl::span<uint64 const>, ::BlockPos const&) const = 0;
+
+    virtual bool hasAllBiomeTags(::gsl::span<uint64 const>, ::BlockPos const&) const = 0;
+#endif
 
     virtual bool setBlock(::BlockPos const& pos, ::Block const& newBlock, int updateFlags) = 0;
 
@@ -95,7 +101,5 @@ public:
     MCNAPI bool $canGetChunk() const;
 
     MCNAPI ::LevelChunk* $getChunk(::ChunkPos const& pos);
-
-
     // NOLINTEND
 };

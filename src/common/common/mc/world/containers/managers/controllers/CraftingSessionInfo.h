@@ -7,18 +7,21 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1>  mUnkc36f7e;
-    ::ll::UntypedStorage<4, 4>  mUnkc24046;
-    ::ll::UntypedStorage<4, 4>  mUnk6dc536;
-    ::ll::UntypedStorage<4, 4>  mUnkb19aac;
+    ::ll::UntypedStorage<4, 4>  mUnke3b3af;
+    ::ll::UntypedStorage<4, 4>  mUnk457e11;
+    ::ll::UntypedStorage<4, 4>  mUnk47377e;
     ::ll::UntypedStorage<1, 1>  mUnkcd00e6;
     ::ll::UntypedStorage<1, 1>  mUnk43a436;
     ::ll::UntypedStorage<1, 1>  mUnkd1ae83;
-    ::ll::UntypedStorage<8, 24> mUnkaa92dc;
+    ::ll::UntypedStorage<8, 24> mUnka91b42;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     CraftingSessionInfo& operator=(CraftingSessionInfo const&);
-    CraftingSessionInfo(CraftingSessionInfo const&);
     CraftingSessionInfo();
+#endif
+    // NOLINTEND
 };

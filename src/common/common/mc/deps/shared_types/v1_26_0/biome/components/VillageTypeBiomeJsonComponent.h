@@ -17,7 +17,13 @@ struct VillageTypeBiomeJsonComponent : public ::SharedTypes::v1_20_60::IBiomeJso
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::VillageType> mVillageType;
+    ::SharedTypes::VillageType mVillageType;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~VillageTypeBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:

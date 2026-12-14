@@ -3,16 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
-#include "mc/external/webrtc/FunctionView.h"
 #include "mc/external/webrtc/TaskQueueBase.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class Location; }
 namespace webrtc { class SocketServer; }
 namespace webrtc { class ThreadManager; }
 namespace webrtc { class TimeDelta; }
+namespace webrtc { template <typename T0> class FunctionView; }
 // clang-format on
 
 namespace webrtc {
@@ -21,63 +21,86 @@ class Thread : public ::webrtc::TaskQueueBase {
 public:
     // Thread inner types declare
     // clang-format off
+#if !defined(LL_PLAT_A)
     class CurrentThreadSetter;
+#endif
     struct DelayedMessage;
     class ScopedDisallowBlockingCalls;
     // clang-format on
 
     // Thread inner types define
+#if !defined(LL_PLAT_A)
     class CurrentThreadSetter : public ::webrtc::TaskQueueBase::CurrentTaskQueueSetter {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk3cc2b9;
-        ::ll::UntypedStorage<8, 8> mUnkdac9f8;
+        ::ll::UntypedStorage<8, 8> mUnkf42b63;
+        ::ll::UntypedStorage<8, 8> mUnk676381;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit CurrentThreadSetter(::webrtc::Thread*);
+
+        ~CurrentThreadSetter() = default;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         CurrentThreadSetter& operator=(CurrentThreadSetter const&);
-        CurrentThreadSetter(CurrentThreadSetter const&);
         CurrentThreadSetter();
+        // NOLINTEND
     };
+#endif
 
     struct DelayedMessage {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnkc18709;
-        ::ll::UntypedStorage<8, 8>  mUnkf1dfe7;
-        ::ll::UntypedStorage<4, 4>  mUnk7c7279;
-        ::ll::UntypedStorage<8, 32> mUnk102547;
+        ::ll::UntypedStorage<8, 8>                     mUnkc18709;
+        ::ll::UntypedStorage<8, 8>                     mUnkf1dfe7;
+        ::ll::UntypedStorage<4, 4>                     mUnk3a4416;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 32> mUnkdb2d0b;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        DelayedMessage& operator=(DelayedMessage const&);
-        DelayedMessage(DelayedMessage const&);
-        DelayedMessage();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI DelayedMessage(::webrtc::Thread::DelayedMessage&&);
 
-        MCNAPI ::webrtc::Thread::DelayedMessage& operator=(::webrtc::Thread::DelayedMessage&&);
-
         MCNAPI ~DelayedMessage();
+
+        MCNAPI ::webrtc::Thread::DelayedMessage& operator=(::webrtc::Thread::DelayedMessage&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        DelayedMessage& operator=(DelayedMessage const&);
+        DelayedMessage();
+        DelayedMessage(DelayedMessage const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::webrtc::Thread::DelayedMessage&&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::webrtc::Thread::DelayedMessage&&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -85,14 +108,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk5753f1;
+        ::ll::UntypedStorage<8, 8> mUnk855239;
         ::ll::UntypedStorage<1, 1> mUnk8d85b4;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ScopedDisallowBlockingCalls& operator=(ScopedDisallowBlockingCalls const&);
-        ScopedDisallowBlockingCalls(ScopedDisallowBlockingCalls const&);
 
     public:
         // member functions
@@ -103,44 +121,49 @@ public:
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ScopedDisallowBlockingCalls(::webrtc::Thread::ScopedDisallowBlockingCalls const&) = default;
+
+        ::webrtc::Thread::ScopedDisallowBlockingCalls&
+        operator=(::webrtc::Thread::ScopedDisallowBlockingCalls const&) = default;
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor();
+        MCNAPI void* $constructor();
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnkdd3a19;
-    ::ll::UntypedStorage<8, 32> mUnk37d466;
-    ::ll::UntypedStorage<4, 4>  mUnkcdbcef;
-    ::ll::UntypedStorage<8, 40> mUnk1b884c;
-    ::ll::UntypedStorage<1, 1>  mUnke05d51;
-    ::ll::UntypedStorage<1, 1>  mUnk394c9f;
-    ::ll::UntypedStorage<4, 4>  mUnk5aed15;
-    ::ll::UntypedStorage<8, 8>  mUnk1b54c8;
-    ::ll::UntypedStorage<8, 8>  mUnk9c868b;
-    ::ll::UntypedStorage<8, 32> mUnk8e557f;
-    ::ll::UntypedStorage<8, 8>  mUnkfb606e;
-    ::ll::UntypedStorage<4, 4>  mUnkf80741;
-    ::ll::UntypedStorage<1, 1>  mUnk782b2d;
-    ::ll::UntypedStorage<1, 1>  mUnkdc7680;
-    ::ll::UntypedStorage<8, 8>  mUnkd80bc8;
-    ::ll::UntypedStorage<4, 4>  mUnk62b508;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 48)> mUnkbb2058;
+    ::ll::UntypedStorage<8, 32>                    mUnk9e7d31;
+    ::ll::UntypedStorage<4, 4>                     mUnk698031;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), 40>  mUnk19bdba;
+    ::ll::UntypedStorage<1, 1>                     mUnke05d51;
+    ::ll::UntypedStorage<1, 1>                     mUnk394c9f;
+    ::ll::UntypedStorage<4, 4>                     mUnkb53b1b;
+    ::ll::UntypedStorage<8, 8>                     mUnkf553d3;
+    ::ll::UntypedStorage<8, 8>                     mUnkde4e19;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk88e902;
+    ::ll::UntypedStorage<8, 8>                     LL_PLATVAL_CA(mUnkfb606e, mUnk882b48);
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<4, 4> mUnka41657;
+#endif
+    ::ll::UntypedStorage<1, 1> mUnk782b2d;
+    ::ll::UntypedStorage<1, 1> mUnkdc7680;
+    ::ll::UntypedStorage<8, 8> mUnked4c79;
+    ::ll::UntypedStorage<4, 4> mUnkae8e2e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Thread& operator=(Thread const&);
-    Thread(Thread const&);
-    Thread();
 
 public:
     // virtual functions
@@ -182,7 +205,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI explicit Thread(::std::unique_ptr<::webrtc::SocketServer> ss);
+
+    MCNAPI Thread(::std::unique_ptr<::webrtc::SocketServer> ss, bool do_init);
+
+    MCNAPI explicit Thread(::webrtc::SocketServer* ss);
+
+    MCNAPI Thread(::webrtc::SocketServer* ss, bool do_init);
+
     MCNAPI void AllowInvokesToThread(::webrtc::Thread* thread);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void ClearCurrentTaskQueue();
+#endif
 
     MCNAPI void DisallowAllInvokes();
 
@@ -192,11 +227,29 @@ public:
 
     MCNAPI void DoInit();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void EnsureIsCurrentTaskQueue();
+#endif
+
     MCNAPI ::absl::AnyInvocable<void() &&> Get(int cmsWait);
 
     MCNAPI bool IsCurrent() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsInvokeToThreadAllowed(::webrtc::Thread* target);
+
+    MCNAPI bool IsOwned();
+
+    MCNAPI bool IsRunning();
+
+    MCNAPI void Join();
+#endif
+
     MCNAPI bool ProcessMessages(int cmsLoop);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void SafeWrapCurrent();
+#endif
 
     MCNAPI bool SetAllowBlockingCalls(bool allow);
 
@@ -206,13 +259,13 @@ public:
 
     MCNAPI bool Start();
 
-    MCNAPI explicit Thread(::webrtc::SocketServer* ss);
+#if defined(LL_PLAT_A)
+    MCNAPI void UnwrapCurrent();
 
-    MCNAPI explicit Thread(::std::unique_ptr<::webrtc::SocketServer> ss);
+    MCNAPI void WakeUpSocketServer();
 
-    MCNAPI Thread(::webrtc::SocketServer* ss, bool do_init);
-
-    MCNAPI Thread(::std::unique_ptr<::webrtc::SocketServer> ss, bool do_init);
+    MCNAPI bool WrapCurrent();
+#endif
 
     MCNAPI bool WrapCurrentWithThreadManager(::webrtc::ThreadManager* thread_manager, bool need_synchronize_access);
 
@@ -220,31 +273,61 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Thread(::webrtc::Thread const&) = default;
+
+    ::webrtc::Thread& operator=(::webrtc::Thread const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Thread();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void AssertBlockingIsAllowedOnCurrentThread();
+#endif
+
     MCNAPI static ::std::unique_ptr<::webrtc::Thread> Create();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::webrtc::Thread> CreateWithSocketServer();
+#endif
 
     MCNAPI static ::webrtc::Thread* Current();
 
-    MCNAPI static ulong PreRun(void* pv);
+#if !defined(LL_PLAT_A)
+    MCNAPI static uint PreRun(void* pv);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void* PreRun(void* pv);
+
+    MCNAPI static bool SleepMs(int milliseconds);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::SocketServer* ss);
+    MCNAPI void* $constructor(::std::unique_ptr<::webrtc::SocketServer> ss);
 
-    MCNAPI void* $ctor(::std::unique_ptr<::webrtc::SocketServer> ss);
+    MCNAPI void* $constructor(::std::unique_ptr<::webrtc::SocketServer> ss, bool do_init);
 
-    MCNAPI void* $ctor(::webrtc::SocketServer* ss, bool do_init);
+    MCNAPI void* $constructor(::webrtc::SocketServer* ss);
 
-    MCNAPI void* $ctor(::std::unique_ptr<::webrtc::SocketServer> ss, bool do_init);
+    MCNAPI void* $constructor(::webrtc::SocketServer* ss, bool do_init);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -280,8 +363,6 @@ public:
     );
 
     MCNAPI void $BlockingCallImpl(::webrtc::FunctionView<void()> functor, ::webrtc::Location const&);
-
-
     // NOLINTEND
 
 public:

@@ -13,23 +13,21 @@ class WorkerPool;
 
 class SaveTransactionManager : public ::Bedrock::EnableNonOwnerReferences {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80>  mUnkd2a688;
-    ::ll::UntypedStorage<8, 336> mUnk54446c;
-    ::ll::UntypedStorage<8, 64>  mUnk97a76d;
-    // NOLINTEND
+    // SaveTransactionManager inner types define
+    using ShowIconFunction = ::std::function<void(bool)>;
 
 public:
-    // prevent constructor by default
-    SaveTransactionManager& operator=(SaveTransactionManager const&);
-    SaveTransactionManager(SaveTransactionManager const&);
-    SaveTransactionManager();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)>  mUnk72ee96;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(336, 240)>                  mUnk34f86c;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkec301a;
+    // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SaveTransactionManager() /*override*/ = default;
+    virtual ~SaveTransactionManager() /*override*/;
     // NOLINTEND
 
 public:
@@ -44,12 +42,33 @@ public:
     MCNAPI void _hideGlobalSaveIcon();
 
     MCNAPI void _showGlobalSaveIcon();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void onBeginCompaction();
+
+    MCNAPI void onEndCompaction();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SaveTransactionManager& operator=(SaveTransactionManager const&);
+    SaveTransactionManager();
+    SaveTransactionManager(SaveTransactionManager const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::WorkerPool& workerPool, ::Scheduler& scheduler, ::std::function<void(bool)> showIconFunction);
+    MCNAPI void*
+    $constructor(::WorkerPool& workerPool, ::Scheduler& scheduler, ::std::function<void(bool)> showIconFunction);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

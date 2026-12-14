@@ -4,13 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/external/dcsctp/Timeout.h"
-#include "mc/external/webrtc/StrongAlias.h"
 #include "mc/external/webrtc/TaskQueueBase.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { class DurationMs; }
+namespace dcsctp { class TimeMs; }
 namespace dcsctp { class TimeoutTag; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
@@ -27,24 +28,18 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk58e252;
-        ::ll::UntypedStorage<4, 4> mUnkf46b77;
-        ::ll::UntypedStorage<8, 8> mUnk4acd0a;
-        ::ll::UntypedStorage<8, 8> mUnk95e16d;
-        ::ll::UntypedStorage<8, 8> mUnkaf35c0;
-        ::ll::UntypedStorage<8, 8> mUnk1f5244;
+        ::ll::UntypedStorage<8, 8> mUnk28f963;
+        ::ll::UntypedStorage<4, 4> mUnk7e312c;
+        ::ll::UntypedStorage<8, 8> mUnk9f7c53;
+        ::ll::UntypedStorage<8, 8> mUnkf0683b;
+        ::ll::UntypedStorage<8, 8> mUnk959227;
+        ::ll::UntypedStorage<8, 8> mUnk4c1ed9;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        TaskQueueTimeout& operator=(TaskQueueTimeout const&);
-        TaskQueueTimeout(TaskQueueTimeout const&);
-        TaskQueueTimeout();
 
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual ~TaskQueueTimeout() /*override*/ = default;
+        virtual ~TaskQueueTimeout() /*override*/;
 
         virtual void Start(
             ::dcsctp::DurationMs                                duration_ms,
@@ -62,10 +57,26 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        TaskQueueTimeout& operator=(TaskQueueTimeout const&);
+        TaskQueueTimeout();
+        TaskQueueTimeout(TaskQueueTimeout const&);
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
         MCNAPI void*
-        $ctor(::dcsctp::TaskQueueTimeoutFactory& parent, ::webrtc::TaskQueueBase::DelayPrecision precision);
+        $constructor(::dcsctp::TaskQueueTimeoutFactory& parent, ::webrtc::TaskQueueBase::DelayPrecision precision);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
@@ -75,8 +86,6 @@ public:
         $Start(::dcsctp::DurationMs duration_ms, ::webrtc::StrongAlias<::dcsctp::TimeoutTag, uint64> timeout_id);
 
         MCNAPI void $Stop();
-
-
         // NOLINTEND
 
     public:
@@ -89,17 +98,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnkee788f;
-    ::ll::UntypedStorage<8, 8>  mUnk85b887;
-    ::ll::UntypedStorage<8, 64> mUnkdb4030;
-    ::ll::UntypedStorage<8, 64> mUnk8b0bf2;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1>  mUnk2a067e;
+    ::ll::UntypedStorage<8, 8>  mUnkf75711;
+    ::ll::UntypedStorage<8, 64> mUnk1aeb1f;
+    ::ll::UntypedStorage<8, 64> mUnk8f8a64;
+#else
+    union {
+        ::ll::UntypedStorage<1, 1> mUnk2a067e;
+        ::ll::UntypedStorage<8, 8> mUnkf75711;
+    };
+    ::ll::UntypedStorage<16, 48> mUnk1aeb1f;
+    ::ll::UntypedStorage<16, 48> mUnk8f8a64;
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TaskQueueTimeoutFactory& operator=(TaskQueueTimeoutFactory const&);
-    TaskQueueTimeoutFactory(TaskQueueTimeoutFactory const&);
-    TaskQueueTimeoutFactory();
 
 public:
     // member functions
@@ -108,9 +120,27 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TaskQueueTimeoutFactory(
+        ::webrtc::TaskQueueBase&,
+        ::std::function<::dcsctp::TimeMs()>,
+        ::std::function<void(::webrtc::StrongAlias<::dcsctp::TimeoutTag, uint64>)>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TaskQueueTimeoutFactory& operator=(TaskQueueTimeoutFactory const&);
+    TaskQueueTimeoutFactory();
+    TaskQueueTimeoutFactory(TaskQueueTimeoutFactory const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

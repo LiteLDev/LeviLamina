@@ -4,10 +4,10 @@
 
 namespace webrtc {
 
-enum class PortPrunePolicy : int {
-    NoPrune              = 0,
-    PruneBasedOnPriority = 1,
-    KeepFirstReady       = 2,
+enum class PortPrunePolicy : LL_PLATVAL_CA(int, uint){
+    NO_PRUNE                = 0,
+    PRUNE_BASED_ON_PRIORITY = 1,
+    KEEP_FIRST_READY        = 2,
 };
 
 }

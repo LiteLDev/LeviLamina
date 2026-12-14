@@ -11,7 +11,23 @@ struct IngredientSearchInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SlotData>> mSlots;
-    ::ll::TypedStorage<4, 4, int>                        mCount;
+    ::std::vector<::SlotData> mSlots;
+    int                       mCount;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~IngredientSearchInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

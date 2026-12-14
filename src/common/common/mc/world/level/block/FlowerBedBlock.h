@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/item/FertilizerType.h"
 #include "mc/world/level/block/BlockType.h"
 
@@ -19,18 +18,15 @@ class IConstBlockSource;
 class Vec3;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class FlowerBedBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const> mHasStems;
+    bool const mHasStems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FlowerBedBlock();
 
 public:
     // virtual functions
@@ -74,16 +70,28 @@ public:
 
     virtual bool canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const
         /*override*/;
+
+    virtual ~FlowerBedBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI FlowerBedBlock(::std::string const& nameId, int id, bool hasStems, ::std::optional<int> visualHeightTx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) FlowerBedBlock(::std::string const& nameId, int id, bool hasStems, ::std::optional<int> visualHeightTx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasStems() const;
+#endif
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FlowerBedBlock();
     // NOLINTEND
 
 public:
@@ -95,7 +103,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::string const& nameId, int id, bool hasStems, ::std::optional<int> visualHeightTx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::std::string const& nameId, int id, bool hasStems, ::std::optional<int> visualHeightTx);
     // NOLINTEND
 
 public:
@@ -137,8 +146,6 @@ public:
     $onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fType) const;
 
     MCNAPI bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
-
-
     // NOLINTEND
 
 public:

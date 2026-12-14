@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/MPMCQueue.h"
 #include "mc/network/Compressibility.h"
 #include "mc/network/ConnectionDefinition.h"
 #include "mc/network/Connector.h"
@@ -14,8 +13,9 @@
 #include "mc/network/RemoteConnector.h"
 #include "mc/network/TransportLayer.h"
 #include "mc/network/connection/DisconnectFailReason.h"
-#include "mc/platform/brstd/copyable_function.h"
+#if !defined(LL_PLAT_S)
 #include "mc/platform/brstd/move_only_function.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -25,6 +25,8 @@ namespace RakNet { class RakPeerInterface; }
 namespace RakNet { struct RakNetStatistics; }
 namespace RakNet { struct RakPeerConfiguration; }
 namespace Social { struct ResolvedExperienceInfo; }
+namespace brstd { template <typename T0> class copyable_function; }
+template <typename T0> class MPMCQueue;
 // clang-format on
 
 class RakNetConnector : public ::RemoteConnector {
@@ -41,7 +43,7 @@ public:
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual ~ConnectionCallbacks() /*override*/ = default;
+        virtual ~ConnectionCallbacks() /*override*/;
 
         virtual void
         onAllConnectionsClosed(::Connection::DisconnectFailReason discoReason, bool skipDisconnectMessage) = 0;
@@ -57,14 +59,46 @@ public:
             ::std::function<void()> errorCallback
         ) = 0;
         // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
+        // NOLINTEND
     };
 
     struct PingCallbackData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                                                  mAddress;
-        ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void(::std::chrono::milliseconds)>> mAction;
+        ::std::string                                  mAddress;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mAction;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~PingCallbackData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -80,28 +114,22 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mTimepoint;
-            ::ll::TypedStorage<8, 32, ::std::string>                          mReadBuffer;
+            ::std::chrono::steady_clock::time_point mTimepoint;
+            ::std::string                           mReadBuffer;
             // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::RakNet::RakPeerInterface&>                                          mRakPeer;
-        ::ll::TypedStorage<8, 176, ::NetworkIdentifier>                                                mId;
-        ::ll::TypedStorage<8, 32, ::std::string>                                                       mSendBuffer;
-        ::ll::TypedStorage<8, 24, ::std::vector<::RakNetConnector::RakNetNetworkPeer::ReadBufferData>> mReadBufferDatas;
-        ::ll::TypedStorage<4, 4, int> mApproximateMaxBps;
-        ::ll::TypedStorage<4, 4, int> mLastPing;
-        ::ll::TypedStorage<4, 4, int> mAveragePing;
+        ::RakNet::RakPeerInterface&                                         mRakPeer;
+        ::NetworkIdentifier                                                 mId;
+        ::std::string                                                       mSendBuffer;
+        ::std::vector<::RakNetConnector::RakNetNetworkPeer::ReadBufferData> mReadBufferDatas;
+        int                                                                 mApproximateMaxBps;
+        int                                                                 mLastPing;
+        int                                                                 mAveragePing;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        RakNetNetworkPeer& operator=(RakNetNetworkPeer const&);
-        RakNetNetworkPeer(RakNetNetworkPeer const&);
-        RakNetNetworkPeer();
 
     public:
         // virtual functions
@@ -121,6 +149,30 @@ public:
         virtual bool isLocal() const /*override*/;
 
         virtual bool isEncrypted() const /*override*/;
+
+        virtual ~RakNetNetworkPeer() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        RakNetNetworkPeer(::RakNet::RakPeerInterface&, ::NetworkIdentifier const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        RakNetNetworkPeer& operator=(RakNetNetworkPeer const&);
+        RakNetNetworkPeer();
+        RakNetNetworkPeer(RakNetNetworkPeer const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
@@ -140,49 +192,44 @@ public:
         MCNAPI bool $isLocal() const;
 
         MCNAPI bool $isEncrypted() const;
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::NetworkIdentifier>          mNATPunchServerId;
-    ::ll::TypedStorage<8, 752, ::Social::GameConnectionInfo> mBackupGameConnection;
-    ::ll::TypedStorage<1, 1, bool>                           mTryBackupConnection;
-    ::ll::TypedStorage<8, 16, ::std::unique_ptr<::RakNet::RakPeerInterface, void (*)(::RakNet::RakPeerInterface*)>>
-                                                                   mRakPeer;
-    ::ll::TypedStorage<8, 176, ::NetworkIdentifier>                mServerId;
-    ::ll::TypedStorage<8, 24, ::RakPeerHelper>                     mPeerHelper;
-    ::ll::TypedStorage<8, 8, ::RakPeerHelper::IPSupportInterface&> mIPSupportInterface;
-    ::ll::TypedStorage<1, 1, bool>                                 mIsAwaitingNatClient;
-    ::ll::TypedStorage<1, 1, bool>                                 mIsServer;
-    ::ll::TypedStorage<1, 1, bool>                                 mIsDisconnecting;
-    ::ll::TypedStorage<1, 1, bool>                                 mConnectingToClient;
-    ::ll::TypedStorage<8, 752, ::Social::GameConnectionInfo>       mConnectedGameInfo;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::NetworkIdentifier, ::std::weak_ptr<::RakNetConnector::RakNetNetworkPeer>>>
-                                                                                      mPeers;
-    ::ll::TypedStorage<1, 1, bool>                                                    mWasHostWhenSuspended;
-    ::ll::TypedStorage<4, 20, ::ConnectionDefinition>                                 mPreviousConnectionDefinition;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mResolvedIP;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RakNetConnector::PingCallbackData>>     mPingTimeCallbacks;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::MPMCQueue<::std::function<void()>>>> mOwnedThreadWork;
+    ::NetworkIdentifier                                                                  mNATPunchServerId;
+    ::Social::GameConnectionInfo                                                         mBackupGameConnection;
+    bool                                                                                 mTryBackupConnection;
+    ::std::unique_ptr<::RakNet::RakPeerInterface, void (*)(::RakNet::RakPeerInterface*)> mRakPeer;
+    ::NetworkIdentifier                                                                  mServerId;
+    ::RakPeerHelper                                                                      mPeerHelper;
+    ::RakPeerHelper::IPSupportInterface&                                                 mIPSupportInterface;
+    bool                                                                                 mIsAwaitingNatClient;
+    bool                                                                                 mIsServer;
+    bool                                                                                 mIsDisconnecting;
+    bool                                                                                 mConnectingToClient;
+    ::Social::GameConnectionInfo                                                         mConnectedGameInfo;
+    ::std::unordered_map<::NetworkIdentifier, ::std::weak_ptr<::RakNetConnector::RakNetNetworkPeer>> mPeers;
+    bool                                                    mWasHostWhenSuspended;
+    ::ConnectionDefinition                                  mPreviousConnectionDefinition;
+    ::std::string                                           mResolvedIP;
+    ::std::vector<::RakNetConnector::PingCallbackData>      mPingTimeCallbacks;
+    ::std::unique_ptr<::MPMCQueue<::std::function<void()>>> mOwnedThreadWork;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RakNetConnector& operator=(RakNetConnector const&);
-    RakNetConnector(RakNetConnector const&);
-    RakNetConnector();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RakNetConnector() /*override*/ = default;
+    virtual ~RakNetConnector() /*override*/;
 
     virtual bool host(::ConnectionDefinition const& definition, ::PrivateKeyManager const&) /*override*/;
 
@@ -240,14 +287,16 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI RakNetConnector(
         ::RakNetConnector::ConnectionCallbacks&  callbacks,
         ::RakPeerHelper::IPSupportInterface&     ipInterface,
         ::brstd::copyable_function<bool() const> isNetworkAllowed,
         ::RakNet::RakPeerConfiguration const&    rakPeerConfig
     );
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void getPingTimeForConnection(
         ::std::string const&                                           address,
         int                                                            port,
@@ -256,13 +305,9 @@ public:
 #endif
 
     MCNAPI bool getStatistics(::RakNet::RakNetStatistics& rns);
-    // NOLINTEND
 
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI RakNetConnector(
         ::RakNetConnector::ConnectionCallbacks&  callbacks,
         ::RakPeerHelper::IPSupportInterface&     ipInterface,
         ::brstd::copyable_function<bool() const> isNetworkAllowed,
@@ -272,17 +317,67 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    RakNetConnector(
+        ::RakNetConnector::ConnectionCallbacks&  callbacks,
+        ::RakPeerHelper::IPSupportInterface&     ipInterface,
+        ::brstd::copyable_function<bool() const> isNetworkAllowed,
+        ::RakNet::RakPeerConfiguration const&    rakPeerConfig
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RakNetConnector& operator=(RakNetConnector const&);
+    RakNetConnector();
+    RakNetConnector(RakNetConnector const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::RakNetConnector::ConnectionCallbacks&  callbacks,
+        ::RakPeerHelper::IPSupportInterface&     ipInterface,
+        ::brstd::copyable_function<bool() const> isNetworkAllowed,
+        ::RakNet::RakPeerConfiguration const&    rakPeerConfig
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::RakNetConnector::ConnectionCallbacks&  callbacks,
+        ::RakPeerHelper::IPSupportInterface&     ipInterface,
+        ::brstd::copyable_function<bool() const> isNetworkAllowed,
+        ::RakNet::RakPeerConfiguration const&    rakPeerConfig
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $host(::ConnectionDefinition const& definition, ::PrivateKeyManager const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $host(::ConnectionDefinition const& definition, ::PrivateKeyManager const&);
 
-    MCAPI bool $connect(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $connect(
         ::Social::GameConnectionInfo const& primaryConnection,
         ::Social::GameConnectionInfo const& backupConnection,
         ::std::shared_ptr<::NetherNet::IIdentityAssertionGenerator>
     );
 
-    MCAPI void $disconnect();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $disconnect();
 
     MCNAPI void $tick();
 
@@ -296,7 +391,7 @@ public:
 
     MCNAPI ::std::string $getLocalIp();
 
-    MCAPI ushort $getPort() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ushort $getPort() const;
 
     MCNAPI ::Social::GameConnectionInfo const& $getConnectedGameInfo() const;
 
@@ -308,9 +403,9 @@ public:
 
     MCNAPI bool $isIPv6Supported() const;
 
-    MCAPI ushort $getIPv4Port() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ushort $getIPv4Port() const;
 
-    MCAPI ushort $getIPv6Port() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ushort $getIPv6Port() const;
 
     MCNAPI ::NetworkIdentifier $getNetworkIdentifier() const;
 
@@ -318,14 +413,24 @@ public:
 
     MCNAPI ::RakNet::RakPeerInterface const* $getPeer() const;
 
-    MCFOLD ::TransportLayer $getNetworkType() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::TransportLayer $getNetworkType() const;
 
     MCNAPI void $setDisableLanSignaling(bool);
 
     MCNAPI void $_onDisable();
 
     MCNAPI void $_onEnable();
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForNetworkEnableDisableListener();
+#endif
     // NOLINTEND
 };

@@ -10,12 +10,38 @@ class StorageManagementScreenControllerProxy : public ::ScreenControllerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 192, ::StorageManagementScreenControllerProxyCallbacks const> mCallbacks;
+    ::StorageManagementScreenControllerProxyCallbacks const mCallbacks;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StorageManagementScreenControllerProxy() /*override*/ = default;
+    virtual ~StorageManagementScreenControllerProxy() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit StorageManagementScreenControllerProxy(::StorageManagementScreenControllerProxyCallbacks const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StorageManagementScreenControllerProxy();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

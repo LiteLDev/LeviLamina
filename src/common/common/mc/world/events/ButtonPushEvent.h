@@ -15,8 +15,24 @@ struct ButtonPushEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BlockSourceHandle>> mBlockSourceHandle;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                       mButtonBlockPos;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                        mSource;
+    ::std::shared_ptr<::BlockSourceHandle> mBlockSourceHandle;
+    ::BlockPos const                       mButtonBlockPos;
+    ::WeakEntityRef                        mSource;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ButtonPushEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

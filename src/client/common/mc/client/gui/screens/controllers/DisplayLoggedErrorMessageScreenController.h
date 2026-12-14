@@ -9,18 +9,20 @@
 
 // auto generated forward declare list
 // clang-format off
+class MinecraftScreenModel;
 struct DisplayLoggedError;
+struct LinksToStyle;
 // clang-format on
 
 class DisplayLoggedErrorMessageScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::DisplayLoggedError>> mErrorList;
-    ::ll::TypedStorage<1, 1, bool>                                 mHasShownErrorPopup;
-    ::ll::TypedStorage<1, 1, bool>                                 mDirty;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mDelayedSetFocusControlName;
-    ::ll::TypedStorage<1, 1, bool>                                 mScheduleFocusToNewObject;
+    ::std::vector<::DisplayLoggedError> mErrorList;
+    bool                                mHasShownErrorPopup;
+    bool                                mDirty;
+    ::std::string                       mDelayedSetFocusControlName;
+    bool                                mScheduleFocusToNewObject;
     // NOLINTEND
 
 public:
@@ -31,5 +33,17 @@ public:
     virtual ::ui::DirtyFlag tick() /*override*/;
 
     virtual ::ui::SceneType getSceneType() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DisplayLoggedErrorMessageScreenController(::std::shared_ptr<::MinecraftScreenModel>, ::LinksToStyle const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DisplayLoggedErrorMessageScreenController();
     // NOLINTEND
 };

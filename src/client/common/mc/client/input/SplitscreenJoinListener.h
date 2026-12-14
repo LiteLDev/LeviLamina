@@ -2,6 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class InputHandler;
+#endif
+// clang-format on
+
 class SplitscreenJoinListener {
 public:
     // SplitscreenJoinListener inner types declare
@@ -20,15 +27,47 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::SplitscreenJoinListener::SplitscreenJoinInputState> mState;
-        ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>              mSplitscreenJoinExpiration;
+        ::SplitscreenJoinListener::SplitscreenJoinInputState mState;
+        ::std::chrono::steady_clock::time_point              mSplitscreenJoinExpiration;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::SplitscreenJoinListener::SplitscreenJoinTracker> mJoinTracker;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>            mLastToastTime;
+    ::SplitscreenJoinListener::SplitscreenJoinTracker mJoinTracker;
+    ::std::chrono::steady_clock::time_point           mLastToastTime;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SplitscreenJoinListener();
+
+    MCNAPI bool isWaitingForSplitscreenJoinConfirmation() const;
+
+    MCNAPI void registerInputHandlers(::InputHandler& inputHandler);
+
+    MCNAPI void tick(bool isSplitscreenJoinEnabled);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    SplitscreenJoinListener() = default;
+#endif
+
+    ~SplitscreenJoinListener() = default;
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

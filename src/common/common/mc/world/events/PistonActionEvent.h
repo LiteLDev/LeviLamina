@@ -15,9 +15,25 @@ struct PistonActionEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BlockSourceHandle>> mBlockSourceHandle;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                       mPistonBlockPos;
-    ::ll::TypedStorage<1, 1, ::PistonState>                           mActionType;
-    ::ll::TypedStorage<1, 1, bool>                                    mShouldCheckAttachedBlocks;
+    ::std::shared_ptr<::BlockSourceHandle> mBlockSourceHandle;
+    ::BlockPos const                       mPistonBlockPos;
+    ::PistonState                          mActionType;
+    bool                                   mShouldCheckAttachedBlocks;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PistonActionEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

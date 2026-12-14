@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
@@ -12,10 +11,12 @@ class Actor;
 class Block;
 class BlockPos;
 class BlockSource;
+class Material;
 class Vec3;
+namespace BlockEvents { class BlockQueuedTickEvent; }
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct BlockAnimateTickData;
 struct Brightness;
-namespace BlockEvents { class BlockQueuedTickEvent; }
 // clang-format on
 
 class AbstractCandleBlock : public ::BlockType {
@@ -46,11 +47,17 @@ public:
     ) const;
 
     virtual void _tryLightOnFire(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor) const;
+
+    virtual ~AbstractCandleBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AbstractCandleBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+
     MCNAPI void _addExtinguishEffects(::Block const&, ::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI void _checkForWaterlogging(::BlockSource& region, ::BlockPos const& pos) const;
@@ -62,11 +69,37 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AbstractCandleBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AbstractCandleBlock();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool _canBeLit(::Block const& block, ::BlockSource& region, ::BlockPos const& pos);
 
     MCNAPI static bool _isLit(::Block const& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void _setLit(::Block const& block, ::BlockSource& region, ::BlockPos const& pos, bool const litFlag);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
+#endif
     // NOLINTEND
 
 public:
@@ -78,7 +111,7 @@ public:
 
     MCNAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 
-    MCAPI void $animateTickBedrockLegacy(::BlockAnimateTickData const& tickData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $animateTickBedrockLegacy(::BlockAnimateTickData const& tickData) const;
 
     MCNAPI ::Brightness $getLightEmission(::Block const& block) const;
 
@@ -95,8 +128,6 @@ public:
     ) const;
 
     MCNAPI void $_tryLightOnFire(::BlockSource& region, ::BlockPos const& pos, ::Actor* sourceActor) const;
-
-
     // NOLINTEND
 
 public:

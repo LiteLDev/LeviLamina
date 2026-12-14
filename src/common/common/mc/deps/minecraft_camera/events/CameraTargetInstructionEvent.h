@@ -9,6 +9,6 @@ struct CameraTargetInstructionEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::CameraInstructionOptions::TargetInstruction> mCameraTargetInstruction;
+    ::CameraInstructionOptions::TargetInstruction mCameraTargetInstruction;
     // NOLINTEND
 };

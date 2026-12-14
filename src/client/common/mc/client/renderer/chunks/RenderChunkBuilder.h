@@ -4,8 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/renderer/block/BakedBlockLightType.h"
-#include "mc/client/renderer/chunks/render_chunk_metrics/MetricData.h"
-#include "mc/client/renderer/chunks/render_chunk_vertex_streaming/PackedRenderChunkLayerGroupBuffers.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/deps/minecraft_renderer/game/RangeIndices.h"
@@ -23,73 +21,68 @@ class RenderChunkCoordinator;
 class RenderChunkGeometry;
 class RuntimeLocalLightingConfig;
 class Tessellator;
-struct AirAndSimpleBlockBits;
-struct BlockQueueEntry;
-struct RenderChunkQuadInfo;
 namespace ClientBlockPipeline { class BlockTessellatorPipeline; }
 namespace ClientBlockPipeline { class Description; }
 namespace ClientBlockPipeline { class MaterialRepository; }
 namespace ClientBlockPipeline { class TessellatorContext; }
 namespace RenderChunkVertexStreaming { class RenderChunkVertexStreamPlanRegistry; }
+namespace RenderChunkVertexStreaming { struct PackedRenderChunkLayerGroupBuffers; }
 namespace mce { class Mesh; }
 namespace mce { class MeshData; }
 namespace mce::framebuilder { struct FrameLightingModelCapabilities; }
+struct AirAndSimpleBlockBits;
+struct BlockQueueEntry;
+struct RenderChunkQuadInfo;
 // clang-format on
 
 class RenderChunkBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ChunkViewSource>>                         mLocalSource;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockTessellator>>                         mBlockTessellator;
-    ::ll::TypedStorage<1, 1, bool>                                                          mAllDark;
-    ::ll::TypedStorage<1, 1, bool>                                                          mSkyLit;
-    ::ll::TypedStorage<1, 1, bool>                                                          mBlendCanRenderAsOpaque;
-    ::ll::TypedStorage<4, 4, float>                                                         mAverageSkyLight;
-    ::ll::TypedStorage<8, 168, ::std::array<::std::vector<::RenderChunkQuadInfo>, 7>>       mFaceMetadata;
-    ::ll::TypedStorage<4, 176, ::std::array<::RangeIndices, 22>>                            mRenderLayerRanges;
-    ::ll::TypedStorage<8, 64, ::RenderChunkMetrics::MetricData>                             mBuilderMetricData;
-    ::ll::TypedStorage<8, 8, ::std::vector<::BlockQueueEntry>*>                             mQueues;
-    ::ll::TypedStorage<8, 8, ::std::vector<::BlockQueueEntry>*>                             mSimpleOpaqueBlockQueue;
-    ::ll::TypedStorage<8, 176, uint64[22]>                                                  mQueueIndexCounts;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Tessellator>>                              mOwnedTessellator;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository>> mMaterialRepository;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::RuntimeLocalLightingConfig const>>          mLocalLightingConfig;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ClientBlockPipeline::BlockTessellatorPipeline>> mPipelineTessellator;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ClientBlockPipeline::Description>>              mPipelineDescription;
-    ::ll::TypedStorage<8, 8, ::Tessellator&>                                                     mTessellator;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::mce::Mesh>>                                     mBuiltMesh;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::mce::MeshData>>                                 mMeshData;
-    ::ll::TypedStorage<8, 352, ::std::optional<::RenderChunkVertexStreaming::PackedRenderChunkLayerGroupBuffers>>
-                                                                      mPackedRenderChunkLayerGroupBuffers;
-    ::ll::TypedStorage<1, 1, bool>                                    mGUIRendering;
-    ::ll::TypedStorage<1, 1, bool>                                    mUseNewTessellationPipeline;
-    ::ll::TypedStorage<1, 1, bool>                                    mTextureShiftsEnabled;
-    ::ll::TypedStorage<4, 24, ::AABB>                                 mBuildBoundingBox;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::IRenderChunkGarbage>> mRenderChunkGarbage;
-    ::ll::TypedStorage<8, 16, ::WeakRef<::RenderChunkCoordinator>>    mRenderChunkCoordinator;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::Bedrock::NonOwnerPointer<::RenderChunkVertexStreaming::RenderChunkVertexStreamPlanRegistry const>>
+    ::std::shared_ptr<::ChunkViewSource>                               mLocalSource;
+    ::std::unique_ptr<::BlockTessellator>                              mBlockTessellator;
+    bool                                                               mAllDark;
+    bool                                                               mSkyLit;
+    bool                                                               mBlendCanRenderAsOpaque;
+    float                                                              mAverageSkyLight;
+    ::std::array<::std::vector<::RenderChunkQuadInfo>, 7>              mFaceMetadata;
+    ::std::array<::RangeIndices, 22>                                   mRenderLayerRanges;
+    ::ll::UntypedStorage<8, 64>                                        mBuilderMetricData;
+    ::std::vector<::BlockQueueEntry>*                                  mQueues;
+    ::std::vector<::BlockQueueEntry>*                                  mSimpleOpaqueBlockQueue;
+    uint64                                                             mQueueIndexCounts[22];
+    ::std::unique_ptr<::Tessellator>                                   mOwnedTessellator;
+    ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository>       mMaterialRepository;
+    ::std::weak_ptr<::RuntimeLocalLightingConfig const>                mLocalLightingConfig;
+    ::std::unique_ptr<::ClientBlockPipeline::BlockTessellatorPipeline> mPipelineTessellator;
+    ::std::unique_ptr<::ClientBlockPipeline::Description>              mPipelineDescription;
+    ::Tessellator&                                                     mTessellator;
+    ::std::unique_ptr<::mce::Mesh>                                     mBuiltMesh;
+    ::std::unique_ptr<::mce::MeshData>                                 mMeshData;
+    ::ll::UntypedStorage<8, 352>                                       mPackedRenderChunkLayerGroupBuffers;
+    bool                                                               mGUIRendering;
+    bool                                                               mUseNewTessellationPipeline;
+    bool                                                               mTextureShiftsEnabled;
+    ::AABB                                                             mBuildBoundingBox;
+    ::std::weak_ptr<::IRenderChunkGarbage>                             mRenderChunkGarbage;
+    ::WeakRef<::RenderChunkCoordinator>                                mRenderChunkCoordinator;
+    ::Bedrock::NonOwnerPointer<::RenderChunkVertexStreaming::RenderChunkVertexStreamPlanRegistry const>
         mRenderChunkVertexStreamPlanRegistry;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RenderChunkBuilder& operator=(RenderChunkBuilder const&);
-    RenderChunkBuilder(RenderChunkBuilder const&);
-    RenderChunkBuilder();
-
-public:
     // member functions
     // NOLINTBEGIN
+    LL_PLATVAL_SC(MCNAPI, MCAPI) RenderChunkBuilder(::MinecraftGameplayGraphicsResources& minecraftGameplayGraphicsResources, ::ClientBlockPipeline::TessellatorContext& pipelineTessellatorContext, ::ChunkSource& mainSource, ::WeakRef<::RenderChunkCoordinator> coordinator, ::RenderChunkVertexStreaming::RenderChunkVertexStreamPlanRegistry const& renderChunkVertexStreamPlanRegistry);
+
+#if defined(LL_PLAT_C)
     MCNAPI RenderChunkBuilder(
         ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> const& materialRepository,
         ::ChunkSource&                                                      mainSource,
         ::Tessellator&                                                      tessellator,
         ::WeakRef<::RenderChunkCoordinator>                                 coordinator
     );
+#endif
 
     MCNAPI RenderChunkBuilder(
         ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> const& materialRepository,
@@ -98,17 +91,20 @@ public:
         ::std::weak_ptr<::IRenderChunkGarbage>                              garbage
     );
 
-    MCAPI RenderChunkBuilder(
-        ::MinecraftGameplayGraphicsResources&                                    minecraftGameplayGraphicsResources,
-        ::ClientBlockPipeline::TessellatorContext&                               pipelineTessellatorContext,
-        ::ChunkSource&                                                           mainSource,
-        ::WeakRef<::RenderChunkCoordinator>                                      coordinator,
-        ::RenderChunkVertexStreaming::RenderChunkVertexStreamPlanRegistry const& renderChunkVertexStreamPlanRegistry
-    );
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~RenderChunkBuilder();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::MeshData acquireMeshData();
+#endif
 
     MCNAPI ::RenderChunkVertexStreaming::PackedRenderChunkLayerGroupBuffers acquirePackedRenderChunkLayerGroupBuffers();
 
-    MCAPI void build(
+#if defined(LL_PLAT_A)
+    MCNAPI void applyBuildBoundingBox(::AABB const& buildBoundingBox);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void build(
         ::RenderChunkGeometry&                                     renderChunkGeometry,
         bool                                                       transparentLeaves,
         ::BakedBlockLightType                                      lightingType,
@@ -116,7 +112,32 @@ public:
         ::mce::framebuilder::FrameLightingModelCapabilities const& lightingModelCapabilities
     );
 
-    MCAPI ~RenderChunkBuilder();
+#if defined(LL_PLAT_A)
+    MCNAPI void setGUIRendering(bool guiRendering);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RenderChunkBuilder() = default;
+
+    RenderChunkBuilder(::RenderChunkBuilder const&) = default;
+
+#if defined(LL_PLAT_A)
+    RenderChunkBuilder(
+        ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> const& materialRepository,
+        ::ChunkSource&                                                      mainSource,
+        ::Tessellator&                                                      tessellator,
+        ::WeakRef<::RenderChunkCoordinator>                                 coordinator
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderChunkBuilder& operator=(RenderChunkBuilder const&);
     // NOLINTEND
 
 public:
@@ -132,32 +153,35 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> const& materialRepository,
-        ::ChunkSource&                                                      mainSource,
-        ::Tessellator&                                                      tessellator,
-        ::WeakRef<::RenderChunkCoordinator>                                 coordinator
-    );
-
-    MCNAPI void* $ctor(
-        ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> const& materialRepository,
-        ::ChunkSource&                                                      mainSource,
-        ::Tessellator&                                                      tessellator,
-        ::std::weak_ptr<::IRenderChunkGarbage>                              garbage
-    );
-
-    MCAPI void* $ctor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::MinecraftGameplayGraphicsResources&                                    minecraftGameplayGraphicsResources,
         ::ClientBlockPipeline::TessellatorContext&                               pipelineTessellatorContext,
         ::ChunkSource&                                                           mainSource,
         ::WeakRef<::RenderChunkCoordinator>                                      coordinator,
         ::RenderChunkVertexStreaming::RenderChunkVertexStreamPlanRegistry const& renderChunkVertexStreamPlanRegistry
     );
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> const& materialRepository,
+        ::ChunkSource&                                                      mainSource,
+        ::Tessellator&                                                      tessellator,
+        ::WeakRef<::RenderChunkCoordinator>                                 coordinator
+    );
+#endif
+
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> const& materialRepository,
+        ::ChunkSource&                                                      mainSource,
+        ::Tessellator&                                                      tessellator,
+        ::std::weak_ptr<::IRenderChunkGarbage>                              garbage
+    );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

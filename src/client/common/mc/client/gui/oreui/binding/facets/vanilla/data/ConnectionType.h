@@ -5,9 +5,9 @@
 namespace OreUI {
 
 enum class ConnectionType : uchar {
-    Lan      = 0,
-    Platform = 1,
-    XboxLive = 2,
+    LAN       = 0,
+    PLATFORM  = 1,
+    XBOX_LIVE = 2,
 };
 
 }

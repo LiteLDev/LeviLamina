@@ -17,10 +17,18 @@ struct ShareItemsGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                  mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, int>                                    mMaxDist;
-    ::ll::TypedStorage<4, 4, float>                                  mGoalRadius;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_21_120::EntityTypes> mEntityTypes;
+    float                                 mSpeedMultiplier;
+    int                                   mMaxDist;
+    float                                 mGoalRadius;
+    ::SharedTypes::v1_21_120::EntityTypes mEntityTypes;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ShareItemsGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -32,7 +40,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

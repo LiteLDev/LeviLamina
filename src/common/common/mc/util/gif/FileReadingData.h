@@ -9,14 +9,39 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 8>  mUnk1f142a;
-    ::ll::UntypedStorage<8, 24> mUnkfce92d;
+    ::ll::UntypedStorage<8, 24> mUnka4e7d3;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~FileReadingData();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     FileReadingData& operator=(FileReadingData const&);
-    FileReadingData(FileReadingData const&);
     FileReadingData();
+#endif
+
+#if defined(LL_PLAT_A)
+    FileReadingData& operator=(FileReadingData const&);
+    FileReadingData();
+    FileReadingData(FileReadingData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace gif

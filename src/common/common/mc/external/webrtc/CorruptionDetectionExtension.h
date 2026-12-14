@@ -14,8 +14,18 @@ namespace webrtc {
 
 class CorruptionDetectionExtension {
 public:
+    // CorruptionDetectionExtension inner types define
+#if !defined(LL_PLAT_A)
+    using value_type = ::webrtc::CorruptionDetectionMessage;
+#endif
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool Parse(::webrtc::ArrayView<uchar const> data, ::webrtc::CorruptionDetectionMessage* message);
+#endif
+
     MCNAPI static uint64 ValueSize(::webrtc::CorruptionDetectionMessage const& message);
 
     MCNAPI static bool Write(::webrtc::ArrayView<uchar> data, ::webrtc::CorruptionDetectionMessage const& message);

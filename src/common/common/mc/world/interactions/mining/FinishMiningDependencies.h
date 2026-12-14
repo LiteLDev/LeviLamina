@@ -8,17 +8,20 @@ struct FinishMiningDependencies {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkc030e8;
-    ::ll::UntypedStorage<8, 8> mUnk3b0a1d;
-    ::ll::UntypedStorage<8, 8> mUnk53d140;
-    ::ll::UntypedStorage<8, 8> mUnk361ff4;
+    ::ll::UntypedStorage<8, 8> mUnk3ca27a;
+    ::ll::UntypedStorage<8, 8> mUnkc10f49;
+    ::ll::UntypedStorage<8, 8> mUnkce0c5e;
+    ::ll::UntypedStorage<8, 8> mUnkec4766;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     FinishMiningDependencies& operator=(FinishMiningDependencies const&);
-    FinishMiningDependencies(FinishMiningDependencies const&);
     FinishMiningDependencies();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Interactions::Mining

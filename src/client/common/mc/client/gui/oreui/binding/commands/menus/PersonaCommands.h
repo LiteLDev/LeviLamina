@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,15 +17,15 @@ class PersonaCommands : public ::OreUI::CommandGroupBase<::OreUI::PersonaCommand
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>> mEquipDefaultSkin;
-    ::ll::TypedStorage<8, 8, ::PersonaClient&>                      mPersonaClient;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mEquipDefaultSkin;
+    ::PersonaClient&                                                    mPersonaClient;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PersonaCommands& operator=(PersonaCommands const&);
-    PersonaCommands(PersonaCommands const&);
-    PersonaCommands();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PersonaCommands() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -37,15 +36,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PersonaCommands& operator=(PersonaCommands const&);
+    PersonaCommands();
+    PersonaCommands(PersonaCommands const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[16]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

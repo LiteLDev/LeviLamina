@@ -17,5 +17,5 @@ enum class RenderCapability : uint {
     FoliageWind       = 11,
     SkyTexture        = 12,
     ToneMap           = 13,
-    Count             = 14,
+    COUNT             = 14,
 };

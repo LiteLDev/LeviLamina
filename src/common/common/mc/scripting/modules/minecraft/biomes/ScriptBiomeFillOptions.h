@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace Scripting { struct InterfaceBinding; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -16,16 +18,18 @@ struct ScriptBiomeFillOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                         mIncludeContainedPositions;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                         mIncludePositionsAbove;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                         mIncludePositionsBelow;
-    ::ll::TypedStorage<8, 120, ::std::optional<::ScriptModuleMinecraft::ScriptBiomeFilter>> mBiomeFilter;
+    ::std::optional<bool>                                       mIncludeContainedPositions;
+    ::std::optional<bool>                                       mIncludePositionsAbove;
+    ::std::optional<bool>                                       mIncludePositionsBelow;
+    ::std::optional<::ScriptModuleMinecraft::ScriptBiomeFilter> mBiomeFilter;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::InterfaceBinding bind();
+#endif
     // NOLINTEND
 };
 

@@ -7,6 +7,9 @@
 class BlockPos;
 class BlockType;
 class IConstBlockSource;
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
 // clang-format on
 
 class BlockClimberSystem {
@@ -20,5 +23,9 @@ public:
         bool                       canStandOnPowderSnow,
         bool                       isPlayer
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createSystem();
+#endif
     // NOLINTEND
 };

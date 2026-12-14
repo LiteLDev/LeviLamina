@@ -6,18 +6,28 @@ class LodestoneCompassComponentCalculator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk8303a4;
-    ::ll::UntypedStorage<4, 4>  mUnk1caf70;
+    ::ll::UntypedStorage<8, 32> mUnk77ec74;
+    ::ll::UntypedStorage<4, 4>  mUnk4cb0fb;
     ::ll::UntypedStorage<1, 1>  mUnkb51bea;
-    ::ll::UntypedStorage<4, 12> mUnk2c37c3;
-    ::ll::UntypedStorage<4, 4>  mUnk6d0b1e;
+    ::ll::UntypedStorage<4, 12> mUnkb77297;
+    ::ll::UntypedStorage<4, 4>  mUnk87a442;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LodestoneCompassComponentCalculator() = default;
+
+    LodestoneCompassComponentCalculator(::LodestoneCompassComponentCalculator const&) = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     LodestoneCompassComponentCalculator& operator=(LodestoneCompassComponentCalculator const&);
-    LodestoneCompassComponentCalculator(LodestoneCompassComponentCalculator const&);
-    LodestoneCompassComponentCalculator();
+#endif
+    // NOLINTEND
 
 public:
     // static variables

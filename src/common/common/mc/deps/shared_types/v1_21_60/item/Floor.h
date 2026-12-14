@@ -10,7 +10,7 @@ union Floor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 1596, ::Floor0> floor0;
-    ::ll::TypedStorage<4, 1596, ::Floor1> floor1;
+    ::Floor0 floor0;
+    ::Floor1 floor1;
     // NOLINTEND
 };

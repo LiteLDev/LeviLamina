@@ -10,7 +10,35 @@ struct ChargeableItemComponentLegacyFactoryData : public ::IItemComponentLegacyF
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::DefinitionTrigger> mOnCompleteDefault;
-    ::ll::TypedStorage<4, 4, float>                mMovementModifier;
+    ::DefinitionTrigger mOnCompleteDefault;
+    float               mMovementModifier;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ChargeableItemComponentLegacyFactoryData() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChargeableItemComponentLegacyFactoryData() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

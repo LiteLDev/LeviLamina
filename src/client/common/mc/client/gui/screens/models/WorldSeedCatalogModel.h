@@ -26,61 +26,99 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>            contentIndex;
-        ::ll::TypedStorage<8, 8, uint64>         startStringIndex;
-        ::ll::TypedStorage<8, 32, ::std::string> matchedText;
+        int           contentIndex;
+        uint64        startStringIndex;
+        ::std::string matchedText;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>>      mResourceAllowList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::WorldSeedModel>>                                 mWorldSeedModels;
-    ::ll::TypedStorage<8, 224, ::WorldSeedModel>                                               mInvalidWorldSeedModel;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   mWorldSeedFilter;
-    ::ll::TypedStorage<8, 24, ::std::vector<::WorldSeedCatalogModel::WorldSeedFilteredLookup>> mFilteredWorldSeedModels;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ContentCatalogService>>                       mContentCatalogService;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                                         mExistenceTracker;
-    ::ll::TypedStorage<1, 1, bool>                                                             mDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                             mFailedToFetch;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>      mResourceAllowList;
+    ::std::vector<::WorldSeedModel>                                 mWorldSeedModels;
+    ::WorldSeedModel                                                mInvalidWorldSeedModel;
+    ::std::string                                                   mWorldSeedFilter;
+    ::std::vector<::WorldSeedCatalogModel::WorldSeedFilteredLookup> mFilteredWorldSeedModels;
+    ::std::unique_ptr<::ContentCatalogService>                      mContentCatalogService;
+    ::std::shared_ptr<bool>                                         mExistenceTracker;
+    bool                                                            mDirty;
+    bool                                                            mFailedToFetch;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldSeedCatalogModel();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI WorldSeedCatalogModel(
         ::Bedrock::NotNullNonOwnerPtr<::DateManager const>                dateManager,
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&      userManager,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI WorldSeedCatalogModel(
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const> const          dateManager,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&      userManager,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
+    );
+#endif
+
+    MCNAPI ~WorldSeedCatalogModel();
 
     MCNAPI void _filterWorldSeedModels();
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool failedFetch() const;
+#endif
+
     MCNAPI void fetch();
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getNumWorldSeedModels();
+
+    MCNAPI ::WorldSeedModel& getWorldSeedModel(int index);
+
+    MCNAPI ::std::vector<::WorldSeedModel>& getWorldSeedModels();
+#endif
 
     MCNAPI void setWorldSeedsNameFilter(::std::string const& filter);
 
-    MCNAPI ~WorldSeedCatalogModel();
+#if defined(LL_PLAT_A)
+    MCNAPI bool update();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldSeedCatalogModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::DateManager const>                dateManager,
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&      userManager,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const> const          dateManager,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&      userManager,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

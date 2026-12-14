@@ -9,7 +9,19 @@ struct ActorChunkTransferEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ChunkPos> mOldChunkPos;
-    ::ll::TypedStorage<8, 8, ::ChunkPos> mNewChunkPos;
+    ::ChunkPos mOldChunkPos;
+    ::ChunkPos mNewChunkPos;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorChunkTransferEntry(::ChunkPos&, ::ChunkPos&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorChunkTransferEntry();
     // NOLINTEND
 };

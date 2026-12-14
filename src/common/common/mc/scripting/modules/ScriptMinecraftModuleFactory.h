@@ -20,21 +20,15 @@ class ScriptMinecraftModuleFactory : public ::Scripting::GenericModuleBindingFac
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk2bf29c;
-    ::ll::UntypedStorage<8, 16> mUnkebd543;
-    ::ll::UntypedStorage<8, 16> mUnkcb6454;
+    ::ll::UntypedStorage<8, 8>  mUnk44e217;
+    ::ll::UntypedStorage<8, 16> mUnk57b9a1;
+    ::ll::UntypedStorage<8, 16> mUnk8692b7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptMinecraftModuleFactory& operator=(ScriptMinecraftModuleFactory const&);
-    ScriptMinecraftModuleFactory(ScriptMinecraftModuleFactory const&);
-    ScriptMinecraftModuleFactory();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptMinecraftModuleFactory() /*override*/ = default;
+    virtual ~ScriptMinecraftModuleFactory() /*override*/;
     // NOLINTEND
 
 public:
@@ -49,9 +43,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptMinecraftModuleFactory& operator=(ScriptMinecraftModuleFactory const&);
+    ScriptMinecraftModuleFactory();
+    ScriptMinecraftModuleFactory(ScriptMinecraftModuleFactory const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string getModuleName(::Scripting::Version version);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::mce::UUID getModuleUUID();
+#endif
 
     MCNAPI static ::Scripting::ModuleDependency makeModuleDependencyFor(::std::vector<::Scripting::Version> versions);
 
@@ -61,7 +69,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static char const*& ModuleName();
+#endif
 
     MCNAPI static ::mce::UUID const& ModuleUUID();
     // NOLINTEND
@@ -69,7 +79,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ServerLevel* level);
+    MCNAPI void* $constructor(::ServerLevel* level);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

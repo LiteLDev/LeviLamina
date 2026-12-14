@@ -18,8 +18,8 @@ class SHStraight : public ::StrongholdPiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> leftChild;
-    ::ll::TypedStorage<1, 1, bool> rightChild;
+    bool leftChild;
+    bool rightChild;
     // NOLINTEND
 
 public:
@@ -34,6 +34,16 @@ public:
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random
     ) /*override*/;
+
+    virtual ~SHStraight() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SHStraight() = default;
+
+    SHStraight(int, ::Random&, ::BoundingBox const&, int);
     // NOLINTEND
 
 public:
@@ -48,7 +58,13 @@ public:
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random
     );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

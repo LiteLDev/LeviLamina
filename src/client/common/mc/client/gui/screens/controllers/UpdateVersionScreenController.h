@@ -15,13 +15,15 @@ class UpdateVersionScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mBodyText;
-    ::ll::TypedStorage<8, 32, ::std::string> mTitleText;
+    ::std::string mBodyText;
+    ::std::string mTitleText;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    UpdateVersionScreenController();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~UpdateVersionScreenController() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -31,8 +33,32 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UpdateVersionScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model, ::UpdateVersionScreenContext context);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model, ::UpdateVersionScreenContext context);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

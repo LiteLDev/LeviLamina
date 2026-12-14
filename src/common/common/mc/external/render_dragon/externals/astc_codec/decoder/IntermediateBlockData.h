@@ -8,35 +8,44 @@ struct IntermediateBlockData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk85a922;
-    ::ll::UntypedStorage<4, 4>  mUnkc627bf;
-    ::ll::UntypedStorage<4, 4>  mUnkb7337e;
-    ::ll::UntypedStorage<8, 24> mUnk9a7516;
-    ::ll::UntypedStorage<4, 8>  mUnk9547a8;
-    ::ll::UntypedStorage<4, 8>  mUnk76d2f2;
-    ::ll::UntypedStorage<8, 24> mUnk1518d6;
-    ::ll::UntypedStorage<4, 8>  mUnk42db26;
+    ::ll::UntypedStorage<4, 4>  mUnka47d66;
+    ::ll::UntypedStorage<4, 4>  mUnk1f5699;
+    ::ll::UntypedStorage<4, 4>  mUnk197ad9;
+    ::ll::UntypedStorage<8, 24> mUnk21614f;
+    ::ll::UntypedStorage<4, 8>  mUnk1f91a9;
+    ::ll::UntypedStorage<4, 8>  mUnka941e2;
+    ::ll::UntypedStorage<8, 24> mUnkbb6e4d;
+    ::ll::UntypedStorage<4, 8>  mUnkccb61d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IntermediateBlockData& operator=(IntermediateBlockData const&);
-    IntermediateBlockData(IntermediateBlockData const&);
-    IntermediateBlockData();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~IntermediateBlockData();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    IntermediateBlockData& operator=(IntermediateBlockData const&);
+    IntermediateBlockData();
+#endif
+
+#if !defined(LL_PLAT_S)
+    IntermediateBlockData& operator=(IntermediateBlockData const&);
+    IntermediateBlockData();
+    IntermediateBlockData(IntermediateBlockData const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

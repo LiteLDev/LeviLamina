@@ -11,6 +11,7 @@ namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 namespace ItemDynamicPropertiesHelper {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool clearAllDynamicProperties(::ItemStackBase& item, ::std::string const& collection);

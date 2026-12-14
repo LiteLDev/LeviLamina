@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/brstd/copyable_function.h"
-#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/ContainerID.h"
 #include "mc/world/gamemode/entity_attack/ValidationMode.h"
 #include "mc/world/item/HandSlot.h"
@@ -20,6 +18,8 @@ class InventoryAction;
 class ItemStack;
 class NetworkItemStackDescriptor;
 class Vec3;
+namespace brstd { template <typename T0, typename T1> class function_ref; }
+namespace brstd { template <typename T0> class copyable_function; }
 struct DepenetrationComponent;
 struct PlayerInventorySlotData;
 // clang-format on
@@ -28,7 +28,13 @@ class IItemUseTransactionSubject {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IItemUseTransactionSubject() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IItemUseTransactionSubject();
+#endif
 
     virtual bool isAlive() const = 0;
 
@@ -86,5 +92,13 @@ public:
     virtual ::Experiments const& getExperiments() const = 0;
 
     virtual ::EntityAttack::ValidationMode getEntityAttackRequestCompatibilityMode() const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

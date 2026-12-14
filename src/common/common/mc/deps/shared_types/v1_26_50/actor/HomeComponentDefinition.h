@@ -16,15 +16,33 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_50::HomeComponentDefinition::RestrictionType> mRestrictionType;
-    ::ll::TypedStorage<4, 4, int>                                                               mRestrictionRadius;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                                     mHomeBlockNames;
+    ::SharedTypes::v1_26_50::HomeComponentDefinition::RestrictionType mRestrictionType;
+    int                                                               mRestrictionRadius;
+    ::std::vector<::std::string>                                      mHomeBlockNames;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~HomeComponentDefinition();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

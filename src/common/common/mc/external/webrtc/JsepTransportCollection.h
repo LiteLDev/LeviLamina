@@ -13,23 +13,35 @@ class JsepTransportCollection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnk1f4845;
-    ::ll::UntypedStorage<8, 16> mUnk87e9ee;
-    ::ll::UntypedStorage<8, 16> mUnk4c4f54;
-    ::ll::UntypedStorage<8, 16> mUnk99c0e3;
-    ::ll::UntypedStorage<8, 64> mUnk4f55f4;
-    ::ll::UntypedStorage<8, 64> mUnkb06921;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1>  mUnk49d0f1;
+    ::ll::UntypedStorage<8, 16> mUnk3db678;
+    ::ll::UntypedStorage<8, 16> mUnk27fd39;
+    ::ll::UntypedStorage<8, 16> mUnkcd25cf;
+    ::ll::UntypedStorage<8, 64> mUnkb71ba9;
+    ::ll::UntypedStorage<8, 64> mUnk5af936;
+#else
+    union {
+        ::ll::UntypedStorage<1, 1>  mUnk49d0f1;
+        ::ll::UntypedStorage<8, 24> mUnk3db678;
+    };
+    ::ll::UntypedStorage<8, 24>  mUnk27fd39;
+    ::ll::UntypedStorage<8, 24>  mUnkcd25cf;
+    ::ll::UntypedStorage<16, 48> mUnkb71ba9;
+    ::ll::UntypedStorage<16, 48> mUnk5af936;
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JsepTransportCollection& operator=(JsepTransportCollection const&);
-    JsepTransportCollection(JsepTransportCollection const&);
-    JsepTransportCollection();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI JsepTransportCollection(
+        ::std::function<bool(::std::string const&, ::webrtc::JsepTransport*)> map_change_callback,
+        ::std::function<void()>                                               state_change_callback
+    );
+
+    MCNAPI ~JsepTransportCollection();
+
     MCNAPI ::std::vector<::webrtc::JsepTransport*> ActiveTransports();
 
     MCNAPI void CommitTransports();
@@ -38,20 +50,23 @@ public:
 
     MCNAPI void DestroyUnusedTransports();
 
-    MCNAPI ::webrtc::JsepTransport const* GetTransportByName(::std::string const& transport_name) const;
-
     MCNAPI ::webrtc::JsepTransport* GetTransportByName(::std::string const& transport_name);
 
-    MCNAPI ::webrtc::JsepTransport const* GetTransportForMid(::std::string const& mid) const;
-
-    MCNAPI ::webrtc::JsepTransport const* GetTransportForMid(::std::string_view mid) const;
+    MCNAPI ::webrtc::JsepTransport const* GetTransportByName(::std::string const& transport_name) const;
 
     MCNAPI ::webrtc::JsepTransport* GetTransportForMid(::std::string const& mid);
 
-    MCNAPI JsepTransportCollection(
-        ::std::function<bool(::std::string const&, ::webrtc::JsepTransport*)> map_change_callback,
-        ::std::function<void()>                                               state_change_callback
-    );
+    MCNAPI ::webrtc::JsepTransport const* GetTransportForMid(::std::string const& mid) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::JsepTransport* GetTransportForMid(::std::string_view mid);
+#endif
+
+    MCNAPI ::webrtc::JsepTransport const* GetTransportForMid(::std::string_view mid) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsConsistent();
+#endif
 
     MCNAPI void MaybeDestroyJsepTransport(::webrtc::JsepTransport* transport);
 
@@ -68,14 +83,20 @@ public:
     MCNAPI bool TransportNeededForRollback(::webrtc::JsepTransport* jsep_transport) const;
 
     MCNAPI ::std::vector<::webrtc::JsepTransport*> Transports();
+    // NOLINTEND
 
-    MCNAPI ~JsepTransportCollection();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JsepTransportCollection& operator=(JsepTransportCollection const&);
+    JsepTransportCollection();
+    JsepTransportCollection(JsepTransportCollection const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<bool(::std::string const&, ::webrtc::JsepTransport*)> map_change_callback,
         ::std::function<void()>                                               state_change_callback
     );
@@ -84,7 +105,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

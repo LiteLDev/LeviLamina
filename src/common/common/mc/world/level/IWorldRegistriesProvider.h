@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/util/OwnerPtrFactory.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,6 +19,7 @@ class StructureManager;
 class StructureSpawnRegistry;
 class SurfaceBuilderRegistry;
 struct DerivedDimensionArguments;
+template <typename T0, typename T1> class OwnerPtrFactory;
 // clang-format on
 
 class IWorldRegistriesProvider {

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/world/level/block/ActorBlockBase.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -12,6 +11,7 @@ class Block;
 class BlockActor;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class ItemInstance;
 class Player;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
@@ -20,10 +20,6 @@ namespace BlockEvents { class BlockRandomTickEvent; }
 // clang-format on
 
 class FlowerPotBlock : public ::ActorBlock {
-public:
-    // prevent constructor by default
-    FlowerPotBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -46,6 +42,8 @@ public:
     virtual void onRemove(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
 
     virtual ::ItemInstance asItemInstance(::Block const&, ::BlockActor const* blockActor) const /*override*/;
+
+    virtual ~FlowerPotBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -57,13 +55,19 @@ public:
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
-    MCAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FlowerPotBlock();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -86,8 +90,6 @@ public:
     MCNAPI void $onRemove(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI ::ItemInstance $asItemInstance(::Block const&, ::BlockActor const* blockActor) const;
-
-
     // NOLINTEND
 
 public:

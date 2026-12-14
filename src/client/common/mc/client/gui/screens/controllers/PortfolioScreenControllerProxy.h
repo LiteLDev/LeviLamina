@@ -10,12 +10,38 @@ class PortfolioScreenControllerProxy : public ::ScreenControllerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 576, ::PortfolioScreenControllerProxyCallbacks const> mCallbacks;
+    ::PortfolioScreenControllerProxyCallbacks const mCallbacks;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PortfolioScreenControllerProxy() /*override*/ = default;
+    virtual ~PortfolioScreenControllerProxy() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PortfolioScreenControllerProxy(::PortfolioScreenControllerProxyCallbacks);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PortfolioScreenControllerProxy();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

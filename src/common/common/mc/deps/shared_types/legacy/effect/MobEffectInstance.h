@@ -16,12 +16,12 @@ struct MobEffectInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mEffect;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::EffectDuration>                  mDuration;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Legacy::EffectDuration>> mDurationEasy;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Legacy::EffectDuration>> mDurationNormal;
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::Legacy::EffectDuration>> mDurationHard;
-    ::ll::TypedStorage<4, 4, int>                                                    mAmplifier;
+    ::std::string                                          mEffect;
+    ::SharedTypes::Legacy::EffectDuration                  mDuration;
+    ::std::optional<::SharedTypes::Legacy::EffectDuration> mDurationEasy;
+    ::std::optional<::SharedTypes::Legacy::EffectDuration> mDurationNormal;
+    ::std::optional<::SharedTypes::Legacy::EffectDuration> mDurationHard;
+    int                                                    mAmplifier;
     // NOLINTEND
 
 public:

@@ -2,15 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/threading/Async.h"
-
 // auto generated forward declare list
 // clang-format off
 class Scheduler;
 namespace Bedrock { class SessionInfo; }
 namespace Bedrock { class WorkerPoolHandleInterface; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 namespace Bedrock {
@@ -24,9 +22,13 @@ public:
 
     // CrashFileProcessor inner types define
     enum class ProcessMode : int {
-        Synchronous  = 0,
-        Asynchronous = 1,
+        SYNCHRONOUS  = 0,
+        ASYNCHRONOUS = 1,
     };
+
+    using NotNullCrashHandlerPtr = ::gsl::not_null<::std::shared_ptr<::Bedrock::CrashFileProcessor::CrashHandler>>;
+
+    using ProcessCrashHandle = ::Bedrock::Threading::Async<bool>;
 
     class CrashHandler {
     public:
@@ -40,16 +42,41 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, 32> mUnk70a7bc;
-            ::ll::UntypedStorage<8, 32> mUnka1d85a;
-            ::ll::UntypedStorage<8, 32> mUnk5990f6;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk41f5ce;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk74df02;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkdfedeb;
+            // NOLINTEND
+
+        public:
+            // member functions
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI ~StatusUpdate();
+#endif
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
             StatusUpdate& operator=(StatusUpdate const&);
-            StatusUpdate(StatusUpdate const&);
             StatusUpdate();
+#endif
+
+#if defined(LL_PLAT_A)
+            StatusUpdate& operator=(StatusUpdate const&);
+            StatusUpdate();
+            StatusUpdate(StatusUpdate const&);
+#endif
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI void $destructor();
+#endif
+            // NOLINTEND
         };
 
     public:

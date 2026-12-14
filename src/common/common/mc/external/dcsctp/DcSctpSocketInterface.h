@@ -8,7 +8,6 @@
 #include "mc/external/dcsctp/SendStatus.h"
 #include "mc/external/dcsctp/SocketState.h"
 #include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/StrongAlias.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -21,6 +20,7 @@ namespace dcsctp { struct DcSctpOptions; }
 namespace dcsctp { struct DcSctpSocketHandoverState; }
 namespace dcsctp { struct Metrics; }
 namespace dcsctp { struct SendOptions; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {

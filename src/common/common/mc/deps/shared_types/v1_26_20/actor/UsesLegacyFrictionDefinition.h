@@ -8,13 +8,15 @@
 namespace SharedTypes::v1_26_20 {
 
 struct UsesLegacyFrictionDefinition
-: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_26_20::UsesLegacyFrictionDefinition, 127> {
+: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_26_20::UsesLegacyFrictionDefinition, (::ActorFlags)127> {
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& TITLE();
+#endif
     // NOLINTEND
 };
 

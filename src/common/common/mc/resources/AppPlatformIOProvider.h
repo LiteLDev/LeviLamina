@@ -5,13 +5,13 @@
 // auto generated inclusion list
 #include "mc/deps/core/resource/ResourceFileSystem.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/platform/Result.h"
 #include "mc/resources/IPackIOProvider.h"
 
 // auto generated forward declare list
 // clang-format off
 class I18n;
 class IFileAccess;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Core { class FileHandlePool; }
 namespace Core { class Path; }
 namespace Core { class PathView; }
@@ -33,6 +33,8 @@ public:
     virtual ::std::shared_ptr<::Core::FileHandlePool> getArchiveHandlePool() const /*override*/;
 
     virtual ::I18n& getLoc() const /*override*/;
+
+    virtual ~AppPlatformIOProvider() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -50,8 +52,6 @@ public:
     MCNAPI ::std::shared_ptr<::Core::FileHandlePool> $getArchiveHandlePool() const;
 
     MCNAPI ::I18n& $getLoc() const;
-
-
     // NOLINTEND
 
 public:

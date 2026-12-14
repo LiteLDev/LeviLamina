@@ -29,29 +29,35 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 16, ::RectangleArea> area;
-        ::ll::TypedStorage<4, 16, ::mce::Color>    color;
-        ::ll::TypedStorage<8, 32, ::std::string>   text;
+        ::RectangleArea area;
+        ::mce::Color    color;
+        ::std::string   text;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        TextItem(::RectangleArea const&, ::mce::Color const&, ::std::string const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        TextItem();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color>                                           mCurrentColor;
-    ::ll::TypedStorage<8, 80, ::FontHandle>                                           mFontHandle;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MinecraftInputRenderContext::TextItem>> mTextToDraw;
-    ::ll::TypedStorage<8, 8, ::ScreenContext&>                                        mScreenContext;
-    ::ll::TypedStorage<8, 8, ::Tessellator&>                                          mTessellator;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                                      mTexture;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::TextureGroup>>                 mTextureGroup;
+    ::mce::Color                                           mCurrentColor;
+    ::FontHandle                                           mFontHandle;
+    ::std::vector<::MinecraftInputRenderContext::TextItem> mTextToDraw;
+    ::ScreenContext&                                       mScreenContext;
+    ::Tessellator&                                         mTessellator;
+    ::mce::TexturePtr                                      mTexture;
+    ::std::shared_ptr<::mce::TextureGroup>                 mTextureGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftInputRenderContext& operator=(MinecraftInputRenderContext const&);
-    MinecraftInputRenderContext(MinecraftInputRenderContext const&);
-    MinecraftInputRenderContext();
 
 public:
     // virtual functions
@@ -92,16 +98,33 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MinecraftInputRenderContext(::MinecraftInputRenderContext&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftInputRenderContext& operator=(MinecraftInputRenderContext const&);
+    MinecraftInputRenderContext();
+    MinecraftInputRenderContext(MinecraftInputRenderContext const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::ScreenContext& screenContext, ::std::shared_ptr<::mce::TextureGroup> textureGroup, ::FontHandle fontHandle);
+    MCNAPI void* $constructor(
+        ::ScreenContext&                       screenContext,
+        ::std::shared_ptr<::mce::TextureGroup> textureGroup,
+        ::FontHandle                           fontHandle
+    );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

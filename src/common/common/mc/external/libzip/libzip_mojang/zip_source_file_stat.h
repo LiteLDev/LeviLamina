@@ -14,7 +14,10 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     zip_source_file_stat& operator=(zip_source_file_stat const&);
-    zip_source_file_stat(zip_source_file_stat const&);
     zip_source_file_stat();
+#endif
+    // NOLINTEND
 };

@@ -6,37 +6,31 @@
 #include "mc/client/gui/controls/UIMaterialType.h"
 #include "mc/client/renderer/actor/ItemRenderChunkType.h"
 #include "mc/client/renderer/texture/TextureUVCoordinateSet.h"
-#include "mc/common/WeakPtr.h"
 #include "mc/deps/core/resource/ResourceFileSystem.h"
 #include "mc/world/item/ItemStack.h"
-
-// auto generated forward declare list
-// clang-format off
-class Item;
-// clang-format on
 
 struct InventoryItemRenderItemData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                     mCustomId;
-    ::ll::TypedStorage<4, 4, int>                                     mItemId;
-    ::ll::TypedStorage<4, 4, int>                                     mAuxVal;
-    ::ll::TypedStorage<4, 4, int>                                     mCustomColor;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mPickupTime;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsShowPickup;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsFiltered;
-    ::ll::TypedStorage<4, 4, int>                                     mAnimationFrame;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsEnchanted;
-    ::ll::TypedStorage<1, 1, bool>                                    mHidingIcon;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                             mPosition;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mTextureName;
-    ::ll::TypedStorage<4, 4, ::UIMaterialType>                        mUIMaterialType;
-    ::ll::TypedStorage<4, 4, ::ResourceFileSystem>                    mTextureFileSystem;
-    ::ll::TypedStorage<8, 96, ::TextureUVCoordinateSet>               mIcon;
-    ::ll::TypedStorage<8, 8, ::WeakPtr<::Item>>                       mItem;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                           mItemInstance;
-    ::ll::TypedStorage<4, 4, ::ItemRenderChunkType>                   mItemRenderType;
+    int                                     mCustomId;
+    int                                     mItemId;
+    int                                     mAuxVal;
+    int                                     mCustomColor;
+    ::std::chrono::steady_clock::time_point mPickupTime;
+    bool                                    mIsShowPickup;
+    bool                                    mIsFiltered;
+    int                                     mAnimationFrame;
+    bool                                    mIsEnchanted;
+    bool                                    mHidingIcon;
+    ::glm::vec2                             mPosition;
+    ::std::string                           mTextureName;
+    ::UIMaterialType                        mUIMaterialType;
+    ::ResourceFileSystem                    mTextureFileSystem;
+    ::TextureUVCoordinateSet                mIcon;
+    ::ll::UntypedStorage<8, 8>              mItem;
+    ::ItemStack                             mItemInstance;
+    ::ItemRenderChunkType                   mItemRenderType;
     // NOLINTEND
 
 public:
@@ -48,6 +42,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };

@@ -16,7 +16,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>                         mPlayerID;
-    ::ll::TypedStorage<4, 4, ::ShowCreditsPacketPayload::CreditsState> mCreditsState;
+    ::ActorRuntimeID                         mPlayerID;
+    ::ShowCreditsPacketPayload::CreditsState mCreditsState;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ShowCreditsPacketPayload() = default;
+
+    ShowCreditsPacketPayload(::ActorRuntimeID, ::ShowCreditsPacketPayload::CreditsState);
     // NOLINTEND
 };

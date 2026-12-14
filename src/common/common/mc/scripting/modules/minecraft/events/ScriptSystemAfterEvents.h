@@ -9,15 +9,22 @@
 #include "mc/scripting/modules/minecraft/events/IScriptScriptDeferredEventListener.h"
 #include "mc/scripting/modules/minecraft/events/ScriptTickSignal.h"
 #include "mc/scripting/modules/minecraft/events/metadata/ScriptAfterEventList.h"
+#include "mc/world/events/ScriptDeferredEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
 class ScriptDeferredFlushTracker;
 class ServerLevel;
+#if defined(LL_PLAT_A)
+namespace Json { class Value; }
+#endif
 namespace ScriptModuleMinecraft { class ScriptGlobalEventListeners; }
 namespace ScriptModuleMinecraft { class ScriptSystemLevelEventListener; }
 namespace ScriptModuleMinecraft { struct ScriptAfterEventMetadata; }
 namespace Scripting { class ModuleBindingBuilder; }
+#if defined(LL_PLAT_A)
+namespace Scripting { struct ModuleDescriptor; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -39,14 +46,37 @@ public:
         // virtual functions
         // NOLINTBEGIN
         virtual void onFlushSystemAfterEvents(::ScriptDeferredFlushTracker& deferredTracker) /*override*/;
+
+        virtual ~ScriptSystemAfterEventsDeferredEventListener() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ScriptSystemAfterEventsDeferredEventListener(
+            ::Scripting::WeakLifetimeScope const&,
+            ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents>
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ScriptSystemAfterEventsDeferredEventListener();
         // NOLINTEND
 
     public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI void $onFlushSystemAfterEvents(::ScriptDeferredFlushTracker& deferredTracker);
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -54,41 +84,42 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> name;
-        ::ll::TypedStorage<8, 8, uint64>         count;
+        ::std::string name;
+        uint64        count;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope>                                                   mScope;
-    ::ll::TypedStorage<8, 16, ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents>> mHandle;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::ServerLevel*>>                                                   mLevel;
-    ::ll::TypedStorage<8, 8, ::ScriptModuleMinecraft::ScriptGlobalEventListeners*> mGlobalEventListener;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptModuleMinecraft::ScriptSystemLevelEventListener>>
-                                                                             mSystemLevelEventListener;
-    ::ll::TypedStorage<8, 56, ::ScriptModuleMinecraft::ScriptTickSignal>     mScriptTickSignal;
-    ::ll::TypedStorage<8, 24, ::ScriptModuleMinecraft::ScriptAfterEventList> mEvents;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<
-            ::ScriptModuleMinecraft::ScriptSystemAfterEvents::ScriptSystemAfterEventsDeferredEventListener>>
+    ::Scripting::WeakLifetimeScope                                             mScope;
+    ::ll::UntypedStorage<8, 16>                                                mHandle;
+    ::gsl::not_null<::ServerLevel*>                                            mLevel;
+    ::ScriptModuleMinecraft::ScriptGlobalEventListeners*                       mGlobalEventListener;
+    ::std::unique_ptr<::ScriptModuleMinecraft::ScriptSystemLevelEventListener> mSystemLevelEventListener;
+    ::ScriptModuleMinecraft::ScriptTickSignal                                  mScriptTickSignal;
+    ::ScriptModuleMinecraft::ScriptAfterEventList                              mEvents;
+    ::std::unique_ptr<::ScriptModuleMinecraft::ScriptSystemAfterEvents::ScriptSystemAfterEventsDeferredEventListener>
         mScriptDeferredEventListener;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptSystemAfterEvents& operator=(ScriptSystemAfterEvents const&);
-    ScriptSystemAfterEvents(ScriptSystemAfterEvents const&);
-    ScriptSystemAfterEvents();
-
-public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptSystemAfterEvents(::Scripting::WeakLifetimeScope const& scope, ::gsl::not_null<::ServerLevel*> level);
+#endif
+
+    MCNAPI ~ScriptSystemAfterEvents();
+
     MCNAPI ::std::vector<::ScriptModuleMinecraft::ScriptSystemAfterEvents::SignalNameSubscriberCount>
     getFineGrainedSignalSubscriberStats() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptTickSignal& getScriptTickSignal();
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptAfterEventList const& getSignalList() const;
+#endif
 
     MCNAPI ::ScriptModuleMinecraft::ScriptSystemAfterEvents&
     operator=(::ScriptModuleMinecraft::ScriptSystemAfterEvents&&);
@@ -97,8 +128,24 @@ public:
         ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents> handle,
         ::ScriptModuleMinecraft::ScriptGlobalEventListeners&                             listeners
     );
+    // NOLINTEND
 
-    MCNAPI ~ScriptSystemAfterEvents();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSystemAfterEvents(::ScriptModuleMinecraft::ScriptSystemAfterEvents&&) = default;
+
+#if !defined(LL_PLAT_A)
+    ScriptSystemAfterEvents(::Scripting::WeakLifetimeScope const& scope, ::gsl::not_null<::ServerLevel*> level);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSystemAfterEvents& operator=(ScriptSystemAfterEvents const&);
+    ScriptSystemAfterEvents();
+    ScriptSystemAfterEvents(ScriptSystemAfterEvents const&);
     // NOLINTEND
 
 public:
@@ -106,13 +153,28 @@ public:
     // NOLINTBEGIN
     MCNAPI static void bind(::Scripting::ModuleBindingBuilder& moduleBuilder);
 
+#if defined(LL_PLAT_A)
+    MCNAPI static void generateOrderDocumentationForVersion(
+        ::Scripting::ModuleDescriptor const& moduleToDocumentFor,
+        ::Json::Value&                       eventOrderArray
+    );
+#endif
+
     MCNAPI static ::ScriptModuleMinecraft::ScriptAfterEventMetadata const& getMetadata();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Scripting::WeakLifetimeScope const& scope, ::gsl::not_null<::ServerLevel*> level);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

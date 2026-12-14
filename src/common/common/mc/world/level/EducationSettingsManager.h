@@ -9,6 +9,14 @@ class EducationSettingsManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 328, ::std::optional<::EducationLevelSettings>> mEducationLevelSettings;
+    ::std::optional<::EducationLevelSettings> mEducationLevelSettings;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void setEducationLevelSettings(::EducationLevelSettings settings);
+#endif
     // NOLINTEND
 };

@@ -8,11 +8,11 @@ class AttributeInstanceConstRef;
 class BaseAttributeMap;
 // clang-format on
 
-class AttributeInstanceHandle {
+class AttributeInstanceHandle : public ::ll::IndirectReturn<AttributeInstanceHandle> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mAttributeID;
+    uint mAttributeID;
     // NOLINTEND
 
 public:

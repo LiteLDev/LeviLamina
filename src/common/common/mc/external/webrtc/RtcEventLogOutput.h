@@ -8,6 +8,7 @@ class RtcEventLogOutput {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~RtcEventLogOutput() = default;
 
     virtual bool IsActive() const = 0;
@@ -15,6 +16,7 @@ public:
     virtual bool Write(::std::string_view) = 0;
 
     virtual void Flush();
+#endif
     // NOLINTEND
 };
 

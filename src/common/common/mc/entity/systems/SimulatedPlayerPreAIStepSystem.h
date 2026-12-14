@@ -2,16 +2,17 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/Include.h"
-
 // auto generated forward declare list
 // clang-format off
 class ActorOwnerComponent;
 class StrictEntityContext;
 struct InterpolateMovementNeededComponent;
 struct SimulatedPlayerFlagComponent;
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
+template <typename T0, typename... T1> class ViewT;
+template <typename... T0> struct Include;
 // clang-format on
 
 class SimulatedPlayerPreAIStepSystem {
@@ -27,5 +28,9 @@ public:
     // NOLINTBEGIN
     MCNAPI static void
     _doSimulatedPlayerPreAIStepSystem(::StrictEntityContext const&, ::ActorOwnerComponent& actorOwnerComponent);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createSystem();
+#endif
     // NOLINTEND
 };

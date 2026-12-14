@@ -9,10 +9,10 @@ struct DynamicRenderOffsetComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mCurrentOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3> mNormalizedOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3> mPreviousOffset;
-    ::ll::TypedStorage<4, 4, float>   mInterpolationSpeed;
-    ::ll::TypedStorage<4, 12, ::Vec3> mCurrentPosDelta;
+    ::Vec3 mCurrentOffset;
+    ::Vec3 mNormalizedOffset;
+    ::Vec3 mPreviousOffset;
+    float  mInterpolationSpeed;
+    ::Vec3 mCurrentPosDelta;
     // NOLINTEND
 };

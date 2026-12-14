@@ -20,14 +20,8 @@ class DeathScreen : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ui::ScreenTechStackSelector const&> mScreenTechStackSelector;
+    ::ui::ScreenTechStackSelector const& mScreenTechStackSelector;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DeathScreen& operator=(DeathScreen const&);
-    DeathScreen(DeathScreen const&);
-    DeathScreen();
 
 public:
     // virtual functions
@@ -39,6 +33,32 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const /*override*/;
+
+    virtual ~DeathScreen() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit DeathScreen(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit DeathScreen(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeathScreen& operator=(DeathScreen const&);
+    DeathScreen();
+    DeathScreen(DeathScreen const&);
     // NOLINTEND
 
 public:
@@ -52,7 +72,25 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[13]> BASE_SCREEN_ID();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[16]> ROUTE();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
     // NOLINTEND
 
 public:

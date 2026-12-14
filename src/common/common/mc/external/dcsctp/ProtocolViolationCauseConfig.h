@@ -2,8 +2,19 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/external/dcsctp/ParameterConfig.h"
+#endif
+
 namespace dcsctp {
 
-struct ProtocolViolationCauseConfig {};
+#if !defined(LL_PLAT_A)
+struct ProtocolViolationCauseConfig
+#else
+struct ProtocolViolationCauseConfig : public ::dcsctp::ParameterConfig
+#endif
+{
+};
 
 } // namespace dcsctp

@@ -16,22 +16,16 @@ class InBedScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player&> mSleepingPlayer;
-    ::ll::TypedStorage<4, 4, int>       mSleepingPlayerCount;
-    ::ll::TypedStorage<4, 4, int>       mRequiredSleepingPlayerCount;
-    ::ll::TypedStorage<1, 1, bool>      mIsAbleToSleep;
+    ::Player& mSleepingPlayer;
+    int       mSleepingPlayerCount;
+    int       mRequiredSleepingPlayerCount;
+    bool      mIsAbleToSleep;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InBedScreenController& operator=(InBedScreenController const&);
-    InBedScreenController(InBedScreenController const&);
-    InBedScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InBedScreenController() /*override*/ = default;
+    virtual ~InBedScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -45,9 +39,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InBedScreenController& operator=(InBedScreenController const&);
+    InBedScreenController();
+    InBedScreenController(InBedScreenController const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::Player& player);
+    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::Player& player);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -63,6 +73,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

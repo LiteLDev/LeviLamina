@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/server/commands/CommandOrigin.h"
+#if defined(LL_PLAT_A)
+#include "mc/server/commands/CurrentCmdVersion.h"
+#endif
 #include "mc/server/commands/functions/FunctionQueueOrder.h"
 
 // auto generated forward declare list
@@ -30,8 +33,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandOrigin>> mOrigin;
-        ::ll::TypedStorage<4, 4, uint>                               mRefCount;
+        ::std::unique_ptr<::CommandOrigin> mOrigin;
+        uint                               mRefCount;
         // NOLINTEND
     };
 
@@ -39,8 +42,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::IFunctionEntry*>                       mFunction;
-        ::ll::TypedStorage<8, 8, ::gsl::not_null<::CommandOrigin const*>> mOrigin;
+        ::IFunctionEntry*                       mFunction;
+        ::gsl::not_null<::CommandOrigin const*> mOrigin;
         // NOLINTEND
     };
 
@@ -48,35 +51,30 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::gsl::not_null<::FunctionEntry*>> mFunction;
-        ::ll::TypedStorage<1, 1, ::FunctionQueueOrder>              mOrder;
+        ::gsl::not_null<::FunctionEntry*> mFunction;
+        ::FunctionQueueOrder              mOrder;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::GameRule const*>                                mGameRule;
-    ::ll::TypedStorage<1, 1, bool>                                             mIsProcessingStack;
-    ::ll::TypedStorage<8, 8, uint64>                                           mInsertPoint;
-    ::ll::TypedStorage<4, 4, int>                                              mExecutionCount;
-    ::ll::TypedStorage<8, 24, ::std::vector<::FunctionManager::QueuedCommand>> mCommandList;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::CommandOrigin const*, ::FunctionManager::OriginMapping>>
-                                                                      mOriginMap;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ICommandDispatcher>> mCommandDispatcher;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandOrigin>>      mTickOrigin;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::FunctionEntry>>> mFunctions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::FunctionManager::TickFunction>>                          mTickFunctions;
+    ::GameRule const*                                                              mGameRule;
+    bool                                                                           mIsProcessingStack;
+    uint64                                                                         mInsertPoint;
+    int                                                                            mExecutionCount;
+    ::std::vector<::FunctionManager::QueuedCommand>                                mCommandList;
+    ::std::unordered_map<::CommandOrigin const*, ::FunctionManager::OriginMapping> mOriginMap;
+    ::std::unique_ptr<::ICommandDispatcher>                                        mCommandDispatcher;
+    ::std::unique_ptr<::CommandOrigin>                                             mTickOrigin;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::FunctionEntry>>        mFunctions;
+    ::std::vector<::FunctionManager::TickFunction>                                 mTickFunctions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FunctionManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FunctionManager() = default;
+    virtual ~FunctionManager();
     // NOLINTEND
 
 public:
@@ -93,21 +91,51 @@ public:
     MCNAPI int
     _processCommandStack(::FunctionEntry& toExecute, ::CommandOrigin const& origin, ::FunctionQueueOrder order);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _removeOriginReference(::CommandOrigin const& origin, uint amount);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI int execute(::FunctionEntry& toExecute, ::CommandOrigin const& origin, ::FunctionQueueOrder order);
+#endif
 
     MCNAPI ::FunctionEntry* getFunction(::std::string const& functionName);
 
     MCNAPI void load(::ResourcePackManager& serverPackManager, ::CommandRegistry& registry);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tick();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FunctionManager();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::FunctionQueueOrder getQueueOrderForCommandVersion(::CurrentCmdVersion version);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::ICommandDispatcher> commandDispatcher,
         ::std::unique_ptr<::CommandOrigin>      tickOrigin,
         ::GameRule const*                       gameRule
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

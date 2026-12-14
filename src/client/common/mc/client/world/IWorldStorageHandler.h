@@ -5,15 +5,15 @@
 // auto generated inclusion list
 #include "mc/client/world/ClearPlayerDataType.h"
 #include "mc/client/world/ExportWorldFlags.h"
-#include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/threading/Async.h"
 
 // auto generated forward declare list
 // clang-format off
 class LevelData;
 class LevelSettings;
-struct LevelSummary;
+namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace World { struct WorldID; }
+struct LevelSummary;
 // clang-format on
 
 namespace World {
@@ -26,19 +26,6 @@ public:
     // clang-format on
 
     // IWorldStorageHandler inner types define
-    enum class ReadWorldError : uchar {
-        IncorrectWorldId = 0,
-        UnexpectedError  = 1,
-    };
-
-    enum class WriteWorldError : uchar {
-        IncorrectWorldId                        = 0,
-        UnableToCreateWorldDirectoryPath        = 1,
-        UnableToCreateResourcePackDirectoryPath = 2,
-        UnableToCreateBehaviorDirectoryPath     = 3,
-        InsufficientDiskSpace                   = 4,
-    };
-
     enum class DuplicateWorldResult : uchar {
         Ok                    = 0,
         IncorrectWorldId      = 1,
@@ -61,10 +48,6 @@ public:
         NotEnoughSpace   = 10,
     };
 
-    enum class StartClearPlayerDataError : int {
-        FailedToOpenDatabase = 0,
-    };
-
     enum class ExportWorldStatus : uchar {
         Idle                     = 0,
         Setup                    = 1,
@@ -72,28 +55,48 @@ public:
         Exporting                = 3,
     };
 
-    struct CachedWorldData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::LevelData&>    cachedLevelData;
-        ::ll::TypedStorage<8, 8, ::LevelSummary&> cachedLevelSummary;
-        // NOLINTEND
+    enum class ReadWorldError : uchar {
+        IncorrectWorldId = 0,
+        UnexpectedError  = 1,
+    };
 
-    public:
-        // prevent constructor by default
-        CachedWorldData& operator=(CachedWorldData const&);
-        CachedWorldData(CachedWorldData const&);
-        CachedWorldData();
+    enum class StartClearPlayerDataError : int {
+        FailedToOpenDatabase = 0,
+    };
+
+    enum class WriteWorldError : uchar {
+        IncorrectWorldId                        = 0,
+        UnableToCreateWorldDirectoryPath        = 1,
+        UnableToCreateResourcePackDirectoryPath = 2,
+        UnableToCreateBehaviorDirectoryPath     = 3,
+        InsufficientDiskSpace                   = 4,
     };
 
     using ReadWorldResult =
         ::std::variant<::World::IWorldStorageHandler::ReadWorldError, ::World::IWorldStorageHandler::CachedWorldData>;
 
+    struct CachedWorldData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::LevelData&    cachedLevelData;
+        ::LevelSummary& cachedLevelSummary;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        CachedWorldData& operator=(CachedWorldData const&);
+        CachedWorldData();
+#endif
+        // NOLINTEND
+    };
+
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IWorldStorageHandler() = default;
+    virtual ~IWorldStorageHandler();
 
     virtual ::std::
         variant<::World::IWorldStorageHandler::ReadWorldError, ::World::IWorldStorageHandler::CachedWorldData>
@@ -143,6 +146,20 @@ public:
         ::World::ClearPlayerDataType                                               type,
         ::std::optional<::World::IWorldStorageHandler::StartClearPlayerDataError>& error
     ) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

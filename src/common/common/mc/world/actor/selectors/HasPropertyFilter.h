@@ -16,9 +16,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mPropertyName;
-    ::ll::TypedStorage<1, 1, bool>            mInverted;
-    ::ll::TypedStorage<8, 48, ::std::optional<::std::variant<::CommandRationalRange, bool, ::std::string>>> mValue;
+    ::HashedString                                                               mPropertyName;
+    bool                                                                         mInverted;
+    ::std::optional<::std::variant<::CommandRationalRange, bool, ::std::string>> mValue;
     // NOLINTEND
 
 public:
@@ -30,6 +30,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

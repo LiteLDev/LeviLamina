@@ -5,17 +5,22 @@
 // auto generated inclusion list
 #include "mc/gameplayhandlers/CoordinatorResult.h"
 #include "mc/gameplayhandlers/EventHandlerDispatcher.h"
-#include "mc/gameplayhandlers/GameplayHandlerResult.h"
 #include "mc/gameplayhandlers/HandlerResult.h"
-#include "mc/gameplayhandlers/LevelGameplayHandler.h"
 #include "mc/scripting/event_handlers/ScriptEventHandler.h"
+#include "mc/scripting/event_handlers/ScriptSubHandler.h"
 
 // auto generated forward declare list
 // clang-format off
+class LevelGameplayHandler;
+namespace ScriptModuleMinecraft { class IScriptWorldBeforeEvents; }
+#if defined(LL_PLAT_A)
+namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
+#endif
 struct LevelWeatherChangedEvent;
 struct ScriptingWorldInitializeEvent;
 struct WorldClockRestartEvent;
-namespace ScriptModuleMinecraft { class IScriptWorldBeforeEvents; }
+template <typename T0> struct GameplayHandlerResult;
 // clang-format on
 
 class ScriptLevelGameplayHandler : public ::EventHandlerDispatcher<::LevelGameplayHandler>,
@@ -28,6 +33,34 @@ public:
     virtual ::HandlerResult handleEvent(::ScriptingWorldInitializeEvent const& event) /*override*/;
 
     virtual ::GameplayHandlerResult<::CoordinatorResult> handleEvent(::WorldClockRestartEvent& event) /*override*/;
+
+    virtual ~ScriptLevelGameplayHandler() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool _handleWeatherChangedEvent(
+        ::LevelWeatherChangedEvent&                                                       weatherChangedEvent,
+        ::Scripting::WeakLifetimeScope const&                                             scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldBeforeEvents> scriptLevelEventsHandle
+    ) const;
+
+    MCNAPI bool _handleWorldClockRestartEvent(
+        ::WorldClockRestartEvent&                                                         clockRestartEvent,
+        ::Scripting::WeakLifetimeScope const&                                             scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldBeforeEvents> scriptLevelEventsHandle
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -38,7 +71,13 @@ public:
     MCNAPI ::HandlerResult $handleEvent(::ScriptingWorldInitializeEvent const& event);
 
     MCNAPI ::GameplayHandlerResult<::CoordinatorResult> $handleEvent(::WorldClockRestartEvent& event);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

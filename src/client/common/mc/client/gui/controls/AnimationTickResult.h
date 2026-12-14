@@ -6,5 +6,5 @@ enum class AnimationTickResult : int {
     Running           = 0,
     NewAnimationAdded = 1,
     FinishedRunning   = 2,
-    FinishedRefresh   = 3,
+    Finished_Refresh  = 3,
 };

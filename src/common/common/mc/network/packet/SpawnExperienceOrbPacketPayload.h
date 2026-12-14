@@ -9,7 +9,15 @@ struct SpawnExperienceOrbPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPos;
-    ::ll::TypedStorage<4, 4, int>     mXPValue;
+    ::Vec3 mPos;
+    int    mXPValue;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SpawnExperienceOrbPacketPayload() = default;
+
+    SpawnExperienceOrbPacketPayload(::Vec3 const&, int);
     // NOLINTEND
 };

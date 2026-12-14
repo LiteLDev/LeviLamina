@@ -2,23 +2,51 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/core/utility/NonOwnerPointer.h"
+
 // auto generated forward declare list
 // clang-format off
 class IProfileEntryPromptData;
+class MinecraftScreenController;
 // clang-format on
 
 class ProfileEntryPromptManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                                         mIndex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::IProfileEntryPromptData>>> mData;
-    ::ll::TypedStorage<1, 1, bool>                                                         mModalOpen;
+    uint                                                        mIndex;
+    ::std::vector<::std::unique_ptr<::IProfileEntryPromptData>> mData;
+    bool                                                        mModalOpen;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void add(::std::unique_ptr<::IProfileEntryPromptData> data);
+#endif
+
     MCNAPI void closeCurrentModal(bool openNextModal);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ProfileEntryPromptManager();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ProfileEntryPromptManager() = default;
+
+    explicit ProfileEntryPromptManager(::Bedrock::NotNullNonOwnerPtr<::MinecraftScreenController>);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

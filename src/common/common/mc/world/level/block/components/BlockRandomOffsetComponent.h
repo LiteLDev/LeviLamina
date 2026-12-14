@@ -15,17 +15,64 @@ class BlockRandomOffsetComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mRangeX;
-    ::ll::TypedStorage<4, 4, uint>                      mStepsX;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mRangeY;
-    ::ll::TypedStorage<4, 4, uint>                      mStepsY;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mRangeZ;
-    ::ll::TypedStorage<4, 4, uint>                      mStepsZ;
+    ::SharedTypes::FloatRange mRangeX;
+    uint                      mStepsX;
+    ::SharedTypes::FloatRange mRangeY;
+    uint                      mStepsY;
+    ::SharedTypes::FloatRange mRangeZ;
+    uint                      mStepsZ;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockRandomOffsetComponent(
+        ::SharedTypes::FloatRange rangeX,
+        uint                      stepsX,
+        ::SharedTypes::FloatRange rangeY,
+        uint                      stepsY,
+        ::SharedTypes::FloatRange rangeZ,
+        uint                      stepsZ
+    );
+#endif
+
     MCNAPI ::Vec3 getRandomOffset(::BlockPos const& blockPos) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockRandomOffsetComponent(
+        ::SharedTypes::FloatRange rangeX,
+        uint                      stepsX,
+        ::SharedTypes::FloatRange rangeY,
+        uint                      stepsY,
+        ::SharedTypes::FloatRange rangeZ,
+        uint                      stepsZ
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockRandomOffsetComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::SharedTypes::FloatRange rangeX,
+        uint                      stepsX,
+        ::SharedTypes::FloatRange rangeY,
+        uint                      stepsY,
+        ::SharedTypes::FloatRange rangeZ,
+        uint                      stepsZ
+    );
+#endif
     // NOLINTEND
 };

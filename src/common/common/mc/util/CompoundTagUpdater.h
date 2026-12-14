@@ -20,9 +20,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::function<bool(::CompoundTagEditHelper&)>>> mFilters;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::function<void(::CompoundTagEditHelper&)>>> mUpdates;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::CompoundTagUpdater::Node>>>   mChildren;
+        ::std::vector<::std::function<bool(::CompoundTagEditHelper&)>> mFilters;
+        ::std::vector<::std::function<void(::CompoundTagEditHelper&)>> mUpdates;
+        ::std::vector<::std::unique_ptr<::CompoundTagUpdater::Node>>   mChildren;
         // NOLINTEND
 
     public:
@@ -34,20 +34,42 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                        mVersion;
-    ::ll::TypedStorage<8, 72, ::CompoundTagUpdater::Node> mHead;
+    uint                       mVersion;
+    ::CompoundTagUpdater::Node mHead;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool _update(::CompoundTagUpdater::Node const& node, ::CompoundTag& tag) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit CompoundTagUpdater(uint);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CompoundTagUpdater();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _update(::CompoundTagUpdater::Node const& node, ::CompoundTag& tag);
+#endif
     // NOLINTEND
 };

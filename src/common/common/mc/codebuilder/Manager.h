@@ -19,20 +19,14 @@ class Manager : public ::CodeBuilder::IManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk5e1ae7;
-    ::ll::UntypedStorage<8, 8> mUnk67ed09;
+    ::ll::UntypedStorage<8, 8> mUnk184a82;
+    ::ll::UntypedStorage<8, 8> mUnk1bbb43;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Manager& operator=(Manager const&);
-    Manager(Manager const&);
-    Manager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Manager() /*override*/ = default;
+    virtual ~Manager() /*override*/;
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::Automation::AutomationClient> getAutomationClient() const /*override*/;
 
@@ -46,9 +40,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Manager& operator=(Manager const&);
+    Manager();
+    Manager(Manager const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IMinecraftApp& minecraftApp);
+    MCNAPI void* $constructor(::IMinecraftApp& minecraftApp);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -57,8 +65,6 @@ public:
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::Automation::AutomationClient> $getAutomationClient() const;
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::CodeBuilder::IMessenger> $getEventing() const;
-
-
     // NOLINTEND
 
 public:

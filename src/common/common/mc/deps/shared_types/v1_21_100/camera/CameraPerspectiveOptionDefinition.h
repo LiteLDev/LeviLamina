@@ -11,13 +11,15 @@ struct CameraPerspectiveOptionDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_21_100::PlayerViewMode> mActivateForViewMode;
+    ::SharedTypes::v1_21_100::PlayerViewMode mActivateForViewMode;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

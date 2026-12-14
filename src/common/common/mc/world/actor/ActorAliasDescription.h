@@ -8,26 +8,30 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 namespace Json { class Value; }
+#endif
 // clang-format on
 
 struct ActorAliasDescription : public ::DefintionDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::AliasInfoDescription>> mAliases;
+    ::std::vector<::AliasInfoDescription> mAliases;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual char const* getJsonName() const /*override*/;
+
+    virtual ~ActorAliasDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ::AliasInfoDescription const* getAliasInfo(::std::string const& name) const;
 
     MCNAPI void parse(::Json::Value& root, bool isVanilla);
@@ -37,8 +41,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -46,8 +50,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $getJsonName() const;
-
-
     // NOLINTEND
 
 public:

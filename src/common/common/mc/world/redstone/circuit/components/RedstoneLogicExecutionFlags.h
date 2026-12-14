@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class RedstoneLogicExecutionFlags : uchar {
-    // bitfield representation
     None               = 0,
     CacheValues        = 1 << 0,
     CheckLock          = 1 << 1,

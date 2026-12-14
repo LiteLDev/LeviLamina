@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class MolangCompileResult : int {
-    FailedError                              = 0,
-    FailedNeedsArraysToBeResolved            = 1,
-    FailedNeedsResourceVariablesToBeResolved = 2,
-    Success                                  = 3,
+    Failed_Error                              = 0,
+    Failed_NeedsArraysToBeResolved            = 1,
+    Failed_NeedsResourceVariablesToBeResolved = 2,
+    Success                                   = 3,
 };

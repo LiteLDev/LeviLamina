@@ -19,30 +19,26 @@ struct ScatterParamsData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode>                       mIterations;
-    ::ll::TypedStorage<8, 72, ::std::optional<::SharedTypes::v1_21_10::ScatterChanceData>> mScatterChance;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_21_10::CoordinateEvaluationOrder>           mCoordinateEvalOrder;
-    ::ll::TypedStorage<8, 176, ::SharedTypes::v1_21_10::CoordinateRangeData>               mX;
-    ::ll::TypedStorage<8, 176, ::SharedTypes::v1_21_10::CoordinateRangeData>               mY;
-    ::ll::TypedStorage<8, 176, ::SharedTypes::v1_21_10::CoordinateRangeData>               mZ;
+    ::SharedTypes::Legacy::ExpressionNode                       mIterations;
+    ::std::optional<::SharedTypes::v1_21_10::ScatterChanceData> mScatterChance;
+    ::SharedTypes::v1_21_10::CoordinateEvaluationOrder          mCoordinateEvalOrder;
+    ::SharedTypes::v1_21_10::CoordinateRangeData                mX;
+    ::SharedTypes::v1_21_10::CoordinateRangeData                mY;
+    ::SharedTypes::v1_21_10::CoordinateRangeData                mZ;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScatterParamsData();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScatterParamsData(::SharedTypes::v1_21_10::ScatterParamsData&&);
-
     MCNAPI ScatterParamsData(::SharedTypes::v1_21_10::ScatterParamsData const&);
 
-    MCNAPI ::SharedTypes::v1_21_10::ScatterParamsData& operator=(::SharedTypes::v1_21_10::ScatterParamsData&&);
+    MCNAPI ScatterParamsData(::SharedTypes::v1_21_10::ScatterParamsData&&);
+
+    MCNAPI ~ScatterParamsData();
 
     MCNAPI ::SharedTypes::v1_21_10::ScatterParamsData& operator=(::SharedTypes::v1_21_10::ScatterParamsData const&);
 
-    MCNAPI ~ScatterParamsData();
+    MCNAPI ::SharedTypes::v1_21_10::ScatterParamsData& operator=(::SharedTypes::v1_21_10::ScatterParamsData&&);
     // NOLINTEND
 
 public:
@@ -54,15 +50,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_10::ScatterParamsData&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_10::ScatterParamsData const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_21_10::ScatterParamsData const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_10::ScatterParamsData&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

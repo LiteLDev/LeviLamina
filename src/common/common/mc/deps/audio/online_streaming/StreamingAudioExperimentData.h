@@ -9,22 +9,22 @@ struct StreamingMusicEntry;
 
 class StreamingAudioExperimentData {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnkcdda26;
-    ::ll::UntypedStorage<8, 64> mUnk243257;
-    // NOLINTEND
+    // StreamingAudioExperimentData inner types define
+    using AllowedEventNames = ::std::unordered_set<::std::string>;
+
+    using StreamingMusicTable = ::std::unordered_map<::std::string, ::StreamingMusicEntry>;
 
 public:
-    // prevent constructor by default
-    StreamingAudioExperimentData& operator=(StreamingAudioExperimentData const&);
-    StreamingAudioExperimentData(StreamingAudioExperimentData const&);
-    StreamingAudioExperimentData();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk469b38;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkfa2705;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI StreamingAudioExperimentData(
         ::std::unordered_map<::std::string, ::StreamingMusicEntry> streamingMusicTable,
         ::std::unordered_set<::std::string>                        allowedEventNames
@@ -39,9 +39,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StreamingAudioExperimentData() = default;
+
+#if defined(LL_PLAT_S)
+    StreamingAudioExperimentData(
+        ::std::unordered_map<::std::string, ::StreamingMusicEntry> streamingMusicTable,
+        ::std::unordered_set<::std::string>                        allowedEventNames
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    StreamingAudioExperimentData& operator=(StreamingAudioExperimentData const&);
+#endif
+
+#if !defined(LL_PLAT_S)
+    StreamingAudioExperimentData& operator=(StreamingAudioExperimentData const&);
+    StreamingAudioExperimentData(StreamingAudioExperimentData const&);
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static ::StreamingAudioExperimentData const& getMainMenuMusicData();
 #endif
     // NOLINTEND
@@ -49,8 +75,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::std::unordered_map<::std::string, ::StreamingMusicEntry> streamingMusicTable,
         ::std::unordered_set<::std::string>                        allowedEventNames
     );
@@ -60,8 +86,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/shared_types/util/Identifier.h"
 #include "mc/deps/shared_types/v1_21_60/item/ItemMenuCategory.h"
 
 // auto generated forward declare list
@@ -17,21 +16,27 @@ struct ItemDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Identifier<10>>             mIdentifier;
-    ::ll::TypedStorage<8, 56, ::SharedTypes::v1_21_60::ItemMenuCategory> mCategory;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mIdentifier;
+    ::SharedTypes::v1_21_60::ItemMenuCategory      mCategory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemDescription(ItemDescription const&);
-    ItemDescription();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::SharedTypes::v1_21_60::ItemDescription& operator=(::SharedTypes::v1_21_60::ItemDescription const&);
-
     MCNAPI ~ItemDescription();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_60::ItemDescription& operator=(::SharedTypes::v1_21_60::ItemDescription const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ItemDescription();
+    ItemDescription(ItemDescription const&);
+#endif
     // NOLINTEND
 
 public:
@@ -43,7 +48,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

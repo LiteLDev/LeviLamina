@@ -9,11 +9,62 @@ struct TextMeasureData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float const>               fontSize;
-    ::ll::TypedStorage<4, 4, float const>               linePadding;
-    ::ll::TypedStorage<1, 1, bool const>                renderShadow;
-    ::ll::TypedStorage<1, 1, bool const>                showColorSymbol;
-    ::ll::TypedStorage<1, 1, bool const>                hideHyphen;
-    ::ll::TypedStorage<4, 4, ::ui::TextAlignment const> alignment;
+    float const               fontSize;
+    float const               linePadding;
+    bool const                renderShadow;
+    bool const                showColorSymbol;
+    bool const                hideHyphen;
+    ::ui::TextAlignment const alignment;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI TextMeasureData(
+        float               _fontSize,
+        float               _linePadding,
+        bool                _renderShadow,
+        bool                _showColorSymbol,
+        bool                _hideHyphen,
+        ::ui::TextAlignment _alignment
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TextMeasureData(
+        float               _fontSize,
+        float               _linePadding,
+        bool                _renderShadow,
+        bool                _showColorSymbol,
+        bool                _hideHyphen,
+        ::ui::TextAlignment _alignment
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextMeasureData();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        float               _fontSize,
+        float               _linePadding,
+        bool                _renderShadow,
+        bool                _showColorSymbol,
+        bool                _hideHyphen,
+        ::ui::TextAlignment _alignment
+    );
+#endif
     // NOLINTEND
 };

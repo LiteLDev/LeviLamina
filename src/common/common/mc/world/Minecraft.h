@@ -11,17 +11,22 @@
 #include "mc/deps/game_refs/StackRefResult.h"
 #include "mc/network/ClientOrServerNetworkSystemRef.h"
 #include "mc/network/connection/DisconnectFailReason.h"
-#include "mc/platform/brstd/move_only_function.h"
-#include "mc/world/MinecraftArguments.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/GameType.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class ClientNetworkSystem;
+#endif
 class DefaultCommandsContextProvider;
 class EntityContext;
 class EntityRegistry;
+#if !defined(LL_PLAT_A)
 class EntitySystems;
+#endif
 class Experiments;
-class FileArchiver;
 class GameCallbacks;
 class GameModuleServer;
 class GameSession;
@@ -33,7 +38,9 @@ class Level;
 class MinecraftCommands;
 class MinecraftGameTest;
 class MinecraftServiceKeyManager;
+#if !defined(LL_PLAT_S)
 class NetEventCallback;
+#endif
 class NetworkIdentifier;
 class PacketSender;
 class PermissionsFile;
@@ -41,18 +48,26 @@ class PrivateKeyManager;
 class ResourcePackManager;
 class Scheduler;
 class ScriptPackSettingsCache;
+class ServerMetrics;
 class ServerNetworkHandler;
+#if defined(LL_PLAT_A)
+class ServerNetworkSystem;
+#endif
 class StructureManager;
 class TextFilteringProcessor;
 class Timer;
+#if !defined(LL_PLAT_S)
+namespace Bedrock::PubSub { class Subscription; }
+#endif
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 struct ConnectionDefinition;
 struct MinecraftArguments;
 struct NetworkServerConfig;
 struct PackIdVersion;
 struct ServerNetworkHandlerDependencies;
-namespace Bedrock::PubSub { class Subscription; }
-namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
-class ServerMetrics;
+#if defined(LL_PLAT_A)
+template <typename T0> class optional_ref;
+#endif
 // clang-format on
 
 class Minecraft : public ::IEntityRegistryOwner {
@@ -68,68 +83,47 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::GameCallbacks&>                                      mGameCallbacks;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&>                                 mEventing;
-    ::ll::TypedStorage<8, 16, ::OwnerPtr<::ResourcePackManager>>                    mResourceLoader;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::StructureManager>>                 mStructureManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GameModuleServer>>                mGameModuleServer;
-    ::ll::TypedStorage<8, 8, ::PermissionsFile*>                                    mPermissionsFile;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PrivateKeyManager>>               mServerKeys;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MinecraftServiceKeyManager>>      mMinecraftServiceKeys;
-    ::ll::TypedStorage<8, 32, ::std::string const>                                  mSaveGamePath;
-    ::ll::TypedStorage<8, 8, ::ServerMetrics*>                                      mServerMetrics;
-    ::ll::TypedStorage<1, 1, bool const>                                            mIsDedicatedServer;
-    ::ll::TypedStorage<1, 1, bool>                                                  mCorruptionDetected;
-    ::ll::TypedStorage<1, 1, bool>                                                  mFireOnLevelCorrupt;
-    ::ll::TypedStorage<8, 8, double>                                                mFrameDuration;
-    ::ll::TypedStorage<8, 8, double>                                                mLastFrameStart;
-    ::ll::TypedStorage<8, 8, ::std::chrono::seconds>                                mMaxPlayerIdleTime;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DefaultCommandsContextProvider>>   mDefaultCommandsContextProvider;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::MinecraftCommands>>                mCommands;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::GameSession>>                      mGameSession;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::GameTestLevelListener>>            mGameTestLevelListener;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::MinecraftGameTest>>                mGameTest;
-    ::ll::TypedStorage<8, 8, ::Timer&>                                              mSimTimer;
-    ::ll::TypedStorage<8, 8, ::Timer&>                                              mRealTimer;
-    ::ll::TypedStorage<8, 16, ::ClientOrServerNetworkSystemRef>                     mNetwork;
-    ::ll::TypedStorage<8, 8, ::PacketSender&>                                       mPacketSender;
-    ::ll::TypedStorage<1, 1, ::SubClientId>                                         mClientSubId;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::Minecraft::Impl>>> mImpl;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::OwnerPtr<::EntityRegistry>>>        mEntityRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ITickingSystem>>                   mAddMovementTickForCatchup;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<
-            ::Bedrock::PubSub::Publisher<void(::Level*), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>>
-                                                                         mLevelSubscribers;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void() const>> mRequestServerShutdown;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::unique_ptr<::ServerNetworkHandler>(::MinecraftArguments::CreateServerNetworkHandlerArgs&&)>>
-        mCreateServerNetworkHandler;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<::Bedrock::NotNullNonOwnerPtr<::FileArchiver>() const>>
-        mGetFileArchiver;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::unique_ptr<::MinecraftCommands>(::MinecraftArguments::CreateMinecraftCommandsArgs&&) const>>
-        mCreateMinecraftCommands;
+    ::GameCallbacks&                                      mGameCallbacks;
+    ::IMinecraftEventing&                                 mEventing;
+    ::OwnerPtr<::ResourcePackManager>                     mResourceLoader;
+    ::std::unique_ptr<::StructureManager>                 mStructureManager;
+    ::std::shared_ptr<::GameModuleServer>                 mGameModuleServer;
+    ::PermissionsFile*                                    mPermissionsFile;
+    ::std::shared_ptr<::PrivateKeyManager>                mServerKeys;
+    ::std::shared_ptr<::MinecraftServiceKeyManager>       mMinecraftServiceKeys;
+    ::std::string const                                   mSaveGamePath;
+    ::ServerMetrics*                                      mServerMetrics;
+    bool const                                            mIsDedicatedServer;
+    bool                                                  mCorruptionDetected;
+    bool                                                  mFireOnLevelCorrupt;
+    double                                                mFrameDuration;
+    double                                                mLastFrameStart;
+    ::std::chrono::seconds                                mMaxPlayerIdleTime;
+    ::std::unique_ptr<::DefaultCommandsContextProvider>   mDefaultCommandsContextProvider;
+    ::std::unique_ptr<::MinecraftCommands>                mCommands;
+    ::std::unique_ptr<::GameSession>                      mGameSession;
+    ::std::unique_ptr<::GameTestLevelListener>            mGameTestLevelListener;
+    ::std::unique_ptr<::MinecraftGameTest>                mGameTest;
+    ::Timer&                                              mSimTimer;
+    ::Timer&                                              mRealTimer;
+    ::ClientOrServerNetworkSystemRef                      mNetwork;
+    ::PacketSender&                                       mPacketSender;
+    ::SubClientId                                         mClientSubId;
+    ::gsl::not_null<::std::unique_ptr<::Minecraft::Impl>> mImpl;
+    ::gsl::not_null<::OwnerPtr<::EntityRegistry>>         mEntityRegistry;
+    ::std::unique_ptr<::ITickingSystem>                   mAddMovementTickForCatchup;
+    ::std::unique_ptr<::Bedrock::PubSub::Publisher<void(::Level*), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
+                                                   mLevelSubscribers;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mRequestServerShutdown;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mCreateServerNetworkHandler;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mGetFileArchiver;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mCreateMinecraftCommands;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Minecraft& operator=(Minecraft const&);
-    Minecraft(Minecraft const&);
-    Minecraft();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Minecraft() /*override*/ = default;
+    virtual ~Minecraft() /*override*/;
 
     virtual void setSimTimePause(bool pause);
 
@@ -153,11 +147,52 @@ public:
 
     MCNAPI void configureGameTest(::Level& level, ::Experiments const& experiments);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void disconnectClient(::NetworkIdentifier const& id, ::Connection::DisconnectFailReason disconnectReason);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    disconnectClient(::NetworkIdentifier const& id, ::Connection::DisconnectFailReason const disconnectReason);
+
+    MCNAPI void earlyShutdownMainThread(::Level* level);
+
+    MCNAPI ::Bedrock::NonOwnerPointer<::NetEventCallback> getClientNetworkHandler();
+
+    MCNAPI ::ClientNetworkSystem& getClientNetworkSystem();
+
+    MCNAPI ::MinecraftCommands& getCommands();
+
+    MCNAPI ::IMinecraftEventing& getEventing() const;
+
+    MCNAPI ::GameModuleServer& getGameModuleServer();
+
+    MCNAPI ::optional_ref<::MinecraftGameTest> getGameTest();
+
+    MCNAPI double getLastTimestep();
+
+    MCAPI ::Level* getLevel() const;
+
+    MCNAPI ::Bedrock::NonOwnerPointer<::MinecraftServiceKeyManager> getMinecraftServiceKeyManager();
+
+    MCNAPI ::Bedrock::NonOwnerPointer<::NetEventCallback> getNetEventCallback();
+
+    MCNAPI ::ResourcePackManager& getResourceLoader();
+#endif
 
     MCAPI ::Bedrock::NonOwnerPointer<::ServerNetworkHandler> getServerNetworkHandler();
 
+#if defined(LL_PLAT_A)
+    MCAPI ::ServerNetworkSystem& getServerNetworkSystem();
+#endif
+
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::StructureManager> getStructureManager();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Timer const& getTimer();
+
+    MCNAPI bool hasCommands();
+#endif
 
     MCNAPI bool hostMultiplayer(
         ::std::string const&                                                 serverName,
@@ -174,19 +209,37 @@ public:
         ::ServerNetworkHandlerDependencies&&                                 serverNetworkOptions
     );
 
-    MCFOLD void init();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void init();
 
     MCNAPI void initAsDedicatedServer();
 
     MCNAPI void initCommands();
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI bool isDedicatedServer() const;
+
+    MCNAPI bool isLeaveGameDone() const;
+
+    MCNAPI bool isModded();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void onClientCreatedLevel(::std::pair<::std::unique_ptr<::Level>, ::OwnerPtr<::EntityContext>> levelEntity);
 
     MCNAPI ::Bedrock::PubSub::Subscription registerLevelListener(::std::function<void(::Level*)> callback) const;
 
     MCNAPI bool requestInGamePause(bool status);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void requestResourceReload();
+
+    MCNAPI void resetGameSession();
+
+    MCNAPI void setGameModeReal(::GameType gameType);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void startClientGame(::std::unique_ptr<::NetEventCallback> legacyClientNetworkHandler);
 #endif
 
@@ -194,23 +247,43 @@ public:
 
     MCNAPI void unpauseServerForDimensionTransfer();
 
-    MCAPI bool update();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool update();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updateScreens();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Minecraft& operator=(Minecraft const&);
+    Minecraft();
+    Minecraft(Minecraft const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void _tryCatchupMovementTicks(
         ::EntitySystems&                     entitySystems,
         ::EntityRegistry&                    registry,
         ::std::unique_ptr<::ITickingSystem>& addMovementTickForCatchup
     );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::MinecraftArguments&& args);
+    MCNAPI void* $constructor(::MinecraftArguments&& args);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -227,7 +300,13 @@ public:
     MCNAPI ::StackRefResult<::EntityRegistry> $getEntityRegistry();
 
     MCNAPI ::StackRefResult<::EntityRegistry const> $getEntityRegistry() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

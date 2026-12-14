@@ -20,7 +20,7 @@ public:
         Items           = 4,
         ItemCommandOnly = 5,
         Undefined       = 6,
-        Count           = 7,
+        _Count          = 7,
     };
 
     enum class CreativeItemCategoryStringError : uchar {
@@ -33,10 +33,19 @@ public:
     // NOLINTBEGIN
     MCNAPI static void bindCreativeItemCategoryType(::cereal::ReflectionCtx& ctx);
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::nonstd::expected<
         ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory,
         ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategoryStringError>
     creativeItemCategoryFromString(::std::string_view str);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::nonstd::expected<
+        ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory,
+        ::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategoryStringError>
+    creativeItemCategoryFromString(::std::string_view const str);
+#endif
 
     MCNAPI static ::std::string
     stringFromCreativeItemCategory(::SharedTypes::v1_21_110::ItemCategory::CreativeItemCategory category);

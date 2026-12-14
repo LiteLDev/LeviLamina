@@ -11,6 +11,14 @@ struct VehicleClientPositionPassengerSystem {
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createSetPositionRequestSystem();
+#endif
+
     MCNAPI static ::TickingSystemWithInfo createSetPreviousPosRotSystem();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createSetRotationLock();
+#endif
     // NOLINTEND
 };

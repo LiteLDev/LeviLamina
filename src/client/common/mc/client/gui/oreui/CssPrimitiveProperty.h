@@ -17,16 +17,9 @@ struct CssPrimitiveProperty : public ::OreUI::Styling::BaseCssProperty {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::std::variant<
-            ::std::optional<int>,
-            ::std::optional<float>,
-            ::std::optional<::std::string>,
-            ::std::optional<bool>>>
-                                                                            mValue;
-    ::ll::TypedStorage<1, 2, ::OreUI::Styling::CssPrimitivePropertyOptions> mOptions;
+    ::std::variant<::std::optional<int>, ::std::optional<float>, ::std::optional<::std::string>, ::std::optional<bool>>
+                                                  mValue;
+    ::OreUI::Styling::CssPrimitivePropertyOptions mOptions;
     // NOLINTEND
 
 public:
@@ -36,6 +29,36 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     ) /*override*/;
+
+    virtual ~CssPrimitiveProperty() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CssPrimitiveProperty(
+        ::std::string const&,
+        ::std::variant<
+            ::std::optional<int>,
+            ::std::optional<float>,
+            ::std::optional<::std::string>,
+            ::std::optional<bool>> const&,
+        ::OreUI::Styling::CssPrimitivePropertyOptions
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CssPrimitiveProperty();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -45,6 +68,14 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -22,7 +22,7 @@ class CushionItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ItemColor> mCushionColor;
+    ::ItemColor mCushionColor;
     // NOLINTEND
 
 public:
@@ -38,6 +38,38 @@ public:
     ) const /*override*/;
 
     virtual ::std::string buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const*) const /*override*/;
+
+    virtual ~CushionItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CushionItem(::std::string const& name, short id, ::ItemColor cushionColor);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CushionItem(::std::string const& name, short id, ::ItemColor cushionColor);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CushionItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, short id, ::ItemColor cushionColor);
+#endif
     // NOLINTEND
 
 public:
@@ -53,8 +85,6 @@ public:
     ) const;
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const*) const;
-
-
     // NOLINTEND
 
 public:

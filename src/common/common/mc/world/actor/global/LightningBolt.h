@@ -20,16 +20,12 @@ class LightningBolt : public ::Actor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mSeed;
-    ::ll::TypedStorage<4, 4, int>  mLife;
-    ::ll::TypedStorage<4, 4, int>  mFlashes;
-    ::ll::TypedStorage<1, 1, bool> mCanHurt;
-    ::ll::TypedStorage<1, 1, bool> mHasTriedToHurt;
+    uint mSeed;
+    int  mLife;
+    int  mFlashes;
+    bool mCanHurt;
+    bool mHasTriedToHurt;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LightningBolt();
 
 public:
     // virtual functions
@@ -47,6 +43,8 @@ public:
     virtual float getShadowRadius() const /*override*/;
 
     virtual bool shouldAlwaysRender();
+
+    virtual ~LightningBolt() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -62,9 +60,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LightningBolt();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -78,7 +82,7 @@ public:
 
     MCNAPI void $reloadHardcodedClient(::ActorInitializationMethod method);
 
-    MCAPI void $normalTick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $normalTick();
 
     MCNAPI void $addAdditionalSaveData(::CompoundTag& tag) const;
 
@@ -87,8 +91,6 @@ public:
     MCNAPI float $getShadowRadius() const;
 
     MCNAPI bool $shouldAlwaysRender();
-
-
     // NOLINTEND
 
 public:

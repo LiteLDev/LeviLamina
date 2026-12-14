@@ -13,14 +13,17 @@ public:
     ::ll::UntypedStorage<1, 1> mUnk724b8f;
     ::ll::UntypedStorage<1, 1> mUnk49b8c4;
     ::ll::UntypedStorage<1, 1> mUnkdf6346;
-    ::ll::UntypedStorage<4, 4> mUnkb86ec5;
-    ::ll::UntypedStorage<4, 4> mUnk46e5e7;
-    ::ll::UntypedStorage<4, 4> mUnke73cbc;
+    ::ll::UntypedStorage<4, 4> mUnkda1f97;
+    ::ll::UntypedStorage<4, 4> mUnkd4598a;
+    ::ll::UntypedStorage<4, 4> mUnk928a58;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     AttackableTargetOptions& operator=(AttackableTargetOptions const&);
-    AttackableTargetOptions(AttackableTargetOptions const&);
     AttackableTargetOptions();
+#endif
+    // NOLINTEND
 };

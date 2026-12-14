@@ -15,9 +15,23 @@ class MapPolicy {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~MapPolicy() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~MapPolicy();
+#endif
 
     virtual ::mce::Color get(::BlockSource& region, ::BlockPos const& pos) const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

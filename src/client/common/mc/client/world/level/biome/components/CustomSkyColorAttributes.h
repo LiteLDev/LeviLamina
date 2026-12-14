@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct CustomSkyColorAttributes {};
+// auto generated inclusion list
+#include "mc/world/level/biome/components/BiomeComponentBase.h"
+
+struct CustomSkyColorAttributes : public ::BiomeComponentBase {};

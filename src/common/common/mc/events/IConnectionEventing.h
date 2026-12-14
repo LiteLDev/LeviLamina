@@ -10,11 +10,13 @@ class Level;
 class IConnectionEventing {
 public:
     // IConnectionEventing inner types define
+#if !defined(LL_PLAT_A)
     enum class ConnectionFailureReason : int {
         Unknown                     = -1,
         MismatchedMinecraftProtocol = 1,
         MismatchedRaknetVersion     = 2,
     };
+#endif
 
     enum class PlayerJoinWorldAttemptState : int {
         Unknown                = 0,
@@ -27,11 +29,11 @@ public:
     };
 
     enum class ServerConnectionOutcome : int {
-        Success             = 0,
-        Failed              = 1,
-        FailedUserOffline   = 2,
-        FailedServerFull    = 3,
-        FailedServerOffline = 4,
+        Success              = 0,
+        Failed               = 1,
+        Failed_UserOffline   = 2,
+        Failed_ServerFull    = 3,
+        Failed_ServerOffline = 4,
     };
 
 public:

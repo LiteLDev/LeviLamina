@@ -22,19 +22,48 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, ushort> mX;
-        ::ll::TypedStorage<2, 2, ushort> mY;
-        ::ll::TypedStorage<2, 2, ushort> mZ;
+        ushort mX;
+        ushort mY;
+        ushort mZ;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Pos const>                      mMin;
-    ::ll::TypedStorage<4, 12, ::Pos const>                      mStep;
-    ::ll::TypedStorage<2, 6, ::DensityVolume::Dimensions const> mDimensions;
-    ::ll::TypedStorage<8, 16, ::gsl::span<float>>               mValues;
-    ::ll::TypedStorage<8, 8, ::DensityAllocator*>               mAllocator;
+    ::Pos const                       mMin;
+    ::Pos const                       mStep;
+    ::DensityVolume::Dimensions const mDimensions;
+    ::gsl::span<float>                mValues;
+    ::DensityAllocator*               mAllocator;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DensityVolume(::DensityVolume const&) = default;
+
+    DensityVolume(::DensityVolume&&) = default;
+
+#if !defined(LL_PLAT_A)
+    DensityVolume(::Pos, ::Pos, ::DensityVolume::Dimensions, ::gsl::span<float>);
+
+    DensityVolume(::Pos, ::Pos, ::DensityVolume::Dimensions, ::gsl::span<float>, ::DensityAllocator&);
+#endif
+
+    ~DensityVolume() = default;
+
+#if defined(LL_PLAT_A)
+    DensityVolume(::Pos, ::Pos, ::DensityVolume::Dimensions, ::gsl::span<float>);
+
+    DensityVolume(::Pos, ::Pos, ::DensityVolume::Dimensions, ::gsl::span<float>, ::DensityAllocator&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DensityVolume& operator=(DensityVolume const&);
+    DensityVolume();
     // NOLINTEND
 };

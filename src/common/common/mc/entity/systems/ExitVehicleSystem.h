@@ -9,6 +9,7 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace ExitVehicleSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::TickingSystemWithInfo createSystem(::BaseGameVersion const& version, bool isClient);

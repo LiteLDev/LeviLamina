@@ -9,6 +9,6 @@ struct SoundEventPlayerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::StrictEntityContext> mSoundPlayer;
+    ::StrictEntityContext mSoundPlayer;
     // NOLINTEND
 };

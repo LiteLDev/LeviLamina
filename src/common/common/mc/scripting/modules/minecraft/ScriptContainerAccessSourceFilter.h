@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { struct ScriptActorData; }
+#endif
 namespace Scripting { struct InterfaceBinding; }
 // clang-format on
 
@@ -17,13 +19,15 @@ struct ScriptContainerAccessSourceFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 432, ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter>> mActorFilter;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter> mActorFilter;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI bool operator()(::std::optional<::ScriptModuleMinecraft::ScriptActorData> const& actorData) const;
+#endif
     // NOLINTEND
 
 public:

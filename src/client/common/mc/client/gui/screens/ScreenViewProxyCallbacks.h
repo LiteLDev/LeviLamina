@@ -13,12 +13,27 @@ struct ScreenViewProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::VisualTreeProxy*()>>   mGetVisualTree;
-    ::ll::TypedStorage<8, 64, ::std::function<::FocusManagerProxy*()>> mGetFocusManager;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                 mIsInitialized;
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::std::string const&, ::ScreenEvent&)>>
-                                                                         mTestAutomationHandleRawInputEvent;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                   mIsAnyFocusControlHovered;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::optional<float>()>> mGetTimeToFirstRenderMs;
+    ::std::function<::VisualTreeProxy*()>                       mGetVisualTree;
+    ::std::function<::FocusManagerProxy*()>                     mGetFocusManager;
+    ::std::function<bool()>                                     mIsInitialized;
+    ::std::function<bool(::std::string const&, ::ScreenEvent&)> mTestAutomationHandleRawInputEvent;
+    ::std::function<bool()>                                     mIsAnyFocusControlHovered;
+    ::std::function<::std::optional<float>()>                   mGetTimeToFirstRenderMs;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ScreenViewProxyCallbacks();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -9,6 +9,7 @@
 // clang-format off
 class EnchantRandomlyFunction;
 class LootItemFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptEnchantRandomlyFunction : public ::ScriptModuleMinecraft::ScriptLoot
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::EnchantRandomlyFunction const&> mFunction;
+    ::EnchantRandomlyFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptEnchantRandomlyFunction& operator=(ScriptEnchantRandomlyFunction const&);
-    ScriptEnchantRandomlyFunction(ScriptEnchantRandomlyFunction const&);
-    ScriptEnchantRandomlyFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptEnchantRandomlyFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptEnchantRandomlyFunction(::Scripting::WeakLifetimeScope const&, ::EnchantRandomlyFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptEnchantRandomlyFunction& operator=(ScriptEnchantRandomlyFunction const&);
+    ScriptEnchantRandomlyFunction();
+    ScriptEnchantRandomlyFunction(ScriptEnchantRandomlyFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

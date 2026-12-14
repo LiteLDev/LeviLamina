@@ -15,8 +15,8 @@ struct ChunkGenSessionContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ChunkGenPlayerSnapshot>> mPlayers;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                          mDimension;
-    ::ll::TypedStorage<8, 8, ::LevelSeed64>                            mWorldSeed;
+    ::std::vector<::ChunkGenPlayerSnapshot> mPlayers;
+    ::DimensionType                         mDimension;
+    ::LevelSeed64                           mWorldSeed;
     // NOLINTEND
 };

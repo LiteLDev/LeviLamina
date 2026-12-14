@@ -8,16 +8,10 @@ struct RtpSenderInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkee669c;
-    ::ll::UntypedStorage<8, 32> mUnk6c8b2f;
-    ::ll::UntypedStorage<4, 4>  mUnk73b1ce;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkad91ba;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnke5da95;
+    ::ll::UntypedStorage<4, 4>                     mUnkb43349;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpSenderInfo& operator=(RtpSenderInfo const&);
-    RtpSenderInfo(RtpSenderInfo const&);
-    RtpSenderInfo();
 
 public:
     // member functions
@@ -26,9 +20,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtpSenderInfo() = default;
+
+    RtpSenderInfo(::std::string const&, ::std::string const&, uint);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpSenderInfo& operator=(RtpSenderInfo const&);
+    RtpSenderInfo(RtpSenderInfo const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

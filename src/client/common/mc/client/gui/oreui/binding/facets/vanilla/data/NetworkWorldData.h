@@ -9,8 +9,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct NetworkWorldInfo;
 namespace OreUI { class IResourceAllowList; }
+struct NetworkWorldInfo;
 // clang-format on
 
 namespace OreUI {
@@ -19,31 +19,32 @@ struct NetworkWorldData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>          id;
-    ::ll::TypedStorage<8, 32, ::std::string>          name;
-    ::ll::TypedStorage<8, 32, ::std::string>          description;
-    ::ll::TypedStorage<8, 32, ::std::string>          address;
-    ::ll::TypedStorage<8, 32, ::std::string>          msgOfTheDay;
-    ::ll::TypedStorage<4, 4, int>                     port;
-    ::ll::TypedStorage<8, 32, ::std::string>          ping;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath> imagePath;
-    ::ll::TypedStorage<4, 4, ::WorldPingStatus>       pingStatus;
-    ::ll::TypedStorage<4, 4, int>                     playerCount;
-    ::ll::TypedStorage<4, 4, int>                     capacity;
+    ::std::string          id;
+    ::std::string          name;
+    ::std::string          description;
+    ::std::string          address;
+    ::std::string          msgOfTheDay;
+    int                    port;
+    ::std::string          ping;
+    ::OreUI::AllowListPath imagePath;
+    ::WorldPingStatus      pingStatus;
+    int                    playerCount;
+    int                    capacity;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI NetworkWorldData();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) NetworkWorldData();
 
-    MCAPI ~NetworkWorldData();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~NetworkWorldData();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::OreUI::NetworkWorldData fromExternalServerWorld(::NetworkWorldInfo const& networkWorldInfo);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static ::OreUI::NetworkWorldData fromExternalServerWorld(::NetworkWorldInfo const& networkWorldInfo);
 
     MCNAPI static ::OreUI::NetworkWorldData fromThirdPartyWorld(
         ::NetworkWorldInfo const&                                  networkWorldInfo,
@@ -54,13 +55,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };
 

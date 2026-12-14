@@ -33,26 +33,44 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::optional<::CameraInstructionOptions::AttachToEntityInstruction>> mAttachToEntity;
-    ::ll::TypedStorage<4, 36, ::std::optional<::CameraInstructionOptions::FadeInstruction>>           mFade;
-    ::ll::TypedStorage<4, 20, ::std::optional<::CameraInstructionOptions::FovInstruction>>            mFieldOfView;
-    ::ll::TypedStorage<4, 96, ::std::optional<::CameraInstructionOptions::SetInstruction>>            mSet;
-    ::ll::TypedStorage<8, 120, ::std::optional<::CameraInstructionOptions::SplineInstruction>>        mSpline;
-    ::ll::TypedStorage<8, 32, ::std::optional<::CameraInstructionOptions::TargetInstruction>>         mTarget;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                                   mClear;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                                   mDetachFromEntity;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                                   mRemoveTarget;
+    ::std::optional<::CameraInstructionOptions::AttachToEntityInstruction> mAttachToEntity;
+    ::std::optional<::CameraInstructionOptions::FadeInstruction>           mFade;
+    ::std::optional<::CameraInstructionOptions::FovInstruction>            mFieldOfView;
+    ::std::optional<::CameraInstructionOptions::SetInstruction>            mSet;
+    ::std::optional<::CameraInstructionOptions::SplineInstruction>         mSpline;
+    ::std::optional<::CameraInstructionOptions::TargetInstruction>         mTarget;
+    ::std::optional<bool>                                                  mClear;
+    ::std::optional<bool>                                                  mDetachFromEntity;
+    ::std::optional<bool>                                                  mRemoveTarget;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI bool operator==(::CameraInstruction const& other) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~CameraInstruction();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CameraInstruction() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -13,36 +13,38 @@ class RaceCheckerScope {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkae9556;
+    ::ll::UntypedStorage<8, 8> mUnk8180f7;
     ::ll::UntypedStorage<1, 1> mUnkd6b80e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RaceCheckerScope& operator=(RaceCheckerScope const&);
-    RaceCheckerScope(RaceCheckerScope const&);
-    RaceCheckerScope();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit RaceCheckerScope(::webrtc::RaceChecker const* race_checker);
 
-    MCNAPI bool RaceDetected() const;
-
     MCNAPI ~RaceCheckerScope();
+
+    MCNAPI bool RaceDetected() const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RaceCheckerScope& operator=(RaceCheckerScope const&);
+    RaceCheckerScope();
+    RaceCheckerScope(RaceCheckerScope const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RaceChecker const* race_checker);
+    MCNAPI void* $constructor(::webrtc::RaceChecker const* race_checker);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

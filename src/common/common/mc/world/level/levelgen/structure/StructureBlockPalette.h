@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#if defined(LL_PLAT_C)
 #include "mc/world/level/levelgen/structure/StructureBlockPaletteLoadResult.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -28,9 +30,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mNamespace;
-        ::ll::TypedStorage<8, 32, ::std::string> mEventName;
-        ::ll::TypedStorage<8, 8, uint64>         mTickDelay;
+        ::std::string mNamespace;
+        ::std::string mEventName;
+        uint64        mTickDelay;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~NamedTickingQueueData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -38,7 +56,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mTickDelay;
+        int mTickDelay;
         // NOLINTEND
     };
 
@@ -46,16 +64,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompoundTag>>                               mBlockEntityData;
-        ::ll::TypedStorage<8, 24, ::std::vector<::StructureBlockPalette::TickingQueueData>>      mTickData;
-        ::ll::TypedStorage<8, 24, ::std::vector<::StructureBlockPalette::NamedTickingQueueData>> mNamedTickData;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::CompoundTag>>> mNeighborChangedQueueData;
+        ::std::unique_ptr<::CompoundTag>                              mBlockEntityData;
+        ::std::vector<::StructureBlockPalette::TickingQueueData>      mTickData;
+        ::std::vector<::StructureBlockPalette::NamedTickingQueueData> mNamedTickData;
+        ::std::vector<::std::unique_ptr<::CompoundTag>>               mNeighborChangedQueueData;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        BlockPositionData& operator=(BlockPositionData const&);
-        BlockPositionData();
 
     public:
         // member functions
@@ -66,30 +79,47 @@ public:
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        BlockPositionData() = default;
+
+        BlockPositionData(::StructureBlockPalette::BlockPositionData&&) = default;
+
+        ::StructureBlockPalette::BlockPositionData& operator=(::StructureBlockPalette::BlockPositionData&&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        BlockPositionData& operator=(BlockPositionData const&);
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::StructureBlockPalette::BlockPositionData const& rhs);
+        MCNAPI void* $constructor(::StructureBlockPalette::BlockPositionData const& rhs);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::CompoundTag>>> mStructurePaletteIdToSerializationId;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::StructureBlockPalette::BlockPositionData>>
-        mBlockPositionData;
+    ::std::vector<::std::unique_ptr<::CompoundTag>>                          mStructurePaletteIdToSerializationId;
+    ::std::unordered_map<uint64, ::StructureBlockPalette::BlockPositionData> mBlockPositionData;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+    MCNAPI ~StructureBlockPalette();
+
+#if defined(LL_PLAT_C)
     MCNAPI ::StructureBlockPaletteLoadResult _parseBlockPalette(::CompoundTag const& tag);
 
     MCNAPI ::StructureBlockPaletteLoadResult _parseBlockPositionDataList(::CompoundTag const& tag);
@@ -97,7 +127,13 @@ public:
     MCNAPI void _saveBlockPalette(::CompoundTag& tag) const;
 
     MCNAPI void _saveBlockPositionDataList(::CompoundTag& tag) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 addMapping(::std::unique_ptr<::CompoundTag> serializationId);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::StructureBlockPalette clone() const;
 #endif
 
@@ -107,21 +143,27 @@ public:
         ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry
     ) const;
 
-    MCAPI ::StructureBlockPalette::BlockPositionData const* getBlockPositionData(uint64 blockIndex) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructureBlockPalette::BlockPositionData const* getBlockPositionData(
+        uint64 blockIndex
+    ) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 getSize() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::std::unique_ptr<::CompoundTag> save() const;
 #endif
 
-    MCAPI ::Block const*
-    tryGetBlock(uint64 paletteId, ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry) const;
-
-    MCNAPI ~StructureBlockPalette();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const* tryGetBlock(
+        uint64                                                  paletteId,
+        ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry
+    ) const;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

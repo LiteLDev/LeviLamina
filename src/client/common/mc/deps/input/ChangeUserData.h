@@ -6,6 +6,6 @@ struct ChangeUserData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> restrictToControllerIdChange;
+    bool restrictToControllerIdChange;
     // NOLINTEND
 };

@@ -10,6 +10,7 @@
 class Actor;
 class Item;
 class ItemStackBase;
+class LootItemCondition;
 class LootTableContext;
 class Random;
 // clang-format on
@@ -23,6 +24,20 @@ public:
     virtual void applyPreVersion(::ItemStackBase& item, ::Random&, ::LootTableContext& context) /*override*/;
 
     virtual void apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context) /*override*/;
+
+    virtual ~SetDataFromColorIndexFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SetDataFromColorIndexFunction(::std::vector<::std::unique_ptr<::LootItemCondition>>&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SetDataFromColorIndexFunction();
     // NOLINTEND
 
 public:
@@ -44,8 +59,6 @@ public:
     MCNAPI void $applyPreVersion(::ItemStackBase& item, ::Random&, ::LootTableContext& context);
 
     MCNAPI void $apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context);
-
-
     // NOLINTEND
 
 public:

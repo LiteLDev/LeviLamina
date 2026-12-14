@@ -8,7 +8,9 @@
 // auto generated forward declare list
 // clang-format off
 namespace Scripting { class ResultAny; }
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ObjectHandle; }
+struct JSContext;
 // clang-format on
 
 namespace Scripting::QuickJS {
@@ -17,20 +19,14 @@ class ObjectInspector : public ::Scripting::IObjectInspector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkfcc24f;
-    ::ll::UntypedStorage<8, 8>  mUnk78ab83;
+    ::ll::UntypedStorage<8, 16> mUnka35f70;
+    ::ll::UntypedStorage<8, 8>  mUnkc7e1d9;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ObjectInspector& operator=(ObjectInspector const&);
-    ObjectInspector(ObjectInspector const&);
-    ObjectInspector();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ObjectInspector() /*override*/ = default;
+    virtual ~ObjectInspector() /*override*/;
 
     virtual bool isSameObject(::Scripting::ObjectHandle handleA, ::Scripting::ObjectHandle handleB) const /*override*/;
 
@@ -55,6 +51,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ObjectInspector(::Scripting::WeakLifetimeScope, ::JSContext*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ObjectInspector& operator=(ObjectInspector const&);
+    ObjectInspector();
+    ObjectInspector(ObjectInspector const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $isSameObject(::Scripting::ObjectHandle handleA, ::Scripting::ObjectHandle handleB) const;
@@ -69,8 +85,14 @@ public:
     MCNAPI uint $getDataBufferByteLength(::Scripting::ObjectHandle handle) const;
 
     MCNAPI uchar* $getDataBufferBytes(::Scripting::ObjectHandle handle) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

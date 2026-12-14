@@ -11,14 +11,16 @@ struct GrantXPSubcomponentDefinition : public ::SharedTypes::v1_26_50::Projectil
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mMinXPGranted;
-    ::ll::TypedStorage<4, 4, int> mMaxXPGranted;
+    int mMinXPGranted;
+    int mMaxXPGranted;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::string_view const getName() const /*override*/;
+
+    virtual ~GrantXPSubcomponentDefinition() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -31,8 +33,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string_view const $getName() const;
-
-
     // NOLINTEND
 
 public:

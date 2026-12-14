@@ -9,6 +9,12 @@ struct TropicalFishVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mTropicalFish;
+    ::MolangVariableIndex mTropicalFish;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TropicalFishVariableIndexComponent() = default;
     // NOLINTEND
 };

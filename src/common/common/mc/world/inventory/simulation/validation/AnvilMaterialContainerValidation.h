@@ -15,13 +15,21 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual int getContainerOffset(::ContainerScreenContext const& screenContext) const /*override*/;
+
+    virtual ~AnvilMaterialContainerValidation() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI int $getContainerOffset(::ContainerScreenContext const& screenContext) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

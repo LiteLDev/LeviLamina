@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/shared_types/VillageType.h"
-#include "mc/platform/Result.h"
 #include "mc/world/level/biome/serialization/BiomeClimateData.h"
 #include "mc/world/level/biome/serialization/BiomeConsolidatedFeaturesData.h"
 #include "mc/world/level/biome/serialization/BiomeLegacyWorldGenRulesData.h"
@@ -19,35 +18,32 @@
 // clang-format off
 class BinaryStream;
 class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 // clang-format on
 
 struct BiomeDefinitionChunkGenData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 20, ::std::optional<::BiomeClimateData>>                   mClimate;
-    ::ll::TypedStorage<8, 32, ::std::optional<::BiomeConsolidatedFeaturesData>>      mConsolidatedFeatures;
-    ::ll::TypedStorage<4, 16, ::std::optional<::BiomeMountainParamsData>>            mMountainParams;
-    ::ll::TypedStorage<8, 32, ::std::optional<::BiomeSurfaceMaterialAdjustmentData>> mSurfaceMaterialAdjustments;
-    ::ll::TypedStorage<8, 176, ::std::optional<::BiomeOverworldGenRulesData>>        mOverworldGenRules;
-    ::ll::TypedStorage<4, 24, ::std::optional<::BiomeMultinoiseGenRulesData>>        mMultinoiseGenRules;
-    ::ll::TypedStorage<8, 32, ::std::optional<::BiomeLegacyWorldGenRulesData>>       mLegacyWorldGenRules;
-    ::ll::TypedStorage<8, 32, ::std::optional<::BiomeReplacementsData>>              mReplaceBiomes;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::VillageType>>            mVillageType;
-    ::ll::TypedStorage<8, 256, ::std::optional<::BiomeSurfaceBuilderData>>           mSurfaceBuilderData;
-    ::ll::TypedStorage<8, 256, ::std::optional<::BiomeSurfaceBuilderData>>           mSubsurfaceBuilderData;
+    ::std::optional<::BiomeClimateData>                   mClimate;
+    ::std::optional<::BiomeConsolidatedFeaturesData>      mConsolidatedFeatures;
+    ::std::optional<::BiomeMountainParamsData>            mMountainParams;
+    ::std::optional<::BiomeSurfaceMaterialAdjustmentData> mSurfaceMaterialAdjustments;
+    ::std::optional<::BiomeOverworldGenRulesData>         mOverworldGenRules;
+    ::std::optional<::BiomeMultinoiseGenRulesData>        mMultinoiseGenRules;
+    ::std::optional<::BiomeLegacyWorldGenRulesData>       mLegacyWorldGenRules;
+    ::std::optional<::BiomeReplacementsData>              mReplaceBiomes;
+    ::std::optional<::SharedTypes::VillageType>           mVillageType;
+    ::std::optional<::BiomeSurfaceBuilderData>            mSurfaceBuilderData;
+    ::std::optional<::BiomeSurfaceBuilderData>            mSubsurfaceBuilderData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BiomeDefinitionChunkGenData& operator=(BiomeDefinitionChunkGenData const&);
-    BiomeDefinitionChunkGenData(BiomeDefinitionChunkGenData const&);
-    BiomeDefinitionChunkGenData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI BiomeDefinitionChunkGenData(::BiomeDefinitionChunkGenData&&);
+
+    MCNAPI ~BiomeDefinitionChunkGenData();
 
     MCNAPI ::BiomeDefinitionChunkGenData& operator=(::BiomeDefinitionChunkGenData&&);
 
@@ -55,7 +51,26 @@ public:
 
     MCNAPI void write(::BinaryStream& stream) const;
 
-    MCNAPI ~BiomeDefinitionChunkGenData();
+#if defined(LL_PLAT_A)
+    MCNAPI BiomeDefinitionChunkGenData(::BiomeDefinitionChunkGenData const&);
+
+    MCNAPI ::BiomeDefinitionChunkGenData& operator=(::BiomeDefinitionChunkGenData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BiomeDefinitionChunkGenData() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BiomeDefinitionChunkGenData& operator=(BiomeDefinitionChunkGenData const&);
+    BiomeDefinitionChunkGenData(BiomeDefinitionChunkGenData const&);
+#endif
     // NOLINTEND
 
 public:
@@ -67,12 +82,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BiomeDefinitionChunkGenData&&);
+    MCNAPI void* $constructor(::BiomeDefinitionChunkGenData&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BiomeDefinitionChunkGenData const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

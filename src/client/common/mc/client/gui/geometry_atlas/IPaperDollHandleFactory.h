@@ -14,10 +14,24 @@ class IPaperDollHandleFactory {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~IPaperDollHandleFactory() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IPaperDollHandleFactory();
+#endif
 
     virtual ::std::shared_ptr<::GeometryAtlas::PaperDollHandle>
     createDoll(::std::unique_ptr<::PropertyBag> bag) const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

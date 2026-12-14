@@ -4,32 +4,45 @@
 
 // auto generated inclusion list
 #include "mc/deps/minecraft_renderer/framebuilder/dragon/RenderMetadata.h"
-#include "mc/external/render_dragon/resources/ServerResourcePointer.h"
-
-// auto generated forward declare list
-// clang-format off
-namespace dragon { struct ResolvedIndexBufferResource; }
-// clang-format on
 
 struct RenderChunkDirectIndexData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::optional<::dragon::RenderMetadata> const> mRenderMetadata;
-    ::ll::TypedStorage<8, 24, ::std::optional<::mce::ServerResourcePointer<::dragon::ResolvedIndexBufferResource>>>
-                                  mIndexData;
-    ::ll::TypedStorage<4, 4, int> mIterationCount;
+    ::std::optional<::dragon::RenderMetadata> const mRenderMetadata;
+    ::ll::UntypedStorage<8, 24>                     mIndexData;
+    int                                             mIterationCount;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~RenderChunkDirectIndexData();
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getIterationCount() const;
+
+    MCNAPI bool isValid() const;
+
+    MCNAPI void setIterationCount(int count);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RenderChunkDirectIndexData(::std::optional<::dragon::RenderMetadata> const);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderChunkDirectIndexData();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

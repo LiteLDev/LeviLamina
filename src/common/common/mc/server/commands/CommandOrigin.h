@@ -32,13 +32,13 @@ class CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID> mUUID;
+    ::mce::UUID mUUID;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CommandOrigin() = default;
+    virtual ~CommandOrigin();
 
     virtual ::std::string const& getRequestId() const = 0;
 
@@ -112,11 +112,38 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CommandOrigin();
+#endif
+
     MCNAPI ::std::unique_ptr<::CommandArea>
     getAreaAt(::BlockPos const& min, ::BlockPos const& max, int commandVersion, bool allowUnloadedChunks) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::CommandArea> getAreaAt(::BlockPos const& pos, int commandVersion) const;
+
+    MCNAPI ::std::unique_ptr<::CommandArea> getAreaAtWithBuffer(
+        ::BlockPos const& min,
+        ::BlockPos const& max,
+        int               commandVersion,
+        bool              allowUnloadedChunks
+    ) const;
+
+    MCNAPI ::std::unique_ptr<::CommandArea> getAreaAtWithBuffer(::BlockPos const& pos, int commandVersion) const;
+
+    MCNAPI bool isEditorWorld() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool isTeacher() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CommandOrigin() = default;
 #endif
     // NOLINTEND
 
@@ -134,57 +161,71 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::NetworkIdentifier& sUnknownSource();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::std::optional<::BlockPos> $getCursorHitBlockPos() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::optional<::BlockPos> $getCursorHitBlockPos() const;
 
-    MCFOLD ::std::optional<::Vec3> $getCursorHitPos() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::optional<::Vec3> $getCursorHitPos() const;
 
-    MCAPI bool $hasMessagePerms() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $hasMessagePerms() const;
 
-    MCAPI bool $hasChatPerms() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $hasChatPerms() const;
 
-    MCAPI bool $hasTellPerms() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $hasTellPerms() const;
 
-    MCFOLD bool $canUseAbility(::AbilitiesIndex ability) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canUseAbility(::AbilitiesIndex ability) const;
 
-    MCAPI bool $isWorldBuilder() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isWorldBuilder() const;
 
-    MCFOLD bool $canUseCommandsWithoutCheatsEnabled() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canUseCommandsWithoutCheatsEnabled() const;
 
-    MCAPI bool $canChangePermissionsOfPlayer(::Player const& player) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canChangePermissionsOfPlayer(::Player const& player) const;
 
-    MCAPI bool $isSelectorExpansionAllowed() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isSelectorExpansionAllowed() const;
 
-    MCAPI ::NetworkIdentifier const& $getSourceId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::NetworkIdentifier const& $getSourceId() const;
 
-    MCFOLD ::SubClientId $getSourceSubId() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::SubClientId $getSourceSubId() const;
 
-    MCFOLD ::CommandOrigin const& $getOutputReceiver() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::CommandOrigin const& $getOutputReceiver() const;
 
-    MCAPI ::CommandOriginIdentity $getIdentity() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CommandOriginIdentity $getIdentity() const;
 
-    MCAPI ::CommandOriginData $toCommandOriginData() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CommandOriginData $toCommandOriginData() const;
 
-    MCFOLD ::mce::UUID const& $getUUID() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::mce::UUID const& $getUUID() const;
 
-    MCFOLD void $handleCommandOutputCallback(int successCount, ::std::string&& messages) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $handleCommandOutputCallback(int successCount, ::std::string&& messages) const;
 
-    MCFOLD void $updateValues();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $updateValues();
 
     MCAPI ::Vec3 const $getExecutePosition(int version, ::CommandPositionFloat const& commandPosition) const;
 
-    MCAPI ::CompoundTag $serialize() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CompoundTag $serialize() const;
 
-    MCFOLD bool $requiresValidLevel() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $requiresValidLevel() const;
 
-    MCFOLD void $_setUUID(::mce::UUID const& uuid);
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $_setUUID(::mce::UUID const& uuid);
     // NOLINTEND
 
 public:

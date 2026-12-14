@@ -4,8 +4,17 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/binding/facets/vanilla/NetworkWorldActivity.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/NetworkWorldDetails.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/NetworkWorldType.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/client/gui/oreui/resources/AllowListPath.h"
+#include "mc/client/world/WorldPingStatus.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/file/Path.h"
+#include "mc/deps/core/file/PathBuffer.h"
+#endif
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -22,27 +31,23 @@ class NetworkWorldDetailsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::N
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::World::ThirdPartyWorldList&>                               mThirdPartyWorldList;
-    ::ll::TypedStorage<8, 8, ::World::ExternalServerWorldList&>                           mExternalServerWorldList;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mThirdpartyListSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mExternalListSubscription;
-    ::ll::TypedStorage<8, 376, ::OreUI::NetworkWorldDetails>                              mCurrentNetworkWorldDetails;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mCurrentNetworkWorldId;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                        mHasLoadedDetails;
+    ::World::ThirdPartyWorldList&                              mThirdPartyWorldList;
+    ::World::ExternalServerWorldList&                          mExternalServerWorldList;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::Bedrock::PubSub::Subscription                            mThirdpartyListSubscription;
+    ::Bedrock::PubSub::Subscription                            mExternalListSubscription;
+    ::OreUI::NetworkWorldDetails                               mCurrentNetworkWorldDetails;
+    ::std::string                                              mCurrentNetworkWorldId;
+    bool                                                       mIsDirty;
+    bool                                                       mHasLoadedDetails;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkWorldDetailsFacet& operator=(NetworkWorldDetailsFacet const&);
-    NetworkWorldDetailsFacet(NetworkWorldDetailsFacet const&);
-    NetworkWorldDetailsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~NetworkWorldDetailsFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -64,15 +69,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkWorldDetailsFacet& operator=(NetworkWorldDetailsFacet const&);
+    NetworkWorldDetailsFacet();
+    NetworkWorldDetailsFacet(NetworkWorldDetailsFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[28]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::World::ThirdPartyWorldList&                              thirdPartyWorldList,
         ::World::ExternalServerWorldList&                          externalServerWorldList,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
@@ -80,9 +99,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,13 +17,15 @@ class PartyChatEnabledQuery : public ::OreUI::QueryBase<::OreUI::PartyChatEnable
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>  mIsEnabled;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mPartyChatIsJoinedChangedToken;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsEnabled;
+    ::Bedrock::PubSub::Subscription                  mPartyChatIsJoinedChangedToken;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PartyChatEnabledQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PartyChatEnabledQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -33,9 +34,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PartyChatEnabledQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

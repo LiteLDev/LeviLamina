@@ -6,9 +6,7 @@
 #include "mc/client/resources/ImportFailure.h"
 #include "mc/client/world/DownloadWorldTemplateError.h"
 #include "mc/client/world/DownloadableTemplateManagerBase.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -27,7 +25,7 @@ class IToastManager;
 class ImportContext;
 class ResourcePackManager;
 class WorldTemplateManager;
-namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace World { struct OwnedWorldTemplateData; }
 // clang-format on
 
@@ -37,36 +35,25 @@ class OwnedWorldTemplateManager : public ::World::DownloadableTemplateManagerBas
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::map<::std::string, ::std::function<void(::std::optional<::World::DownloadWorldTemplateError>)>>>
-                                                                                       mDownloadCallbacks;
-    ::ll::TypedStorage<8, 8, ::IStoreCatalogRepository&>                               mStoreCatalogRepository;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager>>   mWorldTemplateManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::FileArchiver>>           mFileArchiver;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ExternalContentManager>> mContentManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>>    mEntitlementManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::AppPlatform>>            mAppPlatform;
-    ::ll::TypedStorage<8, 128, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-                                                                              mRefreshPublishder;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                mTemplateManagerModificationSubscription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::OwnedWorldTemplateData>> mOwnedTemplateDataList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::OwnedWorldTemplateData>> mTemporaryOwnedTemplateDataList;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::optional<::ImportFailure>, ::std::string const&)>>
-                                                                                            mImportTemplateCallback;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::CatalogCollection>>                       mCatalogCollection;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ImportContext>>                           mImportContext;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::Core::PathBuffer<::std::string>>> mCachedImagePaths;
-    ::ll::TypedStorage<4, 4, int>                                                           mItemsThumbnailsFetched;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GenericEntitlementChangeListener>>        mEntitlementChangeListener;
+    ::std::map<::std::string, ::std::function<void(::std::optional<::World::DownloadWorldTemplateError>)>>
+                                                            mDownloadCallbacks;
+    ::IStoreCatalogRepository&                              mStoreCatalogRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager>   mWorldTemplateManager;
+    ::Bedrock::NotNullNonOwnerPtr<::FileArchiver>           mFileArchiver;
+    ::Bedrock::NotNullNonOwnerPtr<::ExternalContentManager> mContentManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>    mEntitlementManager;
+    ::Bedrock::NotNullNonOwnerPtr<::AppPlatform>            mAppPlatform;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>         mRefreshPublishder;
+    ::Bedrock::PubSub::Subscription                         mTemplateManagerModificationSubscription;
+    ::std::vector<::World::OwnedWorldTemplateData>          mOwnedTemplateDataList;
+    ::std::vector<::World::OwnedWorldTemplateData>          mTemporaryOwnedTemplateDataList;
+    ::std::function<void(::std::optional<::ImportFailure>, ::std::string const&)> mImportTemplateCallback;
+    ::std::shared_ptr<::CatalogCollection>                                        mCatalogCollection;
+    ::std::shared_ptr<::ImportContext>                                            mImportContext;
+    ::std::map<::std::string, ::Core::PathBuffer<::std::string>>                  mCachedImagePaths;
+    int                                                                           mItemsThumbnailsFetched;
+    ::std::shared_ptr<::GenericEntitlementChangeListener>                         mEntitlementChangeListener;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OwnedWorldTemplateManager& operator=(OwnedWorldTemplateManager const&);
-    OwnedWorldTemplateManager(OwnedWorldTemplateManager const&);
-    OwnedWorldTemplateManager();
 
 public:
     // virtual functions
@@ -77,6 +64,8 @@ public:
     ) /*override*/;
 
     virtual void _templateDownloadedCallback(::std::string const& templateId, bool success) /*override*/;
+
+    virtual ~OwnedWorldTemplateManager() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -98,14 +87,20 @@ public:
 
     MCNAPI void _localWorldUpdateCallback(::std::pair<::std::string, bool> const& updatedTemplateData);
 
+#if defined(LL_PLAT_C)
     MCNAPI ::std::vector<::std::string> _populateListWithLocalTemplates();
 
     MCNAPI void _populateListWithOwnedNonLocalTemplates(::std::vector<::std::string> const& localPremiumTemplates);
+#endif
 
     MCNAPI void getMarketplaceIdFromLocalId(
         ::std::string const&                                        localId,
         ::std::function<void(::std::optional<::std::string const>)> callback
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::World::OwnedWorldTemplateData> const& getOwnedTemplateDataList();
+#endif
 
     MCNAPI void
     importWorldTemplate(::std::function<void(::std::optional<::ImportFailure>, ::std::string const&)> callback);
@@ -113,12 +108,24 @@ public:
     MCNAPI void isTemplateOwned(::std::string const& templateId, ::std::function<void(bool)> callback);
 
     MCNAPI void refresh();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::PubSub::Subscription subscribeToRefresh(::std::function<void()> func);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OwnedWorldTemplateManager& operator=(OwnedWorldTemplateManager const&);
+    OwnedWorldTemplateManager();
+    OwnedWorldTemplateManager(OwnedWorldTemplateManager const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::IStoreCatalogRepository&                              storeCatalogRepository,
         ::Bedrock::NotNullNonOwnerPtr<::FileArchiver>           fileArchiver,
         ::Bedrock::NotNullNonOwnerPtr<::ExternalContentManager> contentManager,
@@ -134,6 +141,14 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::World::DownloadWorldTemplateError> $downloadWorldTemplate(
@@ -142,6 +157,14 @@ public:
     );
 
     MCNAPI void $_templateDownloadedCallback(::std::string const& templateId, bool success);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

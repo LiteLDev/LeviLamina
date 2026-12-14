@@ -15,7 +15,13 @@ class RelayPortFactoryInterface {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual ~RelayPortFactoryInterface();
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ~RelayPortFactoryInterface() = default;
+#endif
 
     virtual ::std::unique_ptr<::webrtc::Port>
     Create(::webrtc::CreateRelayPortArgs const& args, ::std::shared_ptr<::webrtc::AsyncPacketSocket> udp_socket) = 0;
@@ -27,7 +33,9 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

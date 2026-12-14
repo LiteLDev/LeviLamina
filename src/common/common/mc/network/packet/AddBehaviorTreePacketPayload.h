@@ -6,6 +6,14 @@ struct AddBehaviorTreePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mJsonInput;
+    ::std::string mJsonInput;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AddBehaviorTreePacketPayload() = default;
+
+    explicit AddBehaviorTreePacketPayload(::std::string const&);
     // NOLINTEND
 };

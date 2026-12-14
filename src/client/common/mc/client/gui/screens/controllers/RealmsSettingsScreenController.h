@@ -10,9 +10,6 @@
 #include "mc/client/gui/screens/controllers/MultiplayerLockState.h"
 #include "mc/client/gui/screens/controllers/SettingsScreenControllerBase.h"
 #include "mc/client/network/realms/ConfigInfo.h"
-#include "mc/client/network/realms/SubscriptionInfo.h"
-#include "mc/client/network/realms/World.h"
-#include "mc/client/services/clubs/ClubModel.h"
 #include "mc/world/level/storage/GameRules.h"
 
 // auto generated forward declare list
@@ -25,26 +22,27 @@ class PlatformMultiplayerRestrictions;
 class RealmsAllowListScreenController;
 class ResourcePacksScreenController;
 class TaskGroup;
-struct GameRuleId;
-struct PackContentItem;
-struct PackManagerContentSource;
 namespace Realms { class ContentService; }
 namespace Realms { struct Content; }
 namespace Realms { struct InviteLink; }
 namespace Realms { struct ServerRegion; }
+namespace Realms { struct World; }
+struct GameRuleId;
+struct PackContentItem;
+struct PackManagerContentSource;
 // clang-format on
 
 class RealmsSettingsScreenController : public ::SettingsScreenControllerBase {
 public:
     // RealmsSettingsScreenController inner types declare
     // clang-format off
-    struct SaveStatusTracker;
-    struct RealmsVersionState;
     struct DelayedStandardModalScreenData;
+    struct RealmsVersionState;
+    struct SaveStatusTracker;
     // clang-format on
 
     // RealmsSettingsScreenController inner types define
-    enum class PurchaseIntent : int {
+    enum class PurchaseIntent : LL_PLATVAL_SC(uint, int){
         Unsupported        = 0,
         ManageSubscription = 1,
         RenewSubscription  = 2,
@@ -52,13 +50,32 @@ public:
         RenewConsumable    = 4,
     };
 
-    struct SaveStatusTracker {
+    using ConstPackContentItemPtr = ::std::shared_ptr<::PackContentItem const>;
+
+    using PackContentItemPtr = ::std::shared_ptr<::PackContentItem>;
+
+    struct DelayedStandardModalScreenData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mRealmsSaveInProgress;
-        ::ll::TypedStorage<1, 1, bool> mClubsSaveInProgress;
-        ::ll::TypedStorage<1, 1, bool> mRealmsSaveSuccess;
+        ::ModalScreenData                            screenData;
+        ::std::function<void(::ModalScreenButtonId)> callback;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~DelayedStandardModalScreenData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -70,94 +87,106 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                                           mPageIndex;
-        ::ll::TypedStorage<1, 1, bool>                                          mAwaitingResponse;
-        ::ll::TypedStorage<8, 32, ::std::string>                                mPendingRef;
-        ::ll::TypedStorage<8, 32, ::std::string>                                mLastFilter;
-        ::ll::TypedStorage<8, 56, ::Realms::ConfigInfo>                         mConfigInfo;
-        ::ll::TypedStorage<8, 24, ::std::vector<::Realms::ConfigInfo::Version>> mFilteredVersions;
-        ::ll::TypedStorage<8, 104, ::Realms::ConfigInfo::Version>               mMatchingVersion;
+        int                                             mPageIndex;
+        bool                                            mAwaitingResponse;
+        ::std::string                                   mPendingRef;
+        ::std::string                                   mLastFilter;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(48, 56)>  mConfigInfo;
+        ::std::vector<::Realms::ConfigInfo::Version>    mFilteredVersions;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(80, 104)> mMatchingVersion;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~RealmsVersionState();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        RealmsVersionState() = default;
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
-    struct DelayedStandardModalScreenData {
+    struct SaveStatusTracker {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 368, ::ModalScreenData>                           screenData;
-        ::ll::TypedStorage<8, 64, ::std::function<void(::ModalScreenButtonId)>> callback;
+        bool mRealmsSaveInProgress;
+        bool mClubsSaveInProgress;
+        bool mRealmsSaveSuccess;
         // NOLINTEND
     };
-
-    using PackContentItemPtr = ::std::shared_ptr<::PackContentItem>;
-
-    using ConstPackContentItemPtr = ::std::shared_ptr<::PackContentItem const>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                    mClubModelMutex;
-    ::ll::TypedStorage<8, 128, ::Clubs::ClubModel>                             mClubModel;
-    ::ll::TypedStorage<8, 128, ::Clubs::ClubModel>                             mUpdatedClubModel;
-    ::ll::TypedStorage<8, 720, ::Realms::World>                                mWorld;
-    ::ll::TypedStorage<8, 720, ::Realms::World>                                mUpdatedWorld;
-    ::ll::TypedStorage<8, 112, ::Realms::SubscriptionInfo>                     mSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                             mIsInitialWorldLoadComplete;
-    ::ll::TypedStorage<1, 1, bool>                                             mRefreshWorldAndSubscriptionInfoOnOpen;
-    ::ll::TypedStorage<4, 4, ::RealmsSettingsScreenController::PurchaseIntent> mPurchaseIntent;
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mSelectedSectionTitle;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::RealmsAllowListScreenController>>  mRealmsAllowListScreenController;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ResourcePacksScreenController>>    mBehaviorPacksScreenController;
-    ::ll::TypedStorage<4, 4, int>                                                    mActiveTabIndex;
-    ::ll::TypedStorage<1, 1, bool>                                                   mHasSubscriptionInfoBeenReceived;
-    ::ll::TypedStorage<1, 1, bool>                                                   mRefreshScreen;
-    ::ll::TypedStorage<1, 1, bool>                                                   mIsUploadingPacks;
-    ::ll::TypedStorage<1, 1, bool>                                                   mRealmsSelectedContentInitialized;
-    ::ll::TypedStorage<1, 1, bool>                                                   mDidReplaceWorld;
-    ::ll::TypedStorage<1, 1, bool>                                                   mRefreshingWorldInfo;
-    ::ll::TypedStorage<1, 1, bool>                                                   mScreenHasRefreshed;
-    ::ll::TypedStorage<1, 1, bool>                                                   mRealmDescriptionEdited;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlatformMultiplayerRestrictions>>   mPlatformMultiplayerRestrictions;
-    ::ll::TypedStorage<8, 8, ::IContentManager&>                                     mContentManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DlcUIWrapper>>                      mDlcUIWrapper;
-    ::ll::TypedStorage<8, 8, ::Realms::ContentService&>                              mContentService;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IContentManagerContext>>            mContentManagerContext;
-    ::ll::TypedStorage<8, 8, ::MultiplayerLockState>                                 mMultiplayerState;
-    ::ll::TypedStorage<8, 8, ::PackManagerContentSource*>                            mRealmContentSource;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mInitialPackId;
-    ::ll::TypedStorage<8, 8, uint64>                                                 mLoadedItemsCount;
-    ::ll::TypedStorage<1, 3, ::RealmsSettingsScreenController::SaveStatusTracker>    mSaveStatusTracker;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mNewSlotWorldName;
-    ::ll::TypedStorage<1, 1, bool>                                                   mIsFetchingInviteLinkInfo;
-    ::ll::TypedStorage<1, 1, bool>                                                   mHasInviteLinkInfoErrored;
-    ::ll::TypedStorage<1, 1, bool>                                                   mIsPostingInviteLink;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Realms::InviteLink>>                   mInviteLinks;
-    ::ll::TypedStorage<1, 1, bool>                                                   mRefetchInviteLinksOnOpen;
-    ::ll::TypedStorage<1, 1, bool>                                                   mActiveDropdown;
-    ::ll::TypedStorage<4, 4, int>                                                    mRegionSelectedIndex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Realms::ServerRegion>>                 mRegionData;
-    ::ll::TypedStorage<1, 1, bool>                                                   mIsFetchingPreferredRegions;
-    ::ll::TypedStorage<1, 1, bool>                                                   mHasPreferredRegionsErrored;
-    ::ll::TypedStorage<8, 256, ::RealmsSettingsScreenController::RealmsVersionState> mRealmsVersionState;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RealmsSettingsScreenController::DelayedStandardModalScreenData>>
-                                                             mDelayedStandardModalPopups;
-    ::ll::TypedStorage<4, 4, int>                            mPlayerSleepPercentInt;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mRespawnRadiusString;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mRandomTickSpeedString;
-    ::ll::TypedStorage<8, 192, ::GameRules>                  mGameRules;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>> mTaskGroup;
+    ::std::mutex                                         mClubModelMutex;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(96, 128)>      mClubModel;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(96, 128)>      mUpdatedClubModel;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(608, 720)>     mWorld;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(608, 720)>     mUpdatedWorld;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 112)>      mSubscription;
+    bool                                                 mIsInitialWorldLoadComplete;
+    bool                                                 mRefreshWorldAndSubscriptionInfoOnOpen;
+    ::RealmsSettingsScreenController::PurchaseIntent     mPurchaseIntent;
+    ::std::string                                        mSelectedSectionTitle;
+    ::std::shared_ptr<::RealmsAllowListScreenController> mRealmsAllowListScreenController;
+    ::std::shared_ptr<::ResourcePacksScreenController>   mBehaviorPacksScreenController;
+    int                                                  mActiveTabIndex;
+    bool                                                 mHasSubscriptionInfoBeenReceived;
+    bool                                                 mRefreshScreen;
+    bool                                                 mIsUploadingPacks;
+    bool                                                 mRealmsSelectedContentInitialized;
+    bool                                                 mDidReplaceWorld;
+    bool                                                 mRefreshingWorldInfo;
+    bool                                                 mScreenHasRefreshed;
+    bool                                                 mRealmDescriptionEdited;
+    ::std::unique_ptr<::PlatformMultiplayerRestrictions> mPlatformMultiplayerRestrictions;
+    ::IContentManager&                                   mContentManager;
+    ::std::unique_ptr<::DlcUIWrapper>                    mDlcUIWrapper;
+    ::Realms::ContentService&                            mContentService;
+    ::std::unique_ptr<::IContentManagerContext>          mContentManagerContext;
+    ::MultiplayerLockState                               mMultiplayerState;
+    ::PackManagerContentSource*                          mRealmContentSource;
+    ::std::string                                        mInitialPackId;
+    uint64                                               mLoadedItemsCount;
+    ::RealmsSettingsScreenController::SaveStatusTracker  mSaveStatusTracker;
+    ::std::string                                        mNewSlotWorldName;
+    bool                                                 mIsFetchingInviteLinkInfo;
+    bool                                                 mHasInviteLinkInfoErrored;
+    bool                                                 mIsPostingInviteLink;
+    ::std::vector<::Realms::InviteLink>                  mInviteLinks;
+    bool                                                 mRefetchInviteLinksOnOpen;
+    bool                                                 mActiveDropdown;
+    int                                                  mRegionSelectedIndex;
+    ::std::vector<::Realms::ServerRegion>                mRegionData;
+    bool                                                 mIsFetchingPreferredRegions;
+    bool                                                 mHasPreferredRegionsErrored;
+    ::RealmsSettingsScreenController::RealmsVersionState mRealmsVersionState;
+    ::std::vector<::RealmsSettingsScreenController::DelayedStandardModalScreenData> mDelayedStandardModalPopups;
+    int                                                                             mPlayerSleepPercentInt;
+    ::std::string                                                                   mRespawnRadiusString;
+    ::std::string                                                                   mRandomTickSpeedString;
+    ::GameRules                                                                     mGameRules;
+    ::std::unique_ptr<::TaskGroup>                                                  mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsSettingsScreenController& operator=(RealmsSettingsScreenController const&);
-    RealmsSettingsScreenController(RealmsSettingsScreenController const&);
-    RealmsSettingsScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsSettingsScreenController() /*override*/ = default;
+    virtual ~RealmsSettingsScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -207,6 +236,10 @@ public:
 
     MCNAPI void _fetchInviteLinks();
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool _hasClubInfoChanged() const;
+#endif
+
     MCNAPI bool _hasGameRulesChanged();
 
     MCNAPI bool _hasSingleGameRuleChanged(::GameRuleId const& rule);
@@ -240,17 +273,33 @@ public:
 
     MCNAPI void _updateVersionsModel(::std::string const& filter, bool forceUpdate);
 
+#if defined(LL_PLAT_C)
     MCNAPI void activateInitialPack();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsSettingsScreenController& operator=(RealmsSettingsScreenController const&);
+    RealmsSettingsScreenController();
+    RealmsSettingsScreenController(RealmsSettingsScreenController const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::Realms::World const&                   world,
         ::std::string const&                     initialPackId
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -265,5 +314,15 @@ public:
     MCNAPI ::std::string $getAdditionalScreenInfo() const;
 
     MCNAPI void $addEventProperties(::std::unordered_map<::std::string, ::std::string>& eventProperties) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/world/level/position_trackingdb/AsyncOperationBase.h"
 
 // auto generated forward declare list
@@ -18,13 +17,13 @@ class LoadOperation : public ::PositionTrackingDB::AsyncOperationBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<void>> mTaskHandle;
+    ::ll::UntypedStorage<8, 16> mTaskHandle;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LoadOperation() /*override*/ = default;
+    virtual ~LoadOperation() /*override*/;
 
     virtual char const* getDescription() const /*override*/;
 
@@ -40,6 +39,18 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LoadOperation() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $getDescription() const;
@@ -51,8 +62,14 @@ public:
 
     MCNAPI bool
     $_tick(::std::weak_ptr<::PositionTrackingDB::PositionTrackingDBServer>, ::PositionTrackingDB::TrackingRecord&);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -10,24 +10,19 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class FindCoverGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>  mMob;
-    ::ll::TypedStorage<4, 4, float>   mSpeed;
-    ::ll::TypedStorage<4, 4, int>     mCooldownTicks;
-    ::ll::TypedStorage<8, 8, ::Tick>  mCooldownTimer;
-    ::ll::TypedStorage<4, 12, ::Vec3> mWantedPosition;
+    ::Mob& mMob;
+    float  mSpeed;
+    int    mCooldownTicks;
+    ::Tick mCooldownTimer;
+    ::Vec3 mWantedPosition;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FindCoverGoal& operator=(FindCoverGoal const&);
-    FindCoverGoal(FindCoverGoal const&);
-    FindCoverGoal();
 
 public:
     // virtual functions
@@ -41,12 +36,48 @@ public:
     virtual void stop() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~FindCoverGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FindCoverGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI bool getHidePos(::Vec3& result) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FindCoverGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    FindCoverGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
+    FindCoverGoal(::Mob&, ::std::string, ::GoalId const&, float, float);
+
+    FindCoverGoal(::Mob&, float, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FindCoverGoal& operator=(FindCoverGoal const&);
+    FindCoverGoal();
+    FindCoverGoal(FindCoverGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -61,8 +92,6 @@ public:
     MCNAPI void $stop();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

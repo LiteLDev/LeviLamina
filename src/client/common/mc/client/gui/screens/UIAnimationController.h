@@ -8,8 +8,8 @@
 // auto generated forward declare list
 // clang-format off
 class UIControl;
-struct ScreenEvent;
 namespace mce { struct TimeStep; }
+struct ScreenEvent;
 // clang-format on
 
 class UIAnimationController {
@@ -25,26 +25,62 @@ public:
         Render = 1,
     };
 
-    struct AnimationUIControlFunctionCallback {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>>                                   control;
-        ::ll::TypedStorage<8, 64, ::std::function<::ui::AnimationStatus(::mce::TimeStep const&)>> function;
-        // NOLINTEND
-    };
-
     using animationFunction_t = ::std::function<::ui::AnimationStatus(::mce::TimeStep const&)>;
 
     using animationList_t = ::std::vector<::UIAnimationController::AnimationUIControlFunctionCallback>;
 
+    struct AnimationUIControlFunctionCallback {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::weak_ptr<::UIControl>                                   control;
+        ::std::function<::ui::AnimationStatus(::mce::TimeStep const&)> function;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~AnimationUIControlFunctionCallback();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::UIAnimationController::AnimationUIControlFunctionCallback>>
-        animationListFixedTimestep;
-    ::ll::TypedStorage<8, 24, ::std::vector<::UIAnimationController::AnimationUIControlFunctionCallback>>
-        animationListRenderTimestep;
+    ::std::vector<::UIAnimationController::AnimationUIControlFunctionCallback> animationListFixedTimestep;
+    ::std::vector<::UIAnimationController::AnimationUIControlFunctionCallback> animationListRenderTimestep;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI UIAnimationController();
+
+    MCNAPI ~UIAnimationController();
+
+    MCNAPI ::std::weak_ptr<::UIControl> _getWeakFromPtr(::UIControl* control);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    UIAnimationController() = default;
+
+    ~UIAnimationController() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -55,5 +91,21 @@ public:
         ::mce::TimeStep const&                                                      timeStep,
         ::std::vector<::ScreenEvent>&                                               screenEvents
     );
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -22,14 +22,8 @@ class PaperDollBaseActorRenderContext : public ::IPaperDollRenderContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BaseActorRenderContext&> mContext;
+    ::BaseActorRenderContext& mContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PaperDollBaseActorRenderContext& operator=(PaperDollBaseActorRenderContext const&);
-    PaperDollBaseActorRenderContext(PaperDollBaseActorRenderContext const&);
-    PaperDollBaseActorRenderContext();
 
 public:
     // virtual functions
@@ -61,6 +55,40 @@ public:
     virtual ::SubClientId getClientSubId() /*override*/;
 
     virtual ::std::optional<::AABB> getDefaultPoseBounds(::HashedString const& rendererName) /*override*/;
+
+    virtual ~PaperDollBaseActorRenderContext() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PaperDollBaseActorRenderContext(::BaseActorRenderContext& context);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit PaperDollBaseActorRenderContext(::BaseActorRenderContext& context);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PaperDollBaseActorRenderContext& operator=(PaperDollBaseActorRenderContext const&);
+    PaperDollBaseActorRenderContext();
+    PaperDollBaseActorRenderContext(PaperDollBaseActorRenderContext const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BaseActorRenderContext& context);
+#endif
     // NOLINTEND
 
 public:

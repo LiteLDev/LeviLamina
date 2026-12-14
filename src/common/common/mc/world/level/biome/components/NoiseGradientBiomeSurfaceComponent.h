@@ -3,41 +3,45 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/shared_types/FloatRange.h"
+#endif
 #include "mc/deps/shared_types/v1_26_30/NoiseDescriptor.h"
 #include "mc/world/level/biome/components/BiomeComponentBase.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/block/NoiseBlockSpecifier.h"
+#endif
 #include "mc/world/level/levelgen/synth/MultiOctaveNoiseImpl.h"
 #include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
 
 // auto generated forward declare list
 // clang-format off
 class Block;
+#if defined(LL_PLAT_A)
 struct NoiseBlockSpecifier;
+#endif
 // clang-format on
 
 struct NoiseGradientBiomeSurfaceComponent : public ::BiomeComponentBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Block const*>>            mNonReplaceableBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::NoiseBlockSpecifier>>     mGradientBlockRanges;
-    ::ll::TypedStorage<8, 64, ::SharedTypes::v1_26_30::NoiseDescriptor> mNoiseDescriptor;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>>>>
-        mNoise;
+    ::std::vector<::Block const*>            mNonReplaceableBlocks;
+    ::std::vector<::NoiseBlockSpecifier>     mGradientBlockRanges;
+    ::SharedTypes::v1_26_30::NoiseDescriptor mNoiseDescriptor;
+    ::std::unique_ptr<::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>>> mNoise;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NoiseGradientBiomeSurfaceComponent() /*override*/;
+    virtual ~NoiseGradientBiomeSurfaceComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

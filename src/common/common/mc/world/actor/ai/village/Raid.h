@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/shared_types/legacy/Difficulty.h"
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/level/Tick.h"
 
@@ -26,9 +27,9 @@ public:
     };
 
     enum class RaidStatus : int {
-        Ongoing = 0,
-        Victory = 1,
-        Defeat  = 2,
+        ONGOING = 0,
+        VICTORY = 1,
+        DEFEAT  = 2,
     };
 
     using ActorIDCollection = ::std::unordered_set<::ActorUniqueID>;
@@ -62,39 +63,37 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::Raid::RaidState>                             mCurrentRaidState;
-    ::ll::TypedStorage<4, 4, ::Raid::RaidStatus>                            mRaidStatus;
-    ::ll::TypedStorage<1, 1, uchar>                                         mCurrentGroupNumber;
-    ::ll::TypedStorage<1, 1, uchar>                                         mNumGroupsInRaid;
-    ::ll::TypedStorage<8, 8, ::Tick>                                        mGameTick;
-    ::ll::TypedStorage<8, 8, ::Tick>                                        mTicksInState;
-    ::ll::TypedStorage<4, 4, int>                                           mRaidPreparationTime;
-    ::ll::TypedStorage<4, 4, int const>                                     mGroupCompleteDelay;
-    ::ll::TypedStorage<4, 4, int>                                           mTicksUntilGroupComplete;
-    ::ll::TypedStorage<4, 4, int const>                                     mLocationHelpDelay;
-    ::ll::TypedStorage<4, 4, int>                                           mTicksUntilLocationHelp;
-    ::ll::TypedStorage<4, 4, int const>                                     mFinishedDelay;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                       mCurrentGroupSpawnPoint;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ActorUniqueID>>        mRaiders;
-    ::ll::TypedStorage<1, 1, uchar>                                         mNumRaidersSpawnedInCurrentGroup;
-    ::ll::TypedStorage<4, 4, float>                                         mCurrentGroupTotalMaxHealth;
-    ::ll::TypedStorage<1, 1, uchar const>                                   mAllowedSpawnFailures;
-    ::ll::TypedStorage<1, 1, uchar>                                         mSpawnFailures;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ActorUniqueID>>        mHeroesOfTheVillage;
-    ::ll::TypedStorage<8, 64, ::std::function<bool(uint64, ::Vec3&)> const> mPickSpawnPointCallback;
-    ::ll::
-        TypedStorage<8, 64, ::std::function<bool(uint64, ::Vec3, uchar, ::std::unordered_set<::ActorUniqueID>&)> const>
-                                                                                   mSpawnGroupCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::ActorUniqueID const&)> const> mDoesActorExistCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()> const>                       mIsVillageDefeatedCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Raid const&)>>                mOnSpawnPointChosenCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Raid const&)>>                mOnGroupSpawnedCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Raid const&)>>                mOnAwardRewardsCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Raid const&)>>                mOnHelpLocateRaidersCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Raid const&)>>                mOnVillageDefeatedCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::ActorUniqueID const&)>>       mApplyHeroOfTheVillageCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::ActorUniqueID const&)>>       mOnActorRemovedFromRaidCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<float(::ActorUniqueID const&)>>      mGetRaiderHealthCallback;
+    ::Raid::RaidState                            mCurrentRaidState;
+    ::Raid::RaidStatus                           mRaidStatus;
+    uchar                                        mCurrentGroupNumber;
+    uchar                                        mNumGroupsInRaid;
+    ::Tick                                       mGameTick;
+    ::Tick                                       mTicksInState;
+    int                                          mRaidPreparationTime;
+    int const                                    mGroupCompleteDelay;
+    int                                          mTicksUntilGroupComplete;
+    int const                                    mLocationHelpDelay;
+    int                                          mTicksUntilLocationHelp;
+    int const                                    mFinishedDelay;
+    ::Vec3                                       mCurrentGroupSpawnPoint;
+    ::std::unordered_set<::ActorUniqueID>        mRaiders;
+    uchar                                        mNumRaidersSpawnedInCurrentGroup;
+    float                                        mCurrentGroupTotalMaxHealth;
+    uchar const                                  mAllowedSpawnFailures;
+    uchar                                        mSpawnFailures;
+    ::std::unordered_set<::ActorUniqueID>        mHeroesOfTheVillage;
+    ::std::function<bool(uint64, ::Vec3&)> const mPickSpawnPointCallback;
+    ::std::function<bool(uint64, ::Vec3, uchar, ::std::unordered_set<::ActorUniqueID>&)> const mSpawnGroupCallback;
+    ::std::function<bool(::ActorUniqueID const&)> const                                        mDoesActorExistCallback;
+    ::std::function<bool()> const                  mIsVillageDefeatedCallback;
+    ::std::function<void(::Raid const&)>           mOnSpawnPointChosenCallback;
+    ::std::function<void(::Raid const&)>           mOnGroupSpawnedCallback;
+    ::std::function<void(::Raid const&)>           mOnAwardRewardsCallback;
+    ::std::function<void(::Raid const&)>           mOnHelpLocateRaidersCallback;
+    ::std::function<void(::Raid const&)>           mOnVillageDefeatedCallback;
+    ::std::function<void(::ActorUniqueID const&)>  mApplyHeroOfTheVillageCallback;
+    ::std::function<void(::ActorUniqueID const&)>  mOnActorRemovedFromRaidCallback;
+    ::std::function<float(::ActorUniqueID const&)> mGetRaiderHealthCallback;
     // NOLINTEND
 
 public:
@@ -102,8 +101,63 @@ public:
     // NOLINTBEGIN
     MCNAPI void addPlayerToHeroList(::Actor const& actor);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void addRaider(::ActorUniqueID const& actor, float maxHealth);
+#endif
+
     MCNAPI float getBossBarFilledFraction() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 getRemainingRaiders() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI bool isRaider(::ActorUniqueID actor) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isRaider(::ActorUniqueID const actor) const;
+
+    MCNAPI ~Raid();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Raid(
+        int,
+        int,
+        int,
+        int,
+        ::SharedTypes::Legacy::Difficulty,
+        uchar,
+        ::std::function<bool(uint64, ::Vec3&)>&&,
+        ::std::function<bool(uint64, ::Vec3, uchar, ::std::unordered_set<::ActorUniqueID>&)>&&,
+        ::std::function<bool(::ActorUniqueID const&)>&&,
+        ::std::function<bool()>&&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Raid();
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Vec3 const& INVALID_SPAWN_POINT();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

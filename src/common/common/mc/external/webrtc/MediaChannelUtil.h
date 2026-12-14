@@ -4,10 +4,22 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/ArrayView.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/DiffServCodePoint.h"
+#include "mc/external/webrtc/MediaChannelNetworkInterface.h"
+#include "mc/external/webrtc/Socket.h"
+#endif
 #include "mc/external/webrtc/Transport.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace webrtc { class CopyOnWriteBuffer; }
+#endif
+namespace webrtc { class TaskQueueBase; }
+#if defined(LL_PLAT_A)
+namespace webrtc { struct AsyncSocketPacketOptions; }
+#endif
 namespace webrtc { struct PacketOptions; }
 // clang-format on
 
@@ -25,27 +37,107 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk6a23b6;
-        ::ll::UntypedStorage<8, 8> mUnkaa5e16;
+        ::ll::UntypedStorage<8, 8> mUnkcc8634;
+        ::ll::UntypedStorage<8, 8> mUnk684bf3;
         ::ll::UntypedStorage<1, 1> mUnk26bb0d;
-        ::ll::UntypedStorage<8, 8> mUnk221863;
-        ::ll::UntypedStorage<4, 4> mUnkebed19;
+        ::ll::UntypedStorage<8, 8> mUnke0973e;
+        ::ll::UntypedStorage<4, 4> mUnk98e502;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        TransportForMediaChannels& operator=(TransportForMediaChannels const&);
-        TransportForMediaChannels(TransportForMediaChannels const&);
-        TransportForMediaChannels();
 
     public:
         // virtual functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         virtual ~TransportForMediaChannels() /*override*/ = default;
+#endif
 
-        virtual bool SendRtp(::webrtc::ArrayView<uchar const>, ::webrtc::PacketOptions const&) /*override*/;
+#if defined(LL_PLAT_A)
+        virtual ~TransportForMediaChannels() /*override*/;
+#endif
 
-        virtual bool SendRtcp(::webrtc::ArrayView<uchar const>, ::webrtc::PacketOptions const&) /*override*/;
+        virtual bool
+        SendRtp(::webrtc::ArrayView<uchar const> packet, ::webrtc::PacketOptions const& options) /*override*/;
+
+        virtual bool
+        SendRtcp(::webrtc::ArrayView<uchar const> packet, ::webrtc::PacketOptions const& options) /*override*/;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI TransportForMediaChannels(::webrtc::TaskQueueBase* network_thread, bool enable_dscp);
+
+        MCNAPI bool
+        DoSendPacket(::webrtc::CopyOnWriteBuffer* packet, bool rtcp, ::webrtc::AsyncSocketPacketOptions const& options);
+
+        MCNAPI void SetInterface(::webrtc::MediaChannelNetworkInterface* iface);
+
+        MCNAPI int
+        SetOption(::webrtc::MediaChannelNetworkInterface::SocketType type, ::webrtc::Socket::Option opt, int option);
+
+        MCNAPI int SetOptionLocked(
+            ::webrtc::MediaChannelNetworkInterface::SocketType type,
+            ::webrtc::Socket::Option                           opt,
+            int                                                option
+        );
+
+        MCNAPI void SetPreferredDscp(::webrtc::DiffServCodePoint new_dscp);
+
+        MCNAPI ::webrtc::AsyncSocketPacketOptions TranslatePacketOptions(::webrtc::PacketOptions const& options);
+
+        MCNAPI void UpdateDscp();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        TransportForMediaChannels(::webrtc::TaskQueueBase* network_thread, bool enable_dscp);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        TransportForMediaChannels& operator=(TransportForMediaChannels const&);
+        TransportForMediaChannels();
+        TransportForMediaChannels(TransportForMediaChannels const&);
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::webrtc::TaskQueueBase* network_thread, bool enable_dscp);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
+        // virtual function thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool $SendRtp(::webrtc::ArrayView<uchar const> packet, ::webrtc::PacketOptions const& options);
+
+        MCNAPI bool $SendRtcp(::webrtc::ArrayView<uchar const> packet, ::webrtc::PacketOptions const& options);
+#endif
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -53,21 +145,96 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1>  mUnk7fdc61;
-    ::ll::UntypedStorage<8, 48> mUnkf64d38;
+    ::ll::UntypedStorage<8, 48> mUnk9ff5de;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MediaChannelUtil& operator=(MediaChannelUtil const&);
-    MediaChannelUtil(MediaChannelUtil const&);
-    MediaChannelUtil();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~MediaChannelUtil() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~MediaChannelUtil();
+#endif
 
     virtual int GetRtpSendTimeExtnId() const;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MediaChannelUtil(::webrtc::TaskQueueBase* network_thread, bool enable_dscp);
+
+    MCNAPI bool DscpEnabled() const;
+
+    MCNAPI bool ExtmapAllowMixed() const;
+
+    MCNAPI bool HasNetworkInterface() const;
+
+    MCNAPI bool SendPacket(::webrtc::CopyOnWriteBuffer* packet, ::webrtc::AsyncSocketPacketOptions const& options);
+
+    MCNAPI bool SendRtcp(::webrtc::CopyOnWriteBuffer* packet, ::webrtc::AsyncSocketPacketOptions const& options);
+
+    MCNAPI void SetExtmapAllowMixed(bool extmap_allow_mixed);
+
+    MCNAPI void SetInterface(::webrtc::MediaChannelNetworkInterface* iface);
+
+    MCNAPI int
+    SetOption(::webrtc::MediaChannelNetworkInterface::SocketType type, ::webrtc::Socket::Option opt, int option);
+
+    MCNAPI void SetPreferredDscp(::webrtc::DiffServCodePoint new_dscp);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MediaChannelUtil(::webrtc::TaskQueueBase* network_thread, bool enable_dscp);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MediaChannelUtil& operator=(MediaChannelUtil const&);
+    MediaChannelUtil();
+    MediaChannelUtil(MediaChannelUtil const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::TaskQueueBase* network_thread, bool enable_dscp);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // virtual function thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI int $GetRtpSendTimeExtnId() const;
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

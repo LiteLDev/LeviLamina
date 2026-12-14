@@ -4,9 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
-#include "mc/client/realms/domains/commerce/RealmsPurchaseFailureReason.h"
-#include "mc/client/realms/domains/commerce/RealmsPurchaseState.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -21,25 +18,17 @@ class RealmsPurchaseQuery : public ::OreUI::QueryBase<::OreUI::RealmsPurchaseQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Realms::RealmsPurchase>> mRealmsPurchase;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>           mStateChangedSubscription;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::RealmsPurchaseState, ::Realms::RealmsPurchaseState>> mState;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::Realms::RealmsPurchaseFailureReason, ::Realms::RealmsPurchaseFailureReason>>
-                                                              mFailureReason;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mPurchaseDisabledDueToStoreVersion;
+    ::std::weak_ptr<::Realms::RealmsPurchase>        mRealmsPurchase;
+    ::Bedrock::PubSub::Subscription                  mStateChangedSubscription;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mState;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mFailureReason;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mPurchaseDisabledDueToStoreVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsPurchaseQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsPurchaseQuery() /*override*/ = default;
+    virtual ~RealmsPurchaseQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -49,15 +38,43 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPurchaseQuery();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[49]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

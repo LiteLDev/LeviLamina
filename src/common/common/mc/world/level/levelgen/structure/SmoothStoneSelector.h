@@ -23,31 +23,51 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Block const*> mStoneBrick;
-        ::ll::TypedStorage<8, 8, ::Block const*> mInfestedStoneBrick;
-        ::ll::TypedStorage<8, 8, ::Block const*> mAirBlock;
-        ::ll::TypedStorage<8, 8, ::Block const*> mCrackedStoneBrick;
-        ::ll::TypedStorage<8, 8, ::Block const*> mMossyStoneBrick;
+        ::Block const* mStoneBrick;
+        ::Block const* mInfestedStoneBrick;
+        ::Block const* mAirBlock;
+        ::Block const* mCrackedStoneBrick;
+        ::Block const* mMossyStoneBrick;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::SmoothStoneSelector::LocalRegistry> mLocalRegistry;
+    ::SmoothStoneSelector::LocalRegistry mLocalRegistry;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::Block const& next(::Random& random, int, int, int, bool isEdge) const /*override*/;
+
+    virtual ~SmoothStoneSelector() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SmoothStoneSelector(::Block const*, ::Block const*, ::Block const*, ::Block const*, ::Block const*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SmoothStoneSelector();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Block const& $next(::Random& random, int, int, int, bool isEdge) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

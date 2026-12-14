@@ -9,7 +9,7 @@ struct MolangOffsetPlaceholder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mName;
-    ::ll::TypedStorage<8, 8, uint64>          mResourceOffset;
+    ::HashedString mName;
+    uint64         mResourceOffset;
     // NOLINTEND
 };

@@ -7,5 +7,5 @@ enum class Rarity : int {
     Uncommon = 1,
     Rare     = 2,
     Epic     = 3,
-    Count    = 4,
+    _count   = 4,
 };

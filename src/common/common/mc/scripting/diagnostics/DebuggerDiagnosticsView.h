@@ -28,32 +28,30 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnkf3ef35;
-    ::ll::UntypedStorage<8, 32> mUnk9b3592;
-    ::ll::UntypedStorage<8, 32> mUnkeac736;
-    ::ll::UntypedStorage<4, 4>  mUnk7e0f5c;
-    ::ll::UntypedStorage<4, 4>  mUnk83ee49;
-    ::ll::UntypedStorage<8, 40> mUnk3e8c92;
-    ::ll::UntypedStorage<8, 40> mUnke9a61a;
-    ::ll::UntypedStorage<4, 8>  mUnke64193;
-    ::ll::UntypedStorage<8, 16> mUnk91a459;
-    ::ll::UntypedStorage<8, 16> mUnk97d303;
-    ::ll::UntypedStorage<8, 40> mUnk55ac29;
-    ::ll::UntypedStorage<8, 32> mUnk966694;
-    ::ll::UntypedStorage<8, 40> mUnk520d94;
-    ::ll::UntypedStorage<8, 32> mUnkc05318;
+    ::ll::UntypedStorage<1, 1>                     mUnkf3ef35;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk2072c8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk8b2fc5;
+    ::ll::UntypedStorage<4, 4>                     mUnk500bac;
+    ::ll::UntypedStorage<4, 4>                     mUnkaa5260;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk464a04;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk1a95aa;
+    ::ll::UntypedStorage<4, 8>                     mUnk99643f;
+    ::ll::UntypedStorage<8, 16>                    mUnkda9b75;
+    ::ll::UntypedStorage<8, 16>                    mUnk593aae;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnke5929d;
+    ::ll::UntypedStorage<8, 32>                    mUnkc42257;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk65ed1f;
+    ::ll::UntypedStorage<8, 32>                    mUnkc4ade1;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DebuggerDiagnosticsView();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI DebuggerDiagnosticsView(::DebuggerDiagnosticsView&&);
-
     MCNAPI DebuggerDiagnosticsView(::DebuggerDiagnosticsView const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI DebuggerDiagnosticsView(::DebuggerDiagnosticsView&&);
+#endif
 
     MCNAPI DebuggerDiagnosticsView(
         ::std::string                          name,
@@ -62,11 +60,17 @@ public:
         ::DebuggerDiagnosticsView::DisplayType displayType
     );
 
-    MCNAPI ::DebuggerDiagnosticsView& operator=(::DebuggerDiagnosticsView&&);
+    MCNAPI ~DebuggerDiagnosticsView();
 
     MCNAPI ::DebuggerDiagnosticsView& operator=(::DebuggerDiagnosticsView const&);
 
-    MCNAPI ~DebuggerDiagnosticsView();
+    MCNAPI ::DebuggerDiagnosticsView& operator=(::DebuggerDiagnosticsView&&);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DebuggerDiagnosticsView() = default;
     // NOLINTEND
 
 public:
@@ -78,11 +82,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::DebuggerDiagnosticsView&&);
+    MCNAPI void* $constructor(::DebuggerDiagnosticsView const&);
 
-    MCNAPI void* $ctor(::DebuggerDiagnosticsView const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::DebuggerDiagnosticsView&&);
+#endif
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string                          name,
         ::std::string                          statGroupId,
         ::DebuggerDiagnosticsView::DataSource  dataSource,
@@ -93,6 +99,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

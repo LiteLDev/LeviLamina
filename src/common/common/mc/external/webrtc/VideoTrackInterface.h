@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/MediaStreamTrackInterface.h"
-#include "mc/external/webrtc/VideoSinkInterface.h"
 #include "mc/external/webrtc/VideoSourceInterface.h"
 
 // auto generated forward declare list
@@ -12,6 +11,7 @@
 namespace webrtc { class VideoFrame; }
 namespace webrtc { class VideoTrackSourceInterface; }
 namespace webrtc { struct VideoSinkWants; }
+namespace webrtc { template <typename T0> class VideoSinkInterface; }
 // clang-format on
 
 namespace webrtc {
@@ -21,10 +21,10 @@ class VideoTrackInterface : public ::webrtc::MediaStreamTrackInterface,
 public:
     // VideoTrackInterface inner types define
     enum class ContentHint : int {
-        KNone     = 0,
-        KFluid    = 1,
-        KDetailed = 2,
-        KText     = 3,
+        kNone     = 0,
+        kFluid    = 1,
+        kDetailed = 2,
+        kText     = 3,
     };
 
 public:
@@ -49,7 +49,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -63,8 +63,18 @@ public:
     MCNAPI ::webrtc::VideoTrackInterface::ContentHint $content_hint() const;
 
     MCNAPI void $set_content_hint(::webrtc::VideoTrackInterface::ContentHint a1);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForNotifierInterface();
+
+    MCNAPI static void** $vftableForVideoSourceInterface();
+#endif
     // NOLINTEND
 };
 

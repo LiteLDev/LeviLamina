@@ -12,9 +12,9 @@ struct BlockHitInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> pos;
-    ::ll::TypedStorage<1, 1, uchar>       face;
-    ::ll::TypedStorage<4, 12, ::Vec3>     faceLocation;
+    ::BlockPos pos;
+    uchar      face;
+    ::Vec3     faceLocation;
     // NOLINTEND
 };
 

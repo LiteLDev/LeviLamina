@@ -4,20 +4,26 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
-#include "mc/deps/core/utility/buffer_span.h"
 #include "mc/world/level/ChunkPos.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Biome;
+#endif
 class BiomeSource;
 class BlockPos;
 class BlockSource;
 class BoundingBox;
 class Dimension;
 class IPreliminarySurfaceProvider;
+#if defined(LL_PLAT_A)
+class LevelChunk;
+#endif
 class Random;
 class StructureStart;
 struct BiomeIdType;
+template <typename T0> class buffer_span;
 // clang-format on
 
 class StructureFeature {
@@ -28,22 +34,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mStructureFeatureType;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ChunkPos, ::std::unique_ptr<::StructureStart>>> mCachedStructures;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex>                                                    mCacheMutex;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ChunkPos>>                                      mVisitedPositions;
-    ::ll::TypedStorage<4, 4, uint>                                                                   mRadius;
-    ::ll::TypedStorage<4, 4, int>                                                                    mXScale;
-    ::ll::TypedStorage<4, 4, int>                                                                    mZScale;
-    ::ll::TypedStorage<8, 80, ::std::mutex>              mCreateBlueprintsAndVisitedPositionsMutex;
-    ::ll::TypedStorage<8, 72, ::std::condition_variable> mBlueprintWaitVar;
-    ::ll::TypedStorage<4, 4, ::std::atomic<int>>         mActiveBlueprintCreateCount;
-    ::ll::TypedStorage<1, 1, ::std::atomic<bool>>        mBlueprintsFinished;
+    ::HashedString                                                        mStructureFeatureType;
+    ::std::unordered_map<::ChunkPos, ::std::unique_ptr<::StructureStart>> mCachedStructures;
+    LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mCacheMutex;
+    ::std::unordered_set<::ChunkPos> mVisitedPositions;
+    uint                             mRadius;
+    int                              mXScale;
+    int                              mZScale;
+    ::std::mutex                     mCreateBlueprintsAndVisitedPositionsMutex;
+    ::std::condition_variable        mBlueprintWaitVar;
+    ::std::atomic<int>               mActiveBlueprintCreateCount;
+    ::std::atomic<bool>              mBlueprintsFinished;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StructureFeature();
 
 public:
     // virtual functions
@@ -89,26 +91,56 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI StructureFeature(uint seed, ::HashedString structureFeatureType);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) StructureFeature(uint seed, ::HashedString structureFeatureType);
 
-    MCAPI void createBlueprints(
+#if defined(LL_PLAT_A)
+    MCNAPI void addHardcodedSpawnAreas(::LevelChunk& lc);
+
+    MCNAPI ::BlockPos chunkStartAtSurfaceLevel(
+        ::IPreliminarySurfaceProvider const& preliminarySurfaceLevel,
+        ::ChunkPos                           pos,
+        int const                            defaultYLevel
+    );
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void createBlueprints(
         ::Dimension&                         dimension,
         ::ChunkPos const&                    cp,
         ::BiomeSource const&                 biomeSource,
         ::IPreliminarySurfaceProvider const& preliminarySurfaceLevel
     );
 
-    MCAPI void foreachIntersectingStructureStart(::BoundingBox const& bb, ::std::function<void(::StructureStart&)> fn);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::ChunkPos> findFarAwayStructures(::buffer_span<::ChunkPos> activeChunks, uint safetyBorder);
+#endif
 
-    MCAPI void garbageCollectBlueprints(::buffer_span<::ChunkPos> activeChunks, uint safetyBorder);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void foreachIntersectingStructureStart(::BoundingBox const& bb, ::std::function<void(::StructureStart&)> fn);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void garbageCollectBlueprints(::buffer_span<::ChunkPos> activeChunks, uint safetyBorder);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isInsideBoundingFeature(int cellX, int cellY, int cellZ);
+
+    MCNAPI bool postProcess(::BlockSource& region, ::Random& random, int chunkX, int chunkZ);
+#endif
 
     MCNAPI void postProcessMobsAt(::BlockSource& region, int chunkWestBlock, int chunkNorthBlock, ::Random& random);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructureFeature();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static bool findNearestFeaturePositionBySpacing(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool findNearestFeaturePositionBySpacing(
         ::Dimension&                           dimension,
         ::IPreliminarySurfaceProvider const&   preliminarySurfaceLevel,
         ::StructureFeature&                    feature,
@@ -124,6 +156,14 @@ public:
         bool                                   mustBeInNewChunks
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::pair<::BlockPos const, ::Biome const*> getBiomeForFeatureGeneration(
+        ::BiomeSource const&                 biomeSource,
+        ::ChunkPos const&                    chunkPos,
+        ::IPreliminarySurfaceProvider const& preliminarySurfaceLevel
+    );
+#endif
+
     MCNAPI static ::ChunkPos getChunkPosInSpace(
         ::ChunkPos const& cp,
         ::Random&         random,
@@ -133,30 +173,35 @@ public:
         int               salt,
         bool              tiltedSpacing
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void setRandomSeedFor(::Random& result, int x, int z, int salt, uint levelSeed);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(uint seed, ::HashedString structureFeatureType);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(uint seed, ::HashedString structureFeatureType);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD bool $shouldAddHardcodedSpawnAreas() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $shouldAddHardcodedSpawnAreas() const;
 
-    MCFOLD bool $shouldPostProcessMobs() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $shouldPostProcessMobs() const;
 
-    MCFOLD ::gsl::span<::BiomeIdType const> $getRequiredBiomes() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::gsl::span<::BiomeIdType const> $getRequiredBiomes() const;
 
-    MCAPI bool $getNearestGeneratedFeature(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $getNearestGeneratedFeature(
         ::Dimension&                           dimension,
         ::BiomeSource const&                   biomeSource,
         ::BlockPos const&                      origin,
@@ -166,9 +211,7 @@ public:
         ::std::optional<::HashedString> const& biomeTag
     );
 
-    MCAPI ::StructureStart* $getStructureAt(int cellX, int cellY, int cellZ);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructureStart* $getStructureAt(int cellX, int cellY, int cellZ);
     // NOLINTEND
 
 public:

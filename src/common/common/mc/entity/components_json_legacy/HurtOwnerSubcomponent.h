@@ -17,9 +17,9 @@ class HurtOwnerSubcomponent : public ::OnHitSubcomponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mOwnerDamage;
-    ::ll::TypedStorage<1, 1, bool>  mKnockback;
-    ::ll::TypedStorage<1, 1, bool>  mIgnite;
+    float mOwnerDamage;
+    bool  mKnockback;
+    bool  mIgnite;
     // NOLINTEND
 
 public:
@@ -32,6 +32,8 @@ public:
     virtual void doOnHitEffect(::Actor& owner, ::ProjectileComponent&) /*override*/;
 
     virtual char const* getName() const /*override*/;
+
+    virtual ~HurtOwnerSubcomponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -44,7 +46,13 @@ public:
     MCNAPI void $doOnHitEffect(::Actor& owner, ::ProjectileComponent&);
 
     MCNAPI char const* $getName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -8,6 +8,7 @@ class PrivateKeyManager;
 // clang-format on
 
 namespace ServerIdentityKeyStorage {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool deleteServerIdentityKey(::std::string const& keyPath);

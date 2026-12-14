@@ -15,16 +15,19 @@ struct ActorBeforeAcquireItemEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor&>                mActor;
-    ::ll::TypedStorage<8, 8, ::Actor&>                mItem;
-    ::ll::TypedStorage<4, 4, int>                     mAmountAcquired;
-    ::ll::TypedStorage<4, 4, ::ItemAcquisitionMethod> mAcquireMethod;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>        mSecondaryActorContext;
+    ::Actor&                mActor;
+    ::Actor&                mItem;
+    int                     mAmountAcquired;
+    ::ItemAcquisitionMethod mAcquireMethod;
+    ::WeakEntityRef         mSecondaryActorContext;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ActorBeforeAcquireItemEvent& operator=(ActorBeforeAcquireItemEvent const&);
-    ActorBeforeAcquireItemEvent(ActorBeforeAcquireItemEvent const&);
     ActorBeforeAcquireItemEvent();
+#endif
+    // NOLINTEND
 };

@@ -6,6 +6,6 @@ struct HowToPlayScreenControllerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(int)>> mChangeTab;
+    ::std::function<void(int)> mChangeTab;
     // NOLINTEND
 };

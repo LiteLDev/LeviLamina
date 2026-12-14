@@ -8,13 +8,15 @@
 namespace SharedTypes::v1_26_20 {
 
 struct UsesUniformAirDragDefinition
-: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_26_20::UsesUniformAirDragDefinition, 128> {
+: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_26_20::UsesUniformAirDragDefinition, (::ActorFlags)128> {
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& TITLE();
+#endif
     // NOLINTEND
 };
 

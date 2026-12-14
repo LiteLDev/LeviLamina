@@ -31,6 +31,14 @@ public:
 
     virtual ::std::shared_ptr<::ContainerValidationCommitObject>
     postCommitItemRemoved(::ContainerEnumName const containerEnumName, int const slot, ::ItemStack const&) /*override*/;
+
+    virtual ~AnvilContainerScreenValidator() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AnvilContainerScreenValidator() = default;
     // NOLINTEND
 
 public:
@@ -38,7 +46,7 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isCraftingImplemented();
 
-    MCAPI ::ContainerValidationCraftResult $getCraftResult(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ContainerValidationCraftResult $getCraftResult(
         ::ContainerScreenContext const&                     screenContext,
         ::ContainerScreenValidation&                        screenValidation,
         ::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs,
@@ -47,7 +55,13 @@ public:
 
     MCNAPI ::std::shared_ptr<::ContainerValidationCommitObject>
     $postCommitItemRemoved(::ContainerEnumName const containerEnumName, int const slot, ::ItemStack const&);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

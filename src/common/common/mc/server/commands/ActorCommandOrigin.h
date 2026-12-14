@@ -23,20 +23,14 @@ class ActorCommandOrigin : public ::CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mEntityId;
-    ::ll::TypedStorage<8, 8, ::Level&>        mLevel;
+    ::ActorUniqueID mEntityId;
+    ::Level&        mLevel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorCommandOrigin& operator=(ActorCommandOrigin const&);
-    ActorCommandOrigin(ActorCommandOrigin const&);
-    ActorCommandOrigin();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ActorCommandOrigin() /*override*/ = default;
+    virtual ~ActorCommandOrigin() /*override*/;
 
     virtual ::std::string const& getRequestId() const /*override*/;
 
@@ -65,6 +59,48 @@ public:
     virtual ::CompoundTag serialize() const /*override*/;
 
     virtual bool isValid() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ActorCommandOrigin(::Actor& origin);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ActorCommandOrigin(::Actor& origin);
+#endif
+
+    ActorCommandOrigin(::ActorUniqueID, ::Level&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorCommandOrigin& operator=(ActorCommandOrigin const&);
+    ActorCommandOrigin();
+    ActorCommandOrigin(ActorCommandOrigin const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Actor& origin);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -97,8 +133,6 @@ public:
     MCNAPI ::CompoundTag $serialize() const;
 
     MCNAPI bool $isValid() const;
-
-
     // NOLINTEND
 
 public:

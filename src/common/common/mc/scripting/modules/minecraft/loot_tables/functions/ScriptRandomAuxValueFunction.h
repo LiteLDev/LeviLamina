@@ -9,6 +9,7 @@
 // clang-format off
 class LootItemFunction;
 class SetItemDataFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptRandomAuxValueFunction : public ::ScriptModuleMinecraft::ScriptLootI
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SetItemDataFunction const&> mFunction;
+    ::SetItemDataFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptRandomAuxValueFunction& operator=(ScriptRandomAuxValueFunction const&);
-    ScriptRandomAuxValueFunction(ScriptRandomAuxValueFunction const&);
-    ScriptRandomAuxValueFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptRandomAuxValueFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptRandomAuxValueFunction(::Scripting::WeakLifetimeScope const&, ::SetItemDataFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptRandomAuxValueFunction& operator=(ScriptRandomAuxValueFunction const&);
+    ScriptRandomAuxValueFunction();
+    ScriptRandomAuxValueFunction(ScriptRandomAuxValueFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

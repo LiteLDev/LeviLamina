@@ -10,13 +10,9 @@ class FeatureTypeVersion {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::SemVersion> mFormatVersion;
-    ::ll::TypedStorage<1, 1, bool>          mIsInternal;
+    ::SemVersion mFormatVersion;
+    bool         mIsInternal;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FeatureTypeVersion();
 
 public:
     // member functions
@@ -25,8 +21,16 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FeatureTypeVersion() = default;
+
+    FeatureTypeVersion(::SemVersion, ::SemVersion, bool);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::FeatureLoading::FeatureVersion version, bool isInternal);
+    MCNAPI void* $constructor(::FeatureLoading::FeatureVersion version, bool isInternal);
     // NOLINTEND
 };

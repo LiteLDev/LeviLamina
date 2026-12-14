@@ -3,8 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
+#include "mc/deps/core/math/Vec3.h"
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FoliageBlock.h"
 #include "mc/world/phys/AABB.h"
 
@@ -18,18 +19,15 @@ class GetCollisionShapeInterface;
 class IConstBlockSource;
 class Player;
 namespace BlockEvents { class BlockPlaceEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class DoublePlantBaseBlock : public ::FoliageBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::AABB> mBottomVisualShape;
+    ::AABB mBottomVisualShape;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DoublePlantBaseBlock();
 
 public:
     // virtual functions
@@ -67,6 +65,8 @@ public:
         /*override*/;
 
     virtual ::Block const& _keepRelevantStateForDropping(::Block const& block) const;
+
+    virtual ~DoublePlantBaseBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -78,9 +78,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DoublePlantBaseBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -115,8 +121,6 @@ public:
     MCNAPI bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
 
     MCNAPI ::Block const& $_keepRelevantStateForDropping(::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

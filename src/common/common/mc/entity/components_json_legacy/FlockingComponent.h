@@ -16,39 +16,45 @@ class FlockingComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                            mInWater;
-    ::ll::TypedStorage<1, 1, bool>                            mMatchVariant;
-    ::ll::TypedStorage<1, 1, bool>                            mUseCenterOfMass;
-    ::ll::TypedStorage<1, 1, bool>                            mIsLeader;
-    ::ll::TypedStorage<1, 1, bool>                            mInFlock;
-    ::ll::TypedStorage<1, 1, bool>                            mIsEnabled;
-    ::ll::TypedStorage<1, 1, bool>                            mHasTargetGoal;
-    ::ll::TypedStorage<1, 1, bool>                            mUsingDirection;
-    ::ll::TypedStorage<4, 4, int>                             mFlockLimit;
-    ::ll::TypedStorage<4, 4, float>                           mLonerChance;
-    ::ll::TypedStorage<4, 4, float>                           mGoalWeight;
-    ::ll::TypedStorage<4, 4, float>                           mInfluenceRadius;
-    ::ll::TypedStorage<4, 4, float>                           mBreachInfluence;
-    ::ll::TypedStorage<4, 4, float>                           mSeparationWeight;
-    ::ll::TypedStorage<4, 4, float>                           mSeparationThreshold;
-    ::ll::TypedStorage<4, 4, float>                           mCohesionWeight;
-    ::ll::TypedStorage<4, 4, float>                           mCohesionThreshold;
-    ::ll::TypedStorage<4, 4, float>                           mInnerCohesionThreshold;
-    ::ll::TypedStorage<4, 4, float>                           mMinHeight;
-    ::ll::TypedStorage<4, 4, float>                           mMaxHeight;
-    ::ll::TypedStorage<4, 4, float>                           mBlockDist;
-    ::ll::TypedStorage<4, 4, float>                           mBlockWeight;
-    ::ll::TypedStorage<1, 1, bool>                            mOverspeedRequired;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorUniqueID>> mNeighborhood;
-    ::ll::TypedStorage<4, 12, ::Vec3>                         mCenterOfMass;
-    ::ll::TypedStorage<4, 12, ::Vec3>                         mGroupVelocity;
-    ::ll::TypedStorage<4, 12, ::Vec3>                         mGoalHeading;
-    ::ll::TypedStorage<4, 12, ::Vec3>                         mCurrentHeading;
+    bool                           mInWater;
+    bool                           mMatchVariant;
+    bool                           mUseCenterOfMass;
+    bool                           mIsLeader;
+    bool                           mInFlock;
+    bool                           mIsEnabled;
+    bool                           mHasTargetGoal;
+    bool                           mUsingDirection;
+    int                            mFlockLimit;
+    float                          mLonerChance;
+    float                          mGoalWeight;
+    float                          mInfluenceRadius;
+    float                          mBreachInfluence;
+    float                          mSeparationWeight;
+    float                          mSeparationThreshold;
+    float                          mCohesionWeight;
+    float                          mCohesionThreshold;
+    float                          mInnerCohesionThreshold;
+    float                          mMinHeight;
+    float                          mMaxHeight;
+    float                          mBlockDist;
+    float                          mBlockWeight;
+    bool                           mOverspeedRequired;
+    ::std::vector<::ActorUniqueID> mNeighborhood;
+    ::Vec3                         mCenterOfMass;
+    ::Vec3                         mGroupVelocity;
+    ::Vec3                         mGoalHeading;
+    ::Vec3                         mCurrentHeading;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FlockingComponent();
+
+    MCNAPI void breakFlock(::Actor const& owner);
+#endif
+
     MCNAPI void calculateFlockVector(::Actor const& owner);
 
     MCNAPI void calculateGoalHeading(::Mob& owner);
@@ -64,5 +70,21 @@ public:
     MCNAPI void updateNeighborhoodData(::Actor const& owner);
 
     MCNAPI bool validateVariantEntityTypes(::Actor const& e0, ::Actor const& e1) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FlockingComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

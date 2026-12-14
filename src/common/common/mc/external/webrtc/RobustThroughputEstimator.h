@@ -19,21 +19,15 @@ class RobustThroughputEstimator : public ::webrtc::AcknowledgedBitrateEstimatorI
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnk6214d6;
-    ::ll::UntypedStorage<8, 40> mUnk7088ea;
-    ::ll::UntypedStorage<8, 8>  mUnkf83ed2;
+    ::ll::UntypedStorage<8, 48>                    mUnk3a102d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 48)> mUnkd37d56;
+    ::ll::UntypedStorage<8, 8>                     mUnkdd3730;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RobustThroughputEstimator& operator=(RobustThroughputEstimator const&);
-    RobustThroughputEstimator(RobustThroughputEstimator const&);
-    RobustThroughputEstimator();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RobustThroughputEstimator() /*override*/ = default;
+    virtual ~RobustThroughputEstimator() /*override*/;
 
     virtual void
     IncomingPacketFeedbackVector(::std::vector<::webrtc::PacketResult> const& packet_feedback_vector) /*override*/;
@@ -51,12 +45,32 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit RobustThroughputEstimator(::webrtc::RobustThroughputEstimatorSettings const& settings);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool FirstPacketOutsideWindow();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RobustThroughputEstimator& operator=(RobustThroughputEstimator const&);
+    RobustThroughputEstimator();
+    RobustThroughputEstimator(RobustThroughputEstimator const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RobustThroughputEstimatorSettings const& settings);
+    MCNAPI void* $constructor(::webrtc::RobustThroughputEstimatorSettings const& settings);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -71,8 +85,6 @@ public:
     MCNAPI void $SetAlr(bool);
 
     MCNAPI void $SetAlrEndedTime(::webrtc::Timestamp);
-
-
     // NOLINTEND
 
 public:

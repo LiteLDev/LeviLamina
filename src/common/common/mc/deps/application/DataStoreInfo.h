@@ -8,16 +8,19 @@ struct DataStoreInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16>  mUnk78cca3;
-    ::ll::UntypedStorage<8, 8>   mUnkbb84ee;
-    ::ll::UntypedStorage<8, 192> mUnk4413f7;
+    ::ll::UntypedStorage<8, 16>                     mUnk9fcf00;
+    ::ll::UntypedStorage<8, 8>                      mUnkd4fd78;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 192> mUnk40ca80;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     DataStoreInfo& operator=(DataStoreInfo const&);
-    DataStoreInfo(DataStoreInfo const&);
     DataStoreInfo();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Bedrock::DataStoreDetail

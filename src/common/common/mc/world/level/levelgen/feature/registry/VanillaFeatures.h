@@ -11,11 +11,13 @@ class FeatureTypeFactory;
 // clang-format on
 
 namespace VanillaFeatures {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerFeatureTypes(::FeatureTypeFactory& typeFactories);
 
-MCAPI void registerFeatures(
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void registerFeatures(
     ::FeatureRegistry&       registry,
     ::BaseGameVersion const& baseGameVersion,
     ::Experiments const&     experiment

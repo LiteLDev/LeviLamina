@@ -4,12 +4,23 @@
 
 // auto generated inclusion list
 #include "mc/entity/utilities/IMovementCorrection.h"
+#if defined(LL_PLAT_C)
+#include "mc/legacy/ActorRuntimeID.h"
+#include "mc/network/Packet.h"
+#endif
 #include "mc/network/packet/MobEffectPacket.h"
+#if defined(LL_PLAT_C)
+#include "mc/network/packet/MobEffectPacketPayload.h"
+#include "mc/network/packet/PlayerInputTick.h"
+#include "mc/network/packet/cerealize/core/SerializationMode.h"
+#include "mc/world/effect/EffectDuration.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
 class EntityContext;
+class MobEffectInstance;
 // clang-format on
 
 namespace History {
@@ -18,8 +29,8 @@ struct MobEffectsReplay : public ::IMovementCorrection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::MobEffectPacket>     mPacket;
-    ::ll::TypedStorage<4, 4, ::std::bitset<2> const> mCorrectionTypeBitset;
+    ::MobEffectPacket      mPacket;
+    ::std::bitset<2> const mCorrectionTypeBitset;
     // NOLINTEND
 
 public:
@@ -30,6 +41,28 @@ public:
     virtual void advanceLiveFrame(::Actor& actor, ::std::optional<uint64>) /*override*/;
 
     virtual ::std::bitset<2> getCorrectionTypeBitset() const /*override*/;
+
+    virtual ~MobEffectsReplay() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MobEffectsReplay(::MobEffectPacket, ::std::vector<::MobEffectInstance> const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MobEffectsReplay();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

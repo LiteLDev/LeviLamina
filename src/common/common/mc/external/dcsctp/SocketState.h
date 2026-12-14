@@ -5,10 +5,10 @@
 namespace dcsctp {
 
 enum class SocketState : int {
-    KClosed       = 0,
-    KConnecting   = 1,
-    KConnected    = 2,
-    KShuttingDown = 3,
+    kClosed       = 0,
+    kConnecting   = 1,
+    kConnected    = 2,
+    kShuttingDown = 3,
 };
 
 }

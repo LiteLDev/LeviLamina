@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/world/level/block/ActorBlockBase.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -12,6 +11,7 @@ class Actor;
 class Block;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class Container;
 class ItemStack;
 class Player;
@@ -50,11 +50,17 @@ public:
         /*override*/;
 
     virtual void dispenseFrom(::BlockSource& region, ::BlockPos const& pos) const;
+
+    virtual ~DispenserBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DispenserBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
     MCNAPI ::Vec3 getDispensePosition(::BlockSource& region, ::Vec3 const& pos) const;
@@ -62,6 +68,32 @@ public:
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void ejectItem(
+        ::BlockSource&     region,
+        ::Vec3 const&      pos,
+        uchar              face,
+        ::ItemStack const& item,
+        ::Container&       container,
+        int                slot,
+        int                countLimit
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DispenserBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DispenserBlock();
     // NOLINTEND
 
 public:
@@ -69,9 +101,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static void dropAllItemsFromContainer(::BlockSource& region, ::BlockPos const& pos);
 
-    MCAPI static void
-    ejectItem(::BlockSource& region, ::Vec3 const& pos, uchar face, ::ItemStack const& item, int countLimit);
-
+#if !defined(LL_PLAT_A)
     MCAPI static void ejectItem(
         ::BlockSource&     region,
         ::Vec3 const&      pos,
@@ -81,8 +111,26 @@ public:
         int                slot,
         int                countLimit
     );
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void ejectItem(
+        ::BlockSource&     region,
+        ::Vec3 const&      pos,
+        uchar              face,
+        ::ItemStack const& item,
+        int                countLimit
+    );
 
     MCNAPI static void openInventoryContainer(::Player& player, ::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -115,9 +163,7 @@ public:
 
     MCNAPI bool $allowStateMismatchOnPlacement(::Block const& clientTarget, ::Block const& serverTarget) const;
 
-    MCAPI void $dispenseFrom(::BlockSource& region, ::BlockPos const& pos) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $dispenseFrom(::BlockSource& region, ::BlockPos const& pos) const;
     // NOLINTEND
 
 public:

@@ -3,8 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#endif
 #include "mc/server/commands/Command.h"
 #include "mc/server/commands/CommandFilePath.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/commands/CommandPosition.h"
 #include "mc/world/level/chunk/AreaType.h"
 
@@ -50,34 +57,36 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::FunctionEntry*> mFunctionEntry;
-        ::ll::TypedStorage<8, 32, ::std::string>   mResolvedPath;
-        ::ll::TypedStorage<1, 1, bool>             mIsValid;
+        ::FunctionEntry* mFunctionEntry;
+        ::std::string    mResolvedPath;
+        bool             mIsValid;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScheduleCommand::ScheduleAction> mScheduleAction;
-    ::ll::TypedStorage<4, 4, ::ScheduleCommand::RequestAction>  mRequestAction;
-    ::ll::TypedStorage<4, 4, ::ScheduleCommand::DelayMode>      mDelayMode;
-    ::ll::TypedStorage<1, 1, ::AreaType>                        mAreaType;
-    ::ll::TypedStorage<4, 4, ::ScheduleCommand::ClearType>      mClearType;
-    ::ll::TypedStorage<8, 32, ::CommandFilePath>                mFilePath;
-    ::ll::TypedStorage<4, 16, ::CommandPosition>                mFrom;
-    ::ll::TypedStorage<4, 16, ::CommandPosition>                mTo;
-    ::ll::TypedStorage<4, 4, int>                               mRadius;
-    ::ll::TypedStorage<4, 4, int>                               mTime;
-    ::ll::TypedStorage<1, 1, bool>                              mSecondsSet;
-    ::ll::TypedStorage<1, 1, bool>                              mDaysSet;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mTickingAreaName;
+    ::ScheduleCommand::ScheduleAction mScheduleAction;
+    ::ScheduleCommand::RequestAction  mRequestAction;
+    ::ScheduleCommand::DelayMode      mDelayMode;
+    ::AreaType                        mAreaType;
+    ::ScheduleCommand::ClearType      mClearType;
+    ::CommandFilePath                 mFilePath;
+    ::CommandPosition                 mFrom;
+    ::CommandPosition                 mTo;
+    int                               mRadius;
+    int                               mTime;
+    bool                              mSecondsSet;
+    bool                              mDaysSet;
+    ::std::string                     mTickingAreaName;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~ScheduleCommand() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -88,16 +97,36 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScheduleCommand() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void setup(::CommandRegistry& registry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -9,6 +9,20 @@ class GeneralSettingsScreenControllerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 320, ::GeneralSettingsScreenControllerProxyCallbacks const> mCallbacks;
+    ::GeneralSettingsScreenControllerProxyCallbacks const mCallbacks;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit GeneralSettingsScreenControllerProxy(::GeneralSettingsScreenControllerProxyCallbacks const&);
+
+    ~GeneralSettingsScreenControllerProxy() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GeneralSettingsScreenControllerProxy();
     // NOLINTEND
 };

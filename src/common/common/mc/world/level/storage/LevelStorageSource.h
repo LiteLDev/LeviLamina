@@ -3,11 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
-#include "mc/platform/Result.h"
 #include "mc/world/level/storage/LevelDataLoadResult.h"
 
 // auto generated forward declare list
@@ -20,8 +18,10 @@ class LevelLooseFileStorage;
 class LevelStorage;
 class LevelStorageEventing;
 class Scheduler;
-struct LevelInfoPath;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Core { class Path; }
+namespace Core { template <typename T0> class PathBuffer; }
+struct LevelInfoPath;
 // clang-format on
 
 class LevelStorageSource : public ::Bedrock::EnableNonOwnerReferences {
@@ -100,7 +100,5 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $ensureLevelInitialized(::std::string const&);
-
-
     // NOLINTEND
 };

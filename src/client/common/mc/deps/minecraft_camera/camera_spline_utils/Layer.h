@@ -14,8 +14,8 @@ struct Layer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::CameraSplineUtils::Keyframe>>   mFrames;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::CameraSplineUtils::Spline3d>> mCurveRef;
+    ::std::vector<::CameraSplineUtils::Keyframe>   mFrames;
+    ::std::weak_ptr<::CameraSplineUtils::Spline3d> mCurveRef;
     // NOLINTEND
 };
 

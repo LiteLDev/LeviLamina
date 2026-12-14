@@ -20,45 +20,55 @@ class AreaAttackComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                                              mDamageRange;
-    ::ll::TypedStorage<4, 4, int>                                                  mDamagePerTick;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorDamageCause>              mDamageCause;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                                  mEntityFilter;
-    ::ll::TypedStorage<4, 4, int>                                                  mAttackCooldownTicks;
-    ::ll::TypedStorage<1, 1, bool>                                                 mPlayAttackSound;
-    ::ll::TypedStorage<1, 1, bool>                                                 mUseSelfAsDamageSource;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mDeathMessageOverride;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::ActorUniqueID, ::Tick>>> mAttackCooldownVector;
+    ::Vec3                                              mDamageRange;
+    int                                                 mDamagePerTick;
+    ::SharedTypes::Legacy::ActorDamageCause             mDamageCause;
+    ::ActorFilterGroup                                  mEntityFilter;
+    int                                                 mAttackCooldownTicks;
+    bool                                                mPlayAttackSound;
+    bool                                                mUseSelfAsDamageSource;
+    ::std::string                                       mDeathMessageOverride;
+    ::std::vector<::std::pair<::ActorUniqueID, ::Tick>> mAttackCooldownVector;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AreaAttackComponent& operator=(AreaAttackComponent const&);
-    AreaAttackComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI AreaAttackComponent(::AreaAttackComponent const&);
 
+    MCNAPI ~AreaAttackComponent();
+
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::pair<::ActorUniqueID, ::Tick>* findCooldownEntry(::ActorUniqueID const& actorID);
+
+    MCNAPI bool
+    isEntryOnAttackCooldown(::std::pair<::ActorUniqueID, ::Tick> const* cooldownEntry, ::Tick const& currentTick) const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::AreaAttackComponent& operator=(::AreaAttackComponent&&);
+#endif
 
     MCNAPI void readAdditionalSaveData(::Actor&, ::CompoundTag const& tag, ::DataLoadHelper&);
+    // NOLINTEND
 
-    MCNAPI ~AreaAttackComponent();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AreaAttackComponent& operator=(AreaAttackComponent const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::AreaAttackComponent const&);
+    MCNAPI void* $constructor(::AreaAttackComponent const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

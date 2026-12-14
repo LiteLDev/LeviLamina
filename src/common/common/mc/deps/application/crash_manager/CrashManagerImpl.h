@@ -4,8 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/application/crash_manager/CrashManager.h"
-#include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/threading/Async.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -14,6 +12,8 @@ namespace Bedrock { class CrashFileProcessor; }
 namespace Bedrock { class CrashTelemetryProcessor; }
 namespace Bedrock { class WorkerPoolHandleInterface; }
 namespace Bedrock { struct CrashManagerConfig; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 namespace Bedrock {
@@ -27,68 +27,124 @@ public:
     // clang-format on
 
     // CrashManagerImpl inner types define
+    using PathVector = ::std::vector<::Core::PathBuffer<::std::string>>;
+
+    using ProcessCrashResult = bool;
+
+    using ProcessCrashResultHandle = ::Bedrock::Threading::Async<bool>;
+
     struct CrashProcessorInfo {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnkb55d17;
-        ::ll::UntypedStorage<8, 16> mUnkd95fbb;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk32d89f;
+        ::ll::UntypedStorage<8, 16>                    mUnkc9b0d8;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~CrashProcessorInfo();
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         CrashProcessorInfo& operator=(CrashProcessorInfo const&);
-        CrashProcessorInfo(CrashProcessorInfo const&);
         CrashProcessorInfo();
+#endif
+
+#if defined(LL_PLAT_A)
+        CrashProcessorInfo& operator=(CrashProcessorInfo const&);
+        CrashProcessorInfo();
+        CrashProcessorInfo(CrashProcessorInfo const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     struct CrashedSessionInfo {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnka0307c;
-        ::ll::UntypedStorage<8, 32> mUnkdf1862;
-        ::ll::UntypedStorage<1, 1>  mUnkdad209;
+        ::ll::UntypedStorage<8, 16>                    mUnkc773ab;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkfed3c9;
+        ::ll::UntypedStorage<1, 1>                     mUnkdad209;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~CrashedSessionInfo();
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         CrashedSessionInfo& operator=(CrashedSessionInfo const&);
-        CrashedSessionInfo(CrashedSessionInfo const&);
         CrashedSessionInfo();
+#endif
+
+#if defined(LL_PLAT_A)
+        CrashedSessionInfo& operator=(CrashedSessionInfo const&);
+        CrashedSessionInfo();
+        CrashedSessionInfo(CrashedSessionInfo const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk1a7365;
-    ::ll::UntypedStorage<8, 32> mUnk4585f0;
-    ::ll::UntypedStorage<8, 32> mUnk6e472b;
-    ::ll::UntypedStorage<8, 32> mUnke1a459;
-    ::ll::UntypedStorage<8, 16> mUnk28673f;
-    ::ll::UntypedStorage<8, 80> mUnk9372f9;
-    ::ll::UntypedStorage<8, 16> mUnk2e647e;
-    ::ll::UntypedStorage<8, 16> mUnkc7a812;
-    ::ll::UntypedStorage<8, 24> mUnkd5ee85;
-    ::ll::UntypedStorage<8, 16> mUnk20226a;
-    ::ll::UntypedStorage<8, 16> mUnk426087;
-    ::ll::UntypedStorage<8, 8>  mUnk936f0f;
-    ::ll::UntypedStorage<1, 1>  mUnkb940bb;
-    ::ll::UntypedStorage<8, 16> mUnk265ed5;
-    ::ll::UntypedStorage<1, 1>  mUnk6afa2c;
-    ::ll::UntypedStorage<1, 1>  mUnkbbb515;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnk332ec8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnkd54ed2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnka12ef9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnk6c305f;
+    ::ll::UntypedStorage<8, 16>                                      mUnkd9143d;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnk6d94e0;
+    ::ll::UntypedStorage<8, 16>                                      mUnk728c57;
+    ::ll::UntypedStorage<8, 16>                                      mUnk2c47ac;
+    ::ll::UntypedStorage<8, 24>                                      mUnk84f00e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                   mUnk2a8932;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                   mUnk42e831;
+    ::ll::UntypedStorage<8, 8>                                       mUnkfb3856;
+    ::ll::UntypedStorage<1, 1>                                       mUnk56d4bc;
+    ::ll::UntypedStorage<8, 16>                                      mUnk60bcc2;
+    ::ll::UntypedStorage<1, 1>                                       mUnk6afa2c;
+    ::ll::UntypedStorage<1, 1>                                       mUnkbbb515;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CrashManagerImpl& operator=(CrashManagerImpl const&);
-    CrashManagerImpl(CrashManagerImpl const&);
-    CrashManagerImpl();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~CrashManagerImpl() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~CrashManagerImpl() /*override*/;
+#endif
 
     virtual void initialize(::Bedrock::CrashManagerConfig const& config) /*override*/;
 
@@ -128,7 +184,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Bedrock::Threading::Async<bool>
     _processOneCrash(::Core::PathBuffer<::std::string> const& filePath, ::Bedrock::CrashFileProcessor* processor);
 
@@ -141,9 +197,30 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CrashManagerImpl() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CrashManagerImpl& operator=(CrashManagerImpl const&);
+    CrashManagerImpl(CrashManagerImpl const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $initialize(::Bedrock::CrashManagerConfig const& config);
 
     MCNAPI void $setCrashProcessorForFileType(
@@ -174,8 +251,16 @@ public:
 
     MCNAPI ::std::string const& $getCrashedSessionFileSuffix() const;
 #endif
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForImplBase();
+#endif
     // NOLINTEND
 };
 

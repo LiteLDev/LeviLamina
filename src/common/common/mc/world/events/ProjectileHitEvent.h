@@ -14,13 +14,16 @@ struct ProjectileHitEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor&>            mProjectile;
-    ::ll::TypedStorage<8, 136, ::HitResult const> mHitResult;
+    ::Actor&          mProjectile;
+    ::HitResult const mHitResult;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ProjectileHitEvent& operator=(ProjectileHitEvent const&);
-    ProjectileHitEvent(ProjectileHitEvent const&);
     ProjectileHitEvent();
+#endif
+    // NOLINTEND
 };

@@ -4,14 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
 class AppConfigs;
 class ClientNetworkSystem;
 class DebugEndPoint;
-class IClientDimensionExtensions;
 class IClientInstance;
 class IContentKeyProvider;
 class IContentManager;
@@ -33,6 +31,10 @@ class SignalingService;
 class TaskGroup;
 class TrialManager;
 namespace Core { class FilePathManager; }
+#if defined(LL_PLAT_A)
+namespace LocalServerLauncher { struct GameDependencies; }
+namespace LocalServerLauncher::Impl { struct InterfaceDependencies; }
+#endif
 namespace LocalServerLauncher::Impl { struct ServerDependencies; }
 namespace Social { class IUserManager; }
 namespace Social { class MultiplayerServiceManager; }
@@ -45,50 +47,76 @@ struct AllDependencies {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::TaskGroup&>                                                  mTaskGroup;
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                            mLevelListCache;
-    ::ll::TypedStorage<8, 8, ::LevelStorageSource const&>                                   mLevelStorageSource;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IWorldTemplateManager const>> mWorldTemplateManager;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&>                                         mEventing;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&>                                        mClientResourcePackManager;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&>                                        mServerResourcePackManager;
-    ::ll::TypedStorage<8, 8, ::IResourcePackRepository&>                                    mResourcePackRepository;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IOptionRegistry>>                         mPrimaryUserOptions;
-    ::ll::TypedStorage<8, 8, ::IContentKeyProvider const&>                                  mKeyProvider;
-    ::ll::TypedStorage<8, 8, ::AppConfigs const&>                                           mAppConfigs;
-    ::ll::TypedStorage<8, 8, ::IMinecraftApp&>                                              mApp;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ServerInstanceEventCoordinator> const> mCoordinator;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager> const>          mPathManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>>           mPrimaryClientInstance;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsServerVisible;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>> mContentTierManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>>      mUserManager;
-    ::ll::TypedStorage<8, 8, ::DebugEndPoint*>                                            mDebugEndPoint;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner>>       mNetworkSessionOwner;
-    ::ll::TypedStorage<8, 8, ::TrialManager const&>                                       mTrialManager;
-    ::ll::TypedStorage<8, 8, ::Social::MultiplayerServiceManager const&>                  mMultiplayerServiceManager;
-    ::ll::TypedStorage<8, 8, ::IContentManager&>                                          mContentManager;
-    ::ll::TypedStorage<8, 8, ::LevelDbEnv&>                                               mDBEnv;
-    ::ll::TypedStorage<8, 8, ::ClientNetworkSystem*>                                      mClientNetworkSystem;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                                    mHasAllValidCrossPlatformSkin;
-    ::ll::TypedStorage<8, 8, ::ServicesManager&>                                          mServicesManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::SignalingService>>             mSignalingService;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPacketSerializationController>>         mPacketController;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<::std::unique_ptr<::IClientDimensionExtensions>(bool) const>>
-                                                                                               mCreateClientExtensions;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::flighting::IFlightReader const>> mFlightReader;
+    ::TaskGroup&                                                          mTaskGroup;
+    ::ILevelListCache&                                                    mLevelListCache;
+    ::LevelStorageSource const&                                           mLevelStorageSource;
+    ::Bedrock::NotNullNonOwnerPtr<::IWorldTemplateManager const>          mWorldTemplateManager;
+    ::IMinecraftEventing&                                                 mEventing;
+    ::ResourcePackManager&                                                mClientResourcePackManager;
+    ::ResourcePackManager&                                                mServerResourcePackManager;
+    ::IResourcePackRepository&                                            mResourcePackRepository;
+    ::std::shared_ptr<::IOptionRegistry>                                  mPrimaryUserOptions;
+    ::IContentKeyProvider const&                                          mKeyProvider;
+    ::AppConfigs const&                                                   mAppConfigs;
+    ::IMinecraftApp&                                                      mApp;
+    ::Bedrock::NotNullNonOwnerPtr<::ServerInstanceEventCoordinator> const mCoordinator;
+    ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager> const          mPathManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>                      mPrimaryClientInstance;
+    bool                                                                  mIsServerVisible;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>            mContentTierManager;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>                 mUserManager;
+    ::DebugEndPoint*                                                      mDebugEndPoint;
+    ::Bedrock::NotNullNonOwnerPtr<::NetworkSessionOwner>                  mNetworkSessionOwner;
+    ::TrialManager const&                                                 mTrialManager;
+    ::Social::MultiplayerServiceManager const&                            mMultiplayerServiceManager;
+    ::IContentManager&                                                    mContentManager;
+    ::LevelDbEnv&                                                         mDBEnv;
+    ::ClientNetworkSystem*                                                mClientNetworkSystem;
+    ::std::function<bool()>                                               mHasAllValidCrossPlatformSkin;
+    ::ServicesManager&                                                    mServicesManager;
+    ::Bedrock::NonOwnerPointer<::SignalingService>                        mSignalingService;
+    ::std::unique_ptr<::IPacketSerializationController>                   mPacketController;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                        mCreateClientExtensions;
+    ::Bedrock::NotNullNonOwnerPtr<::flighting::IFlightReader const>       mFlightReader;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AllDependencies& operator=(AllDependencies const&);
-    AllDependencies(AllDependencies const&);
-    AllDependencies();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI explicit operator ::LocalServerLauncher::Impl::ServerDependencies();
+#if defined(LL_PLAT_A)
+    MCNAPI operator ::LocalServerLauncher::GameDependencies() &&;
+
+    MCNAPI operator ::LocalServerLauncher::Impl::InterfaceDependencies() &&;
+#endif
+
+    MCNAPI operator ::LocalServerLauncher::Impl::ServerDependencies() &&;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~AllDependencies();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    AllDependencies& operator=(AllDependencies const&);
+    AllDependencies();
+#endif
+
+#if defined(LL_PLAT_A)
+    AllDependencies& operator=(AllDependencies const&);
+    AllDependencies();
+    AllDependencies(AllDependencies const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

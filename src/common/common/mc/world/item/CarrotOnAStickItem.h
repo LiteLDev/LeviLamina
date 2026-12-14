@@ -25,6 +25,38 @@ public:
     virtual int getEnchantValue() const /*override*/;
 
     virtual void hurtActor(::ItemStack& item, ::Actor& actor, ::Mob& attacker) const /*override*/;
+
+    virtual ~CarrotOnAStickItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CarrotOnAStickItem(::std::string const& nameId, short id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CarrotOnAStickItem(::std::string const& nameId, short id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CarrotOnAStickItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, short id);
+#endif
     // NOLINTEND
 
 public:
@@ -39,8 +71,6 @@ public:
     MCNAPI int $getEnchantValue() const;
 
     MCNAPI void $hurtActor(::ItemStack& item, ::Actor& actor, ::Mob& attacker) const;
-
-
     // NOLINTEND
 
 public:

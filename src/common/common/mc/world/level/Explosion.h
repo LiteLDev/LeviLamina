@@ -11,6 +11,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Block;
 class BlockSource;
 class IRandom;
@@ -22,43 +23,82 @@ class Explosion {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                                mPos;
-    ::ll::TypedStorage<4, 4, float>                                  mRadius;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockPos>>      mAffectedBlocks;
-    ::ll::TypedStorage<1, 1, bool>                                   mFire;
-    ::ll::TypedStorage<1, 1, bool>                                   mBreaking;
-    ::ll::TypedStorage<1, 1, bool>                                   mAllowUnderwater;
-    ::ll::TypedStorage<1, 1, bool>                                   mCanToggleBlocks;
-    ::ll::TypedStorage<4, 4, float>                                  mDamageScaling;
-    ::ll::TypedStorage<1, 1, bool>                                   mIgnoreBlockExplosionResistance;
-    ::ll::TypedStorage<2, 2, ::SharedTypes::Legacy::LevelEvent>      mParticleType;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mSoundExplosionType;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                        mSourceID;
-    ::ll::TypedStorage<8, 8, ::BlockSource&>                         mRegion;
-    ::ll::TypedStorage<4, 4, float>                                  mMaxResistance;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                  mInWaterOverride;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                   mTotalDamageOverride;
-    ::ll::TypedStorage<4, 4, float>                                  mKnockbackScaling;
+    ::Vec3                                 mPos;
+    float                                  mRadius;
+    ::std::unordered_set<::BlockPos>       mAffectedBlocks;
+    bool                                   mFire;
+    bool                                   mBreaking;
+    bool                                   mAllowUnderwater;
+    bool                                   mCanToggleBlocks;
+    float                                  mDamageScaling;
+    bool                                   mIgnoreBlockExplosionResistance;
+    ::SharedTypes::Legacy::LevelEvent      mParticleType;
+    ::SharedTypes::Legacy::LevelSoundEvent mSoundExplosionType;
+    ::ActorUniqueID                        mSourceID;
+    ::BlockSource&                         mRegion;
+    float                                  mMaxResistance;
+    ::std::optional<bool>                  mInWaterOverride;
+    ::std::optional<int>                   mTotalDamageOverride;
+    float                                  mKnockbackScaling;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Explosion& operator=(Explosion const&);
-    Explosion(Explosion const&);
-    Explosion();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI bool explode(::IRandom& random);
+#if defined(LL_PLAT_A)
+    MCNAPI Explosion(::BlockSource& region, ::Actor* optSource, ::Vec3 const& pos, float radius);
+#endif
 
     MCNAPI ~Explosion();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool explode(::IRandom& random);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void overrideInWater(bool inWater);
+
+    MCNAPI void setAllowUnderwater(bool val);
+
+    MCNAPI void setBreaking(bool val);
+
+    MCNAPI void setCanToggleBlocks(bool toggleBlocks);
+
+    MCNAPI void setDamageScaling(float damageScaling);
+
+    MCNAPI void setExplosionParticleType(::SharedTypes::Legacy::LevelEvent particlesExplosionType);
+
+    MCNAPI void setExplosionSound(::SharedTypes::Legacy::LevelSoundEvent soundExplosionType);
+
+    MCNAPI void setFire(bool val);
+
+    MCNAPI void setIgnoreBlockResistance(bool shouldIgnore);
+
+    MCNAPI void setKnockbackScaling(float scaling);
+
+    MCNAPI void setMaxResistance(float resistance);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Explosion(::BlockSource& region, ::Actor* optSource, ::Vec3 const& pos, float radius);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Explosion& operator=(Explosion const&);
+    Explosion();
+    Explosion(Explosion const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void _spawnExtraResourcesAndMergeItemDropsForBlock(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void _spawnExtraResourcesAndMergeItemDropsForBlock(
         ::BlockSource&                                       region,
         ::BlockPos const&                                    blockPos,
         ::Block const&                                       block,
@@ -69,8 +109,16 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockSource& region, ::Actor* optSource, ::Vec3 const& pos, float radius);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

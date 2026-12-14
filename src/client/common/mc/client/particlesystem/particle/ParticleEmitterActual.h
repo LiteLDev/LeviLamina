@@ -5,13 +5,11 @@
 // auto generated inclusion list
 #include "mc/client/particlesystem/particle/ComponentAccessParticleEmitter.h"
 #include "mc/client/particlesystem/particle/EntityBindInfo.h"
-#include "mc/client/particlesystem/particle/ParticleEmitter.h"
 #include "mc/client/particlesystem/particle/ParticleRenderData.h"
 #include "mc/deps/core/container/slot_map_handle.h"
 #include "mc/deps/core/math/Matrix.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/string/HashedString.h"
-#include "mc/deps/core/utility/buffer_span.h"
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
 #include "mc/deps/minecraft_renderer/resources/MERSUniformData.h"
 #include "mc/deps/minecraft_renderer/resources/PBRTexturePtrs.h"
@@ -29,16 +27,17 @@ class BlockSource;
 class ClientFrameUpdateContext;
 class Dimension;
 class ExpressionNode;
-class ParticleRenderData;
 class ParticleSystemEngine;
 class WeakEntityRef;
-struct ActorUniqueID;
-struct BrightnessPair;
 namespace LightPropagation { class LightVolumeManager; }
 namespace ParticleSystem { class ParticleEffect; }
+namespace ParticleSystem { class ParticleEmitter; }
 namespace ParticleSystem { class ParticleEventNode; }
 namespace ParticleSystem { struct CommonParticle; }
 namespace mce { class Color; }
+struct ActorUniqueID;
+struct BrightnessPair;
+template <typename T0> class buffer_span;
 // clang-format on
 
 namespace ParticleSystem {
@@ -55,94 +54,94 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::AABB>> mAABBList;
-        ::ll::TypedStorage<4, 4, uint>                   mLastAccessedFrame;
+        ::std::vector<::AABB> mAABBList;
+        uint                  mLastAccessedFrame;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        AABBCacheElement(::std::vector<::AABB> const&, uint const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        AABBCacheElement();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                                    mEffectName;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::ParticleSystem::ParticleEffect>> mEffectDataWeakPtr;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ParticleSystem::CommonParticle>>   mParticles;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                         mEmitterCurrentLoopAge;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                         mSleepDuration;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                         mEmissionDuration;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                         mTickDeltaTimeAccumulator;
-    ::ll::TypedStorage<4, 4, float>                                              mEmitterCurrentTravelDistance;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                            mEmitterPosition;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                            mEmitterWorldPosition;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                            mEmitterLastWorldPosition;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                            mEmitterWorldVelocity;
-    uint                                                                         mEnableRender           : 1;
-    uint                                                                         mEnableUpdate           : 1;
-    uint                                                                         mManualParticleEmission : 1;
-    uint                                                                         mIsValid                : 1;
-    uint                                                                         mEmitterExpired         : 1;
-    uint                                                                         mFirstUpdate            : 1;
-    uint                                                                         mUseActorPosition       : 1;
-    uint                                                                         mUseActorRotation       : 1;
-    uint                                                                         mUseEmitterVelocity     : 1;
-    uint                                                                         mBlockListInitialized   : 1;
-    uint                                                          mAreParticlesFromActorButWorldRelative : 1;
-    ::ll::TypedStorage<4, 4, int>                                 mEmitterDynamicsFrameCounter;
-    ::ll::TypedStorage<4, 4, int>                                 mParticlesDynamicsFrameCounter;
-    ::ll::TypedStorage<4, 4, int>                                 mEmitterRenderingFrameCounter;
-    ::ll::TypedStorage<4, 4, int>                                 mParticlesRenderingFrameCounter;
-    ::ll::TypedStorage<4, 4, int>                                 mNumberOfFramesToInterpolate;
-    ::ll::TypedStorage<8, 520, ::RenderParams>                    mRenderParams;
-    ::ll::TypedStorage<8, 56, ::MolangVariableMap>                mMolangVariableMap;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>               mEmitterLifetimeVariableIndex;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>               mEmitterAgeVariableIndex;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>               mEmitterEntityScaleVariableIndex;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>               mParticleLifetimeMolangVariableIndex;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>               mParticleAgeMolangVariableIndex;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>               mParticleRandom1VariableIndex;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>               mParticleRandom2VariableIndex;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>               mParticleRandom3VariableIndex;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>               mParticleRandom4VariableIndex;
-    ::ll::TypedStorage<4, 64, ::Matrix>                           mEmitterTransform;
-    ::ll::TypedStorage<8, 88, ::ParticleSystem::EntityBindInfo>   mEntityBindInfo;
-    ::ll::TypedStorage<4, 24, ::AABB>                             mAABB;
-    ::ll::TypedStorage<4, 4, float>                               mCullingBufferDistance;
-    ::ll::TypedStorage<8, 8, uint64>                              mMaxNumParticles;
-    ::ll::TypedStorage<8, 8, uint64>                              mNumParticlesEmitted;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                 mMaterial;
-    ::ll::TypedStorage<8, 112, ::PBRTexturePtrs>                  mTexture;
-    ::ll::TypedStorage<4, 20, ::std::optional<::MERSUniformData>> mMERSUniforms;
-    ::ll::TypedStorage<8, 8, ::std::array<::std::array<::mce::Color, 16>, 16> const&>  mLightTextureData;
-    ::ll::TypedStorage<4, 4, ::ParticleRenderData::FaceCameraMode>                     mFaceCameraMode;
-    ::ll::TypedStorage<8, 8, ::BlockSource&>                                           mBlockSource;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockType const*>>                mBlocksToCheckAgainst;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::LightPropagation::LightVolumeManager>> mLightVolumeManager;
-    ::ll::
-        TypedStorage<8, 64, ::std::unordered_map<::BlockPos, ::ParticleSystem::ParticleEmitterActual::AABBCacheElement>>
-                                                     mAABBCache;
-    ::ll::TypedStorage<4, 4, uint>                   mCurrentCacheFrame;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AABB>> mCollisionAabbList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ParticleSystem::ComponentAccessParticleEmitter::CollisionHelper>>
-                                                      mCollisionSweepList;
-    ::ll::TypedStorage<8, 8, ::ParticleSystemEngine&> mParticleSystemEngine;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::HashedString,
-            ::Bedrock::slot_map_handle<::std::unique_ptr<::ParticleSystem::ParticleEmitter>, 64, 32>>>
+    ::HashedString                                          mEffectName;
+    ::std::weak_ptr<::ParticleSystem::ParticleEffect>       mEffectDataWeakPtr;
+    ::std::vector<::ParticleSystem::CommonParticle>         mParticles;
+    ::std::chrono::nanoseconds                              mEmitterCurrentLoopAge;
+    ::std::chrono::nanoseconds                              mSleepDuration;
+    ::std::chrono::nanoseconds                              mEmissionDuration;
+    ::std::chrono::nanoseconds                              mTickDeltaTimeAccumulator;
+    float                                                   mEmitterCurrentTravelDistance;
+    ::Vec3                                                  mEmitterPosition;
+    ::Vec3                                                  mEmitterWorldPosition;
+    ::Vec3                                                  mEmitterLastWorldPosition;
+    ::Vec3                                                  mEmitterWorldVelocity;
+    uint                                                    mEnableRender                          : 1;
+    uint                                                    mEnableUpdate                          : 1;
+    uint                                                    mManualParticleEmission                : 1;
+    uint                                                    mIsValid                               : 1;
+    uint                                                    mEmitterExpired                        : 1;
+    uint                                                    mFirstUpdate                           : 1;
+    uint                                                    mUseActorPosition                      : 1;
+    uint                                                    mUseActorRotation                      : 1;
+    uint                                                    mUseEmitterVelocity                    : 1;
+    uint                                                    mBlockListInitialized                  : 1;
+    uint                                                    mAreParticlesFromActorButWorldRelative : 1;
+    int                                                     mEmitterDynamicsFrameCounter;
+    int                                                     mParticlesDynamicsFrameCounter;
+    int                                                     mEmitterRenderingFrameCounter;
+    int                                                     mParticlesRenderingFrameCounter;
+    int                                                     mNumberOfFramesToInterpolate;
+    ::RenderParams                                          mRenderParams;
+    ::MolangVariableMap                                     mMolangVariableMap;
+    ::MolangVariableIndex                                   mEmitterLifetimeVariableIndex;
+    ::MolangVariableIndex                                   mEmitterAgeVariableIndex;
+    ::MolangVariableIndex                                   mEmitterEntityScaleVariableIndex;
+    ::MolangVariableIndex                                   mParticleLifetimeMolangVariableIndex;
+    ::MolangVariableIndex                                   mParticleAgeMolangVariableIndex;
+    ::MolangVariableIndex                                   mParticleRandom1VariableIndex;
+    ::MolangVariableIndex                                   mParticleRandom2VariableIndex;
+    ::MolangVariableIndex                                   mParticleRandom3VariableIndex;
+    ::MolangVariableIndex                                   mParticleRandom4VariableIndex;
+    ::Matrix                                                mEmitterTransform;
+    ::ParticleSystem::EntityBindInfo                        mEntityBindInfo;
+    ::AABB                                                  mAABB;
+    float                                                   mCullingBufferDistance;
+    uint64                                                  mMaxNumParticles;
+    uint64                                                  mNumParticlesEmitted;
+    ::mce::MaterialPtr                                      mMaterial;
+    ::PBRTexturePtrs                                        mTexture;
+    ::std::optional<::MERSUniformData>                      mMERSUniforms;
+    ::std::array<::std::array<::mce::Color, 16>, 16> const& mLightTextureData;
+    ::ParticleRenderData::FaceCameraMode                    mFaceCameraMode;
+    ::BlockSource&                                          mBlockSource;
+    ::std::unordered_set<::BlockType const*>                mBlocksToCheckAgainst;
+    ::std::weak_ptr<::LightPropagation::LightVolumeManager> mLightVolumeManager;
+    ::std::unordered_map<::BlockPos, ::ParticleSystem::ParticleEmitterActual::AABBCacheElement> mAABBCache;
+    uint                                                                                        mCurrentCacheFrame;
+    ::std::vector<::AABB>                                                                       mCollisionAabbList;
+    ::std::vector<::ParticleSystem::ComponentAccessParticleEmitter::CollisionHelper>            mCollisionSweepList;
+    ::ParticleSystemEngine&                                                                     mParticleSystemEngine;
+    ::std::unordered_map<
+        ::HashedString,
+        ::Bedrock::slot_map_handle<::std::unique_ptr<::ParticleSystem::ParticleEmitter>, 64, 32>>
         mSpawnedParticleEmitterList;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ParticleEmitterActual& operator=(ParticleEmitterActual const&);
-    ParticleEmitterActual(ParticleEmitterActual const&);
-    ParticleEmitterActual();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ParticleEmitterActual() /*override*/ = default;
+    virtual ~ParticleEmitterActual() /*override*/;
 
     virtual void setEntityBindInfo(
         ::Dimension*          dimension,
@@ -280,6 +279,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ParticleEmitterActual(
+        ::ParticleSystemEngine&                                 particleSystemEngine,
+        ::HashedString const&                                   effectName,
+        ::std::array<::std::array<::mce::Color, 16>, 16> const& lightTextureData,
+        ::BlockSource&                                          region,
+        ::std::weak_ptr<::LightPropagation::LightVolumeManager> lightVolumeManager,
+        ::Matrix const&                                         transform,
+        ::MolangVariableMap                                     molangVariableMap,
+        int                                                     framesToInterpolate
+    );
+#endif
+
     MCNAPI bool _computeEntityTransformAndReturnIfAttachedToLocator(
         float     a,
         ::Matrix& actorTransform,
@@ -287,7 +299,8 @@ public:
         bool      useActorRotation
     ) const;
 
-    MCAPI void _emitNewParticle(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _emitNewParticle(
         ::ParticleSystem::ParticleEffect const& effect,
         ::Vec3 const&                           particleOriginOffset,
         ::Vec3 const&                           velocityAdd,
@@ -329,9 +342,59 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ParticleEmitterActual(
+        ::ParticleSystemEngine&                                 particleSystemEngine,
+        ::HashedString const&                                   effectName,
+        ::std::array<::std::array<::mce::Color, 16>, 16> const& lightTextureData,
+        ::BlockSource&                                          region,
+        ::std::weak_ptr<::LightPropagation::LightVolumeManager> lightVolumeManager,
+        ::Matrix const&                                         transform,
+        ::MolangVariableMap                                     molangVariableMap,
+        int                                                     framesToInterpolate
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ParticleEmitterActual& operator=(ParticleEmitterActual const&);
+    ParticleEmitterActual();
+    ParticleEmitterActual(ParticleEmitterActual const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI static ::mce::Color& mParticleInitialColor();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ParticleSystemEngine&                                 particleSystemEngine,
+        ::HashedString const&                                   effectName,
+        ::std::array<::std::array<::mce::Color, 16>, 16> const& lightTextureData,
+        ::BlockSource&                                          region,
+        ::std::weak_ptr<::LightPropagation::LightVolumeManager> lightVolumeManager,
+        ::Matrix const&                                         transform,
+        ::MolangVariableMap                                     molangVariableMap,
+        int                                                     framesToInterpolate
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -384,15 +447,16 @@ public:
 
     MCNAPI bool $getAreParticlesFromActorButWorldRelative() const;
 
-    MCAPI void $tick(::std::chrono::nanoseconds const& dtIn, float const a);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $tick(::std::chrono::nanoseconds const& dtIn, float const a);
 
     MCNAPI void $frameUpdate(::ClientFrameUpdateContext& clientFrameUpdateContext);
 
-    MCAPI void $extractForRendering(::ParticleRenderData& particleRenderData, float a);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $extractForRendering(::ParticleRenderData& particleRenderData, float a);
 
     MCNAPI void $setManualParticleEmission(bool manualParticleEmission);
 
-    MCAPI void $emitParticleManually(::Vec3 const& particlePosition, ::Vec3 const& velocityAdd, float const scaleMult);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $emitParticleManually(::Vec3 const& particlePosition, ::Vec3 const& velocityAdd, float const scaleMult);
 
     MCNAPI ::ParticleSystem::EntityBindInfo $getEntityBindInfo() const;
 
@@ -458,6 +522,14 @@ public:
     );
 
     MCNAPI ::AABB $getEntityAABB() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

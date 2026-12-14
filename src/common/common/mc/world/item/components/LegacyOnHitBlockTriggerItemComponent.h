@@ -3,13 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
+#include "mc/util/molang/ExpressionNode.h"
+#endif
 #include "mc/world/actor/DefinitionTrigger.h"
+#include "mc/world/item/components/ItemComponent.h"
 #include "mc/world/item/components/LegacyTriggerItemComponent.h"
 
 // auto generated forward declare list
 // clang-format off
 class ComponentItem;
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 namespace SharedTypes::Legacy { struct OnHitBlockTriggerItemComponent; }
 // clang-format on
 
@@ -17,18 +26,16 @@ class LegacyOnHitBlockTriggerItemComponent : public ::LegacyTriggerItemComponent
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>      mOnHitBlockSubscription;
-    ::ll::TypedStorage<8, 64, ::std::optional<::DefinitionTrigger>> mOnHitBlock;
+    ::Bedrock::PubSub::Subscription      mOnHitBlockSubscription;
+    ::std::optional<::DefinitionTrigger> mOnHitBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacyOnHitBlockTriggerItemComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void _initializeComponent(::ComponentItem& owner) /*override*/;
+
+    virtual ~LegacyOnHitBlockTriggerItemComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -40,17 +47,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LegacyOnHitBlockTriggerItemComponent();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::Legacy::OnHitBlockTriggerItemComponent&& componentData);
+    MCNAPI void* $constructor(::SharedTypes::Legacy::OnHitBlockTriggerItemComponent&& componentData);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $_initializeComponent(::ComponentItem& owner);
-
-
     // NOLINTEND
 
 public:

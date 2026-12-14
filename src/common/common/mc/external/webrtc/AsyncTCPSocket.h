@@ -9,6 +9,9 @@
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class Socket; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class SocketAddress; }
+#endif
 namespace webrtc { struct AsyncSocketPacketOptions; }
 // clang-format on
 
@@ -16,13 +19,9 @@ namespace webrtc {
 
 class AsyncTCPSocket : public ::webrtc::AsyncTCPSocketBase {
 public:
-    // prevent constructor by default
-    AsyncTCPSocket();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AsyncTCPSocket() /*override*/ = default;
+    virtual ~AsyncTCPSocket() /*override*/;
 
     virtual int Send(void const* pv, uint64 cb, ::webrtc::AsyncSocketPacketOptions const& options) /*override*/;
 
@@ -36,9 +35,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AsyncTCPSocket(::webrtc::AsyncTCPSocket const&) = default;
+
+    ::webrtc::AsyncTCPSocket& operator=(::webrtc::AsyncTCPSocket const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncTCPSocket();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::webrtc::AsyncTCPSocket* Create(
+        ::webrtc::Socket*              socket,
+        ::webrtc::SocketAddress const& bind_address,
+        ::webrtc::SocketAddress const& remote_address
+    );
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::Socket* socket);
+    MCNAPI void* $constructor(::webrtc::Socket* socket);
     // NOLINTEND
 
 public:
@@ -47,8 +72,6 @@ public:
     MCNAPI int $Send(void const* pv, uint64 cb, ::webrtc::AsyncSocketPacketOptions const& options);
 
     MCNAPI uint64 $ProcessInput(::webrtc::ArrayView<uchar const> data);
-
-
     // NOLINTEND
 
 public:

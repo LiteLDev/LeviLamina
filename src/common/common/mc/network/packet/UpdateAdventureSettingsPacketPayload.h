@@ -9,6 +9,22 @@ struct UpdateAdventureSettingsPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 5, ::AdventureSettings> mAdventureSettings;
+    ::AdventureSettings mAdventureSettings;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void fillIn(::AdventureSettings& adventureSettings) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UpdateAdventureSettingsPacketPayload() = default;
+
+    explicit UpdateAdventureSettingsPacketPayload(::AdventureSettings const&);
     // NOLINTEND
 };

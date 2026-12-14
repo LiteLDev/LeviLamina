@@ -24,7 +24,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD void $execute(::rendergraph::RenderContext& renderCtx);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $execute(::rendergraph::RenderContext& renderCtx);
     // NOLINTEND
 };
 

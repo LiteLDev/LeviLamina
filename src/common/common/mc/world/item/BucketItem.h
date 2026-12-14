@@ -25,15 +25,15 @@ class Level;
 class Material;
 class Player;
 class Vec3;
-struct Brightness;
 namespace Bedrock::Safety { class RedactableString; }
+struct Brightness;
 // clang-format on
 
 class BucketItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::BucketFillType> mFillType;
+    ::BucketFillType mFillType;
     // NOLINTEND
 
 public:
@@ -76,7 +76,7 @@ public:
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
-    ) const /*override*/;
+    ) const;
 
     virtual ::InteractionResult _useOn(
         ::ItemStack&  instance,
@@ -86,12 +86,19 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const /*override*/;
+
+    virtual ~BucketItem() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI bool _emptyBucket(
+#if defined(LL_PLAT_A)
+    MCNAPI BucketItem(::std::string const& name, int id, ::BucketFillType type);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _emptyBucket(
         ::BlockSource&     region,
         ::Block const&     contents,
         ::BlockPos const&  pos,
@@ -106,14 +113,44 @@ public:
         ::BlockPos            pos,
         ::ItemInstance const& instance
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _broadcastBucketFillSound(::BlockSource& region, ::Actor& entity, ::Material const& material) const;
+
+    MCNAPI void _replaceWithEmptyBucket(::ItemStack& instance, ::Actor& entity) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BucketItem(::std::string const& name, int id, ::BucketFillType type);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BucketItem();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void _broadcastBucketFillSound(::BlockSource& region, ::Actor& entity, ::Material const& material);
 
     MCNAPI static void _replaceWithEmptyBucket(::ItemStack& instance, ::Actor& entity);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, ::BucketFillType type);
+#endif
     // NOLINTEND
 
 public:
@@ -121,7 +158,7 @@ public:
     // NOLINTBEGIN
     MCNAPI ::Item& $setIconInfo(::std::string const& name, int id);
 
-    MCAPI uchar $getMaxStackSize(::ItemDescriptor const&) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) uchar $getMaxStackSize(::ItemDescriptor const&) const;
 
     MCNAPI bool $canUseOnSimTick() const;
 
@@ -129,13 +166,17 @@ public:
 
     MCNAPI void $releaseUsing(::ItemStack& inoutInstance, ::Player* player, int durationLeft) const;
 
-    MCNAPI ::ItemUseMethod $useTimeDepleted(::ItemStack& inoutInstance, ::Level* level, ::Player* player) const;
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::ItemUseMethod $useTimeDepleted(::ItemStack& inoutInstance, ::Level* level, ::Player* player) const;
 
     MCNAPI bool $uniqueAuxValues() const;
 
     MCNAPI bool $isBucket() const;
 
-    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
     MCNAPI bool $isLiquidClipItem() const;
 
@@ -149,14 +190,15 @@ public:
 
     MCNAPI bool $isDestructive(int auxValue) const;
 
-    MCAPI void $appendFormattedHovertext(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
 
-    MCAPI ::InteractionResult $_useOn(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InteractionResult $_useOn(
         ::ItemStack&  instance,
         ::Actor&      entity,
         ::BlockPos    pos,
@@ -164,13 +206,11 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

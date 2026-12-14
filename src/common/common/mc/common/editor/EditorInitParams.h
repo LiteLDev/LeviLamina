@@ -12,10 +12,10 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    EditorInitParams& operator=(EditorInitParams const&);
-    EditorInitParams(EditorInitParams const&);
-    EditorInitParams();
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EditorInitParams() = default;
+    // NOLINTEND
 };
 
 } // namespace Editor

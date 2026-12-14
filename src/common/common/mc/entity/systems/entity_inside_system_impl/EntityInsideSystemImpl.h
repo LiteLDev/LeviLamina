@@ -2,15 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-#include "mc/entity/components/InsideBlockWithPosAndBlockComponent.h"
-#include "mc/entity/components/InsideBlockWithPosComponent.h"
-
 // auto generated forward declare list
 // clang-format off
 class StrictEntityContext;
+#if !defined(LL_PLAT_A)
+class Vec3;
+#endif
 struct BlockMovementSlowdownAppliedComponent;
 struct BlockMovementSlowdownImmunityComponent;
 struct BlockMovementSlowdownMultiplierComponent;
@@ -26,9 +23,14 @@ struct PowderSnowBlockFlag;
 struct SweetBerryBushBlockFlag;
 struct WaterlilyBlockFlag;
 struct WebBlockFlag;
+template <typename T0> class Optional;
+template <typename T0> struct InsideBlockWithPosAndBlockComponent;
+template <typename T0> struct InsideBlockWithPosComponent;
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 namespace EntityInsideSystemImpl {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void tickPowderSnowMovementSlowdown(
@@ -72,6 +74,15 @@ MCNAPI void tickWebMovementSlowdown(
         ::InsideBlockWithPosComponent<::WaterlilyBlockFlag>,
         ::InsideBlockWithPosAndBlockComponent<::WebBlockFlag>> const& modifier
 );
+// NOLINTEND
+
+// static variables
+// NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+MCNAPI ::Vec3 const& POWDER_SNOW_SLOWDOWN();
+
+MCNAPI ::Vec3 const& WEB_SLOWDOWN();
+#endif
 // NOLINTEND
 
 } // namespace EntityInsideSystemImpl

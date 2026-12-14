@@ -33,29 +33,28 @@ class GlobalConstantBuffers : public ::mce::Singleton<::mce::GlobalConstantBuffe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::mce::RenderChunkConstants>              renderChunkConstantBuffer;
-    ::ll::TypedStorage<8, 48, ::mce::WorldConstants>                    worldConstantBuffer;
-    ::ll::TypedStorage<8, 72, ::mce::PerFrameConstants>                 perFrameConstantBuffer;
-    ::ll::TypedStorage<8, 40, ::mce::AnimationConstants>                animationConstants;
-    ::ll::TypedStorage<8, 104, ::mce::ActorConstants>                   entityConstantBuffer;
-    ::ll::TypedStorage<8, 64, ::mce::ShaderConstants>                   shaderConstantBuffer;
-    ::ll::TypedStorage<8, 24, ::mce::EffectConstants>                   effectConstantBuffer;
-    ::ll::TypedStorage<8, 80, ::mce::WeatherConstants>                  weatherConstantBuffer;
-    ::ll::TypedStorage<8, 32, ::mce::FlipbookTextureConstants>          flipbookTextureConstants;
-    ::ll::TypedStorage<8, 56, ::mce::TextConstants>                     textConstants;
-    ::ll::TypedStorage<8, 32, ::mce::InterFrameConstants>               interFrameConstantBuffer;
-    ::ll::TypedStorage<8, 24, ::mce::DebugConstants>                    debugConstants;
-    ::ll::TypedStorage<8, 88, ::mce::BannerConstants>                   bannerConstantBuffer;
-    ::ll::TypedStorage<8, 32, ::mce::PatternConstants>                  patternConstantBuffer;
-    ::ll::TypedStorage<8, 48, ::mce::PostProcessConstants>              postProcessConstants;
-    ::ll::TypedStorage<8, 24, ::mce::UITransformsConstants>             uiTransformsConstantBuffer;
-    ::ll::TypedStorage<8, 24, ::mce::UIGlobalPixelConstants>            uiGlobalPixelConstantBuffer;
-    ::ll::TypedStorage<8, 24, ::mce::UIStandardPrimitivePixelConstants> uiStandardPrimitivePixelConstantBuffer;
-    ::ll::TypedStorage<8, 32, ::mce::UIStandardPrimitiveAdditionalPixelConstants>
-                                                                uiStandardPrimitiveAdditionalPixelConstantBuffer;
-    ::ll::TypedStorage<8, 32, ::mce::UIEffectsPixelConstants>   uiEffectsPixelConstantBuffer;
-    ::ll::TypedStorage<8, 32, ::mce::UIRenoirShaderVSConstants> uiRenoirShaderVSConstantBuffer;
-    ::ll::TypedStorage<8, 48, ::mce::UIRenoirShaderPSConstants> uiRenoirShaderPSConstantBuffer;
+    ::mce::RenderChunkConstants                        renderChunkConstantBuffer;
+    ::mce::WorldConstants                              worldConstantBuffer;
+    ::mce::PerFrameConstants                           perFrameConstantBuffer;
+    ::mce::AnimationConstants                          animationConstants;
+    ::mce::ActorConstants                              entityConstantBuffer;
+    ::mce::ShaderConstants                             shaderConstantBuffer;
+    ::mce::EffectConstants                             effectConstantBuffer;
+    ::mce::WeatherConstants                            weatherConstantBuffer;
+    ::mce::FlipbookTextureConstants                    flipbookTextureConstants;
+    ::mce::TextConstants                               textConstants;
+    ::mce::InterFrameConstants                         interFrameConstantBuffer;
+    ::mce::DebugConstants                              debugConstants;
+    ::mce::BannerConstants                             bannerConstantBuffer;
+    ::mce::PatternConstants                            patternConstantBuffer;
+    ::mce::PostProcessConstants                        postProcessConstants;
+    ::mce::UITransformsConstants                       uiTransformsConstantBuffer;
+    ::mce::UIGlobalPixelConstants                      uiGlobalPixelConstantBuffer;
+    ::mce::UIStandardPrimitivePixelConstants           uiStandardPrimitivePixelConstantBuffer;
+    ::mce::UIStandardPrimitiveAdditionalPixelConstants uiStandardPrimitiveAdditionalPixelConstantBuffer;
+    ::mce::UIEffectsPixelConstants                     uiEffectsPixelConstantBuffer;
+    ::mce::UIRenoirShaderVSConstants                   uiRenoirShaderVSConstantBuffer;
+    ::mce::UIRenoirShaderPSConstants                   uiRenoirShaderPSConstantBuffer;
     // NOLINTEND
 
 public:

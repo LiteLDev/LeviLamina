@@ -5,9 +5,9 @@
 namespace webrtc {
 
 enum class SdpSemantics : int {
-    KPlanBDeprecated = 0,
-    KPlanB           = 0,
-    KUnifiedPlan     = 1,
+    kPlanB_DEPRECATED = 0,
+    kPlanB            = 0,
+    kUnifiedPlan      = 1,
 };
 
 }

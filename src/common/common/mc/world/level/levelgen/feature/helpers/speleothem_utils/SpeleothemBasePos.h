@@ -11,8 +11,8 @@ struct SpeleothemBasePos {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos const> pos;
-    ::ll::TypedStorage<1, 1, uchar const>       speleothemDirection;
+    ::BlockPos const pos;
+    uchar const      speleothemDirection;
     // NOLINTEND
 };
 

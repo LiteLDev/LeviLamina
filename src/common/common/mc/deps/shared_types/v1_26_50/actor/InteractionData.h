@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/comprehensive/ParticleType.h"
-#include "mc/deps/shared_types/util/FileReference.h"
 #include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_120/actor/ActorDefinitionTrigger.h"
 
@@ -38,21 +37,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::SharedTypes::FileReference<17>> mTable;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mTable;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI bool operator==(::SharedTypes::v1_26_50::InteractionData::AddItemsData const&) const;
-
+#if !defined(LL_PLAT_A)
         MCNAPI ~AddItemsData();
+#endif
+
+        MCNAPI bool operator==(::SharedTypes::v1_26_50::InteractionData::AddItemsData const&) const;
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -69,10 +72,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::ParticleType> mOnStartType;
-        ::ll::TypedStorage<4, 4, float>          mOffsetY;
-        ::ll::TypedStorage<1, 1, bool>           mOffsetTowardsInteractor;
-        ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_50::InteractionData::ParticleData::CopperEventType> mCopperEvent;
+        ::ParticleType                                                          mOnStartType;
+        float                                                                   mOffsetY;
+        bool                                                                    mOffsetTowardsInteractor;
+        ::SharedTypes::v1_26_50::InteractionData::ParticleData::CopperEventType mCopperEvent;
         // NOLINTEND
 
     public:
@@ -88,18 +91,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                             mRepairAmount;
-        ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mSlot;
+        int                            mRepairAmount;
+        ::std::optional<::std::string> mSlot;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~RepairEntityItemData();
+#endif
+
         MCNAPI bool operator==(::SharedTypes::v1_26_50::InteractionData::RepairEntityItemData const&) const;
 
         MCNAPI void setRepairItemAmount(int const& amount);
-
-        MCNAPI ~RepairEntityItemData();
         // NOLINTEND
 
     public:
@@ -111,7 +116,9 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -119,51 +126,55 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::SharedTypes::FileReference<17>> mTable;
-        ::ll::TypedStorage<4, 4, float>                             mYOffset;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mTable;
+        float                                          mYOffset;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI bool operator==(::SharedTypes::v1_26_50::InteractionData::SpawnItemsData const&) const;
-
+#if !defined(LL_PLAT_A)
         MCNAPI ~SpawnItemsData();
+#endif
+
+        MCNAPI bool operator==(::SharedTypes::v1_26_50::InteractionData::SpawnItemsData const&) const;
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                     mRequiresCooldown;
-    ::ll::TypedStorage<4, 4, float>                                                     mCooldownAfterBeingAttacked;
-    ::ll::TypedStorage<1, 1, bool>                                                      mSwing;
-    ::ll::TypedStorage<1, 1, bool>                                                      mUseItem;
-    ::ll::TypedStorage<1, 1, bool>                                                      mBarter;
-    ::ll::TypedStorage<1, 1, bool>                                                      mAdmire;
-    ::ll::TypedStorage<1, 1, bool>                                                      mGiveItem;
-    ::ll::TypedStorage<1, 1, bool>                                                      mTakeItem;
-    ::ll::TypedStorage<4, 4, int>                                                       mHurtItem;
-    ::ll::TypedStorage<4, 4, int>                                                       mAdjustHealthAmount;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                           mEquipItemSlot;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                           mDropItemSlot;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<10>>                             mTransformItem;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mInteractText;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::v1_26_50::InteractionData::AddItemsData>   mAddItems;
-    ::ll::TypedStorage<8, 40, ::SharedTypes::v1_26_50::InteractionData::SpawnItemsData> mSpawnItems;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_26_50::InteractionData::RepairEntityItemData> mRepairEntityItem;
-    ::ll::TypedStorage<4, 16, ::SharedTypes::v1_26_50::InteractionData::ParticleData>         mParticleOnStart;
-    ::ll::TypedStorage<4, 4, float>                                                           mDropItemYOffset;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                                   mPlaySounds;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Reference<1>>>                     mSpawnEntities;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>              mOnInteraction;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_50::InteractionData::VibrationType>         mVibration;
+    float                                                                mRequiresCooldown;
+    float                                                                mCooldownAfterBeingAttacked;
+    bool                                                                 mSwing;
+    bool                                                                 mUseItem;
+    bool                                                                 mBarter;
+    bool                                                                 mAdmire;
+    bool                                                                 mGiveItem;
+    bool                                                                 mTakeItem;
+    int                                                                  mHurtItem;
+    int                                                                  mAdjustHealthAmount;
+    ::std::optional<::std::string>                                       mEquipItemSlot;
+    ::std::optional<::std::string>                                       mDropItemSlot;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                       mTransformItem;
+    ::std::string                                                        mInteractText;
+    ::SharedTypes::v1_26_50::InteractionData::AddItemsData               mAddItems;
+    ::SharedTypes::v1_26_50::InteractionData::SpawnItemsData             mSpawnItems;
+    ::SharedTypes::v1_26_50::InteractionData::RepairEntityItemData       mRepairEntityItem;
+    ::SharedTypes::v1_26_50::InteractionData::ParticleData               mParticleOnStart;
+    float                                                                mDropItemYOffset;
+    ::std::vector<::std::string>                                         mPlaySounds;
+    ::std::vector<::SharedTypes::Reference<(::SharedTypes::AssetType)1>> mSpawnEntities;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger                     mOnInteraction;
+    ::SharedTypes::v1_26_50::InteractionData::VibrationType              mVibration;
     // NOLINTEND
 
 public:
@@ -172,6 +183,8 @@ public:
     MCNAPI InteractionData();
 
     MCNAPI InteractionData(::SharedTypes::v1_26_50::InteractionData const&);
+
+    MCNAPI ~InteractionData();
 
     MCNAPI void addActorDefinitionIdentifier(::std::string const& name);
 
@@ -183,7 +196,11 @@ public:
 
     MCNAPI void setVibrationType(::std::string const& name);
 
-    MCNAPI ~InteractionData();
+#if defined(LL_PLAT_A)
+    MCNAPI InteractionData(::SharedTypes::v1_26_50::InteractionData&&);
+
+    MCNAPI ::SharedTypes::v1_26_50::InteractionData& operator=(::SharedTypes::v1_26_50::InteractionData&&);
+#endif
     // NOLINTEND
 
 public:
@@ -191,7 +208,9 @@ public:
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void bindVibrationTypeEnum(::cereal::ReflectionCtx& ctx);
+#endif
 
     MCNAPI static ::std::string
     vibrationNameFromType(::SharedTypes::v1_26_50::InteractionData::VibrationType const& type);
@@ -208,15 +227,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_50::InteractionData const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_50::InteractionData const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_50::InteractionData&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

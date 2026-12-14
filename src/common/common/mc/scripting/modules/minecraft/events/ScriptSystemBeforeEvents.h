@@ -3,20 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakHandleFromThis.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/scripting/modules/minecraft/events/ScriptFilteredEventSignal.h"
 
 // auto generated forward declare list
 // clang-format off
 class ServerLevel;
-namespace ScriptModuleMinecraft { struct EmptyFilter; }
 namespace ScriptModuleMinecraft { struct ScriptModuleShutdownBeforeEvent; }
 namespace ScriptModuleMinecraft { struct ScriptModuleStartupBeforeEvent; }
 namespace ScriptModuleMinecraft { struct ScriptWatchdogTerminateBeforeEvent; }
 namespace Scripting { class ModuleBindingBuilder; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+#if defined(LL_PLAT_A)
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -34,52 +34,28 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> name;
-        ::ll::TypedStorage<8, 8, uint64>         count;
+        ::std::string name;
+        uint64        count;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 16, ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemBeforeEvents>>
-                                                              mHandle;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::ServerLevel*>> mLevel;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptWatchdogTerminateBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
-        mBeforeWatchdogTerminateSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptModuleStartupBeforeEvent,
-            2,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
-        mBeforeModuleStartupSignal;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
-            ::ScriptModuleMinecraft::ScriptModuleShutdownBeforeEvent,
-            1,
-            ::ScriptModuleMinecraft::EmptyFilter>>>
-        mBeforeModuleShutdownSignal;
+    ::Scripting::WeakLifetimeScope  mScope;
+    ::ll::UntypedStorage<8, 16>     mHandle;
+    ::gsl::not_null<::ServerLevel*> mLevel;
+    ::ll::UntypedStorage<8, 32>     mBeforeWatchdogTerminateSignal;
+    ::ll::UntypedStorage<8, 32>     mBeforeModuleStartupSignal;
+    ::ll::UntypedStorage<8, 32>     mBeforeModuleShutdownSignal;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSystemBeforeEvents();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptSystemBeforeEvents(::Scripting::WeakLifetimeScope const& scope, ::gsl::not_null<::ServerLevel*> level);
+
+    MCNAPI ~ScriptSystemBeforeEvents();
 
     MCNAPI ::std::vector<::ScriptModuleMinecraft::ScriptSystemBeforeEvents::SignalNameSubscriberCount>
     getFineGrainedSignalSubscriberStats() const;
@@ -97,7 +73,27 @@ public:
             beforeWatchdogTerminateEvent
     );
 
-    MCNAPI ~ScriptSystemBeforeEvents();
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    registerHandler(::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemBeforeEvents> handle);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSystemBeforeEvents(::ScriptModuleMinecraft::ScriptSystemBeforeEvents&&) = default;
+
+    ::ScriptModuleMinecraft::ScriptSystemBeforeEvents&
+    operator=(::ScriptModuleMinecraft::ScriptSystemBeforeEvents&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSystemBeforeEvents& operator=(ScriptSystemBeforeEvents const&);
+    ScriptSystemBeforeEvents();
+    ScriptSystemBeforeEvents(ScriptSystemBeforeEvents const&);
     // NOLINTEND
 
 public:
@@ -109,13 +105,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Scripting::WeakLifetimeScope const& scope, ::gsl::not_null<::ServerLevel*> level);
+    MCNAPI void* $constructor(::Scripting::WeakLifetimeScope const& scope, ::gsl::not_null<::ServerLevel*> level);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -9,6 +9,6 @@ struct PreviousLeashHolderComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mPreviousLeashHolder;
+    ::ActorUniqueID mPreviousLeashHolder;
     // NOLINTEND
 };

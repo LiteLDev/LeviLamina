@@ -32,7 +32,7 @@ enum class NoteBlockInstrument : uchar {
     WitherSkeleton   = 24,
     Piglin           = 25,
     None             = 26,
-    Size             = 27,
+    _Size            = 27,
 };
 
 }

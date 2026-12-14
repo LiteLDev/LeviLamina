@@ -14,10 +14,37 @@ struct WorldPacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IContentManagerContext>> mContext;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IContentManagerContext>> mGlobalContext;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ContentViews>>           mTexturePackViews;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ContentViews>>           mBehaviorPackViews;
+    ::std::unique_ptr<::IContentManagerContext> mContext;
+    ::std::unique_ptr<::IContentManagerContext> mGlobalContext;
+    ::std::unique_ptr<::ContentViews>           mTexturePackViews;
+    ::std::unique_ptr<::ContentViews>           mBehaviorPackViews;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~WorldPacks();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WorldPacks() = default;
+
+    WorldPacks(::World::WorldPacks&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldPacks& operator=(WorldPacks const&);
+    WorldPacks(WorldPacks const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

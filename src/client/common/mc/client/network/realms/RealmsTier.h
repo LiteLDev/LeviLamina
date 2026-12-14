@@ -4,6 +4,10 @@
 
 namespace Realms {
 
-enum class RealmsTier : int {};
+enum class RealmsTier : int {
+    Core = 0,
+    Plus = 1,
+    Pro  = 2,
+};
 
 }

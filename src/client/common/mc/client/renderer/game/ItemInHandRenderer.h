@@ -5,15 +5,15 @@
 // auto generated inclusion list
 #include "mc/client/renderer/ActorShaderManager.h"
 #include "mc/client/renderer/game/ItemInHandRenderFrameId.h"
-#include "mc/deps/core/container/DenseEnumMap.h"
 #include "mc/deps/core/math/Matrix.h"
-#include "mc/deps/core/utility/pub_sub/Connector.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/minecraft_renderer/game/ItemContextFlags.h"
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
 #include "mc/deps/minecraft_renderer/renderer/TexturePtr.h"
 #include "mc/deps/renderer/MatrixStack.h"
+#if defined(LL_PLAT_A)
 #include "mc/world/item/HandSlot.h"
+#endif
 #include "mc/world/item/ItemStack.h"
 #include "mc/world/level/block/BlockShape.h"
 
@@ -35,23 +35,53 @@ class Player;
 class SerializedActorBlockActor;
 class Tessellator;
 class TextureTessellator;
-struct Brightness;
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
 namespace dragon { struct RenderMetadata; }
 namespace mce { class Camera; }
 namespace mce { class TextureGroup; }
 namespace mce { struct ViewportInfo; }
 namespace mce::framebuilder { struct FrameLightingModelCapabilities; }
+struct Brightness;
 // clang-format on
 
 class ItemInHandRenderer : public ::ActorShaderManager {
 public:
     // ItemInHandRenderer inner types declare
     // clang-format off
-    struct OffsetForLowAspectRatio;
     struct HandAnimationState;
+    struct OffsetForLowAspectRatio;
     // clang-format on
 
     // ItemInHandRenderer inner types define
+    using RenderMap = ::std::map<::ItemInHandRenderFrameId, ::ItemRenderCall>;
+
+    struct HandAnimationState {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ItemStack mItem;
+        int         mSlot;
+        float       mHeight;
+        float       mPreviousHeight;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~HandAnimationState();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
     struct OffsetForLowAspectRatio {
     public:
         // OffsetForLowAspectRatio inner types declare
@@ -61,103 +91,126 @@ public:
 
         // OffsetForLowAspectRatio inner types define
         enum class Direction : uchar {
-            Left  = 0,
-            Right = 1,
+            LEFT  = 0,
+            RIGHT = 1,
         };
 
         struct Scoped {
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::TypedStorage<1, 1, ::ItemInHandRenderer::OffsetForLowAspectRatio::Direction> mDirection;
-            ::ll::TypedStorage<8, 8, ::MatrixStack::MatrixStackRef&>                           mWorldMatrix;
-            ::ll::TypedStorage<8, 8, ::mce::ViewportInfo const&>                               mViewportInfo;
-            ::ll::TypedStorage<8, 8, ::mce::Camera const&>                                     mCamera;
-            ::ll::TypedStorage<1, 1, bool>                                                     mIsFirstPerson;
-            ::ll::TypedStorage<4, 4, float>                                                    mXScale;
-            ::ll::TypedStorage<1, 1, bool>                                                     mApplied;
+            ::ItemInHandRenderer::OffsetForLowAspectRatio::Direction mDirection;
+            ::MatrixStack::MatrixStackRef&                           mWorldMatrix;
+            ::mce::ViewportInfo const&                               mViewportInfo;
+            ::mce::Camera const&                                     mCamera;
+            bool                                                     mIsFirstPerson;
+            float                                                    mXScale;
+            bool                                                     mApplied;
             // NOLINTEND
-
-        public:
-            // prevent constructor by default
-            Scoped& operator=(Scoped const&);
-            Scoped(Scoped const&);
-            Scoped();
 
         public:
             // member functions
             // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI Scoped(
+                ::ItemInHandRenderer::OffsetForLowAspectRatio::Direction direction,
+                ::MatrixStack::MatrixStackRef&                           worldMatrix,
+                ::mce::ViewportInfo const&                               viewportInfo,
+                ::mce::Camera const&                                     camera,
+                bool                                                     isFirstPerson,
+                float                                                    xScale
+            );
+#endif
+
             MCNAPI ~Scoped();
+            // NOLINTEND
+
+        public:
+            // special member functions without symbols
+            // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+            Scoped(
+                ::ItemInHandRenderer::OffsetForLowAspectRatio::Direction direction,
+                ::MatrixStack::MatrixStackRef&                           worldMatrix,
+                ::mce::ViewportInfo const&                               viewportInfo,
+                ::mce::Camera const&                                     camera,
+                bool                                                     isFirstPerson,
+                float                                                    xScale
+            );
+#endif
+            // NOLINTEND
+
+        public:
+            // prevent constructor by default
+            // NOLINTBEGIN
+            Scoped& operator=(Scoped const&);
+            Scoped();
+            Scoped(Scoped const&);
+            // NOLINTEND
+
+        public:
+            // constructor thunks
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI void* $constructor(
+                ::ItemInHandRenderer::OffsetForLowAspectRatio::Direction direction,
+                ::MatrixStack::MatrixStackRef&                           worldMatrix,
+                ::mce::ViewportInfo const&                               viewportInfo,
+                ::mce::Camera const&                                     camera,
+                bool                                                     isFirstPerson,
+                float                                                    xScale
+            );
+#endif
             // NOLINTEND
 
         public:
             // destructor thunk
             // NOLINTBEGIN
-            MCNAPI void $dtor();
+            MCNAPI void $destructor();
             // NOLINTEND
         };
     };
 
-    struct HandAnimationState {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 152, ::ItemStack> mItem;
-        ::ll::TypedStorage<4, 4, int>           mSlot;
-        ::ll::TypedStorage<4, 4, float>         mHeight;
-        ::ll::TypedStorage<4, 4, float>         mPreviousHeight;
-        // NOLINTEND
-    };
-
-    using RenderMap = ::std::map<::ItemInHandRenderFrameId, ::ItemRenderCall>;
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>                      mClient;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TextureTessellator>> mTextureTessellator;
-    ::ll::TypedStorage<8, 336, ::Bedrock::DenseEnumMap<::HandSlot, ::ItemInHandRenderer::HandAnimationState, 2>>
-                                                                                       mHandAnimationState;
-    ::ll::TypedStorage<8, 8, ::BlockTessellator&>                                      mBlockTessellator;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatOpaqueBlock;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatOpaqueBlockColor;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatAlphaBlock;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatItem;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatBlendBlock;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatBlendBlockNoColor;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatAlphaColoredBlock;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatItemMultiColorTint;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatAlphaOneSidedBlock;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatAlphaOneSidedColoredBlock;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatOpaqueBlockGlint;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatAlphaBlockGlint;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatItemGlint;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                      mMatFishingLine;
-    ::ll::TypedStorage<8, 128, ::std::array<::mce::MaterialPtr const*, 16>>            mMaterialMatrix;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                                       mGlintTexture;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BannerBlockActor>>                    mBannerEntity;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DecoratedPotBlockActor>>              mDecoratedPotEntity;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SerializedActorBlockActor>>           mCopperGolemStatueEntity;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ConduitBlockActor>>                   mConduitEntity;
-    ::ll::TypedStorage<8, 16, ::std::map<::ItemInHandRenderFrameId, ::ItemRenderCall>> mRenderObjects;
-    ::ll::TypedStorage<4, 64, ::Matrix>                                                mTransform;
-    ::ll::TypedStorage<4, 64, ::Matrix>                                                mPreFirstPersonItemRenderProj;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                         mPauseStateChange;
-    ::ll::TypedStorage<8, 8, ::std::chrono::duration<double, ::std::ratio<1, 1>>>      mTimer;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                  mLastTime;
-    ::ll::TypedStorage<1, 1, bool>                                                     mIsDeferredEnabled;
+    ::IClientInstance&                                      mClient;
+    ::std::unique_ptr<::TextureTessellator>                 mTextureTessellator;
+    ::ll::UntypedStorage<8, 336>                            mHandAnimationState;
+    ::BlockTessellator&                                     mBlockTessellator;
+    ::mce::MaterialPtr                                      mMatOpaqueBlock;
+    ::mce::MaterialPtr                                      mMatOpaqueBlockColor;
+    ::mce::MaterialPtr                                      mMatAlphaBlock;
+    ::mce::MaterialPtr                                      mMatItem;
+    ::mce::MaterialPtr                                      mMatBlendBlock;
+    ::mce::MaterialPtr                                      mMatBlendBlockNoColor;
+    ::mce::MaterialPtr                                      mMatAlphaColoredBlock;
+    ::mce::MaterialPtr                                      mMatItemMultiColorTint;
+    ::mce::MaterialPtr                                      mMatAlphaOneSidedBlock;
+    ::mce::MaterialPtr                                      mMatAlphaOneSidedColoredBlock;
+    ::mce::MaterialPtr                                      mMatOpaqueBlockGlint;
+    ::mce::MaterialPtr                                      mMatAlphaBlockGlint;
+    ::mce::MaterialPtr                                      mMatItemGlint;
+    ::mce::MaterialPtr                                      mMatFishingLine;
+    ::std::array<::mce::MaterialPtr const*, 16>             mMaterialMatrix;
+    ::mce::TexturePtr                                       mGlintTexture;
+    ::std::unique_ptr<::BannerBlockActor>                   mBannerEntity;
+    ::std::unique_ptr<::DecoratedPotBlockActor>             mDecoratedPotEntity;
+    ::std::unique_ptr<::SerializedActorBlockActor>          mCopperGolemStatueEntity;
+    ::std::unique_ptr<::ConduitBlockActor>                  mConduitEntity;
+    ::std::map<::ItemInHandRenderFrameId, ::ItemRenderCall> mRenderObjects;
+    ::Matrix                                                mTransform;
+    ::Matrix                                                mPreFirstPersonItemRenderProj;
+    ::Bedrock::PubSub::Subscription                         mPauseStateChange;
+    ::std::chrono::duration<double, ::std::ratio<1, 1>>     mTimer;
+    ::std::chrono::steady_clock::time_point                 mLastTime;
+    bool                                                    mIsDeferredEnabled;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemInHandRenderer& operator=(ItemInHandRenderer const&);
-    ItemInHandRenderer(ItemInHandRenderer const&);
-    ItemInHandRenderer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ItemInHandRenderer() /*override*/ = default;
+    virtual ~ItemInHandRenderer() /*override*/;
     // NOLINTEND
 
 public:
@@ -169,7 +222,8 @@ public:
         ::std::shared_ptr<::mce::TextureGroup> textureGroup
     );
 
-    MCAPI void _applyDefaultItemTransforms(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _applyDefaultItemTransforms(
         ::MatrixStack::MatrixStackRef& worldMatrix,
         ::ItemStack const&             item,
         bool                           isInHandItem,
@@ -237,9 +291,11 @@ public:
         float                               scale
     );
 
-    MCAPI void _renderMiniMapHand(::BaseActorRenderContext& renderContext, ::Player& player, bool inOffhand);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _renderMiniMapHand(::BaseActorRenderContext& renderContext, ::Player& player, bool inOffhand);
 
-    MCAPI void _renderPhotoMapItem(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _renderPhotoMapItem(
         ::BaseActorRenderContext& renderContext,
         ::Player&                 player,
         float const               frameAlpha,
@@ -263,15 +319,34 @@ public:
 
     MCNAPI void clearRenderObjects();
 
-    MCAPI ::ItemRenderCall const&
-    getRenderCallAtFrame(::BaseActorRenderContext& renderContext, ::ItemStack const& item, int frame);
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::MaterialPtr const&
+    getObjectMaterial(::ItemRenderCall const& renderObject, ::ItemContextFlags itemFlags) const;
+
+    MCNAPI ::mce::TexturePtr const& getObjectTexture(::ItemRenderCall const& renderObject, bool glint) const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ItemRenderCall const& getRenderCallAtFrame(
+        ::BaseActorRenderContext& renderContext,
+        ::ItemStack const&        item,
+        int                       frame
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void onItemUsed(::HandSlot handSlot);
+#endif
 
     MCNAPI void registerPauseManagerCallback(::Bedrock::PubSub::Connector<void(bool)>& connector);
 
-    MCAPI void
-    renderFirstPerson(::BaseActorRenderContext& renderContext, ::Matrix const& prevProj, ::ItemContextFlags itemFlags);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void renderFirstPerson(
+        ::BaseActorRenderContext& renderContext,
+        ::Matrix const&           prevProj,
+        ::ItemContextFlags        itemFlags
+    );
 
-    MCAPI void renderItem(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void renderItem(
         ::BaseActorRenderContext& renderContext,
         ::Actor&                  entity,
         ::ItemStack const&        item,
@@ -281,7 +356,8 @@ public:
         bool                      renderingMainHand
     );
 
-    MCAPI void renderItemNew(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void renderItemNew(
         ::BaseActorRenderContext& renderContext,
         ::Actor&                  entity,
         ::ItemStack const&        item,
@@ -289,15 +365,28 @@ public:
         ::Brightness              lightEmission
     );
 
-    MCAPI void renderObject(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void renderObject(
         ::BaseActorRenderContext&       renderContext,
         ::ItemRenderCall const&         renderObject,
         ::dragon::RenderMetadata const& renderMetadata,
         ::ItemContextFlags              itemFlags
     );
 
-    MCAPI void
-    tessellateAtFrame(::BaseActorRenderContext& renderContext, ::Mob* mob, ::ItemStack const& item, int frame);
+#if defined(LL_PLAT_A)
+    MCNAPI void shutdown();
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void tessellateAtFrame(::BaseActorRenderContext& renderContext, ::Mob* mob, ::ItemStack const& item, int frame);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemInHandRenderer& operator=(ItemInHandRenderer const&);
+    ItemInHandRenderer();
+    ItemInHandRenderer(ItemInHandRenderer const&);
     // NOLINTEND
 
 public:
@@ -322,16 +411,30 @@ public:
         ushort&                   widthOut
     );
 
-    MCAPI static bool canTessellateAsBlockItem(::ItemStack const& item);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static bool canTessellateAsBlockItem(::ItemStack const& item);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::IClientInstance&                     client,
         ::BlockTessellator&                    commonRenderer,
         ::std::shared_ptr<::mce::TextureGroup> textureGroup
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

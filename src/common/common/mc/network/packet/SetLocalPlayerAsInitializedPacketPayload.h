@@ -9,6 +9,14 @@ struct SetLocalPlayerAsInitializedPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID> mPlayerID;
+    ::ActorRuntimeID mPlayerID;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetLocalPlayerAsInitializedPacketPayload() = default;
+
+    explicit SetLocalPlayerAsInitializedPacketPayload(::ActorRuntimeID const&);
     // NOLINTEND
 };

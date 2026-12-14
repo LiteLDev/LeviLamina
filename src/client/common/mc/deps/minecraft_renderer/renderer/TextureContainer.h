@@ -18,44 +18,86 @@ class TextureContainer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::cg::ImageResource>> mStorage;
-    ::ll::TypedStorage<4, 64, ::mce::TextureDescription>              mDescription;
-    ::ll::TypedStorage<1, 1, ::mce::AllowDroppingMips>                mAllowDroppingMips;
+    ::std::shared_ptr<::cg::ImageResource> mStorage;
+    ::mce::TextureDescription              mDescription;
+    ::mce::AllowDroppingMips               mAllowDroppingMips;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextureContainer();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI TextureContainer(::cg::ImageBuffer&& rhs, ::mce::AllowDroppingMips allowDroppingMips);
+#if defined(LL_PLAT_A)
+    MCNAPI TextureContainer();
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) TextureContainer(::cg::ImageBuffer&& rhs, ::mce::AllowDroppingMips allowDroppingMips);
+
+#if defined(LL_PLAT_A)
+    MCNAPI TextureContainer(::mce::TextureContainer&& rhs);
+#endif
 
     MCNAPI TextureContainer(::std::shared_ptr<::cg::ImageResource>&& rhs, ::mce::AllowDroppingMips allowDroppingMips);
 
     MCNAPI
     TextureContainer(::std::vector<::cg::ImageBuffer>&& rhs, ::mce::TextureDescription const& textureDescription);
 
-    MCNAPI ::mce::TextureContainer& operator=(::cg::ImageBuffer&& rhs);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~TextureContainer();
 
-    MCAPI ~TextureContainer();
+#if defined(LL_PLAT_A)
+    MCNAPI ::cg::ImageBuffer const& getImage(uint mipLevel) const;
+
+    MCNAPI ::mce::TextureDescription const& getTextureDescription() const;
+
+    MCNAPI bool isValid() const;
+#endif
+
+    MCNAPI ::mce::TextureContainer& operator=(::cg::ImageBuffer&& rhs);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TextureContainer() = default;
+#endif
+
+    TextureContainer(::mce::TextureContainer const&) = default;
+
+#if defined(LL_PLAT_C)
+    TextureContainer(::mce::TextureContainer&& rhs) = default;
+#endif
+
+    explicit TextureContainer(::mce::AllowDroppingMips);
+
+    ::mce::TextureContainer& operator=(::mce::TextureContainer const&) = default;
+
+    ::mce::TextureContainer& operator=(::mce::TextureContainer&&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::cg::ImageBuffer&& rhs, ::mce::AllowDroppingMips allowDroppingMips);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::std::shared_ptr<::cg::ImageResource>&& rhs, ::mce::AllowDroppingMips allowDroppingMips);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(::cg::ImageBuffer&& rhs, ::mce::AllowDroppingMips allowDroppingMips);
 
-    MCNAPI void* $ctor(::std::vector<::cg::ImageBuffer>&& rhs, ::mce::TextureDescription const& textureDescription);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::mce::TextureContainer&& rhs);
+#endif
+
+    MCNAPI void* $constructor(::std::shared_ptr<::cg::ImageResource>&& rhs, ::mce::AllowDroppingMips allowDroppingMips);
+
+    MCNAPI void*
+    $constructor(::std::vector<::cg::ImageBuffer>&& rhs, ::mce::TextureDescription const& textureDescription);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
     // NOLINTEND
 };
 

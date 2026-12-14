@@ -11,17 +11,18 @@ class SimpleContainer;
 // clang-format on
 
 namespace ActorEquipment {
+
 // functions
 // NOLINTBEGIN
+LL_PLATVAL_CA(MCFOLD, MCNAPI)::SimpleContainer const& getArmorContainer(::EntityContext const& provider);
+
+LL_PLATVAL_CA(MCFOLD, MCNAPI)::SimpleContainer& getArmorContainer(::EntityContext& provider);
+
+LL_PLATVAL_CA(MCFOLD, MCNAPI)::SimpleContainer const& getHandContainer(::EntityContext const& provider);
+
+LL_PLATVAL_CA(MCFOLD, MCNAPI)::SimpleContainer& getHandContainer(::EntityContext& provider);
+
 MCNAPI ::std::vector<::ItemStack const*> getAllArmor(::EntityContext const& provider);
-
-MCFOLD ::SimpleContainer const& getArmorContainer(::EntityContext const& provider);
-
-MCFOLD ::SimpleContainer& getArmorContainer(::EntityContext& provider);
-
-MCFOLD ::SimpleContainer const& getHandContainer(::EntityContext const& provider);
-
-MCFOLD ::SimpleContainer& getHandContainer(::EntityContext& provider);
 
 MCNAPI void initializeActor(::EntityContext& provider);
 

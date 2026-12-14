@@ -3,11 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace PlayerMovementSettingsImpl {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool _isServerAuthBlockBreakingEnabled();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
 MCNAPI bool _isStrictDismount();
 
 MCNAPI bool _isStrictEntityInteractions();

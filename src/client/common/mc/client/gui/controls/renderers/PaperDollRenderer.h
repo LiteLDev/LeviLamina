@@ -6,7 +6,6 @@
 #include "mc/client/gui/controls/renderers/MinecraftUICustomRenderer.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/platform/UUID.h"
-#include "mc/platform/brstd/move_only_function.h"
 #include "mc/util/MolangVariableMap.h"
 
 // auto generated forward declare list
@@ -43,38 +42,38 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PaperDollRenderer::RotationStyle>                           mRotationStyle;
-    ::ll::TypedStorage<4, 4, ::PaperDollRenderer::RotationStyle>                           mPreviousRotationStyle;
-    ::ll::TypedStorage<1, 1, bool>                                                         mUseSelectedSkin;
-    ::ll::TypedStorage<1, 1, bool>                                                         mUseSkinByName;
-    ::ll::TypedStorage<4, 4, float>                                                        mDeltaTime;
-    ::ll::TypedStorage<4, 4, float>                                                        mElapsedTime;
-    ::ll::TypedStorage<4, 4, float>                                                        mRotation;
-    ::ll::TypedStorage<4, 4, float>                                                        mTargetRotation;
-    ::ll::TypedStorage<4, 4, float>                                                        mCameraTiltInDeg;
-    ::ll::TypedStorage<4, 4, float>                                                        mRotationSpeedMultiplier;
-    ::ll::TypedStorage<8, 32, ::std::string>                                               mSkinName;
-    ::ll::TypedStorage<8, 16, ::mce::UUID>                                                 mPaperDollPackId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                              mCoCoPieceId;
-    ::ll::TypedStorage<8, 56, ::std::optional<::HashedString>>                             mCoCoEntityIdentifier;
-    ::ll::TypedStorage<4, 4, int>                                                          mPaperDollSkinIdx;
-    ::ll::TypedStorage<1, 1, bool>                                                         mWaitForSkinInitialize;
-    ::ll::TypedStorage<1, 1, bool>                                                         mMarkLocalPlayerAsDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                         mShowPersonaCoCo;
-    ::ll::TypedStorage<1, 1, bool>                                                         mShrinkToFit;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void(::std::string_view) const>> mRemoveSkin;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::HashedString>>        mParticleEffectsMap;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::AnimationComponent>>                     mAnimationComponent;
-    ::ll::TypedStorage<8, 56, ::MolangVariableMap>                                         mVariables;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                      mSkinLastUpdated;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::mce::UUID, ::SkinPackPin>>            mPinnedPacks;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PersonaCoCoPaperDollHost>>                mCoCoHost;
+    ::PaperDollRenderer::RotationStyle                   mRotationStyle;
+    ::PaperDollRenderer::RotationStyle                   mPreviousRotationStyle;
+    bool                                                 mUseSelectedSkin;
+    bool                                                 mUseSkinByName;
+    float                                                mDeltaTime;
+    float                                                mElapsedTime;
+    float                                                mRotation;
+    float                                                mTargetRotation;
+    float                                                mCameraTiltInDeg;
+    float                                                mRotationSpeedMultiplier;
+    ::std::string                                        mSkinName;
+    ::mce::UUID                                          mPaperDollPackId;
+    ::std::optional<::std::string>                       mCoCoPieceId;
+    ::std::optional<::HashedString>                      mCoCoEntityIdentifier;
+    int                                                  mPaperDollSkinIdx;
+    bool                                                 mWaitForSkinInitialize;
+    bool                                                 mMarkLocalPlayerAsDirty;
+    bool                                                 mShowPersonaCoCo;
+    bool                                                 mShrinkToFit;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>       mRemoveSkin;
+    ::std::unordered_map<::HashedString, ::HashedString> mParticleEffectsMap;
+    ::std::shared_ptr<::AnimationComponent>              mAnimationComponent;
+    ::MolangVariableMap                                  mVariables;
+    ::std::chrono::steady_clock::time_point              mSkinLastUpdated;
+    ::std::unordered_map<::mce::UUID, ::SkinPackPin>     mPinnedPacks;
+    ::std::unique_ptr<::PersonaCoCoPaperDollHost>        mCoCoHost;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PaperDollRenderer() /*override*/ = default;
+    virtual ~PaperDollRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -110,9 +109,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::IPaperDollUIDefSource const& def);
+    MCNAPI void* $constructor(::IPaperDollUIDefSource const& def);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -120,8 +127,17 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::UICustomRenderer> $clone() const;
 
-    MCAPI void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl& owner, int);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl& owner, int);
 
     MCNAPI bool $update(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -2,10 +2,41 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class BinaryStream;
+class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+#endif
+// clang-format on
+
 struct BiomeTagsData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<ushort>> mTags;
+    ::std::vector<ushort> mTags;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void write(::BinaryStream& stream) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BiomeTagsData() = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Bedrock::Result<::BiomeTagsData> read(::ReadOnlyBinaryStream& stream);
+#endif
     // NOLINTEND
 };

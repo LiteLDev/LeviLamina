@@ -9,14 +9,8 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 8>  mUnk46a751;
-    ::ll::UntypedStorage<8, 16> mUnk2aafcd;
+    ::ll::UntypedStorage<8, 16> mUnk136c81;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AttributeInit& operator=(AttributeInit const&);
-    AttributeInit(AttributeInit const&);
-    AttributeInit();
 
 public:
     // member functions
@@ -44,9 +38,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AttributeInit& operator=(AttributeInit const&);
+    AttributeInit();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         char const* name,
         ::std::variant<
             ::std::optional<bool> const*,

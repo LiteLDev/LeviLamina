@@ -9,28 +9,27 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Pack;
+namespace mce { class UUID; }
+#endif
 struct PackSourceLoadOptions;
 struct PackSourceLoadResult;
+struct RealmsUnknownPackSourceOptions;
 // clang-format on
 
 class RealmsUnknownPackSource : public ::PackSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnkfcb077;
-    ::ll::UntypedStorage<1, 1> mUnk811301;
+    ::ll::UntypedStorage<1, 1> mUnk1ae805;
+    ::ll::UntypedStorage<1, 1> mUnkd13d11;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsUnknownPackSource& operator=(RealmsUnknownPackSource const&);
-    RealmsUnknownPackSource(RealmsUnknownPackSource const&);
-    RealmsUnknownPackSource();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsUnknownPackSource() /*override*/ = default;
+    virtual ~RealmsUnknownPackSource() /*override*/;
 
     virtual ::PackOrigin getPackOrigin() const /*override*/;
 
@@ -42,8 +41,38 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void addPack(::std::unique_ptr<::Pack>&& pack);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void clearPacks();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool removePack(::mce::UUID const& id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RealmsUnknownPackSource(::RealmsUnknownPackSourceOptions);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsUnknownPackSource& operator=(RealmsUnknownPackSource const&);
+    RealmsUnknownPackSource();
+    RealmsUnknownPackSource(RealmsUnknownPackSource const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -55,7 +84,13 @@ public:
     MCNAPI ::PackType $getPackType() const;
 
     MCNAPI ::PackSourceLoadResult $_loadImpl(::PackSourceLoadOptions&&);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

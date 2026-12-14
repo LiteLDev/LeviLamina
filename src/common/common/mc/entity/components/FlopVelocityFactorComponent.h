@@ -6,7 +6,7 @@ struct FlopVelocityFactorComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mVertical;
-    ::ll::TypedStorage<4, 4, float> mHorizontal;
+    float mVertical;
+    float mHorizontal;
     // NOLINTEND
 };

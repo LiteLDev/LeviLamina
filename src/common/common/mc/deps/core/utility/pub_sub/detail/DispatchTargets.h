@@ -29,31 +29,28 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase>> mSingleDispatch;
-    ::ll::TypedStorage<8, 8, ::std::weak_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase>*>   mMultiDispatchBegin;
-    ::ll::TypedStorage<8, 8, ::std::weak_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase>*>   mMultiDispatchEnd;
-    ::ll::TypedStorage<
-        8,
-        520,
-        ::std::variant<
-            ::std::monostate,
-            ::std::array<::std::weak_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase>, 32>,
-            ::std::vector<::std::weak_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase>>>>
+    ::std::shared_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase> mSingleDispatch;
+    ::std::weak_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase>*  mMultiDispatchBegin;
+    ::std::weak_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase>*  mMultiDispatchEnd;
+    ::std::variant<
+        ::std::monostate,
+        ::std::array<::std::weak_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase>, 32>,
+        ::std::vector<::std::weak_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase>>>
         mStorage;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool loadSubscriptions(::Bedrock::PubSub::Detail::PublisherBase const& publisher);
-
     MCNAPI ~DispatchTargets();
+
+    MCNAPI bool loadSubscriptions(::Bedrock::PubSub::Detail::PublisherBase const& publisher);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

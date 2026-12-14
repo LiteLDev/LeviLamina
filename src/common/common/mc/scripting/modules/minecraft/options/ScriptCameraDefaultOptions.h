@@ -16,7 +16,15 @@ struct ScriptCameraDefaultOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::ScriptModuleMinecraft::ScriptEaseOptions> mEaseOptions;
+    ::ScriptModuleMinecraft::ScriptEaseOptions mEaseOptions;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptCameraDefaultOptions const& other) const;
+#endif
     // NOLINTEND
 
 public:

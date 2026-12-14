@@ -21,8 +21,8 @@ class CrystalClusterBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mHeight;
-    ::ll::TypedStorage<4, 4, int> mAabbOffset;
+    int mHeight;
+    int mAabbOffset;
     // NOLINTEND
 
 public:
@@ -47,12 +47,40 @@ public:
     virtual ::Block const& getInitialDefaultState() /*override*/;
 
     virtual void _addHardCodedBlockComponents(::Experiments const&) /*override*/;
+
+    virtual ~CrystalClusterBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CrystalClusterBlock(::std::string const& nameId, int const id, int const height, int const aabbOffset);
+#endif
+
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CrystalClusterBlock(::std::string const& nameId, int const id, int const height, int const aabbOffset);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CrystalClusterBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int const id, int const height, int const aabbOffset);
+#endif
     // NOLINTEND
 
 public:
@@ -75,8 +103,6 @@ public:
     MCNAPI ::Block const& $getInitialDefaultState();
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const&);
-
-
     // NOLINTEND
 
 public:

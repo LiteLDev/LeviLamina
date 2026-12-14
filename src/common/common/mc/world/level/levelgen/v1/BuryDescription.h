@@ -9,6 +9,18 @@ class BuryDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::BoundingBox> mCachedPieceBounds;
+    ::BoundingBox mCachedPieceBounds;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BuryDescription(::BoundingBox const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BuryDescription();
     // NOLINTEND
 };

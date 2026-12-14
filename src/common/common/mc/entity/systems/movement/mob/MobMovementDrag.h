@@ -8,6 +8,7 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace MobMovementDrag {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void forLiquidDragSystems(::std::function<void(::TickingSystemWithInfo&&)> const& func);

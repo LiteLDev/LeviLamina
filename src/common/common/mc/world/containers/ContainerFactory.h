@@ -4,8 +4,19 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class ContainerController;
+#endif
+#if defined(LL_PLAT_A)
+class ContainerManagerModel;
+#endif
+#if !defined(LL_PLAT_S)
 class ContainerModel;
+#endif
+#if defined(LL_PLAT_A)
+class IContainerManager;
+class Player;
+#endif
 struct FullContainerName;
 // clang-format on
 
@@ -13,11 +24,18 @@ class ContainerFactory {
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::weak_ptr<::IContainerManager> _getPlayerContainerManager(::Player& player);
+
+    MCNAPI static void
+    _setPlayerContainerManagerModel(::Player& player, ::std::shared_ptr<::ContainerManagerModel> containerManagerModel);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::shared_ptr<::ContainerController>
     createController(::std::shared_ptr<::ContainerModel> containerModel);
 
-    MCAPI static ::FullContainerName getContainerEnumName(::std::string const& collectionName);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::FullContainerName getContainerEnumName(::std::string const& collectionName);
 #endif
     // NOLINTEND
 

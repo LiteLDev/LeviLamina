@@ -28,6 +28,12 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CookieReceivedWhileShuttingDownCause() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::dcsctp::CookieReceivedWhileShuttingDownCause>
@@ -40,8 +46,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
-#include "mc/scripting/data_sync/DataStoreChange.h"
-#include "mc/scripting/data_sync/DataStoreRemoval.h"
-#include "mc/scripting/data_sync/DataStoreUpdate.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::DDUI { struct DataStoreChange; }
+namespace Bedrock::DDUI { struct DataStoreRemoval; }
+namespace Bedrock::DDUI { struct DataStoreUpdate; }
 namespace Bedrock::DDUI::PathUtility { struct PathQueryError; }
 namespace Bedrock::PubSub { class Subscription; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
@@ -27,56 +27,36 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::std::string, ::std::unordered_map<::std::string, ::cereal::DynamicValue>>>
-        mDataStores;
-    ::ll::TypedStorage<
-        8,
-        64,
+    ::std::unordered_map<::std::string, ::std::unordered_map<::std::string, ::cereal::DynamicValue>> mDataStores;
+    ::std::unordered_map<
+        ::std::string,
         ::std::unordered_map<
             ::std::string,
             ::std::unordered_map<
                 ::std::string,
-                ::std::unordered_map<
-                    ::std::string,
-                    ::Bedrock::PubSub::Publisher<
-                        void(::cereal::DynamicValue const*),
-                        ::Bedrock::PubSub::ThreadModel::SingleThreaded,
-                        0>,
-                    ::std::hash<::std::string>,
-                    ::std::equal_to<::std::string>>>>>
-        mPropertyPathPublishers;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unordered_map<::std::string, uint>>>
-        mPropertyUpdateCount;
-    ::ll::TypedStorage<
-        8,
-        64,
+                ::Bedrock::PubSub::
+                    Publisher<void(::cereal::DynamicValue const*), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>,
+                ::std::hash<::std::string>,
+                ::std::equal_to<::std::string>>>>
+                                                                                   mPropertyPathPublishers;
+    ::std::unordered_map<::std::string, ::std::unordered_map<::std::string, uint>> mPropertyUpdateCount;
+    ::std::unordered_map<
+        ::std::string,
         ::std::unordered_map<
             ::std::string,
-            ::std::unordered_map<
-                ::std::string,
-                ::std::unordered_map<::std::string, uint, ::std::hash<::std::string>, ::std::equal_to<::std::string>>>>>
+            ::std::unordered_map<::std::string, uint, ::std::hash<::std::string>, ::std::equal_to<::std::string>>>>
         mPathUpdateCount;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::variant<
-            ::Bedrock::DDUI::DataStoreUpdate,
-            ::Bedrock::DDUI::DataStoreChange,
-            ::Bedrock::DDUI::DataStoreRemoval>>>
+    ::std::vector<::std::variant<
+        ::Bedrock::DDUI::DataStoreUpdate,
+        ::Bedrock::DDUI::DataStoreChange,
+        ::Bedrock::DDUI::DataStoreRemoval>>
         mOutgoingChanges;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    virtual ~DataStoreSync() = default;
-#else // LL_PLAT_C
     virtual ~DataStoreSync();
-#endif
 
     virtual void clear(::std::string const& datastoreName, bool addToOutgoingChanges);
 
@@ -86,8 +66,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI DataStoreSync();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCAPI ::cereal::DynamicValue const* get(::std::string const& datastoreName, ::std::string const& property) const;
 #endif
 
     MCAPI ::nonstd::
@@ -118,18 +102,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    DataStoreSync() = default;
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor();
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -137,14 +129,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $clear(::std::string const& datastoreName, bool addToOutgoingChanges);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

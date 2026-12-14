@@ -9,8 +9,16 @@ struct PlayerToggleCrafterSlotRequestPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mPos;
-    ::ll::TypedStorage<4, 4, int>         mSlotIndex;
-    ::ll::TypedStorage<1, 1, bool>        mIsDisabled;
+    ::BlockPos mPos;
+    int        mSlotIndex;
+    bool       mIsDisabled;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerToggleCrafterSlotRequestPacketPayload() = default;
+
+    PlayerToggleCrafterSlotRequestPacketPayload(::BlockPos const&, int, bool);
     // NOLINTEND
 };

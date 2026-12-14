@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,19 +17,15 @@ class WorldCloudSyncCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Wor
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                             mTaskGroup;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>>       mSetLocalOnly;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, bool>> mSetCloudSaved;
+    ::std::unique_ptr<::TaskGroup>                                      mTaskGroup;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetLocalOnly;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetCloudSaved;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldCloudSyncCommandGroup();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldCloudSyncCommandGroup() /*override*/ = default;
+    virtual ~WorldCloudSyncCommandGroup() /*override*/;
     // NOLINTEND
 
 public:
@@ -40,9 +35,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldCloudSyncCommandGroup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

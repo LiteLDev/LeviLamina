@@ -22,17 +22,11 @@ class BlockMultiBlockDelayedPlacement : public ::IRequestAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mFirstPartPos;
-    ::ll::TypedStorage<1, 1, uchar>          mDirection;
-    ::ll::TypedStorage<1, 1, uchar>          mPartCount;
-    ::ll::TypedStorage<8, 8, ::Block const&> mFirstPart;
+    ::BlockPos     mFirstPartPos;
+    uchar          mDirection;
+    uchar          mPartCount;
+    ::Block const& mFirstPart;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockMultiBlockDelayedPlacement& operator=(BlockMultiBlockDelayedPlacement const&);
-    BlockMultiBlockDelayedPlacement(BlockMultiBlockDelayedPlacement const&);
-    BlockMultiBlockDelayedPlacement();
 
 public:
     // virtual functions
@@ -42,6 +36,22 @@ public:
     virtual void serialize(::CompoundTag& tag) /*override*/;
 
     virtual bool operator==(::IRequestAction const& action) const /*override*/;
+
+    virtual ~BlockMultiBlockDelayedPlacement() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockMultiBlockDelayedPlacement(::BlockPos const&, uchar, uchar, ::Block const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockMultiBlockDelayedPlacement& operator=(BlockMultiBlockDelayedPlacement const&);
+    BlockMultiBlockDelayedPlacement();
+    BlockMultiBlockDelayedPlacement(BlockMultiBlockDelayedPlacement const&);
     // NOLINTEND
 
 public:
@@ -68,6 +78,14 @@ public:
 
     MCNAPI void $serialize(::CompoundTag& tag);
 
+    MCNAPI bool $operator_eq(::IRequestAction const& action) const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

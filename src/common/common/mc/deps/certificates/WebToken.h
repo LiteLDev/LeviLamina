@@ -9,6 +9,9 @@
 // auto generated forward declare list
 // clang-format off
 class PrivateKeyManager;
+#if defined(LL_PLAT_A)
+class WebKey;
+#endif
 struct CertificateSNIType;
 struct PublicKeySignatureType;
 // clang-format on
@@ -17,31 +20,37 @@ class WebToken {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mHeader;
-    ::ll::TypedStorage<8, 16, ::Json::Value> mHeaderInfo;
-    ::ll::TypedStorage<8, 32, ::std::string> mData;
-    ::ll::TypedStorage<8, 16, ::Json::Value> mDataInfo;
-    ::ll::TypedStorage<8, 32, ::std::string> mSignature;
+    ::std::string mHeader;
+    ::Json::Value mHeaderInfo;
+    ::std::string mData;
+    ::Json::Value mDataInfo;
+    ::std::string mSignature;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WebToken();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI WebToken(::WebToken const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) WebToken(::WebToken const&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~WebToken();
 
     MCNAPI ::std::string getKeyId() const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string getSignerPublicKey() const;
 #endif
 
-    MCNAPI ::WebToken& operator=(::WebToken&&);
-
+#if !defined(LL_PLAT_A)
     MCNAPI ::WebToken& operator=(::WebToken const&);
+
+    MCNAPI ::WebToken& operator=(::WebToken&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string toString() const;
+
+    MCNAPI bool verifyWithExternalKey(::WebKey const& jwk) const;
+#endif
 
     MCNAPI bool verifyWithExternalKey(
         ::std::string const&                          publicKey,
@@ -50,7 +59,23 @@ public:
 
     MCNAPI bool verifyWithIncludedKey(::std::vector<::std::string> const& trustedKeys) const;
 
-    MCAPI ~WebToken();
+#if defined(LL_PLAT_A)
+    MCNAPI WebToken(::WebToken&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WebToken() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    WebToken& operator=(WebToken const&);
+#endif
     // NOLINTEND
 
 public:
@@ -59,7 +84,7 @@ public:
     MCNAPI static ::std::optional<::WebToken>
     createFromData(::Json::Value const& dataInfo, ::PrivateKeyManager const& manager);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::optional<::WebToken> createFromData(
         ::Json::Value const&       dataInfo,
         ::PrivateKeyManager const& manager,
@@ -74,18 +99,22 @@ public:
         ::std::variant<::PublicKeySignatureType, ::CertificateSNIType> const& signatureType
     );
 
-    MCAPI static ::std::optional<::WebToken> parse(::std::string_view token, uint64 maxLength);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::optional<::WebToken> parse(::std::string_view token, uint64 maxLength);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::WebToken const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::WebToken const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::WebToken&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

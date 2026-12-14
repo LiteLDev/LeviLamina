@@ -8,8 +8,8 @@
 // auto generated forward declare list
 // clang-format off
 class DlcId;
-struct WorldTemplateInfo;
 namespace mce { class UUID; }
+struct WorldTemplateInfo;
 // clang-format on
 
 class IMainMenuScreenModel {

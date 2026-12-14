@@ -11,6 +11,6 @@ struct ApplyKnockbackRulesComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ApplyKnockbackRulesPreset>> mPresets;
+    ::std::vector<::ApplyKnockbackRulesPreset> mPresets;
     // NOLINTEND
 };

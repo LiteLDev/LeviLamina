@@ -3,20 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/legacy/ContainerType.h"
 #include "mc/world/Container.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
 class ItemStack;
+namespace Bedrock::Safety { class RedactableString; }
 // clang-format on
 
 class SimpleContainer : public ::Container {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                         mSize;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>> mItems;
+    int                        mSize;
+    ::std::vector<::ItemStack> mItems;
     // NOLINTEND
 
 public:
@@ -40,13 +42,81 @@ public:
         ::std::function<void(int, ::ItemStack const&)> onNetIdChanged
     ) /*override*/;
 
-    virtual ~SimpleContainer() /*override*/;
+    virtual ~SimpleContainer() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SimpleContainer(
+        ::Bedrock::Safety::RedactableString const& name,
+        bool                                       customName,
+        int                                        size,
+        ::SharedTypes::Legacy::ContainerType       containerType
+    );
+
+    MCNAPI SimpleContainer(
+        ::std::string const&                 name,
+        bool                                 customName,
+        int                                  size,
+        ::SharedTypes::Legacy::ContainerType containerType
+    );
+
+    MCNAPI void clearContent();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SimpleContainer(
+        ::Bedrock::Safety::RedactableString const& name,
+        bool                                       customName,
+        int                                        size,
+        ::SharedTypes::Legacy::ContainerType       containerType
+    );
+
+    SimpleContainer(
+        ::std::string const&                 name,
+        bool                                 customName,
+        int                                  size,
+        ::SharedTypes::Legacy::ContainerType containerType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SimpleContainer();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::Safety::RedactableString const& name,
+        bool                                       customName,
+        int                                        size,
+        ::SharedTypes::Legacy::ContainerType       containerType
+    );
+
+    MCNAPI void* $constructor(
+        ::std::string const&                 name,
+        bool                                 customName,
+        int                                  size,
+        ::SharedTypes::Legacy::ContainerType containerType
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -54,7 +124,7 @@ public:
     // NOLINTBEGIN
     MCNAPI ::ItemStack const& $getItem(int slot) const;
 
-    MCAPI void $setItem(int slot, ::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setItem(int slot, ::ItemStack const& item);
 
     MCNAPI int $getContainerSize() const;
 
@@ -69,8 +139,6 @@ public:
         int                                            count,
         ::std::function<void(int, ::ItemStack const&)> onNetIdChanged
     );
-
-
     // NOLINTEND
 
 public:

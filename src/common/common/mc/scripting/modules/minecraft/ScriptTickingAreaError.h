@@ -21,13 +21,25 @@ public:
         UnknownIdentifier       = 1,
         SideLengthExceeded      = 2,
         IdentifierAlreadyExists = 3,
-        Invalid                 = 4,
+        _Invalid                = 4,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptTickingAreaError::Reason> mReason;
+    ::ScriptModuleMinecraft::ScriptTickingAreaError::Reason mReason;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptTickingAreaError(::std::string const&, ::ScriptModuleMinecraft::ScriptTickingAreaError::Reason);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptTickingAreaError();
     // NOLINTEND
 
 public:

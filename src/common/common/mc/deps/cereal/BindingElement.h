@@ -11,8 +11,8 @@ struct BindingElement {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::cereal::internal::MetaElement> mKind;
-    ::ll::TypedStorage<4, 4, uint>                            mId;
+    ::cereal::internal::MetaElement mKind;
+    uint                            mId;
     // NOLINTEND
 };
 

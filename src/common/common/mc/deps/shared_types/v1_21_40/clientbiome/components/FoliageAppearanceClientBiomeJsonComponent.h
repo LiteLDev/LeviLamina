@@ -3,10 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Color.h"
+#endif
 #include "mc/deps/shared_types/shared_types/Color255RGB.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/ClientBiomeFoliageColorMap.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/ClientBiomeComponentVersion.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/IClientBiomeJsonComponent.h"
+#if !defined(LL_PLAT_A)
+#include "mc/detail/ColorBase.h"
+#endif
 
 namespace SharedTypes::v1_21_40 {
 
@@ -22,25 +28,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::SharedTypes::v1_21_40::ClientBiomeFoliageColorMap> mColorMap;
+        ::SharedTypes::v1_21_40::ClientBiomeFoliageColorMap mColorMap;
         // NOLINTEND
 
     public:
         // static variables
         // NOLINTBEGIN
-        MCNAPI static ::std::add_lvalue_reference_t<char const[18]> SCHEMA_NAME();
+        MCNAPI static ::std::add_lvalue_reference_t<char const[]> SCHEMA_NAME();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        4,
-        24,
-        ::std::optional<::std::variant<
-            ::SharedTypes::Color255RGB,
-            ::SharedTypes::v1_21_40::FoliageAppearanceClientBiomeJsonComponent::FoliageColorMapContainer>>>
+    ::std::optional<::std::variant<
+        ::SharedTypes::Color255RGB,
+        ::SharedTypes::v1_21_40::FoliageAppearanceClientBiomeJsonComponent::FoliageColorMapContainer>>
         mColor;
     // NOLINTEND
 
@@ -48,26 +51,28 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBiomeComponentVersion getType() const /*override*/;
+
+    virtual ~FoliageAppearanceClientBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI static ::std::add_lvalue_reference_t<char const[29]> SCHEMA_NAME();
-#endif
-
-#ifdef LL_PLAT_C
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> SCHEMA_NAME();
-#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBiomeComponentVersion $getType() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

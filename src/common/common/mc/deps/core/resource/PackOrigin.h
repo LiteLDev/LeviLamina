@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class PackOrigin : uchar {
-    Unknown          = 0,
-    RealmsUnknown    = 1,
+    _Unknown         = 0,
+    _RealmsUnknown   = 1,
     Package          = 2,
     Treatment        = 3,
     Dev              = 4,

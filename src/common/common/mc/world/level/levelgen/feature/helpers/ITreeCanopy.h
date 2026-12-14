@@ -26,8 +26,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> sizeX;
-        ::ll::TypedStorage<4, 4, int> sizeZ;
+        int sizeX;
+        int sizeZ;
         // NOLINTEND
     };
 
@@ -35,9 +35,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::BlockPos const>               attachmentPos;
-        ::ll::TypedStorage<4, 8, ::ITreeCanopy::BranchSize const> attachmentSize;
-        ::ll::TypedStorage<4, 4, int const>                       attachmentHeight;
+        ::BlockPos const                attachmentPos;
+        ::ITreeCanopy::BranchSize const attachmentSize;
+        int const                       attachmentHeight;
         // NOLINTEND
     };
 

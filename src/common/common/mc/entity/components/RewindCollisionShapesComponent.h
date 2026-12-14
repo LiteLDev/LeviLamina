@@ -11,8 +11,24 @@ struct RewindCollisionShapesComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>            mFetchedPosition;
-    ::ll::TypedStorage<8, 56, ::CollisionShapes> mCollisionShapes;
-    ::ll::TypedStorage<4, 24, ::AABB>            mMoveCollisionLastFetchedBox;
+    ::Vec3            mFetchedPosition;
+    ::CollisionShapes mCollisionShapes;
+    ::AABB            mMoveCollisionLastFetchedBox;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~RewindCollisionShapesComponent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

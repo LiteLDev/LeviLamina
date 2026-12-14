@@ -6,13 +6,7 @@ struct NibblePair {
 public:
     // member variables
     // NOLINTBEGIN
-    uchar mUnk2857c7 : 4;
-    uchar mUnkd644da : 4;
+    uchar mUnk9ce047 : 4;
+    uchar mUnkb7cc3c : 4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NibblePair& operator=(NibblePair const&);
-    NibblePair(NibblePair const&);
-    NibblePair();
 };

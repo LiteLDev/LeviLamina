@@ -2,22 +2,20 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
 class SpawnActorComponent;
-struct SpawnActorParameters;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct SpawnActorParameters;
 // clang-format on
 
 class SpawnActorDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SpawnActorParameters>> mSpawnParameters;
+    ::std::vector<::SpawnActorParameters> mSpawnParameters;
     // NOLINTEND
 
 public:

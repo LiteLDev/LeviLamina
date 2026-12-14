@@ -6,13 +6,16 @@
 #include "mc/network/packet/InventoryMismatchData.h"
 #include "mc/network/packet/NormalTransactionData.h"
 #include "mc/world/inventory/network/TypedClientNetId.h"
-#include "mc/world/inventory/transaction/ComplexInventoryTransaction.h"
 #include "mc/world/inventory/transaction/ItemReleaseInventoryTransaction.h"
 #include "mc/world/inventory/transaction/ItemUseInventoryTransaction.h"
 #include "mc/world/inventory/transaction/ItemUseOnActorInventoryTransaction.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BlockPalette;
+#endif
+class ComplexInventoryTransaction;
 struct ItemStackLegacyRequestIdTag;
 struct LegacySetSlot;
 // clang-format on
@@ -30,44 +33,62 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ItemStackLegacyRequestId>     mLegacyRequestId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LegacySetSlot>> mLegacySetItemSlots;
-    ::ll::TypedStorage<
-        8,
-        280,
-        ::std::variant<
-            ::NormalTransactionData,
-            ::InventoryMismatchData,
-            ::ItemUseInventoryTransaction,
-            ::ItemUseOnActorInventoryTransaction,
-            ::ItemReleaseInventoryTransaction>>
-                                                                               mVariantTransaction;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ComplexInventoryTransaction>> mTransaction;
-    ::ll::TypedStorage<1, 1, bool>                                             mIsClientSide;
+    ::ItemStackLegacyRequestId     mLegacyRequestId;
+    ::std::vector<::LegacySetSlot> mLegacySetItemSlots;
+    ::std::variant<
+        ::NormalTransactionData,
+        ::InventoryMismatchData,
+        ::ItemUseInventoryTransaction,
+        ::ItemUseOnActorInventoryTransaction,
+        ::ItemReleaseInventoryTransaction>
+                                                     mVariantTransaction;
+    ::std::unique_ptr<::ComplexInventoryTransaction> mTransaction;
+    bool                                             mIsClientSide;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InventoryTransactionPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI
-    InventoryTransactionPacketPayload(::std::unique_ptr<::ComplexInventoryTransaction> transaction, bool isClientSide);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) InventoryTransactionPacketPayload(::std::unique_ptr<::ComplexInventoryTransaction> transaction, bool isClientSide);
 
-    MCAPI ~InventoryTransactionPacketPayload();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~InventoryTransactionPacketPayload();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::InventoryTransactionPacketPayload& operator=(::InventoryTransactionPacketPayload&&);
+
+    MCNAPI void postLoadItems(::BlockPalette& blockPalette, bool isClientSide) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InventoryTransactionPacketPayload() = default;
+
+    InventoryTransactionPacketPayload(::InventoryTransactionPacketPayload&&) = default;
+
+#if !defined(LL_PLAT_A)
+    ::InventoryTransactionPacketPayload& operator=(::InventoryTransactionPacketPayload&&) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InventoryTransactionPacketPayload& operator=(InventoryTransactionPacketPayload const&);
+    InventoryTransactionPacketPayload(InventoryTransactionPacketPayload const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::unique_ptr<::ComplexInventoryTransaction> transaction, bool isClientSide);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::std::unique_ptr<::ComplexInventoryTransaction> transaction, bool isClientSide);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

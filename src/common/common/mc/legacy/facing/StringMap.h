@@ -8,13 +8,19 @@ class StringMap {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 144, ::std::array<::std::pair<::std::string_view, uchar>, 6>> mArray;
+    ::std::array<::std::pair<::std::string_view, uchar>, 6> mArray;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<uchar> find(::std::string_view str) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<uchar> find(::std::string_view const str) const;
+#endif
     // NOLINTEND
 };
 

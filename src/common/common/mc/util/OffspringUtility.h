@@ -12,8 +12,10 @@ struct OffspringDefinition;
 // clang-format on
 
 namespace OffspringUtility {
+
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
 MCNAPI ::Mob* createOffspring(
     ::Actor&                           owner,
     ::Actor&                           partner,
@@ -21,6 +23,17 @@ MCNAPI ::Mob* createOffspring(
     ::ActorDefinitionIdentifier const& babyType,
     ::gsl::span<::Player const* const> players
 );
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI ::Mob* createOffspring(
+    ::Actor&                           owner,
+    ::Actor&                           partner,
+    ::OffspringDefinition const&       offspringData,
+    ::ActorDefinitionIdentifier const& babyType,
+    ::gsl::span<::Player const* const> players
+);
+#endif
 // NOLINTEND
 
 } // namespace OffspringUtility

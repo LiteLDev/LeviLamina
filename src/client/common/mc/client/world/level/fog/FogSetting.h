@@ -10,13 +10,52 @@ struct FogSetting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 28, ::FogDistanceSetting>   mDistanceSetting;
-    ::ll::TypedStorage<4, 44, ::FogTransitionSetting> mTransitionSetting;
+    ::FogDistanceSetting   mDistanceSetting;
+    ::FogTransitionSetting mTransitionSetting;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FogSetting(
+        ::std::optional<::FogDistanceSetting>&&   distanceSetting,
+        ::std::optional<::FogTransitionSetting>&& transitionSetting
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FogSetting() = default;
+
+#if defined(LL_PLAT_C)
+    FogSetting(
+        ::std::optional<::FogDistanceSetting>&&   distanceSetting,
+        ::std::optional<::FogTransitionSetting>&& transitionSetting
+    );
+#endif
+
+    FogSetting(::FogDistanceSetting const&, ::FogTransitionSetting const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::FogSetting const& ZERO_SETTING();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::optional<::FogDistanceSetting>&&   distanceSetting,
+        ::std::optional<::FogTransitionSetting>&& transitionSetting
+    );
+#endif
     // NOLINTEND
 };

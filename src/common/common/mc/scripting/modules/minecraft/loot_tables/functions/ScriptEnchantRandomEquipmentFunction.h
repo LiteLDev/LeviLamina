@@ -9,6 +9,7 @@
 // clang-format off
 class EnchantRandomEquipmentFunction;
 class LootItemFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,29 @@ class ScriptEnchantRandomEquipmentFunction : public ::ScriptModuleMinecraft::Scr
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::EnchantRandomEquipmentFunction const&> mFunction;
+    ::EnchantRandomEquipmentFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptEnchantRandomEquipmentFunction& operator=(ScriptEnchantRandomEquipmentFunction const&);
-    ScriptEnchantRandomEquipmentFunction(ScriptEnchantRandomEquipmentFunction const&);
-    ScriptEnchantRandomEquipmentFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptEnchantRandomEquipmentFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptEnchantRandomEquipmentFunction(::Scripting::WeakLifetimeScope const&, ::EnchantRandomEquipmentFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptEnchantRandomEquipmentFunction& operator=(ScriptEnchantRandomEquipmentFunction const&);
+    ScriptEnchantRandomEquipmentFunction();
+    ScriptEnchantRandomEquipmentFunction(ScriptEnchantRandomEquipmentFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +54,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

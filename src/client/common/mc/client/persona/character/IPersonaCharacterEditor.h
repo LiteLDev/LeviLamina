@@ -12,7 +12,6 @@
 // clang-format off
 class PersonaAppearance;
 class SkinHandle;
-struct PersonaCharacter;
 namespace mce { class Color; }
 namespace mce { class UUID; }
 namespace persona { class PieceHandle; }
@@ -20,9 +19,18 @@ namespace persona { struct FreeItemState; }
 namespace persona { struct PersonaCharacterHandle; }
 namespace persona { struct PieceToChange; }
 namespace persona::color { class ColorInfo; }
+struct PersonaCharacter;
 // clang-format on
 
 class IPersonaCharacterEditor {
+public:
+    // IPersonaCharacterEditor inner types define
+#if defined(LL_PLAT_C)
+    using ColorInfo = ::persona::color::ColorInfo;
+#endif
+
+    using LoadCallback = ::std::function<void(bool)>;
+
 public:
     // virtual functions
     // NOLINTBEGIN

@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FlowerBlock.h"
+#include "mc/world/level/block/FoliageBlock.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -35,6 +37,38 @@ public:
     virtual bool canSpawnOn(::Actor* actor) const /*override*/;
 
     virtual bool mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
+
+    virtual ~WitherRoseBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WitherRoseBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    WitherRoseBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WitherRoseBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -54,8 +88,6 @@ public:
     MCNAPI bool $canSpawnOn(::Actor* actor) const;
 
     MCNAPI bool $mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const;
-
-
     // NOLINTEND
 
 public:

@@ -6,38 +6,53 @@ struct SentryEnvelopePayloadException {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>  mUnk327668;
-    ::ll::UntypedStorage<8, 32>  mUnk28ac9a;
-    ::ll::UntypedStorage<8, 136> mUnk5ff361;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnk873a0f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnk37f1b5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(136, 104)> mUnkb515ec;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SentryEnvelopePayloadException();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI SentryEnvelopePayloadException(::SentryEnvelopePayloadException&&);
-
     MCNAPI SentryEnvelopePayloadException(::SentryEnvelopePayloadException const&);
 
-    MCNAPI ::SentryEnvelopePayloadException& operator=(::SentryEnvelopePayloadException const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI SentryEnvelopePayloadException(::SentryEnvelopePayloadException&&);
+#endif
 
     MCNAPI ~SentryEnvelopePayloadException();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SentryEnvelopePayloadException& operator=(::SentryEnvelopePayloadException const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SentryEnvelopePayloadException();
+#endif
+
+#if defined(LL_PLAT_A)
+    SentryEnvelopePayloadException& operator=(SentryEnvelopePayloadException const&);
+    SentryEnvelopePayloadException();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SentryEnvelopePayloadException&&);
+    MCNAPI void* $constructor(::SentryEnvelopePayloadException const&);
 
-    MCNAPI void* $ctor(::SentryEnvelopePayloadException const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SentryEnvelopePayloadException&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

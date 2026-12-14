@@ -9,9 +9,15 @@ struct CatVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mLieDownAmount;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mLieDownAmountTail;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mLieOnPlayer;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mState;
+    ::MolangVariableIndex mLieDownAmount;
+    ::MolangVariableIndex mLieDownAmountTail;
+    ::MolangVariableIndex mLieOnPlayer;
+    ::MolangVariableIndex mState;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CatVariableIndexComponent() = default;
     // NOLINTEND
 };

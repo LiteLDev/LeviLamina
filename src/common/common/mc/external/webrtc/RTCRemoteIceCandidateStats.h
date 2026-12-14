@@ -15,10 +15,6 @@ namespace webrtc {
 
 class RTCRemoteIceCandidateStats : public ::webrtc::RTCIceCandidateStats {
 public:
-    // prevent constructor by default
-    RTCRemoteIceCandidateStats();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::unique_ptr<::webrtc::RTCStats> copy() const /*override*/;
@@ -35,6 +31,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTCRemoteIceCandidateStats();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> kType();
@@ -43,7 +45,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string id, ::webrtc::Timestamp timestamp);
+    MCNAPI void* $constructor(::std::string id, ::webrtc::Timestamp timestamp);
     // NOLINTEND
 
 public:
@@ -52,8 +54,6 @@ public:
     MCNAPI ::std::unique_ptr<::webrtc::RTCStats> $copy() const;
 
     MCNAPI char const* $type() const;
-
-
     // NOLINTEND
 
 public:

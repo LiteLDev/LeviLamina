@@ -19,31 +19,25 @@ class OverworldBiomeBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ClimateUtils::Parameter const>                   FROZEN_RANGE;
-    ::ll::TypedStorage<8, 16, ::ClimateUtils::Parameter const>                   UNFROZEN_RANGE;
-    ::ll::TypedStorage<2, 20, ::BiomeIdType[2][5]>                               OCEANS_IDS;
-    ::ll::TypedStorage<2, 50, ::BiomeIdType[5][5]>                               MIDDLE_BIOMES_IDS;
-    ::ll::TypedStorage<2, 50, ::BiomeIdType[5][5]>                               MIDDLE_BIOMES_VARIANT_IDS;
-    ::ll::TypedStorage<2, 50, ::BiomeIdType[5][5]>                               PLATEAU_BIOMES_IDS;
-    ::ll::TypedStorage<2, 50, ::BiomeIdType[5][5]>                               PLATEAU_BIOMES_IDS_1_21_60;
-    ::ll::TypedStorage<2, 50, ::BiomeIdType[5][5]>                               PLATEAU_BIOMES_VARIANT_IDS;
-    ::ll::TypedStorage<2, 50, ::BiomeIdType[5][5]>                               PLATEAU_BIOMES_VARIANT_IDS_1_21_60;
-    ::ll::TypedStorage<2, 50, ::BiomeIdType[5][5]>                               EXTREME_HILLS_IDS;
-    ::ll::TypedStorage<8, 8, ::BaseGameVersion const&>                           mBaseGameVersion;
-    ::ll::TypedStorage<8, 8, ::Experiments const&>                               mExperiments;
-    ::ll::TypedStorage<8, 80, ::std::array<::std::array<::Biome const*, 5>, 2>>  OCEANS;
-    ::ll::TypedStorage<8, 200, ::std::array<::std::array<::Biome const*, 5>, 5>> MIDDLE_BIOMES;
-    ::ll::TypedStorage<8, 200, ::std::array<::std::array<::Biome const*, 5>, 5>> MIDDLE_BIOMES_VARIANT;
-    ::ll::TypedStorage<8, 200, ::std::array<::std::array<::Biome const*, 5>, 5>> PLATEAU_BIOMES;
-    ::ll::TypedStorage<8, 200, ::std::array<::std::array<::Biome const*, 5>, 5>> PLATEAU_BIOMES_VARIANT;
-    ::ll::TypedStorage<8, 200, ::std::array<::std::array<::Biome const*, 5>, 5>> EXTREME_HILLS;
+    ::ClimateUtils::Parameter const                  FROZEN_RANGE;
+    ::ClimateUtils::Parameter const                  UNFROZEN_RANGE;
+    ::BiomeIdType                                    OCEANS_IDS[2][5];
+    ::BiomeIdType                                    MIDDLE_BIOMES_IDS[5][5];
+    ::BiomeIdType                                    MIDDLE_BIOMES_VARIANT_IDS[5][5];
+    ::BiomeIdType                                    PLATEAU_BIOMES_IDS[5][5];
+    ::BiomeIdType                                    PLATEAU_BIOMES_IDS_1_21_60[5][5];
+    ::BiomeIdType                                    PLATEAU_BIOMES_VARIANT_IDS[5][5];
+    ::BiomeIdType                                    PLATEAU_BIOMES_VARIANT_IDS_1_21_60[5][5];
+    ::BiomeIdType                                    EXTREME_HILLS_IDS[5][5];
+    ::BaseGameVersion const&                         mBaseGameVersion;
+    ::Experiments const&                             mExperiments;
+    ::std::array<::std::array<::Biome const*, 5>, 2> OCEANS;
+    ::std::array<::std::array<::Biome const*, 5>, 5> MIDDLE_BIOMES;
+    ::std::array<::std::array<::Biome const*, 5>, 5> MIDDLE_BIOMES_VARIANT;
+    ::std::array<::std::array<::Biome const*, 5>, 5> PLATEAU_BIOMES;
+    ::std::array<::std::array<::Biome const*, 5>, 5> PLATEAU_BIOMES_VARIANT;
+    ::std::array<::std::array<::Biome const*, 5>, 5> EXTREME_HILLS;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OverworldBiomeBuilder& operator=(OverworldBiomeBuilder const&);
-    OverworldBiomeBuilder(OverworldBiomeBuilder const&);
-    OverworldBiomeBuilder();
 
 public:
     // member functions
@@ -83,19 +77,69 @@ public:
         ::Biome const*                     second
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _addUndergroundBiome(
+        ::std::vector<::BiomeNoiseTarget>& biomes,
+        ::ClimateUtils::Parameter const&   temperature,
+        ::ClimateUtils::Parameter const&   humidity,
+        ::ClimateUtils::Parameter const&   continentalness,
+        ::ClimateUtils::Parameter const&   erosion,
+        ::ClimateUtils::Parameter const&   weirdness,
+        float                              offset,
+        ::Biome const*                     second
+    ) const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void _populateBiomeArrays(::BiomeRegistry const& biomeRegistry) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OverworldBiomeBuilder(::BaseGameVersion const&, ::Experiments const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OverworldBiomeBuilder& operator=(OverworldBiomeBuilder const&);
+    OverworldBiomeBuilder();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<::ClimateUtils::Parameter const[]> EROSIONS();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<::ClimateUtils::Parameter const[7]> EROSIONS();
+#endif
 
     MCNAPI static ::ClimateUtils::Parameter const& FULL_RANGE();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<::ClimateUtils::Parameter const[]> HUMIDITIES();
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<::ClimateUtils::Parameter const[5]> HUMIDITIES();
+
+    MCNAPI static float const& PEAK_END();
+
+    MCNAPI static float const& PEAK_START();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<::ClimateUtils::Parameter const[]> TEMPERATURES();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<::ClimateUtils::Parameter const[5]> TEMPERATURES();
+#endif
 
     MCNAPI static ::ClimateUtils::Parameter const& coastContinentalness();
 

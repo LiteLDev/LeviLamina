@@ -5,8 +5,8 @@
 namespace Crypto::Asymmetric {
 
 enum class PubKeyFormat : int {
-    X509Pubkey      = 0,
-    MsPublickeyblob = 1,
+    X509_PUBKEY      = 0,
+    MS_PUBLICKEYBLOB = 1,
 };
 
 }

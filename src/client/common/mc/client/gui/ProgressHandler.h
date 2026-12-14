@@ -17,14 +17,20 @@ class ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ProgressHandlerType const> mType;
-    ::ll::TypedStorage<4, 4, ::ProgressAnimation>         mProgressAnimation;
+    ::ProgressHandlerType const mType;
+    ::ProgressAnimation         mProgressAnimation;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~ProgressHandler() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ProgressHandler();
+#endif
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) = 0;
 
@@ -61,23 +67,45 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ProgressHandler(::ProgressHandlerType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ProgressHandler();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD void $onGameEventNotification(
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $onGameEventNotification(
         ::MinecraftScreenModel&            minecraftScreenModel,
         ::ui::GameEventNotification const& notification
     );
 
-    MCFOLD void $onComplete(::MinecraftScreenModel& minecraftScreenModel);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onComplete(::MinecraftScreenModel& minecraftScreenModel);
 
-    MCFOLD void $onRetry(::MinecraftScreenModel& minecraftScreenModel);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onRetry(::MinecraftScreenModel& minecraftScreenModel);
 
-    MCAPI float $getLoadingProgress(::MinecraftScreenModel& minecraftScreenModel) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) float $getLoadingProgress(::MinecraftScreenModel& minecraftScreenModel) const;
 
-    MCFOLD void $addEventProperties(::std::unordered_map<::std::string, ::std::string>& eventProperties) const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $addEventProperties(::std::unordered_map<::std::string, ::std::string>& eventProperties) const;
 
-    MCAPI ::std::string $getTTSProgressMessage() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::string $getTTSProgressMessage() const;
 
-    MCFOLD ::ProgressAnimation $showLoadingBar() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)::ProgressAnimation $showLoadingBar() const;
     // NOLINTEND
 };

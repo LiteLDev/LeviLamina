@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/item/FertilizerType.h"
 #include "mc/world/level/block/BlockType.h"
 
@@ -17,13 +16,10 @@ class BlockSource;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
 namespace BlockEvents { class BlockQueuedTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class NetherFungusBlock : public ::BlockType {
-public:
-    // prevent constructor by default
-    NetherFungusBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -53,6 +49,8 @@ public:
     virtual ::AABB const&
     getOutline(::Block const& block, ::IConstBlockSource const&, ::BlockPos const& pos, ::AABB& bufferValue) const
         /*override*/;
+
+    virtual ~NetherFungusBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -64,9 +62,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetherFungusBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -94,8 +98,6 @@ public:
 
     MCNAPI ::AABB const&
     $getOutline(::Block const& block, ::IConstBlockSource const&, ::BlockPos const& pos, ::AABB& bufferValue) const;
-
-
     // NOLINTEND
 
 public:

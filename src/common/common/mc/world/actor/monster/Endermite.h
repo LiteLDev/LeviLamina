@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/Monster.h"
 
 // auto generated forward declare list
@@ -18,12 +20,8 @@ class Endermite : public ::Monster {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mLifeTime;
+    int mLifeTime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Endermite();
 
 public:
     // virtual functions
@@ -37,6 +35,8 @@ public:
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
 
     virtual void addAdditionalSaveData(::CompoundTag& tag) const /*override*/;
+
+    virtual ~Endermite() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -50,9 +50,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Endermite();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -71,8 +77,6 @@ public:
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI void $addAdditionalSaveData(::CompoundTag& tag) const;
-
-
     // NOLINTEND
 
 public:

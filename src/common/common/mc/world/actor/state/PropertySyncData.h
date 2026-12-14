@@ -15,8 +15,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>  mPropertyIndex;
-        ::ll::TypedStorage<4, 4, float> mData;
+        uint  mPropertyIndex;
+        float mData;
         // NOLINTEND
     };
 
@@ -24,42 +24,45 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint> mPropertyIndex;
-        ::ll::TypedStorage<4, 4, int>  mData;
+        uint mPropertyIndex;
+        int  mData;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::PropertySyncData::PropertySyncIntEntry>>   mIntEntries;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PropertySyncData::PropertySyncFloatEntry>> mFloatEntries;
+    ::std::vector<::PropertySyncData::PropertySyncIntEntry>   mIntEntries;
+    ::std::vector<::PropertySyncData::PropertySyncFloatEntry> mFloatEntries;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PropertySyncData& operator=(PropertySyncData const&);
-    PropertySyncData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI PropertySyncData(::PropertySyncData const&);
 
-    MCNAPI ::PropertySyncData& operator=(::PropertySyncData&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PropertySyncData();
 
-    MCAPI ~PropertySyncData();
+#if !defined(LL_PLAT_A)
+    MCNAPI ::PropertySyncData& operator=(::PropertySyncData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PropertySyncData& operator=(PropertySyncData const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::PropertySyncData const&);
+    MCNAPI void* $constructor(::PropertySyncData const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

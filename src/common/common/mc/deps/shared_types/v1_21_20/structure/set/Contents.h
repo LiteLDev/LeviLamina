@@ -19,15 +19,15 @@ struct Contents {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::v1_21_20::JigsawStructureSet::Description>              mDescription;
-    ::ll::TypedStorage<4, 16, ::SharedTypes::v1_21_20::JigsawStructureSet::RandomSpreadPlacement>    mPlacement;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_20::JigsawStructureSet::Structure>> mStructures;
+    ::SharedTypes::v1_21_20::JigsawStructureSet::Description              mDescription;
+    ::SharedTypes::v1_21_20::JigsawStructureSet::RandomSpreadPlacement    mPlacement;
+    ::std::vector<::SharedTypes::v1_21_20::JigsawStructureSet::Structure> mStructures;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_C)
     MCNAPI ~Contents();
 #endif
     // NOLINTEND
@@ -47,8 +47,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

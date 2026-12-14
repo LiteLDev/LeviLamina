@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
+#include "mc/world/ContainerID.h"
 #include "mc/world/containers/managers/models/ContainerManagerModel.h"
 #include "mc/world/inventory/network/TypedServerNetId.h"
 #include "mc/world/level/BlockPos.h"
@@ -14,8 +15,9 @@ class ContainerScreenContext;
 class ItemInstance;
 class ItemStack;
 class PacketSender;
-struct RecipeNetIdTag;
+class Player;
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
+struct RecipeNetIdTag;
 // clang-format on
 
 class StonecutterContainerManagerModel : public ::ContainerManagerModel {
@@ -27,18 +29,16 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                      mBlockPos;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::PacketSender*>> mPacketSender;
-    ::ll::TypedStorage<4, 4, int>                              mSelectedStoneIndex;
-    ::ll::
-        TypedStorage<8, 128, ::Bedrock::PubSub::Publisher<void(int), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-            mOnSelectedStoneIndexChangedPublisher;
+    ::BlockPos                                      mBlockPos;
+    ::gsl::not_null<::PacketSender*>                mPacketSender;
+    int                                             mSelectedStoneIndex;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnSelectedStoneIndexChangedPublisher;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StonecutterContainerManagerModel() /*override*/ = default;
+    virtual ~StonecutterContainerManagerModel() /*override*/;
 
     virtual ::std::vector<::ItemStack> getItemCopies() const /*override*/;
 
@@ -62,13 +62,54 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI StonecutterContainerManagerModel(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void fireItemAcquiredEvent(::ItemInstance const& item, int count);
 #endif
 
     MCNAPI ::std::vector<::std::pair<::ItemInstance, ::RecipeNetId>> getResultForItem(::ItemStack const& item);
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getSelectedStone() const;
+
+    MCNAPI ::Bedrock::PubSub::Publisher<void(int), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>&
+    getSelectedStoneIndexChangeConnector();
+#endif
+
     MCNAPI void setSelectedStone(int collectionIndex);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StonecutterContainerManagerModel(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
+
+    StonecutterContainerManagerModel(::ContainerID, ::Player&, ::BlockPos const&, ::gsl::not_null<::PacketSender*>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StonecutterContainerManagerModel();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -91,8 +132,6 @@ public:
     MCNAPI bool $isValid(float pickRange);
 
     MCNAPI ::ContainerScreenContext $_postInit();
-
-
     // NOLINTEND
 
 public:

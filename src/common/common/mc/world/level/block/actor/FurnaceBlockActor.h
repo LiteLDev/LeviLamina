@@ -3,15 +3,31 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/EnumSet.h"
+#include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/shared_types/legacy/ContainerType.h"
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/legacy/ActorUniqueID.h"
+#include "mc/safety/RedactableString.h"
 #include "mc/world/Container.h"
+#include "mc/world/actor/ActorTerrainInterlockData.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
+#include "mc/world/inventory/network/TypedClientNetId.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
+#endif
 #include "mc/world/item/ItemInstance.h"
 #include "mc/world/item/ItemStack.h"
+#include "mc/world/item/ItemStackBase.h"
+#include "mc/world/level/block/actor/BlockActor.h"
+#include "mc/world/level/block/actor/BlockActorRendererId.h"
 #include "mc/world/level/block/actor/BlockActorType.h"
 #include "mc/world/level/block/actor/VanillaBlockActor.h"
+#include "mc/world/level/block/actor/component/IVanillaMainBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaRenderBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaTickBlockActorComponent.h"
+#include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -24,7 +40,6 @@ class CompoundTag;
 class DataLoadHelper;
 class ILevel;
 class Item;
-class ItemStackBase;
 class LevelChunk;
 class Recipes;
 class SaveContext;
@@ -32,42 +47,27 @@ class SaveContext;
 
 class FurnaceBlockActor : public ::VanillaBlockActor, public ::Container {
 public:
-    // FurnaceBlockActor inner types define
-    enum : int {
-        SlotIngredient = 0,
-        SlotFuel       = 1,
-        SlotResult     = 2,
-        NumItems       = 3,
-    };
-
-public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                    mLitTime;
-    ::ll::TypedStorage<4, 4, int>                                    mLitDuration;
-    ::ll::TypedStorage<4, 4, int>                                    mCookingProgress;
-    ::ll::TypedStorage<4, 4, uint>                                   mStoredXP;
-    ::ll::TypedStorage<8, 456, ::ItemStack[3]>                       mItems;
-    ::ll::TypedStorage<1, 3, bool[3]>                                mDirty;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ActorUniqueID>> mActors;
-    ::ll::TypedStorage<8, 48, ::HashedString const>                  mRecipeTag;
-    ::ll::TypedStorage<4, 4, int const>                              mBurnInterval;
-    ::ll::TypedStorage<1, 1, bool>                                   mOpenByLocalPlayer;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mSmeltSoundEvent;
-    ::ll::TypedStorage<4, 4, int>                                    mSoundTick;
-    ::ll::TypedStorage<4, 4, int>                                    mSoundTickTarget;
-    ::ll::TypedStorage<8, 8, ::Block const&>                         mUnlitFurnace;
-    ::ll::TypedStorage<8, 8, ::Block const&>                         mLitFurnace;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                       mLastFuelItem;
-    ::ll::TypedStorage<1, 1, bool>                                   mNoDrop;
-    ::ll::TypedStorage<1, 1, bool>                                   mNeedsLitStateFixup;
+    int                                    mLitTime;
+    int                                    mLitDuration;
+    int                                    mCookingProgress;
+    uint                                   mStoredXP;
+    ::ItemStack                            mItems[3];
+    bool                                   mDirty[3];
+    ::std::unordered_set<::ActorUniqueID>  mActors;
+    ::HashedString const                   mRecipeTag;
+    int const                              mBurnInterval;
+    bool                                   mOpenByLocalPlayer;
+    ::SharedTypes::Legacy::LevelSoundEvent mSmeltSoundEvent;
+    int                                    mSoundTick;
+    int                                    mSoundTickTarget;
+    ::Block const&                         mUnlitFurnace;
+    ::Block const&                         mLitFurnace;
+    ::ItemInstance                         mLastFuelItem;
+    bool                                   mNoDrop;
+    bool                                   mNeedsLitStateFixup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FurnaceBlockActor& operator=(FurnaceBlockActor const&);
-    FurnaceBlockActor(FurnaceBlockActor const&);
-    FurnaceBlockActor();
 
 public:
     // virtual functions
@@ -122,7 +122,7 @@ public:
 
     virtual void _onUpdatePacket(::CompoundTag const& data, ::BlockSource& region) /*override*/;
 
-    virtual ~FurnaceBlockActor() /*override*/;
+    virtual ~FurnaceBlockActor() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -141,29 +141,73 @@ public:
         ::Block const&                         litFurnace
     );
 
-    MCAPI bool canBurn(::Recipes const& recipes);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canBurn(::Recipes const& recipes);
 
     MCNAPI void checkForSmeltEverythingAchievement(::BlockSource& region);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getBurnProgress(int max);
+
+    MCNAPI int getCookingProgress() const;
+
+    MCNAPI ::ItemInstance const& getLastFuelItem() const;
+
+    MCNAPI int getLitDuration() const;
+
+    MCNAPI int getLitProgress(int max);
+
+    MCNAPI int getLitTime() const;
+
+    MCNAPI int getStoredXP() const;
+#endif
 
     MCNAPI bool isEmptiedByHopper(::BlockSource& region);
 
     MCNAPI void onFurnaceBlockRemoved(::BlockSource& region);
 
-    MCAPI int withdrawStoredXPReward();
+#if defined(LL_PLAT_A)
+    MCNAPI void setCookingProgress(int value);
+
+    MCNAPI void setLitDuration(int value);
+
+    MCNAPI void setLitTime(int value);
+
+    MCNAPI void setOpenByLocalPlayer(bool open);
+
+    MCNAPI void setStoredXP(int value);
+
+    MCNAPI void storeXPRewardForRemovingWithHopper(::ItemStackBase const& item, int const numItemsSmelted);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int withdrawStoredXPReward();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FurnaceBlockActor& operator=(FurnaceBlockActor const&);
+    FurnaceBlockActor();
+    FurnaceBlockActor(FurnaceBlockActor const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static float _getXPRewardMultiplier(::ItemStackBase const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static float _getXPRewardMultiplier(::ItemStackBase const& item);
 
     MCNAPI static int getAvailableFuelSetCount(int slot, ::ItemStackBase const& item);
 
-    MCAPI static float getItemBurnDuration(::Item const& item, float burnInterval);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static float getItemBurnDuration(::Item const& item, float burnInterval);
 
+#if !defined(LL_PLAT_A)
     MCNAPI static int getXPRewardFromSmeltingItems(::ItemStackBase const& item, int numItemsSmelted);
+#endif
 
-    MCAPI static bool isItemAllowedInFuelSlot(int slot, ::ItemStackBase const& item, int amount);
+#if defined(LL_PLAT_A)
+    MCNAPI static int getXPRewardFromSmeltingItems(::ItemStackBase const& item, int const numItemsSmelted);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool isItemAllowedInFuelSlot(int slot, ::ItemStackBase const& item, int amount);
     // NOLINTEND
 
 public:
@@ -175,7 +219,9 @@ public:
 
     MCNAPI static ::std::string const& COOK_TIME_KEY();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& FILTERED_CUSTOM_NAME_KEY();
+#endif
 
     MCNAPI static ::std::string const& ITEMS_LIST_KEY();
 
@@ -191,9 +237,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos);
+    MCNAPI void* $constructor(::BlockPos const& pos);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::BlockActorType                       blockActorType,
         ::BlockPos const&                      pos,
         ::HashedString const&                  recipeTag,
@@ -208,7 +254,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -240,13 +286,14 @@ public:
 
     MCNAPI ::Container const* $getContainer() const;
 
-    MCAPI void $load(::ILevel& level, ::CompoundTag const& base, ::DataLoadHelper& dataLoadHelper);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $load(::ILevel& level, ::CompoundTag const& base, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI void $onCustomTagLoadDone(::BlockSource& region);
 
-    MCAPI bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
 
-    MCAPI void $tick(::BlockSource& region);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick(::BlockSource& region);
 
     MCNAPI void $onNeighborChanged(::BlockSource& region, ::BlockPos const& position);
 
@@ -263,21 +310,25 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource& region);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+    MCNAPI static void** $vftable();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForBlockActor();
+#endif
 
     MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
 
-    MCNAPI static void** $vftable();
-
     MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForContainer();
+#endif
     // NOLINTEND
 };

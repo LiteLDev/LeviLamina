@@ -19,14 +19,10 @@ class SkeletonHeadModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mGlintMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mHead;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::mce::MaterialPtr mGlintMaterial;
+    ::ModelPart        mHead;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SkeletonHeadModel();
 
 public:
     // virtual functions
@@ -42,23 +38,47 @@ public:
         float            scale
     ) /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual void setupAnim(float time, float r, float bob, float yRot, float xRot, float scale) /*override*/;
+#endif
+
     virtual void render(::ScreenContext& screenContext) /*override*/;
 
     virtual void render(::BaseActorRenderContext&) /*override*/;
 
+#if defined(LL_PLAT_C)
     virtual void setupAnim(float time, float r, float bob, float yRot, float xRot, float scale) /*override*/;
+#endif
+
+    virtual ~SkeletonHeadModel() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit SkeletonHeadModel(::GeometryPtr const source);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) explicit SkeletonHeadModel(::GeometryPtr const source);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SkeletonHeadModel() = default;
+
+    SkeletonHeadModel(int, int, int, int);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::GeometryPtr const source);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::GeometryPtr const source);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -75,10 +95,24 @@ public:
         float            scale
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $setupAnim(float time, float r, float bob, float yRot, float xRot, float scale);
+#endif
+
     MCNAPI void $render(::ScreenContext& screenContext);
 
     MCNAPI void $render(::BaseActorRenderContext&);
 
+#if defined(LL_PLAT_C)
     MCNAPI void $setupAnim(float time, float r, float bob, float yRot, float xRot, float scale);
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

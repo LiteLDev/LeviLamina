@@ -11,8 +11,8 @@ struct BlockFlammableComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::LavaFlammable> mLavaFlammable;
-    ::ll::TypedStorage<2, 2, ::FlameOdds>                            mCatchChanceModifier;
-    ::ll::TypedStorage<2, 2, ::BurnOdds>                             mDestroyChanceModifier;
+    ::SharedTypes::v1_26_20::LavaFlammable mLavaFlammable;
+    ::FlameOdds                            mCatchChanceModifier;
+    ::BurnOdds                             mDestroyChanceModifier;
     // NOLINTEND
 };

@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/world/item/BlockItem.h"
 #include "mc/world/item/HandSlot.h"
+#include "mc/world/item/Item.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -27,6 +28,8 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const /*override*/;
+
+    virtual ~PaleMossCarpetBlockItem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -40,7 +43,13 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

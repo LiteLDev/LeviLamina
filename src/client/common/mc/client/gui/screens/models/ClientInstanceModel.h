@@ -23,13 +23,13 @@ class ClientInstanceModel : public ::ClientModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>> mClient;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> mClient;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ClientInstanceModel() /*override*/ = default;
+    virtual ~ClientInstanceModel() /*override*/;
 
     virtual bool hasCommandsEnabled() const /*override*/;
 
@@ -91,11 +91,32 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ClientInstanceModel(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientInstanceModel();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $hasCommandsEnabled() const;
 
-    MCAPI ::std::string $getFormattedHoverText(::ItemStackBase const& item, bool const showCategory);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::string $getFormattedHoverText(
+        ::ItemStackBase const& item,
+        bool const             showCategory
+    );
 
     MCNAPI ::std::string $getFilteredItemName(::ItemStackBase const& item);
 

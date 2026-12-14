@@ -19,13 +19,13 @@ public:
         Globe           = 7,
         Flow            = 8,
         Guster          = 9,
-        Count           = 10,
+        _count          = 10,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::BannerPatternItem::Type> mType;
+    ::BannerPatternItem::Type mType;
     // NOLINTEND
 
 public:
@@ -34,13 +34,45 @@ public:
     virtual bool isPattern() const /*override*/;
 
     virtual int getPatternIndex() const /*override*/;
+
+    virtual ~BannerPatternItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BannerPatternItem(::std::string const& name, int id, ::BannerPatternItem::Type type);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BannerPatternItem(::std::string const& name, int id, ::BannerPatternItem::Type type);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BannerPatternItem();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::string_view getItemNameIdForType(::BannerPatternItem::Type type);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, ::BannerPatternItem::Type type);
 #endif
     // NOLINTEND
 
@@ -50,8 +82,6 @@ public:
     MCNAPI bool $isPattern() const;
 
     MCNAPI int $getPatternIndex() const;
-
-
     // NOLINTEND
 
 public:

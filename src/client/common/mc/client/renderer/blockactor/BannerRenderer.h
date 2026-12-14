@@ -17,45 +17,45 @@ class ItemStack;
 class ResourceLoadManager;
 class ResourcePackManager;
 class TextureAtlas;
-struct BlockActorRenderData;
 namespace dragon { struct RenderMetadata; }
 namespace mce { class Color; }
 namespace mce { class TextureGroup; }
+struct BlockActorRenderData;
 // clang-format on
 
 class BannerRenderer : public ::BlockActorRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                              mAtlasLoaded;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TextureAtlas>> mTextureAtlas;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                       mMaxTileSize;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                mTexture;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BannerModel>>  mBannerModel;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>               mGuiMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>               mGuiPoleMaterial;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>          mExistanceTracker;
+    bool                              mAtlasLoaded;
+    ::std::unique_ptr<::TextureAtlas> mTextureAtlas;
+    ::glm::vec2                       mMaxTileSize;
+    ::mce::TexturePtr                 mTexture;
+    ::std::unique_ptr<::BannerModel>  mBannerModel;
+    ::mce::MaterialPtr                mGuiMaterial;
+    ::mce::MaterialPtr                mGuiPoleMaterial;
+    ::std::shared_ptr<bool>           mExistanceTracker;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BannerRenderer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void
     render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData) /*override*/;
+
+    virtual ~BannerRenderer() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI BannerRenderer(
         ::std::shared_ptr<::mce::TextureGroup>               textureGroup,
         ::ResourcePackManager&                               resourcePackManager,
         ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> resourceLoadManager
     );
+#endif
 
     MCNAPI void _setConstants(
         ::BaseActorRenderContext& baseActorRenderContext,
@@ -66,12 +66,23 @@ public:
 
     MCNAPI void _setupBannerConstants(::BaseActorRenderContext& baseActorRenderContext, ::BlockActor& entity);
 
+#if defined(LL_PLAT_C)
     MCNAPI void renderByItem(
         ::BaseActorRenderContext&       renderContext,
         ::dragon::RenderMetadata const& renderMetadata,
         ::ItemStack const&              item,
         bool                            longPole
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void renderByItem(
+        ::BaseActorRenderContext&       renderContext,
+        ::dragon::RenderMetadata const& renderMetadata,
+        ::ItemStack const&              item,
+        bool const                      longPole
+    );
+#endif
 
     MCNAPI void renderInGui(
         ::BaseActorRenderContext&       renderContext,
@@ -86,18 +97,54 @@ public:
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    BannerRenderer(
         ::std::shared_ptr<::mce::TextureGroup>               textureGroup,
         ::ResourcePackManager&                               resourcePackManager,
         ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> resourceLoadManager
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BannerRenderer();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::mce::TextureGroup>               textureGroup,
+        ::ResourcePackManager&                               resourcePackManager,
+        ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> resourceLoadManager
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

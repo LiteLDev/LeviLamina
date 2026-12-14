@@ -11,22 +11,44 @@ class MouseDevice {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                           _index;
-    ::ll::TypedStorage<2, 2, short>                         _x;
-    ::ll::TypedStorage<2, 2, short>                         _y;
-    ::ll::TypedStorage<2, 2, short>                         _dx;
-    ::ll::TypedStorage<2, 2, short>                         _dy;
-    ::ll::TypedStorage<2, 2, short>                         _xOld;
-    ::ll::TypedStorage<2, 2, short>                         _yOld;
-    ::ll::TypedStorage<1, 5, char[5]>                       _buttonStates;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MouseAction>> _inputs;
-    ::ll::TypedStorage<4, 4, int>                           _firstMovementType;
+    int                          _index;
+    short                        _x;
+    short                        _y;
+    short                        _dx;
+    short                        _dy;
+    short                        _xOld;
+    short                        _yOld;
+    char                         _buttonStates[5];
+    ::std::vector<::MouseAction> _inputs;
+    int                          _firstMovementType;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void
-    feed(char actionButtonId, schar buttonData, short x, short y, short dx, short dy, bool forceMotionlessPointer);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void feed(char actionButtonId, schar buttonData, short x, short y, short dx, short dy, bool forceMotionlessPointer);
+
+#if defined(LL_PLAT_A)
+    MCNAPI short getX();
+
+    MCNAPI short getY();
+
+    MCNAPI ~MouseDevice();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MouseDevice() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

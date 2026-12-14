@@ -4,8 +4,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct PersonaCharacter;
 namespace persona { struct PersonaCharacterHandle; }
+struct PersonaCharacter;
 // clang-format on
 
 namespace persona {

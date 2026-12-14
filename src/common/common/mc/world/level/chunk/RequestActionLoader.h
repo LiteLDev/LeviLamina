@@ -10,7 +10,6 @@
 // clang-format off
 class CompoundTag;
 class ICommandOriginLoader;
-class IRequestAction;
 class IUnknownBlockTypeRegistry;
 class JigsawStructureElementRegistry;
 // clang-format on

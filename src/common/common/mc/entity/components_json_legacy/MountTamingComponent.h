@@ -9,11 +9,15 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if defined(LL_PLAT_A)
+class CompoundTag;
+class DataLoadHelper;
+#endif
 class Interaction;
 class ItemDescriptor;
 class Player;
-struct FeedItem;
 namespace SharedTypes::v1_26_50 { struct MountTamingComponentDefinition; }
+struct FeedItem;
 // clang-format on
 
 class MountTamingComponent {
@@ -24,37 +28,90 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                              mTemper;
-    ::ll::TypedStorage<4, 4, int>                              mCounter;
-    ::ll::TypedStorage<4, 4, int>                              mTemperMod;
-    ::ll::TypedStorage<4, 4, int>                              mWaitCount;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>       mOnTame;
-    ::ll::TypedStorage<8, 24, ::std::vector<::FeedItem>>       mFeedItems;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>> mAutoRejectItems;
+    int                             mTemper;
+    int                             mCounter;
+    int                             mTemperMod;
+    int                             mWaitCount;
+    ::ActorDefinitionTrigger        mOnTame;
+    ::std::vector<::FeedItem>       mFeedItems;
+    ::std::vector<::ItemDescriptor> mAutoRejectItems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MountTamingComponent(MountTamingComponent const&);
-    MountTamingComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MountTamingComponent();
+#endif
+
+    MCNAPI ~MountTamingComponent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
+#endif
+
     MCNAPI void becomeTame(::Actor& owner, bool tamingParticles);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int& getCounter();
+#endif
 
     MCNAPI ::Interaction getInteraction(::Actor& owner, ::Player& player, ::HandSlot handSlot);
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getTemperMod() const;
+
+    MCNAPI int getWaitCount() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::MountTamingComponent& operator=(::MountTamingComponent const&);
+#endif
 
-    MCAPI void tameToPlayer(::Actor& owner, ::Player& player, bool tamingParticles);
+#if defined(LL_PLAT_A)
+    MCNAPI void readAdditionalSaveData(::Actor& owner, ::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+#endif
 
-    MCNAPI ~MountTamingComponent();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void tameToPlayer(::Actor& owner, ::Player& player, bool tamingParticles);
+
+#if defined(LL_PLAT_A)
+    MCNAPI MountTamingComponent(::MountTamingComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MountTamingComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MountTamingComponent(MountTamingComponent const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MountTamingComponent& operator=(MountTamingComponent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::MountTamingComponent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

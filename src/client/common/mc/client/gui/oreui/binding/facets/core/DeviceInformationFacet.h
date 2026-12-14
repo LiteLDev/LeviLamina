@@ -22,17 +22,17 @@ class DeviceInformationFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Dev
 public:
     // DeviceInformationFacet inner types define
     enum class Platform : uchar {
-        IOS             = 0,
+        iOS             = 0,
         Google          = 1,
         AmazonHandheld  = 2,
-        UwpGdkPc        = 3,
+        UWP_GDK_PC      = 3,
         Xbox            = 4,
         NxHandheld      = 5,
-        Ps4             = 6,
+        PS4             = 6,
         Win32           = 7,
-        MacOS           = 8,
+        macOS           = 8,
         NxConsole       = 9,
-        Ps5             = 10,
+        PS5             = 10,
         Switch2Handheld = 11,
         Switch2Console  = 12,
     };
@@ -40,26 +40,22 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                                 mIsDirty;
-    ::ll::TypedStorage<8, 64, ::std::function<::Bedrock::NotNullNonOwnerPtr<::IClientInstance>()>> mGetClientInstance;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IAppPlatform const>>                    mAppPlatform;
-    ::ll::TypedStorage<1, 1, ::OreUI::DeviceInformationFacet::Platform>                            mPlatform;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::InputMethod>>                                 mInputMethods;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mIsLowMemoryDevice;
+    bool                                                                mIsDirty;
+    ::std::function<::Bedrock::NotNullNonOwnerPtr<::IClientInstance>()> mGetClientInstance;
+    ::Bedrock::NonOwnerPointer<::IAppPlatform const>                    mAppPlatform;
+    ::OreUI::DeviceInformationFacet::Platform                           mPlatform;
+    ::std::vector<::OreUI::InputMethod>                                 mInputMethods;
+    bool                                                                mIsLowMemoryDevice;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DeviceInformationFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DeviceInformationFacet() /*override*/ = default;
+    virtual ~DeviceInformationFacet() /*override*/;
 
     virtual bool update() /*override*/;
 
-    virtual void onOperationModeChanged(::OperationMode operationMode) /*override*/;
+    virtual void onOperationModeChanged(::OperationMode operationMode);
     // NOLINTEND
 
 public:
@@ -78,18 +74,36 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeviceInformationFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[23]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<::Bedrock::NotNullNonOwnerPtr<::IClientInstance>()> getClientInstance,
         ::Bedrock::NonOwnerPointer<::IAppPlatform> const&                   appPlatform
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -98,6 +112,16 @@ public:
     MCNAPI bool $update();
 
     MCNAPI void $onOperationModeChanged(::OperationMode operationMode);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForAppPlatformListener();
+#endif
     // NOLINTEND
 };
 

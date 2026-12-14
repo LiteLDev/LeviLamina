@@ -16,9 +16,21 @@ class ListenerInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::BlockPos const&, uint, ::Block const&, ::Actor*)>> mCallback;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                                                   mPosition;
-    ::ll::TypedStorage<4, 4, float>                                                                     mRadiusSqr;
+    ::std::function<void(::BlockPos const&, uint, ::Block const&, ::Actor*)> mCallback;
+    ::Vec3                                                                   mPosition;
+    float                                                                    mRadiusSqr;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ListenerInfo(::Vec3, float, ::std::function<void(::BlockPos const&, uint, ::Block const&, ::Actor*)>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ListenerInfo();
     // NOLINTEND
 
 public:

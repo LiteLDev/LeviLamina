@@ -3,19 +3,18 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/puv/LoadResult.h"
 #include "mc/world/level/BiomeFilterGroup.h"
 #include "mc/world/level/biome/components/BiomeDecorationFeature.h"
 
 // auto generated forward declare list
 // clang-format off
-class BedrockLoadContext;
 class HashedString;
 class IMinecraftEventing;
 class IWorldRegistriesProvider;
 class MinEngineVersion;
 class ResourcePackManager;
 class SemVersionConstant;
+namespace Puv { template <typename T0> class LoadResult; }
 namespace SharedTypes::v1_21_20 { struct AutomaticFeatureRulesData; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
@@ -28,62 +27,96 @@ public:
     // clang-format on
 
     // AutomaticFeatureRules inner types define
-    struct AutomaticFeatureRule {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 328, ::BiomeDecorationFeature> mAutoFeature;
-        ::ll::TypedStorage<8, 64, ::BiomeFilterGroup>        mBiomeFilter;
-        // NOLINTEND
-    };
-
     using AutomaticFeaturePriorityList = ::std::unordered_map<
         ::std::string,
         ::std::unordered_map<::HashedString, ::AutomaticFeatureRules::AutomaticFeatureRule>>;
 
+    struct AutomaticFeatureRule {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::BiomeDecorationFeature mAutoFeature;
+        ::BiomeFilterGroup       mBiomeFilter;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI AutomaticFeatureRule(::AutomaticFeatureRules::AutomaticFeatureRule const&);
+
+        MCNAPI ~AutomaticFeatureRule();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        AutomaticFeatureRule& operator=(AutomaticFeatureRule const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::AutomaticFeatureRules::AutomaticFeatureRule const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        264,
-        ::Puv::SlicedLoader<
-            ::SharedTypes::v1_21_20::AutomaticFeatureRulesData,
-            ::BedrockLoadContext,
-            nullptr_t,
-            nullptr_t,
-            ::SharedTypes::v1_21_20::AutomaticFeatureRulesData>>
-                                                    mLoader;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&> mEventing;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(264, 240)> mLoader;
+    ::IMinecraftEventing&                                               mEventing;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AutomaticFeatureRules& operator=(AutomaticFeatureRules const&);
-    AutomaticFeatureRules(AutomaticFeatureRules const&);
-    AutomaticFeatureRules();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI AutomaticFeatureRules(::cereal::ReflectionCtx const& ctx, ::IMinecraftEventing& eventing);
 
-    MCAPI ::Puv::LoadResult<::SharedTypes::v1_21_20::AutomaticFeatureRulesData> _parseAndInsertUnsorted(
-        ::std::string const&        filename,
-        ::std::string&&             data,
-        ::MinEngineVersion const&   minEngineVersion,
-        ::IWorldRegistriesProvider& worldRegistries,
-        ::std::unordered_map<
-            ::std::string,
-            ::std::unordered_map<::HashedString, ::AutomaticFeatureRules::AutomaticFeatureRule>>& bucketedFeatures,
-        bool                                                                                      isBasePack
-    ) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Puv::
+        LoadResult<::SharedTypes::v1_21_20::AutomaticFeatureRulesData> _parseAndInsertUnsorted(
+            ::std::string const&        filename,
+            ::std::string&&             data,
+            ::MinEngineVersion const&   minEngineVersion,
+            ::IWorldRegistriesProvider& worldRegistries,
+            ::std::unordered_map<
+                ::std::string,
+                ::std::unordered_map<::HashedString, ::AutomaticFeatureRules::AutomaticFeatureRule>>& bucketedFeatures,
+            bool                                                                                      isBasePack
+        ) const;
 
-    MCAPI void attachAutomaticFeatures(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void attachAutomaticFeatures(
         ::ResourcePackManager&                                          resourcePackManager,
         ::IWorldRegistriesProvider&                                     worldRegistries,
         ::std::unordered_map<::HashedString, ::BiomeDecorationFeature>& biomeDecorationFeatureMap
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ~AutomaticFeatureRules() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AutomaticFeatureRules& operator=(AutomaticFeatureRules const&);
+    AutomaticFeatureRules();
     // NOLINTEND
 
 public:
@@ -95,6 +128,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::cereal::ReflectionCtx const& ctx, ::IMinecraftEventing& eventing);
+    MCNAPI void* $constructor(::cereal::ReflectionCtx const& ctx, ::IMinecraftEventing& eventing);
     // NOLINTEND
 };

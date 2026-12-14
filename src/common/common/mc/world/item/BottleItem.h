@@ -34,14 +34,22 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const /*override*/;
+
+    virtual ~BottleItem() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void _createBottledItem(::Actor& entity, ::ItemStack& instance, ::std::string_view const itemToCreate) const;
+#if defined(LL_PLAT_A)
+    MCNAPI BottleItem(::std::string const& name, int id);
+#endif
 
-    MCAPI void _fillBottleViaDispenser(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _createBottledItem(::Actor& entity, ::ItemStack& instance, ::std::string_view const itemToCreate) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _fillBottleViaDispenser(
         ::BlockSource&           region,
         ::std::string_view const bottledItem,
         ::Container&             container,
@@ -52,13 +60,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BottleItem(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BottleItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
     MCNAPI bool $isLiquidClipItem() const;
 
-    MCNAPI ::InteractionResult $_useOn(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InteractionResult $_useOn(
         ::ItemStack&  instance,
         ::Actor&      entity,
         ::BlockPos    pos,
@@ -66,8 +96,6 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const;
-
-
     // NOLINTEND
 
 public:

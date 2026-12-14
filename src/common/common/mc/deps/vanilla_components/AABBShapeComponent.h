@@ -10,7 +10,7 @@ struct AABBShapeComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::AABB> mAABB;
-    ::ll::TypedStorage<4, 8, ::Vec2>  mBBDim;
+    ::AABB mAABB;
+    ::Vec2 mBBDim;
     // NOLINTEND
 };

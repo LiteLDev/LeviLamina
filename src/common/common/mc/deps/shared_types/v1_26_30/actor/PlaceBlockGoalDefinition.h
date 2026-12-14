@@ -28,66 +28,103 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 80, ::SharedTypes::Legacy::BlockDescriptor>    mBlock;
-        ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilter;
-        ::ll::TypedStorage<4, 4, int>                                        mWeight;
+        ::SharedTypes::Legacy::BlockDescriptor   mBlock;
+        ::SharedTypes::v1_21_20::FilterGroupData mFilter;
+        int                                      mWeight;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        WeightedBlockDescriptor& operator=(WeightedBlockDescriptor const&);
-        WeightedBlockDescriptor(WeightedBlockDescriptor const&);
-        WeightedBlockDescriptor();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI WeightedBlockDescriptor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor&&);
 
         MCNAPI bool operator==(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor const&) const;
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI
+        WeightedBlockDescriptor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor const&);
+
+        MCNAPI ~WeightedBlockDescriptor();
+
+        MCNAPI ::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor&
+        operator=(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        WeightedBlockDescriptor& operator=(WeightedBlockDescriptor const&);
+        WeightedBlockDescriptor();
+        WeightedBlockDescriptor(WeightedBlockDescriptor const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        WeightedBlockDescriptor& operator=(WeightedBlockDescriptor const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // static functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor&&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor&&);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>> mPlaceableCarriedBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor>>
-                                                                                 mRandomlyPlaceableBlocks;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData>         mCanPlace;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnPlace;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::IntRange>                            mXZRange;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::IntRange>                            mYRange;
-    ::ll::TypedStorage<4, 4, float>                                              mChance;
-    ::ll::TypedStorage<1, 1, bool>                                               mAffectedByGriefingRule;
+    ::std::vector<::SharedTypes::Legacy::BlockDescriptor>                                     mPlaceableCarriedBlocks;
+    ::std::vector<::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor> mRandomlyPlaceableBlocks;
+    ::SharedTypes::v1_21_20::FilterGroupData                                                  mCanPlace;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger                                          mOnPlace;
+    ::SharedTypes::IntRange                                                                   mXZRange;
+    ::SharedTypes::IntRange                                                                   mYRange;
+    float                                                                                     mChance;
+    bool                                                                                      mAffectedByGriefingRule;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlaceBlockGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI PlaceBlockGoalDefinition(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition&&);
-
     MCNAPI PlaceBlockGoalDefinition(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition const&);
 
-    MCNAPI ::SharedTypes::v1_26_30::PlaceBlockGoalDefinition&
-    operator=(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition&&);
+    MCNAPI PlaceBlockGoalDefinition(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition&&);
+
+    MCNAPI ~PlaceBlockGoalDefinition();
 
     MCNAPI ::SharedTypes::v1_26_30::PlaceBlockGoalDefinition&
     operator=(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition const&) const;
+    MCNAPI ::SharedTypes::v1_26_30::PlaceBlockGoalDefinition&
+    operator=(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition&&);
 
-    MCNAPI ~PlaceBlockGoalDefinition();
+    MCNAPI bool operator==(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition const&) const;
     // NOLINTEND
 
 public:
@@ -99,21 +136,23 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

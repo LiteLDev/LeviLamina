@@ -8,6 +8,7 @@ namespace Scripting { struct EnumBinding; }
 // clang-format on
 
 namespace ScriptModuleMinecraft::Poi::Block {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Scripting::EnumBinding bindOccupancyFilter();

@@ -60,5 +60,5 @@ enum class PlayerUISlot : int {
     DiscPressBlockInput    = 54,
     DiscPressDyeInput      = 55,
     DiscPressDiscInput     = 56,
-    Count                  = 57,
+    _count                 = 57,
 };

@@ -9,6 +9,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 class SemVersion;
 namespace SharedTypes::Legacy { struct OnUseOnTriggerItemComponent; }
 namespace cereal { struct ReflectionCtx; }
@@ -18,17 +21,25 @@ class OnUseOnItemComponentLegacyFactoryData : public ::IItemComponentLegacyFacto
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::DefinitionTrigger> mOnUseOn;
+    ::DefinitionTrigger mOnUseOn;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    OnUseOnItemComponentLegacyFactoryData();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~OnUseOnItemComponentLegacyFactoryData() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit OnUseOnItemComponentLegacyFactoryData(::SharedTypes::Legacy::OnUseOnTriggerItemComponent data);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OnUseOnItemComponentLegacyFactoryData() = default;
     // NOLINTEND
 
 public:
@@ -39,12 +50,24 @@ public:
         ::std::vector<::AllExperiments> const& requiredToggles,
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::Legacy::OnUseOnTriggerItemComponent data);
+    MCNAPI void* $constructor(::SharedTypes::Legacy::OnUseOnTriggerItemComponent data);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

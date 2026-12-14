@@ -9,24 +9,19 @@
 // clang-format off
 namespace gametest { class BaseGameTestInstance; }
 namespace gametest { struct GameTestError; }
+struct GameTestReport;
 // clang-format on
 
 class DedicatedServerGameTestRunnerListener : public ::gametest::IGameTestListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnk783d08;
-    ::ll::UntypedStorage<8, 168> mUnkc8cbaf;
-    ::ll::UntypedStorage<8, 8>   mUnk6d15e9;
-    ::ll::UntypedStorage<8, 8>   mUnkaeb310;
-    ::ll::UntypedStorage<8, 64>  mUnk40f6ab;
+    ::ll::UntypedStorage<8, 8>   mUnk348547;
+    ::ll::UntypedStorage<8, 168> mUnk38d691;
+    ::ll::UntypedStorage<8, 8>   mUnk7dfbfa;
+    ::ll::UntypedStorage<8, 8>   mUnkb15fdf;
+    ::ll::UntypedStorage<8, 64>  mUnke66ade;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DedicatedServerGameTestRunnerListener& operator=(DedicatedServerGameTestRunnerListener const&);
-    DedicatedServerGameTestRunnerListener(DedicatedServerGameTestRunnerListener const&);
-    DedicatedServerGameTestRunnerListener();
 
 public:
     // virtual functions
@@ -36,6 +31,8 @@ public:
     virtual void onTestPassed(::gametest::BaseGameTestInstance& testInstance) /*override*/;
 
     virtual void onTestFailed(::gametest::BaseGameTestInstance& testInstance) /*override*/;
+
+    virtual ~DedicatedServerGameTestRunnerListener() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -46,6 +43,24 @@ public:
         ::std::string const&                             result,
         ::std::optional<::gametest::GameTestError> const error
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DedicatedServerGameTestRunnerListener(
+        ::GameTestReport&,
+        ::std::unordered_set<::std::string>&,
+        ::std::unordered_set<::std::string>&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DedicatedServerGameTestRunnerListener& operator=(DedicatedServerGameTestRunnerListener const&);
+    DedicatedServerGameTestRunnerListener();
+    DedicatedServerGameTestRunnerListener(DedicatedServerGameTestRunnerListener const&);
     // NOLINTEND
 
 public:

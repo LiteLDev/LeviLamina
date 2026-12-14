@@ -6,7 +6,7 @@ struct PointerMoveScreenEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, float[2]> cursorPosition;
-    ::ll::TypedStorage<4, 8, float[2]> deltaPosition;
+    float cursorPosition[2];
+    float deltaPosition[2];
     // NOLINTEND
 };

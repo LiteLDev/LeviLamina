@@ -8,18 +8,21 @@ struct ComplexAliasBlockPreSplitBlockInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkd38e4c;
-    ::ll::UntypedStorage<4, 4>  mUnk96e050;
-    ::ll::UntypedStorage<4, 4>  mUnk39d1cf;
-    ::ll::UntypedStorage<4, 4>  mUnk11c1a4;
-    ::ll::UntypedStorage<4, 4>  mUnk69e9ec;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk38865b;
+    ::ll::UntypedStorage<4, 4>                     mUnk40e01e;
+    ::ll::UntypedStorage<4, 4>                     mUnk88f9b3;
+    ::ll::UntypedStorage<4, 4>                     mUnk9b4127;
+    ::ll::UntypedStorage<4, 4>                     mUnkbf5503;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ComplexAliasBlockPreSplitBlockInfo& operator=(ComplexAliasBlockPreSplitBlockInfo const&);
-    ComplexAliasBlockPreSplitBlockInfo(ComplexAliasBlockPreSplitBlockInfo const&);
     ComplexAliasBlockPreSplitBlockInfo();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Social::Events::AchievementEventingIdUtils::ComplexAliasBlockAchievementEventHelper

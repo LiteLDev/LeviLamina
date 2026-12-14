@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/strict/EntityModifier.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
@@ -12,6 +9,7 @@ class StrictEntityContext;
 struct ActorRotationComponent;
 struct PrevPosRotSetThisTickFlagComponent;
 struct StateVectorComponent;
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 struct SetPreviousPosRotSystem {

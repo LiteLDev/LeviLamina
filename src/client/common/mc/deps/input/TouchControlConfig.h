@@ -11,30 +11,46 @@ struct TouchControlConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::RectangleArea()>>                area;
-    ::ll::TypedStorage<4, 4, uint>                                               turnInteractButtonId;
-    ::ll::TypedStorage<4, 4, uint>                                               tapButtonId;
-    ::ll::TypedStorage<4, 4, uint>                                               holdButtonId;
-    ::ll::TypedStorage<4, 4, uint>                                               sprintButtonId;
-    ::ll::TypedStorage<4, 4, float>                                              sensitivity;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           condition;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::vector<::RectangleArea>()>> inactiveAreas;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           isLeftHanded;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           moveStickVisible;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           altStickVisible;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           altStickEnabled;
-    ::ll::TypedStorage<8, 64, ::std::function<float()>>                          thumbstickOpacity;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           staticJoystick;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           staticAltJoystick;
-    ::ll::TypedStorage<8, 64, ::std::function<::RectangleArea()>>                defaultMoveStickArea;
-    ::ll::TypedStorage<8, 64, ::std::function<::RectangleArea()>>                defaultAltStickArea;
-    ::ll::TypedStorage<8, 64, ::std::function<::RectangleArea()>>                hotbarArea;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           defaultMoveStickVisible;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           defaultAltStickVisible;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           showActionButton;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           sprintOnMovement;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           isInputSprinting;
-    ::ll::TypedStorage<8, 64, ::std::function<float()>>                          clientActivePointer;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           issInControlEditMode;
+    ::std::function<::RectangleArea()>                area;
+    uint                                              turnInteractButtonId;
+    uint                                              tapButtonId;
+    uint                                              holdButtonId;
+    uint                                              sprintButtonId;
+    float                                             sensitivity;
+    ::std::function<bool()>                           condition;
+    ::std::function<::std::vector<::RectangleArea>()> inactiveAreas;
+    ::std::function<bool()>                           isLeftHanded;
+    ::std::function<bool()>                           moveStickVisible;
+    ::std::function<bool()>                           altStickVisible;
+    ::std::function<bool()>                           altStickEnabled;
+    ::std::function<float()>                          thumbstickOpacity;
+    ::std::function<bool()>                           staticJoystick;
+    ::std::function<bool()>                           staticAltJoystick;
+    ::std::function<::RectangleArea()>                defaultMoveStickArea;
+    ::std::function<::RectangleArea()>                defaultAltStickArea;
+    ::std::function<::RectangleArea()>                hotbarArea;
+    ::std::function<bool()>                           defaultMoveStickVisible;
+    ::std::function<bool()>                           defaultAltStickVisible;
+    ::std::function<bool()>                           showActionButton;
+    ::std::function<bool()>                           sprintOnMovement;
+    ::std::function<bool()>                           isInputSprinting;
+    ::std::function<float()>                          clientActivePointer;
+    ::std::function<bool()>                           issInControlEditMode;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~TouchControlConfig();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

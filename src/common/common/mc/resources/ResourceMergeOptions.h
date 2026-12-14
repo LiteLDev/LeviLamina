@@ -13,15 +13,29 @@ class PackError;
 
 struct ResourceMergeOptions {
 public:
+    // ResourceMergeOptions inner types define
+#if !defined(LL_PLAT_A)
+    using Handler = ::brstd::move_only_function<
+        void(::gsl::not_null<::std::shared_ptr<::PackError>> const&, ::LoadedResourceData const&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using Handler = ::brstd::move_only_function<
+        void(::gsl::not_null<::std::shared_ptr<::PackError>> const&, ::LoadedResourceData const&) const>;
+#endif
+
+public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk8826e6;
-    ::ll::UntypedStorage<8, 64> mUnkfb54b7;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> LL_PLATVAL_CA(mUnk897bb0, mUnka467bb);
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> LL_PLATVAL_CA(mUnk69a994, mUnke90cc6);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ResourceMergeOptions& operator=(ResourceMergeOptions const&);
-    ResourceMergeOptions(ResourceMergeOptions const&);
     ResourceMergeOptions();
+#endif
+    // NOLINTEND
 };

@@ -8,18 +8,42 @@ struct BufferView {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8>  mUnk36aa81;
-    ::ll::UntypedStorage<4, 4>  mUnk16272b;
-    ::ll::UntypedStorage<4, 4>  mUnk4da122;
-    ::ll::UntypedStorage<8, 32> mUnk29bc6d;
-    ::ll::UntypedStorage<4, 4>  mUnk74b307;
+    ::ll::UntypedStorage<4, 8>                     mUnk83a624;
+    ::ll::UntypedStorage<4, 4>                     mUnk293808;
+    ::ll::UntypedStorage<4, 4>                     mUnkf49ceb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk34ae8b;
+    ::ll::UntypedStorage<4, 4>                     mUnkad0dc4;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BufferView();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BufferView() = default;
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     BufferView& operator=(BufferView const&);
-    BufferView(BufferView const&);
-    BufferView();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace glTF

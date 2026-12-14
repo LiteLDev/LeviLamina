@@ -11,7 +11,13 @@ class DelayIncreaseDetectorInterface {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~DelayIncreaseDetectorInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~DelayIncreaseDetectorInterface() = default;
+#endif
 
     virtual void Update(
         double recv_delta_ms,
@@ -26,15 +32,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DelayIncreaseDetectorInterface() = default;
+
+    DelayIncreaseDetectorInterface(::webrtc::DelayIncreaseDetectorInterface const&) = default;
+
+    ::webrtc::DelayIncreaseDetectorInterface& operator=(::webrtc::DelayIncreaseDetectorInterface const&) = default;
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

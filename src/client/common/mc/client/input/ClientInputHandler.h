@@ -5,9 +5,15 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/input/InputBindingMode.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/input/InputMode.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BindingFactory;
+#endif
 class ClientBindingFactory;
 class ClientInputHandlerProxy;
 class ClientInputMappingFactory;
@@ -15,92 +21,148 @@ class Config;
 class IClientInstance;
 class IGameModuleApp;
 class InputHandler;
+#if defined(LL_PLAT_A)
+class MobEffectsLayout;
+#endif
 class ScreenContext;
+namespace Input::Debug { class ISplitscreenRedirect; }
 struct ActorDataFlagComponent;
 struct MobEffectsComponent;
 struct MoveInputComponent;
 struct MovementAbilitiesComponent;
-namespace Input::Debug { class ISplitscreenRedirect; }
 // clang-format on
 
 class ClientInputHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>> mClient;
-    ::ll::TypedStorage<8, 8, ::InputHandler&>                                   mInputHandler;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect>>
-                                                                             mDebugSplitscreenInputRedirect;
-    ::ll::TypedStorage<4, 4, ::InputBindingMode>                             mInputBindingMode;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ClientBindingFactory>>      mBindingFactory;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ClientInputMappingFactory>> mMappingFactory;
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mExpectedInGameInputMode;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsFlying;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsSneaking;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsSprinting;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsSwimming;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsInWater;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsExpediateEmoteActive;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsInAscendableBlock;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsOnDescendableBlock;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsCreativeMode;
-    ::ll::TypedStorage<1, 1, bool>                                           mIsSpectatorMode;
-    ::ll::TypedStorage<1, 1, bool>                                           mInteractActive;
-    ::ll::TypedStorage<1, 1, bool>                                           mHasMobEffects;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ClientInputHandlerProxy>>   mProxy;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>                    mClient;
+    ::InputHandler&                                                     mInputHandler;
+    ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect> mDebugSplitscreenInputRedirect;
+    ::InputBindingMode                                                  mInputBindingMode;
+    ::std::unique_ptr<::ClientBindingFactory>                           mBindingFactory;
+    ::std::unique_ptr<::ClientInputMappingFactory>                      mMappingFactory;
+    ::std::string                                                       mExpectedInGameInputMode;
+    bool                                                                mIsFlying;
+    bool                                                                mIsSneaking;
+    bool                                                                mIsSprinting;
+    bool                                                                mIsSwimming;
+    bool                                                                mIsInWater;
+    bool                                                                mIsExpediateEmoteActive;
+    bool                                                                mIsInAscendableBlock;
+    bool                                                                mIsOnDescendableBlock;
+    bool                                                                mIsCreativeMode;
+    bool                                                                mIsSpectatorMode;
+    bool                                                                mInteractActive;
+    bool                                                                mHasMobEffects;
+    ::std::unique_ptr<::ClientInputHandlerProxy>                        mProxy;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ClientInputHandler& operator=(ClientInputHandler const&);
-    ClientInputHandler(ClientInputHandler const&);
-    ClientInputHandler();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ClientInputHandler(
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&                    client,
         ::InputHandler&                                                            inputHandler,
         ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect> const& debugSplitscreenInputRedirect,
         ::IGameModuleApp&                                                          gameModuleApp
     );
+#endif
 
+    MCNAPI ~ClientInputHandler();
+
+#if defined(LL_PLAT_C)
     MCNAPI ::std::string _interactWithImmersiveReader() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool allowInteract() const;
+#endif
 
     MCNAPI bool allowPicking() const;
 
     MCNAPI bool canInteract() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void clearInputDeviceQueues();
+
+    MCNAPI void clearInvalidDownKeys();
+
+    MCNAPI ::BindingFactory& getBindingFactory();
+#endif
+
     MCNAPI ::std::string getBoatExitText() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::InputMode getCurrentInputMode() const;
+#endif
+
     MCNAPI void getCursorPos(float& xCursor, float& yCursor) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getExpectedInGameInputMode() const;
+
+    MCNAPI ::InputBindingMode getInputBindingMode();
+
+    MCNAPI bool getInteractActive() const;
+#endif
 
     MCNAPI ::std::string getInteractText() const;
 
     MCNAPI bool getSplitscreenJoinPromptVisible() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasInteractText() const;
+#endif
+
     MCNAPI bool isBlockSelectToggled() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isCreativeMode() const;
+#endif
 
     MCNAPI bool isTouchGameplayAllowed() const;
 
-    MCAPI void onConfigChanged(::Config const& c);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void onConfigChanged(::Config const& c);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void onMobEffectsChanged(::MobEffectsLayout const& layout);
+
+    MCNAPI void popInputMapping(bool inGame);
+#endif
 
     MCNAPI void pushInputMapping(bool inGame);
 
-    MCAPI void releaseButtonsAndSticks();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void releaseButtonsAndSticks();
 
     MCNAPI void render(::ScreenContext& screenContext);
 
-    MCAPI void resetPlayerState();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void resetPlayerState();
 
     MCNAPI void setBlockSelectToggle(bool value);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setDisableInput(bool disable);
+
+    MCNAPI void setInputBindingMode(::InputBindingMode mode);
+
+    MCNAPI void setSuspendDirectionalInput(bool suspendDirectionalInput);
+
+    MCNAPI void setSuspendInput(bool suspendInput);
+
+    MCNAPI bool showBoatExit() const;
+#endif
+
     MCNAPI bool showImmersiveReader() const;
 
-    MCAPI void updateInputMapping();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void updateInputMapping();
 
     MCNAPI bool updateInputMode(::std::string const& mode);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updateInteractActiveState(bool value);
+#endif
 
     MCNAPI void updatePlayerState(
         ::gsl::not_null<::IClientInstance const*> client,
@@ -113,24 +175,51 @@ public:
     );
 
     MCNAPI bool useFreeformPickDirection() const;
-
-    MCNAPI ~ClientInputHandler();
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    ClientInputHandler(::ClientInputHandler const&) = default;
+
+    ClientInputHandler(::ClientInputHandler&&) = default;
+
+#if defined(LL_PLAT_A)
+    ClientInputHandler(
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&                    client,
         ::InputHandler&                                                            inputHandler,
         ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect> const& debugSplitscreenInputRedirect,
         ::IGameModuleApp&                                                          gameModuleApp
     );
+#endif
+
+    ::ClientInputHandler& operator=(::ClientInputHandler const&) = default;
+
+    ::ClientInputHandler& operator=(::ClientInputHandler&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientInputHandler();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&                    client,
+        ::InputHandler&                                                            inputHandler,
+        ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect> const& debugSplitscreenInputRedirect,
+        ::IGameModuleApp&                                                          gameModuleApp
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

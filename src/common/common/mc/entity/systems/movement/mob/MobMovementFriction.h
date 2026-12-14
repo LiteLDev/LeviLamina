@@ -15,6 +15,7 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace MobMovementFriction {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void applyFrictionAndDrag(

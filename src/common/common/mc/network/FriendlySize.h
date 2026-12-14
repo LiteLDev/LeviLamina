@@ -10,8 +10,15 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FriendlySize(uint64);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     FriendlySize& operator=(FriendlySize const&);
-    FriendlySize(FriendlySize const&);
     FriendlySize();
+    // NOLINTEND
 };

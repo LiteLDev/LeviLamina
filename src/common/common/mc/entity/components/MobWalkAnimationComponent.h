@@ -6,10 +6,10 @@ struct MobWalkAnimationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mWalkAnimSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float> mWalkAnimSpeedO;
-    ::ll::TypedStorage<4, 4, float> mWalkAnimSpeed;
-    ::ll::TypedStorage<4, 4, float> mWalkAnimPos;
-    ::ll::TypedStorage<4, 4, float> mMovementThisTick;
+    float mWalkAnimSpeedMultiplier;
+    float mWalkAnimSpeedO;
+    float mWalkAnimSpeed;
+    float mWalkAnimPos;
+    float mMovementThisTick;
     // NOLINTEND
 };

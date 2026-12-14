@@ -2,15 +2,17 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
-
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_S)
 class TaskGroup;
 namespace Bedrock::Services { struct AzureGetTokenHttpResponse; }
+#endif
 namespace Bedrock::Services { struct AzureIdentityConfig; }
 namespace Bedrock::Services { struct ClientAssertion; }
+#if defined(LL_PLAT_S)
+namespace Bedrock::Threading { template <typename T0> class Async; }
+#endif
 // clang-format on
 
 namespace Bedrock::Services {
@@ -19,33 +21,28 @@ class AzureGetTokenHttpCall {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkf4b0ce;
-    ::ll::UntypedStorage<8, 32> mUnkaca72c;
-    ::ll::UntypedStorage<8, 32> mUnk8b6eb9;
-    ::ll::UntypedStorage<8, 32> mUnked5c9b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk3457ee;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk116faa;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc46b7a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkdb1666;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AzureGetTokenHttpCall& operator=(AzureGetTokenHttpCall const&);
-    AzureGetTokenHttpCall(AzureGetTokenHttpCall const&);
-    AzureGetTokenHttpCall();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     virtual ~AzureGetTokenHttpCall();
-#else // LL_PLAT_C
-    virtual ~AzureGetTokenHttpCall() = default;
 #endif
 
+#if !defined(LL_PLAT_S)
+    virtual ~AzureGetTokenHttpCall() = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI AzureGetTokenHttpCall(
         ::Bedrock::Services::AzureIdentityConfig const& config,
         ::Bedrock::Services::ClientAssertion            clientAssertionAuth
@@ -56,10 +53,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    AzureGetTokenHttpCall(
+        ::Bedrock::Services::AzureIdentityConfig const& config,
+        ::Bedrock::Services::ClientAssertion            clientAssertionAuth
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AzureGetTokenHttpCall& operator=(AzureGetTokenHttpCall const&);
+    AzureGetTokenHttpCall();
+    AzureGetTokenHttpCall(AzureGetTokenHttpCall const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::Bedrock::Services::AzureIdentityConfig const& config,
         ::Bedrock::Services::ClientAssertion            clientAssertionAuth
     );
@@ -69,8 +85,16 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI static void** $vftable();
 #endif
     // NOLINTEND
 };

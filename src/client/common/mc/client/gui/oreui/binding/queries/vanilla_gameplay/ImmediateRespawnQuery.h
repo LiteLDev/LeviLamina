@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,18 +18,16 @@ class ImmediateRespawnQuery : public ::OreUI::QueryBase<::OreUI::ImmediateRespaw
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Minecraft const>>                 mMinecraft;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>>> mImmediateRespawn;
+    ::Bedrock::NotNullNonOwnerPtr<::Minecraft const> mMinecraft;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mImmediateRespawn;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ImmediateRespawnQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double) /*override*/;
+
+    virtual ~ImmediateRespawnQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -40,15 +37,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ImmediateRespawnQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update(double);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

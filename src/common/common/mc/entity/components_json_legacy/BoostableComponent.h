@@ -14,10 +14,10 @@ class BoostableComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>  mIsBoosting;
-    ::ll::TypedStorage<4, 4, int>   mBoostTime;
-    ::ll::TypedStorage<4, 4, int>   mBoostTimeTotal;
-    ::ll::TypedStorage<4, 4, float> mSpeedMultiplier;
+    bool  mIsBoosting;
+    int   mBoostTime;
+    int   mBoostTimeTotal;
+    float mSpeedMultiplier;
     // NOLINTEND
 
 public:
@@ -29,7 +29,37 @@ public:
 
     MCNAPI void boost(::Actor& actor);
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getBoostTime() const;
+
+    MCNAPI int getBoostTimeTotal() const;
+
+    MCNAPI bool getIsBoosting() const;
+
+    MCNAPI bool itemUseText(::Actor const& actor, ::ItemStack const& item, ::std::string& text);
+#endif
+
     MCNAPI bool onItemInteract(::Actor& actor, ::ItemStack& item, ::Player& player);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setBoostTime(int boostTime);
+
+    MCNAPI void setIsBoosting(bool isBoosting);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BoostableComponent() = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::mce::UUID getSpeedModifierUUID();
+#endif
     // NOLINTEND
 
 public:

@@ -14,8 +14,22 @@ struct LiquidBlockEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlock;
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mPos;
-    ::ll::TypedStorage<1, 1, uchar>          mEdgeFlags;
+    ::Block const* mBlock;
+    ::BlockPos     mPos;
+    uchar          mEdgeFlags;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LiquidBlockEntry(::Block const*, ::BlockPos const&);
+
+    LiquidBlockEntry(::Block const*, ::BlockPos const&, bool, bool, bool, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LiquidBlockEntry();
     // NOLINTEND
 };

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/platform/Result.h"
 #include "mc/resources/AssetEncryptionMode.h"
 #include "mc/resources/DirectoryPackAccessStrategy.h"
 #include "mc/resources/PackAccessAssetGenerationResult.h"
@@ -17,27 +16,30 @@ class IContentKeyProvider;
 class IPackIOProvider;
 class PackAccessStrategy;
 class ResourceLocation;
-struct EncryptedAssetInfo;
-struct StreamableAssetSource;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Bedrock::Resources::Archive { class Reader; }
 namespace Core { class Path; }
 namespace Core { class PathView; }
+struct EncryptedAssetInfo;
+struct StreamableAssetSource;
 // clang-format on
 
 class EncryptedFileAccessStrategy : public ::DirectoryPackAccessStrategy {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk564fc9;
-    ::ll::UntypedStorage<8, 24> mUnkcc53ff;
-    ::ll::UntypedStorage<8, 24> mUnk265e3d;
-    // NOLINTEND
+    // EncryptedFileAccessStrategy inner types define
+    using AssetSet = ::std::unordered_map<::Core::Path, ::EncryptedAssetInfo>;
+
+#if !defined(LL_PLAT_A)
+    using AssetSetPath = ::Core::Path;
+#endif
 
 public:
-    // prevent constructor by default
-    EncryptedFileAccessStrategy& operator=(EncryptedFileAccessStrategy const&);
-    EncryptedFileAccessStrategy(EncryptedFileAccessStrategy const&);
-    EncryptedFileAccessStrategy();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 8>  mUnk8efc38;
+    ::ll::UntypedStorage<8, 24> mUnkbb3da4;
+    ::ll::UntypedStorage<8, 24> mUnkebda7e;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -82,6 +84,8 @@ public:
 
     virtual ::std::unique_ptr<::Bedrock::Resources::Archive::Reader>
     _loadArchive(::Core::Path const& packRelativePath) const /*override*/;
+
+    virtual ~EncryptedFileAccessStrategy() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -98,8 +102,20 @@ public:
 
     MCNAPI ::std::string _decryptContentsFile(::std::string contents);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> _getKeyProvider() const;
+#endif
+
     MCNAPI ::std::unique_ptr<::Bedrock::Resources::Archive::Reader>
     _loadArchive(::Core::PathView packRelativeArchiveFile, ::std::string const& key) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EncryptedFileAccessStrategy& operator=(EncryptedFileAccessStrategy const&);
+    EncryptedFileAccessStrategy();
+    EncryptedFileAccessStrategy(EncryptedFileAccessStrategy const&);
     // NOLINTEND
 
 public:
@@ -108,6 +124,7 @@ public:
     MCNAPI static bool
     _getContentIdentityFromEncryptedStream(::std::string& stream, ::ContentIdentity& contentIdentity);
 
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _transformStream(
         ::gsl::span<char const> input,
         ::gsl::span<char>       output,
@@ -115,6 +132,7 @@ public:
         uint64&                 bytesWritten,
         ::AssetEncryptionMode   mode
     );
+#endif
 
     MCNAPI static bool _transformStream(
         ::std::string&           stream,
@@ -124,17 +142,27 @@ public:
         uint64                   offset
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static bool contentFileExists(::Core::Path const& pathToPack);
 #endif
 
     MCNAPI static bool isValidEncryptedPack(::Core::Path const& pathToPack, ::ContentIdentity& contentIdentity);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool _transformStream(
+        ::gsl::span<char const> input,
+        ::gsl::span<char>       output,
+        ::std::string const&    key,
+        uint64&                 bytesWritten,
+        ::AssetEncryptionMode   mode
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ResourceLocation const&                                                 resourceLocation,
         ::ContentIdentity const&                                                  contentIdentity,
         ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const&         keyProvider,
@@ -142,6 +170,14 @@ public:
         ::IPackIOProvider const&                                                  io,
         ::std::optional<::std::unordered_map<::Core::Path, ::EncryptedAssetInfo>> assetSet
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -184,8 +220,6 @@ public:
 
     MCNAPI ::std::unique_ptr<::Bedrock::Resources::Archive::Reader>
     $_loadArchive(::Core::Path const& packRelativePath) const;
-
-
     // NOLINTEND
 
 public:

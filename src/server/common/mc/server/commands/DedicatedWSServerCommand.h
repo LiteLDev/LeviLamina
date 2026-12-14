@@ -4,7 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/server/commands/Command.h"
+#include "mc/server/commands/CommandFlag.h"
 #include "mc/server/commands/CommandMessage.h"
+#include "mc/server/commands/CommandMessageParams.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#include "mc/server/commands/CommandSelector.h"
+#include "mc/server/commands/CommandSelectorBase.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,13 +22,21 @@ class DedicatedWSServerCommand : public ::Command {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::CommandMessage> mServer;
+    ::CommandMessage mServer;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~DedicatedWSServerCommand() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DedicatedWSServerCommand() = default;
     // NOLINTEND
 
 public:

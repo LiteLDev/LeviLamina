@@ -4,6 +4,6 @@
 
 namespace Bedrock::Safety {
 
-class BannedSkinVerificationCode {};
+class BannedSkinVerificationCode : public ::ll::UntypedStorage<1, 1> {};
 
 } // namespace Bedrock::Safety

@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/BasicSchema.h"
+#endif
 #include "mc/deps/cereal/schema/DefaultCompositeSchema.h"
 
 // auto generated forward declare list
@@ -23,7 +26,7 @@ class GenericCompositeSchema : public ::cereal::internal::DefaultCompositeSchema
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mTypeId;
+    uint mTypeId;
     // NOLINTEND
 
 public:
@@ -47,11 +50,19 @@ public:
     ) const /*override*/;
 
     virtual bool doMap(::entt::meta_any& src, ::entt::meta_any& dst, ::cereal::MetaVisitor& visitor) const /*override*/;
+
+#if defined(LL_PLAT_A)
+    virtual ~GenericCompositeSchema() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit GenericCompositeSchema(uint id);
+#endif
+
     MCNAPI int iterate(
         ::entt::meta_type const& type,
         ::entt::meta_any&        src,
@@ -60,12 +71,40 @@ public:
     ) const;
 
     MCNAPI void members(::entt::meta_any& src, ::entt::meta_any& dst, ::cereal::MetaVisitor& visitor) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool setters(::entt::meta_any& src, ::entt::meta_any& dst, ::cereal::MetaVisitor& visitor) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit GenericCompositeSchema(uint id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GenericCompositeSchema();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool setters(::entt::meta_any& src, ::entt::meta_any& dst, ::cereal::MetaVisitor& visitor);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(uint id);
+#endif
     // NOLINTEND
 
 public:
@@ -88,8 +127,14 @@ public:
     ) const;
 
     MCNAPI bool $doMap(::entt::meta_any& src, ::entt::meta_any& dst, ::cereal::MetaVisitor& visitor) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

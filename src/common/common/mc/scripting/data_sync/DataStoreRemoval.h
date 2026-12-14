@@ -8,7 +8,7 @@ struct DataStoreRemoval {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mDataStoreName;
+    ::std::string mDataStoreName;
     // NOLINTEND
 };
 

@@ -9,8 +9,8 @@ struct BoneCacheKey {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mName;
-    ::ll::TypedStorage<1, 1, uchar>           mGroupIndex;
-    ::ll::TypedStorage<1, 1, uchar>           mPartIndex;
+    ::HashedString mName;
+    uchar          mGroupIndex;
+    uchar          mPartIndex;
     // NOLINTEND
 };

@@ -9,6 +9,14 @@ struct ServerboundCursorItemDragPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::CursorItemDragState> mState;
+    ::CursorItemDragState mState;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerboundCursorItemDragPacketPayload() = default;
+
+    explicit ServerboundCursorItemDragPacketPayload(::CursorItemDragState);
     // NOLINTEND
 };

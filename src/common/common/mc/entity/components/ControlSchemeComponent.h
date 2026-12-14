@@ -9,6 +9,6 @@ struct ControlSchemeComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ControlScheme::Scheme> mControlScheme;
+    ::ControlScheme::Scheme mControlScheme;
     // NOLINTEND
 };

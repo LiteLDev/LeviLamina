@@ -3,10 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/bgfx/acceleration_structure_build_flags/Enum.h"
-#include "mc/external/bgfx/renderer_type/Enum.h"
-#include "mc/external/bgfx/texture_format/Enum.h"
-#include "mc/external/bgfx/uniform_type/Enum.h"
+#include "mc/external/bgfx/AccelerationStructureBuildFlags.h"
+#include "mc/external/bgfx/RendererType.h"
+#include "mc/external/bgfx/TextureFormat.h"
+#include "mc/external/bgfx/UniformType.h"
+#include "mc/external/bx/StringT.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -30,7 +31,6 @@ namespace bgfx { struct UniformHandle; }
 namespace bgfx { struct VertexBufferHandle; }
 namespace bgfx { struct VertexDecl; }
 namespace bgfx { struct VertexDeclHandle; }
-namespace bx { class StringT; }
 // clang-format on
 
 namespace bgfx {
@@ -230,6 +230,7 @@ public:
     MCNAPI void
     $wrapExternalTexture(::bgfx::TextureHandle _handle, ::bgfx::RendererType::Enum _type, void* _texturePtr, void* ref);
 
+#if defined(LL_PLAT_A)
     MCNAPI void $schedulePreBlasSkinningDispatch(
         ::bgfx::VertexBufferHandle _preSkinVBHandle,
         uint                       _preSkinVertOffset,
@@ -240,6 +241,7 @@ public:
         ::bgfx::Memory const*      _bones,
         ::bx::StringT const&       _debugName
     );
+#endif
 
     MCNAPI void $createBottomLevelAccelerationStructure(
         ::bgfx::AccelerationStructureHandle           _handle,

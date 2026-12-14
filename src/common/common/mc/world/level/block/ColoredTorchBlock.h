@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/comprehensive/ParticleType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/ColoredTorchColor.h"
 #include "mc/world/level/block/TorchBlock.h"
 
@@ -20,12 +22,8 @@ class ColoredTorchBlock : public ::TorchBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ColoredTorchColor> mBaseColor;
+    ::ColoredTorchColor mBaseColor;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ColoredTorchBlock();
 
 public:
     // virtual functions
@@ -37,6 +35,8 @@ public:
         /*override*/;
 
     virtual bool canBeUsedInCommands(::BaseGameVersion const& requiredBaseGameVersion) const /*override*/;
+
+    virtual ~ColoredTorchBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -46,9 +46,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ColoredTorchBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::ColoredTorchColor baseColor);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::ColoredTorchColor baseColor);
     // NOLINTEND
 
 public:
@@ -65,8 +71,6 @@ public:
     ) const;
 
     MCNAPI bool $canBeUsedInCommands(::BaseGameVersion const& requiredBaseGameVersion) const;
-
-
     // NOLINTEND
 
 public:

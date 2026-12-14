@@ -8,10 +8,10 @@
 // auto generated forward declare list
 // clang-format off
 class AppPlatform;
+class IClientAppPlatformImpl;
 namespace AppPlatformImpl { class IDependencies; }
 namespace Bedrock::PubSub { class Subscription; }
 namespace Core { class LoadTimeProfiler; }
-class IClientAppPlatformImpl;
 // clang-format on
 
 namespace AppPlatformImpl {
@@ -20,25 +20,15 @@ class Impl : public ::IAppPlatformImpl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk1f9a34;
-    ::ll::UntypedStorage<8, 16> mUnk17ea4f;
-    ::ll::UntypedStorage<8, 16> mUnk922e4c;
+    ::ll::UntypedStorage<8, 16> mUnkd9017a;
+    ::ll::UntypedStorage<8, 16> mUnk6de52a;
+    ::ll::UntypedStorage<8, 16> mUnk3e6a32;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Impl& operator=(Impl const&);
-    Impl(Impl const&);
-    Impl();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    virtual ~Impl() /*override*/ = default;
-#else // LL_PLAT_C
     virtual ~Impl() /*override*/;
-#endif
 
     virtual ::IClientAppPlatformImpl* getClient() /*override*/;
 
@@ -58,17 +48,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Impl& operator=(Impl const&);
+    Impl();
+    Impl(Impl const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::unique_ptr<::AppPlatformImpl::IDependencies> deps);
+    MCNAPI void* $constructor(::std::unique_ptr<::AppPlatformImpl::IDependencies> deps);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -83,8 +79,6 @@ public:
     MCNAPI ::Bedrock::PubSub::Subscription $initializeLoadProfiler(::Core::LoadTimeProfiler& profiler);
 
     MCNAPI ::std::string $getFullLanguageCode();
-
-
     // NOLINTEND
 
 public:

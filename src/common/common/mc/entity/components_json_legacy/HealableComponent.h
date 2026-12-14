@@ -18,14 +18,26 @@ class HealableComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::FeedItem>> mHealItems;
-    ::ll::TypedStorage<1, 1, bool>                       mForceUse;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>        mFilter;
+    ::std::vector<::FeedItem> mHealItems;
+    bool                      mForceUse;
+    ::ActorFilterGroup        mFilter;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::Interaction getInteraction(::Actor& owner, ::Player& player, ::HandSlot handSlot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Interaction getInteraction(::Actor& owner, ::Player& player, ::HandSlot handSlot);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~HealableComponent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

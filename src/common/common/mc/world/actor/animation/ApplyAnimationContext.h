@@ -8,33 +8,23 @@
 // auto generated forward declare list
 // clang-format off
 class ActorSkeletalAnimation;
+class BaseActorRenderContext;
 class HashedString;
 class RenderParams;
-class BaseActorRenderContext;
 // clang-format on
 
 class ApplyAnimationContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 8, ::ApplyAnimationCache const> mCache;
+    ::ApplyAnimationCache const mCache;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ApplyAnimationContext() = default;
+    virtual ~ApplyAnimationContext();
 
-#ifdef LL_PLAT_S
-    virtual void fireParticleEvents(
-        ::ActorSkeletalAnimation const&,
-        ::std::unordered_map<::HashedString, ::HashedString> const&,
-        ::BaseActorRenderContext&,
-        float,
-        float,
-        ::RenderParams&
-    ) const;
-#else // LL_PLAT_C
     virtual void fireParticleEvents(
         ::ActorSkeletalAnimation const&                             animationData,
         ::std::unordered_map<::HashedString, ::HashedString> const& effectsRef,
@@ -43,41 +33,53 @@ public:
         float                                                       lastAnimTime,
         ::RenderParams&                                             renderParams
     ) const;
-#endif
 
-#ifdef LL_PLAT_S
-    virtual bool shouldAnimateBones(::RenderParams const&) const;
-#else // LL_PLAT_C
     virtual bool shouldAnimateBones(::RenderParams const& renderParams) const;
-#endif
 
-#ifdef LL_PLAT_S
-    virtual bool shouldActorRenderUpdateEffects(::BaseActorRenderContext const&) const;
-#else // LL_PLAT_C
     virtual bool shouldActorRenderUpdateEffects(::BaseActorRenderContext const& context) const;
-#endif
 
-#ifdef LL_PLAT_S
-    virtual bool hasParticleSystemEngine(::RenderParams const&) const;
-#else // LL_PLAT_C
     virtual bool hasParticleSystemEngine(::RenderParams const& renderParams) const;
-#endif
+    // NOLINTEND
 
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ApplyAnimationContext(::ApplyAnimationCache const& cache);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ApplyAnimationContext(::ApplyAnimationCache const& cache);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ApplyAnimationContext();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ApplyAnimationCache const& cache);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void $fireParticleEvents(
-        ::ActorSkeletalAnimation const&,
-        ::std::unordered_map<::HashedString, ::HashedString> const&,
-        ::BaseActorRenderContext&,
-        float,
-        float,
-        ::RenderParams&
-    ) const;
-#else // LL_PLAT_C
     MCNAPI void $fireParticleEvents(
         ::ActorSkeletalAnimation const&                             animationData,
         ::std::unordered_map<::HashedString, ::HashedString> const& effectsRef,
@@ -86,32 +88,19 @@ public:
         float                                                       lastAnimTime,
         ::RenderParams&                                             renderParams
     ) const;
-#endif
 
-#ifdef LL_PLAT_S
-    MCNAPI bool $shouldAnimateBones(::RenderParams const&) const;
-#else // LL_PLAT_C
     MCNAPI bool $shouldAnimateBones(::RenderParams const& renderParams) const;
-#endif
 
-#ifdef LL_PLAT_S
-    MCNAPI bool $shouldActorRenderUpdateEffects(::BaseActorRenderContext const&) const;
-#else // LL_PLAT_C
     MCNAPI bool $shouldActorRenderUpdateEffects(::BaseActorRenderContext const& context) const;
-#endif
 
-#ifdef LL_PLAT_S
-    MCNAPI bool $hasParticleSystemEngine(::RenderParams const&) const;
-#else // LL_PLAT_C
     MCNAPI bool $hasParticleSystemEngine(::RenderParams const& renderParams) const;
-#endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

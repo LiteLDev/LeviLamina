@@ -16,47 +16,94 @@ struct ActorDefinitionIdentifier {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>  mNamespace;
-    ::ll::TypedStorage<8, 32, ::std::string>  mIdentifier;
-    ::ll::TypedStorage<8, 32, ::std::string>  mInitEvent;
-    ::ll::TypedStorage<8, 32, ::std::string>  mFullName;
-    ::ll::TypedStorage<8, 48, ::HashedString> mCanonicalName;
+    ::std::string  mNamespace;
+    ::std::string  mIdentifier;
+    ::std::string  mInitEvent;
+    ::std::string  mFullName;
+    ::HashedString mCanonicalName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDefinitionIdentifier();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit ActorDefinitionIdentifier(::std::string const& fullName);
+#if defined(LL_PLAT_A)
+    MCNAPI ActorDefinitionIdentifier();
+#endif
 
-    MCAPI explicit ActorDefinitionIdentifier(char const* fullName);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit ActorDefinitionIdentifier(char const* fullName);
 
-    MCAPI explicit ActorDefinitionIdentifier(::std::string_view fullName);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit ActorDefinitionIdentifier(::std::string const& fullName);
 
-    MCAPI ActorDefinitionIdentifier(::ActorDefinitionIdentifier const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ActorDefinitionIdentifier(::std::string nameSpace, ::std::string identifier, ::std::string initEvent);
 
-    MCAPI ActorDefinitionIdentifier(::ActorType type, ::std::string initEvent);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit ActorDefinitionIdentifier(::std::string_view fullName);
 
-    MCAPI ActorDefinitionIdentifier(::std::string nameSpace, ::std::string identifier, ::std::string initEvent);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ActorDefinitionIdentifier(::ActorType type, ::std::string initEvent);
 
-    MCAPI void _initialize();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ActorDefinitionIdentifier(::ActorDefinitionIdentifier const& other);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ActorDefinitionIdentifier(::ActorDefinitionIdentifier&& other);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ActorDefinitionIdentifier();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorType _getLegacyActorType() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _initialize();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::HashedString const& getCanonicalHash() const;
+
+    MCNAPI ::std::string const& getCanonicalName() const;
+
+    MCNAPI ::std::string const& getFullName() const;
+
+    MCNAPI ::std::string const& getIdentifier() const;
+
+    MCNAPI ::std::string const& getInitEvent() const;
+
+    MCNAPI void initialize(::std::string const& fullName);
+
+    MCNAPI void
+    initialize(::std::string const& nameSpace, ::std::string const& identifier, ::std::string const& initEvent);
+
+    MCNAPI bool isEmpty() const;
+#endif
 
     MCNAPI bool isVanilla() const;
 
-    MCAPI ::ActorDefinitionIdentifier& operator=(::ActorDefinitionIdentifier const& other);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::strong_ordering operator<=>(::ActorDefinitionIdentifier const& other) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorDefinitionIdentifier& operator=(::ActorDefinitionIdentifier const& other);
 
     MCNAPI bool operator==(::ActorDefinitionIdentifier const& other) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setIdentifier(::std::string const& identifier);
+
+    MCNAPI void setInitEvent(::std::string const& initEvent);
+#endif
 
     MCNAPI void setter(
         ::std::string const&               str,
         ::BedrockLoadContext               context,
         ::cereal::SerializerContext const& serializerContext
     );
+    // NOLINTEND
 
-    MCAPI ~ActorDefinitionIdentifier();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActorDefinitionIdentifier() = default;
+
+    ActorDefinitionIdentifier(::ActorDefinitionIdentifier&& other) = default;
+#endif
     // NOLINTEND
 
 public:
@@ -68,27 +115,38 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::string const& fullName);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCAPI void* $ctor(char const* fullName);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(char const* fullName);
 
-    MCAPI void* $ctor(::std::string_view fullName);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& fullName);
 
-    MCAPI void* $ctor(::ActorDefinitionIdentifier const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::std::string nameSpace, ::std::string identifier, ::std::string initEvent);
 
-    MCAPI void* $ctor(::ActorType type, ::std::string initEvent);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string_view fullName);
 
-    MCAPI void* $ctor(::std::string nameSpace, ::std::string identifier, ::std::string initEvent);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ActorType type, ::std::string initEvent);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ActorDefinitionIdentifier const& other);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ActorDefinitionIdentifier&& other);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
+#if !defined(LL_PLAT_A)
 
 // clang-format off
 template <>
-MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::ActorDefinitionIdentifier const *>();
+MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::ActorDefinitionIdentifier const*>();
 // clang-format on
+#endif

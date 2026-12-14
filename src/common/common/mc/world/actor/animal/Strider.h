@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/animal/Animal.h"
 
 // auto generated forward declare list
@@ -34,24 +35,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::Strider::PlayerRideInLavaInOverworldAchievementTracker::VehicleState> mState;
-        ::ll::TypedStorage<1, 1, bool>      mHasSentAchievement;
-        ::ll::TypedStorage<1, 1, bool>      mInLavaWithPlayer;
-        ::ll::TypedStorage<4, 12, ::Vec3>   mStartPosInLava;
-        ::ll::TypedStorage<8, 8, ::Player*> mPlayer;
+        ::Strider::PlayerRideInLavaInOverworldAchievementTracker::VehicleState mState;
+        bool                                                                   mHasSentAchievement;
+        bool                                                                   mInLavaWithPlayer;
+        ::Vec3                                                                 mStartPosInLava;
+        ::Player*                                                              mPlayer;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Strider::PlayerRideInLavaInOverworldAchievementTracker>
-        mPlayerRideInLavaInOverworldAchievementTracker;
+    ::Strider::PlayerRideInLavaInOverworldAchievementTracker mPlayerRideInLavaInOverworldAchievementTracker;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Strider();
 
 public:
     // virtual functions
@@ -59,6 +55,8 @@ public:
     virtual float _getWalkTargetValue(::BlockPos const& pos) /*override*/;
 
     virtual void normalTick() /*override*/;
+
+    virtual ~Strider() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -72,9 +70,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Strider();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -87,8 +91,6 @@ public:
     MCNAPI float $_getWalkTargetValue(::BlockPos const& pos);
 
     MCNAPI void $normalTick();
-
-
     // NOLINTEND
 
 public:

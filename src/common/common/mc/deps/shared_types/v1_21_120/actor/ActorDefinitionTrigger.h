@@ -17,24 +17,29 @@ struct ActorDefinitionTrigger {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                             mType;
-    ::ll::TypedStorage<2, 2, ::SharedTypes::Legacy::FilterSubject>       mTarget;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilter;
+    ::std::string                            mType;
+    ::SharedTypes::Legacy::FilterSubject     mTarget;
+    ::SharedTypes::v1_21_20::FilterGroupData mFilter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDefinitionTrigger& operator=(ActorDefinitionTrigger const&);
-    ActorDefinitionTrigger();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ActorDefinitionTrigger(::SharedTypes::v1_21_120::ActorDefinitionTrigger const&);
-
-    MCNAPI bool operator==(::SharedTypes::v1_21_120::ActorDefinitionTrigger const&) const;
+#endif
 
     MCNAPI ~ActorDefinitionTrigger();
+
+    MCNAPI bool operator==(::SharedTypes::v1_21_120::ActorDefinitionTrigger const&) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActorDefinitionTrigger& operator=(ActorDefinitionTrigger const&);
+#endif
     // NOLINTEND
 
 public:
@@ -46,13 +51,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_120::ActorDefinitionTrigger const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_120::ActorDefinitionTrigger const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -6,7 +6,7 @@ struct ScriptWatchdogMinecraftDefaults {
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static int const& mHangThresholdDefaultSeconds();
 
     MCNAPI static int const& mSlowThresholdDefaultMs();

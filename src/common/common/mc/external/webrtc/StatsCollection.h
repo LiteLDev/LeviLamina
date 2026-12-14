@@ -4,31 +4,45 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/StatsReport.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace webrtc { class StatsReport; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
 
 class StatsCollection {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk107bea;
-    ::ll::UntypedStorage<1, 1>  mUnk21a3e8;
-    // NOLINTEND
+    // StatsCollection inner types define
+    using Container = ::std::list<::webrtc::StatsReport*>;
+
+#if !defined(LL_PLAT_A)
+    using const_iterator =
+        ::std::_List_const_iterator<::std::_List_val<::std::_List_simple_types<::webrtc::StatsReport*>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using const_iterator = ::std::__list_const_iterator<::webrtc::StatsReport*, void*>;
+#endif
+
+#if !defined(LL_PLAT_A)
+    using iterator = ::std::_List_iterator<::std::_List_val<::std::_List_simple_types<::webrtc::StatsReport*>>>;
+#endif
 
 public:
-    // prevent constructor by default
-    StatsCollection& operator=(StatsCollection const&);
-    StatsCollection(StatsCollection const&);
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnkc23b66;
+    ::ll::UntypedStorage<1, 1>                     mUnk81e04b;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI StatsCollection();
+
+    MCNAPI ~StatsCollection();
+
     MCNAPI ::std::list<::webrtc::StatsReport*> DetachCollection();
 
     MCNAPI ::webrtc::StatsReport* Find(::webrtc::scoped_refptr<::webrtc::StatsReport::IdBase> const& id);
@@ -41,28 +55,43 @@ public:
 
     MCNAPI ::webrtc::StatsReport* ReplaceOrAddNew(::webrtc::scoped_refptr<::webrtc::StatsReport::IdBase> const& id);
 
-    MCNAPI StatsCollection();
-
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::_List_const_iterator<::std::_List_val<::std::_List_simple_types<::webrtc::StatsReport*>>>
     begin() const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::__list_const_iterator<::webrtc::StatsReport*, void*> begin() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::_List_const_iterator<::std::_List_val<::std::_List_simple_types<::webrtc::StatsReport*>>> end() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::__list_const_iterator<::webrtc::StatsReport*, void*> end() const;
+#endif
 
     MCNAPI uint64 size() const;
+    // NOLINTEND
 
-    MCNAPI ~StatsCollection();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StatsCollection& operator=(StatsCollection const&);
+    StatsCollection(StatsCollection const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

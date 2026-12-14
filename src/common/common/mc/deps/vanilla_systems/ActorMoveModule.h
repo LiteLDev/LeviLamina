@@ -19,7 +19,7 @@ struct ActorMoveModule : public ::ECSModule::IECSModule {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::VanillaSystems::ActorMoveArgs> mArgs;
+    ::VanillaSystems::ActorMoveArgs mArgs;
     // NOLINTEND
 
 public:
@@ -28,6 +28,20 @@ public:
     virtual void initRegistry(::EntityRegistry& registry) /*override*/;
 
     virtual void registerSystems(::IEntitySystems& systems, ::ECSModule::ModuleInitArgs const& args) /*override*/;
+
+    virtual ~ActorMoveModule() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ActorMoveModule(::VanillaSystems::ActorMoveArgs);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorMoveModule();
     // NOLINTEND
 
 public:
@@ -36,8 +50,6 @@ public:
     MCNAPI void $initRegistry(::EntityRegistry& registry);
 
     MCNAPI void $registerSystems(::IEntitySystems& systems, ::ECSModule::ModuleInitArgs const& args);
-
-
     // NOLINTEND
 
 public:

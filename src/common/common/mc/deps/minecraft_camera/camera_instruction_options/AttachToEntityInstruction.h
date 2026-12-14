@@ -11,8 +11,16 @@ struct AttachToEntityInstruction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, int64>                                mAttachToEntityId;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorLocation> mActorLocator;
+    int64                                mAttachToEntityId;
+    ::SharedTypes::Legacy::ActorLocation mActorLocator;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::CameraInstructionOptions::AttachToEntityInstruction const& other) const;
+#endif
     // NOLINTEND
 };
 

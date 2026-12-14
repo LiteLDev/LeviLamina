@@ -9,6 +9,7 @@ struct StructureTemplateRegistrationContext;
 // clang-format on
 
 namespace VanillaTrialChambersJigsawStructureBlockRules {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void initialize(::StructureTemplateRegistrationContext&, ::JigsawStructureRegistry& registry);

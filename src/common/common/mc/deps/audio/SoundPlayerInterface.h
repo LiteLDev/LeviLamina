@@ -9,16 +9,16 @@
 // auto generated forward declare list
 // clang-format off
 class ServerSoundHandle;
+class SoundItem;
 class Vec3;
+namespace Core { class Path; }
+namespace Core { class PathView; }
 struct LoopingSoundAttributes;
 struct LoopingSoundState;
 struct PlayMusicOptions;
 struct PlaySoundOptions;
 struct PlayingSoundAttributes;
 struct SoundInstanceProperties;
-namespace Core { class Path; }
-namespace Core { class PathView; }
-class SoundItem;
 // clang-format on
 
 class SoundPlayerInterface : public ::Bedrock::EnableNonOwnerReferences {

@@ -13,14 +13,8 @@ class IDefinitionInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk3f4ee1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk8890bd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IDefinitionInstance& operator=(IDefinitionInstance const&);
-    IDefinitionInstance(IDefinitionInstance const&);
-    IDefinitionInstance();
 
 public:
     // virtual functions
@@ -41,9 +35,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IDefinitionInstance() = default;
+
+    explicit IDefinitionInstance(::std::string);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IDefinitionInstance& operator=(IDefinitionInstance const&);
+    IDefinitionInstance(IDefinitionInstance const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

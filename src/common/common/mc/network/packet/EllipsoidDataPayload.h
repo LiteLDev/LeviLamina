@@ -9,7 +9,7 @@ struct EllipsoidDataPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mRadii;
-    ::ll::TypedStorage<1, 1, uchar>   mSegmentsPerAxis;
+    ::Vec3 mRadii;
+    uchar  mSegmentsPerAxis;
     // NOLINTEND
 };

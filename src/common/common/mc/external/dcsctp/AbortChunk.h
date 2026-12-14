@@ -20,14 +20,8 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1>  mUnk871dc6;
-    ::ll::UntypedStorage<8, 24> mUnk543052;
+    ::ll::UntypedStorage<8, 24> mUnkcc8072;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AbortChunk& operator=(AbortChunk const&);
-    AbortChunk(AbortChunk const&);
-    AbortChunk();
 
 public:
     // virtual functions
@@ -42,7 +36,29 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI AbortChunk(bool filled_in_verification_tag, ::dcsctp::Parameters error_causes);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    AbortChunk(bool filled_in_verification_tag, ::dcsctp::Parameters error_causes);
+#endif
+
+    AbortChunk(::dcsctp::AbortChunk&&) = default;
+
+    ::dcsctp::AbortChunk& operator=(::dcsctp::AbortChunk&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AbortChunk& operator=(AbortChunk const&);
+    AbortChunk();
+    AbortChunk(AbortChunk const&);
     // NOLINTEND
 
 public:
@@ -54,13 +70,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(bool filled_in_verification_tag, ::dcsctp::Parameters error_causes);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool filled_in_verification_tag, ::dcsctp::Parameters error_causes);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -69,8 +87,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class AppAction : uchar {};
+enum class AppAction : uchar {
+    OpenKeyboard         = 0,
+    OpenExternalResource = 1,
+};

@@ -14,15 +14,39 @@ class SoundLoadScheduler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                      mCanceledLoadsLock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::function<void()>>>            mCanceledLoads;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex>                                mResourceLoadManagerLock;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ResourceLoadManager>> mResourceLoadManager;
+    ::std::mutex                           mCanceledLoadsLock;
+    ::std::vector<::std::function<void()>> mCanceledLoads;
+    LL_PLATVAL_SC(::std::shared_timed_mutex, ::std::shared_mutex) mResourceLoadManagerLock;
+    ::Bedrock::NonOwnerPointer<::ResourceLoadManager> mResourceLoadManager;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~SoundLoadScheduler();
+
     MCNAPI void _runCanceledLoads();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SoundLoadScheduler(::SoundLoadScheduler const&) = default;
+
+    explicit SoundLoadScheduler(::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> const&);
+
+    ::SoundLoadScheduler& operator=(::SoundLoadScheduler const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SoundLoadScheduler();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -11,8 +11,8 @@ struct InputLegendEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::OreUI::GamepadButton> button;
-    ::ll::TypedStorage<8, 32, ::std::string>         label;
+    ::OreUI::GamepadButton button;
+    ::std::string          label;
     // NOLINTEND
 };
 

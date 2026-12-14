@@ -10,26 +10,21 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class InvestigateSuspiciousLocationGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>      mMob;
-    ::ll::TypedStorage<4, 12, ::Vec3>     mWantedPosition;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mChosenEndPos;
-    ::ll::TypedStorage<4, 4, float>       mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float>       mGoalRadiusSq;
-    ::ll::TypedStorage<1, 1, bool>        mPathingInvalid;
-    ::ll::TypedStorage<1, 1, bool>        mReachedTarget;
+    ::Mob&     mMob;
+    ::Vec3     mWantedPosition;
+    ::BlockPos mChosenEndPos;
+    float      mSpeedMultiplier;
+    float      mGoalRadiusSq;
+    bool       mPathingInvalid;
+    bool       mReachedTarget;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InvestigateSuspiciousLocationGoal& operator=(InvestigateSuspiciousLocationGoal const&);
-    InvestigateSuspiciousLocationGoal(InvestigateSuspiciousLocationGoal const&);
-    InvestigateSuspiciousLocationGoal();
 
 public:
     // virtual functions
@@ -45,12 +40,44 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~InvestigateSuspiciousLocationGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI InvestigateSuspiciousLocationGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI ::std::optional<::BlockPos> _findPosToInvestigate() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit InvestigateSuspiciousLocationGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    InvestigateSuspiciousLocationGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InvestigateSuspiciousLocationGoal& operator=(InvestigateSuspiciousLocationGoal const&);
+    InvestigateSuspiciousLocationGoal();
+    InvestigateSuspiciousLocationGoal(InvestigateSuspiciousLocationGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -67,8 +94,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

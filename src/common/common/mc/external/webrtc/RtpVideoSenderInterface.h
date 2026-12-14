@@ -56,13 +56,17 @@ public:
 
     virtual void SetFecAllowed(bool fec_allowed) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~RtpVideoSenderInterface() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

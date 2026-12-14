@@ -14,7 +14,7 @@ enum class GraphicsOverrideParameterType : uchar {
     MoonMieStrength         = 8,
     SunGlareShape           = 9,
     Chlorophyll             = 10,
-    Cdom                    = 11,
+    CDOM                    = 11,
     SuspendedSediment       = 12,
     WavesDepth              = 13,
     WavesFrequency          = 14,

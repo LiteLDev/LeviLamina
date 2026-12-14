@@ -18,15 +18,9 @@ class StructurePoolBlockPredicateBlockMatchRandom : public ::IStructurePoolBlock
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const&> mBlock;
-    ::ll::TypedStorage<4, 4, float const>    mProbability;
+    ::Block const& mBlock;
+    float const    mProbability;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StructurePoolBlockPredicateBlockMatchRandom& operator=(StructurePoolBlockPredicateBlockMatchRandom const&);
-    StructurePoolBlockPredicateBlockMatchRandom(StructurePoolBlockPredicateBlockMatchRandom const&);
-    StructurePoolBlockPredicateBlockMatchRandom();
 
 public:
     // virtual functions
@@ -38,6 +32,40 @@ public:
     virtual ::StructurePoolBlockPredicateType getType() const /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~StructurePoolBlockPredicateBlockMatchRandom() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI StructurePoolBlockPredicateBlockMatchRandom(::Block const& block, float const probability);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StructurePoolBlockPredicateBlockMatchRandom(::Block const& block, float const probability);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructurePoolBlockPredicateBlockMatchRandom& operator=(StructurePoolBlockPredicateBlockMatchRandom const&);
+    StructurePoolBlockPredicateBlockMatchRandom();
+    StructurePoolBlockPredicateBlockMatchRandom(StructurePoolBlockPredicateBlockMatchRandom const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Block const& block, float const probability);
+#endif
     // NOLINTEND
 
 public:
@@ -50,8 +78,6 @@ public:
     MCNAPI ::StructurePoolBlockPredicateType $getType() const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

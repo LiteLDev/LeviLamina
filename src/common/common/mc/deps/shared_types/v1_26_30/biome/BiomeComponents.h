@@ -15,7 +15,9 @@ namespace SharedTypes::v1_26_30 {
 struct BiomeComponents : public ::SharedTypes::v1_26_0::BiomeComponents {
 public:
     // BiomeComponents inner types define
+#if !defined(LL_PLAT_A)
     using Parent = ::SharedTypes::v1_26_0::BiomeComponents;
+#endif
 
 public:
     // static functions

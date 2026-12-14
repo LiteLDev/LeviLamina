@@ -17,14 +17,16 @@ class SpinAttackModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBox;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
+    ::ModelPart        mBox;
+    ::mce::MaterialPtr mDefaultMaterial;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void renderSpin(::BaseActorRenderContext& renderContext, ::Actor& e, float bob, float scale);
+
+    virtual ~SpinAttackModel() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -36,12 +38,28 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $renderSpin(::BaseActorRenderContext& renderContext, ::Actor& e, float bob, float scale);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

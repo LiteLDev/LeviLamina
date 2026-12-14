@@ -13,9 +13,9 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace mce { class MaterialPtr; }
 struct MERSUniformData;
 struct PBRTexturePtrs;
-namespace mce { class MaterialPtr; }
 // clang-format on
 
 class ParticleRenderData {
@@ -45,38 +45,132 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 16, ::mce::Color>                        mColor;
-        ::ll::TypedStorage<1, 2, ::BrightnessPair>                     mAmbientLighting;
-        ::ll::TypedStorage<4, 16, ::mce::Color>                        mLightColor;
-        ::ll::TypedStorage<4, 8, ::Vec2>                               mUV0;
-        ::ll::TypedStorage<4, 8, ::Vec2>                               mUV1;
-        ::ll::TypedStorage<4, 12, ::Vec3>                              mWorldPos;
-        ::ll::TypedStorage<4, 12, ::Vec3>                              mParticleDirection;
-        ::ll::TypedStorage<4, 8, ::Vec2>                               mSize;
-        ::ll::TypedStorage<4, 16, ::Vec4>                              mRandomNumbers;
-        ::ll::TypedStorage<4, 4, float>                                mRotation;
-        ::ll::TypedStorage<2, 2, ushort>                               mTextureIdx;
-        ::ll::TypedStorage<2, 2, ushort>                               mMaterialIdx;
-        ::ll::TypedStorage<4, 4, ::ParticleRenderData::FaceCameraMode> mFaceCameraMode;
-        ::ll::TypedStorage<4, 64, ::Matrix>                            mCustomOrientation;
-        ::ll::TypedStorage<4, 4, uint>                                 mParticleType;
+        ::mce::Color                         mColor;
+        ::BrightnessPair                     mAmbientLighting;
+        ::mce::Color                         mLightColor;
+        ::Vec2                               mUV0;
+        ::Vec2                               mUV1;
+        ::Vec3                               mWorldPos;
+        ::Vec3                               mParticleDirection;
+        ::Vec2                               mSize;
+        ::Vec4                               mRandomNumbers;
+        float                                mRotation;
+        ushort                               mTextureIdx;
+        ushort                               mMaterialIdx;
+        ::ParticleRenderData::FaceCameraMode mFaceCameraMode;
+        ::Matrix                             mCustomOrientation;
+        uint                                 mParticleType;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ParticleData(
+            ::Vec3 const&                        worldPos,
+            ::Vec3 const&                        direction,
+            ::mce::Color const&                  color,
+            ::BrightnessPair const&              ambientLighting,
+            ::mce::Color const&                  lightColor,
+            ::Vec2 const&                        uv0,
+            ::Vec2 const&                        uv1,
+            ::Vec2 const&                        size,
+            ::Vec4 const&                        randomNumbers,
+            float                                rotation,
+            ushort                               textureIdx,
+            ushort                               materialIdx,
+            ::ParticleRenderData::FaceCameraMode faceCameraMode,
+            ::Matrix const&                      customOrientation,
+            uint                                 particleType
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ParticleData() = default;
+
+#if defined(LL_PLAT_C)
+        ParticleData(
+            ::Vec3 const&                        worldPos,
+            ::Vec3 const&                        direction,
+            ::mce::Color const&                  color,
+            ::BrightnessPair const&              ambientLighting,
+            ::mce::Color const&                  lightColor,
+            ::Vec2 const&                        uv0,
+            ::Vec2 const&                        uv1,
+            ::Vec2 const&                        size,
+            ::Vec4 const&                        randomNumbers,
+            float                                rotation,
+            ushort                               textureIdx,
+            ushort                               materialIdx,
+            ::ParticleRenderData::FaceCameraMode faceCameraMode,
+            ::Matrix const&                      customOrientation,
+            uint                                 particleType
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(
+            ::Vec3 const&                        worldPos,
+            ::Vec3 const&                        direction,
+            ::mce::Color const&                  color,
+            ::BrightnessPair const&              ambientLighting,
+            ::mce::Color const&                  lightColor,
+            ::Vec2 const&                        uv0,
+            ::Vec2 const&                        uv1,
+            ::Vec2 const&                        size,
+            ::Vec4 const&                        randomNumbers,
+            float                                rotation,
+            ushort                               textureIdx,
+            ushort                               materialIdx,
+            ::ParticleRenderData::FaceCameraMode faceCameraMode,
+            ::Matrix const&                      customOrientation,
+            uint                                 particleType
+        );
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ParticleRenderData::ParticleData>> mParticles;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::optional<::MERSUniformData>>> mMERSUniforms;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PBRTexturePtrs>>                   mTexturesList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::mce::MaterialPtr>>                 mMaterialsList;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ushort>>      mTexturesMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ushort>>      mMaterialsMap;
+    ::std::vector<::ParticleRenderData::ParticleData> mParticles;
+    ::std::vector<::std::optional<::MERSUniformData>> mMERSUniforms;
+    ::std::vector<::PBRTexturePtrs>                   mTexturesList;
+    ::std::vector<::mce::MaterialPtr>                 mMaterialsList;
+    ::std::unordered_map<::HashedString, ushort>      mTexturesMap;
+    ::std::unordered_map<::HashedString, ushort>      mMaterialsMap;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ParticleRenderData();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ushort addMaterial(::mce::MaterialPtr const& materialPtr);
+
+    MCNAPI ushort addTexture(::PBRTexturePtrs const& texturePtr, ::std::optional<::MERSUniformData> const& mersUniform);
+#endif
+
     MCNAPI void reset();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ParticleRenderData() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

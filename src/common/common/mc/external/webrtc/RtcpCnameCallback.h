@@ -8,9 +8,11 @@ class RtcpCnameCallback {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~RtcpCnameCallback() = default;
 
     virtual void OnCname(uint, ::std::string_view) = 0;
+#endif
     // NOLINTEND
 };
 

@@ -2,17 +2,15 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
-struct LeashableToComponent;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct LeashableToComponent;
 // clang-format on
 
-class LeashableToDefinition {
+class LeashableToDefinition : public ::ll::IndirectReturn<LeashableToDefinition> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -21,15 +19,22 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    LeashableToDefinition& operator=(LeashableToDefinition const&);
-    LeashableToDefinition(LeashableToDefinition const&);
-    LeashableToDefinition();
-
-public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void initialize(::EntityContext&, ::LeashableToComponent& component) const;
+#endif
+
     MCNAPI void uninitialize(::EntityContext& entity, ::LeashableToComponent&) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LeashableToDefinition& operator=(LeashableToDefinition const&);
+    LeashableToDefinition();
+#endif
     // NOLINTEND
 
 public:

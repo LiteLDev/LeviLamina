@@ -4,8 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
-#include "mc/client/gui/oreui/binding/queries/vanilla_gameplay/ChatAvailability.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -20,26 +18,23 @@ class BedtimeQuery : public ::OreUI::QueryBase<::OreUI::BedtimeQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LocalPlayer const*>             mLocalPlayer;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mLocalPlayerSubscription;
-    ::ll::TypedStorage<1, 1, bool>                             mIsTrial;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>    mSleepingPlayerCount;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>    mRequiredSleepingPlayerCount;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::ChatAvailability, ::OreUI::ChatAvailability>>
-                                                              mChatAvailability;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>   mRemotePlayersCount;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mIsAbleToSleep;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mCanChangeSleepSettings;
+    ::LocalPlayer const*                             mLocalPlayer;
+    ::Bedrock::PubSub::Subscription                  mLocalPlayerSubscription;
+    bool                                             mIsTrial;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mSleepingPlayerCount;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mRequiredSleepingPlayerCount;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mChatAvailability;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mRemotePlayersCount;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsAbleToSleep;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mCanChangeSleepSettings;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BedtimeQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double) /*override*/;
+
+    virtual ~BedtimeQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -49,15 +44,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BedtimeQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update(double);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

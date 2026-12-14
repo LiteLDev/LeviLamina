@@ -16,8 +16,8 @@ struct RecentlyPlayedStoreLoadData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::RecentlyPlayedEntry>>     mEntries;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::RecentlyPlayedLoadError>> mWarnings;
+    ::std::vector<::World::RecentlyPlayedEntry>     mEntries;
+    ::std::vector<::World::RecentlyPlayedLoadError> mWarnings;
     // NOLINTEND
 
 public:
@@ -29,7 +29,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

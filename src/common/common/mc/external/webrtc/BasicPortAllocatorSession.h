@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/IceRegatheringReason.h"
+#endif
 #include "mc/external/webrtc/PortAllocatorSession.h"
 
 // auto generated forward declare list
@@ -14,6 +17,9 @@ namespace webrtc { class CandidateStats; }
 namespace webrtc { class Network; }
 namespace webrtc { class Port; }
 namespace webrtc { class PortInterface; }
+#if defined(LL_PLAT_A)
+namespace webrtc { struct IceCandidateErrorEvent; }
+#endif
 namespace webrtc { struct PortConfiguration; }
 // clang-format on
 
@@ -30,54 +36,56 @@ public:
     class PortData {
     public:
         // PortData inner types define
-        enum class State : int {
-            Inprogress = 0,
-            Complete   = 1,
-            Error      = 2,
-            Pruned     = 3,
+        enum class State : LL_PLATVAL_CA(int, uint){
+            STATE_INPROGRESS = 0,
+            STATE_COMPLETE   = 1,
+            STATE_ERROR      = 2,
+            STATE_PRUNED     = 3,
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk84db46;
-        ::ll::UntypedStorage<8, 8> mUnk18154c;
+        ::ll::UntypedStorage<8, 8> mUnk240cbb;
+        ::ll::UntypedStorage<8, 8> mUnk2d7a86;
         ::ll::UntypedStorage<1, 1> mUnk21a1d8;
-        ::ll::UntypedStorage<4, 4> mUnk8ce439;
+        ::ll::UntypedStorage<4, 4> mUnkb77f67;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        PortData() = default;
+
+        PortData(::webrtc::Port*, ::webrtc::AllocationSequence*);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         PortData& operator=(PortData const&);
-        PortData(PortData const&);
-        PortData();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk3855b9;
-    ::ll::UntypedStorage<8, 8>  mUnk8ab780;
-    ::ll::UntypedStorage<8, 8>  mUnk395d97;
+    ::ll::UntypedStorage<8, 8>  mUnk6ccd78;
+    ::ll::UntypedStorage<8, 8>  mUnkda5493;
+    ::ll::UntypedStorage<8, 8>  mUnke9cccf;
     ::ll::UntypedStorage<1, 1>  mUnk2ae5ec;
     ::ll::UntypedStorage<1, 1>  mUnk9e71fb;
     ::ll::UntypedStorage<1, 1>  mUnkee2490;
-    ::ll::UntypedStorage<8, 24> mUnk195187;
-    ::ll::UntypedStorage<8, 24> mUnk67354f;
-    ::ll::UntypedStorage<8, 24> mUnk1838a2;
-    ::ll::UntypedStorage<8, 24> mUnkcbf181;
-    ::ll::UntypedStorage<4, 4>  mUnkd0653d;
-    ::ll::UntypedStorage<4, 4>  mUnkba2086;
-    ::ll::UntypedStorage<4, 4>  mUnk6d8693;
-    ::ll::UntypedStorage<4, 4>  mUnk10e83e;
-    ::ll::UntypedStorage<8, 8>  mUnkee7bb0;
+    ::ll::UntypedStorage<8, 24> mUnke17d07;
+    ::ll::UntypedStorage<8, 24> mUnkda4805;
+    ::ll::UntypedStorage<8, 24> mUnkbe8d3d;
+    ::ll::UntypedStorage<8, 24> mUnk8ba1f1;
+    ::ll::UntypedStorage<4, 4>  mUnk61f462;
+    ::ll::UntypedStorage<4, 4>  mUnk34dda9;
+    ::ll::UntypedStorage<4, 4>  mUnk7e75af;
+    ::ll::UntypedStorage<4, 4>  mUnk1d49d8;
+    ::ll::UntypedStorage<8, 8>  mUnkcbce62;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BasicPortAllocatorSession& operator=(BasicPortAllocatorSession const&);
-    BasicPortAllocatorSession(BasicPortAllocatorSession const&);
-    BasicPortAllocatorSession();
 
 public:
     // virtual functions
@@ -124,8 +132,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void AddAllocatedPort(::webrtc::Port* port, ::webrtc::AllocationSequence* seq);
-
     MCNAPI BasicPortAllocatorSession(
         ::webrtc::BasicPortAllocator* allocator,
         ::std::string_view            content_name,
@@ -134,11 +140,34 @@ public:
         ::std::string_view            ice_pwd
     );
 
+    MCNAPI void AddAllocatedPort(::webrtc::Port* port, ::webrtc::AllocationSequence* seq);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void AllocatePorts();
+#endif
+
     MCNAPI bool CandidatePairable(::webrtc::Candidate const& c, ::webrtc::Port const* port) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool CheckCandidateFilter(::webrtc::Candidate const& c) const;
+#endif
 
     MCNAPI void ConfigReady(::std::unique_ptr<::webrtc::PortConfiguration> config);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void ConfigReady(::webrtc::PortConfiguration* config);
+
+    MCNAPI void
+    DisableEquivalentPhases(::webrtc::Network const* network, ::webrtc::PortConfiguration* config, uint* flags);
+#endif
+
     MCNAPI void DoAllocate();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::BasicPortAllocatorSession::PortData* FindPort(::webrtc::Port* port);
+
+    MCNAPI ::webrtc::Port* GetBestTurnPortForNetwork(::std::string_view network_name) const;
+#endif
 
     MCNAPI void GetCandidatesFromPort(
         ::webrtc::BasicPortAllocatorSession::PortData const& data,
@@ -154,11 +183,33 @@ public:
 
     MCNAPI void MaybeSignalCandidatesAllocationDone();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void OnAllocate(int allocation_epoch);
+
+    MCNAPI void OnAllocationSequenceObjectsCreated();
+
+    MCNAPI void OnCandidateError(::webrtc::Port* port, ::webrtc::IceCandidateErrorEvent const& event);
+#endif
+
     MCNAPI void OnCandidateReady(::webrtc::Port* port, ::webrtc::Candidate const& c);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void OnConfigReady(::std::unique_ptr<::webrtc::PortConfiguration> config);
+
+    MCNAPI void OnConfigStop();
+#endif
 
     MCNAPI void OnNetworksChanged();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void OnPortAllocationComplete();
+#endif
+
     MCNAPI void OnPortComplete(::webrtc::Port* port);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void OnPortDestroyed(::webrtc::PortInterface* port);
+#endif
 
     MCNAPI void OnPortError(::webrtc::Port* port);
 
@@ -168,6 +219,19 @@ public:
     PrunePortsAndRemoveCandidates(::std::vector<::webrtc::BasicPortAllocatorSession::PortData*> const& port_data_list);
 
     MCNAPI bool PruneTurnPorts(::webrtc::Port* newly_pairable_turn_port);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    Regather(::std::vector<::webrtc::Network const*> const& networks, ::webrtc::IceRegatheringReason reason);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BasicPortAllocatorSession& operator=(BasicPortAllocatorSession const&);
+    BasicPortAllocatorSession();
+    BasicPortAllocatorSession(BasicPortAllocatorSession const&);
     // NOLINTEND
 
 public:
@@ -180,7 +244,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::BasicPortAllocator* allocator,
         ::std::string_view            content_name,
         int                           component,
@@ -192,7 +256,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -231,8 +295,6 @@ public:
     MCNAPI void $UpdateIceParametersInternal();
 
     MCNAPI void $GetPortConfigurations();
-
-
     // NOLINTEND
 
 public:

@@ -9,6 +9,18 @@ struct Vec3Component {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mValue;
+    ::Vec3 mValue;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit Vec3Component(::Vec3 const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Vec3Component();
     // NOLINTEND
 };

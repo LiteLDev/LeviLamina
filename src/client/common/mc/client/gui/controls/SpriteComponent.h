@@ -9,6 +9,9 @@
 #include "mc/client/gui/UITextureInfoPtr.h"
 #include "mc/client/gui/controls/RenderableComponent.h"
 #include "mc/client/gui/controls/UIMaterialType.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/container/small_vector.h"
+#endif
 #include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/math/Color.h"
 #include "mc/deps/core/resource/BackwardsCompatTextureInfo.h"
@@ -22,51 +25,50 @@ class UIComponent;
 class UIControl;
 class UIRenderContext;
 namespace Core { class PathView; }
+#if defined(LL_PLAT_A)
+struct ImageInfo;
+#endif
 // clang-format on
 
 class SpriteComponent : public ::RenderableComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::ResourceLocation>                mResourceLocation;
-    ::ll::TypedStorage<8, 96, ::UITextureInfoPtr>                mUITextureInfo;
-    ::ll::TypedStorage<8, 96, ::UITextureInfoPtr>                mBackCompatUITexture;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                 mTexture;
-    ::ll::TypedStorage<4, 20, ::cg::ImageDescription>            mCachedImageDescription;
-    ::ll::TypedStorage<8, 64, ::BackwardsCompatTextureInfo>      mCachedBackwardsCompatTextureInfo;
-    ::ll::TypedStorage<4, 4, ::UIMaterialType>                   mUIMaterialType;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                        mUV;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                        mUVSize;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                      mColor;
-    ::ll::TypedStorage<4, 16, ::ui::SliceSize>                   mNineSliceSize;
-    ::ll::TypedStorage<1, 1, ::ui::ClipDirection>                mClipDirection;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                        mTiledScale;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                        mInvTextureSize;
-    ::ll::TypedStorage<4, 4, ::ui::TileDirection>                mTiled;
-    ::ll::TypedStorage<4, 4, float>                              mClipRatio;
-    bool                                                         mClipPixelPerfect             : 1;
-    bool                                                         mHasNineSlice                 : 1;
-    bool                                                         mPixelPerfect                 : 1;
-    bool                                                         mKeepRatio                    : 1;
-    bool                                                         mFilled                       : 1;
-    bool                                                         mEnableGrayscale              : 1;
-    bool                                                         mEnableBilinear               : 1;
-    bool                                                         mTriggerDebugLog              : 1;
-    bool                                                         mForceReloadTexture           : 1;
-    bool                                                         mTextureHasChanged            : 1;
-    bool                                                         mAllowDebugTextureReplacement : 1;
-    bool                                                         mColorCorrected               : 1;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mZipFolder;
+    ::ResourceLocation                mResourceLocation;
+    ::UITextureInfoPtr                mUITextureInfo;
+    ::UITextureInfoPtr                mBackCompatUITexture;
+    ::mce::TexturePtr                 mTexture;
+    ::cg::ImageDescription            mCachedImageDescription;
+    ::BackwardsCompatTextureInfo      mCachedBackwardsCompatTextureInfo;
+    ::UIMaterialType                  mUIMaterialType;
+    ::glm::vec2                       mUV;
+    ::glm::vec2                       mUVSize;
+    ::mce::Color                      mColor;
+    ::ui::SliceSize                   mNineSliceSize;
+    ::ui::ClipDirection               mClipDirection;
+    ::glm::vec2                       mTiledScale;
+    ::glm::vec2                       mInvTextureSize;
+    ::ui::TileDirection               mTiled;
+    float                             mClipRatio;
+    bool                              mClipPixelPerfect             : 1;
+    bool                              mHasNineSlice                 : 1;
+    bool                              mPixelPerfect                 : 1;
+    bool                              mKeepRatio                    : 1;
+    bool                              mFilled                       : 1;
+    bool                              mEnableGrayscale              : 1;
+    bool                              mEnableBilinear               : 1;
+    bool                              mTriggerDebugLog              : 1;
+    bool                              mForceReloadTexture           : 1;
+    bool                              mTextureHasChanged            : 1;
+    bool                              mAllowDebugTextureReplacement : 1;
+    bool                              mColorCorrected               : 1;
+    ::Core::PathBuffer<::std::string> mZipFolder;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SpriteComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SpriteComponent() /*override*/ = default;
+    virtual ~SpriteComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -78,6 +80,25 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit SpriteComponent(::UIControl& owner);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _drawClipped(
+        ::UIRenderContext& context,
+        ::glm::vec2 const& pos,
+        ::glm::vec2 const& size,
+        ::glm::vec2 const& startUV,
+        ::glm::vec2 const& uvSize
+    );
+
+    MCNAPI void _drawClipped(
+        ::glm::vec2 const&                       pos,
+        ::glm::vec2 const&                       size,
+        ::glm::vec2 const&                       startUV,
+        ::glm::vec2 const&                       uvSize,
+        ::Bedrock::small_vector<::ImageInfo, 1>& imagesToDraw
+    );
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void _drawClipped(
         ::glm::vec2 const&                                                                                    pos,
         ::glm::vec2 const&                                                                                    size,
@@ -85,6 +106,7 @@ public:
         ::glm::vec2 const&                                                                                    uvSize,
         ::std::function<void(::glm::vec2 const&, ::glm::vec2 const&, ::glm::vec2 const&, ::glm::vec2 const&)> callback
     ) const;
+#endif
 
     MCNAPI void _drawFilled(
         ::UIRenderContext& context,
@@ -102,6 +124,24 @@ public:
         ::glm::vec2 const& uvSize
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _drawTiled(
+        ::UIRenderContext& context,
+        ::glm::vec2 const& startPos,
+        ::glm::vec2 const& size,
+        ::glm::vec2 const& startUV,
+        ::glm::vec2 const& uvSize
+    );
+
+    MCNAPI void _drawTiled(
+        ::glm::vec2 const&                       startPos,
+        ::glm::vec2 const&                       size,
+        ::glm::vec2 const&                       startUV,
+        ::glm::vec2 const&                       uvSize,
+        ::Bedrock::small_vector<::ImageInfo, 1>& imagesToDraw
+    );
+#endif
+
     MCNAPI void _drawTiled(
         ::glm::vec2 const&                                                                                    startPos,
         ::glm::vec2 const&                                                                                    size,
@@ -109,6 +149,24 @@ public:
         ::glm::vec2 const&                                                                                    uvSize,
         ::std::function<void(::glm::vec2 const&, ::glm::vec2 const&, ::glm::vec2 const&, ::glm::vec2 const&)> callback
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _drawTiledClipped(
+        ::UIRenderContext& context,
+        ::glm::vec2 const& pos,
+        ::glm::vec2 const& size,
+        ::glm::vec2 const& startUV,
+        ::glm::vec2 const& uvSize
+    );
+
+    MCNAPI void _drawTiledClipped(
+        ::glm::vec2 const&                       pos,
+        ::glm::vec2 const&                       size,
+        ::glm::vec2 const&                       startUV,
+        ::glm::vec2 const&                       uvSize,
+        ::Bedrock::small_vector<::ImageInfo, 1>& imagesToDraw
+    );
+#endif
 
     MCNAPI void _drawTiledClipped(
         ::glm::vec2 const&                                                                                    startPos,
@@ -121,17 +179,67 @@ public:
     MCNAPI void
     _getClippedInfo(::glm::vec2& clipPos, ::glm::vec2& clipSize, ::glm::vec2& clipUV, ::glm::vec2& clipUVSize) const;
 
-    MCAPI void render(::UIRenderContext& context);
+#if defined(LL_PLAT_A)
+    MCNAPI bool getBilinearEnabled() const;
+
+    MCNAPI float getClipRatio() const;
+
+    MCNAPI ::mce::Color const& getColor() const;
+
+    MCNAPI ::ui::SliceSize const& getNineSliceSize() const;
+
+    MCNAPI ::ResourceLocation const& getResourceLocation() const;
+
+    MCNAPI ::mce::TexturePtr& getTexture();
+
+    MCNAPI ::UIMaterialType getUIMaterialType() const;
+
+    MCNAPI ::glm::vec2 const& getUVSize() const;
+
+    MCNAPI ::Core::PathBuffer<::std::string> const& getZipFolder() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void render(::UIRenderContext& context);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setBilinearEnabled(bool enabled);
+
+    MCNAPI void setClipRatio(float clipRatio);
+
+    MCNAPI void setColor(::mce::Color const& tint);
+
+    MCNAPI void setGrayscaleEnabled(bool enabled);
+
+    MCNAPI void setNineSliceSize(::ui::SliceSize const& sliceSize);
+#endif
 
     MCNAPI void setResourceLocation(::ResourceLocation const& resourceLocation);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setUV(::glm::vec2 const& uv);
+
+    MCNAPI void setUVSize(::glm::vec2 const& uvSize);
+#endif
 
     MCNAPI void setZipFolder(::Core::PathView zipFolder);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SpriteComponent();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIControl& owner);
+    MCNAPI void* $constructor(::UIControl& owner);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -140,5 +248,13 @@ public:
     MCNAPI ::std::unique_ptr<::UIComponent> $clone(::UIControl& cloneOwner) const;
 
     MCNAPI void $reset();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

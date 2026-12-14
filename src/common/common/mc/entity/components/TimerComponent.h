@@ -2,35 +2,41 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/WeightedChoices.h"
-
 // auto generated forward declare list
 // clang-format off
 class Actor;
 class CompoundTag;
 class DataLoadHelper;
+#if defined(LL_PLAT_A)
+class Level;
+#endif
 // clang-format on
 
 struct TimerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                       mTime;
-    ::ll::TypedStorage<8, 8, uint64>                    mTimeStamp;
-    ::ll::TypedStorage<1, 1, bool>                      mHasExecuted;
-    ::ll::TypedStorage<1, 1, bool>                      mLooping;
-    ::ll::TypedStorage<4, 4, int>                       mStartTime;
-    ::ll::TypedStorage<1, 1, bool>                      mRandomInterval;
-    ::ll::TypedStorage<4, 4, int>                       mMinTime;
-    ::ll::TypedStorage<4, 4, int>                       mMaxTime;
-    ::ll::TypedStorage<8, 24, ::WeightedChoices<float>> mTimeChoices;
+    int                         mTime;
+    uint64                      mTimeStamp;
+    bool                        mHasExecuted;
+    bool                        mLooping;
+    int                         mStartTime;
+    bool                        mRandomInterval;
+    int                         mMinTime;
+    int                         mMaxTime;
+    ::ll::UntypedStorage<8, 24> mTimeChoices;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getRandomTime(::Actor& actor);
+
+    MCNAPI uint64 getTimeStamp(::Level const& level);
+#endif
 
     MCNAPI void readAdditionalSaveData(::Actor&, ::CompoundTag const& tag, ::DataLoadHelper&);
 

@@ -4,19 +4,18 @@
 
 namespace renoir {
 
-struct SetMultipleVertexBuffersCmd {
+#if defined(LL_PLAT_C)
+struct SetMultipleVertexBuffersCmd
+#else
+struct alignas(8) SetMultipleVertexBuffersCmd
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnke148e3;
-    ::ll::UntypedStorage<4, 4> mUnk2d9ed4;
+    ::ll::UntypedStorage<4, 4> mUnkbe4a8a;
+    ::ll::UntypedStorage<4, 4> mUnkae7a66;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetMultipleVertexBuffersCmd& operator=(SetMultipleVertexBuffersCmd const&);
-    SetMultipleVertexBuffersCmd(SetMultipleVertexBuffersCmd const&);
-    SetMultipleVertexBuffersCmd();
 };
 
 } // namespace renoir

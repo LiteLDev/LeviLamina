@@ -8,8 +8,8 @@ struct MaxDistanceFromCenter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mHorizontal;
-    ::ll::TypedStorage<4, 4, int> mVertical;
+    int mHorizontal;
+    int mVertical;
     // NOLINTEND
 };
 

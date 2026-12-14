@@ -3,14 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
-#include "mc/server/commands/edu/SubscriptionType.h"
 
 // auto generated forward declare list
 // clang-format off
-struct SubscriptionOffer;
 namespace OreUI::Detail { class IPropertyObject; }
+struct SubscriptionOffer;
 // clang-format on
 
 namespace OreUI {
@@ -19,30 +17,67 @@ class SubscriptionInfo : public ::OreUI::PropertyObject<::OreUI::SubscriptionInf
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::SubscriptionType, ::SubscriptionType>> mType;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                             mIsTrialEligible;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>           mSubSku;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>           mProductSku;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>           mId;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>           mPlatformStoreId;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>           mFriendlyId;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mType;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsTrialEligible;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mSubSku;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mProductSku;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mId;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mPlatformStoreId;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mFriendlyId;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SubscriptionInfo();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SubscriptionInfo() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI
     SubscriptionInfo(::SubscriptionOffer const& info, ::OreUI::Detail::IPropertyObject* parent, ::std::string name);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    SubscriptionInfo(::SubscriptionOffer const& info, ::OreUI::Detail::IPropertyObject* parent, ::std::string name);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SubscriptionInfo();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SubscriptionOffer const& info, ::OreUI::Detail::IPropertyObject* parent, ::std::string name);
+#if defined(LL_PLAT_C)
+    MCNAPI void*
+    $constructor(::SubscriptionOffer const& info, ::OreUI::Detail::IPropertyObject* parent, ::std::string name);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

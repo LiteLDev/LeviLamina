@@ -11,8 +11,49 @@ struct PathArchetype {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::SharedTypes::Legacy::BlockDescriptor> mBlockToTillInto;
-    ::ll::TypedStorage<8, 80, ::SharedTypes::Legacy::BlockDescriptor> mBaseBlock;
+    ::SharedTypes::Legacy::BlockDescriptor mBlockToTillInto;
+    ::SharedTypes::Legacy::BlockDescriptor mBaseBlock;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PathArchetype(::SharedTypes::v1_26_20::BlockDefinition::PathArchetype const&);
+
+    MCNAPI PathArchetype(::SharedTypes::v1_26_20::BlockDefinition::PathArchetype&&);
+
+    MCNAPI ~PathArchetype();
+
+    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::PathArchetype&
+    operator=(::SharedTypes::v1_26_20::BlockDefinition::PathArchetype&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    PathArchetype& operator=(PathArchetype const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::PathArchetype const&);
+
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::PathArchetype&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -17,14 +17,30 @@ struct WorkGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                mMinSoundDelay;
-    ::ll::TypedStorage<4, 4, int>                                                mMaxSoundDelay;
-    ::ll::TypedStorage<4, 4, int>                                                mGoalCooldown;
-    ::ll::TypedStorage<4, 4, int>                                                mActiveTime;
-    ::ll::TypedStorage<1, 1, bool>                                               mCanWorkInRain;
-    ::ll::TypedStorage<4, 4, int>                                                mWorkInRainTolerance;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnArrival;
-    ::ll::TypedStorage<4, 4, float>                                              mSpeedMod;
+    int                                              mMinSoundDelay;
+    int                                              mMaxSoundDelay;
+    int                                              mGoalCooldown;
+    int                                              mActiveTime;
+    bool                                             mCanWorkInRain;
+    int                                              mWorkInRainTolerance;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnArrival;
+    float                                            mSpeedMod;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~WorkGoalDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    WorkGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -36,7 +52,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

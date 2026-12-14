@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/comprehensive/ParticleType.h"
+#endif
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/Actor.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
@@ -15,29 +18,25 @@ class ActorDefinitionGroup;
 class CompoundTag;
 class DataLoadHelper;
 class EntityContext;
+namespace mce { class Color; }
 struct ActorDefinitionIdentifier;
 struct VariantParameterList;
-namespace mce { class Color; }
 // clang-format on
 
 class AreaEffectCloud : public ::Actor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                             mOwnerId;
-    ::ll::TypedStorage<1, 1, bool>                                        mAffectOwner;
-    ::ll::TypedStorage<8, 8, int64>                                       mSpawnTickClient;
-    ::ll::TypedStorage<4, 4, int>                                         mReapplicationDelay;
-    ::ll::TypedStorage<4, 4, ::EffectDuration>                            mDurationOnUse;
-    ::ll::TypedStorage<4, 4, int>                                         mLocalPickupCount;
-    ::ll::TypedStorage<4, 4, float>                                       mRadiusOnUse;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobEffectInstance>>         mMobAreaEffects;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ActorUniqueID, int>> mVictims;
+    ::ActorUniqueID                            mOwnerId;
+    bool                                       mAffectOwner;
+    int64                                      mSpawnTickClient;
+    int                                        mReapplicationDelay;
+    ::EffectDuration                           mDurationOnUse;
+    int                                        mLocalPickupCount;
+    float                                      mRadiusOnUse;
+    ::std::vector<::MobEffectInstance>         mMobAreaEffects;
+    ::std::unordered_map<::ActorUniqueID, int> mVictims;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AreaEffectCloud();
 
 public:
     // virtual functions
@@ -53,6 +52,8 @@ public:
     virtual void addAdditionalSaveData(::CompoundTag& tag) const /*override*/;
 
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
+
+    virtual ~AreaEffectCloud() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -64,29 +65,65 @@ public:
         ::EntityContext&                   entityContext
     );
 
-    MCAPI void addAreaEffect(::MobEffectInstance effect);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void addAreaEffect(::MobEffectInstance effect);
 
     MCNAPI void calculateAndSetRadiusPerTick();
 
-    MCAPI float getEffectiveRadius() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float getEffectiveRadius() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ParticleType getParticle() const;
+#endif
 
     MCNAPI void notifyPickup();
 
-    MCAPI void setDuration(::EffectDuration duration);
+#if defined(LL_PLAT_A)
+    MCNAPI void setAffectOwner(bool shouldAffect);
+#endif
 
-    MCAPI void setInitialRadius(float radius);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setDuration(::EffectDuration duration);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setInitialRadius(float radius);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setParticle(::ParticleType type);
+#endif
 
     MCNAPI void setParticleColor(::mce::Color& c);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setPotion(short potionAUX);
+
+    MCNAPI void setRadiusChangeOnPickup(float changeAmount);
+
+    MCNAPI void setRadiusOnUse(float radiusOnUse);
+
+    MCNAPI void setReapplicationDelay(int delay);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AreaEffectCloud();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -96,14 +133,20 @@ public:
 
     MCNAPI void $setOwner(::ActorUniqueID const ownerID);
 
-    MCAPI void $normalTick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $normalTick();
 
     MCNAPI float $getShadowRadius() const;
 
     MCNAPI void $addAdditionalSaveData(::CompoundTag& tag) const;
 
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

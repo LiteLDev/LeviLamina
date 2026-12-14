@@ -16,9 +16,9 @@ class FindBlockNode : public ::BehaviorNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlock;
-    ::ll::TypedStorage<4, 4, int>            mSearchRadius;
-    ::ll::TypedStorage<1, 1, bool>           mJumping;
+    ::Block const* mBlock;
+    int            mSearchRadius;
+    bool           mJumping;
     // NOLINTEND
 
 public:
@@ -27,6 +27,8 @@ public:
     virtual ::BehaviorStatus tick(::Actor& owner) /*override*/;
 
     virtual void initializeFromDefinition(::Actor& owner) /*override*/;
+
+    virtual ~FindBlockNode() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -38,7 +40,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
@@ -47,8 +49,6 @@ public:
     MCNAPI ::BehaviorStatus $tick(::Actor& owner);
 
     MCNAPI void $initializeFromDefinition(::Actor& owner);
-
-
     // NOLINTEND
 
 public:

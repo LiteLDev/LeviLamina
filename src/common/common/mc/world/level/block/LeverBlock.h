@@ -3,8 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockType.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/block/LeverDirection.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -20,6 +22,7 @@ class Player;
 class Vec3;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class LeverBlock : public ::BlockType {
@@ -62,16 +65,52 @@ public:
     virtual void _addHardCodedBlockComponents(::Experiments const&) /*override*/;
 
     virtual void _onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor*) const /*override*/;
+
+    virtual ~LeverBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LeverBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void toggle(::BlockSource& region, ::BlockPos const& pos, ::Player* player) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LeverBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LeverBlock();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::LeverDirection getLeverFacing(int facing);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -115,8 +154,6 @@ public:
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const&);
 
     MCNAPI void $_onHitByActivatingAttack(::BlockSource& region, ::BlockPos const& pos, ::Actor*) const;
-
-
     // NOLINTEND
 
 public:

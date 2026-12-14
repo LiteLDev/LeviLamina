@@ -8,15 +8,18 @@ struct ProfilerControlArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk2da4fe;
-    ::ll::UntypedStorage<1, 3>  mUnk76f560;
+    ::ll::UntypedStorage<8, 32> mUnk626646;
+    ::ll::UntypedStorage<1, 3>  mUnk6961be;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ProfilerControlArgs& operator=(ProfilerControlArgs const&);
-    ProfilerControlArgs(ProfilerControlArgs const&);
     ProfilerControlArgs();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Bedrock::Profiling::Control

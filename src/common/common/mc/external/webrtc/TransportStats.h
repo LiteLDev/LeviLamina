@@ -8,15 +8,9 @@ struct TransportStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk210569;
-    ::ll::UntypedStorage<8, 24> mUnk515553;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk921a77;
+    ::ll::UntypedStorage<8, 24>                    mUnkcbe2bf;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TransportStats& operator=(TransportStats const&);
-    TransportStats(TransportStats const&);
-    TransportStats();
 
 public:
     // member functions
@@ -25,9 +19,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransportStats& operator=(TransportStats const&);
+    TransportStats();
+    TransportStats(TransportStats const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

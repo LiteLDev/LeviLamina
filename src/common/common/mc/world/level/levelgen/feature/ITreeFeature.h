@@ -18,16 +18,16 @@ class ITreeFeature : public ::IFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::TreeHelper::TreeParams> mTreeParams;
-    ::ll::TypedStorage<8, 8, ::ITreeTrunkWrapper>        mTrunk;
-    ::ll::TypedStorage<8, 8, ::ITreeCanopyWrapper>       mCanopy;
-    ::ll::TypedStorage<8, 8, ::ITreeRootWrapper>         mRoots;
+    ::TreeHelper::TreeParams mTreeParams;
+    ::ITreeTrunkWrapper      mTrunk;
+    ::ITreeCanopyWrapper     mCanopy;
+    ::ITreeRootWrapper       mRoots;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ITreeFeature() /*override*/ = default;
+    virtual ~ITreeFeature() /*override*/;
 
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const = 0;
     // NOLINTEND
@@ -36,5 +36,19 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> _place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

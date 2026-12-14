@@ -13,8 +13,24 @@ struct ScriptBlockCustomComponentActorAfterEventIntermediateStorage
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData const> mEntity;
-    ::ll::TypedStorage<8, 32, ::std::string const>                            mName;
+    ::ScriptModuleMinecraft::ScriptActorData const mEntity;
+    ::std::string const                            mName;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ScriptBlockCustomComponentActorAfterEventIntermediateStorage();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

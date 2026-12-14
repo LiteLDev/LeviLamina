@@ -17,20 +17,20 @@ struct RangedAttackGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                       mBurstShots;
-    ::ll::TypedStorage<4, 4, float>                     mTargetInSightTime;
-    ::ll::TypedStorage<4, 4, float>                     mBurstCooldownTime;
-    ::ll::TypedStorage<4, 4, float>                     mChargeReadyTime;
-    ::ll::TypedStorage<4, 4, float>                     mChargeReloadTime;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mReloadTime;
-    ::ll::TypedStorage<4, 4, float>                     mAttackRadius;
-    ::ll::TypedStorage<4, 4, float>                     mAttackRadiusMin;
-    ::ll::TypedStorage<4, 4, float>                     mMaxRotationX;
-    ::ll::TypedStorage<4, 4, float>                     mMaxHeadRotationY;
-    ::ll::TypedStorage<4, 4, float>                     mRangedFov;
-    ::ll::TypedStorage<4, 4, float>                     mSpeedMultiplier;
-    ::ll::TypedStorage<1, 1, bool>                      mSetPersistent;
-    ::ll::TypedStorage<1, 1, bool>                      mSwing;
+    int                       mBurstShots;
+    float                     mTargetInSightTime;
+    float                     mBurstCooldownTime;
+    float                     mChargeReadyTime;
+    float                     mChargeReloadTime;
+    ::SharedTypes::FloatRange mReloadTime;
+    float                     mAttackRadius;
+    float                     mAttackRadiusMin;
+    float                     mMaxRotationX;
+    float                     mMaxHeadRotationY;
+    float                     mRangedFov;
+    float                     mSpeedMultiplier;
+    bool                      mSetPersistent;
+    bool                      mSwing;
     // NOLINTEND
 
 public:
@@ -48,7 +48,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

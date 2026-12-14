@@ -17,38 +17,40 @@ class LakeFeature : public ::Feature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString const>                                                mFluidBlock;
-    ::ll::TypedStorage<8, 48, ::HashedString>                                                      mBarrierBlock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::reference_wrapper<::HashedString const>> const> mProhibitedBlocks;
+    ::HashedString const                                                mFluidBlock;
+    ::HashedString                                                      mBarrierBlock;
+    ::std::vector<::std::reference_wrapper<::HashedString const>> const mProhibitedBlocks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LakeFeature();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const /*override*/;
 
-    virtual ~LakeFeature() /*override*/;
+    virtual ~LakeFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI LakeFeature(
-        ::HashedString                                                       fluidBlock,
+        ::HashedString const                                                 fluidBlock,
         ::HashedString                                                       barrierBlock,
         ::std::vector<::std::reference_wrapper<::HashedString const>> const& prohibitedBlocks
     );
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LakeFeature();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::HashedString                                                       fluidBlock,
+    MCNAPI void* $constructor(
+        ::HashedString const                                                 fluidBlock,
         ::HashedString                                                       barrierBlock,
         ::std::vector<::std::reference_wrapper<::HashedString const>> const& prohibitedBlocks
     );
@@ -57,15 +59,13 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
-
-
     // NOLINTEND
 
 public:

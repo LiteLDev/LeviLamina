@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/ArrayView.h"
+#endif
 #include "mc/external/webrtc/BufferedReadAdapter.h"
 
 // auto generated forward declare list
@@ -14,10 +17,6 @@ namespace webrtc { class SocketAddress; }
 namespace webrtc {
 
 class AsyncSSLSocket : public ::webrtc::BufferedReadAdapter {
-public:
-    // prevent constructor by default
-    AsyncSSLSocket();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -37,9 +36,33 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AsyncSSLSocket(::webrtc::AsyncSSLSocket const&) = default;
+
+    ::webrtc::AsyncSSLSocket& operator=(::webrtc::AsyncSSLSocket const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncSSLSocket();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::webrtc::ArrayView<uchar const> SslClientHello();
+
+    MCNAPI static ::webrtc::ArrayView<uchar const> SslServerHello();
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::Socket* socket);
+    MCNAPI void* $constructor(::webrtc::Socket* socket);
     // NOLINTEND
 
 public:
@@ -50,16 +73,20 @@ public:
     MCNAPI void $OnConnectEvent(::webrtc::Socket* socket);
 
     MCNAPI void $ProcessInput(char* data, uint64* len);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForSocket();
+    MCNAPI static void** $vftableForhas_slots();
 
-    MCNAPI static void** $vftableForHasSlots();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForSocket();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

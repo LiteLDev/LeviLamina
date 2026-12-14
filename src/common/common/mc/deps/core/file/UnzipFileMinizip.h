@@ -4,7 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/file/UnzipFile.h"
+#include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/util/UnzipResult.h"
+
+// auto generated forward declare list
+// clang-format off
+class IFileAccess;
+namespace Core { class PathView; }
+// clang-format on
 
 namespace Core {
 
@@ -12,20 +19,14 @@ class UnzipFileMinizip : public ::Core::UnzipFile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk9c298d;
-    ::ll::UntypedStorage<8, 8> mUnkb4dede;
+    ::ll::UntypedStorage<8, 8> mUnkb0bcf3;
+    ::ll::UntypedStorage<8, 8> mUnk3ee925;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UnzipFileMinizip& operator=(UnzipFileMinizip const&);
-    UnzipFileMinizip(UnzipFileMinizip const&);
-    UnzipFileMinizip();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UnzipFileMinizip() /*override*/ = default;
+    virtual ~UnzipFileMinizip() /*override*/;
 
     virtual ::Core::ZipUtils::UnzipResult locateFile(char const* fileName, int caseSensitivity) /*override*/;
 
@@ -52,6 +53,44 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI UnzipFileMinizip(::Bedrock::NotNullNonOwnerPtr<::IFileAccess> fileAccess, ::Core::PathView zipPath);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    UnzipFileMinizip(::Bedrock::NotNullNonOwnerPtr<::IFileAccess> fileAccess, ::Core::PathView zipPath);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UnzipFileMinizip& operator=(UnzipFileMinizip const&);
+    UnzipFileMinizip();
+    UnzipFileMinizip(UnzipFileMinizip const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::IFileAccess> fileAccess, ::Core::PathView zipPath);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Core::ZipUtils::UnzipResult $locateFile(char const* fileName, int caseSensitivity);
@@ -75,8 +114,14 @@ public:
     MCNAPI uint64 $getCurrentFileUncompressedSize();
 
     MCNAPI bool $_isGood() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

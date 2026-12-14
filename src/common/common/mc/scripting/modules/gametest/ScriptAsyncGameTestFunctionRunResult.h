@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
-#include "mc/deps/script_core/script_engine/scripting/Future.h"
 #include "mc/gametest/framework/IGameTestFunctionRunResult.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Scripting { template <typename T0> class Future; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
 namespace gametest { struct GameTestError; }
 // clang-format on
 
@@ -18,7 +18,7 @@ class ScriptAsyncGameTestFunctionRunResult : public ::gametest::IGameTestFunctio
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::Scripting::Result_deprecated<::Scripting::Future<void>>> mResult;
+    ::ll::UntypedStorage<8, 72> mResult;
     // NOLINTEND
 
 public:
@@ -27,6 +27,28 @@ public:
     virtual bool isComplete() const /*override*/;
 
     virtual ::std::optional<::gametest::GameTestError> getError() /*override*/;
+
+    virtual ~ScriptAsyncGameTestFunctionRunResult() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptAsyncGameTestFunctionRunResult(::Scripting::Result_deprecated<::Scripting::Future<void>>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptAsyncGameTestFunctionRunResult();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -35,8 +57,14 @@ public:
     MCNAPI bool $isComplete() const;
 
     MCNAPI ::std::optional<::gametest::GameTestError> $getError();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

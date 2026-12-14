@@ -19,7 +19,7 @@ class HoverPathNavigation : public ::PathNavigation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCanPathFromAir;
+    bool mCanPathFromAir;
     // NOLINTEND
 
 public:
@@ -42,6 +42,8 @@ public:
     virtual bool canUpdatePath(::Mob const& mob) const /*override*/;
 
     virtual void updatePath(::NavigationComponent& parent, ::Mob& mob) /*override*/;
+
+    virtual ~HoverPathNavigation() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -62,8 +64,6 @@ public:
     MCNAPI bool $canUpdatePath(::Mob const& mob) const;
 
     MCNAPI void $updatePath(::NavigationComponent& parent, ::Mob& mob);
-
-
     // NOLINTEND
 
 public:

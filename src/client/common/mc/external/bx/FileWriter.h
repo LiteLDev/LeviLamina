@@ -18,7 +18,12 @@ class FileWriter : public ::bx::FileWriterI {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 64, uchar[64]> m_internal;
+#if defined(LL_PLAT_C)
+    uchar m_internal[64];
+#endif
+#if defined(LL_PLAT_A)
+    alignas(16) uchar m_internal[64];
+#endif
     // NOLINTEND
 
 public:
@@ -44,13 +49,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -68,13 +73,21 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForWriterI();
-
     MCNAPI static void** $vftableForCloserI();
 
-    MCNAPI static void** $vftableForWriterOpenI();
-
     MCNAPI static void** $vftableForSeekerI();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForWriterI();
+
+    MCNAPI static void** $vftableForWriterOpenI();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForWriterSeekerI();
+#endif
     // NOLINTEND
 };
 

@@ -3,12 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/scripting/modules/minecraft/Listener.h"
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
-#include "mc/world/events/ItemEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
+class ItemEventListener;
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { class IScriptWorldAfterEvents; }
+namespace ScriptModuleMinecraft { class ScriptV010Events; }
+namespace ScriptModuleMinecraft { class ScriptWorldAfterEvents; }
+#endif
 struct ItemCompleteUseEvent;
 struct ItemReleaseUseEvent;
 struct ItemStartUseEvent;
@@ -17,7 +25,6 @@ struct ItemStopUseEvent;
 struct ItemStopUseOnEvent;
 struct ItemUseEvent;
 struct ItemUsedOnEvent;
-namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils { struct Listener; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -26,8 +33,7 @@ class ScriptItemGlobalEventListener : public ::EventListenerDispatcher<::ItemEve
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener>>
-        mListeners;
+    ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener> mListeners;
     // NOLINTEND
 
 public:
@@ -48,6 +54,35 @@ public:
     virtual ::EventResult onEvent(::ItemStopUseEvent const& itemEvent) /*override*/;
 
     virtual ::EventResult onEvent(::ItemStopUseOnEvent const& itemEvent) /*override*/;
+
+    virtual ~ScriptItemGlobalEventListener() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void registerListener(
+        ::Scripting::WeakLifetimeScope const&                                     scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptV010Events> handle
+    );
+
+    MCNAPI void registerListener(
+        ::Scripting::WeakLifetimeScope const&                                           scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldAfterEvents> handle
+    );
+
+    MCNAPI void
+    unregisterListener(::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldAfterEvents> handle);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -68,8 +103,14 @@ public:
     MCNAPI ::EventResult $onEvent(::ItemStopUseEvent const& itemEvent);
 
     MCNAPI ::EventResult $onEvent(::ItemStopUseOnEvent const& itemEvent);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

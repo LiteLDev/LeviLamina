@@ -9,18 +9,25 @@ class SceneFactory;
 
 namespace SceneCreationUtils {
 
-class ScreenCreator {
+class ScreenCreator : public ::ll::IndirectReturn<ScreenCreator> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SceneFactory&> mSceneFactory;
+    ::SceneFactory& mSceneFactory;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScreenCreator(::SceneFactory&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScreenCreator& operator=(ScreenCreator const&);
-    ScreenCreator(ScreenCreator const&);
     ScreenCreator();
+    // NOLINTEND
 };
 
 } // namespace SceneCreationUtils

@@ -11,10 +11,10 @@ struct ActorCarriedItemChangedEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>       mEntity;
-    ::ll::TypedStorage<8, 128, ::ItemInstance const> mPreviouslyCarriedItem;
-    ::ll::TypedStorage<8, 128, ::ItemInstance const> mCarriedItem;
-    ::ll::TypedStorage<1, 1, ::HandSlot>             mHandSlot;
+    ::WeakEntityRef      mEntity;
+    ::ItemInstance const mPreviouslyCarriedItem;
+    ::ItemInstance const mCarriedItem;
+    ::HandSlot           mHandSlot;
     // NOLINTEND
 
 public:
@@ -26,6 +26,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

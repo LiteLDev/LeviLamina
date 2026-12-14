@@ -4,6 +4,14 @@
 
 namespace ChunkPerformanceTrackingUtil {
 
-struct ScopedTimedSection {};
+struct ScopedTimedSection {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScopedTimedSection() = default;
+
+    explicit ScopedTimedSection(::std::function<void(::std::chrono::nanoseconds const&)> timeCompleteCallback);
+    // NOLINTEND
+};
 
 } // namespace ChunkPerformanceTrackingUtil

@@ -9,15 +9,23 @@ struct ActorBlockSyncMessage {
 public:
     // ActorBlockSyncMessage inner types define
     enum class MessageId : uint {
-        None    = 0,
-        Create  = 1,
-        Destroy = 2,
+        NONE    = 0,
+        CREATE  = 1,
+        DESTROY = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                    mEntityUniqueID;
-    ::ll::TypedStorage<4, 4, ::ActorBlockSyncMessage::MessageId> mMessage;
+    ::ActorUniqueID                    mEntityUniqueID;
+    ::ActorBlockSyncMessage::MessageId mMessage;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorBlockSyncMessage() = default;
+
+    ActorBlockSyncMessage(::ActorUniqueID const&, ::ActorBlockSyncMessage::MessageId const&);
     // NOLINTEND
 };

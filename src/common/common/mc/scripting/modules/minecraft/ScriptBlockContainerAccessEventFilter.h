@@ -22,10 +22,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 168, ::std::optional<::ScriptModuleMinecraft::ScriptBlockFilter>> mBlockFilter;
-    ::ll::
-        TypedStorage<8, 440, ::std::optional<::ScriptModuleMinecraft::EventFilters::ScriptContainerAccessSourceFilter>>
-            mAccessSourceFilter;
+    ::std::optional<::ScriptModuleMinecraft::ScriptBlockFilter>                               mBlockFilter;
+    ::std::optional<::ScriptModuleMinecraft::EventFilters::ScriptContainerAccessSourceFilter> mAccessSourceFilter;
     // NOLINTEND
 
 public:
@@ -33,12 +31,50 @@ public:
     // NOLINTBEGIN
     MCNAPI bool
     shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptBlockContainerAccessEventFilterData const& data) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptBlockContainerAccessEventFilter(
+        ::ScriptModuleMinecraft::EventFilters::ScriptBlockContainerAccessEventFilter const&
+    );
+
+    MCNAPI ScriptBlockContainerAccessEventFilter(
+        ::ScriptModuleMinecraft::EventFilters::ScriptBlockContainerAccessEventFilter&&
+    );
+
+    MCNAPI ~ScriptBlockContainerAccessEventFilter();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptBlockContainerAccessEventFilter& operator=(ScriptBlockContainerAccessEventFilter const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptBlockContainerAccessEventFilter const&);
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptBlockContainerAccessEventFilter&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

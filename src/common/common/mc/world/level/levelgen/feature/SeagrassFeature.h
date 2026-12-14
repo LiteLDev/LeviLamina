@@ -17,28 +17,44 @@ class SeagrassFeature : public ::Feature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int const>      mIterations;
-    ::ll::TypedStorage<4, 4, float const>    mTallSeagrassChance;
-    ::ll::TypedStorage<8, 8, ::Block const&> mSeagrassBlock;
+    int const      mIterations;
+    float const    mTallSeagrassChance;
+    ::Block const& mSeagrassBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SeagrassFeature& operator=(SeagrassFeature const&);
-    SeagrassFeature(SeagrassFeature const&);
-    SeagrassFeature();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const /*override*/;
+
+    virtual ~SeagrassFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SeagrassFeature(int, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SeagrassFeature& operator=(SeagrassFeature const&);
+    SeagrassFeature();
+    SeagrassFeature(SeagrassFeature const&);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

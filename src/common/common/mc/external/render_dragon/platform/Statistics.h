@@ -17,39 +17,64 @@ public:
     ::ll::UntypedStorage<8, 8>  mUnk8fdbec;
     ::ll::UntypedStorage<8, 8>  mUnk662f43;
     ::ll::UntypedStorage<8, 8>  mUnk6d93e9;
-    ::ll::UntypedStorage<4, 4>  mUnk9b2cb9;
-    ::ll::UntypedStorage<4, 4>  mUnk595b07;
-    ::ll::UntypedStorage<4, 4>  mUnk833afb;
-    ::ll::UntypedStorage<2, 2>  mUnk6ceab2;
-    ::ll::UntypedStorage<2, 2>  mUnkeb6d64;
-    ::ll::UntypedStorage<2, 2>  mUnk714fb1;
-    ::ll::UntypedStorage<2, 2>  mUnk8880c6;
-    ::ll::UntypedStorage<2, 2>  mUnke39f29;
-    ::ll::UntypedStorage<2, 2>  mUnk4486b9;
-    ::ll::UntypedStorage<2, 2>  mUnk5cc075;
-    ::ll::UntypedStorage<2, 2>  mUnk7a8027;
-    ::ll::UntypedStorage<2, 2>  mUnkf8ad03;
-    ::ll::UntypedStorage<2, 2>  mUnkef2183;
-    ::ll::UntypedStorage<2, 2>  mUnk9142f0;
+    ::ll::UntypedStorage<4, 4>  mUnk994d90;
+    ::ll::UntypedStorage<4, 4>  mUnk8abede;
+    ::ll::UntypedStorage<4, 4>  mUnk657e5e;
+    ::ll::UntypedStorage<2, 2>  mUnk32d54b;
+    ::ll::UntypedStorage<2, 2>  mUnk8a1ec0;
+    ::ll::UntypedStorage<2, 2>  mUnkf003a7;
+    ::ll::UntypedStorage<2, 2>  mUnkbe87ba;
+    ::ll::UntypedStorage<2, 2>  mUnkdfa145;
+    ::ll::UntypedStorage<2, 2>  mUnk1e8a22;
+    ::ll::UntypedStorage<2, 2>  mUnkee51ad;
+    ::ll::UntypedStorage<2, 2>  mUnk901c14;
+    ::ll::UntypedStorage<2, 2>  mUnk1c0faa;
+    ::ll::UntypedStorage<2, 2>  mUnk2cc2e7;
+    ::ll::UntypedStorage<2, 2>  mUnk4147d8;
     ::ll::UntypedStorage<8, 8>  mUnk4eed41;
     ::ll::UntypedStorage<8, 8>  mUnk15e4da;
-    ::ll::UntypedStorage<4, 4>  mUnk116d14;
-    ::ll::UntypedStorage<4, 4>  mUnkce0086;
+    ::ll::UntypedStorage<4, 4>  mUnke7c7b1;
+    ::ll::UntypedStorage<4, 4>  mUnke3fe04;
     ::ll::UntypedStorage<8, 8>  mUnkdeb1ad;
     ::ll::UntypedStorage<8, 8>  mUnkf2f7ed;
-    ::ll::UntypedStorage<4, 12> mUnkc242b8;
-    ::ll::UntypedStorage<8, 24> mUnkf80d4e;
-    ::ll::UntypedStorage<8, 24> mUnk1abc13;
-    ::ll::UntypedStorage<1, 1>  mUnk4ef8fd;
-    ::ll::UntypedStorage<1, 1>  mUnk9a3963;
-    ::ll::UntypedStorage<8, 24> mUnk61e274;
+    ::ll::UntypedStorage<4, 12> mUnk3c3ef9;
+    ::ll::UntypedStorage<8, 24> mUnk38d7e0;
+    ::ll::UntypedStorage<8, 24> mUnkc90934;
+    ::ll::UntypedStorage<1, 1>  mUnkca2a09;
+    ::ll::UntypedStorage<1, 1>  mUnk114f89;
+    ::ll::UntypedStorage<8, 24> mUnkf92723;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~Statistics();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     Statistics& operator=(Statistics const&);
-    Statistics(Statistics const&);
     Statistics();
+#endif
+
+#if defined(LL_PLAT_A)
+    Statistics& operator=(Statistics const&);
+    Statistics();
+    Statistics(Statistics const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace dragon::platform

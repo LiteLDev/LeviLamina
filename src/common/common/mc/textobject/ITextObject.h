@@ -4,8 +4,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct ResolveData;
 namespace Json { class Value; }
+struct ResolveData;
 // clang-format on
 
 class ITextObject {

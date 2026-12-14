@@ -13,22 +13,24 @@ struct SharedAudioContentMetadata {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk1eb45b;
-    ::ll::UntypedStorage<8, 32> mUnk3e813b;
-    ::ll::UntypedStorage<8, 64> mUnk29cefb;
-    ::ll::UntypedStorage<8, 32> mUnkfd5c79;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc08222;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk7bed88;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk854cbc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk534852;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SharedAudioContentMetadata& operator=(SharedAudioContentMetadata const&);
-    SharedAudioContentMetadata(SharedAudioContentMetadata const&);
-    SharedAudioContentMetadata();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~SharedAudioContentMetadata();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SharedAudioContentMetadata& operator=(SharedAudioContentMetadata const&);
+    SharedAudioContentMetadata();
+    SharedAudioContentMetadata(SharedAudioContentMetadata const&);
     // NOLINTEND
 
 public:
@@ -40,7 +42,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -7,16 +7,24 @@
 class BlockType;
 // clang-format on
 
-class BlockTypePtr {
+class BlockTypePtr : public ::ll::IndirectReturn<BlockTypePtr> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockType const*> mBlockType;
+    ::BlockType const* mBlockType;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::std::string toString() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockTypePtr() = default;
+
+    explicit BlockTypePtr(::BlockType const*);
     // NOLINTEND
 };

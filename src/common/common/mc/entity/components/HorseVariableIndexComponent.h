@@ -9,8 +9,14 @@ struct HorseVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mOpenMouth;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mShakeTail;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mStandAnim;
+    ::MolangVariableIndex mOpenMouth;
+    ::MolangVariableIndex mShakeTail;
+    ::MolangVariableIndex mStandAnim;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    HorseVariableIndexComponent() = default;
     // NOLINTEND
 };

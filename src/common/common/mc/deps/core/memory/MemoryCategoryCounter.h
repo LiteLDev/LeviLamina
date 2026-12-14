@@ -11,13 +11,13 @@ struct MemoryCategoryCounter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Memory::MemoryCategory> mCategory;
-    ::ll::TypedStorage<8, 8, uint64>                   mCurrentBytes;
+    ::Memory::MemoryCategory mCategory;
+    uint64                   mCurrentBytes;
     struct {
-        ::ll::TypedStorage<8, 8, uint64> mTotalAllocationCount;
-        ::ll::TypedStorage<4, 4, uint>   mCurrentAllocationCount;
-        ::ll::TypedStorage<4, 4, uint>   mMaxAllocationCount;
-        ::ll::TypedStorage<8, 8, uint64> mMaxBytes;
+        uint64 mTotalAllocationCount;
+        uint   mCurrentAllocationCount;
+        uint   mMaxAllocationCount;
+        uint64 mMaxBytes;
     } detailed;
     // NOLINTEND
 };

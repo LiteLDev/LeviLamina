@@ -20,19 +20,49 @@ class JigsawSectionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::StructurePoolElement const*>>                 mElements;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                                           mDepth;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                                           mGroundOffsets;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Rotation>>                                    mRotations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>                                    mPositions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::vector<::br::worldgen::JigsawJunction>>> mJunctions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BoundingBox>>                                 mBoundingBoxes;
+    ::std::vector<::StructurePoolElement const*>                 mElements;
+    ::std::vector<int>                                           mDepth;
+    ::std::vector<int>                                           mGroundOffsets;
+    ::std::vector<::Rotation>                                    mRotations;
+    ::std::vector<::BlockPos>                                    mPositions;
+    ::std::vector<::std::vector<::br::worldgen::JigsawJunction>> mJunctions;
+    ::std::vector<::BoundingBox>                                 mBoundingBoxes;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::br::worldgen::JigsawSectionDataKey push(::StructurePoolElement const* element, int depth);
+
+#if defined(LL_PLAT_A)
+    MCNAPI JigsawSectionData(::br::worldgen::JigsawSectionData const&);
+
+    MCNAPI ~JigsawSectionData();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    JigsawSectionData& operator=(JigsawSectionData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::br::worldgen::JigsawSectionData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

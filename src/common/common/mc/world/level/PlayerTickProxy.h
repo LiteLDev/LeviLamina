@@ -31,6 +31,8 @@ public:
     virtual void processDimensionPlayerReplication(::Dimension& dimension) /*override*/;
 
     virtual void postReplicationtick(::ServerPlayer& serverPlayer, ::Tick const& currentTick) /*override*/;
+
+    virtual ~PlayerTickProxy() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -46,7 +48,13 @@ public:
     MCNAPI void $processDimensionPlayerReplication(::Dimension& dimension);
 
     MCNAPI void $postReplicationtick(::ServerPlayer& serverPlayer, ::Tick const& currentTick);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

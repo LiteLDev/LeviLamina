@@ -9,38 +9,47 @@ struct ClimateParameters {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ClimateUtils::Parameter>                   mTemperature;
-    ::ll::TypedStorage<8, 16, ::ClimateUtils::Parameter>                   mHumidity;
-    ::ll::TypedStorage<8, 16, ::ClimateUtils::Parameter>                   mContinentalness;
-    ::ll::TypedStorage<8, 16, ::ClimateUtils::Parameter>                   mErosion;
-    ::ll::TypedStorage<8, 16, ::ClimateUtils::Parameter>                   mDepth;
-    ::ll::TypedStorage<8, 16, ::ClimateUtils::Parameter>                   mWeirdness;
-    ::ll::TypedStorage<8, 8, int64>                                        mOffset;
-    ::ll::TypedStorage<8, 112, ::std::array<::ClimateUtils::Parameter, 7>> mParameterSpace;
+    ::ClimateUtils::Parameter                  mTemperature;
+    ::ClimateUtils::Parameter                  mHumidity;
+    ::ClimateUtils::Parameter                  mContinentalness;
+    ::ClimateUtils::Parameter                  mErosion;
+    ::ClimateUtils::Parameter                  mDepth;
+    ::ClimateUtils::Parameter                  mWeirdness;
+    int64                                      mOffset;
+    ::std::array<::ClimateUtils::Parameter, 7> mParameterSpace;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ClimateParameters();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ClimateParameters(
-        ::ClimateUtils::Parameter temperature,
-        ::ClimateUtils::Parameter humidity,
-        ::ClimateUtils::Parameter continentalness,
-        ::ClimateUtils::Parameter erosion,
-        ::ClimateUtils::Parameter depth,
-        ::ClimateUtils::Parameter weirdness,
-        float                     offset
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ClimateParameters(::ClimateUtils::Parameter temperature, ::ClimateUtils::Parameter humidity, ::ClimateUtils::Parameter continentalness, ::ClimateUtils::Parameter erosion, ::ClimateUtils::Parameter depth, ::ClimateUtils::Parameter weirdness, float offset);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClimateParameters(
+        ::ClimateUtils::Parameter,
+        ::ClimateUtils::Parameter,
+        ::ClimateUtils::Parameter,
+        ::ClimateUtils::Parameter,
+        ::ClimateUtils::Parameter,
+        ::ClimateUtils::Parameter,
+        int64
     );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClimateParameters();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::ClimateUtils::Parameter temperature,
         ::ClimateUtils::Parameter humidity,
         ::ClimateUtils::Parameter continentalness,

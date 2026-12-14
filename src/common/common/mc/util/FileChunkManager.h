@@ -2,12 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/container/MovePriorityQueue.h"
-
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
 struct FileChunk;
+#endif
 struct FileChunkInfo;
 // clang-format on
 
@@ -15,19 +14,79 @@ class FileChunkManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                                                      mTotalSize;
-    ::ll::TypedStorage<4, 4, uint>                                                        mChunkSize;
-    ::ll::TypedStorage<8, 8, uint64>                                                      mTotalNbChunks;
-    ::ll::TypedStorage<8, 8, uint64>                                                      mRequestedChunks;
-    ::ll::TypedStorage<8, 8, uint64>                                                      mReceivedChunks;
-    ::ll::TypedStorage<8, 8, uint64>                                                      mWrittenChunks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::FileChunkInfo>>                             mChunkInfo;
-    ::ll::TypedStorage<8, 24, ::MovePriorityQueue<::FileChunk, ::std::less<::FileChunk>>> mChunkQueue;
+    uint64                         mTotalSize;
+    uint                           mChunkSize;
+    uint64                         mTotalNbChunks;
+    uint64                         mRequestedChunks;
+    uint64                         mReceivedChunks;
+    uint64                         mWrittenChunks;
+    ::std::vector<::FileChunkInfo> mChunkInfo;
+    ::ll::UntypedStorage<8, 24>    mChunkQueue;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FileChunkManager();
+#endif
+
     MCNAPI void _generateChunkInfo();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool canWriteChunk() const;
+
+    MCNAPI ::FileChunk dequeueChunk();
+
+    MCNAPI int getAndIncrementNextChunk();
+
+    MCNAPI ::FileChunkInfo getChunkInfo(int chunkID) const;
+
+    MCNAPI ::std::vector<::FileChunkInfo> const& getChunks() const;
+
+    MCNAPI uint64 getDownloadedBytes() const;
+
+    MCNAPI float getProgress() const;
+
+    MCNAPI int getTotalNumberOfChunks();
+
+    MCNAPI void queueReceivedChunk(::FileChunk&& chunk);
+
+    MCNAPI bool requestedAllChunks() const;
+
+    MCNAPI void reset();
+
+    MCNAPI void reset(uint64 totalSize, uint chunkSize);
+
+    MCNAPI bool writtenAllChunks() const;
+
+    MCNAPI ~FileChunkManager();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FileChunkManager() = default;
+#endif
+
+    FileChunkManager(uint64, uint);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

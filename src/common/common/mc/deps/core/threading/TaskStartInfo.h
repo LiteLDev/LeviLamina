@@ -2,17 +2,46 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace brstd { struct source_location; }
+// clang-format on
+
 struct TaskStartInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::string_view>                     name;
-    ::ll::TypedStorage<8, 16, ::std::string_view>                     sourceFile;
-    ::ll::TypedStorage<4, 4, uint>                                    sourceLine;
-    ::ll::TypedStorage<4, 4, ::std::thread::id>                       affinity;
-    ::ll::TypedStorage<4, 4, uint>                                    priority;
-    ::ll::TypedStorage<4, 4, int>                                     priorityBackDown;
-    ::ll::TypedStorage<1, 1, bool>                                    mLinkCancellation;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> startAtTime;
+    ::std::string_view name;
+    ::std::string_view sourceFile;
+    uint               sourceLine;
+    LL_PLATVAL_CA(::std::thread::id, ::std::__thread_id) affinity;
+    uint                                    priority;
+    int                                     priorityBackDown;
+    bool                                    mLinkCancellation;
+    ::std::chrono::steady_clock::time_point startAtTime;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit TaskStartInfo(char const*);
+
+    explicit TaskStartInfo(::std::string_view);
+
+    explicit TaskStartInfo(::brstd::source_location const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TaskStartInfo();
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::__thread_id const& NoAffinity();
+#endif
     // NOLINTEND
 };

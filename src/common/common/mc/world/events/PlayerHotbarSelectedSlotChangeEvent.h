@@ -10,9 +10,25 @@ struct PlayerHotbarSelectedSlotChangeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mPlayer;
-    ::ll::TypedStorage<4, 4, int>              mPreviousSlotSelected;
-    ::ll::TypedStorage<4, 4, int>              mNewSlotSelected;
-    ::ll::TypedStorage<8, 152, ::ItemStack>    mItem;
+    ::WeakEntityRef mPlayer;
+    int             mPreviousSlotSelected;
+    int             mNewSlotSelected;
+    ::ItemStack     mItem;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PlayerHotbarSelectedSlotChangeEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

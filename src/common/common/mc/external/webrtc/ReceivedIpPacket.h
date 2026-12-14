@@ -17,33 +17,25 @@ namespace webrtc {
 class ReceivedIpPacket {
 public:
     // ReceivedIpPacket inner types define
-    enum class DecryptionInfo : int {
-        KNotDecrypted  = 0,
-        KDtlsDecrypted = 1,
-        KSrtpEncrypted = 2,
+    enum class DecryptionInfo : LL_PLATVAL_CA(int, uint){
+        kNotDecrypted  = 0,
+        kDtlsDecrypted = 1,
+        kSrtpEncrypted = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnka482ec;
-    ::ll::UntypedStorage<8, 16> mUnkb88101;
-    ::ll::UntypedStorage<8, 8>  mUnk7504b1;
-    ::ll::UntypedStorage<4, 4>  mUnk765430;
-    ::ll::UntypedStorage<4, 4>  mUnkdc213c;
+    ::ll::UntypedStorage<8, 16> mUnk4c033f;
+    ::ll::UntypedStorage<8, 16> mUnkf14767;
+    ::ll::UntypedStorage<8, 8>  mUnk44d1a2;
+    ::ll::UntypedStorage<4, 4>  mUnk21d93a;
+    ::ll::UntypedStorage<4, 4>  mUnk5ddf20;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ReceivedIpPacket& operator=(ReceivedIpPacket const&);
-    ReceivedIpPacket(ReceivedIpPacket const&);
-    ReceivedIpPacket();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::webrtc::ReceivedIpPacket CopyAndSet(::webrtc::ReceivedIpPacket::DecryptionInfo decryption_info) const;
-
     MCNAPI ReceivedIpPacket(
         ::webrtc::ArrayView<uchar const>           payload,
         ::webrtc::SocketAddress const&             source_address,
@@ -51,6 +43,15 @@ public:
         ::webrtc::EcnMarking                       ecn,
         ::webrtc::ReceivedIpPacket::DecryptionInfo decryption
     );
+
+    MCNAPI ::webrtc::ReceivedIpPacket CopyAndSet(::webrtc::ReceivedIpPacket::DecryptionInfo decryption_info) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ReceivedIpPacket& operator=(ReceivedIpPacket const&);
+    ReceivedIpPacket();
     // NOLINTEND
 
 public:
@@ -67,7 +68,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::ArrayView<uchar const>           payload,
         ::webrtc::SocketAddress const&             source_address,
         ::std::optional<::webrtc::Timestamp>       arrival_time,

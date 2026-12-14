@@ -11,11 +11,91 @@ struct PlayerActionPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>        mPos;
-    ::ll::TypedStorage<4, 12, ::BlockPos>        mResultPos;
-    ::ll::TypedStorage<4, 4, int>                mFace;
-    ::ll::TypedStorage<4, 4, ::PlayerActionType> mAction;
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>   mRuntimeId;
-    ::ll::TypedStorage<1, 1, bool>               mIsFromServerPlayerMovementSystem;
+    ::BlockPos         mPos;
+    ::BlockPos         mResultPos;
+    int                mFace;
+    ::PlayerActionType mAction;
+    ::ActorRuntimeID   mRuntimeId;
+    bool               mIsFromServerPlayerMovementSystem;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PlayerActionPacketPayload(::PlayerActionType action, ::ActorRuntimeID runtimeId);
+
+    MCNAPI PlayerActionPacketPayload(::PlayerActionType action, ::BlockPos const& pos, ::ActorRuntimeID runtimeId);
+
+    MCNAPI PlayerActionPacketPayload(
+        ::PlayerActionType action,
+        ::BlockPos const&  pos,
+        ::BlockPos const&  resultPos,
+        int                data,
+        ::ActorRuntimeID   runtimeId
+    );
+
+    MCNAPI
+    PlayerActionPacketPayload(::PlayerActionType action, ::BlockPos const& pos, int data, ::ActorRuntimeID runtimeId);
+
+    MCNAPI
+    PlayerActionPacketPayload(::PlayerActionType action, ::BlockPos const& pos, uchar face, ::ActorRuntimeID runtimeId);
+
+    MCNAPI PlayerActionPacketPayload(::PlayerActionType action, int data, ::ActorRuntimeID runtimeId);
+
+    MCNAPI bool getIsFromServerPlayerMovementSystem() const;
+
+    MCNAPI void setFromServerPlayerMovementSystem(bool value);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerActionPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    PlayerActionPacketPayload(::PlayerActionType action, ::ActorRuntimeID runtimeId);
+
+    PlayerActionPacketPayload(::PlayerActionType action, ::BlockPos const& pos, ::ActorRuntimeID runtimeId);
+
+    PlayerActionPacketPayload(
+        ::PlayerActionType action,
+        ::BlockPos const&  pos,
+        ::BlockPos const&  resultPos,
+        int                data,
+        ::ActorRuntimeID   runtimeId
+    );
+
+    PlayerActionPacketPayload(::PlayerActionType action, ::BlockPos const& pos, int data, ::ActorRuntimeID runtimeId);
+
+    PlayerActionPacketPayload(::PlayerActionType action, ::BlockPos const& pos, uchar face, ::ActorRuntimeID runtimeId);
+
+    PlayerActionPacketPayload(::PlayerActionType action, int data, ::ActorRuntimeID runtimeId);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::PlayerActionType action, ::ActorRuntimeID runtimeId);
+
+    MCNAPI void* $constructor(::PlayerActionType action, ::BlockPos const& pos, ::ActorRuntimeID runtimeId);
+
+    MCNAPI void* $constructor(
+        ::PlayerActionType action,
+        ::BlockPos const&  pos,
+        ::BlockPos const&  resultPos,
+        int                data,
+        ::ActorRuntimeID   runtimeId
+    );
+
+    MCNAPI void* $constructor(::PlayerActionType action, ::BlockPos const& pos, int data, ::ActorRuntimeID runtimeId);
+
+    MCNAPI void* $constructor(::PlayerActionType action, ::BlockPos const& pos, uchar face, ::ActorRuntimeID runtimeId);
+
+    MCNAPI void* $constructor(::PlayerActionType action, int data, ::ActorRuntimeID runtimeId);
+#endif
     // NOLINTEND
 };

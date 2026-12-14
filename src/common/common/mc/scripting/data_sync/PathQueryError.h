@@ -8,8 +8,8 @@ struct PathQueryError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>           parsingError;
-    ::ll::TypedStorage<8, 32, ::std::string> message;
+    bool          parsingError;
+    ::std::string message;
     // NOLINTEND
 };
 

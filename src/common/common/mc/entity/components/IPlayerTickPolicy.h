@@ -14,7 +14,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IPlayerTickPolicy() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IPlayerTickPolicy();
+#endif
 
     virtual uint64 getMaxTickCount(uint64, bool) const = 0;
 
@@ -23,5 +29,13 @@ public:
     virtual bool isStrictMovement() const = 0;
 
     virtual bool isStrictDismount() const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

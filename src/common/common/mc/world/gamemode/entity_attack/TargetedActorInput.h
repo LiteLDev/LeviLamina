@@ -16,8 +16,8 @@ struct TargetedActorInput {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor*> mSelectedTarget;
-    ::ll::TypedStorage<4, 12, ::Vec3>  mHitPosition;
+    ::Actor* mSelectedTarget;
+    ::Vec3   mHitPosition;
     // NOLINTEND
 };
 

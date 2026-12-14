@@ -26,27 +26,23 @@ class ActiveDirectoryAuthenticationScreenController : public ::MinecraftScreenCo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                      mAuthenticationPendingPresentationHandled;
-    ::ll::TypedStorage<8, 552, ::std::optional<::ActiveDirectoryPopup>> mPopup;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mAuthMessage;
-    ::ll::TypedStorage<8, 64, ::AuthLoadingMessages>                    mLoadingMessages;
-    ::ll::TypedStorage<4, 4, ::AuthenticationUIState>                   mUIState;
-    ::ll::TypedStorage<4, 4, ::EduPurchaseUXState>                      mPurchaseState;
-    ::ll::TypedStorage<1, 1, bool>                                      mCurrentlyAgree;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mOfferPrice;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActiveDirectoryAuthenticationInterface>> mAuthentication;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ClickSourceContext>>                     mClickSource;
-    ::ll::TypedStorage<8, 8, double>                                                      mPackLoadStart;
+    bool                                                        mAuthenticationPendingPresentationHandled;
+    ::std::optional<::ActiveDirectoryPopup>                     mPopup;
+    ::std::string                                               mAuthMessage;
+    ::AuthLoadingMessages                                       mLoadingMessages;
+    ::AuthenticationUIState                                     mUIState;
+    ::EduPurchaseUXState                                        mPurchaseState;
+    bool                                                        mCurrentlyAgree;
+    ::std::string                                               mOfferPrice;
+    ::std::unique_ptr<::ActiveDirectoryAuthenticationInterface> mAuthentication;
+    ::std::unique_ptr<::ClickSourceContext>                     mClickSource;
+    double                                                      mPackLoadStart;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActiveDirectoryAuthenticationScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ActiveDirectoryAuthenticationScreenController() /*override*/ = default;
+    virtual ~ActiveDirectoryAuthenticationScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -77,14 +73,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActiveDirectoryAuthenticationScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>               model,
         bool                                                    displaySignIn,
         ::std::unique_ptr<::ClickSourceContext>                 clickedSource,
         ::Bedrock::NotNullNonOwnerPtr<::Progress::ProgressTips> progressTips
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -97,5 +105,15 @@ public:
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI ::ui::SceneType $getSceneType() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

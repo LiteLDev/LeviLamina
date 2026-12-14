@@ -8,8 +8,16 @@ struct PaperdollCaptureFrame {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>       rotation;
-    ::ll::TypedStorage<4, 8, ::glm::vec2> translation;
+    float       rotation;
+    ::glm::vec2 translation;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PaperdollCaptureFrame() = default;
+
+    PaperdollCaptureFrame(float, ::glm::vec2);
     // NOLINTEND
 };
 

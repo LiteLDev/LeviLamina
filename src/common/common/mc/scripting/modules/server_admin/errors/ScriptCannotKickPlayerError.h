@@ -14,13 +14,15 @@ namespace ScriptModuleServerAdmin {
 
 class ScriptCannotKickPlayerError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptCannotKickPlayerError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptCannotKickPlayerError(::std::string const& playerType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCannotKickPlayerError();
     // NOLINTEND
 
 public:
@@ -32,7 +34,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& playerType);
+    MCNAPI void* $constructor(::std::string const& playerType);
     // NOLINTEND
 };
 

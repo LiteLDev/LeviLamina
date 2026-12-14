@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/queries/menus/settings/CommonProperties.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -20,21 +19,21 @@ class SettingsStringQuery : public ::OreUI::QueryBase<::OreUI::SettingsStringQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Settings::IRegistry>>         mSettingsRegistry;
-    ::ll::TypedStorage<8, 784, ::OreUI::CommonProperties>                       mCommonProperties;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mValue;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-                                                                                              mPlaceholder;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::std::optional<int>, ::std::optional<int>>> mMaxLength;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mIsValid;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-                                                               mFallbackValue;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mSettingsChangedSubscription;
+    ::std::shared_ptr<::Settings::IRegistry>         mSettingsRegistry;
+    ::OreUI::CommonProperties                        mCommonProperties;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mValue;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mPlaceholder;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mMaxLength;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsValid;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mFallbackValue;
+    ::Bedrock::PubSub::Subscription                  mSettingsChangedSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SettingsStringQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SettingsStringQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -45,9 +44,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SettingsStringQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::std::string const& id);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::std::string const& id);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

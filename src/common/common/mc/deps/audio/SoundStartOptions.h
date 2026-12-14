@@ -4,7 +4,7 @@
 
 namespace Audio {
 
-class SoundStartOptions {
+class SoundStartOptions : public ::ll::IndirectReturn<SoundStartOptions> {
 public:
     // SoundStartOptions inner types declare
     // clang-format off
@@ -14,18 +14,30 @@ public:
     // clang-format on
 
     // SoundStartOptions inner types define
-    class AfterDelay {
+    using Mode = ::std::variant<
+        ::Audio::SoundStartOptions::WhenReady,
+        ::Audio::SoundStartOptions::AfterDelay,
+        ::Audio::SoundStartOptions::OnSignal>;
+
+    class AfterDelay : public ::ll::IndirectReturn<AfterDelay> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkd1c7bc;
+        ::ll::UntypedStorage<4, 4> mUnk2e0d40;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit AfterDelay(float);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         AfterDelay& operator=(AfterDelay const&);
-        AfterDelay(AfterDelay const&);
         AfterDelay();
+        // NOLINTEND
     };
 
     struct OnSignal {};
@@ -35,14 +47,45 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnkc80c9f;
+    ::ll::UntypedStorage<4, 8> mUnkbf56fd;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SoundStartOptions();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SoundStartOptions() = default;
+#endif
+
+    explicit SoundStartOptions(
+        ::std::variant<
+            ::Audio::SoundStartOptions::WhenReady,
+            ::Audio::SoundStartOptions::AfterDelay,
+            ::Audio::SoundStartOptions::OnSignal>
+    );
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     SoundStartOptions& operator=(SoundStartOptions const&);
-    SoundStartOptions(SoundStartOptions const&);
-    SoundStartOptions();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Audio

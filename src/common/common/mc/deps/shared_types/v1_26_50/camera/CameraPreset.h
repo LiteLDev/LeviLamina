@@ -12,8 +12,8 @@ struct CameraPreset : public ::SharedTypes::v1_21_90::CameraPreset {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                     mApplyInheritedStartingRotation;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>> mStartingRot;
+    bool                    mApplyInheritedStartingRotation;
+    ::std::optional<::Vec2> mStartingRot;
     // NOLINTEND
 };
 

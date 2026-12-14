@@ -17,7 +17,7 @@ class LootTableEntry : public ::LootPoolEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LootTable>> mTable;
+    ::std::unique_ptr<::LootTable> mTable;
     // NOLINTEND
 
 public:
@@ -27,6 +27,36 @@ public:
         /*override*/;
 
     virtual ::LootPoolEntry::EntryType getEntryType() const /*override*/;
+
+    virtual ~LootTableEntry() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::LootTable const& getLootTable() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LootTableEntry(::std::unique_ptr<::LootTable>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootTableEntry();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -35,7 +65,13 @@ public:
     MCNAPI bool $_createItem(::std::vector<::ItemStack>& output, ::Random& random, ::LootTableContext& context) const;
 
     MCNAPI ::LootPoolEntry::EntryType $getEntryType() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

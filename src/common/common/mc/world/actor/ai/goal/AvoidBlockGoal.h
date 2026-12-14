@@ -17,35 +17,30 @@ class ActorDefinitionTrigger;
 class ItemDescriptor;
 class Mob;
 class Path;
+struct GoalId;
 // clang-format on
 
 class AvoidBlockGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                                  mTargetPos;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Path>>                mPath;
-    ::ll::TypedStorage<8, 8, ::Mob&>                                   mMob;
-    ::ll::TypedStorage<8, 8, ::Tick>                                   mNextStartTick;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                              mTargetBlockToAvoidPos;
-    ::ll::TypedStorage<4, 4, float>                                    mWalkSpeedModifier;
-    ::ll::TypedStorage<4, 4, float>                                    mSprintSpeedModifier;
-    ::ll::TypedStorage<4, 4, int>                                      mSearchRange;
-    ::ll::TypedStorage<4, 4, int>                                      mSearchHeight;
-    ::ll::TypedStorage<4, 4, int>                                      mInterval;
-    ::ll::TypedStorage<1, 1, ::TargetSelectionMethod>                  mMethod;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>>         mTargetBlockDescriptors;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionTrigger>> mOnEscapedTriggers;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>   mSoundEvent;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                mSoundIntervalRange;
-    ::ll::TypedStorage<8, 8, ::Tick>                                   mNextSoundEventTick;
+    ::Vec3                                  mTargetPos;
+    ::std::unique_ptr<::Path>               mPath;
+    ::Mob&                                  mMob;
+    ::Tick                                  mNextStartTick;
+    ::BlockPos                              mTargetBlockToAvoidPos;
+    float                                   mWalkSpeedModifier;
+    float                                   mSprintSpeedModifier;
+    int                                     mSearchRange;
+    int                                     mSearchHeight;
+    int                                     mInterval;
+    ::TargetSelectionMethod                 mMethod;
+    ::std::vector<::ItemDescriptor>         mTargetBlockDescriptors;
+    ::std::vector<::ActorDefinitionTrigger> mOnEscapedTriggers;
+    ::SharedTypes::Legacy::LevelSoundEvent  mSoundEvent;
+    ::SharedTypes::FloatRange               mSoundIntervalRange;
+    ::Tick                                  mNextSoundEventTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AvoidBlockGoal& operator=(AvoidBlockGoal const&);
-    AvoidBlockGoal(AvoidBlockGoal const&);
-    AvoidBlockGoal();
 
 public:
     // virtual functions
@@ -62,19 +57,49 @@ public:
 
     virtual void stop() /*override*/;
 
-    virtual ~AvoidBlockGoal() /*override*/;
+    virtual ~AvoidBlockGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AvoidBlockGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI bool _findTargetBlock();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit AvoidBlockGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    AvoidBlockGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AvoidBlockGoal& operator=(AvoidBlockGoal const&);
+    AvoidBlockGoal();
+    AvoidBlockGoal(AvoidBlockGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -91,8 +116,6 @@ public:
     MCNAPI void $start();
 
     MCNAPI void $stop();
-
-
     // NOLINTEND
 
 public:

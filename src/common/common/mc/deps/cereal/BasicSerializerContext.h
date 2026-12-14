@@ -20,23 +20,43 @@ public:
     // clang-format on
 
     // BasicSerializerContext inner types define
-    enum class ContextType : int {
-        ArrayElem = 0,
-        Member    = 1,
-        Root      = 2,
+    enum class ContextType : LL_PLATVAL_CA(int, uint){
+        array_elem = 0,
+        member     = 1,
+        root       = 2,
     };
 
     struct TokenHolder {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::variant<uint, ::Bedrock::StaticOptimizedString>> mToken;
+        ::std::variant<uint, ::Bedrock::StaticOptimizedString> mToken;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI explicit operator ::std::string_view() const;
+#if !defined(LL_PLAT_A)
+        MCNAPI operator ::std::string_view() const;
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI operator ::std::string_view() const;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit TokenHolder(::Bedrock::StaticOptimizedString);
+
+        explicit TokenHolder(uint);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        TokenHolder();
         // NOLINTEND
     };
 
@@ -44,10 +64,26 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::cereal::BasicSerializerContext::ContextType>  mType;
-        ::ll::TypedStorage<8, 16, ::cereal::BasicSerializerContext::TokenHolder> mToken;
-        ::ll::TypedStorage<4, 4, uint>                                           mTokenId;
-        ::ll::TypedStorage<4, 4, uint>                                           mPrevIndex;
+        ::cereal::BasicSerializerContext::ContextType mType;
+        ::cereal::BasicSerializerContext::TokenHolder mToken;
+        uint                                          mTokenId;
+        uint                                          mPrevIndex;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~Context();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -55,41 +91,101 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, ::cereal::ResultCode>                           mResultCode;
-        ::ll::TypedStorage<8, 16, ::cereal::BasicSerializerContext::TokenHolder> mMessage;
-        ::ll::TypedStorage<4, 4, uint>                                           mContextIndex;
-        ::ll::TypedStorage<8, 8, ::Bedrock::small_vector<::cereal::BasicSerializerContext::Context, 8> const*> mStack;
-        ::ll::TypedStorage<4, 4, uint> mGeneration;
+        ::cereal::ResultCode                                                         mResultCode;
+        ::cereal::BasicSerializerContext::TokenHolder                                mMessage;
+        uint                                                                         mContextIndex;
+        ::Bedrock::small_vector<::cereal::BasicSerializerContext::Context, 8> const* mStack;
+        uint                                                                         mGeneration;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~LogEntry();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                                                     mCurrentIndex;
-    ::ll::TypedStorage<8, 272, ::Bedrock::small_vector<::cereal::BasicSerializerContext::Context, 8>>  mStack;
-    ::ll::TypedStorage<8, 400, ::Bedrock::small_vector<::cereal::BasicSerializerContext::LogEntry, 8>> mLog;
-    ::ll::TypedStorage<2, 2, ::cereal::ResultCode>                                                     mErrorCodes;
-    ::ll::TypedStorage<1, 1, ::cereal::ContextArea>                                                    mContextArea;
+    uint                         mCurrentIndex;
+    ::ll::UntypedStorage<8, 272> mStack;
+    ::ll::UntypedStorage<8, 400> mLog;
+    ::cereal::ResultCode         mErrorCodes;
+    ::cereal::ContextArea        mContextArea;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BasicSerializerContext(::cereal::ResultCode errorCodes);
+#endif
+
+    MCNAPI ~BasicSerializerContext();
+
     MCNAPI ::std::string _getContextString(uint index) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::cereal::ContextArea contextArea() const;
+
+    MCNAPI void contextArea(::cereal::ContextArea area);
+#endif
 
     MCNAPI ::std::vector<::cereal::BasicSerializerContext::Context>
     contextFor(::cereal::BasicSerializerContext::LogEntry const& entry) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string_view> currentContext() const;
+
+    MCNAPI ::std::string currentContextString() const;
+
+    MCNAPI ::cereal::ResultCode errorCodes() const;
+#endif
+
     MCNAPI ::std::vector<::std::string> errors() const;
 
-    MCNAPI ~BasicSerializerContext();
+#if defined(LL_PLAT_A)
+    MCNAPI ::gsl::span<::cereal::BasicSerializerContext::LogEntry const> logEntries() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit BasicSerializerContext(::cereal::ResultCode errorCodes);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BasicSerializerContext();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::cereal::ResultCode errorCodes);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

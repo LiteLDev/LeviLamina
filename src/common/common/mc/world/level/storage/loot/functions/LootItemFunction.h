@@ -7,13 +7,15 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class HashedString;
+#endif
 class ItemStackBase;
 class LootItemCondition;
 class LootTableContext;
 class Random;
-struct Trade;
 namespace Json { class Value; }
+struct Trade;
 // clang-format on
 
 class LootItemFunction {
@@ -52,31 +54,34 @@ public:
         SetArmorTrim             = 24,
         SetPotion                = 25,
         CarryOverBlockEntityData = 26,
-        Count                    = 27,
+        _count                   = 27,
     };
 
     struct ApplyArguments {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ItemStackBase&>    mItem;
-        ::ll::TypedStorage<8, 8, ::Random&>           mRandom;
-        ::ll::TypedStorage<8, 8, ::LootTableContext&> mContext;
-        ::ll::TypedStorage<8, 8, ::Trade const*>      mTrade;
-        ::ll::TypedStorage<8, 24, ::SemVersion>       mVersion;
+        ::ItemStackBase&    mItem;
+        ::Random&           mRandom;
+        ::LootTableContext& mContext;
+        ::Trade const*      mTrade;
+        ::SemVersion        mVersion;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         ApplyArguments& operator=(ApplyArguments const&);
-        ApplyArguments(ApplyArguments const&);
         ApplyArguments();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::LootItemCondition>>> mPredicates;
+    ::std::vector<::std::unique_ptr<::LootItemCondition>> mPredicates;
     // NOLINTEND
 
 public:
@@ -88,9 +93,15 @@ public:
 
     virtual void applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext& context) = 0;
 
+#if defined(LL_PLAT_A)
+    virtual void apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context);
+#endif
+
     virtual int applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext& context, ::Trade const&);
 
+#if !defined(LL_PLAT_A)
     virtual void apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context);
+#endif
 
     virtual int apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context, ::Trade const& trade);
     // NOLINTEND
@@ -99,6 +110,22 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI int apply(::LootItemFunction::ApplyArguments arguments);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::unique_ptr<::LootItemCondition>> const& getConditions() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LootItemFunction(::std::vector<::std::unique_ptr<::LootItemCondition>>&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootItemFunction();
     // NOLINTEND
 
 public:
@@ -111,6 +138,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::unordered_map<
         ::HashedString,
         ::std::function<::std::unique_ptr<
@@ -122,24 +150,31 @@ public:
         ::std::function<::std::unique_ptr<
             ::LootItemFunction>(::Json::Value&, ::std::vector<::std::unique_ptr<::LootItemCondition>>&)>> const&
     mLootingFunctions();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI int $applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext& context, ::Trade const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void $apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context);
+#endif
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    int $applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext& context, ::Trade const&);
+
+#if !defined(LL_PLAT_A)
     MCAPI void $apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context);
+#endif
 
-    MCAPI int $apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context, ::Trade const& trade);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    int $apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context, ::Trade const& trade);
     // NOLINTEND
 
 public:

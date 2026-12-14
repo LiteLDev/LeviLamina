@@ -2,8 +2,19 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/external/dcsctp/ParameterConfig.h"
+#endif
+
 namespace dcsctp {
 
-struct UnrecognizedChunkTypeCauseConfig {};
+#if !defined(LL_PLAT_A)
+struct UnrecognizedChunkTypeCauseConfig
+#else
+struct UnrecognizedChunkTypeCauseConfig : public ::dcsctp::ParameterConfig
+#endif
+{
+};
 
 } // namespace dcsctp

@@ -10,6 +10,7 @@ namespace DedicatedServerInitialization { struct DedicatedServerInitResult; }
 // clang-format on
 
 namespace DedicatedServerInitialization {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::DedicatedServerInitialization::DedicatedServerInitResult initDedicatedServer(

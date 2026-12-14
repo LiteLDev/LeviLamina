@@ -8,7 +8,7 @@ struct MushroomBlockArchetype {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mFeatureToBonemealInto;
+    ::std::optional<::std::string> mFeatureToBonemealInto;
     // NOLINTEND
 };
 

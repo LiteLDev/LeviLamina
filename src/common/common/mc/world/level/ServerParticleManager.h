@@ -16,14 +16,52 @@ class ServerParticleManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const>                                  mIsClientSide;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PacketSender>> mPacketSender;
+    bool const                                 mIsClientSide;
+    ::Bedrock::NonOwnerPointer<::PacketSender> mPacketSender;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ServerParticleManager(bool isClientSide);
+
+    MCNAPI void setPacketSender(::PacketSender& packetSender);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void
     spawnParticleEffect(::std::string const& effectName, ::Vec3 const& spawnLocation, ::DimensionType dimensionType);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void spawnParticleEffect(
+        ::std::string const&  effectName,
+        ::Vec3 const&         spawnLocation,
+        ::DimensionType const dimensionType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ServerParticleManager(bool isClientSide);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerParticleManager();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool isClientSide);
+#endif
     // NOLINTEND
 };

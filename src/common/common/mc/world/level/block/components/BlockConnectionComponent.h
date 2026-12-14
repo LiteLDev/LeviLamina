@@ -27,8 +27,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::gsl::not_null<::Block const*>> mBlock;
-        ::ll::TypedStorage<4, 4, int>                             mUpdateFlags;
+        ::gsl::not_null<::Block const*> mBlock;
+        int                             mUpdateFlags;
         // NOLINTEND
     };
 
@@ -36,16 +36,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, ::NeighborBlockDirections>                                  mDirections;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockTrait::IConnectionUpdateCallback>> mUpdateCallback;
-        ::ll::TypedStorage<4, 4, int>                                                        mUpdateFlags;
+        ::NeighborBlockDirections                                  mDirections;
+        ::std::unique_ptr<::BlockTrait::IConnectionUpdateCallback> mUpdateCallback;
+        int                                                        mUpdateFlags;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockConnectionComponent::ConnectionData>> mConnectionData;
+    ::std::vector<::BlockConnectionComponent::ConnectionData> mConnectionData;
     // NOLINTEND
 
 public:
@@ -58,7 +58,12 @@ public:
         int                                                        updateFlags
     );
 
-    MCAPI ::Block const& handleConnectionUpdate(
+#if defined(LL_PLAT_A)
+    MCNAPI ::Block const&
+    getPlacementBlock(::BlockSource const& region, ::Block const& block, ::BlockPos const& pos) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const& handleConnectionUpdate(
         ::BlockSource&                   region,
         ::Block const&                   block,
         ::BlockPos const&                pos,

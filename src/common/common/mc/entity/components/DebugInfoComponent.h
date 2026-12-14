@@ -3,15 +3,31 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/common/SubClientId.h"
+#endif
 #include "mc/deps/core/string/HashedString.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/nether_net/NetworkID.h"
+#include "mc/deps/nether_net/p2p/NetworkID.h"
+#include "mc/deps/nether_net/realms/NetworkID.h"
+#include "mc/deps/raknet/RakNetGUID.h"
+#endif
 #include "mc/legacy/ActorUniqueID.h"
-#include "mc/world/events/ActorEventListener.h"
+#if !defined(LL_PLAT_A)
+#include "mc/network/NetworkIdentifier.h"
+#include "mc/platform/UUID.h"
+#endif
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
 
 // auto generated forward declare list
 // clang-format off
+class ActorEventListener;
 struct ActorDefinitionTriggeredEvent;
+#if !defined(LL_PLAT_A)
+struct sockaddr_storage;
+#endif
 // clang-format on
 
 class DebugInfoComponent : public ::EventListenerDispatcher<::ActorEventListener> {
@@ -26,26 +42,29 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 48>  mUnk31d0b2;
-        ::ll::UntypedStorage<8, 176> mUnk26c4f6;
-        ::ll::UntypedStorage<1, 1>   mUnk7f0325;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnka3523b;
+        ::ll::UntypedStorage<8, 176>                   mUnkfa074f;
+        ::ll::UntypedStorage<1, 1>                     mUnk75af2f;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Listener& operator=(Listener const&);
-        Listener(Listener const&);
         Listener();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::DebugInfoComponent::Listener>> mListeners;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, uint64>>  mPacketHashes;
-    ::ll::TypedStorage<8, 40, ::std::deque<::std::string>>                   mSentEvents;
-    ::ll::TypedStorage<1, 1, bool>                                           mEventListenerRegistered;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                                mMobUniqueId;
+    ::std::vector<::DebugInfoComponent::Listener> mListeners;
+    ::std::unordered_map<::HashedString, uint64>  mPacketHashes;
+    ::std::deque<::std::string>                   mSentEvents;
+    bool                                          mEventListenerRegistered;
+    ::ActorUniqueID                               mMobUniqueId;
     // NOLINTEND
 
 public:

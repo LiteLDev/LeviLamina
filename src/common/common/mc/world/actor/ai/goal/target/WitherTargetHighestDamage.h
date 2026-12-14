@@ -3,7 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/world/actor/ActorFilterGroup.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
+#include "mc/world/actor/ai/goal/MobDescriptor.h"
+#endif
 #include "mc/world/actor/ai/goal/target/TargetGoal.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/filters/FilterGroup.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -12,22 +20,18 @@ class Mob;
 class Player;
 class WitherBoss;
 struct GoalId;
+#if !defined(LL_PLAT_A)
 struct MobDescriptor;
+#endif
 // clang-format on
 
 class WitherTargetHighestDamage : public ::TargetGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::WitherBoss&> mWitherBoss;
-    ::ll::TypedStorage<8, 8, ::Mob*>        mTarget;
+    ::WitherBoss& mWitherBoss;
+    ::Mob*        mTarget;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WitherTargetHighestDamage& operator=(WitherTargetHighestDamage const&);
-    WitherTargetHighestDamage(WitherTargetHighestDamage const&);
-    WitherTargetHighestDamage();
 
 public:
     // virtual functions
@@ -47,6 +51,8 @@ public:
         bool                    mustSee,
         ::MobDescriptor const** outDescriptorMatch
     ) /*override*/;
+
+    virtual ~WitherTargetHighestDamage() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -58,9 +64,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit WitherTargetHighestDamage(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WitherTargetHighestDamage& operator=(WitherTargetHighestDamage const&);
+    WitherTargetHighestDamage();
+    WitherTargetHighestDamage(WitherTargetHighestDamage const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
@@ -81,8 +101,6 @@ public:
         bool                    mustSee,
         ::MobDescriptor const** outDescriptorMatch
     );
-
-
     // NOLINTEND
 
 public:

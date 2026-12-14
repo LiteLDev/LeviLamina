@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/BasicSerializerContext.h"
 #include "mc/deps/cereal/ResultCode.h"
-#include "mc/deps/puv/LoggerIterator.h"
 
 namespace Puv {
 
@@ -20,51 +19,83 @@ public:
 
     // Logger inner types define
     enum class UpgradeResultCode : uchar {
-        // bitfield representation
-        UnsupportedVersion = 1 << 0,
-        SrcError           = 1 << 1,
-        DstError           = 1 << 2,
-        InternalError      = 1 << 3,
-        CopyError          = 1 << 4,
-        EnttEnumAsBitmask  = 255,
-        All                = 255,
+        unsupported_version   = 1 << 0,
+        src_error             = 1 << 1,
+        dst_error             = 1 << 2,
+        internal_error        = 1 << 3,
+        copy_error            = 1 << 4,
+        all                   = 255,
+        _entt_enum_as_bitmask = 255,
     };
 
     enum class ValidationResultCode : uchar {
-        Warning           = 1,
-        Error             = 2,
-        All               = 255,
-        EnttEnumAsBitmask = 255,
+        warning               = 1,
+        error                 = 2,
+        all                   = 255,
+        _entt_enum_as_bitmask = 255,
     };
+
+    using Context = ::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>;
+
+    using ContextType = ::cereal::BasicSerializerContext::ContextType;
+
+    using ParseResultCode = ::cereal::ResultCode;
 
     struct ParseLogEntry {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, ::cereal::ResultCode> mResultCode;
-        ::ll::TypedStorage<
-            8,
-            24,
-            ::std::vector<::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>>>
-                                                 mContext;
-        ::ll::TypedStorage<8, 32, ::std::string> mMessage;
+        ::cereal::ResultCode                                                                     mResultCode;
+        ::std::vector<::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>> mContext;
+        ::std::string                                                                            mMessage;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ParseLogEntry& operator=(ParseLogEntry const&);
-        ParseLogEntry();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ParseLogEntry(::Puv::Logger::ParseLogEntry const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI ~ParseLogEntry();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ParseLogEntry() = default;
+
+        ParseLogEntry(
+            ::cereal::ResultCode,
+            ::std::vector<::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>>,
+            ::std::string
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ParseLogEntry& operator=(ParseLogEntry const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::Puv::Logger::ParseLogEntry const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::Puv::Logger::ParseLogEntry const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -72,35 +103,46 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::Puv::Logger::UpgradeResultCode> mResultCode;
-        ::ll::TypedStorage<
-            8,
-            24,
-            ::std::vector<::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>>>
-            mContextSrc;
-        ::ll::TypedStorage<
-            8,
-            24,
-            ::std::vector<::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>>>
-                                                 mContextDst;
-        ::ll::TypedStorage<8, 32, ::std::string> mMessage;
+        ::Puv::Logger::UpgradeResultCode                                                         mResultCode;
+        ::std::vector<::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>> mContextSrc;
+        ::std::vector<::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>> mContextDst;
+        ::std::string                                                                            mMessage;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        UpgradeLogEntry& operator=(UpgradeLogEntry const&);
-        UpgradeLogEntry();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI UpgradeLogEntry(::Puv::Logger::UpgradeLogEntry const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI ~UpgradeLogEntry();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        UpgradeLogEntry& operator=(UpgradeLogEntry const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::Puv::Logger::UpgradeLogEntry const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::Puv::Logger::UpgradeLogEntry const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -108,68 +150,59 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::Puv::Logger::ValidationResultCode> mResultCode;
-        ::ll::TypedStorage<8, 32, ::std::string>                      mMessage;
+        ::Puv::Logger::ValidationResultCode mResultCode;
+        ::std::string                       mMessage;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~ValidationLogEntry();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
-
-    using Context = ::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>;
-
-    using ContextType = ::cereal::BasicSerializerContext::ContextType;
-
-    using ParseLogIterable = ::entt::iterable_adaptor<
-        ::Puv::LoggerIterator<
-            ::std::_Vector_const_iterator<::std::_Vector_val<::std::_Simple_types<::Puv::Logger::ParseLogEntry>>>>,
-        ::Puv::LoggerIterator<
-            ::std::_Vector_const_iterator<::std::_Vector_val<::std::_Simple_types<::Puv::Logger::ParseLogEntry>>>>>;
-
-    using ParseResultCode = ::cereal::ResultCode;
-
-    using UpgradeLogIterable = ::entt::iterable_adaptor<
-        ::Puv::LoggerIterator<
-            ::std::_Vector_const_iterator<::std::_Vector_val<::std::_Simple_types<::Puv::Logger::UpgradeLogEntry>>>>,
-        ::Puv::LoggerIterator<
-            ::std::_Vector_const_iterator<::std::_Vector_val<::std::_Simple_types<::Puv::Logger::UpgradeLogEntry>>>>>;
-
-    using ValidationLogIterable = ::entt::iterable_adaptor<
-        ::Puv::LoggerIterator<
-            ::std::_Vector_const_iterator<::std::_Vector_val<::std::_Simple_types<::Puv::Logger::ValidationLogEntry>>>>,
-        ::Puv::LoggerIterator<::std::_Vector_const_iterator<
-            ::std::_Vector_val<::std::_Simple_types<::Puv::Logger::ValidationLogEntry>>>>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Puv::Logger::ParseLogEntry>>      mParseLog;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Puv::Logger::UpgradeLogEntry>>    mUpgradeLog;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Puv::Logger::ValidationLogEntry>> mValidationLog;
-    ::ll::TypedStorage<2, 2, ::cereal::ResultCode>                              mParseErrorCodes;
-    ::ll::TypedStorage<1, 1, ::Puv::Logger::UpgradeResultCode>                  mUpgradeErrorCodes;
-    ::ll::TypedStorage<1, 1, ::Puv::Logger::ValidationResultCode>               mValidationErrorCodes;
-    ::ll::TypedStorage<1, 1, bool>                                              mHasErrors;
+    ::std::vector<::Puv::Logger::ParseLogEntry>      mParseLog;
+    ::std::vector<::Puv::Logger::UpgradeLogEntry>    mUpgradeLog;
+    ::std::vector<::Puv::Logger::ValidationLogEntry> mValidationLog;
+    ::cereal::ResultCode                             mParseErrorCodes;
+    ::Puv::Logger::UpgradeResultCode                 mUpgradeErrorCodes;
+    ::Puv::Logger::ValidationResultCode              mValidationErrorCodes;
+    bool                                             mHasErrors;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Logger& operator=(Logger const&);
-    Logger();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI Logger(::Puv::Logger const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit Logger(::cereal::ResultCode parseErrorCodes);
+#endif
+
+    MCNAPI ~Logger();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasErrors() const;
+#endif
+
+    MCNAPI ::Puv::Logger&
+    log(::Puv::Logger::UpgradeResultCode                                                         res,
+        ::std::vector<::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>> src,
+        ::std::vector<::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>> dst,
+        ::std::string                                                                            msg);
 
     MCNAPI ::Puv::Logger& log(::Puv::Logger::ValidationResultCode res, ::std::string msg);
 
@@ -178,15 +211,41 @@ public:
         ::std::vector<::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>> path,
         ::std::string                                                                            msg);
 
-    MCNAPI ::Puv::Logger&
-    log(::Puv::Logger::UpgradeResultCode                                                         res,
-        ::std::vector<::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>> src,
-        ::std::vector<::std::pair<::cereal::BasicSerializerContext::ContextType, ::std::string>> dst,
-        ::std::string                                                                            msg);
-
+#if !defined(LL_PLAT_A)
     MCNAPI void merge(::Puv::Logger log);
+#endif
 
-    MCNAPI ~Logger();
+#if defined(LL_PLAT_A)
+    MCNAPI ::Puv::Logger& operator=(::Puv::Logger&&);
+
+    MCNAPI ::cereal::ResultCode parseErrorCodes() const;
+
+    MCNAPI ::Puv::Logger::UpgradeResultCode upgradeErrorCodes() const;
+
+    MCNAPI ::Puv::Logger::ValidationResultCode validationErrorCodes() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Logger(::Puv::Logger&&) = default;
+
+#if !defined(LL_PLAT_A)
+    explicit Logger(::cereal::ResultCode parseErrorCodes);
+#endif
+
+    ::Puv::Logger& operator=(::Puv::Logger const&) = default;
+
+#if !defined(LL_PLAT_A)
+    ::Puv::Logger& operator=(::Puv::Logger&&) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Logger();
     // NOLINTEND
 
 public:
@@ -200,13 +259,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Puv::Logger const&);
+    MCNAPI void* $constructor(::Puv::Logger const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::cereal::ResultCode parseErrorCodes);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

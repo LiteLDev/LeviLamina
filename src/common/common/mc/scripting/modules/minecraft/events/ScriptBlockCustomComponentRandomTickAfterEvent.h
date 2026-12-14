@@ -8,7 +8,13 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { class ScriptBlockCustomComponentInterface; }
+#endif
 namespace ScriptModuleMinecraft { struct ScriptBlockCustomComponentAfterEventIntermediateStorage; }
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { template <typename T0, typename T1> class ScriptCustomComponentToExecute; }
+#endif
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
@@ -23,10 +29,6 @@ public:
     using IntermediateStorage = ::ScriptModuleMinecraft::ScriptBlockCustomComponentAfterEventIntermediateStorage;
 
 public:
-    // prevent constructor by default
-    ScriptBlockCustomComponentRandomTickAfterEvent();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptBlockCustomComponentRandomTickAfterEvent(
@@ -36,15 +38,30 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockCustomComponentRandomTickAfterEvent();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::vector<::ScriptModuleMinecraft::ScriptCustomComponentToExecute<
+        ::ScriptModuleMinecraft::ScriptBlockCustomComponentInterface const&,
+        void>>
+    tryGetComponentsToExecute(
+        ::ScriptModuleMinecraft::ScriptBlockCustomComponentAfterEventIntermediateStorage const& eventData
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ScriptModuleMinecraft::ScriptBlockCustomComponentAfterEventIntermediateStorage const& eventData,
         ::Scripting::WeakLifetimeScope const&                                                   scope
     );

@@ -3,23 +3,36 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/EnumSet.h"
+#if defined(LL_PLAT_A)
 #include "mc/entity/components/ClientInputLockType.h"
+#endif
 #include "mc/entity/enums/ClientInputLockCategory.h"
 
 struct ClientInputLockComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::Bedrock::EnumSet<::ClientInputLockCategory, 13>> mActiveCategories;
-    ::ll::TypedStorage<2, 2, ::Bedrock::EnumSet<::ClientInputLockType, 11>>     mClientInputLocks;
+    ::ll::UntypedStorage<2, 2> mActiveCategories;
+    ::ll::UntypedStorage<2, 2> mClientInputLocks;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void _applyActiveCategoryLocks();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void deserialize(uint data);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasLockCategory(::ClientInputLockCategory category) const;
+
+    MCNAPI bool hasLockType(::ClientInputLockType lock) const;
+
+    MCNAPI uint serialize() const;
 #endif
 
     MCNAPI void setLockCategory(::ClientInputLockCategory category, bool state);

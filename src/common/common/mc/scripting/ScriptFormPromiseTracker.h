@@ -5,31 +5,23 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/script_engine/scripting/Promise.h"
 #include "mc/network/NetworkIdentifier.h"
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
-#include "mc/world/events/LevelEventListener.h"
-#include "mc/world/events/PlayerEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
 class LevelEventCoordinator;
+class LevelEventListener;
 class Player;
+class PlayerEventListener;
 class ServerPlayerEventCoordinator;
+namespace Json { class Value; }
 struct DataDrivenScreenPromise;
 struct PlayerDataDrivenScreenClosedEvent;
 struct PlayerFormCloseEvent;
 struct PlayerFormResponseEvent;
 struct ServerScriptManagerEvents;
-namespace Json { class Value; }
-namespace ScriptModuleMinecraftServerUI { class ScriptActionFormResponse; }
-namespace ScriptModuleMinecraftServerUI { class ScriptFormRejectError; }
-namespace ScriptModuleMinecraftServerUI { class ScriptMessageFormResponse; }
-namespace ScriptModuleMinecraftServerUI { class ScriptMessageFormResponseV2; }
-namespace ScriptModuleMinecraftServerUI { class ScriptModalFormResponse; }
-namespace ScriptModuleMinecraftServerUI { class ScriptModalFormResponseV2; }
 // clang-format on
 
 class ScriptFormPromiseTracker : public ::Bedrock::EnableNonOwnerReferences,
@@ -46,28 +38,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            88,
-            ::std::variant<
-                ::Scripting::Promise<
-                    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptMessageFormResponse>,
-                    ::ScriptModuleMinecraftServerUI::ScriptFormRejectError>,
-                ::Scripting::Promise<
-                    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptMessageFormResponseV2>,
-                    ::ScriptModuleMinecraftServerUI::ScriptFormRejectError>,
-                ::Scripting::Promise<
-                    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptModalFormResponse>,
-                    ::ScriptModuleMinecraftServerUI::ScriptFormRejectError>,
-                ::Scripting::Promise<
-                    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptModalFormResponseV2>,
-                    ::ScriptModuleMinecraftServerUI::ScriptFormRejectError>,
-                ::Scripting::Promise<
-                    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptActionFormResponse>,
-                    ::ScriptModuleMinecraftServerUI::ScriptFormRejectError>,
-                ::std::shared_ptr<::DataDrivenScreenPromise>>>
-                                                        mPromise;
-        ::ll::TypedStorage<8, 176, ::NetworkIdentifier> mClientNetworkIdentifier;
+        ::ll::UntypedStorage<8, 88> mPromise;
+        ::NetworkIdentifier         mClientNetworkIdentifier;
         // NOLINTEND
 
     public:
@@ -79,30 +51,24 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mReloadSub;
-    ::ll::TypedStorage<8, 8, ::LevelEventCoordinator&>         mLevelEventCoordinator;
-    ::ll::TypedStorage<8, 8, ::ServerPlayerEventCoordinator&>  mPlayerEventCoordinator;
-    ::ll::TypedStorage<4, 4, uint>                             mLastRequestId;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::ScriptFormPromiseTracker::FromRequest>> mFormRequests;
+    ::Bedrock::PubSub::Subscription                                     mReloadSub;
+    ::LevelEventCoordinator&                                            mLevelEventCoordinator;
+    ::ServerPlayerEventCoordinator&                                     mPlayerEventCoordinator;
+    uint                                                                mLastRequestId;
+    ::std::unordered_map<uint, ::ScriptFormPromiseTracker::FromRequest> mFormRequests;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptFormPromiseTracker& operator=(ScriptFormPromiseTracker const&);
-    ScriptFormPromiseTracker(ScriptFormPromiseTracker const&);
-    ScriptFormPromiseTracker();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptFormPromiseTracker() /*override*/ = default;
+    virtual ~ScriptFormPromiseTracker() /*override*/;
 
     virtual ::EventResult onEvent(::PlayerFormResponseEvent const& formResponseEvent) /*override*/;
 
@@ -122,6 +88,14 @@ public:
         ::ServerPlayerEventCoordinator& playerEventCooordinator
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void handleFormClose(::PlayerFormCloseEvent const& formResponse);
+
+    MCNAPI void handleFormResponse(uint formId, ::Json::Value const& formResponse);
+
+    MCNAPI void handlePlayerQuit(::NetworkIdentifier const& playerId);
+#endif
+
     MCNAPI void rejectAll();
 
     MCAPI void showDataDrivenScreenToPlayer(
@@ -133,19 +107,43 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptFormPromiseTracker& operator=(ScriptFormPromiseTracker const&);
+    ScriptFormPromiseTracker();
+    ScriptFormPromiseTracker(ScriptFormPromiseTracker const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::NetworkIdentifier _getPlayerNetworkId(::Player const& player);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static void _sendToClient(::Player const& player, ::Json::Value formJson, uint formId);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void _sendToClient(::Player const& player, ::Json::Value formJson, uint const formId);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ServerScriptManagerEvents&    events,
         ::LevelEventCoordinator&        levelEventCoordinator,
         ::ServerPlayerEventCoordinator& playerEventCooordinator
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -158,7 +156,13 @@ public:
     MCNAPI ::EventResult $onEvent(::PlayerDataDrivenScreenClosedEvent const& formResponseEvent);
 
     MCNAPI ::EventResult $onLevelRemovedPlayer(::Player& player);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -9,6 +9,14 @@ struct SetPlayerInventoryOptionsPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 20, ::InventoryOptions> mInventoryOptions;
+    ::InventoryOptions mInventoryOptions;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetPlayerInventoryOptionsPacketPayload() = default;
+
+    explicit SetPlayerInventoryOptionsPacketPayload(::InventoryOptions const&);
     // NOLINTEND
 };

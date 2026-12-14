@@ -3,11 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
+#include "mc/world/level/BlockPos.h"
 
 // auto generated forward declare list
 // clang-format off
-class BlockPos;
 class BlockSource;
 class Mob;
 class Village;
@@ -18,13 +20,9 @@ class MoveToVillageGoal : public ::BaseMoveToGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mVillageSearchRangeBlocks;
-    ::ll::TypedStorage<1, 1, bool> mReachedVillage;
+    int  mVillageSearchRangeBlocks;
+    bool mReachedVillage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MoveToVillageGoal();
 
 public:
     // virtual functions
@@ -44,6 +42,8 @@ public:
     virtual void _moveToBlock() /*override*/;
 
     virtual ::BlockPos _selectRandomPosInVillage();
+
+    virtual ~MoveToVillageGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -63,9 +63,25 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MoveToVillageGoal(::Mob&);
+
+    MoveToVillageGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+
+    MoveToVillageGoal(::Mob&, float, float, float, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MoveToVillageGoal();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Mob&          mob,
         ::std::string   name,
         ::GoalId const& goalId,
@@ -94,8 +110,6 @@ public:
     MCNAPI void $_moveToBlock();
 
     MCNAPI ::BlockPos $_selectRandomPosInVillage();
-
-
     // NOLINTEND
 
 public:

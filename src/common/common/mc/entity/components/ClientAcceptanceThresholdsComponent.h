@@ -9,10 +9,10 @@ struct ClientAcceptanceThresholdsComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::ClientAcceptanceConfig> mStrictThreshold;
-    ::ll::TypedStorage<4, 24, ::ClientAcceptanceConfig> mPermissiveThreshold;
-    ::ll::TypedStorage<4, 4, float>                     mCurrentCooldown;
-    ::ll::TypedStorage<1, 1, uchar>                     mCurrentServerInitiatedMotionCooldown;
-    ::ll::TypedStorage<1, 1, uchar>                     mMaxServerInitiatedMotionCooldown;
+    ::ClientAcceptanceConfig mStrictThreshold;
+    ::ClientAcceptanceConfig mPermissiveThreshold;
+    float                    mCurrentCooldown;
+    uchar                    mCurrentServerInitiatedMotionCooldown;
+    uchar                    mMaxServerInitiatedMotionCooldown;
     // NOLINTEND
 };

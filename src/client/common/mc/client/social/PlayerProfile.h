@@ -12,8 +12,8 @@ struct PlayerProfile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::Social::PlayerProfileState> state;
-    ::ll::TypedStorage<8, 648, ::Social::PlayerProfileData> data;
+    ::Social::PlayerProfileState state;
+    ::Social::PlayerProfileData  data;
     // NOLINTEND
 };
 

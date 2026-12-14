@@ -9,6 +9,31 @@ class PlayerMovementSettingsComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::PlayerMovementSettings> mSettings;
+    ::PlayerMovementSettings mSettings;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerMovementSettingsComponent() = default;
+
+    PlayerMovementSettingsComponent(::PlayerMovementSettingsComponent&&) = default;
+
+    explicit PlayerMovementSettingsComponent(::PlayerMovementSettings);
+
+    ::PlayerMovementSettingsComponent& operator=(::PlayerMovementSettingsComponent&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PlayerMovementSettingsComponent& operator=(PlayerMovementSettingsComponent const&);
+    PlayerMovementSettingsComponent(PlayerMovementSettingsComponent const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    PlayerMovementSettingsComponent& operator=(PlayerMovementSettingsComponent const&);
+#endif
     // NOLINTEND
 };

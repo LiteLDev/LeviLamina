@@ -6,32 +6,39 @@ struct CommandOriginIdentity {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mXuid;
-    ::ll::TypedStorage<8, 32, ::std::string> mPlatformOnlineId;
+    ::std::string mXuid;
+    ::std::string mPlatformOnlineId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommandOriginIdentity& operator=(CommandOriginIdentity const&);
-    CommandOriginIdentity();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI CommandOriginIdentity(::CommandOriginIdentity const&);
+#endif
 
     MCNAPI ~CommandOriginIdentity();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CommandOriginIdentity& operator=(CommandOriginIdentity const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::CommandOriginIdentity const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::CommandOriginIdentity const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

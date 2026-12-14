@@ -9,7 +9,15 @@ struct BrightnessPair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Brightness> sky;
-    ::ll::TypedStorage<1, 1, ::Brightness> block;
+    ::Brightness sky;
+    ::Brightness block;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BrightnessPair() = default;
+
+    BrightnessPair(::Brightness, ::Brightness);
     // NOLINTEND
 };

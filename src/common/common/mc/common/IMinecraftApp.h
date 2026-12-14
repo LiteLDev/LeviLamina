@@ -8,12 +8,16 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class EduSystems;
+#endif
 class FileArchiver;
 class IGameModuleShared;
 class Minecraft;
-namespace Automation { class AutomationClient; }
+#if !defined(LL_PLAT_S)
 class OptionRegistry;
+#endif
+namespace Automation { class AutomationClient; }
 // clang-format on
 
 class IMinecraftApp {
@@ -22,7 +26,7 @@ public:
     // NOLINTBEGIN
     virtual ~IMinecraftApp() = default;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     virtual ::Bedrock::NonOwnerPointer<::EduSystems> getEduSystems() = 0;
 
     virtual ::Bedrock::NonOwnerPointer<::EduSystems const> getEduSystems() const = 0;
@@ -30,8 +34,8 @@ public:
     virtual ::std::shared_ptr<::OptionRegistry> getPrimaryUserOptions() = 0;
 
     virtual ::std::shared_ptr<::OptionRegistry const> getPrimaryUserOptions() const = 0;
-
 #endif
+
     virtual ::Bedrock::NotNullNonOwnerPtr<::Minecraft> getPrimaryMinecraft() = 0;
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::Automation::AutomationClient> getAutomationClient() const = 0;

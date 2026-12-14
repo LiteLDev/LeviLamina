@@ -11,6 +11,9 @@
 // clang-format off
 class BlockPos;
 class BlockType;
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 class IBlockSource;
 namespace Util { class XXHash; }
 namespace br::worldgen { struct StructureBlockInfo; }
@@ -23,7 +26,7 @@ class BlockIgnore : public ::br::worldgen::StructureProcessor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockType const*>> mToIgnore;
+    ::std::vector<::BlockType const*> mToIgnore;
     // NOLINTEND
 
 public:
@@ -42,7 +45,7 @@ public:
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
 
-    virtual ~BlockIgnore() /*override*/;
+    virtual ~BlockIgnore() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -50,8 +53,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void bootstrap();
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::br::worldgen::processors::BlockIgnore from(::std::vector<::HashedString> const& toIgnore);
+#endif
+
     MCNAPI static ::br::worldgen::processors::BlockIgnore
-    from(::std::vector<::SharedTypes::Reference<0>> const& toIgnore);
+    from(::std::vector<::SharedTypes::Reference<(::SharedTypes::AssetType)0>> const& toIgnore);
     // NOLINTEND
 
 public:
@@ -63,7 +70,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -81,8 +88,6 @@ public:
     MCNAPI ::br::worldgen::StructureProcessorType $type() const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

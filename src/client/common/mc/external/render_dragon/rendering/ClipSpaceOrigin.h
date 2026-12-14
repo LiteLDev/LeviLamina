@@ -4,6 +4,9 @@
 
 namespace dragon::rendering {
 
-enum class ClipSpaceOrigin : uchar {};
+enum class ClipSpaceOrigin : uchar {
+    TopLeft    = 0,
+    BottomLeft = 1,
+};
 
 }

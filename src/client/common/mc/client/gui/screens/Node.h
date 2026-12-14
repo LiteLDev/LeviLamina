@@ -13,37 +13,50 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::ui::ViewRequest(uint, ::std::string const&, int)>> mOnEnter;
-    ::ll::TypedStorage<8, 64, ::std::function<::ui::ViewRequest(uint, ::std::string const&, int)>> mOnExit;
+    ::std::function<::ui::ViewRequest(uint, ::std::string const&, int)> mOnEnter;
+    ::std::function<::ui::ViewRequest(uint, ::std::string const&, int)> mOnExit;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Node();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI Node(
         ::std::function<::ui::ViewRequest(uint, ::std::string const&, int)> onEnter,
         ::std::function<::ui::ViewRequest(uint, ::std::string const&, int)> onExit
     );
+#endif
 
     MCNAPI ~Node();
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    Node() = default;
+
+#if defined(LL_PLAT_A)
+    Node(
         ::std::function<::ui::ViewRequest(uint, ::std::string const&, int)> onEnter,
         ::std::function<::ui::ViewRequest(uint, ::std::string const&, int)> onExit
     );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::function<::ui::ViewRequest(uint, ::std::string const&, int)> onEnter,
+        ::std::function<::ui::ViewRequest(uint, ::std::string const&, int)> onExit
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

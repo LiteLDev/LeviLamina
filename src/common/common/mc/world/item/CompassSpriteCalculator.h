@@ -19,17 +19,32 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockPos (*)(::BlockSource const*, ::Actor*)> mTargetToPointTo;
-    ::ll::TypedStorage<8, 8, bool (*)(::BlockSource const*, ::Actor*)>       mIsPointingAtTarget;
-    ::ll::TypedStorage<4, 4, int>                                            mFrame;
-    ::ll::TypedStorage<4, 4, float>                                          mRot;
-    ::ll::TypedStorage<4, 4, float>                                          mRotA;
-    ::ll::TypedStorage<4, 4, int>                                            mLastUpdatedAt;
+    ::BlockPos (*mTargetToPointTo)(::BlockSource const*, ::Actor*);
+    bool (*mIsPointingAtTarget)(::BlockSource const*, ::Actor*);
+    int   mFrame;
+    float mRot;
+    float mRotA;
+    int   mLastUpdatedAt;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CompassSpriteCalculator(
+        ::BlockPos (*targetToPointTo)(::BlockSource const*, ::Actor*),
+        bool (*isPointingAtTarget)(::BlockSource const*, ::Actor*),
+        float rot,
+        float rotA
+    );
+
+    MCNAPI int getFrame() const;
+
+    MCNAPI ::CompassSpriteCalculator& operator=(::CompassSpriteCalculator const& other);
+
+    MCNAPI int update(::Actor& actor, bool instant);
+#endif
+
     MCNAPI int updateFromPosition(
         ::BlockSource const* region,
         ::Actor*             actor,
@@ -40,8 +55,9 @@ public:
         bool                 instant
     );
 
-#ifdef LL_PLAT_C
-    MCAPI int updateFromPosition(
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    int updateFromPosition(
         ::BlockSource const*,
         ::BlockPos const& lookTowards,
         float             x,
@@ -55,6 +71,27 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CompassSpriteCalculator(
+        ::BlockPos (*targetToPointTo)(::BlockSource const*, ::Actor*),
+        bool (*isPointingAtTarget)(::BlockSource const*, ::Actor*),
+        float rot,
+        float rotA
+    );
+
+    ::CompassSpriteCalculator& operator=(::CompassSpriteCalculator const& other) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CompassSpriteCalculator();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool isInLastDeathDimension(::BlockSource const* region, ::Actor* actor);
@@ -64,5 +101,18 @@ public:
     MCNAPI static ::BlockPos pointTowardsLastDeathLocation(::BlockSource const* region, ::Actor* actor);
 
     MCNAPI static ::BlockPos pointTowardsSpawnPoint(::BlockSource const* region, ::Actor*);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::BlockPos (*targetToPointTo)(::BlockSource const*, ::Actor*),
+        bool (*isPointingAtTarget)(::BlockSource const*, ::Actor*),
+        float rot,
+        float rotA
+    );
+#endif
     // NOLINTEND
 };

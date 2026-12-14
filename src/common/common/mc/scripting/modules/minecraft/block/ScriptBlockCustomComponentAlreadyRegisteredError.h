@@ -7,12 +7,25 @@
 
 // auto generated forward declare list
 // clang-format off
+class HashedString;
 namespace Scripting { struct ErrorBinding; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
 
 struct ScriptBlockCustomComponentAlreadyRegisteredError : public ::Scripting::BaseError {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptBlockCustomComponentAlreadyRegisteredError(::HashedString const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockCustomComponentAlreadyRegisteredError();
+    // NOLINTEND
+
 public:
     // static functions
     // NOLINTBEGIN

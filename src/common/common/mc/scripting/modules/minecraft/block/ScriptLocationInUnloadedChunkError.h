@@ -15,13 +15,15 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptLocationInUnloadedChunkError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptLocationInUnloadedChunkError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptLocationInUnloadedChunkError(::Vec3 const& pos);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptLocationInUnloadedChunkError();
     // NOLINTEND
 
 public:
@@ -33,7 +35,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Vec3 const& pos);
+    MCNAPI void* $constructor(::Vec3 const& pos);
     // NOLINTEND
 };
 

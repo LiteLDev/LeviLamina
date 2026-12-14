@@ -9,10 +9,13 @@
 
 // auto generated forward declare list
 // clang-format off
+class ActorDefinitionGroup;
 class Block;
 class BlockSource;
 class CompoundTag;
 class DataLoadHelper;
+class EntityContext;
+struct ActorDefinitionIdentifier;
 struct VariantParameterList;
 // clang-format on
 
@@ -36,6 +39,50 @@ public:
     virtual void applyNaturalSlowdown(::BlockSource& region) /*override*/;
 
     virtual void _lazyInitDisplayBlock() /*override*/;
+
+    virtual ~MinecartCommandBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MinecartCommandBlock(
+        ::ActorDefinitionGroup*            definitions,
+        ::ActorDefinitionIdentifier const& definitionName,
+        ::EntityContext&                   entityContext
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MinecartCommandBlock(
+        ::ActorDefinitionGroup*            definitions,
+        ::ActorDefinitionIdentifier const& definitionName,
+        ::EntityContext&                   entityContext
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecartCommandBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ActorDefinitionGroup*            definitions,
+        ::ActorDefinitionIdentifier const& definitionName,
+        ::EntityContext&                   entityContext
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -56,8 +103,6 @@ public:
     MCNAPI void $applyNaturalSlowdown(::BlockSource& region);
 
     MCNAPI void $_lazyInitDisplayBlock();
-
-
     // NOLINTEND
 
 public:

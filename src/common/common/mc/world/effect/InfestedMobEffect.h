@@ -17,13 +17,22 @@ public:
     // NOLINTBEGIN
     virtual void onActorHurt(::Actor& target, int amplifier, ::ActorDamageSource const& source, float damage) const
         /*override*/;
+
+    virtual ~InfestedMobEffect() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $onActorHurt(::Actor& target, int amplifier, ::ActorDamageSource const& source, float damage) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $onActorHurt(::Actor& target, int amplifier, ::ActorDamageSource const& source, float damage) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

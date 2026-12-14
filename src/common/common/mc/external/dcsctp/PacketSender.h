@@ -18,15 +18,9 @@ class PacketSender {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkcfadc4;
-    ::ll::UntypedStorage<8, 64> mUnkcb88f1;
+    ::ll::UntypedStorage<8, 8>                                        mUnk653356;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkd03b50;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PacketSender& operator=(PacketSender const&);
-    PacketSender(PacketSender const&);
-    PacketSender();
 
 public:
     // member functions
@@ -36,15 +30,32 @@ public:
         ::std::function<void(::webrtc::ArrayView<uchar const>, ::dcsctp::SendPacketStatus)> on_sent_packet
     );
 
-    MCNAPI bool Send(::dcsctp::SctpPacket::Builder& builder, bool write_checksum);
-
+#if !defined(LL_PLAT_A)
     MCNAPI ~PacketSender();
+#endif
+
+    MCNAPI bool Send(::dcsctp::SctpPacket::Builder& builder, bool write_checksum);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PacketSender& operator=(PacketSender const&);
+    PacketSender();
+    PacketSender(PacketSender const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    PacketSender& operator=(PacketSender const&);
+    PacketSender();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::dcsctp::DcSctpSocketCallbacks&                                                    callbacks,
         ::std::function<void(::webrtc::ArrayView<uchar const>, ::dcsctp::SendPacketStatus)> on_sent_packet
     );
@@ -53,7 +64,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

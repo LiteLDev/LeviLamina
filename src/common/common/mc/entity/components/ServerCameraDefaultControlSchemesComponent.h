@@ -9,6 +9,6 @@ struct ServerCameraDefaultControlSchemesComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string_view, ::ControlScheme::Scheme>> mDefaultSchemes;
+    ::std::unordered_map<::std::string_view, ::ControlScheme::Scheme> mDefaultSchemes;
     // NOLINTEND
 };

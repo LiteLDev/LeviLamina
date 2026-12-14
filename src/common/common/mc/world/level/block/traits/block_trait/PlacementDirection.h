@@ -36,10 +36,18 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mCardinalDirection;
-        ::ll::TypedStorage<1, 1, bool> mFacingDirection;
-        ::ll::TypedStorage<1, 1, bool> mCornerAndCardinalDirection;
-        ::ll::TypedStorage<1, 1, bool> mSixteenWayRotation;
+        bool mCardinalDirection;
+        bool mFacingDirection;
+        bool mCornerAndCardinalDirection;
+        bool mSixteenWayRotation;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        EnabledStates() = default;
+
+        EnabledStates(bool, bool, bool, bool);
         // NOLINTEND
     };
 
@@ -47,7 +55,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float const> mRotationOffset;
+        float const mRotationOffset;
         // NOLINTEND
 
     public:
@@ -62,6 +70,20 @@ public:
         ) const /*override*/;
 
         virtual ::BlockTrait::PlacementCallbackOrder getCallbackOrder() const /*override*/;
+
+        virtual ~UpdateCardinalGetPlacementBlockCallback() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit UpdateCardinalGetPlacementBlockCallback(float);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        UpdateCardinalGetPlacementBlockCallback();
         // NOLINTEND
 
     public:
@@ -76,8 +98,14 @@ public:
         ) const;
 
         MCNAPI ::BlockTrait::PlacementCallbackOrder $getCallbackOrder() const;
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -85,7 +113,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float const> mRotationOffset;
+        float const mRotationOffset;
         // NOLINTEND
 
     public:
@@ -100,6 +128,20 @@ public:
         ) const /*override*/;
 
         virtual ::BlockTrait::PlacementCallbackOrder getCallbackOrder() const /*override*/;
+
+        virtual ~UpdateFacingGetPlacementBlockCallback() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit UpdateFacingGetPlacementBlockCallback(float);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        UpdateFacingGetPlacementBlockCallback();
         // NOLINTEND
 
     public:
@@ -114,8 +156,14 @@ public:
         ) const;
 
         MCNAPI ::BlockTrait::PlacementCallbackOrder $getCallbackOrder() const;
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -123,7 +171,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float const> mRotationOffset;
+        float const mRotationOffset;
         // NOLINTEND
 
     public:
@@ -138,6 +186,20 @@ public:
         ) const /*override*/;
 
         virtual ::BlockTrait::PlacementCallbackOrder getCallbackOrder() const /*override*/;
+
+        virtual ~UpdateRotationGetPlacementBlockCallback() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit UpdateRotationGetPlacementBlockCallback(float);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        UpdateRotationGetPlacementBlockCallback();
         // NOLINTEND
 
     public:
@@ -152,17 +214,23 @@ public:
         ) const;
 
         MCNAPI ::BlockTrait::PlacementCallbackOrder $getCallbackOrder() const;
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 4, ::BlockTrait::PlacementDirection::EnabledStates>        mStates;
-    ::ll::TypedStorage<4, 4, float>                                                  mRotationOffset;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>> mBlocksToCornerWith;
+    ::BlockTrait::PlacementDirection::EnabledStates       mStates;
+    float                                                 mRotationOffset;
+    ::std::vector<::SharedTypes::Legacy::BlockDescriptor> mBlocksToCornerWith;
     // NOLINTEND
 
 public:
@@ -176,13 +244,27 @@ public:
 
     virtual ::std::string const& _getName() const /*override*/;
 
-    virtual ~PlacementDirection() /*override*/;
+    virtual ~PlacementDirection() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlacementDirection(bool, bool, bool, bool, float const);
+
+    PlacementDirection(::BlockTrait::PlacementDirection::EnabledStates const&, float const);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlacementDirection();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -195,8 +277,6 @@ public:
     MCNAPI ::std::unique_ptr<::CompoundTag> $_buildNetworkTag(::cereal::ReflectionCtx const& ctx) const;
 
     MCNAPI ::std::string const& $_getName() const;
-
-
     // NOLINTEND
 
 public:

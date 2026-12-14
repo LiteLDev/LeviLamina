@@ -9,10 +9,10 @@
 // clang-format off
 class Actor;
 class BlockPos;
+class CameraCallbacks;
 class ItemStack;
 class Player;
 class Vec3;
-class CameraCallbacks;
 // clang-format on
 
 class ICameraItemComponent {

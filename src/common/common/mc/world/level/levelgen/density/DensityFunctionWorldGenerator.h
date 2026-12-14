@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/InstancedThreadLocal.h"
 #include "mc/util/Random.h"
 #include "mc/util/random/XoroshiroRandom.h"
 #include "mc/world/level/DividedPos2d.h"
@@ -24,7 +23,10 @@ class BlockVolumeTarget;
 class BoundingBox;
 class ChunkPos;
 class ChunkViewSource;
+class DensityFunctionRegistry;
+class Dimension;
 class LevelChunk;
+struct DensityFunctionPtr;
 // clang-format on
 
 class DensityFunctionWorldGenerator : public ::WorldGenerator {
@@ -39,29 +41,23 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 2560, ::Random>                    random;
-        ::ll::TypedStorage<8, 24, ::std::vector<::Block const*>> blockResults;
-        ::ll::TypedStorage<1, 1, bool>                           blockResultsInUse;
+        ::Random                      random;
+        ::std::vector<::Block const*> blockResults;
+        bool                          blockResultsInUse;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::Bedrock::Threading::InstancedThreadLocal<
-            ::DensityFunctionWorldGenerator::ThreadData,
-            ::std::allocator<::DensityFunctionWorldGenerator::ThreadData>>>
-                                                               generatorHelpersPool;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BiomeSource>> mBiomeSource;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex>              mCalculatorMutex;
-    ::ll::TypedStorage<8, 32, ::DensityCalculators>            mDensityCalculators;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Block const*>>  mFillBlock;
-    ::ll::TypedStorage<8, 40, ::PerlinSimplexNoise>            mMaterialAdjNoise;
-    ::ll::TypedStorage<8, 40, ::XoroshiroRandom>               mSurfaceRandom;
-    ::ll::TypedStorage<8, 40, ::PerlinSimplexNoise>            mSurfaceNoise;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(168, 112)> generatorHelpersPool;
+    ::std::unique_ptr<::BiomeSource>                                    mBiomeSource;
+    LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mCalculatorMutex;
+    ::DensityCalculators            mDensityCalculators;
+    ::gsl::not_null<::Block const*> mFillBlock;
+    ::PerlinSimplexNoise            mMaterialAdjNoise;
+    ::XoroshiroRandom               mSurfaceRandom;
+    ::PerlinSimplexNoise            mSurfaceNoise;
     // NOLINTEND
 
 public:
@@ -93,5 +89,23 @@ public:
 
     virtual void decorateWorldGenPostProcess(::Biome const&, ::LevelChunk&, ::BlockSource&, ::Random&) const
         /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DensityFunctionWorldGenerator(
+        ::Dimension&,
+        ::std::unique_ptr<::BiomeSource>,
+        ::DensityFunctionRegistry const&,
+        ::DensityFunctionPtr const&,
+        ::gsl::not_null<::Block const*>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DensityFunctionWorldGenerator();
     // NOLINTEND
 };

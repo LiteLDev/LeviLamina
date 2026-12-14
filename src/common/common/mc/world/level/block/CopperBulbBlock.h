@@ -4,9 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/common/Brightness.h"
+#include "mc/util/NewType.h"
 #include "mc/world/Direction.h"
 #include "mc/world/level/block/BlockType.h"
+#include "mc/world/level/block/CopperBehavior.h"
 #include "mc/world/level/block/CopperBlock.h"
+#include "mc/world/level/block/CopperType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,13 +18,14 @@ class BlockPos;
 class BlockSource;
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRedstoneUpdateEvent; }
+struct CopperBlockSet;
 // clang-format on
 
 class CopperBulbBlock : public ::CopperBlock<::BlockType> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Brightness> mLitBrightness;
+    ::Brightness mLitBrightness;
     // NOLINTEND
 
 public:
@@ -37,14 +41,44 @@ public:
         /*override*/;
 
     virtual ::Brightness getLightEmission(::Block const& block) const /*override*/;
+
+    virtual ~CopperBulbBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI
+    CopperBulbBlock(::std::string const& nameId, int id, ::CopperBlockSet const& copperSet, ::Brightness litBrightness);
+#endif
+
     MCNAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CopperBulbBlock(::std::string const& nameId, int id, ::CopperBlockSet const& copperSet, ::Brightness litBrightness);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CopperBulbBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::std::string const& nameId, int id, ::CopperBlockSet const& copperSet, ::Brightness litBrightness);
+#endif
     // NOLINTEND
 
 public:
@@ -59,8 +93,6 @@ public:
     $shouldConnectToRedstone(::BlockSource& region, ::BlockPos const& pos, ::Direction::Type direction) const;
 
     MCNAPI ::Brightness $getLightEmission(::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

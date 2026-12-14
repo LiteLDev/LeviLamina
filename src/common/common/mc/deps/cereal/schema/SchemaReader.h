@@ -5,8 +5,15 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/ResultCode.h"
 #include "mc/deps/cereal/schema/SchemaRWType.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#endif
 #include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
-#include "mc/platform/Result.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+// clang-format on
 
 namespace cereal {
 
@@ -18,11 +25,43 @@ public:
     // clang-format on
 
     // SchemaReader inner types define
-    struct ScopedPop {
+    struct ScopedPop : public ::ll::IndirectReturn<ScopedPop> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::cereal::SchemaReader*> mAdaptor;
+        ::cereal::SchemaReader* mAdaptor;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ScopedPop();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit ScopedPop(::cereal::SchemaReader&);
+
+#if !defined(LL_PLAT_A)
+        ~ScopedPop() = default;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ScopedPop();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -63,8 +102,14 @@ public:
 
     virtual ::Bedrock::Result<::std::string> asString(uint64 maxInputLength) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ::Bedrock::Result<void>
     asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::Bedrock::Result<void> asRawBytes(::std::function<::gsl::span<uchar>(uint64)>, uint64) = 0;
+#endif
 
     virtual ::std::optional<bool> additionalDataAsBool() = 0;
 
@@ -86,13 +131,25 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::cereal::SchemaReader::ScopedPop scopedPop();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SchemaReader() = default;
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::cereal::ResultCode> $inputError() const;
 
     MCNAPI ::std::optional<uint64> $remainingInputBytes() const;
-
-
     // NOLINTEND
 };
 

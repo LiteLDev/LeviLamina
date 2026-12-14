@@ -35,32 +35,29 @@ struct CompositionLayout {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::variant<
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::ContainerFixedGridLayout>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::ContainerTextField>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::ExtensionPoint>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormButton>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormCloseButton>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormDivider>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormDropdown>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormImage>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormScrollView>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormSlider>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormSpacing>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormSwitch>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormText>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormTextField>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::PanelCloseButton>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::PanelDecoration>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::PanelSpacing>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::ContextList>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::ScrollableGridLayout>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::PanelText>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::Visibility>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormHorizontalStack>>>>
+    ::std::vector<::std::variant<
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::ContainerFixedGridLayout>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::ContainerTextField>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::ExtensionPoint>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormButton>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormCloseButton>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormDivider>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormDropdown>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormImage>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormScrollView>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormSlider>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormSpacing>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormSwitch>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormText>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormTextField>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::PanelCloseButton>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::PanelDecoration>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::PanelSpacing>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::ContextList>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::ScrollableGridLayout>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::PanelText>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::Visibility>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormHorizontalStack>>>
         mMarkup;
     // NOLINTEND
 
@@ -73,7 +70,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

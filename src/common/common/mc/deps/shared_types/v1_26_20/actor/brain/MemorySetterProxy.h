@@ -8,8 +8,24 @@ struct MemorySetterProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                   mMemoryName;
-    ::ll::TypedStorage<8, 40, ::std::variant<bool, int, float, ::std::string>> mValue;
+    ::std::string                                   mMemoryName;
+    ::std::variant<bool, int, float, ::std::string> mValue;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~MemorySetterProxy();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

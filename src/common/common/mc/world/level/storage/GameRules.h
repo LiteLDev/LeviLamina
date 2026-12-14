@@ -5,73 +5,75 @@
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/level/storage/GameRule.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 class BaseGameVersion;
 class CompoundTag;
-class GameRule;
+#endif
 class GameRulesChangedPacket;
 class GameRulesChangedPacketData;
-struct GameRuleId;
-namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { class Subscription; }
+#endif
 namespace cereal { struct NullType; }
+struct GameRuleId;
 // clang-format on
 
 class GameRules : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // GameRules inner types define
     enum class GameRulesIndex : int {
-        InvalidGameRule           = -1,
-        CommandBlockOutput        = 0,
-        DoDaylightCycle           = 1,
-        DoEntityDrops             = 2,
-        DoFireTick                = 3,
-        RecipesUnlock             = 4,
-        DoLimitedCrafting         = 5,
-        DoMobLoot                 = 6,
-        DoMobSpawning             = 7,
-        DoTileDrops               = 8,
-        DoWeatherCycle            = 9,
-        DrowningDamage            = 10,
-        FallDamage                = 11,
-        FireDamage                = 12,
-        KeepInventory             = 13,
-        MobGriefing               = 14,
-        Pvp                       = 15,
-        ShowCoordinates           = 16,
-        PlayerWaypoints           = 17,
-        LocatorBarDeprecated      = 18,
-        ShowDaysPlayed            = 19,
-        DoNaturalRegeneration     = 20,
-        DoTntExplode              = 21,
-        SendCommandFeedback       = 22,
-        MaxCommandChainLength     = 23,
-        DoInsomnia                = 24,
-        CommandBlocksEnabled      = 25,
-        RandomTickSpeed           = 26,
-        DoImmediateRespawn        = 27,
-        ShowDeathMessages         = 28,
-        FunctionCommandLimit      = 29,
-        PlayerSpawnRadius         = 30,
-        ShowTags                  = 31,
-        FreezeDamage              = 32,
-        RespawnBlocksExplode      = 33,
-        ShowBorderEffect          = 34,
-        ShowRecipeMessages        = 35,
-        PlayerSleepingPercentage  = 36,
-        ProjectilesCanBreakBlocks = 37,
-        TntExplosionDropDecay     = 38,
-        VanillaGameRuleCount      = 39,
-        GlobalMute                = 39,
-        AllowDestructiveObjects   = 40,
-        AllowMobs                 = 41,
-        CodeBuilder               = 42,
-        EduCloudSave              = 43,
-        EduGameRuleCount          = 44,
-        GameRuleCount             = 44,
+        INVALID_GAME_RULE            = -1,
+        COMMAND_BLOCK_OUTPUT         = 0,
+        DO_DAYLIGHT_CYCLE            = 1,
+        DO_ENTITY_DROPS              = 2,
+        DO_FIRE_TICK                 = 3,
+        RECIPES_UNLOCK               = 4,
+        DO_LIMITED_CRAFTING          = 5,
+        DO_MOB_LOOT                  = 6,
+        DO_MOB_SPAWNING              = 7,
+        DO_TILE_DROPS                = 8,
+        DO_WEATHER_CYCLE             = 9,
+        DROWNING_DAMAGE              = 10,
+        FALL_DAMAGE                  = 11,
+        FIRE_DAMAGE                  = 12,
+        KEEP_INVENTORY               = 13,
+        MOB_GRIEFING                 = 14,
+        PVP                          = 15,
+        SHOW_COORDINATES             = 16,
+        PLAYER_WAYPOINTS             = 17,
+        LOCATOR_BAR_DEPRECATED       = 18,
+        SHOW_DAYS_PLAYED             = 19,
+        DO_NATURAL_REGENERATION      = 20,
+        DO_TNT_EXPLODE               = 21,
+        SEND_COMMAND_FEEDBACK        = 22,
+        MAX_COMMAND_CHAIN_LENGTH     = 23,
+        DO_INSOMNIA                  = 24,
+        COMMAND_BLOCKS_ENABLED       = 25,
+        RANDOM_TICK_SPEED            = 26,
+        DO_IMMEDIATE_RESPAWN         = 27,
+        SHOW_DEATH_MESSAGES          = 28,
+        FUNCTION_COMMAND_LIMIT       = 29,
+        PLAYER_SPAWN_RADIUS          = 30,
+        SHOW_TAGS                    = 31,
+        FREEZE_DAMAGE                = 32,
+        RESPAWN_BLOCKS_EXPLODE       = 33,
+        SHOW_BORDER_EFFECT           = 34,
+        SHOW_RECIPE_MESSAGES         = 35,
+        PLAYER_SLEEPING_PERCENTAGE   = 36,
+        PROJECTILES_CAN_BREAK_BLOCKS = 37,
+        TNT_EXPLOSION_DROP_DECAY     = 38,
+        VANILLA_GAME_RULE_COUNT      = 39,
+        GLOBAL_MUTE                  = 39,
+        ALLOW_DESTRUCTIVE_OBJECTS    = 40,
+        ALLOW_MOBS                   = 41,
+        CODE_BUILDER                 = 42,
+        EDU_CLOUD_SAVE               = 43,
+        EDU_GAME_RULE_COUNT          = 44,
+        GAME_RULE_COUNT              = 44,
     };
 
     using GameRuleMap = ::std::vector<::GameRule>;
@@ -81,14 +83,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::GameRule>>              mGameRules;
-    ::ll::TypedStorage<8, 16, ::std::map<::HashedString, ::GameRule>> mWorldPolicies;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::
-            Publisher<void(::GameRules const&, ::GameRuleId const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mGameRuleChangePublisher;
+    ::std::vector<::GameRule>                       mGameRules;
+    ::std::map<::HashedString, ::GameRule>          mWorldPolicies;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mGameRuleChangePublisher;
     // NOLINTEND
 
 public:
@@ -102,13 +99,17 @@ public:
     // NOLINTBEGIN
     MCNAPI GameRules();
 
-    MCNAPI GameRules(::GameRules&& rhs);
-
     MCNAPI GameRules(::GameRules const& rhs);
 
-    MCAPI void _registerRules();
+    MCNAPI GameRules(::GameRules&& rhs);
 
-    MCNAPI ::std::unique_ptr<::GameRulesChangedPacket> _setGameRule(
+#if defined(LL_PLAT_A)
+    MCNAPI ::GameRule& _registerRule(::std::string const& name, ::GameRuleId rule);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _registerRules();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::GameRulesChangedPacket> _setGameRule(
         ::GameRule*                                          gameRule,
         ::std::variant<::cereal::NullType, bool, int, float> value,
         ::GameRule::Type                                     type,
@@ -118,27 +119,77 @@ public:
         ::GameRule::ValidationError*                         errorOutput
     );
 
-    MCAPI ::std::unique_ptr<::GameRulesChangedPacket> createAllGameRulesPacket() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::GameRulesChangedPacket> createAllGameRulesPacket() const;
 
     MCNAPI void deserializeRules(::GameRulesChangedPacketData const& ruleData);
 
-    MCAPI bool getBool(::GameRuleId ruleType, bool defaultValue) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool getBool(::GameRuleId ruleType, bool defaultValue) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI float getFloat(::GameRuleId ruleType) const;
+
+    MCNAPI int getInt(::GameRuleId ruleType) const;
+
+    MCNAPI ::GameRule const* getRule(::GameRuleId rule) const;
+
+    MCNAPI ::std::vector<::GameRule> const& getRules() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void getTagData(::CompoundTag const& tag, ::BaseGameVersion const& version);
 #endif
 
-    MCNAPI ::GameRules& operator=(::GameRules&& rhs);
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasRule(::GameRuleId ruleType) const;
+
+    MCNAPI ::GameRuleId nameToGameRuleIndex(::std::string const& name) const;
+#endif
 
     MCNAPI ::GameRules& operator=(::GameRules const& rhs);
 
-#ifdef LL_PLAT_C
+    MCNAPI ::GameRules& operator=(::GameRules&& rhs);
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool operator==(::GameRules const& rhs) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::PubSub::Subscription
+    registerOnGameRuleChangeCallback(::std::function<void(::GameRules const&, ::GameRuleId const&)> callback);
 #endif
 
     MCNAPI void setMarketplaceOverrides();
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::GameRulesChangedPacket> setRule(
+        ::GameRuleId                 rule,
+        bool                         value,
+        bool                         returnPacket,
+        bool*                        pValueValidated,
+        bool*                        pValueChanged,
+        ::GameRule::ValidationError* errorOutput
+    );
+
+    MCNAPI ::std::unique_ptr<::GameRulesChangedPacket> setRule(
+        ::GameRuleId                 rule,
+        float                        value,
+        bool                         returnPacket,
+        bool*                        pValueValidated,
+        bool*                        pValueChanged,
+        ::GameRule::ValidationError* errorOutput
+    );
+
+    MCNAPI ::std::unique_ptr<::GameRulesChangedPacket> setRule(
+        ::GameRuleId                 rule,
+        int                          value,
+        bool                         returnPacket,
+        bool*                        pValueValidated,
+        bool*                        pValueChanged,
+        ::GameRule::ValidationError* errorOutput
+    );
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void setTagData(::CompoundTag& tag) const;
 #endif
     // NOLINTEND
@@ -152,17 +203,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::GameRules&& rhs);
+    MCNAPI void* $constructor(::GameRules const& rhs);
 
-    MCNAPI void* $ctor(::GameRules const& rhs);
+    MCNAPI void* $constructor(::GameRules&& rhs);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

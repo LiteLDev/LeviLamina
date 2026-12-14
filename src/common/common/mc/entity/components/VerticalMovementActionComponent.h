@@ -6,6 +6,6 @@ struct VerticalMovementActionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mVerticalVelocity;
+    float mVerticalVelocity;
     // NOLINTEND
 };

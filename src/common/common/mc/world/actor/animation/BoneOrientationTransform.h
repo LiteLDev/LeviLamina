@@ -9,6 +9,30 @@ class BoneOrientationTransform {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 36, ::Vec3[3]> mData;
+    ::Vec3 mData[3];
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BoneOrientationTransform();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BoneOrientationTransform() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

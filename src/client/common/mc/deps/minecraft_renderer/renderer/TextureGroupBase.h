@@ -22,6 +22,12 @@ public:
     virtual ::mce::TexturePtr
     getTexture(::ResourceLocation const&, bool, ::std::optional<uint>, ::cg::TextureSetLayerType const) = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TextureGroupBase() = default;
+    // NOLINTEND
 };
 
 } // namespace mce

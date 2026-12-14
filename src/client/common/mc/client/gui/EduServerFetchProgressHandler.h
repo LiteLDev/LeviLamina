@@ -5,6 +5,10 @@
 // auto generated inclusion list
 #include "mc/client/gui/EmptyProgressHandler.h"
 #include "mc/client/gui/ProgressAnimation.h"
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/ProgressHandler.h"
+#include "mc/client/gui/ProgressHandlerType.h"
+#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/world/actor/player/LoadingState.h"
 
@@ -18,16 +22,12 @@ class EduServerFetchProgressHandler : public ::EmptyProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::EduServersScreenController>> mEduServersScreenController;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                   mEduServerFetchStartTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::milliseconds const>                         mMinimumDisplayInterval;
-    ::ll::TypedStorage<8, 8, ::std::chrono::milliseconds const>                         mTimeOutTime;
-    ::ll::TypedStorage<4, 4, ::LoadingState>                                            mLoadingState;
+    ::Bedrock::NonOwnerPointer<::EduServersScreenController> mEduServersScreenController;
+    ::std::chrono::steady_clock::time_point                  mEduServerFetchStartTime;
+    ::std::chrono::milliseconds const                        mMinimumDisplayInterval;
+    ::std::chrono::milliseconds const                        mTimeOutTime;
+    ::LoadingState                                           mLoadingState;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduServerFetchProgressHandler();
 
 public:
     // virtual functions
@@ -45,6 +45,8 @@ public:
     virtual ::ProgressAnimation showLoadingBar() const /*override*/;
 
     virtual ::LoadingState getLoadingState(::MinecraftScreenModel& minecraftScreenModel) const /*override*/;
+
+    virtual ~EduServerFetchProgressHandler() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -56,9 +58,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduServerFetchProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NonOwnerPointer<::EduServersScreenController> eduServersScreenController);
+    MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::EduServersScreenController> eduServersScreenController);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

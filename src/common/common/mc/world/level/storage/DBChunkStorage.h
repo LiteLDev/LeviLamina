@@ -17,19 +17,22 @@ class ChunkKey;
 class ChunkViewSource;
 class DBStorage;
 class Experiments;
+#if !defined(LL_PLAT_A)
 class IDataInput;
-class LevelChunk;
+#endif
 class LevelChunkMetaDataDictionary;
 class LevelStorageWriteBatch;
 class Scheduler;
 class TaskGroup;
+namespace br::worldgen { class StructureInstance; }
+namespace br::worldgen { struct Structure; }
 struct ActorUnloadedChunkTransferEntry;
+#if !defined(LL_PLAT_A)
 struct ChunkDeletionMetadata;
+#endif
 struct DimensionType;
 struct LevelChunkFinalDeleter;
 struct PersistentBlendData;
-namespace br::worldgen { class StructureInstance; }
-namespace br::worldgen { struct Structure; }
 // clang-format on
 
 class DBChunkStorage : public ::ChunkSource {
@@ -40,7 +43,7 @@ public:
     // clang-format on
 
     // DBChunkStorage inner types define
-    enum class ChunkCacheStatus : int {
+    enum class ChunkCacheStatus : LL_PLATVAL_CA(int, uint){
         Missing   = 0,
         Available = 1,
         DontCache = 2,
@@ -51,48 +54,46 @@ public:
         // member variables
         // NOLINTBEGIN
         ::ll::UntypedStorage<1, 1> mUnk5cb409;
-        ::ll::UntypedStorage<4, 4> mUnk75181d;
+        ::ll::UntypedStorage<4, 4> mUnkac8a36;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        PreCavesAndCliffsMetaData(bool, float);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         PreCavesAndCliffsMetaData& operator=(PreCavesAndCliffsMetaData const&);
-        PreCavesAndCliffsMetaData(PreCavesAndCliffsMetaData const&);
         PreCavesAndCliffsMetaData();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::DBChunkStorageKey, ::DBChunkStorage::ChunkCacheStatus>>
-                                                  mHasChunkCache;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex> mHasChunkCacheSharedMutex;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ChunkPos, ::std::pair<bool, ::std::shared_ptr<::BlendingData>>>>
-                                                                                          mChunkBlendingDataCache;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex>                                         mChunkBlendingDataSharedMutex;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex>                                         mAttenuatorSharedMutex;
-    ::ll::TypedStorage<8, 8, ::DBStorage&>                                                mStorage;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::LevelStorageWriteBatch>>> mBufferPool;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::LevelChunk, ::LevelChunkFinalDeleter>>> mDiscardBatch;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ChunkPos>> mLiveChunksBeingSaved;
-    ::ll::
-        TypedStorage<8, 64, ::std::unordered_map<::ChunkPos, ::std::unique_ptr<::LevelChunk, ::LevelChunkFinalDeleter>>>
-                                                             mDiscardedWhileLiveSaved;
-    ::ll::TypedStorage<1, 1, bool>                           mBatch;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>> mIOTaskGroup;
-    ::ll::TypedStorage<8, 32, ::BaseGameVersion>             mCurrentLevelVersion;
+    ::std::unordered_map<::DBChunkStorageKey, ::DBChunkStorage::ChunkCacheStatus> mHasChunkCache;
+    LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mHasChunkCacheSharedMutex;
+    ::std::unordered_map<::ChunkPos, ::std::pair<bool, ::std::shared_ptr<::BlendingData>>> mChunkBlendingDataCache;
+    LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mChunkBlendingDataSharedMutex;
+    LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mAttenuatorSharedMutex;
+    ::DBStorage&                                                             mStorage;
+    ::std::vector<::std::shared_ptr<::LevelStorageWriteBatch>>               mBufferPool;
+    ::std::vector<::std::unique_ptr<::LevelChunk, ::LevelChunkFinalDeleter>> mDiscardBatch;
+    ::std::unordered_set<::ChunkPos>                                         mLiveChunksBeingSaved;
+    ::std::unordered_map<::ChunkPos, ::std::unique_ptr<::LevelChunk, ::LevelChunkFinalDeleter>>
+                                   mDiscardedWhileLiveSaved;
+    bool                           mBatch;
+    ::std::unique_ptr<::TaskGroup> mIOTaskGroup;
+    ::BaseGameVersion              mCurrentLevelVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DBChunkStorage& operator=(DBChunkStorage const&);
-    DBChunkStorage(DBChunkStorage const&);
-    DBChunkStorage();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DBChunkStorage() /*override*/ = default;
+    virtual ~DBChunkStorage() /*override*/;
 
     virtual void shutdown() /*override*/;
 
@@ -114,6 +115,7 @@ public:
 
     virtual void neighborAwareChunkUpgrade(::LevelChunk& levelChunk, ::ChunkViewSource& neighborhood) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual void deleteAllChunkData(
         ::std::unordered_set<::ChunkPos>           excludedChunks,
         ::std::function<void()>                    completionCallback,
@@ -125,6 +127,7 @@ public:
         ::std::function<void()>                    completionCallback,
         ::std::shared_ptr<::ChunkDeletionMetadata> metadata
     ) /*override*/;
+#endif
 
     virtual bool saveLiveChunk(::LevelChunk& lc) /*override*/;
 
@@ -160,7 +163,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI DBChunkStorage(
         ::std::unique_ptr<::ChunkSource> parent,
         ::DBStorage&                     storage,
@@ -175,15 +178,23 @@ public:
         ::std::shared_ptr<::BlendingData> blendingData
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _deleteChunkEntityData(::DBChunkStorageKey const& key, ::LevelStorageWriteBatch& batch);
+#endif
 
     MCNAPI void _deserializeIndependentActorStorage(::LevelChunk& lc, ::std::string const& storageKeyDigestBuffer);
 
     MCNAPI ::LevelChunk::Neighbors _getChunkNeighbors(::ChunkPos lc, ::DimensionType dimensionType);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string _getEntityDigestKey(::std::string_view const chunkKey) const;
+#endif
+
     MCNAPI bool _hasChunk(::DBChunkStorageKey const& key);
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool _hasChunkUncached(::DBChunkStorageKey const& key);
+#endif
 
     MCNAPI bool _loadChunkFromDB(::LevelChunk& lc, ::LevelChunk& generatedChunk, ::ChunkViewSource& neighborhood);
 
@@ -208,15 +219,38 @@ public:
 
     MCNAPI void _writeDiscardChunksBatch();
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI void freeCaches();
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    DBChunkStorage(
+        ::std::unique_ptr<::ChunkSource> parent,
+        ::DBStorage&                     storage,
+        ::Scheduler&                     scheduler,
+        ::Experiments const&             experiments
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DBChunkStorage& operator=(DBChunkStorage const&);
+    DBChunkStorage();
+    DBChunkStorage(DBChunkStorage const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::vector<::std::string> _deserializeChunkActorStorageKeys(::IDataInput& digestStream);
+#endif
 
     MCNAPI static void
     _writeActorDigest(::LevelStorageWriteBatch& batch, ::ChunkKey const& chunkKey, ::std::string const& digestBuffer);
@@ -231,8 +265,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::ChunkSource> parent,
         ::DBStorage&                     storage,
         ::Scheduler&                     scheduler,
@@ -242,13 +276,19 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $shutdown();
 
     MCNAPI bool $isShutdownDone();
 
-    MCAPI void $loadChunk(::LevelChunk& lc, bool forceImmediateReplacementDataLoad);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $loadChunk(::LevelChunk& lc, bool forceImmediateReplacementDataLoad);
 
     MCNAPI bool $isChunkKnown(::ChunkPos const& chunkPos);
 
@@ -264,6 +304,7 @@ public:
 
     MCNAPI void $neighborAwareChunkUpgrade(::LevelChunk& levelChunk, ::ChunkViewSource& neighborhood);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $deleteAllChunkData(
         ::std::unordered_set<::ChunkPos>           excludedChunks,
         ::std::function<void()>                    completionCallback,
@@ -275,6 +316,7 @@ public:
         ::std::function<void()>                    completionCallback,
         ::std::shared_ptr<::ChunkDeletionMetadata> metadata
     );
+#endif
 
     MCNAPI bool $saveLiveChunk(::LevelChunk& lc);
 
@@ -305,7 +347,13 @@ public:
 
     MCNAPI ::std::shared_ptr<::br::worldgen::StructureInstance>
     $_tryGetOrLoadStructureInstanceAt(::ChunkPos const& cp, ::br::worldgen::Structure const& structure);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

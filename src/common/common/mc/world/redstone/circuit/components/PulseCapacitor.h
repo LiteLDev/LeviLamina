@@ -3,8 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/redstone/circuit/components/BaseCircuitComponent.h"
 #include "mc/world/redstone/circuit/components/CapacitorComponent.h"
 #include "mc/world/redstone/circuit/components/CircuitComponentType.h"
+#include "mc/world/redstone/circuit/components/ProducerComponent.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,9 +20,9 @@ class PulseCapacitor : public ::CapacitorComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                         mPowered;
-    ::ll::TypedStorage<1, 1, bool>                         mNewPowered;
-    ::ll::TypedStorage<8, 8, ::CircuitComponentType const> mCircuitComponentType;
+    bool                         mPowered;
+    bool                         mNewPowered;
+    ::CircuitComponentType const mCircuitComponentType;
     // NOLINTEND
 
 public:
@@ -42,21 +44,31 @@ public:
     virtual int getStrength() const /*override*/;
 
     virtual ::CircuitComponentType getCircuitComponentType() const /*override*/;
+
+    virtual ~PulseCapacitor() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_C)
     MCNAPI PulseCapacitor();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PulseCapacitor() = default;
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_C)
+    MCNAPI void* $constructor();
 #endif
     // NOLINTEND
 
@@ -73,13 +85,11 @@ public:
 
     MCNAPI bool $evaluate(::CircuitSystem& system, ::BlockPos const& pos);
 
-    MCAPI void $setStrength(int strength);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setStrength(int strength);
 
     MCNAPI int $getStrength() const;
 
     MCNAPI ::CircuitComponentType $getCircuitComponentType() const;
-
-
     // NOLINTEND
 
 public:

@@ -6,19 +6,23 @@ struct ActorDefinitionEventStackEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mEventName;
-    ::ll::TypedStorage<8, 32, ::std::string> mEntityNameTag;
+    ::std::string mEventName;
+    ::std::string mEntityNameTag;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~ActorDefinitionEventStackEntry();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ActorDefinitionEventStackEntry const& other) const;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

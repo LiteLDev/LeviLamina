@@ -8,15 +8,9 @@ struct ArrayProxyInformation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnk712260;
+    ::ll::UntypedStorage<1, 1> mUnkd1315a;
     ::ll::UntypedStorage<1, 1> mUnkc4dce3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ArrayProxyInformation& operator=(ArrayProxyInformation const&);
-    ArrayProxyInformation(ArrayProxyInformation const&);
-    ArrayProxyInformation();
 };
 
 } // namespace Scripting::QuickJS

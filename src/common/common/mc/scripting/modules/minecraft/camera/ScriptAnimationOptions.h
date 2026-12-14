@@ -16,14 +16,30 @@ struct ScriptAnimationOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                           mTotalTime;
-    ::ll::TypedStorage<8, 48, ::ScriptModuleMinecraft::ScriptSplineAnimation> mAnimation;
+    float                                          mTotalTime;
+    ::ScriptModuleMinecraft::ScriptSplineAnimation mAnimation;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ScriptAnimationOptions();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

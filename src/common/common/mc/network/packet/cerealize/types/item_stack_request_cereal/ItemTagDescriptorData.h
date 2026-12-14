@@ -8,7 +8,7 @@ struct ItemTagDescriptorData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mItemTag;
+    ::std::string mItemTag;
     // NOLINTEND
 };
 

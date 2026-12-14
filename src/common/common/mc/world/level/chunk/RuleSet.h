@@ -18,40 +18,64 @@ struct RuleSet {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::br::worldgen::processors::BlockRules::Test>      mInputPredicate;
-    ::ll::TypedStorage<8, 72, ::br::worldgen::processors::BlockRules::Test>      mLocPredicate;
-    ::ll::TypedStorage<8, 48, ::br::worldgen::processors::PosRules::Test>        mPosPredicate;
-    ::ll::TypedStorage<8, 8, ::Block const*>                                     mOutputState;
-    ::ll::TypedStorage<8, 56, ::br::worldgen::processors::BlockEntity::Modifier> mBlockEntityModifier;
+    ::br::worldgen::processors::BlockRules::Test      mInputPredicate;
+    ::br::worldgen::processors::BlockRules::Test      mLocPredicate;
+    ::br::worldgen::processors::PosRules::Test        mPosPredicate;
+    ::Block const*                                    mOutputState;
+    ::br::worldgen::processors::BlockEntity::Modifier mBlockEntityModifier;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RuleSet& operator=(RuleSet const&);
-    RuleSet();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RuleSet(::br::worldgen::processors::RuleSet const&);
 
+    MCNAPI ~RuleSet();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::br::worldgen::processors::RuleSet withLoc(::br::worldgen::processors::BlockRules::Test loc);
+#endif
+
     MCNAPI ::br::worldgen::processors::RuleSet withModifier(::br::worldgen::processors::BlockEntity::Modifier modifier);
 
     MCNAPI ::br::worldgen::processors::RuleSet withPos(::br::worldgen::processors::PosRules::Test pos);
 
-    MCNAPI ~RuleSet();
+#if defined(LL_PLAT_A)
+    MCNAPI RuleSet(::br::worldgen::processors::RuleSet&&);
+
+    MCNAPI ::br::worldgen::processors::RuleSet& operator=(::br::worldgen::processors::RuleSet&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RuleSet& operator=(RuleSet const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::br::worldgen::processors::RuleSet
+    from(::br::worldgen::processors::BlockRules::Test input, ::Block const& output);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::br::worldgen::processors::RuleSet const&);
+    MCNAPI void* $constructor(::br::worldgen::processors::RuleSet const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::br::worldgen::processors::RuleSet&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

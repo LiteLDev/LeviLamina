@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,15 +18,16 @@ class GameInviteCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::GameInv
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager>> mMultiplayerService;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::vector<::std::string>>> mInviteXboxPlayers;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::vector<::std::string>>>
-        mInvitePlatformPlayers;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager>  mMultiplayerService;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mInviteXboxPlayers;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mInvitePlatformPlayers;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    GameInviteCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~GameInviteCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -36,9 +36,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameInviteCommandGroup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

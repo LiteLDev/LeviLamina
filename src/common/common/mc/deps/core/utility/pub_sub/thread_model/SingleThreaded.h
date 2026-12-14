@@ -12,9 +12,9 @@ public:
     // clang-format on
 
     // SingleThreaded inner types define
-    class NullMutex {};
+    using MutexType = ::Bedrock::PubSub::ThreadModel::SingleThreaded::NullMutex;
 
-    using NullMutex = ::Bedrock::PubSub::ThreadModel::SingleThreaded::NullMutex;
+    class NullMutex {};
 };
 
 } // namespace Bedrock::PubSub::ThreadModel

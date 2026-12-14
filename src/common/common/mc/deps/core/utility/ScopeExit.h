@@ -8,14 +8,8 @@ class ScopeExit {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk81d9bc;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk7ee4a5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScopeExit& operator=(ScopeExit const&);
-    ScopeExit(ScopeExit const&);
-    ScopeExit();
 
 public:
     // member functions
@@ -24,9 +18,25 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScopeExit() = default;
+
+    ScopeExit(::Bedrock::ScopeExit const&) = default;
+
+    ScopeExit(::Bedrock::ScopeExit&&) = default;
+
+    explicit ScopeExit(::std::function<void()>);
+
+    ::Bedrock::ScopeExit& operator=(::Bedrock::ScopeExit const&) = default;
+
+    ::Bedrock::ScopeExit& operator=(::Bedrock::ScopeExit&&) = default;
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

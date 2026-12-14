@@ -16,48 +16,44 @@ class ScreenInputContext;
 class UIAnimationController;
 class UIControl;
 class VisualTree;
-struct ScreenEvent;
 namespace mce { struct TimeStep; }
+struct ScreenEvent;
 // clang-format on
 
 class ScrollViewComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mScrollViewPort;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mScrollContent;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mScrollTrack;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mScrollBox;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mBoxAndTrackPanel;
-    ::ll::TypedStorage<4, 4, uint>                          mTrackScrollButtonId;
-    ::ll::TypedStorage<4, 4, uint>                          mTouchScrollButtonId;
-    ::ll::TypedStorage<4, 4, uint>                          mScrollingActiveEventId;
-    ::ll::TypedStorage<4, 4, uint>                          mScrollBarReleasedEventId;
-    ::ll::TypedStorage<4, 4, uint>                          mScrollBarBottomEventId;
-    ::ll::TypedStorage<1, 1, ::ButtonState>                 mLastTouchButtonState;
-    ::ll::TypedStorage<1, 1, ::ButtonState>                 mLastScrollBoxPressedState;
-    ::ll::TypedStorage<4, 4, float>                         mDistanceForScrollEventsToPassOn;
-    ::ll::TypedStorage<4, 4, float>                         mScrollSpeed;
-    ::ll::TypedStorage<1, 1, bool>                          mGestureControlMode;
-    ::ll::TypedStorage<1, 1, bool>                          mAlwaysHandleScrolling;
-    ::ll::TypedStorage<1, 1, bool>                          mTouchMode;
-    ::ll::TypedStorage<1, 1, bool>                          mAllowScrollEvenWhenContentFits;
-    ::ll::TypedStorage<1, 1, bool>                          mScrollbarAlwaysVisible;
-    ::ll::TypedStorage<4, 76, ::ScrollbarDynamics>          mScrollbarDynamics;
-    ::ll::TypedStorage<1, 1, bool>                          mTouchScrollBarVisible;
-    ::ll::TypedStorage<4, 4, float>                         mTouchScrollBarIntensity;
-    ::ll::TypedStorage<1, 1, bool>                          mJumpToBottomOnUpdate;
-    ::ll::TypedStorage<4, 4, float>                         mContentSize;
+    ::std::weak_ptr<::UIControl> mScrollViewPort;
+    ::std::weak_ptr<::UIControl> mScrollContent;
+    ::std::weak_ptr<::UIControl> mScrollTrack;
+    ::std::weak_ptr<::UIControl> mScrollBox;
+    ::std::weak_ptr<::UIControl> mBoxAndTrackPanel;
+    uint                         mTrackScrollButtonId;
+    uint                         mTouchScrollButtonId;
+    uint                         mScrollingActiveEventId;
+    uint                         mScrollBarReleasedEventId;
+    uint                         mScrollBarBottomEventId;
+    ::ButtonState                mLastTouchButtonState;
+    ::ButtonState                mLastScrollBoxPressedState;
+    float                        mDistanceForScrollEventsToPassOn;
+    float                        mScrollSpeed;
+    bool                         mGestureControlMode;
+    bool                         mAlwaysHandleScrolling;
+    bool                         mTouchMode;
+    bool                         mAllowScrollEvenWhenContentFits;
+    bool                         mScrollbarAlwaysVisible;
+    ::ScrollbarDynamics          mScrollbarDynamics;
+    bool                         mTouchScrollBarVisible;
+    float                        mTouchScrollBarIntensity;
+    bool                         mJumpToBottomOnUpdate;
+    float                        mContentSize;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScrollViewComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScrollViewComponent() /*override*/ = default;
+    virtual ~ScrollViewComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -105,6 +101,10 @@ public:
 
     MCNAPI ::ui::AnimationStatus animationScrollingTick(::mce::TimeStep const& timeStep);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::weak_ptr<::UIControl> getScrollContent() const;
+#endif
+
     MCNAPI bool handleScrollDirection(
         ::VisualTree&            visualTree,
         ::UIAnimationController& animationController,
@@ -114,13 +114,63 @@ public:
         bool                     alreadyHandled
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI bool isPointInViewPort(::glm::vec2 const& pointerPosition) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setAllowScrollEvenWhenContentFits(bool allowScrollEvenWhenContentFits);
+
+    MCNAPI void setAlwaysHandleScrolling(bool state);
+
+    MCNAPI void setBoxAndTrackPanel(::std::weak_ptr<::UIControl> control);
+
+    MCNAPI void setGestureControlMode(bool state);
+
+    MCNAPI void setJumpToBottomOnUpdate(bool jumpToBottomOnUpdate);
+
+    MCNAPI void setScrollBarBottomEventId(uint const eventId);
+
+    MCNAPI void setScrollBox(::std::weak_ptr<::UIControl> control);
+
+    MCNAPI void setScrollContent(::std::weak_ptr<::UIControl> control);
+
+    MCNAPI void setScrollSpeed(float const speed);
+
+    MCNAPI void setScrollTrack(::std::weak_ptr<::UIControl> control);
+
+    MCNAPI void setScrollViewPort(::std::weak_ptr<::UIControl> control);
+
+    MCNAPI void setScrollbarActiveEventId(uint const eventId);
+
+    MCNAPI void setScrollbarAlwaysVisible(bool scrollbarAlwaysVisible);
+
+    MCNAPI void setScrollbarBoxTrackButton(uint const buttonId);
+
+    MCNAPI void setScrollbarReleasedEventId(uint const eventId);
+
+    MCNAPI void setScrollbarTouchButton(uint const buttonId);
+
+    MCNAPI void setTouchMode(bool touchMode);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScrollViewComponent();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIControl& owner);
+    MCNAPI void* $constructor(::UIControl& owner);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -142,5 +192,13 @@ public:
     MCNAPI void $onNotifyChildRemoved();
 
     MCNAPI bool $onLayoutChange();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

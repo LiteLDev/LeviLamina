@@ -2,18 +2,17 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-
 // auto generated forward declare list
 // clang-format off
 class BlockPos;
 class Vec3;
 namespace Scripting { class ResultAny; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 namespace gametest { struct GameTestError; }
 // clang-format on
 
 namespace ScriptResultUtil {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Scripting::Result<::Vec3, ::gametest::GameTestError>

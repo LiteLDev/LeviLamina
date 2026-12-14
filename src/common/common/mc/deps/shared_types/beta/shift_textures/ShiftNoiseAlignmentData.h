@@ -11,8 +11,8 @@ struct ShiftNoiseAlignmentData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Beta::NoiseAlignmentType> mType;
-    ::ll::TypedStorage<4, 4, uint>                                    mValue;
+    ::SharedTypes::Beta::NoiseAlignmentType mType;
+    uint                                    mValue;
     // NOLINTEND
 };
 

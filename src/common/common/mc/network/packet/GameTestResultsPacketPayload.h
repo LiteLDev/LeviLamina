@@ -6,24 +6,46 @@ struct GameTestResultsPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mTestName;
-    ::ll::TypedStorage<8, 32, ::std::string> mError;
-    ::ll::TypedStorage<1, 1, bool>           mSucceeded;
+    ::std::string mTestName;
+    ::std::string mError;
+    bool          mSucceeded;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameTestResultsPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI GameTestResultsPacketPayload(::std::string const& testName, ::std::string const& error, bool succeeded);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~GameTestResultsPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GameTestResultsPacketPayload() = default;
+
+#if defined(LL_PLAT_A)
+    GameTestResultsPacketPayload(::std::string const& testName, ::std::string const& error, bool succeeded);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& testName, ::std::string const& error, bool succeeded);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& testName, ::std::string const& error, bool succeeded);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

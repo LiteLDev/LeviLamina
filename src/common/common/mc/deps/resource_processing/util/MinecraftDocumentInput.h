@@ -22,19 +22,31 @@ public:
     // clang-format on
 
     // MinecraftDocumentInput inner types define
+#if !defined(LL_PLAT_A)
+    using JsonString = ::std::string;
+
+    using ParsedJson = ::rapidjson::GenericDocument<
+        ::rapidjson::UTF8<char>,
+        ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
+        ::rapidjson::CrtAllocator>;
+#endif
+
     struct Binary {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk8c2432;
-        ::ll::UntypedStorage<8, 16> mUnk863df5;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk8d59aa;
+        ::ll::UntypedStorage<8, 16>                    mUnk293dbb;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Binary& operator=(Binary const&);
-        Binary(Binary const&);
         Binary();
+#endif
+        // NOLINTEND
     };
 
     struct NoPayloadCheck {};
@@ -42,18 +54,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24>  mUnkbde5d3;
-    ::ll::UntypedStorage<8, 24>  mUnkfdcb9e;
-    ::ll::UntypedStorage<8, 32>  mUnkf632a0;
-    ::ll::UntypedStorage<8, 104> mUnk556446;
-    ::ll::UntypedStorage<8, 80>  mUnk5f5319;
+    ::ll::UntypedStorage<8, 24>                      mUnk91e552;
+    ::ll::UntypedStorage<8, 24>                      mUnk5d07e1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnkfa9cab;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 112)> mUnk7f68f5;
+    ::ll::UntypedStorage<8, 80>                      mUnk490c97;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftDocumentInput& operator=(MinecraftDocumentInput const&);
-    MinecraftDocumentInput(MinecraftDocumentInput const&);
-    MinecraftDocumentInput();
 
 public:
     // virtual functions
@@ -64,21 +70,16 @@ public:
 
     virtual ::Puv::Logger const& getErrors() const /*override*/;
 
-    virtual ~MinecraftDocumentInput() /*override*/;
+    virtual ~MinecraftDocumentInput() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI MinecraftDocumentInput(
-        ::Bedrock::Resources::MinecraftDocumentInput::NoPayloadCheck,
-        ::SemVersion const& minModernVersion,
-        ::std::string       data
-    );
-
     MCNAPI
     MinecraftDocumentInput(::std::string_view payloadKey, ::SemVersion const& minModernVersion, ::std::string data);
 
+#if !defined(LL_PLAT_A)
     MCNAPI MinecraftDocumentInput(
         ::std::string_view payloadKey,
         ::SemVersion       minModernVersion,
@@ -87,25 +88,53 @@ public:
             ::rapidjson::UTF8<char>,
             ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
             ::rapidjson::CrtAllocator> payload
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI MinecraftDocumentInput(
+        ::std::string_view const payloadKey,
+        ::SemVersion             minModernVersion,
+        ::SemVersion             formatVersion,
+        ::rapidjson::GenericDocument<
+            ::rapidjson::UTF8<char>,
+            ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
+            ::rapidjson::CrtAllocator> payload
+    );
+#endif
+
+    MCNAPI MinecraftDocumentInput(
+        ::Bedrock::Resources::MinecraftDocumentInput::NoPayloadCheck,
+        ::SemVersion const& minModernVersion,
+        ::std::string       data
     );
 
     MCNAPI void checkPayloadKey(::std::string_view payloadKey);
 
     MCNAPI void init(::std::string_view payloadKey, ::SemVersion const& minModernVersion, ::std::string data);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& payloadMemberName() const;
+
+    MCNAPI MinecraftDocumentInput(::Bedrock::Resources::MinecraftDocumentInput&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftDocumentInput& operator=(MinecraftDocumentInput const&);
+    MinecraftDocumentInput();
+    MinecraftDocumentInput(MinecraftDocumentInput const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::Bedrock::Resources::MinecraftDocumentInput::NoPayloadCheck,
-        ::SemVersion const& minModernVersion,
-        ::std::string       data
-    );
+    MCNAPI void* $constructor(::std::string_view payloadKey, ::SemVersion const& minModernVersion, ::std::string data);
 
-    MCNAPI void* $ctor(::std::string_view payloadKey, ::SemVersion const& minModernVersion, ::std::string data);
-
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::std::string_view payloadKey,
         ::SemVersion       minModernVersion,
         ::SemVersion       formatVersion,
@@ -114,12 +143,35 @@ public:
             ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
             ::rapidjson::CrtAllocator> payload
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string_view const payloadKey,
+        ::SemVersion             minModernVersion,
+        ::SemVersion             formatVersion,
+        ::rapidjson::GenericDocument<
+            ::rapidjson::UTF8<char>,
+            ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
+            ::rapidjson::CrtAllocator> payload
+    );
+#endif
+
+    MCNAPI void* $constructor(
+        ::Bedrock::Resources::MinecraftDocumentInput::NoPayloadCheck,
+        ::SemVersion const& minModernVersion,
+        ::std::string       data
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::Resources::MinecraftDocumentInput&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -130,8 +182,6 @@ public:
     MCNAPI ::Puv::Input::Data $data() const;
 
     MCNAPI ::Puv::Logger const& $getErrors() const;
-
-
     // NOLINTEND
 
 public:

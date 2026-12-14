@@ -8,15 +8,9 @@ struct ActiveIceControllerFactoryArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 232> mUnk8b7af2;
-    ::ll::UntypedStorage<8, 8>   mUnk80c6d1;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(232, 176)> mUnk5b9b22;
+    ::ll::UntypedStorage<8, 8>                                          mUnke468af;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActiveIceControllerFactoryArgs& operator=(ActiveIceControllerFactoryArgs const&);
-    ActiveIceControllerFactoryArgs(ActiveIceControllerFactoryArgs const&);
-    ActiveIceControllerFactoryArgs();
 
 public:
     // member functions
@@ -25,9 +19,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActiveIceControllerFactoryArgs& operator=(ActiveIceControllerFactoryArgs const&);
+    ActiveIceControllerFactoryArgs();
+    ActiveIceControllerFactoryArgs(ActiveIceControllerFactoryArgs const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

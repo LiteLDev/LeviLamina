@@ -14,13 +14,27 @@ class AnvilDamageCommitObject : public ::ContainerValidationCommitObject {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AnvilDamageCommitObject() /*override*/ = default;
+    virtual ~AnvilDamageCommitObject() /*override*/;
 
     virtual bool append(::ContainerValidationCommitObject* other) /*override*/;
 
     virtual bool canCommit(::ContainerScreenContext const&) const /*override*/;
 
     virtual void commit(::ContainerScreenContext const& screenContext) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AnvilDamageCommitObject() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -31,7 +45,13 @@ public:
     MCNAPI bool $canCommit(::ContainerScreenContext const&) const;
 
     MCNAPI void $commit(::ContainerScreenContext const& screenContext);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

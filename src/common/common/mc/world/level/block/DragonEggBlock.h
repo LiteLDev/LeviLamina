@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FallingBlock.h"
 
 // auto generated forward declare list
@@ -19,10 +20,6 @@ namespace mce { class Color; }
 
 class DragonEggBlock : public ::FallingBlock {
 public:
-    // prevent constructor by default
-    DragonEggBlock();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::mce::Color getDustColor(::Block const&) const /*override*/;
@@ -32,6 +29,8 @@ public:
     virtual bool attack(::Player* player, ::BlockPos const& pos) const /*override*/;
 
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+
+    virtual ~DragonEggBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -43,15 +42,22 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DragonEggBlock();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void _attemptTeleport(::BlockSource& region, ::Random& random, ::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void _attemptTeleport(::BlockSource& region, ::Random& random, ::BlockPos const& pos);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -64,8 +70,6 @@ public:
     MCNAPI bool $attack(::Player* player, ::BlockPos const& pos) const;
 
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
-
-
     // NOLINTEND
 
 public:

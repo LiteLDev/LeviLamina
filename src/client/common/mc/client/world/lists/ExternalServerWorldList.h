@@ -5,16 +5,14 @@
 // auto generated inclusion list
 #include "mc/client/world/lists/ExternalServerWorldError.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 
 // auto generated forward declare list
 // clang-format off
 class IExternalServerFile;
 class ProfanityContext;
 class ServerLocator;
-struct NetworkWorldInfo;
 namespace Bedrock::PubSub { class Subscription; }
-namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
+struct NetworkWorldInfo;
 // clang-format on
 
 namespace World {
@@ -23,21 +21,14 @@ class ExternalServerWorldList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IExternalServerFile>> mExternalServerFile;
-    ::ll::TypedStorage<8, 8, ::ServerLocator&>                                   mServerLocator;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>> mProfanityContext;
-    ::ll::TypedStorage<8, 24, ::std::vector<::NetworkWorldInfo>>                 mExternalServerWorldList;
-    ::ll::TypedStorage<8, 8, double>                                             mLastUpdateMs;
-    ::ll::TypedStorage<1, 1, bool>                                               mIsDirtyOperation;
-    ::ll::TypedStorage<8, 48, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
-        mListSubscribers;
+    ::Bedrock::NonOwnerPointer<::IExternalServerFile> mExternalServerFile;
+    ::ServerLocator&                                  mServerLocator;
+    ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> mProfanityContext;
+    ::std::vector<::NetworkWorldInfo>                 mExternalServerWorldList;
+    double                                            mLastUpdateMs;
+    bool                                              mIsDirtyOperation;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>    mListSubscribers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExternalServerWorldList& operator=(ExternalServerWorldList const&);
-    ExternalServerWorldList(ExternalServerWorldList const&);
-    ExternalServerWorldList();
 
 public:
     // member functions
@@ -48,27 +39,56 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>    profanityContext
     );
 
-    MCNAPI void _refreshWorlds();
+    MCNAPI ~ExternalServerWorldList();
 
-    MCAPI ::nonstd::expected<int, ::World::ExternalServerWorldError>
-    addExternalServerWorld(::std::string const& name, ::std::string const& address, int port);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _refreshWorlds();
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::nonstd::expected<int, ::World::ExternalServerWorldError> addExternalServerWorld(
+        ::std::string const& name,
+        ::std::string const& address,
+        int                  port
+    );
 
     MCNAPI ::std::optional<::World::ExternalServerWorldError>
     editExternalServerWorld(int id, ::std::string const& name, ::std::string const& address, int port);
 
-    MCAPI ::std::optional<::NetworkWorldInfo> getWorld(::std::string const& id);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::optional<::NetworkWorldInfo> getWorld(::std::string const& id);
 
-    MCAPI ::Bedrock::PubSub::Subscription registerListener(::std::function<void()> callback);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::NetworkWorldInfo> const& getWorlds() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::Bedrock::PubSub::Subscription registerListener(::std::function<void()> callback);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::World::ExternalServerWorldError> removeExternalServerWorld(int id);
+
+    MCNAPI void update(double timestampMs);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExternalServerWorldList& operator=(ExternalServerWorldList const&);
+    ExternalServerWorldList();
+    ExternalServerWorldList(ExternalServerWorldList const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IExternalServerFile> externalServerFile,
         ::ServerLocator&                                     serverLocator,
         ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>    profanityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

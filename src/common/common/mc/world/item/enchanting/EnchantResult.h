@@ -9,8 +9,8 @@ struct EnchantResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::EnchantResultType> result;
-    ::ll::TypedStorage<8, 8, uint64>              enchantIdx;
-    ::ll::TypedStorage<4, 4, int>                 level;
+    ::EnchantResultType result;
+    uint64              enchantIdx;
+    int                 level;
     // NOLINTEND
 };

@@ -18,14 +18,8 @@ class StunUInt32Attribute : public ::webrtc::StunAttribute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkf8968d;
+    ::ll::UntypedStorage<4, 4> mUnkfd8437;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StunUInt32Attribute& operator=(StunUInt32Attribute const&);
-    StunUInt32Attribute(StunUInt32Attribute const&);
-    StunUInt32Attribute();
 
 public:
     // virtual functions
@@ -42,13 +36,43 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit StunUInt32Attribute(ushort type);
+#endif
+
     MCNAPI StunUInt32Attribute(ushort type, uint value);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool GetBit(uint64 index) const;
+
+    MCNAPI void SetBit(uint64 index, bool value);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit StunUInt32Attribute(ushort type);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StunUInt32Attribute& operator=(StunUInt32Attribute const&);
+    StunUInt32Attribute();
+    StunUInt32Attribute(StunUInt32Attribute const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(ushort type, uint value);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(ushort type);
+#endif
+
+    MCNAPI void* $constructor(ushort type, uint value);
     // NOLINTEND
 
 public:
@@ -59,8 +83,6 @@ public:
     MCNAPI bool $Read(::webrtc::ByteBufferReader* buf);
 
     MCNAPI bool $Write(::webrtc::ByteBufferWriter* buf) const;
-
-
     // NOLINTEND
 
 public:

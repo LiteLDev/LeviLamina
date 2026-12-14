@@ -12,8 +12,18 @@ struct ParticlePlaneNormal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::v1_20_80::PlaneNormalType>> mNormalString;
-    ::ll::TypedStorage<8, 144, ::std::array<::SharedTypes::Legacy::ExpressionNode, 3>>  mNormalExpr;
+    ::std::optional<::SharedTypes::v1_20_80::PlaneNormalType> mNormalString;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 3>    mNormalExpr;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ParticlePlaneNormal() = default;
+
+    explicit ParticlePlaneNormal(::std::array<::SharedTypes::Legacy::ExpressionNode, 3>);
+
+    explicit ParticlePlaneNormal(::SharedTypes::v1_20_80::PlaneNormalType);
     // NOLINTEND
 };
 

@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/InstancedThreadLocalValue.h"
-#include "mc/deps/core/utility/buffer_span.h"
 #include "mc/world/level/ChunkPos.h"
 #include "mc/world/level/DividedPos2d.h"
 #include "mc/world/level/chunk/ChunkSource.h"
@@ -26,10 +24,12 @@ class LevelChunk;
 class Random;
 class StructureFeature;
 class StructureFeatureRegistry;
-namespace br::worldgen { class ChunkAccessor; }
 namespace br::worldgen { class StructureInstance; }
+#if !defined(LL_PLAT_A)
 namespace br::worldgen { struct ChunkStructureAccess; }
+#endif
 namespace br::worldgen { struct Structure; }
+template <typename T0> class buffer_span;
 // clang-format on
 
 class WorldGenerator : public ::ChunkSource, public ::IPreliminarySurfaceProvider {
@@ -44,27 +44,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint> mWidth;
-        ::ll::TypedStorage<4, 4, uint> mDepth;
-        ::ll::TypedStorage<4, 4, uint> mHeight;
+        uint mWidth;
+        uint mDepth;
+        uint mHeight;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::StructureFeatureRegistry>> mStructureFeatureRegistry;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                 mCreateStructuresAndVisitedPositionsMutex;
-    ::ll::TypedStorage<8, 72, ::std::condition_variable>                    mStructureInstanceWaitVar;
-    ::ll::TypedStorage<4, 4, ::std::atomic<int>>                            mActiveStructureInstanceCreateCount;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ChunkPos>>             mVisitedPositions;
-    ::ll::TypedStorage<4, 4, ::Bedrock::Threading::InstancedThreadLocalValue<::br::worldgen::ChunkAccessor*>>
-        mThreadLocalHeightmapProvider;
+    ::std::unique_ptr<::StructureFeatureRegistry> mStructureFeatureRegistry;
+    ::std::mutex                                  mCreateStructuresAndVisitedPositionsMutex;
+    ::std::condition_variable                     mStructureInstanceWaitVar;
+    ::std::atomic<int>                            mActiveStructureInstanceCreateCount;
+    ::std::unordered_set<::ChunkPos>              mVisitedPositions;
+    ::ll::UntypedStorage<4, 4>                    mThreadLocalHeightmapProvider;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldGenerator();
 
 public:
     // virtual functions
@@ -138,6 +133,7 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit WorldGenerator(::Dimension& dimension);
 
+#if !defined(LL_PLAT_A)
     MCNAPI
     WorldGenerator(::Dimension& dimension, ::std::unique_ptr<::StructureFeatureRegistry> structureFeatureRegistry);
 
@@ -146,50 +142,81 @@ public:
         ::ChunkPos const&                     chunkPos,
         ::br::worldgen::ChunkStructureAccess& structureAccess
     );
+#endif
 
-    MCAPI void addHardcodedSpawnAreas(::LevelChunk& lc);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void addHardcodedSpawnAreas(::LevelChunk& lc);
 
-    MCAPI ::std::vector<short> computeChunkHeightMap(::ChunkPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<short> computeChunkHeightMap(::ChunkPos const& pos);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::StructureFeatureRegistry& getStructureFeatureRegistry() const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI void postProcessStructureFeatures(::BlockSource& region, ::Random& random, uint seed, int chunkX, int chunkZ);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void
-    postProcessStructureFeatures(::BlockSource& region, ::Random& random, uint seed, int chunkX, int chunkZ);
+    postProcessStructureFeatures(::BlockSource& region, ::Random& random, uint const seed, int chunkX, int chunkZ);
+#endif
 
-    MCNAPI void postProcessStructures(::BlockSource& region, ::Random&, int chunkX, int chunkZ);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void postProcessStructures(::BlockSource& region, ::Random&, int chunkX, int chunkZ);
 
-    MCNAPI void preProcessStructures(::Dimension& dimension, ::ChunkPos const& cp, ::BiomeSource const& biomeSource);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void preProcessStructures(::Dimension& dimension, ::ChunkPos const& cp, ::BiomeSource const& biomeSource);
 
-    MCNAPI void prepareStructureFeatureBlueprints(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void prepareStructureFeatureBlueprints(
         ::Dimension&                         dimension,
         ::ChunkPos const&                    cp,
         ::BiomeSource const&                 biomeSource,
         ::IPreliminarySurfaceProvider const& preliminarySurfaceProvider
     );
 
-    MCNAPI void waitForStructures();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void waitForStructures();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    WorldGenerator(::Dimension& dimension, ::std::unique_ptr<::StructureFeatureRegistry> structureFeatureRegistry);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldGenerator();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Dimension& dimension);
+    MCNAPI void* $constructor(::Dimension& dimension);
 
-    MCNAPI void* $ctor(::Dimension& dimension, ::std::unique_ptr<::StructureFeatureRegistry> structureFeatureRegistry);
+#if !defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::Dimension& dimension, ::std::unique_ptr<::StructureFeatureRegistry> structureFeatureRegistry);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::HashedString $findStructureFeatureTypeAt(::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString $findStructureFeatureTypeAt(::BlockPos const& pos);
 
-    MCAPI bool $isStructureFeatureTypeAt(::BlockPos const& pos, ::HashedString type) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isStructureFeatureTypeAt(::BlockPos const& pos, ::HashedString type) const;
 
-    MCAPI bool $findNearestStructureFeature(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $findNearestStructureFeature(
         ::HashedString                  feature,
         ::BlockPos const&               origin,
         ::BlockPos&                     pos,
@@ -198,31 +225,40 @@ public:
         int                             searchRadiusCells
     );
 
-    MCAPI ::StructureFeature* $getStructureFeatureOfType(::HashedString type) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructureFeature* $getStructureFeatureOfType(::HashedString type) const;
 
-    MCAPI void $garbageCollectBlueprints(::buffer_span<::ChunkPos> activeChunks);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $garbageCollectBlueprints(::buffer_span<::ChunkPos> activeChunks);
 
-    MCAPI void $postProcessMobsAt(::BlockSource& region, int chunkWestBlock, int chunkNorthBlock, ::Random& random);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $postProcessMobsAt(::BlockSource& region, int chunkWestBlock, int chunkNorthBlock, ::Random& random);
 
-    MCAPI void $postProcessMobsAt(::BlockSource& region, ::BoundingBox const& chunkBB) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $postProcessMobsAt(::BlockSource& region, ::BoundingBox const& chunkBB) const;
 
-    MCFOLD ::std::optional<short> $getPreliminarySurfaceLevel(::DividedPos2d<4> worldQuartPos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::optional<short> $getPreliminarySurfaceLevel(
+        ::DividedPos2d<4> worldQuartPos
+    ) const;
 
-    MCFOLD void $debugRender();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $debugRender();
 
-    MCFOLD void $propagateCombinedChunkSource(::ChunkSource* chunkSource);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $propagateCombinedChunkSource(::ChunkSource* chunkSource);
 
-    MCAPI ::std::shared_ptr<::br::worldgen::StructureInstance>
-    $_tryGetOrLoadStructureInstanceAt(::ChunkPos const& cp, ::br::worldgen::Structure const& structure);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::br::worldgen::StructureInstance> $_tryGetOrLoadStructureInstanceAt(
+        ::ChunkPos const&                cp,
+        ::br::worldgen::Structure const& structure
+    );
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForChunkSource();
+#endif
+
     MCNAPI static void** $vftableForIPreliminarySurfaceProvider();
 
-    MCNAPI static void** $vftableForChunkSource();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

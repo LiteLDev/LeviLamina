@@ -2,7 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct ClientAmbientSoundComponent {
+// auto generated inclusion list
+#include "mc/world/level/biome/components/BiomeComponentBase.h"
+
+struct ClientAmbientSoundComponent : public ::BiomeComponentBase {
 public:
     // ClientAmbientSoundComponent inner types declare
     // clang-format off

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/BlockDescriptor.h"
-#include "mc/deps/shared_types/util/Reference.h"
 
 namespace SharedTypes::v1_20_50 {
 
@@ -12,34 +11,46 @@ struct PlanterItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<0>>                           mBlock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>> mUseOn;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>        mBlock;
+    ::std::vector<::SharedTypes::Legacy::BlockDescriptor> mUseOn;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlanterItemComponent& operator=(PlanterItemComponent const&);
-    PlanterItemComponent(PlanterItemComponent const&);
-    PlanterItemComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::SharedTypes::v1_20_50::PlanterItemComponent& operator=(::SharedTypes::v1_20_50::PlanterItemComponent&&);
-
     MCNAPI ~PlanterItemComponent();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_50::PlanterItemComponent& operator=(::SharedTypes::v1_20_50::PlanterItemComponent&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_20_50::PlanterItemComponent const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PlanterItemComponent& operator=(PlanterItemComponent const&);
+    PlanterItemComponent();
+    PlanterItemComponent(PlanterItemComponent const&);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

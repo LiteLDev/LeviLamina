@@ -5,9 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/screens/models/ContentFlags.h"
 #include "mc/client/gui/screens/models/ContentType.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/resource/PackType.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -20,19 +18,23 @@ class IContentManagerContext;
 class IVersionedContentItemCollection;
 class Pack;
 class TaskGroup;
-struct ContentItem;
-struct ContentSource;
-struct InvalidPacksFilterGroup;
-struct PackContentItem;
-struct RealmPackManagerContentSource;
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Core { class FilePathManager; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace Realms { struct Content; }
 namespace Realms { struct RealmId; }
 namespace StorageManager { class ContentItemProvider; }
 namespace StorageManager { class IContentHandler; }
 namespace StorageManager { class WorldConverter; }
 namespace mce { class UUID; }
+struct ContentItem;
+struct ContentSource;
+struct InvalidPacksFilterGroup;
+#if defined(LL_PLAT_C)
+struct PackContentItem;
+#endif
+struct RealmPackManagerContentSource;
 // clang-format on
 
 class IContentManager {
@@ -42,7 +44,9 @@ public:
 
     using ContentItemPtr = ::std::shared_ptr<::ContentItem>;
 
+#if defined(LL_PLAT_C)
     using PackContentItemPtr = ::std::shared_ptr<::PackContentItem>;
+#endif
 
 public:
     // virtual functions

@@ -8,9 +8,9 @@
 // auto generated forward declare list
 // clang-format off
 class ResourceLocation;
-struct BedrockTextureData;
 namespace cg { class ImageBuffer; }
 namespace mce { struct TextureDescription; }
+struct BedrockTextureData;
 // clang-format on
 
 class AbstractTextureAccessor {

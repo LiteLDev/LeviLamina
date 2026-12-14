@@ -9,6 +9,6 @@ struct ClientPushDimensionLoadingScreenComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::DimensionType> mToDimensionType;
+    ::DimensionType mToDimensionType;
     // NOLINTEND
 };

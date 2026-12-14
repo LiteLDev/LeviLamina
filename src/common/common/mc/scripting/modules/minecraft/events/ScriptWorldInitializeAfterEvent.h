@@ -2,13 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-
 // auto generated forward declare list
 // clang-format off
-namespace ScriptModuleMinecraft { class ScriptPropertyRegistry; }
 namespace ScriptModuleMinecraft { struct ScriptWorldInitializeAfterEventIntermediateData; }
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -17,13 +14,42 @@ namespace ScriptModuleMinecraft {
 struct ScriptWorldInitializeAfterEvent {
 public:
     // ScriptWorldInitializeAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptWorldInitializeAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPropertyRegistry>>
-        mRegistry;
+    ::ll::UntypedStorage<8, 32> mRegistry;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptWorldInitializeAfterEvent(
+        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptWorldInitializeAfterEventIntermediateData> const& eventData,
+        ::Scripting::WeakLifetimeScope const&                                                              scope
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptWorldInitializeAfterEvent(
+        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptWorldInitializeAfterEventIntermediateData> const& eventData,
+        ::Scripting::WeakLifetimeScope const&                                                              scope
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldInitializeAfterEvent();
     // NOLINTEND
 
 public:
@@ -34,6 +60,17 @@ public:
     MCNAPI static ::Scripting::ClassBinding bindV010();
 
     MCNAPI static ::Scripting::ClassBinding bindV1();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptWorldInitializeAfterEventIntermediateData> const& eventData,
+        ::Scripting::WeakLifetimeScope const&                                                              scope
+    );
+#endif
     // NOLINTEND
 };
 

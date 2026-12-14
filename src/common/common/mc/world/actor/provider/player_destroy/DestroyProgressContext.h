@@ -16,22 +16,25 @@ struct DestroyProgressContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::EntityContext const&>                 provider;
-    ::ll::TypedStorage<8, 8, ::Block const&>                         block;
-    ::ll::TypedStorage<8, 8, ::ItemStack const&>                     selectedItem;
-    ::ll::TypedStorage<8, 8, ::PlayerDestroyProgressCacheComponent&> progressCache;
-    ::ll::TypedStorage<1, 1, bool const>                             isRiding;
-    ::ll::TypedStorage<1, 1, bool const>                             isOnGround;
-    ::ll::TypedStorage<1, 1, bool const>                             isFlying;
-    ::ll::TypedStorage<1, 1, bool const>                             actorIsUnderWater;
-    ::ll::TypedStorage<1, 1, bool const>                             actorHasAquaAffinityArmor;
+    ::EntityContext const&                 provider;
+    ::Block const&                         block;
+    ::ItemStack const&                     selectedItem;
+    ::PlayerDestroyProgressCacheComponent& progressCache;
+    bool const                             isRiding;
+    bool const                             isOnGround;
+    bool const                             isFlying;
+    bool const                             actorIsUnderWater;
+    bool const                             actorHasAquaAffinityArmor;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     DestroyProgressContext& operator=(DestroyProgressContext const&);
-    DestroyProgressContext(DestroyProgressContext const&);
     DestroyProgressContext();
+#endif
+    // NOLINTEND
 };
 
 } // namespace PlayerDestroy

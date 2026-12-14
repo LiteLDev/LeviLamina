@@ -23,12 +23,8 @@ class AncientCityFeature : public ::StructureFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeIdType>> mAllowedBiomes;
+    ::std::vector<::BiomeIdType> mAllowedBiomes;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AncientCityFeature();
 
 public:
     // virtual functions
@@ -61,24 +57,41 @@ public:
         ::ChunkPos const& chunkPos,
         ::IPreliminarySurfaceProvider const&
     ) /*override*/;
+
+    virtual ~AncientCityFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI AncientCityFeature(uint seed, ::BaseGameVersion const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) AncientCityFeature(uint seed, ::BaseGameVersion const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AncientCityFeature();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(uint seed, ::BaseGameVersion const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(uint seed, ::BaseGameVersion const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $isFeatureChunk(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isFeatureChunk(
         ::BiomeSource const& biomeSource,
         ::Random&            random,
         ::ChunkPos const&    chunkPos,
@@ -106,8 +119,6 @@ public:
         ::ChunkPos const& chunkPos,
         ::IPreliminarySurfaceProvider const&
     );
-
-
     // NOLINTEND
 
 public:

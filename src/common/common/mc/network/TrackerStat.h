@@ -6,30 +6,38 @@ struct TrackerStat {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk9416ad;
-    ::ll::UntypedStorage<4, 4>  mUnk9c82e2;
-    ::ll::UntypedStorage<4, 4>  mUnkff9a49;
-    ::ll::UntypedStorage<4, 4>  mUnkcec4f8;
-    ::ll::UntypedStorage<4, 4>  mUnk4894a5;
-    ::ll::UntypedStorage<8, 64> mUnk44afff;
-    ::ll::UntypedStorage<8, 64> mUnk4829bf;
+    ::ll::UntypedStorage<4, 4>                     mUnk70f9c2;
+    ::ll::UntypedStorage<4, 4>                     mUnk1f0987;
+    ::ll::UntypedStorage<4, 4>                     mUnk20e945;
+    ::ll::UntypedStorage<4, 4>                     mUnk87b9d0;
+    ::ll::UntypedStorage<4, 4>                     mUnk8fefc7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkf138ba;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk988bfe;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TrackerStat& operator=(TrackerStat const&);
-    TrackerStat(TrackerStat const&);
-    TrackerStat();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~TrackerStat();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TrackerStat& operator=(TrackerStat const&);
+    TrackerStat();
+    TrackerStat(TrackerStat const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

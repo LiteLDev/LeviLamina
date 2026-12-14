@@ -14,29 +14,47 @@ struct ActorUnloadedChunkTransferEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 12, ::ChunkKey>                      mFromChunkKey;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mActorStorageKey;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompoundTag>> mActorTag;
+    ::ChunkKey                       mFromChunkKey;
+    ::std::string                    mActorStorageKey;
+    ::std::unique_ptr<::CompoundTag> mActorTag;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorUnloadedChunkTransferEntry();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ActorUnloadedChunkTransferEntry(
         ::ChunkKey&                      fromChunkKey,
         ::std::string&                   actorStorageKey,
         ::std::unique_ptr<::CompoundTag> actorTag
     );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ActorUnloadedChunkTransferEntry(
+        ::ChunkKey&                      fromChunkKey,
+        ::std::string&                   actorStorageKey,
+        ::std::unique_ptr<::CompoundTag> actorTag
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorUnloadedChunkTransferEntry();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void*
-    $ctor(::ChunkKey& fromChunkKey, ::std::string& actorStorageKey, ::std::unique_ptr<::CompoundTag> actorTag);
+    $constructor(::ChunkKey& fromChunkKey, ::std::string& actorStorageKey, ::std::unique_ptr<::CompoundTag> actorTag);
+#endif
     // NOLINTEND
 };

@@ -6,7 +6,9 @@
 // clang-format off
 class LootTableContext;
 class Random;
+#if !defined(LL_PLAT_A)
 namespace Json { class Value; }
+#endif
 // clang-format on
 
 class LootItemCondition {
@@ -43,15 +45,15 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    LootItemCondition& operator=(LootItemCondition const&);
-    LootItemCondition(LootItemCondition const&);
-    LootItemCondition();
-
-public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~LootItemCondition() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~LootItemCondition();
+#endif
 
     virtual ::LootItemCondition::ConditionType getConditionType() const = 0;
 
@@ -59,8 +61,37 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LootItemCondition() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    LootItemCondition();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootItemCondition& operator=(LootItemCondition const&);
+    LootItemCondition(LootItemCondition const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::unique_ptr<::LootItemCondition> deserialize(::Json::Value const& object, bool);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

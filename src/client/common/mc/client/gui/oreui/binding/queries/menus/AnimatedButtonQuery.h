@@ -4,16 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/queries/menus/AnimatedButtonResourceObject.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
 // clang-format off
 class PlayerMessagingService;
-struct MessageData;
 namespace OreUI { class GameDependencies; }
 namespace OreUI { class IResourceAllowList; }
+struct MessageData;
 // clang-format on
 
 namespace OreUI {
@@ -22,25 +21,21 @@ class AnimatedButtonQuery : public ::OreUI::QueryBase<::OreUI::AnimatedButtonQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                             mAvailable;
-    ::ll::TypedStorage<8, 1440, ::OreUI::AnimatedButtonResourceObject>                    mResource;
-    ::ll::TypedStorage<8, 8, ::PlayerMessagingService&>                                   mPlayerMessagingService;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mResourceKey;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mLoadedMessageId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mLoadedMessageInstanceId;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>           mAvailable;
+    ::OreUI::AnimatedButtonResourceObject                      mResource;
+    ::PlayerMessagingService&                                  mPlayerMessagingService;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::std::string                                              mResourceKey;
+    ::std::string                                              mLoadedMessageId;
+    ::std::string                                              mLoadedMessageInstanceId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AnimatedButtonQuery& operator=(AnimatedButtonQuery const&);
-    AnimatedButtonQuery(AnimatedButtonQuery const&);
-    AnimatedButtonQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double) /*override*/;
+
+    virtual ~AnimatedButtonQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -54,15 +49,41 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AnimatedButtonQuery& operator=(AnimatedButtonQuery const&);
+    AnimatedButtonQuery();
+    AnimatedButtonQuery(AnimatedButtonQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::std::string const& resourceKey);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::std::string const& resourceKey);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update(double);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

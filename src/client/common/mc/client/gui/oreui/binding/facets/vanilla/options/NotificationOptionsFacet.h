@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,25 +18,25 @@ class NotificationOptionsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::N
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&> mOptions;
-    ::ll::TypedStorage<1, 1, bool>               mIsDirty;
+    ::IOptionRegistry& mOptions;
+    bool               mIsDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NotificationOptionsFacet& operator=(NotificationOptionsFacet const&);
-    NotificationOptionsFacet(NotificationOptionsFacet const&);
-    NotificationOptionsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~NotificationOptionsFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit NotificationOptionsFacet(::IOptionRegistry& options);
+#endif
+
     MCNAPI bool getDoNotAddonStackingWarning() const;
 
     MCNAPI bool getDoNotShowAlternativeStorageHasWorlds() const;
@@ -143,9 +145,39 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit NotificationOptionsFacet(::IOptionRegistry& options);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NotificationOptionsFacet& operator=(NotificationOptionsFacet const&);
+    NotificationOptionsFacet();
+    NotificationOptionsFacet(NotificationOptionsFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[28]> NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IOptionRegistry& options);
+#endif
     // NOLINTEND
 
 public:

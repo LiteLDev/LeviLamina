@@ -11,16 +11,11 @@ class AmbientSoundServerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::DynamicAmbientSound>> mDynamicSounds;
-    ::ll::TypedStorage<8, 32, ::std::string>                        mDefaultEventName;
-    ::ll::TypedStorage<4, 4, uint>                                  mReevaluationTimeTicks;
-    ::ll::TypedStorage<4, 4, uint>                                  mTicksSinceReevaluation;
+    ::std::vector<::DynamicAmbientSound> mDynamicSounds;
+    ::std::string                        mDefaultEventName;
+    uint                                 mReevaluationTimeTicks;
+    uint                                 mTicksSinceReevaluation;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AmbientSoundServerComponent& operator=(AmbientSoundServerComponent const&);
-    AmbientSoundServerComponent();
 
 public:
     // member functions
@@ -29,8 +24,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AmbientSoundServerComponent& operator=(AmbientSoundServerComponent const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::AmbientSoundServerComponent const&);
+    MCNAPI void* $constructor(::AmbientSoundServerComponent const&);
     // NOLINTEND
 };

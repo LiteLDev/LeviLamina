@@ -16,16 +16,18 @@ struct FoodItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::SharedTypes::Legacy::ItemDescriptor> mUsingConvertsTo;
-    ::ll::TypedStorage<4, 4, int>                                    mNutrition;
-    ::ll::TypedStorage<4, 4, float>                                  mSaturationModifier;
-    ::ll::TypedStorage<1, 1, bool>                                   mCanAlwaysEat;
+    ::SharedTypes::Legacy::ItemDescriptor mUsingConvertsTo;
+    int                                   mNutrition;
+    float                                 mSaturationModifier;
+    bool                                  mCanAlwaysEat;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~FoodItemComponent();
+#endif
     // NOLINTEND
 
 public:
@@ -37,13 +39,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -22,17 +22,17 @@ public:
     // clang-format on
 
     // Constraint inner types define
-    struct NoValidateValueTag {};
-
     using Description = ::cereal::internal::ConstraintDescription;
 
     using TypeInfo = ::entt::type_info;
 
+    struct NoValidateValueTag {};
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::cereal::internal::InputConstraintData> mInputConstraint;
-    ::ll::TypedStorage<1, 1, ::cereal::ContextArea>                    mContextArea;
+    ::cereal::internal::InputConstraintData mInputConstraint;
+    ::cereal::ContextArea                   mContextArea;
     // NOLINTEND
 
 public:
@@ -46,11 +46,41 @@ public:
 
     virtual uint64 doMinInputLength() const;
 
-    virtual ~Constraint() = default;
+    virtual ~Constraint();
 
     virtual ::cereal::Constraint const* subConstraint(uint64 index) const;
 
     virtual ::entt::type_info const& info() const = 0;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::cereal::ContextArea contextArea() const;
+
+    MCNAPI ::cereal::internal::ConstraintDescription description(::cereal::ContextArea req) const;
+
+    MCNAPI uint64 maxInputLength() const;
+
+    MCNAPI void setContextArea(::cereal::ContextArea area);
+
+    MCNAPI void setMaxInputLength(uint64 value);
+
+    MCNAPI void validate(::entt::meta_any const& any, ::cereal::SerializerContext& context) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Constraint() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -61,8 +91,6 @@ public:
     MCNAPI uint64 $doMinInputLength() const;
 
     MCNAPI ::cereal::Constraint const* $subConstraint(uint64 index) const;
-
-
     // NOLINTEND
 
 public:

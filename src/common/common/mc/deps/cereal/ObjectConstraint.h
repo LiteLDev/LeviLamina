@@ -16,7 +16,9 @@ namespace cereal {
 class ObjectConstraint : public ::cereal::ConstraintHandle<::cereal::ObjectConstraint> {
 public:
     // ObjectConstraint inner types define
+#if !defined(LL_PLAT_A)
     using Base = ::cereal::ConstraintHandle<::cereal::ObjectConstraint>;
+#endif
 
 public:
     // virtual functions

@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/systems/ISystem.h"
+#endif
 #include "mc/deps/ecs/systems/ITickingSystem.h"
 
 // auto generated forward declare list

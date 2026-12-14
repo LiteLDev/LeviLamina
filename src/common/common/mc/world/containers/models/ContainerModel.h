@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/ContainerType.h"
 #include "mc/world/ContainerContentChangeListener.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/containers/ContainerEnumName.h"
+#endif
 #include "mc/world/containers/FullContainerName.h"
 #include "mc/world/containers/models/ContainerCategory.h"
 #include "mc/world/containers/models/ContainerExpandStatus.h"
@@ -13,6 +16,10 @@
 // clang-format off
 class Container;
 class ContainerWeakRef;
+#if defined(LL_PLAT_A)
+class DynamicContainerTracker;
+class ItemDescriptor;
+#endif
 class ItemInstance;
 class ItemStack;
 class ItemStackBase;
@@ -24,29 +31,20 @@ class ContainerModel : public ::ContainerContentChangeListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const>                 mIsClientSide;
-    ::ll::TypedStorage<8, 32, ::std::string>             mContainerStringName;
-    ::ll::TypedStorage<4, 12, ::FullContainerName const> mFullContainerName;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::SharedTypes::Legacy::ContainerType,
-            ::std::function<void(int, ::ItemStack const&, ::ItemStack const&)>>>
+    bool const                mIsClientSide;
+    ::std::string             mContainerStringName;
+    ::FullContainerName const mFullContainerName;
+    ::std::unordered_map<
+        ::SharedTypes::Legacy::ContainerType,
+        ::std::function<void(int, ::ItemStack const&, ::ItemStack const&)>>
         mTrackedOnContainerChangedCallbacks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::function<void(int, ::ItemStack const&, ::ItemStack const&)>>>
-        mOnContainerChangedCallbacks;
-    ::ll::TypedStorage<8, 64, ::std::function<void(int, ::ItemStack const&, ::ItemStack const&)>>
-                                                          mPlayerNotificationCallbacks;
-    ::ll::TypedStorage<4, 4, ::ContainerCategory>         mContainerCategory;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SlotData>>  mItemSource;
-    ::ll::TypedStorage<8, 8, ::SparseContainerClient*>    mClientUIContainer;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>> mItems;
+    ::std::vector<::std::function<void(int, ::ItemStack const&, ::ItemStack const&)>> mOnContainerChangedCallbacks;
+    ::std::function<void(int, ::ItemStack const&, ::ItemStack const&)>                mPlayerNotificationCallbacks;
+    ::ContainerCategory                                                               mContainerCategory;
+    ::std::vector<::SlotData>                                                         mItemSource;
+    ::SparseContainerClient*                                                          mClientUIContainer;
+    ::std::vector<::ItemStack>                                                        mItems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ContainerModel();
 
 public:
     // virtual functions
@@ -107,17 +105,42 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ContainerModel(
-        ::FullContainerName const& fullContainerName,
-        int                        containerSize,
-        ::ContainerCategory        containerCategory,
-        bool                       isClientSide
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ContainerModel(::FullContainerName const& fullContainerName, int containerSize, ::ContainerCategory containerCategory, bool isClientSide);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _notifyPlayer(int modelSlot, ::ItemStack const& oldItem, ::ItemStack const& newItem);
+#endif
 
     MCNAPI void
     _onClientUIItemNetworkChanged(int containerSlot, ::ItemStack const& oldItem, ::ItemStack const& newItem);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool _useLegacyTransactions() const;
+
+    MCNAPI ::SparseContainerClient const* getClientUIContainer() const;
+
+    MCNAPI ::ContainerEnumName getContainerEnumName() const;
+
+    MCNAPI int getContainerSlot(int modelSlot) const;
+
+    MCNAPI ::std::string const& getContainerStringName() const;
+
+    MCNAPI ::FullContainerName getFullContainerName() const;
+
+    MCNAPI int getItemCount(::ItemDescriptor const& descriptor) const;
+
+    MCNAPI int getModelSlot(int containerSlot) const;
+
+    MCNAPI bool isContainerSlotInRange(int containerSlot) const;
+
+    MCNAPI bool isIntermediaryCategory() const;
+#endif
+
     MCNAPI void networkUpdateItem(int modelSlot, ::ItemStack const& oldItem, ::ItemStack const& newItem);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void receiveContainerLifetimes(::DynamicContainerTracker const& tracker);
+#endif
 
     MCNAPI void
     registerOnContainerChangedCallback(::std::function<void(int, ::ItemStack const&, ::ItemStack const&)> callback);
@@ -125,13 +148,28 @@ public:
     MCNAPI void
     registerPlayerNotificationCallback(::std::function<void(int, ::ItemStack const&, ::ItemStack const&)> callback);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void resize(int containerSize);
+#endif
+
     MCNAPI void setClientUIContainer(::SparseContainerClient* clientUIContainer);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setItemSource(int slot, ::SlotData const& srcSlot);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::FullContainerName const& fullContainerName,
         int                        containerSize,
         ::ContainerCategory        containerCategory,
@@ -142,23 +180,23 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD void $postInit();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $postInit();
 
-    MCAPI void $releaseResources();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $releaseResources();
 
-    MCAPI void $containerContentChanged(int slot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $containerContentChanged(int slot);
 
-    MCAPI int $getContainerSize() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getContainerSize() const;
 
-    MCAPI int $getFilteredContainerSize() const;
+    LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI) int $getFilteredContainerSize() const;
 
-    MCFOLD void $tick(int selectedSlot);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $tick(int selectedSlot);
 
     MCNAPI ::ContainerWeakRef $getContainerWeakRef() const;
 
@@ -166,42 +204,45 @@ public:
 
     MCNAPI ::std::vector<::ItemStack> const& $getItems() const;
 
-    MCAPI ::ItemInstance const& $getItemInstance(int modelSlot) const;
+    LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI)::ItemInstance const& $getItemInstance(int modelSlot) const;
 
-    MCAPI ::ItemStackBase const& $getItemStackBase(int modelSlot) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStackBase const& $getItemStackBase(int modelSlot) const;
 
-    MCFOLD bool $isItemInstanceBased() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isItemInstanceBased() const;
 
     MCNAPI void $setItem(int modelSlot, ::ItemStack const& item);
 
     MCNAPI bool $isValid();
 
-    MCFOLD bool $isItemFiltered(::ItemStackBase const& item) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isItemFiltered(::ItemStackBase const& item) const;
 
-    MCFOLD bool $isExpanableItemFiltered(int index) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isExpanableItemFiltered(int index) const;
 
-    MCFOLD ::ContainerExpandStatus $getItemExpandStatus(int itemId) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::ContainerExpandStatus $getItemExpandStatus(int itemId) const;
 
-    MCFOLD ::std::string const& $getItemGroupName(int itemId) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::string const& $getItemGroupName(int itemId) const;
 
-    MCFOLD void $switchItemExpando(int itemId);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $switchItemExpando(int itemId);
 
-    MCFOLD bool $isSlotDisabled(int slot) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isSlotDisabled(int slot) const;
 
-    MCFOLD void $refreshContainer(bool fullRefresh);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $refreshContainer(bool fullRefresh);
 
     MCNAPI ::Container* $_getContainer() const;
 
-    MCFOLD int $_getContainerOffset() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $_getContainerOffset() const;
 
-    MCNAPI void $_init();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $_init();
 
-#ifdef LL_PLAT_S
-    MCAPI void $_onItemChanged(int modelSlot, ::ItemStack const& oldItem, ::ItemStack const& newItem);
-#else // LL_PLAT_C
-    MCNAPI void $_onItemChanged(int modelSlot, ::ItemStack const& oldItem, ::ItemStack const& newItem);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $_onItemChanged(int modelSlot, ::ItemStack const& oldItem, ::ItemStack const& newItem);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 #endif
-
-
     // NOLINTEND
 };

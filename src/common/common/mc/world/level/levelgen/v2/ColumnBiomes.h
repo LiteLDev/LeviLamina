@@ -13,8 +13,8 @@ struct ColumnBiomes {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeIdType>> mBiomes;
-    ::ll::TypedStorage<1, 1, bool>                          mEnumerated;
+    ::std::vector<::BiomeIdType> mBiomes;
+    bool                         mEnumerated;
     // NOLINTEND
 };
 

@@ -3,13 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/item/Item.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/item/ItemIconInfoType.h"
+#endif
 #include "mc/world/item/RangedWeaponItem.h"
 #include "mc/world/item/ResolvedItemIconInfo.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
-class Item;
 class ItemStackBase;
 // clang-format on
 
@@ -17,12 +20,8 @@ class BowItem : public ::RangedWeaponItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 192, ::ResolvedItemIconInfo[3]> mFrame;
+    ::ResolvedItemIconInfo mFrame[3];
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BowItem();
 
 public:
     // virtual functions
@@ -35,6 +34,8 @@ public:
     virtual int getEnchantSlot() const /*override*/;
 
     virtual void enchantProjectile(::ItemStackBase const& weapon, ::Actor& projectile) const /*override*/;
+
+    virtual ~BowItem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -44,9 +45,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BowItem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, int id);
+    MCNAPI void* $constructor(::std::string const& name, int id);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -60,7 +75,13 @@ public:
     MCNAPI int $getEnchantSlot() const;
 
     MCNAPI void $enchantProjectile(::ItemStackBase const& weapon, ::Actor& projectile) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

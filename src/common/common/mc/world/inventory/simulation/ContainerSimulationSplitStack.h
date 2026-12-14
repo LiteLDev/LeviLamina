@@ -9,7 +9,19 @@ struct ContainerSimulationSplitStack {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::ContainerValidationSlotData> mContainerSlot;
-    ::ll::TypedStorage<4, 4, int>                            mAddedCount;
+    ::ContainerValidationSlotData mContainerSlot;
+    int                           mAddedCount;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerSimulationSplitStack(::ContainerValidationSlotData const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerSimulationSplitStack();
     // NOLINTEND
 };

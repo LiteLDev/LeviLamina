@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -21,24 +20,22 @@ class DataStoreSetCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::DataS
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OreUI::GameDependencies const*>      mGame;
-    ::ll::TypedStorage<8, 8, ::OreUI::ClientDependencies const*>    mClient;
-    ::ll::TypedStorage<8, 8, ::Bedrock::DDUI::DataStoreSyncClient*> mDataStore;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, ::std::string>>
-        mSetString;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, double>>
-        mSetNumber;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, bool>>
-        mSetBool;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string>>
-        mButtonPress;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string>>
-                                                                 mCloseButtonPress;
-    ::ll::TypedStorage<8, 8, ::PacketSender*>                    mPacketSender;
-    ::ll::TypedStorage<8, 8, ::GameplayUI::DataDrivenScreenAPI*> mDataDrivenScreenAPI;
+    ::OreUI::GameDependencies const*                                    mGame;
+    ::OreUI::ClientDependencies const*                                  mClient;
+    ::Bedrock::DDUI::DataStoreSyncClient*                               mDataStore;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetString;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetNumber;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetBool;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mButtonPress;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mCloseButtonPress;
+    ::PacketSender*                                                     mPacketSender;
+    ::GameplayUI::DataDrivenScreenAPI*                                  mDataDrivenScreenAPI;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~DataStoreSetCommandGroup() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,6 +52,40 @@ public:
     MCNAPI void setNumber(::std::string dataStoreName, ::std::string property, ::std::string path, double data);
 
     MCNAPI void setString(::std::string dataStoreName, ::std::string property, ::std::string path, ::std::string data);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DataStoreSetCommandGroup(
+        ::Bedrock::DDUI::DataStoreSyncClient*,
+        ::GameplayUI::DataDrivenScreenAPI*,
+        ::PacketSender*
+    );
+
+    DataStoreSetCommandGroup(::OreUI::GameDependencies const&, ::OreUI::ClientDependencies const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataStoreSetCommandGroup();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

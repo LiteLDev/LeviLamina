@@ -27,10 +27,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float>                                 mDist;
-        ::ll::TypedStorage<8, 8, ::ChunkPos>                            mChunkPos;
-        ::ll::TypedStorage<8, 8, uint64>                                mSubChunkIndex;
-        ::ll::TypedStorage<8, 8, ::std::vector<::SubChunkLightUpdate>*> mAlteredBlockList;
+        float                                 mDist;
+        ::ChunkPos                            mChunkPos;
+        uint64                                mSubChunkIndex;
+        ::std::vector<::SubChunkLightUpdate>* mAlteredBlockList;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        RelightingChunkElement(float, ::ChunkPos, uint64, ::std::vector<::SubChunkLightUpdate>*);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        RelightingChunkElement();
         // NOLINTEND
     };
 
@@ -38,42 +50,71 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::vector<::SubChunkLightUpdate>>> mAlteredSubchunkBlockList;
+        ::std::vector<::std::vector<::SubChunkLightUpdate>> mAlteredSubchunkBlockList;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~RuntimeLightingSubchunkList();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit RuntimeLightingSubchunkList(ushort const);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        RuntimeLightingSubchunkList();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ChunkPos, ::RuntimeLightingManager::RuntimeLightingSubchunkList>>
-                                                                                               mLevelChunksToLight;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RuntimeLightingManager::RelightingChunkElement>> mListOfChunksToProcess;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SubChunkPos>>                                    mProcessedSubchunks;
-    ::ll::TypedStorage<8, 8, ::Dimension&>                                                     mDimension;
-    ::ll::TypedStorage<1, 1, bool>                                                             mWorkerScheduled;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                                       mLightingTimeboxTime;
+    ::std::unordered_map<::ChunkPos, ::RuntimeLightingManager::RuntimeLightingSubchunkList> mLevelChunksToLight;
+    ::std::vector<::RuntimeLightingManager::RelightingChunkElement>                         mListOfChunksToProcess;
+    ::std::vector<::SubChunkPos>                                                            mProcessedSubchunks;
+    ::Dimension&                                                                            mDimension;
+    bool                                                                                    mWorkerScheduled;
+    ::std::chrono::nanoseconds                                                              mLightingTimeboxTime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RuntimeLightingManager& operator=(RuntimeLightingManager const&);
-    RuntimeLightingManager(RuntimeLightingManager const&);
-    RuntimeLightingManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RuntimeLightingManager() = default;
+    virtual ~RuntimeLightingManager();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit RuntimeLightingManager(::Dimension& dimension);
+#endif
+
     MCNAPI void _getListOfChunksWithPlayerDistance();
 
     MCNAPI void _relightChunks(::std::chrono::nanoseconds timeLimit);
 
     MCNAPI void _removeProcessedSubchunks();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void flushRunTimeLighting();
+#endif
 
     MCNAPI void updateBlockLight(
         ::BlockPos const& blockPos,
@@ -83,6 +124,36 @@ public:
         ::Brightness      newAbsorption,
         bool              isSkyLight
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit RuntimeLightingManager(::Dimension& dimension);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RuntimeLightingManager& operator=(RuntimeLightingManager const&);
+    RuntimeLightingManager();
+    RuntimeLightingManager(RuntimeLightingManager const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Dimension& dimension);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

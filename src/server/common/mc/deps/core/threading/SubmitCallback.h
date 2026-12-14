@@ -25,43 +25,51 @@ public:
         // NOLINTBEGIN
         ::ll::UntypedStorage<8, 8> mUnka8fc39;
         ::ll::UntypedStorage<8, 8> mUnka911f4;
-        ::ll::UntypedStorage<8, 8> mUnk2ff6ae;
+        ::ll::UntypedStorage<8, 8> mUnk444d0f;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         CallbackRegistration& operator=(CallbackRegistration const&);
-        CallbackRegistration(CallbackRegistration const&);
         CallbackRegistration();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnkba02c8;
-    ::ll::UntypedStorage<8, 80>  mUnk474fe3;
-    ::ll::UntypedStorage<8, 768> mUnk1f5ad9;
-    ::ll::UntypedStorage<8, 768> mUnk3f34af;
-    ::ll::UntypedStorage<8, 16>  mUnk664b47;
-    ::ll::UntypedStorage<4, 4>   mUnk6361e9;
-    ::ll::UntypedStorage<8, 8>   mUnk6d7d9a;
+    ::ll::UntypedStorage<8, 8>   mUnkbf6148;
+    ::ll::UntypedStorage<8, 80>  mUnke0dca7;
+    ::ll::UntypedStorage<8, 768> mUnkc8a4e5;
+    ::ll::UntypedStorage<8, 768> mUnk4bf80b;
+    ::ll::UntypedStorage<8, 16>  mUnkae97ef;
+    ::ll::UntypedStorage<4, 4>   mUnk2ff86d;
+    ::ll::UntypedStorage<8, 8>   mUnk66201e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SubmitCallback& operator=(SubmitCallback const&);
-    SubmitCallback(SubmitCallback const&);
-    SubmitCallback();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI long Register(
+    MCNAPI int Register(
         void* context,
         void (*callback)(void*, ::XTaskQueueObject*, ::XTaskQueuePort),
         ::XTaskQueueRegistrationToken* token
     );
 
     MCNAPI void Unregister(::XTaskQueueRegistrationToken token);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SubmitCallback(::XTaskQueueObject*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SubmitCallback& operator=(SubmitCallback const&);
+    SubmitCallback();
     // NOLINTEND
 };

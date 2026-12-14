@@ -10,12 +10,6 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnk52ef4d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Capabilities& operator=(Capabilities const&);
-    Capabilities(Capabilities const&);
-    Capabilities();
 };
 
 } // namespace Scripting

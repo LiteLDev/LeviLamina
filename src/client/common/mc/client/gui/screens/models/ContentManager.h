@@ -7,11 +7,8 @@
 #include "mc/client/gui/screens/models/ContentManagerContextCollection.h"
 #include "mc/client/gui/screens/models/ContentType.h"
 #include "mc/client/gui/screens/models/IContentManager.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/resource/PackType.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/level/LevelListCacheObserver.h"
 
 // auto generated forward declare list
@@ -40,14 +37,11 @@ class ResourcePackManager;
 class StoreCatalogRepository;
 class TaskGroup;
 class WorldTemplateManager;
-struct ContentItem;
-struct ContentSource;
-struct InvalidPacksFilterGroup;
-struct RealmPackManagerContentSource;
 namespace Bedrock::PubSub { class Subscription; }
-namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace ContentManagerUtils { class SourcesAsyncReloader; }
 namespace Core { class FilePathManager; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace Realms { class RealmsServicePackSource; }
 namespace Realms { struct Content; }
 namespace Realms { struct RealmId; }
@@ -55,57 +49,56 @@ namespace StorageManager { class ContentItemProvider; }
 namespace StorageManager { class IContentHandler; }
 namespace StorageManager { class WorldConverter; }
 namespace mce { class UUID; }
+struct ContentItem;
+struct ContentSource;
+struct InvalidPacksFilterGroup;
+struct RealmPackManagerContentSource;
 // clang-format on
 
+#if defined(LL_PLAT_C)
 class ContentManager : public ::IContentManager,
                        public ::LevelListCacheObserver,
-                       public ::std::enable_shared_from_this<::ContentManager> {
+                       public ::std::enable_shared_from_this<::ContentManager>
+#else
+class ContentManager : public ::IContentManager,
+                       public ::std::enable_shared_from_this<::ContentManager>,
+                       public ::LevelListCacheObserver
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::ContentManager>>                                  mSelf;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IWorldTemplateManager>>             mWorldTemplateManager;
-    ::ll::TypedStorage<8, 8, ::IPackManifestFactory&>                                             mPackManifestFactory;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::MutableContentItemCollection>>> mContent;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ContentSource>>>                  mContentSources;
-    ::ll::TypedStorage<8, 24, ::ContentManagerContextCollection>                                  mContexts;
-    ::ll::TypedStorage<8, 8, uint64>                                                              mContentId;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IContentCatalogPackSource>> mCatalogResourcePackSource;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::Realms::RealmsServicePackSource>>>
-                                                                                      mRealmsServicePackSources;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::CachedHostPackIdProvider>>            mCachedHostPackIdProvider;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ContentManagerProxy>>                mProxy;
-    ::ll::TypedStorage<1, 1, bool>                                                    mInitialized;
-    ::ll::TypedStorage<8, 32, ::std::string const>                                    WORLD_RESOURCE_PACK_FILENAME;
-    ::ll::TypedStorage<8, 32, ::std::string const>                                    WORLD_BEHAVIOR_PACK_FILENAME;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager>> mFilePathManager;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex>                                     mMutex;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IContentManagerFactory>>             mFactory;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::ContentManagerUtils::SourcesAsyncReloader>>>
-                                                                                    mReloadSourcesAsync;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>> mEntitlementManager;
-    ::ll::TypedStorage<8, 48, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
-        mReloadViewsPublisher;
-    ::ll::TypedStorage<8, 48, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
-                                                                                      mDeleteContentPublisher;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::StorageManager::ContentItemProvider>> mWeakStorageContentItemProvider;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::StorageManager::IContentHandler>>>
-        mStorageContentHandler;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::StorageManager::WorldConverter>()>>
-                                                                                 mStorageWorldConverterConstructor;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::StorageManager::WorldConverter>> mWeakStorageWorldConverter;
+    ::std::weak_ptr<::ContentManager>                                   mSelf;
+    ::Bedrock::NotNullNonOwnerPtr<::IWorldTemplateManager>              mWorldTemplateManager;
+    ::IPackManifestFactory&                                             mPackManifestFactory;
+    ::gsl::not_null<::std::shared_ptr<::MutableContentItemCollection>>  mContent;
+    ::std::vector<::std::unique_ptr<::ContentSource>>                   mContentSources;
+    ::ContentManagerContextCollection                                   mContexts;
+    uint64                                                              mContentId;
+    ::Bedrock::NonOwnerPointer<::IContentCatalogPackSource>             mCatalogResourcePackSource;
+    ::std::vector<::std::unique_ptr<::Realms::RealmsServicePackSource>> mRealmsServicePackSources;
+    ::std::weak_ptr<::CachedHostPackIdProvider>                         mCachedHostPackIdProvider;
+    ::std::unique_ptr<::ContentManagerProxy>                            mProxy;
+    bool                                                                mInitialized;
+    ::std::string const                                                 WORLD_RESOURCE_PACK_FILENAME;
+    ::std::string const                                                 WORLD_BEHAVIOR_PACK_FILENAME;
+    ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager>              mFilePathManager;
+    LL_PLATVAL_SC(::std::shared_timed_mutex, ::std::shared_mutex) mMutex;
+    ::std::unique_ptr<::IContentManagerFactory>                                     mFactory;
+    ::gsl::not_null<::std::shared_ptr<::ContentManagerUtils::SourcesAsyncReloader>> mReloadSourcesAsync;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>                            mEntitlementManager;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>                                  mReloadViewsPublisher;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>                                  mDeleteContentPublisher;
+    ::std::weak_ptr<::StorageManager::ContentItemProvider>                          mWeakStorageContentItemProvider;
+    ::gsl::not_null<::std::unique_ptr<::StorageManager::IContentHandler>>           mStorageContentHandler;
+    ::std::function<::std::shared_ptr<::StorageManager::WorldConverter>()>          mStorageWorldConverterConstructor;
+    ::std::weak_ptr<::StorageManager::WorldConverter>                               mWeakStorageWorldConverter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ContentManager& operator=(ContentManager const&);
-    ContentManager(ContentManager const&);
-    ContentManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ContentManager() /*override*/ = default;
+    virtual ~ContentManager() /*override*/;
 
     virtual ::ContentSource* loadContent(::ContentType contentType, ::ContentFlags flags) /*override*/;
 
@@ -250,6 +243,12 @@ public:
         ::std::function<::std::shared_ptr<::StorageManager::WorldConverter>()> storageWorldConverterConstructor
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ContentSource* _addContentSource(::std::unique_ptr<::ContentSource> source);
+
+    MCNAPI ::IContentCatalogPackSource& _createContentCatalogPackSource(bool enabled);
+#endif
+
     MCNAPI void _removeContentItemsFromSource(::gsl::not_null<::ContentSource*> source);
 
     MCNAPI void _retrievePackSources(::PackType packType, ::std::vector<::PackSource*>& packSources);
@@ -259,11 +258,41 @@ public:
         ::PackType                                                  packType,
         ::std::vector<::gsl::not_null<::std::shared_ptr<::Pack>>>&& servicePackData
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void initExistanceTracking(::std::weak_ptr<::ContentManager> self);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContentManager(
+        ::std::unique_ptr<::IContentManagerFactory>,
+        ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>,
+        ::Bedrock::NotNullNonOwnerPtr<::IWorldTemplateManager>,
+        ::IPackManifestFactory&,
+        ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager>,
+        ::std::unique_ptr<::StorageManager::IContentHandler>,
+        ::std::function<::std::shared_ptr<::StorageManager::WorldConverter>()>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContentManager& operator=(ContentManager const&);
+    ContentManager();
+    ContentManager(ContentManager const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void _addPackSourceIfValid(::std::vector<::PackSource*>& packSources, ::PackSource* packSource);
+#endif
+
     MCNAPI static void _deleteContent(
         ::std::vector<::std::shared_ptr<::ContentItem const>> const& contentItems,
         ::std::function<void(::ContentSource&, ::std::vector<::std::shared_ptr<::ContentItem const>> const&)>
@@ -274,7 +303,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ILevelListCache&                                                     levelListCache,
         ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager> const&           worldTemplateManager,
         ::IResourcePackRepository&                                             resourcePackRepository,
@@ -289,6 +318,14 @@ public:
         ::std::unique_ptr<::StorageManager::IContentHandler>                   storageContentHandler,
         ::std::function<::std::shared_ptr<::StorageManager::WorldConverter>()> storageWorldConverterConstructor
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -405,5 +442,15 @@ public:
     MCNAPI ::Bedrock::PubSub::Subscription $registerToReloadViews(::std::function<void()> callback);
 
     MCNAPI ::Bedrock::PubSub::Subscription $registerToDeleteContent(::std::function<void()> callback);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForLevelListCacheObserver();
+#endif
     // NOLINTEND
 };

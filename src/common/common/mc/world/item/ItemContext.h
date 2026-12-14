@@ -24,27 +24,30 @@ class ItemContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ItemContextType>                    mItemContextType;
-    ::ll::TypedStorage<8, 8, ::Container*>                         mContainer;
-    ::ll::TypedStorage<4, 4, int>                                  mSlot;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::EquipmentSlot> mEquipmentSlot;
-    ::ll::TypedStorage<8, 8, ::BlockSource*>                       mBlockSource;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                          mBlockPos;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                     mEntityRef;
-    ::ll::TypedStorage<8, 160, ::std::optional<::ItemStack>>       mItemStackContainer;
+    ::ItemContextType                    mItemContextType;
+    ::Container*                         mContainer;
+    int                                  mSlot;
+    ::SharedTypes::Legacy::EquipmentSlot mEquipmentSlot;
+    ::BlockSource*                       mBlockSource;
+    ::BlockPos                           mBlockPos;
+    ::WeakEntityRef                      mEntityRef;
+    ::std::optional<::ItemStack>         mItemStackContainer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemContext(ItemContext const&);
-    ItemContext();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ItemContext(::BlockSource& region, ::BlockPos const& containerPos, int slot);
+
     MCNAPI ItemContext(::ItemStack const& item, int slot);
 
-    MCNAPI ItemContext(::BlockSource& region, ::BlockPos const& containerPos, int slot);
+#if defined(LL_PLAT_A)
+    MCNAPI ItemContext(::WeakEntityRef const& entityRef, ::SharedTypes::Legacy::EquipmentSlot equipmentSlot);
+
+    MCNAPI ItemContext(::WeakEntityRef const& entityRef, int slot);
+#endif
+
+    MCNAPI ~ItemContext();
 
     MCNAPI void _setItem(::ItemStack const& item);
 
@@ -59,6 +62,10 @@ public:
     MCNAPI ::std::optional<::std::vector<::std::string>> getCanDestroy() const;
 
     MCNAPI ::std::optional<::std::vector<::std::string>> getCanPlaceOn() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Container const* getContainer() const;
+#endif
 
     MCNAPI ::std::optional<::std::variant<double, float, bool, ::std::string, ::Vec3>>
     getDynamicProperty(::std::string const& collection, ::std::string const& key) const;
@@ -81,6 +88,10 @@ public:
 
     MCNAPI ::std::optional<::std::string> getNameTag() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getSlot() const;
+#endif
+
     MCNAPI ::std::optional<::std::vector<::ItemTag>> getTags() const;
 
     MCNAPI ::std::optional<bool> hasItem() const;
@@ -93,7 +104,9 @@ public:
 
     MCNAPI bool isValid() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::ItemContext& operator=(::ItemContext const&);
+#endif
 
     MCNAPI bool setAmount(int amount);
 
@@ -107,6 +120,10 @@ public:
         ::std::optional<::std::variant<double, float, bool, ::std::string, ::Vec3>> const& optionalValue
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool setItem(::ItemStack const& stack);
+#endif
+
     MCNAPI bool setKeepOnDeath(bool value);
 
     MCNAPI bool setLockMode(::ItemLockMode lockMode);
@@ -114,13 +131,40 @@ public:
     MCNAPI bool setLore(::std::optional<::std::vector<::std::string>> const& loreList);
 
     MCNAPI bool setNameTag(::std::optional<::std::string> nameTag);
+    // NOLINTEND
 
-    MCNAPI ~ItemContext();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemContext(::WeakEntityRef const&, ::ItemContextType, int);
+
+#if !defined(LL_PLAT_A)
+    ItemContext(::WeakEntityRef const& entityRef, ::SharedTypes::Legacy::EquipmentSlot equipmentSlot);
+
+    ItemContext(::WeakEntityRef const& entityRef, int slot);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ItemContext();
+    ItemContext(ItemContext const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ItemContext();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ItemContext createPlayerEnderInventoryContext(::WeakEntityRef const& entityRef, int slot);
+#endif
+
     MCNAPI static bool
     setEquipment(::ItemStack const& item, ::SharedTypes::Legacy::EquipmentSlot equipmentSlot, ::Mob& mob);
     // NOLINTEND
@@ -128,14 +172,20 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ItemStack const& item, int slot);
+    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos const& containerPos, int slot);
 
-    MCNAPI void* $ctor(::BlockSource& region, ::BlockPos const& containerPos, int slot);
+    MCNAPI void* $constructor(::ItemStack const& item, int slot);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::WeakEntityRef const& entityRef, ::SharedTypes::Legacy::EquipmentSlot equipmentSlot);
+
+    MCNAPI void* $constructor(::WeakEntityRef const& entityRef, int slot);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -8,10 +8,10 @@ class Storage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                     mReadableBytes;
-    ::ll::TypedStorage<8, 8, uint64>                     mWriteableBytes;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<char[0]>> mReadStorage;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<char[0]>> mWriteStorage;
+    uint64                    mReadableBytes;
+    uint64                    mWriteableBytes;
+    ::std::unique_ptr<char[]> mReadStorage;
+    ::std::unique_ptr<char[]> mWriteStorage;
     // NOLINTEND
 
 public:
@@ -21,9 +21,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Storage(::OperationNodeDetails::Storage const&) = default;
+
+    Storage(::OperationNodeDetails::Storage&&) = default;
+
+    explicit Storage(uint64);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Storage& operator=(Storage const&);
+    Storage();
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

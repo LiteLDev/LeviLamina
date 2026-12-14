@@ -8,6 +8,7 @@ namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 namespace PacketSerialization {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void bindPackets(::cereal::ReflectionCtx& ctx);

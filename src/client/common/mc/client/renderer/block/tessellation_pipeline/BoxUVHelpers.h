@@ -11,6 +11,7 @@ namespace ClientBlockPipeline { struct BoxSchematic; }
 // clang-format on
 
 namespace ClientBlockPipeline::BoxUVHelpers {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void computeBoxUvs(

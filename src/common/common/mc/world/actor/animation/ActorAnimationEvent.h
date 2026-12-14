@@ -18,16 +18,12 @@ class ActorAnimationEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>   mExpression;
-    ::ll::TypedStorage<8, 48, ::HashedString>     mCommand;
-    ::ll::TypedStorage<4, 4, ::CurrentCmdVersion> mCommandVersion;
-    ::ll::TypedStorage<8, 32, ::std::string>      mEvent;
-    ::ll::TypedStorage<4, 4, float>               mTime;
+    ::ExpressionNode    mExpression;
+    ::HashedString      mCommand;
+    ::CurrentCmdVersion mCommandVersion;
+    ::std::string       mEvent;
+    float               mTime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorAnimationEvent();
 
 public:
     // member functions
@@ -43,9 +39,15 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorAnimationEvent() = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         float                     time,
         ::std::string const&      event,
         ::CurrentCmdVersion const commandVersion,

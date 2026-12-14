@@ -13,33 +13,28 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class PanicGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                                  mMob;
-    ::ll::TypedStorage<8, 8, ::Mob*>                                                  mHurtByMob;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ActorDamageCause>> mDamageCauses;
-    ::ll::TypedStorage<1, 1, bool>                                                    mIgnoreMobDamage;
-    ::ll::TypedStorage<1, 1, bool>                                                    mPanicOnAllCauses;
-    ::ll::TypedStorage<1, 1, bool>                                                    mForceUse;
-    ::ll::TypedStorage<1, 1, bool>                                                    mPreferWater;
-    ::ll::TypedStorage<1, 1, bool>                                                    mCanTeleportToOwner;
-    ::ll::TypedStorage<4, 4, float>                                                   mSpeedMultipler;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                                 mTargetPosition;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>                  mSoundEvent;
-    ::ll::TypedStorage<4, 8, ::FloatRange>                                            mSoundIntervalRange;
-    ::ll::TypedStorage<8, 8, ::Tick>                                                  mNextSoundEventTick;
-    ::ll::TypedStorage<8, 8, ::Tick>                                                  mNextNavigationTick;
+    ::Mob&                                                 mMob;
+    ::Mob*                                                 mHurtByMob;
+    ::std::vector<::SharedTypes::Legacy::ActorDamageCause> mDamageCauses;
+    bool                                                   mIgnoreMobDamage;
+    bool                                                   mPanicOnAllCauses;
+    bool                                                   mForceUse;
+    bool                                                   mPreferWater;
+    bool                                                   mCanTeleportToOwner;
+    float                                                  mSpeedMultipler;
+    ::Vec3                                                 mTargetPosition;
+    ::SharedTypes::Legacy::LevelSoundEvent                 mSoundEvent;
+    ::FloatRange                                           mSoundIntervalRange;
+    ::Tick                                                 mNextSoundEventTick;
+    ::Tick                                                 mNextNavigationTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PanicGoal& operator=(PanicGoal const&);
-    PanicGoal(PanicGoal const&);
-    PanicGoal();
 
 public:
     // virtual functions
@@ -55,14 +50,78 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~PanicGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PanicGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI bool _shouldTryToMoveAway();
 
     MCNAPI ::std::optional<::Vec3> _tryGeneratePathEnd() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PanicGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    PanicGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
+    PanicGoal(
+        ::Mob&,
+        ::std::string,
+        ::GoalId const&,
+        float,
+        bool,
+        ::SharedTypes::Legacy::LevelSoundEvent,
+        ::FloatRange,
+        bool,
+        bool,
+        ::std::vector<::SharedTypes::Legacy::ActorDamageCause>
+    );
+
+    PanicGoal(
+        ::Mob&,
+        float,
+        bool,
+        ::SharedTypes::Legacy::LevelSoundEvent,
+        ::FloatRange,
+        bool,
+        bool,
+        ::std::vector<::SharedTypes::Legacy::ActorDamageCause>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PanicGoal& operator=(PanicGoal const&);
+    PanicGoal();
+    PanicGoal(PanicGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -79,8 +138,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

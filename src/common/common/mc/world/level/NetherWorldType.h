@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class NetherWorldType : uchar {
+enum class NetherWorldType : bool {
     Normal = 0,
     Flat   = 1,
 };

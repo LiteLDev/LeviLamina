@@ -12,7 +12,7 @@ class GameplayUserManagerProxy {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GameplayUserManagerProxy() = default;
+    virtual ~GameplayUserManagerProxy();
 
     virtual ::std::optional<::std::string>
     validatePlayerName(::std::string const& playerName, ::GameplayUserManager const& gameplayUserManager) const;
@@ -20,6 +20,12 @@ public:
     virtual bool shouldGeneratePlayerIndex() const;
 
     virtual void reloadActor(::Actor& actor) const;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -31,7 +37,13 @@ public:
     MCNAPI bool $shouldGeneratePlayerIndex() const;
 
     MCNAPI void $reloadActor(::Actor& actor) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

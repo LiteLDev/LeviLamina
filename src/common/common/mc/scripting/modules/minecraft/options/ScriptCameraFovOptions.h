@@ -16,8 +16,16 @@ struct ScriptCameraFovOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                                       mFov;
-    ::ll::TypedStorage<4, 20, ::std::optional<::ScriptModuleMinecraft::ScriptEaseOptions>> mEaseOptions;
+    ::std::optional<float>                                      mFov;
+    ::std::optional<::ScriptModuleMinecraft::ScriptEaseOptions> mEaseOptions;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool fovIsValid();
+#endif
     // NOLINTEND
 
 public:

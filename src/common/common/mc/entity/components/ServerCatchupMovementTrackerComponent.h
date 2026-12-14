@@ -9,6 +9,6 @@ struct ServerCatchupMovementTrackerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPosAtLastSimulationTick;
+    ::Vec3 mPosAtLastSimulationTick;
     // NOLINTEND
 };

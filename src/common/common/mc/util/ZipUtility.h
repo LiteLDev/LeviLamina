@@ -4,14 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/file/FileBufferingMode.h"
-#include "mc/deps/core/file/PathBuffer.h"
-#include "mc/platform/Result.h"
 #include "mc/util/IZipUtility.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Core { class Path; }
 namespace Core { class PathView; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace Core::ZipUtils { class UnzipSettings; }
 namespace Core::ZipUtils { class ZipProgress; }
 namespace Core::ZipUtils { class ZipSettings; }
@@ -74,6 +74,14 @@ public:
         ::Core::Path const&                    filePath,
         ::Core::ZipUtils::UnzipSettings const& unzipSettings
     ) const /*override*/;
+
+    virtual ~ZipUtility() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ZipUtility() = default;
     // NOLINTEND
 
 public:
@@ -132,8 +140,6 @@ public:
         ::Core::Path const&                    filePath,
         ::Core::ZipUtils::UnzipSettings const& unzipSettings
     ) const;
-
-
     // NOLINTEND
 
 public:

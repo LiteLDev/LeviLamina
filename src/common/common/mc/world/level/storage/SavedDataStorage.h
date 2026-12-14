@@ -12,19 +12,53 @@ class SavedDataStorage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LevelStorage*>                                    levelStorage;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::SavedData*>> savedDatas;
+    ::LevelStorage*                                   levelStorage;
+    ::std::unordered_map<::std::string, ::SavedData*> savedDatas;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SavedDataStorage() = default;
+    virtual ~SavedDataStorage();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void _save(::SavedData const& data);
+#endif
+
     MCNAPI bool loadAndSet(::SavedData& inoutData, ::std::string const& id);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void set(::std::string const& id, ::SavedData& data);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SavedDataStorage(::LevelStorage*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SavedDataStorage();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

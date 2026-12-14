@@ -1,16 +1,15 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
-#include "mc/client/gui/oreui/DollUrlInfo.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/geometry_atlas/IPaperDollHandleFactory.h"
 #include "mc/client/gui/oreui/ITileResourceResolver.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace GeometryAtlas { class IAtlasTile; }
 namespace GeometryAtlas { class IGeometryAtlas; }
-namespace GeometryAtlas { class IPaperDollHandleFactory; }
 namespace GeometryAtlas { class InitializeCallbackPayload; }
 namespace GeometryAtlas { struct TileDefinition; }
 // clang-format on
@@ -29,7 +28,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 40, ::OreUI::GeometryAtlasResourceHandlerAnon::DollUrlInfo> mInfo;
+        ::ll::UntypedStorage<8, 40> mInfo;
         // NOLINTEND
 
     public:
@@ -40,6 +39,22 @@ public:
         virtual void
         submitUpdate(::GeometryAtlas::IAtlasTile& tile, ::GeometryAtlas::InitializeCallbackPayload init) const
             /*override*/;
+
+        virtual ~Request() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Request();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
@@ -50,12 +65,20 @@ public:
         MCNAPI void
         $submitUpdate(::GeometryAtlas::IAtlasTile& tile, ::GeometryAtlas::InitializeCallbackPayload init) const;
         // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::GeometryAtlas::IPaperDollHandleFactory>>> mFactory;
+    ::gsl::not_null<::std::unique_ptr<::GeometryAtlas::IPaperDollHandleFactory>> mFactory;
     // NOLINTEND
 
 public:
@@ -66,6 +89,28 @@ public:
 
     virtual ::std::unique_ptr<::OreUI::ITileResourceResolver::ITileResourceRequest>
     tryResolveRequest(::std::string_view url) /*override*/;
+
+    virtual ~DollResourceResolver() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DollResourceResolver(::std::unique_ptr<::GeometryAtlas::IPaperDollHandleFactory>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DollResourceResolver();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -76,6 +121,14 @@ public:
 
     MCNAPI ::std::unique_ptr<::OreUI::ITileResourceResolver::ITileResourceRequest>
     $tryResolveRequest(::std::string_view url);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

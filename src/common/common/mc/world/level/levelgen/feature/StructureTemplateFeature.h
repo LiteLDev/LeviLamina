@@ -17,27 +17,45 @@ class StructureTemplateFeature : public ::IFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::StructureTemplate*>                                      mStructure;
-    ::ll::TypedStorage<4, 4, int>                                                       mAdjustmentRadius;
-    ::ll::TypedStorage<1, 1, ::Direction::Type>                                         mFaceDirection;
-    ::ll::TypedStorage<1, 1, bool>                                                      mRotateAroundCenter;
-    ::ll::TypedStorage<4, 4, int>                                                       mGroundLevel;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::IStructureConstraint>>> mConstraints;
+    ::StructureTemplate*                                     mStructure;
+    int                                                      mAdjustmentRadius;
+    ::Direction::Type                                        mFaceDirection;
+    bool                                                     mRotateAroundCenter;
+    int                                                      mGroundLevel;
+    ::std::vector<::std::unique_ptr<::IStructureConstraint>> mConstraints;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StructureTemplateFeature() /*override*/ = default;
+    virtual ~StructureTemplateFeature() /*override*/;
 
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StructureTemplateFeature() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

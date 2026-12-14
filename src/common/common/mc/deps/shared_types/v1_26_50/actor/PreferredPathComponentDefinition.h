@@ -24,19 +24,42 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 8, ::std::optional<float>>                                 mCost;
-        ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>> mBlockDescriptors;
+        ::std::optional<float>                                mCost;
+        ::std::vector<::SharedTypes::Legacy::BlockDescriptor> mBlockDescriptors;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~BlockSet();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mDefaultBlockCost;
-    ::ll::TypedStorage<4, 4, float> mJumpCost;
-    ::ll::TypedStorage<4, 4, int>   mMaxFallBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_50::PreferredPathComponentDefinition::BlockSet>>
-        mPreferredPathGroup;
+    float                                                                              mDefaultBlockCost;
+    float                                                                              mJumpCost;
+    int                                                                                mMaxFallBlocks;
+    ::std::vector<::SharedTypes::v1_26_50::PreferredPathComponentDefinition::BlockSet> mPreferredPathGroup;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PreferredPathComponentDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -48,7 +71,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

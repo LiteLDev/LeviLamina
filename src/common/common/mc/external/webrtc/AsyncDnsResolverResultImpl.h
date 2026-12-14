@@ -16,17 +16,17 @@ class AsyncDnsResolverResultImpl : public ::webrtc::AsyncDnsResolverResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnk600c9e;
-    ::ll::UntypedStorage<8, 80> mUnkbcfc7f;
-    ::ll::UntypedStorage<8, 24> mUnk558874;
-    ::ll::UntypedStorage<4, 4>  mUnk997dd5;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1> mUnk3fbaab;
+#endif
+#if defined(LL_PLAT_A)
+    LL_NO_UNIQUE_ADDRESS struct {
+    } mUnk3fbaab;
+#endif
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk2f8448;
+    ::ll::UntypedStorage<8, 24>                    mUnk423e63;
+    ::ll::UntypedStorage<4, 4>                     mUnkf8e61e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncDnsResolverResultImpl& operator=(AsyncDnsResolverResultImpl const&);
-    AsyncDnsResolverResultImpl(AsyncDnsResolverResultImpl const&);
-    AsyncDnsResolverResultImpl();
 
 public:
     // virtual functions
@@ -39,13 +39,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncDnsResolverResultImpl& operator=(AsyncDnsResolverResultImpl const&);
+    AsyncDnsResolverResultImpl();
+    AsyncDnsResolverResultImpl(AsyncDnsResolverResultImpl const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $GetResolvedAddress(int family, ::webrtc::SocketAddress* addr) const;
 
     MCNAPI int $GetError() const;
-
-
     // NOLINTEND
 
 public:

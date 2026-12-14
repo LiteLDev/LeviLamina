@@ -14,7 +14,33 @@ class ActorAnimationControllerInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                               mName;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorAnimationController>> mPtr;
+    ::HashedString                                mName;
+    ::std::unique_ptr<::ActorAnimationController> mPtr;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ActorAnimationControllerInfo(::HashedString const& name);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorAnimationControllerInfo() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit ActorAnimationControllerInfo(::HashedString const& name);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::HashedString const& name);
+#endif
     // NOLINTEND
 };

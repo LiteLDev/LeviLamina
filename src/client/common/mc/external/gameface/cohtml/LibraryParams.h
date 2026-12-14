@@ -13,14 +13,22 @@ struct LibraryParams : public ::cohtml::LibraryParamsWithExternalRenderingLibrar
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk48fe4d;
+    ::ll::UntypedStorage<8, 8> mUnk82fede;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LibraryParams() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     LibraryParams& operator=(LibraryParams const&);
-    LibraryParams(LibraryParams const&);
-    LibraryParams();
+#endif
+    // NOLINTEND
 };
 
 } // namespace cohtml

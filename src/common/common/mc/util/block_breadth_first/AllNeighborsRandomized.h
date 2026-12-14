@@ -14,14 +14,8 @@ struct AllNeighborsRandomized {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkf97ec3;
+    ::ll::UntypedStorage<8, 8> mUnk6db563;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AllNeighborsRandomized& operator=(AllNeighborsRandomized const&);
-    AllNeighborsRandomized(AllNeighborsRandomized const&);
-    AllNeighborsRandomized();
 
 public:
     // member functions

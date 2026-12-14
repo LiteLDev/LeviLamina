@@ -10,6 +10,16 @@ class StructureBlockPlacementInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::variant<::BlockPlacementType, ::PlacedConnectionBlock>> mPlacementInfo;
+    ::std::variant<::BlockPlacementType, ::PlacedConnectionBlock> mPlacementInfo;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StructureBlockPlacementInfo() = default;
+
+    explicit StructureBlockPlacementInfo(::BlockPlacementType);
+
+    explicit StructureBlockPlacementInfo(::PlacedConnectionBlock const&);
     // NOLINTEND
 };

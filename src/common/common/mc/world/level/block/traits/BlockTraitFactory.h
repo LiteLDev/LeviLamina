@@ -21,6 +21,8 @@ public:
     // clang-format on
 
     // BlockTraitFactory inner types define
+    using RegisteredTraitsMap = ::std::unordered_map<::std::string, ::BlockTraitFactory::TraitMetadata>;
+
     struct TraitMetadata {
     public:
         // TraitMetadata inner types define
@@ -29,28 +31,59 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockTrait::ITrait> (*)()> makeUnique;
-        ::ll::TypedStorage<8, 24, ::std::vector<::PackLoadRequirement>>         requirements;
-        ::ll::TypedStorage<8, 32, ::std::optional<::SemVersion>>                releasedMinFormatVersion;
+        ::std::unique_ptr<::BlockTrait::ITrait> (*makeUnique)();
+        ::std::vector<::PackLoadRequirement> requirements;
+        ::std::optional<::SemVersion>        releasedMinFormatVersion;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI TraitMetadata(::BlockTraitFactory::TraitMetadata const&);
+
+        MCNAPI ~TraitMetadata();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        TraitMetadata& operator=(TraitMetadata const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::BlockTraitFactory::TraitMetadata const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
-
-    using RegisteredTraitsMap = ::std::unordered_map<::std::string, ::BlockTraitFactory::TraitMetadata>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::BlockTraitFactory::TraitMetadata>>
-        mRegisteredTraits;
+    ::std::unordered_map<::std::string, ::BlockTraitFactory::TraitMetadata> mRegisteredTraits;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~BlockTraitFactory();
+
     MCNAPI ::std::unique_ptr<::BlockTrait::ITrait>
     createTrait(::std::string const& name, ::cereal::ReflectionCtx const& ctx) const;
-
-    MCNAPI ~BlockTraitFactory();
     // NOLINTEND
 
 public:
@@ -67,6 +100,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

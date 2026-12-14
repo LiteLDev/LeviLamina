@@ -5,8 +5,8 @@
 namespace Crypto::Symmetric {
 
 enum class System : int {
-    Aes128 = 0,
-    Aes256 = 1,
+    AES_128 = 0,
+    AES_256 = 1,
 };
 
 }

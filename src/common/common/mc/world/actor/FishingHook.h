@@ -21,29 +21,25 @@ class FishingHook : public ::Actor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float const> SHOOT_SPEED;
-    ::ll::TypedStorage<4, 4, float const> SHOOT_POWER;
-    ::ll::TypedStorage<4, 4, int const>   NUM_PERCENTAGE_STEPS;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mBlockPos;
-    ::ll::TypedStorage<4, 4, float>       mBobTimer;
-    ::ll::TypedStorage<4, 4, float>       mFishAngle;
-    ::ll::TypedStorage<4, 4, int>         mLife;
-    ::ll::TypedStorage<4, 4, int>         mFlightTime;
-    ::ll::TypedStorage<4, 4, int>         mTimeUntilHooked;
-    ::ll::TypedStorage<4, 4, int>         mTimeUntilLured;
-    ::ll::TypedStorage<4, 4, int>         mTimeUntilNibble;
-    ::ll::TypedStorage<4, 4, int>         mFishingSpeed;
-    ::ll::TypedStorage<1, 1, bool>        mInGround;
+    float const SHOOT_SPEED;
+    float const SHOOT_POWER;
+    int const   NUM_PERCENTAGE_STEPS;
+    ::BlockPos  mBlockPos;
+    float       mBobTimer;
+    float       mFishAngle;
+    int         mLife;
+    int         mFlightTime;
+    int         mTimeUntilHooked;
+    int         mTimeUntilLured;
+    int         mTimeUntilNibble;
+    int         mFishingSpeed;
+    bool        mInGround;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FishingHook();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FishingHook() /*override*/ = default;
+    virtual ~FishingHook() /*override*/;
 
     virtual void remove() /*override*/;
 
@@ -69,21 +65,33 @@ public:
 
     MCNAPI float _getWaterPercentage();
 
-    MCAPI void _pullCloser(::Actor& inEntity, float inSpeed);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _pullCloser(::Actor& inEntity, float inSpeed);
 
-    MCAPI void postNormalTick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void postNormalTick();
 
-    MCAPI int retrieve();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int retrieve();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FishingHook();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -100,8 +108,6 @@ public:
     MCNAPI bool $shouldDropDeathLoot() const;
 
     MCNAPI void $reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params);
-
-
     // NOLINTEND
 
 public:

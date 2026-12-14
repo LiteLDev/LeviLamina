@@ -6,7 +6,6 @@
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/FriendsLoadingState.h"
 #include "mc/client/social/FriendInviteType.h"
-#include "mc/client/social/InvitableFriendsHandler.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -26,27 +25,23 @@ class InvitableFriendsListFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mFriendListSubscriber;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mLobbyChangedSubscriber;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::FriendList>>                    mFriendList;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>>      mUserManager;
-    ::ll::TypedStorage<8, 88, ::Social::InvitableFriendsHandler>                          mInvitableFriendsHandler;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::InvitableFriendBindings>>            mInvitableFriends;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsDirty;
-    ::ll::TypedStorage<4, 4, ::OreUI::FriendsLoadingState>                                mXblFriendsLoadingState;
-    ::ll::TypedStorage<4, 4, ::OreUI::FriendsLoadingState>                                mPlatformFriendsLoadingState;
-    ::ll::TypedStorage<1, 1, bool>                                                        mHasPlatformIcons;
+    ::Bedrock::PubSub::Subscription                            mFriendListSubscriber;
+    ::Bedrock::PubSub::Subscription                            mLobbyChangedSubscriber;
+    ::std::shared_ptr<::Social::FriendList>                    mFriendList;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>      mUserManager;
+    ::ll::UntypedStorage<8, 88>                                mInvitableFriendsHandler;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::std::vector<::OreUI::InvitableFriendBindings>            mInvitableFriends;
+    bool                                                       mIsDirty;
+    ::OreUI::FriendsLoadingState                               mXblFriendsLoadingState;
+    ::OreUI::FriendsLoadingState                               mPlatformFriendsLoadingState;
+    bool                                                       mHasPlatformIcons;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InvitableFriendsListFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InvitableFriendsListFacet() /*override*/ = default;
+    virtual ~InvitableFriendsListFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -76,15 +71,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InvitableFriendsListFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[29]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::Social::FriendList>                                   friendList,
         ::World::WorldPlayerListTracker&                                          worldPlayerListTracker,
         ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> const& multiplayerServiceManager,
@@ -94,9 +101,23 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

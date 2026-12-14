@@ -9,6 +9,20 @@ class SceneStackProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 704, ::SceneStackProxyCallbacks const> mCallbacks;
+    ::SceneStackProxyCallbacks const mCallbacks;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SceneStackProxy(::SceneStackProxyCallbacks const&);
+
+    ~SceneStackProxy() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SceneStackProxy();
     // NOLINTEND
 };

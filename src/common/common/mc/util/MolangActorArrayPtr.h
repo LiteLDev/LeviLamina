@@ -11,22 +11,36 @@ struct MolangActorArrayPtr {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Actor*>> mActors;
+    ::std::vector<::Actor*> mActors;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MolangActorArrayPtr();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit MolangActorArrayPtr(::std::vector<::Actor*> actors);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit MolangActorArrayPtr(::std::vector<::Actor*> actors);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MolangActorArrayPtr();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::vector<::Actor*> actors);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::vector<::Actor*> actors);
+#endif
     // NOLINTEND
 };

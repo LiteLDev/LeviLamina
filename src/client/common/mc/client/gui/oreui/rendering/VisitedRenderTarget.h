@@ -14,10 +14,10 @@ struct VisitedRenderTarget {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::framebuilder::GamefaceRenderTargetTexture const*> mColor;
-    ::ll::TypedStorage<8, 8, ::dragon::TextureDescription const*>                     mColorDescription;
-    ::ll::TypedStorage<8, 8, ::mce::framebuilder::GamefaceRenderTargetTexture const*> mDepth;
-    ::ll::TypedStorage<8, 8, ::dragon::TextureDescription const*>                     mDepthDescription;
+    ::mce::framebuilder::GamefaceRenderTargetTexture const* mColor;
+    ::dragon::TextureDescription const*                     mColorDescription;
+    ::mce::framebuilder::GamefaceRenderTargetTexture const* mDepth;
+    ::dragon::TextureDescription const*                     mDepthDescription;
     // NOLINTEND
 };
 

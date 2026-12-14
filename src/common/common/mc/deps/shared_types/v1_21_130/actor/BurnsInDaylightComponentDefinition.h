@@ -11,13 +11,15 @@ struct BurnsInDaylightComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::EquipmentSlot> mProtectionSlot;
+    ::SharedTypes::Legacy::EquipmentSlot mProtectionSlot;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

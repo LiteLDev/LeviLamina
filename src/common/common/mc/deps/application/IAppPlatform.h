@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/platform/BuildPlatform.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
 class HardwareMemoryTierUtil;
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 class IAppPlatform : public ::Bedrock::EnableNonOwnerReferences {
@@ -64,15 +64,12 @@ public:
 
     virtual uint64 getTotalPhysicalMemory() const = 0;
 
-#ifdef LL_PLAT_S
-    virtual ::HardwareMemoryTierUtil const& getHardwareMemoryTierUtil() const = 0;
-#else // LL_PLAT_C
     virtual ::HardwareMemoryTierUtil const& getHardwareMemoryTierUtil() const = 0;
 
+#if !defined(LL_PLAT_S)
     virtual ::std::string getDeviceId() const = 0;
 
     virtual bool isRealmsEnabled() const = 0;
 #endif
-
     // NOLINTEND
 };

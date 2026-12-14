@@ -15,14 +15,8 @@ class AgentCommandExecutionGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&> mMob;
+    ::Mob& mMob;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AgentCommandExecutionGoal& operator=(AgentCommandExecutionGoal const&);
-    AgentCommandExecutionGoal(AgentCommandExecutionGoal const&);
-    AgentCommandExecutionGoal();
 
 public:
     // virtual functions
@@ -36,6 +30,8 @@ public:
     virtual bool canBeInterrupted() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~AgentCommandExecutionGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -45,9 +41,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit AgentCommandExecutionGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AgentCommandExecutionGoal& operator=(AgentCommandExecutionGoal const&);
+    AgentCommandExecutionGoal();
+    AgentCommandExecutionGoal(AgentCommandExecutionGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
@@ -62,8 +72,6 @@ public:
     MCNAPI bool $canBeInterrupted();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

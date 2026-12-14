@@ -11,8 +11,18 @@ struct UIIndexInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                  index;
-    ::ll::TypedStorage<8, 8, ::Json::Value const*> value;
-    ::ll::TypedStorage<1, 1, bool>                 removed;
+    int                  index;
+    ::Json::Value const* value;
+    bool                 removed;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UIIndexInfo() = default;
+
+    explicit UIIndexInfo(::Json::Value const&);
+
+    explicit UIIndexInfo(int);
     // NOLINTEND
 };

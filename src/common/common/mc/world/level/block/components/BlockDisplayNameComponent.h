@@ -6,6 +6,6 @@ struct BlockDisplayNameComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mDisplayName;
+    ::std::string mDisplayName;
     // NOLINTEND
 };

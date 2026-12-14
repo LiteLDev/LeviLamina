@@ -8,15 +8,25 @@ class PrioritizeSharedOwnership {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex>            mMutex;
-    ::ll::TypedStorage<8, 88, ::std::condition_variable_any> mZeroReaders;
-    ::ll::TypedStorage<8, 8, ::std::atomic<uint64>>          mReaderCount;
+    LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mMutex;
+    ::std::condition_variable_any mZeroReaders;
+    ::std::atomic<uint64>         mReaderCount;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void unlock_shared();
+#if defined(LL_PLAT_A)
+    MCNAPI void lock();
+
+    MCNAPI void lock_shared();
+
+    MCNAPI bool try_lock();
+
+    MCNAPI void unlock();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void unlock_shared();
     // NOLINTEND
 };
 

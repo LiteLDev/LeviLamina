@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/legacy/ContainerType.h"
 #include "mc/world/SimpleContainer.h"
 
 // auto generated forward declare list
@@ -15,23 +16,75 @@ class SimplePlayerContainer : public ::SimpleContainer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player&> mPlayer;
+    ::Player& mPlayer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SimplePlayerContainer& operator=(SimplePlayerContainer const&);
-    SimplePlayerContainer(SimplePlayerContainer const&);
-    SimplePlayerContainer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SimplePlayerContainer() /*override*/ = default;
+    virtual ~SimplePlayerContainer() /*override*/;
 
     virtual ::ItemStack const& getItem(int slot) const /*override*/;
 
     virtual void setItem(int slot, ::ItemStack const& item) /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SimplePlayerContainer(
+        ::Player&                            player,
+        ::std::string const&                 name,
+        bool                                 customName,
+        int                                  size,
+        ::SharedTypes::Legacy::ContainerType containerType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SimplePlayerContainer(
+        ::Player&                            player,
+        ::std::string const&                 name,
+        bool                                 customName,
+        int                                  size,
+        ::SharedTypes::Legacy::ContainerType containerType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SimplePlayerContainer& operator=(SimplePlayerContainer const&);
+    SimplePlayerContainer();
+    SimplePlayerContainer(SimplePlayerContainer const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Player&                            player,
+        ::std::string const&                 name,
+        bool                                 customName,
+        int                                  size,
+        ::SharedTypes::Legacy::ContainerType containerType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -40,8 +93,6 @@ public:
     MCNAPI ::ItemStack const& $getItem(int slot) const;
 
     MCNAPI void $setItem(int slot, ::ItemStack const& item);
-
-
     // NOLINTEND
 
 public:

@@ -8,11 +8,11 @@ struct ScreenReaderOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>           canBeInterrupted;
-    ::ll::TypedStorage<8, 32, ::std::string> interruptibleId;
-    ::ll::TypedStorage<1, 1, bool>           isRequired;
-    ::ll::TypedStorage<1, 1, bool>           shouldPlayInBackground;
-    ::ll::TypedStorage<1, 1, bool>           shouldPlayWhenPlatformTTSEnabled;
+    bool          canBeInterrupted;
+    ::std::string interruptibleId;
+    bool          isRequired;
+    bool          shouldPlayInBackground;
+    bool          shouldPlayWhenPlatformTTSEnabled;
     // NOLINTEND
 
 public:

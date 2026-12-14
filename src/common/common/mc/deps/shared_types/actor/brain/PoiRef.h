@@ -13,9 +13,21 @@ struct PoiRef {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::DimensionType> mDimensionID;
-    ::ll::TypedStorage<4, 12, ::BlockPos>     mPosition;
-    ::ll::TypedStorage<2, 2, ::Poi::TypeId>   mTypeId;
+    ::DimensionType mDimensionID;
+    ::BlockPos      mPosition;
+    ::Poi::TypeId   mTypeId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PoiRef(::DimensionType, ::BlockPos, ::Poi::TypeId);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PoiRef();
     // NOLINTEND
 };
 

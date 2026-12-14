@@ -8,15 +8,11 @@ struct TargetRateConstraints {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkd5e9df;
-    ::ll::UntypedStorage<8, 16> mUnk685d55;
-    ::ll::UntypedStorage<8, 16> mUnka3446c;
-    ::ll::UntypedStorage<8, 16> mUnk7a4b60;
+    ::ll::UntypedStorage<8, 8>  mUnk5777fd;
+    ::ll::UntypedStorage<8, 16> mUnke2e427;
+    ::ll::UntypedStorage<8, 16> mUnka84ec7;
+    ::ll::UntypedStorage<8, 16> mUnk5111ca;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TargetRateConstraints& operator=(TargetRateConstraints const&);
 
 public:
     // member functions
@@ -29,17 +25,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TargetRateConstraints& operator=(TargetRateConstraints const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::TargetRateConstraints const&);
+    MCNAPI void* $constructor(::webrtc::TargetRateConstraints const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

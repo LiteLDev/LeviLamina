@@ -15,7 +15,7 @@ class LevelRandom : public ::ILevelRandom {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 2560, ::Random> mRandom;
+    ::Random mRandom;
     // NOLINTEND
 
 public:
@@ -26,6 +26,40 @@ public:
     virtual ::Random& getRandom() /*override*/;
 
     virtual ::Random& getThreadRandom() /*override*/;
+
+    virtual ~LevelRandom() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LevelRandom();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LevelRandom() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -36,8 +70,6 @@ public:
     MCNAPI ::Random& $getRandom();
 
     MCNAPI ::Random& $getThreadRandom();
-
-
     // NOLINTEND
 
 public:

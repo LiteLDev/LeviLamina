@@ -3,35 +3,34 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/string/StaticOptimizedString.h"
+#include "mc/molang/MolangVersion.h"
+#if !defined(LL_PLAT_A)
 #include "mc/util/molang/CompiledExpressionWithContentScope.h"
+#endif
+#include "mc/util/molang/CompiledExpressionWithoutContentScope.h"
 #include "mc/util/molang/ExpressionOp.h"
+#include "mc/util/molang/IComplexExpression.h"
+#include "mc/util/molang/Program.h"
 
 // auto generated forward declare list
 // clang-format off
 class HashedString;
 namespace Molang::details { class ExpressionNode; }
-namespace Molang::details { class IComplexExpression; }
 namespace Molang::details { class SourceTree; }
 // clang-format on
 
 namespace Molang::details {
 
-class CompiledExpressionWithSource : public ::Molang::details::CompiledExpressionWithContentScope {
+class CompiledExpressionWithSource : public LL_PLATVAL_CA(
+                                         ::Molang::details::CompiledExpressionWithContentScope,
+                                         ::Molang::details::CompiledExpressionWithoutContentScope
+                                     ) {
 public:
-// member variables
-// NOLINTBEGIN
-#ifdef LL_PLAT_S
-    ::ll::UntypedStorage<8, 144> mUnk36c341;
-#else // LL_PLAT_C
-    ::ll::UntypedStorage<8, 152> mUnk36c341;
-#endif
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(144, 152)> mUnke34801;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CompiledExpressionWithSource& operator=(CompiledExpressionWithSource const&);
-    CompiledExpressionWithSource(CompiledExpressionWithSource const&);
-    CompiledExpressionWithSource();
 
 public:
     // virtual functions
@@ -49,6 +48,57 @@ public:
     virtual bool needsToCompile() const /*override*/;
 
     virtual ::Molang::details::SourceTree* getSource() /*override*/;
+
+    virtual ~CompiledExpressionWithSource() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CompiledExpressionWithSource(
+        ::Molang::details::Program    program,
+        bool                          hasVariableAssignments,
+        ::Molang::details::SourceTree source
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CompiledExpressionWithSource(
+        ::Molang::details::Program    program,
+        bool                          hasVariableAssignments,
+        ::Molang::details::SourceTree source
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CompiledExpressionWithSource& operator=(CompiledExpressionWithSource const&);
+    CompiledExpressionWithSource();
+    CompiledExpressionWithSource(CompiledExpressionWithSource const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::Molang::details::Program program, bool hasVariableAssignments, ::Molang::details::SourceTree source);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -66,8 +116,14 @@ public:
     MCNAPI bool $needsToCompile() const;
 
     MCNAPI ::Molang::details::SourceTree* $getSource();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

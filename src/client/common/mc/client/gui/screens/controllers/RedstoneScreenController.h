@@ -16,18 +16,15 @@ struct ActorUniqueID;
 
 class RedstoneScreenController : public ::BlockContainerScreenController {
 public:
-    // prevent constructor by default
-    RedstoneScreenController();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RedstoneScreenController() /*override*/ = default;
+    virtual ~RedstoneScreenController() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI RedstoneScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
@@ -35,17 +32,62 @@ public:
         ::ActorUniqueID                                uniqueId,
         ::RedstoneScreenType                           screenType
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI RedstoneScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId,
+        ::RedstoneScreenType                           screenType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RedstoneScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId,
         ::RedstoneScreenType                           screenType
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId,
+        ::RedstoneScreenType                           screenType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

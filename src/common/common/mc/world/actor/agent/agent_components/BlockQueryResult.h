@@ -16,8 +16,8 @@ struct BlockQueryResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>        position;
-    ::ll::TypedStorage<8, 8, ::Block const*> block;
+    ::Vec3         position;
+    ::Block const* block;
     // NOLINTEND
 };
 

@@ -18,14 +18,10 @@ class LockingFillingContainer : public ::FillingContainer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Bedrock::Threading::SharedRecursiveMutex>> mContainerContextMutex;
-    ::ll::TypedStorage<4, 4, int>                                                          mWeightInStorageItem;
-    ::ll::TypedStorage<1, 1, bool>                                                         mIsClientSide;
+    ::std::weak_ptr<::Bedrock::Threading::SharedRecursiveMutex> mContainerContextMutex;
+    int                                                         mWeightInStorageItem;
+    bool                                                        mIsClientSide;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LockingFillingContainer();
 
 public:
     // virtual functions
@@ -48,6 +44,8 @@ public:
 
     virtual void
     _trySetInSlot(::ItemStack& item, int const& slot, int const& inventorySize, int& backCompatOffset) /*override*/;
+
+    virtual ~LockingFillingContainer() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -64,14 +62,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LockingFillingContainer();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         int                                                         numTotalSlots,
         ::SharedTypes::Legacy::ContainerType                        containerType,
         ::std::weak_ptr<::Bedrock::Threading::SharedRecursiveMutex> serializationMutex,
         bool                                                        isClientSide
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -94,8 +106,6 @@ public:
     );
 
     MCNAPI void $_trySetInSlot(::ItemStack& item, int const& slot, int const& inventorySize, int& backCompatOffset);
-
-
     // NOLINTEND
 
 public:

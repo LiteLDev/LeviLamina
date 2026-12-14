@@ -18,50 +18,62 @@ struct AddVolumeEntityPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::CompoundTag>      mComponents;
-    ::ll::TypedStorage<8, 32, ::std::string>      mJsonIdentifier;
-    ::ll::TypedStorage<8, 32, ::std::string>      mInstanceName;
-    ::ll::TypedStorage<4, 12, ::BlockPos>         mMinBounds;
-    ::ll::TypedStorage<4, 12, ::BlockPos>         mMaxBounds;
-    ::ll::TypedStorage<4, 4, ::DimensionType>     mDimensionType;
-    ::ll::TypedStorage<8, 32, ::MinEngineVersion> mMinEngineVersion;
-    ::ll::TypedStorage<4, 4, ::EntityNetId>       mEntityNetId;
+    ::CompoundTag      mComponents;
+    ::std::string      mJsonIdentifier;
+    ::std::string      mInstanceName;
+    ::BlockPos         mMinBounds;
+    ::BlockPos         mMaxBounds;
+    ::DimensionType    mDimensionType;
+    ::MinEngineVersion mMinEngineVersion;
+    ::EntityNetId      mEntityNetId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AddVolumeEntityPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI AddVolumeEntityPacketPayload(::AddVolumeEntityPacketPayload const& other);
-
     MCNAPI AddVolumeEntityPacketPayload(
         ::EntityContext const&    entity,
         ::CompoundTag             components,
         ::MinEngineVersion const& minEngineVersion
     );
 
-    MCNAPI ::AddVolumeEntityPacketPayload& operator=(::AddVolumeEntityPacketPayload&& other);
-
-    MCNAPI ::AddVolumeEntityPacketPayload& operator=(::AddVolumeEntityPacketPayload const& other);
+    MCNAPI AddVolumeEntityPacketPayload(::AddVolumeEntityPacketPayload const& other);
 
     MCNAPI ~AddVolumeEntityPacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::AddVolumeEntityPacketPayload& operator=(::AddVolumeEntityPacketPayload const& other);
+
+    MCNAPI ::AddVolumeEntityPacketPayload& operator=(::AddVolumeEntityPacketPayload&& other);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AddVolumeEntityPacketPayload() = default;
+
+    AddVolumeEntityPacketPayload(::AddVolumeEntityPacketPayload&&) = default;
+
+#if defined(LL_PLAT_A)
+    ::AddVolumeEntityPacketPayload& operator=(::AddVolumeEntityPacketPayload const& other) = default;
+
+    ::AddVolumeEntityPacketPayload& operator=(::AddVolumeEntityPacketPayload&& other) = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::AddVolumeEntityPacketPayload const& other);
-
     MCNAPI void*
-    $ctor(::EntityContext const& entity, ::CompoundTag components, ::MinEngineVersion const& minEngineVersion);
+    $constructor(::EntityContext const& entity, ::CompoundTag components, ::MinEngineVersion const& minEngineVersion);
+
+    MCNAPI void* $constructor(::AddVolumeEntityPacketPayload const& other);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -18,19 +18,13 @@ class EatBlockGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                                        mMob;
-    ::ll::TypedStorage<4, 4, int>                                                           mTicksUntilEat;
-    ::ll::TypedStorage<4, 4, int>                                                           mTotalTicksUntilEat;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>                                    mOnEat;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpressionNode>>                              mSuccessChance;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockType const*, ::BlockType const*>> mEatAndReplaceBlockPairs;
+    ::Mob&                                                       mMob;
+    int                                                          mTicksUntilEat;
+    int                                                          mTotalTicksUntilEat;
+    ::ActorDefinitionTrigger                                     mOnEat;
+    ::std::vector<::ExpressionNode>                              mSuccessChance;
+    ::std::unordered_map<::BlockType const*, ::BlockType const*> mEatAndReplaceBlockPairs;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EatBlockGoal& operator=(EatBlockGoal const&);
-    EatBlockGoal(EatBlockGoal const&);
-    EatBlockGoal();
 
 public:
     // virtual functions
@@ -46,6 +40,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~EatBlockGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,15 +51,37 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit EatBlockGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EatBlockGoal& operator=(EatBlockGoal const&);
+    EatBlockGoal();
+    EatBlockGoal(EatBlockGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $canUse();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canUse();
 
     MCNAPI void $start();
 
@@ -74,8 +92,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

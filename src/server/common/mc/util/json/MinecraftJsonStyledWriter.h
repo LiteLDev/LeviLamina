@@ -20,12 +20,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mChildValues;
-    ::ll::TypedStorage<8, 32, ::std::string>                mDocument;
-    ::ll::TypedStorage<8, 32, ::std::string>                mIndentString;
-    ::ll::TypedStorage<4, 4, int>                           mRightMargin;
-    ::ll::TypedStorage<4, 4, int>                           mIndentSize;
-    ::ll::TypedStorage<1, 1, bool>                          mAddChildValues;
+    ::std::vector<::std::string> mChildValues;
+    ::std::string                mDocument;
+    ::std::string                mIndentString;
+    int                          mRightMargin;
+    int                          mIndentSize;
+    bool                         mAddChildValues;
     // NOLINTEND
 
 public:
@@ -34,6 +34,12 @@ public:
     virtual ~MinecraftJsonStyledWriter() /*override*/ = default;
 
     virtual ::std::string write(::Json::Value const&) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MinecraftJsonStyledWriter() = default;
     // NOLINTEND
 };
 

@@ -13,30 +13,31 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1>  mUnk7e76b5;
     ::ll::UntypedStorage<1, 1>  mUnk7fa768;
-    ::ll::UntypedStorage<2, 2>  mUnk79078e;
-    ::ll::UntypedStorage<1, 1>  mUnke2b268;
-    ::ll::UntypedStorage<1, 1>  mUnkbc3ac0;
+    ::ll::UntypedStorage<2, 2>  mUnk614c0c;
+    ::ll::UntypedStorage<1, 1>  mUnkb2afb1;
+    ::ll::UntypedStorage<1, 1>  mUnkb89f52;
     ::ll::UntypedStorage<8, 8>  mUnk98b5a2;
-    ::ll::UntypedStorage<2, 16> mUnkab9d29;
-    ::ll::UntypedStorage<4, 4>  mUnk1ae93d;
-    ::ll::UntypedStorage<4, 4>  mUnk5f909e;
+    ::ll::UntypedStorage<2, 16> mUnkaf6f48;
+    ::ll::UntypedStorage<4, 4>  mUnk125813;
+    ::ll::UntypedStorage<4, 4>  mUnka3049a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpGenericFrameDescriptor& operator=(RtpGenericFrameDescriptor const&);
-    RtpGenericFrameDescriptor(RtpGenericFrameDescriptor const&);
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI RtpGenericFrameDescriptor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI RtpGenericFrameDescriptor(::webrtc::RtpGenericFrameDescriptor const&);
+#endif
+
+    MCNAPI ~RtpGenericFrameDescriptor();
+
     MCNAPI bool AddFrameDependencyDiff(ushort fdiff);
 
     MCNAPI ::webrtc::ArrayView<ushort const> FrameDependenciesDiffs() const;
 
     MCNAPI ushort FrameId() const;
-
-    MCNAPI RtpGenericFrameDescriptor();
 
     MCNAPI void SetFrameId(ushort frame_id);
 
@@ -46,23 +47,43 @@ public:
 
     MCNAPI void SetTemporalLayer(int temporal_layer);
 
+#if defined(LL_PLAT_A)
+    MCNAPI int SpatialLayer() const;
+#endif
+
     MCNAPI uchar SpatialLayersBitmask() const;
 
     MCNAPI int TemporalLayer() const;
+    // NOLINTEND
 
-    MCNAPI ~RtpGenericFrameDescriptor();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RtpGenericFrameDescriptor(::webrtc::RtpGenericFrameDescriptor const&) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpGenericFrameDescriptor& operator=(RtpGenericFrameDescriptor const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::RtpGenericFrameDescriptor const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -9,6 +9,7 @@ namespace ui { class ScreenTechStackSelector; }
 // clang-format on
 
 namespace ui::ScreenTechStackSelectorInitializer {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void initialize(

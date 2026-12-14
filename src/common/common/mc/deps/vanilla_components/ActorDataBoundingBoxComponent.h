@@ -13,4 +13,18 @@ public:
         Width  = 1,
         Height = 2,
     };
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ActorDataBoundingBoxComponent const& other) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorDataBoundingBoxComponent() = default;
+    // NOLINTEND
 };

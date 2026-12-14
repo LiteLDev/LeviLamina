@@ -12,8 +12,8 @@ class IMinecraftEventing;
 class Level;
 class LinkedAssetValidator;
 class ResourcePackManager;
-struct TradeTable;
 namespace Core { class Path; }
+struct TradeTable;
 // clang-format on
 
 class TradeTables {
@@ -28,15 +28,15 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                       mPackName;
-        ::ll::TypedStorage<8, 32, ::PuvLoadData::LoadResultWithTiming> mLoadTime;
+        ::std::string                       mPackName;
+        ::PuvLoadData::LoadResultWithTiming mLoadTime;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::TradeTable>>> mTradeTables;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::TradeTable>> mTradeTables;
     // NOLINTEND
 
 public:

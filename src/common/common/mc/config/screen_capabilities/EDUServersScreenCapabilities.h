@@ -13,15 +13,25 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    EduServersScreenCapabilities& operator=(EduServersScreenCapabilities const&);
-    EduServersScreenCapabilities(EduServersScreenCapabilities const&);
-    EduServersScreenCapabilities();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EduServersScreenCapabilities() /*override*/ = default;
+    virtual ~EduServersScreenCapabilities() /*override*/;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduServersScreenCapabilities& operator=(EduServersScreenCapabilities const&);
+    EduServersScreenCapabilities();
+    EduServersScreenCapabilities(EduServersScreenCapabilities const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

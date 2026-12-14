@@ -20,15 +20,31 @@ struct ChunksLoadedInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ChunksLoadedStatus> mStatus;
-    ::ll::TypedStorage<8, 8, ::Player*>            mPlayer;
-    ::ll::TypedStorage<8, 8, ::ITickingAreaView*>  mTickingAreaView;
+    ::ChunksLoadedStatus mStatus;
+    ::Player*            mPlayer;
+    ::ITickingAreaView*  mTickingAreaView;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::ChunkViewSource> getChunkViewSource() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ChunksLoadedStatus getChunksLoadedStatus() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChunksLoadedInfo(::ChunksLoadedStatus, ::Player*, ::ITickingAreaView*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChunksLoadedInfo();
     // NOLINTEND
 
 public:
@@ -38,7 +54,7 @@ public:
         ::Dimension const& dimension,
         ::ChunkSource&     source,
         ::Bounds const&    bounds,
-        bool               isCircleArea,
+        bool const         isCircleArea,
         ::Tick             currentLevelTick,
         bool               allowNonTickingPlayerAndTickingAreaChunks
     );
@@ -47,7 +63,7 @@ public:
         ::Dimension const& dimension,
         ::ChunkSource&     source,
         ::Bounds const&    bounds,
-        bool               isCircleArea,
+        bool const         isCircleArea,
         ::Tick             currentLevelTick,
         bool               allowUnloadedChunks,
         bool               allowNonTickingPlayerAndTickingAreaChunks,

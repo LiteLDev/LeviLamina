@@ -23,17 +23,13 @@ class TrialSpawnerBlockActor : public ::VanillaBlockActor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TrialSpawner>> mSpawner;
+    ::std::unique_ptr<::TrialSpawner> mSpawner;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TrialSpawnerBlockActor();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TrialSpawnerBlockActor() /*override*/ = default;
+    virtual ~TrialSpawnerBlockActor() /*override*/;
 
     virtual void load(::ILevel& level, ::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
 
@@ -53,13 +49,29 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit TrialSpawnerBlockActor(::BlockPos const& pos);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::TrialSpawner& getSpawner();
+#endif
+
     MCNAPI void setMob(::BlockSource& region, ::ActorDefinitionIdentifier const& identifier, ::Actor* usingActor);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TrialSpawnerBlockActor();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos);
+    MCNAPI void* $constructor(::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -76,19 +88,23 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForBlockActor();
+#endif
 
     MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
 
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
     MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
 
-    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

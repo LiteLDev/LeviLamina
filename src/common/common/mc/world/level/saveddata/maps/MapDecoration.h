@@ -50,23 +50,73 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>        mLabel;
-    ::ll::TypedStorage<1, 1, ::MapDecoration::Type> mImage;
-    ::ll::TypedStorage<1, 1, schar>                 mX;
-    ::ll::TypedStorage<1, 1, schar>                 mY;
-    ::ll::TypedStorage<1, 1, schar>                 mRotation;
-    ::ll::TypedStorage<4, 16, ::mce::Color>         mColor;
+    ::std::string         mLabel;
+    ::MapDecoration::Type mImage;
+    schar                 mX;
+    schar                 mY;
+    schar                 mRotation;
+    ::mce::Color          mColor;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI MapDecoration();
+
+    MCNAPI ::mce::Color const& getColor() const;
+
+    MCNAPI ::MapDecoration::Type getImg() const;
+
+    MCNAPI ::std::string const& getLabel() const;
+
+    MCNAPI schar getRot() const;
+
+    MCNAPI schar getX() const;
+
+    MCNAPI schar getY() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool isRenderedOnFrame() const;
 #endif
 
     MCNAPI void setColor(::mce::Color const& Color);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setImg(::MapDecoration::Type img);
+#endif
+
     MCNAPI void setLabel(::std::string const& Label);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setRot(schar rot);
+
+    MCNAPI void setX(schar x);
+
+    MCNAPI void setY(schar y);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MapDecoration() = default;
+#endif
+
+    MapDecoration(::MapDecoration const&) = default;
+
+    MapDecoration(::MapDecoration::Type, schar, schar, schar, ::std::string const&, ::mce::Color const&);
+
+    ::MapDecoration& operator=(::MapDecoration const&) = default;
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

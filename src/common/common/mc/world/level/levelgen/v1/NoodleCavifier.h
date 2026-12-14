@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/MultidimensionalArray.h"
 #include "mc/world/level/levelgen/v1/NoiseCellInterpolator.h"
 
 // auto generated forward declare list
@@ -19,21 +18,28 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::NoodleCavifierNoises const&>                     mNoises;
-    ::ll::TypedStorage<2, 2, short const>                                       mNoodlesMinHeight;
-    ::ll::TypedStorage<8, 88, ::NoiseCellInterpolator>                          mToggleInterpolator;
-    ::ll::TypedStorage<8, 88, ::NoiseCellInterpolator>                          mThicknessInterpolator;
-    ::ll::TypedStorage<8, 88, ::NoiseCellInterpolator>                          mRidgeAInterpolator;
-    ::ll::TypedStorage<8, 88, ::NoiseCellInterpolator>                          mRidgeBInterpolator;
-    ::ll::TypedStorage<4, 4100, ::Util::MultidimensionalArray<float, 5, 5, 41>> mToggleNoiseBuffer;
-    ::ll::TypedStorage<4, 4100, ::Util::MultidimensionalArray<float, 5, 5, 41>> mThicknessNoiseBuffer;
-    ::ll::TypedStorage<4, 4100, ::Util::MultidimensionalArray<float, 5, 5, 41>> mRidgeANoiseBuffer;
-    ::ll::TypedStorage<4, 4100, ::Util::MultidimensionalArray<float, 5, 5, 41>> mRidgeBNoiseBuffer;
+    ::NoodleCavifierNoises const& mNoises;
+    short const                   mNoodlesMinHeight;
+    ::NoiseCellInterpolator       mToggleInterpolator;
+    ::NoiseCellInterpolator       mThicknessInterpolator;
+    ::NoiseCellInterpolator       mRidgeAInterpolator;
+    ::NoiseCellInterpolator       mRidgeBInterpolator;
+    ::ll::UntypedStorage<4, 4100> mToggleNoiseBuffer;
+    ::ll::UntypedStorage<4, 4100> mThicknessNoiseBuffer;
+    ::ll::UntypedStorage<4, 4100> mRidgeANoiseBuffer;
+    ::ll::UntypedStorage<4, 4100> mRidgeBNoiseBuffer;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NoodleCavifier(::NoodleCavifierNoises const&, short);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     NoodleCavifier& operator=(NoodleCavifier const&);
-    NoodleCavifier(NoodleCavifier const&);
     NoodleCavifier();
+    // NOLINTEND
 };

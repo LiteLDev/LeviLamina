@@ -4,28 +4,24 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/screens/controllers/ClientInstanceScreenController.h"
-#include "mc/client/network/realms/World.h"
 
 // auto generated forward declare list
 // clang-format off
 class ClientInstanceScreenModel;
+namespace Realms { struct World; }
 // clang-format on
 
 class RealmsStoriesTransitionScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 720, ::Realms::World> mWorld;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(608, 720)> mWorld;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsStoriesTransitionScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsStoriesTransitionScreenController() /*override*/ = default;
+    virtual ~RealmsStoriesTransitionScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -42,9 +38,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsStoriesTransitionScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::Realms::World const& world);
+    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::Realms::World const& world);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -60,6 +68,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

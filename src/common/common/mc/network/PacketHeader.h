@@ -2,10 +2,22 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class PacketHeader {
+// auto generated inclusion list
+#include "mc/common/SubClientId.h"
+#include "mc/network/MinecraftPacketIds.h"
+
+class PacketHeader : public ::ll::IndirectReturn<PacketHeader> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mHeaderData;
+    uint mHeaderData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PacketHeader() = default;
+
+    PacketHeader(::SubClientId, ::MinecraftPacketIds, ::SubClientId);
     // NOLINTEND
 };

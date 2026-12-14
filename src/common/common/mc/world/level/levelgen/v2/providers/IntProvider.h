@@ -16,7 +16,7 @@ struct IntProvider : public ::IntProviderType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::variant<::ConstantInt, ::UniformInt>> mProvider;
+    ::std::variant<::ConstantInt, ::UniformInt> mProvider;
     // NOLINTEND
 
 public:
@@ -27,6 +27,16 @@ public:
     virtual int maxValue() const /*override*/;
 
     virtual int minValue() const /*override*/;
+
+    virtual ~IntProvider() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -37,8 +47,6 @@ public:
     MCNAPI int $maxValue() const;
 
     MCNAPI int $minValue() const;
-
-
     // NOLINTEND
 
 public:

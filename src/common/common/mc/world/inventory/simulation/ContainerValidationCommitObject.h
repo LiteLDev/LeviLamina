@@ -20,13 +20,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ContainerValidationCommitObject::Type> mType;
+    ::ContainerValidationCommitObject::Type mType;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ContainerValidationCommitObject() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ContainerValidationCommitObject();
+#endif
 
     virtual bool append(::ContainerValidationCommitObject* other) = 0;
 
@@ -36,11 +42,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ContainerValidationCommitObject() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    ContainerValidationCommitObject();
+#endif
+
+    explicit ContainerValidationCommitObject(::ContainerValidationCommitObject::Type);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void append(
         ::std::shared_ptr<::ContainerValidationCommitObject>                 commitObject,
         ::std::vector<::std::shared_ptr<::ContainerValidationCommitObject>>& objectList
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

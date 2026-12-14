@@ -3,27 +3,24 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/brstd/function_ref.h"
+#if defined(LL_PLAT_A)
+#include "mc/resources/PackAccessState.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
-struct EncryptedAssetInfo;
 namespace Core { class Path; }
 namespace Core { class PathView; }
+namespace brstd { template <typename T0, typename T1> class function_ref; }
+struct EncryptedAssetInfo;
 // clang-format on
 
 class PackAssetSet {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnk737292;
+    ::ll::UntypedStorage<1, 1> mUnkf61194;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackAssetSet& operator=(PackAssetSet const&);
-    PackAssetSet(PackAssetSet const&);
-    PackAssetSet();
 
 public:
     // virtual functions
@@ -42,5 +39,23 @@ public:
     virtual void forEachAsset(::brstd::function_ref<void(::Core::Path const&)> callback) const = 0;
 
     virtual bool isEmpty() const = 0;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::PackAccessState getAccessState() const;
+
+    MCNAPI void setAccessState(::PackAccessState state);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackAssetSet& operator=(PackAssetSet const&);
+    PackAssetSet();
+    PackAssetSet(PackAssetSet const&);
     // NOLINTEND
 };

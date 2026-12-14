@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/client/gui/AnchorPoint.h"
 #include "mc/client/gui/Draggable.h"
+#if defined(LL_PLAT_A)
+#include "mc/client/gui/LayoutAxisOffsetContainerType.h"
+#endif
 #include "mc/client/gui/LayoutOffset.h"
 #include "mc/client/gui/PriorityRule.h"
 #include "mc/client/gui/controls/ComponentReceiveActionType.h"
@@ -18,6 +21,9 @@ class LayoutVariables;
 class ScreenInputContext;
 class UIAnimationController;
 class UIControl;
+#if defined(LL_PLAT_A)
+class VariableRef;
+#endif
 class VisualTree;
 struct ScreenEvent;
 // clang-format on
@@ -26,35 +32,35 @@ class LayoutComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::LayoutVariables>>                    mAllVariables;
-    ::ll::TypedStorage<8, 88, ::std::array<::std::unique_ptr<::LayoutVariable>, 11>> mControlVariables;
-    ::ll::TypedStorage<8, 56, ::ui::LayoutOffset>                                    mOffset;
-    ::ll::TypedStorage<8, 56, ::ui::LayoutOffset>                                    mSize;
-    ::ll::TypedStorage<8, 56, ::ui::LayoutOffset>                                    mMinSize;
-    ::ll::TypedStorage<8, 56, ::ui::LayoutOffset>                                    mMaxSize;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                            mOffsetDelta;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                            mGridDimensions;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                            mDragPosition;
-    ::ll::TypedStorage<1, 1, ::ui::Draggable>                                        mDraggable;
-    ::ll::TypedStorage<1, 1, ::ui::AnchorPoint>                                      mAnchorFrom;
-    ::ll::TypedStorage<1, 1, ::ui::AnchorPoint>                                      mAnchorTo;
-    ::ll::TypedStorage<1, 1, ::ui::PriorityRule>                                     mPriorityRule;
-    ::ll::TypedStorage<4, 4, int>                                                    mPriority;
-    bool                                                                             mIsBeingDragged            : 1;
-    bool                                                                             mContained                 : 1;
-    bool                                                                             mFollowsCursor             : 1;
-    bool                                                                             mFollowsCursorInsideParent : 1;
-    bool                                                                             mActive                    : 1;
-    bool                                                                             mInheritMaxSiblingWidth    : 1;
-    bool                                                                             mInheritMaxSiblingHeight   : 1;
-    bool                                                                             mIsDelayingLayout          : 1;
-    bool                                                                             mIsInitialized             : 1;
+    ::std::weak_ptr<::LayoutVariables>                    mAllVariables;
+    ::std::array<::std::unique_ptr<::LayoutVariable>, 11> mControlVariables;
+    ::ui::LayoutOffset                                    mOffset;
+    ::ui::LayoutOffset                                    mSize;
+    ::ui::LayoutOffset                                    mMinSize;
+    ::ui::LayoutOffset                                    mMaxSize;
+    ::glm::vec2                                           mOffsetDelta;
+    ::glm::vec2                                           mGridDimensions;
+    ::glm::vec2                                           mDragPosition;
+    ::ui::Draggable                                       mDraggable;
+    ::ui::AnchorPoint                                     mAnchorFrom;
+    ::ui::AnchorPoint                                     mAnchorTo;
+    ::ui::PriorityRule                                    mPriorityRule;
+    int                                                   mPriority;
+    bool                                                  mIsBeingDragged            : 1;
+    bool                                                  mContained                 : 1;
+    bool                                                  mFollowsCursor             : 1;
+    bool                                                  mFollowsCursorInsideParent : 1;
+    bool                                                  mActive                    : 1;
+    bool                                                  mInheritMaxSiblingWidth    : 1;
+    bool                                                  mInheritMaxSiblingHeight   : 1;
+    bool                                                  mIsDelayingLayout          : 1;
+    bool                                                  mIsInitialized             : 1;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LayoutComponent() /*override*/ = default;
+    virtual ~LayoutComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -77,6 +83,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit LayoutComponent(::UIControl& owner);
+
+    MCNAPI void _clampOffsetDeltaToParentSize(::UIControl const* const primaryControl);
+#endif
+
     MCNAPI ::std::shared_ptr<::LayoutVariables> _getLayoutVariables();
 
     MCNAPI bool _isVariableIsSupported(::LayoutVariableType type) const;
@@ -87,7 +99,49 @@ public:
         bool                                  initializeTemplate
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ui::AnchorPoint getAnchorFrom() const;
+
+    MCNAPI ::ui::AnchorPoint getAnchorTo() const;
+
+    MCNAPI bool getInheritMaxSiblingHeight() const;
+
+    MCNAPI bool getInheritMaxSiblingWidth() const;
+
+    MCNAPI ::ui::LayoutOffset const& getMaxSize() const;
+
+    MCNAPI ::ui::LayoutOffset const& getMinSize() const;
+
+    MCNAPI ::ui::LayoutOffset const& getOffset() const;
+
+    MCNAPI ::glm::vec2 const& getOffsetDelta() const;
+
+    MCNAPI ::glm::vec2 const getPositionMinusOffsetDelta() const;
+
+    MCNAPI int getPriority() const;
+
+    MCNAPI ::ui::PriorityRule getPriorityRule() const;
+
+    MCNAPI ::ui::LayoutOffset const& getSize() const;
+#endif
+
     MCNAPI ::LayoutVariable* getVariable(::LayoutVariableType type);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasMaxSize() const;
+
+    MCNAPI bool hasOffsetAxisType(::LayoutVariableType axis, ::ui::LayoutAxisOffsetContainerType checkType) const;
+
+    MCNAPI bool hasSizeAxisType(::LayoutVariableType axis, ::ui::LayoutAxisOffsetContainerType checkType) const;
+
+    MCNAPI void invalidateVariableDependencies(::VariableRef& var, bool forceInvalidation);
+
+    MCNAPI bool isActive() const;
+
+    MCNAPI bool isDelayingLayout() const;
+
+    MCNAPI bool isInitialized() const;
+#endif
 
     MCNAPI void layout(::std::initializer_list<::LayoutVariableType> invalidateVariableTypes, bool forceInvalidation);
 
@@ -99,6 +153,28 @@ public:
 
     MCNAPI void removeDependencies();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setAnchorFrom(::ui::AnchorPoint anchorFrom);
+
+    MCNAPI void setAnchorTo(::ui::AnchorPoint anchorTo);
+
+    MCNAPI void setContained(bool contained);
+
+    MCNAPI void setDelayLayout(bool delayLayout);
+
+    MCNAPI void setDraggable(::ui::Draggable draggable);
+
+    MCNAPI void setFollowsCursor(bool const followsCursor);
+
+    MCNAPI void setFollowsCursorInsideParent(bool const followsCursorInsideParent);
+
+    MCNAPI void setInactive();
+
+    MCNAPI void setInheritMaxSiblingHeight(bool inheritMaxSiblingHeight);
+
+    MCNAPI void setInheritMaxSiblingWidth(bool inheritMaxSiblingWidth);
+#endif
+
     MCNAPI void setMaxSize(::ui::LayoutOffset const& size);
 
     MCNAPI void setMinSize(::ui::LayoutOffset const& size);
@@ -107,7 +183,45 @@ public:
 
     MCNAPI void setOffsetDelta(::glm::vec2 const& offsetDelta, ::UIControl const* const primaryControl);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setPriority(int priority);
+
+    MCNAPI void setPriorityRule(::ui::PriorityRule priorityRule);
+#endif
+
     MCNAPI void setSize(::ui::LayoutOffset const& size);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setVariableOverrideValue(::LayoutVariableType type, float value);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit LayoutComponent(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LayoutComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

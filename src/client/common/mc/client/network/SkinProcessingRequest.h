@@ -10,9 +10,21 @@ class SkinProcessingRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID>         mPlayerId;
-    ::ll::TypedStorage<8, 16, ::SerializedSkinRef> mSkin;
-    ::ll::TypedStorage<8, 32, ::std::string>       mPlayFabId;
-    ::ll::TypedStorage<4, 4, uint>                 mRequestId;
+    ::mce::UUID         mPlayerId;
+    ::SerializedSkinRef mSkin;
+    ::std::string       mPlayFabId;
+    uint                mRequestId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SkinProcessingRequest(::mce::UUID, ::SerializedSkinRef, ::std::string, uint);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SkinProcessingRequest();
     // NOLINTEND
 };

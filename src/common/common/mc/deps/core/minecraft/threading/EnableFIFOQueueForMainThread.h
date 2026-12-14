@@ -4,6 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
+#include "mc/deps/core/threading/EnableQueueForThread.h"
+
+// auto generated forward declare list
+// clang-format off
+class Scheduler;
+class WorkerPool;
+// clang-format on
 
 namespace Bedrock::Threading {
 
@@ -15,47 +22,72 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::deque<::std::function<void()>>> mQueue;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                          mQueueMutex;
+    ::std::deque<::std::function<void()>> mQueue;
+    ::std::mutex                          mQueueMutex;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
 public:
-    // prevent constructor by default
-    EnableFIFOQueueForMainThread();
-
+    // virtual functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    virtual ~EnableFIFOQueueForMainThread() /*override*/ = default;
 #endif
+    // NOLINTEND
+
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit EnableFIFOQueueForMainThread(::std::string name);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void flushForMainThreadFIFO();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void queueForMainThreadFIFO(::std::function<void()>&& task);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EnableFIFOQueueForMainThread(::WorkerPool& workerPool, ::Scheduler& scheduler, ::std::string name);
+
+#if defined(LL_PLAT_S)
+    explicit EnableFIFOQueueForMainThread(::std::string name);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EnableFIFOQueueForMainThread();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::string name);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::string name);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

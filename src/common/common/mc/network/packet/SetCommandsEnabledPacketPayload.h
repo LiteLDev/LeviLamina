@@ -6,6 +6,14 @@ struct SetCommandsEnabledPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCommandsEnabled;
+    bool mCommandsEnabled;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetCommandsEnabledPacketPayload() = default;
+
+    explicit SetCommandsEnabledPacketPayload(bool);
     // NOLINTEND
 };

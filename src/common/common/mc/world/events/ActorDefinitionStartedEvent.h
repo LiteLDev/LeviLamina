@@ -12,14 +12,17 @@ struct ActorDefinitionStartedEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor&>                                  mActor;
-    ::ll::TypedStorage<8, 32, ::std::string const>                      mEvent;
-    ::ll::TypedStorage<8, 8, ::std::vector<::ActorDefinitionModifier>&> mDefinitionModifiers;
+    ::Actor&                                  mActor;
+    ::std::string const                       mEvent;
+    ::std::vector<::ActorDefinitionModifier>& mDefinitionModifiers;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ActorDefinitionStartedEvent& operator=(ActorDefinitionStartedEvent const&);
-    ActorDefinitionStartedEvent(ActorDefinitionStartedEvent const&);
     ActorDefinitionStartedEvent();
+#endif
+    // NOLINTEND
 };

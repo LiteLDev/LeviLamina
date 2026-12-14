@@ -15,11 +15,8 @@ struct WeightedStructureTemplateRegistration {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<::StructurePoolElement const&(::StructureTemplateRegistrationContext, ::Projection)>>
-                                  mElementFactory;
-    ::ll::TypedStorage<4, 4, int> mWeight;
+    ::std::function<::StructurePoolElement const&(::StructureTemplateRegistrationContext, ::Projection)>
+        mElementFactory;
+    int mWeight;
     // NOLINTEND
 };

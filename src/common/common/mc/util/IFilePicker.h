@@ -4,8 +4,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct FileInfo;
 namespace Core { class Path; }
+struct FileInfo;
 // clang-format on
 
 class IFilePicker {

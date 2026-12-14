@@ -6,9 +6,21 @@ struct YBlendingBugSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>  emulateBug;
-    ::ll::TypedStorage<1, 1, bool>  extraBlendAtOldWorldgenStart;
-    ::ll::TypedStorage<4, 4, float> oldWorldgenStartYInputPos;
-    ::ll::TypedStorage<1, 1, bool>  alwaysUseYZeroFor2DBlending;
+    bool  emulateBug;
+    bool  extraBlendAtOldWorldgenStart;
+    float oldWorldgenStartYInputPos;
+    bool  alwaysUseYZeroFor2DBlending;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    YBlendingBugSettings(bool, bool, float, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    YBlendingBugSettings();
     // NOLINTEND
 };

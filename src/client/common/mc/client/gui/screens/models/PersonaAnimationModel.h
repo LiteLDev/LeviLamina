@@ -19,59 +19,68 @@ class PersonaAnimationModel {
 public:
     // PersonaAnimationModel inner types declare
     // clang-format off
-    struct ReactAnimationTypeHash;
     struct ReactAnimationData;
+    struct ReactAnimationTypeHash;
     // clang-format on
 
     // PersonaAnimationModel inner types define
-    struct ReactAnimationTypeHash {};
+    using ReactAnimationType = ::persona::ReactAnimationType;
 
     struct ReactAnimationData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> animationName;
-        ::ll::TypedStorage<8, 32, ::std::string> soundEventName;
+        ::std::string animationName;
+        ::std::string soundEventName;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ReactAnimationData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
-    using ReactAnimationType = ::persona::ReactAnimationType;
-
-    using ReactAnimationData = ::PersonaAnimationModel::ReactAnimationData;
+    struct ReactAnimationTypeHash {};
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::persona::ReactAnimationType,
-            ::std::vector<::PersonaAnimationModel::ReactAnimationData>,
-            ::PersonaAnimationModel::ReactAnimationTypeHash,
-            ::std::equal_to<::persona::ReactAnimationType>>>
-                                                            mReactAnimations;
-    ::ll::TypedStorage<8, 8, ::IPersonaRepository const&>   mPersonaRepo;
-    ::ll::TypedStorage<8, 32, ::std::string>                mEmoteAnimationToPlay;
-    ::ll::TypedStorage<4, 4, ::persona::ReactAnimationType> mBoredAnimationType;
-    ::ll::TypedStorage<4, 4, ::persona::ReactAnimationType> mIdleAnimationType;
-    ::ll::TypedStorage<4, 4, ::persona::ReactAnimationType> mAnimationReactState;
-    ::ll::TypedStorage<4, 4, float>                         mStartingRotation;
-    ::ll::TypedStorage<4, 4, ::ui::DirtyFlag>               mDirtyFlag;
-    ::ll::TypedStorage<4, 4, float>                         mNextBoredAnimationTime;
-    ::ll::TypedStorage<1, 1, bool>                          mAnimationUpdated;
+    ::std::unordered_map<
+        ::persona::ReactAnimationType,
+        ::std::vector<::PersonaAnimationModel::ReactAnimationData>,
+        ::PersonaAnimationModel::ReactAnimationTypeHash,
+        ::std::equal_to<::persona::ReactAnimationType>>
+                                  mReactAnimations;
+    ::IPersonaRepository const&   mPersonaRepo;
+    ::std::string                 mEmoteAnimationToPlay;
+    ::persona::ReactAnimationType mBoredAnimationType;
+    ::persona::ReactAnimationType mIdleAnimationType;
+    ::persona::ReactAnimationType mAnimationReactState;
+    float                         mStartingRotation;
+    ::ui::DirtyFlag               mDirtyFlag;
+    float                         mNextBoredAnimationTime;
+    bool                          mAnimationUpdated;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PersonaAnimationModel& operator=(PersonaAnimationModel const&);
-    PersonaAnimationModel(PersonaAnimationModel const&);
-    PersonaAnimationModel();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit PersonaAnimationModel(::IPersonaRepository const& personaRepo);
+
+#if defined(LL_PLAT_C)
+    MCNAPI ~PersonaAnimationModel();
+#endif
 
     MCNAPI void _populateReactAnimations();
 
@@ -81,22 +90,41 @@ public:
 
     MCNAPI void playReactAnimations(::SharedTypes::persona::PieceType pieceType, bool offer);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void tick(::ui::DirtyFlag& dirtyFlags);
+#endif
+
     MCNAPI void updateAppearanceData(::persona::PieceOfferWrapper const& offer, bool isOwned);
 
     MCNAPI void updatePaperDollAnimation(::UIPropertyBag& bag);
+    // NOLINTEND
 
-    MCNAPI ~PersonaAnimationModel();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PersonaAnimationModel& operator=(PersonaAnimationModel const&);
+    PersonaAnimationModel();
+    PersonaAnimationModel(PersonaAnimationModel const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    PersonaAnimationModel& operator=(PersonaAnimationModel const&);
+    PersonaAnimationModel();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IPersonaRepository const& personaRepo);
+    MCNAPI void* $constructor(::IPersonaRepository const& personaRepo);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

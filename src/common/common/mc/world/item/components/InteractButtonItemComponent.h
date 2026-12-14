@@ -10,7 +10,11 @@
 // clang-format off
 class ComponentItem;
 class CompoundTag;
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 class SemVersion;
+namespace SharedTypes::v1_20_50 { struct InteractButtonItemComponent; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -18,8 +22,8 @@ class InteractButtonItemComponent : public ::ItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>           mRequiresInteract;
-    ::ll::TypedStorage<8, 32, ::std::string> mInteractText;
+    bool          mRequiresInteract;
+    ::std::string mInteractText;
     // NOLINTEND
 
 public:
@@ -32,12 +36,28 @@ public:
     virtual bool initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx) /*override*/;
 
     virtual void _initializeComponent(::ComponentItem& owner) /*override*/;
+
+    virtual ~InteractButtonItemComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit InteractButtonItemComponent(::SharedTypes::v1_20_50::InteractButtonItemComponent component);
+#endif
+
     MCNAPI ::std::string getInteractText() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InteractButtonItemComponent() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit InteractButtonItemComponent(::SharedTypes::v1_20_50::InteractButtonItemComponent component);
+#endif
     // NOLINTEND
 
 public:
@@ -48,6 +68,26 @@ public:
         ::std::vector<::AllExperiments> const& requiredToggles,
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_50::InteractButtonItemComponent component);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -60,8 +100,6 @@ public:
     MCNAPI bool $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
 
     MCNAPI void $_initializeComponent(::ComponentItem& owner);
-
-
     // NOLINTEND
 
 public:

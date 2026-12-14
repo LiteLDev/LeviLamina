@@ -12,6 +12,18 @@ namespace dcsctp { class LifecycleIdTag; }
 
 namespace dcsctp {
 
-class LifecycleId : public ::webrtc::StrongAlias<::dcsctp::LifecycleIdTag, uint64> {};
+class LifecycleId : public ::webrtc::StrongAlias<::dcsctp::LifecycleIdTag, uint64> {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LifecycleId(uint64 const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LifecycleId();
+    // NOLINTEND
+};
 
 } // namespace dcsctp

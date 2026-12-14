@@ -9,6 +9,14 @@ struct SetDefaultGameTypePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::GameType> mDefaultGameType;
+    ::GameType mDefaultGameType;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetDefaultGameTypePacketPayload() = default;
+
+    explicit SetDefaultGameTypePacketPayload(::GameType);
     // NOLINTEND
 };

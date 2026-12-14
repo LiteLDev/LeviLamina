@@ -3,9 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
+#include "mc/client/model/geom/ModelPart.h"
+#include "mc/client/model/models/Model.h"
+#include "mc/client/model/models/SpinAttackModel.h"
+#endif
 #include "mc/client/renderer/actor/DataDrivenRenderer_tempComponent.h"
 #include "mc/client/renderer/actor/V2TempComponentRequirements.h"
-#include "mc/deps/core/file/PathBuffer.h"
+#if defined(LL_PLAT_C)
+#include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
+#endif
 #include "mc/deps/minecraft_renderer/renderer/TexturePtr.h"
 #include "mc/deps/renderer/MatrixStack.h"
 #include "mc/world/actor/player/SkinAdjustments.h"
@@ -22,9 +29,14 @@ class BoneOrientation;
 class DataDrivenRenderer;
 class ItemStack;
 class Mob;
+#if defined(LL_PLAT_A)
 class ModelPart;
+#endif
 class RenderParams;
+#if defined(LL_PLAT_A)
 class SpinAttackModel;
+#endif
+namespace Core { template <typename T0> class PathBuffer; }
 namespace dragon { struct RenderMetadata; }
 namespace mce { class TextureGroup; }
 // clang-format on
@@ -33,36 +45,36 @@ class DataDrivenRenderer_tempComponent_HumanoidAdditionalRendering : public ::Da
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SpinAttackModel>>    mSpinAttackModel;
-    ::ll::TypedStorage<8, 24, ::std::vector<::mce::TexturePtr>>       mArmorTextures;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                      mSpinAttackTex;
-    ::ll::TypedStorage<1, 1, bool>                                    mDamageNearbyMobs;
-    ::ll::TypedStorage<1, 1, bool>                                    mSneaking;
-    ::ll::TypedStorage<4, 4, float>                                   mSwimAmount;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsGliding;
-    ::ll::TypedStorage<4, 4, float>                                   mGlidingSpeedValue;
-    ::ll::TypedStorage<4, 4, float>                                   mUseItemStartupProgress;
-    ::ll::TypedStorage<4, 4, float>                                   mUseItemIntervalProgress;
-    ::ll::TypedStorage<4, 4, int>                                     mUseItemInvervalAxis;
-    ::ll::TypedStorage<4, 4, ::SkinAdjustments>                       mSkinAdjustments;
-    ::ll::TypedStorage<4, 4, ::SkinAdjustments>                       mBaseSkinAdjustments;
-    ::ll::TypedStorage<4, 8, float[2]>                                mHoldingHand;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                            mHead;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                            mWaist;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                            mBody;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ModelPart*>>            mRightArm;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                            mRightSleeve;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                            mLeftArm;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                            mLeftSleeve;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                            mRightLeg;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                            mLeftLeg;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                            mRightItem;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                            mLeftItem;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>                            mBodyArmorOffset;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::DataDrivenRenderer>>  mRenderer;
-    ::ll::TypedStorage<1, 1, bool>                                    mRenderingInventory;
-    ::ll::TypedStorage<1, 1, bool>                                    mSetupElytra;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::TextureGroup>> mTextureGroup;
+    ::std::unique_ptr<::SpinAttackModel>   mSpinAttackModel;
+    ::std::vector<::mce::TexturePtr>       mArmorTextures;
+    ::mce::TexturePtr                      mSpinAttackTex;
+    bool                                   mDamageNearbyMobs;
+    bool                                   mSneaking;
+    float                                  mSwimAmount;
+    bool                                   mIsGliding;
+    float                                  mGlidingSpeedValue;
+    float                                  mUseItemStartupProgress;
+    float                                  mUseItemIntervalProgress;
+    int                                    mUseItemInvervalAxis;
+    ::SkinAdjustments                      mSkinAdjustments;
+    ::SkinAdjustments                      mBaseSkinAdjustments;
+    float                                  mHoldingHand[2];
+    ::ModelPart*                           mHead;
+    ::ModelPart*                           mWaist;
+    ::ModelPart*                           mBody;
+    ::std::vector<::ModelPart*>            mRightArm;
+    ::ModelPart*                           mRightSleeve;
+    ::ModelPart*                           mLeftArm;
+    ::ModelPart*                           mLeftSleeve;
+    ::ModelPart*                           mRightLeg;
+    ::ModelPart*                           mLeftLeg;
+    ::ModelPart*                           mRightItem;
+    ::ModelPart*                           mLeftItem;
+    ::ModelPart*                           mBodyArmorOffset;
+    ::std::weak_ptr<::DataDrivenRenderer>  mRenderer;
+    bool                                   mRenderingInventory;
+    bool                                   mSetupElytra;
+    ::std::shared_ptr<::mce::TextureGroup> mTextureGroup;
     // NOLINTEND
 
 public:
@@ -81,6 +93,8 @@ public:
     ) /*override*/;
 
     virtual ::V2TempComponentRequirements getV2Requirements() const /*override*/;
+
+    virtual ~DataDrivenRenderer_tempComponent_HumanoidAdditionalRendering() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -95,7 +109,8 @@ public:
         float                                  actorFrameAlpha
     );
 
-    MCAPI void _renderHeadGear(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _renderHeadGear(
         ::BaseActorRenderContext&         renderContext,
         ::dragon::RenderMetadata const    renderMetadata,
         ::ItemStack const&                headGear,
@@ -117,6 +132,21 @@ public:
         ::Mob&                            mob,
         ::std::vector<::BoneOrientation>* boneOrientations
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_HumanoidAdditionalRendering(
+        ::std::shared_ptr<::DataDrivenRenderer>,
+        ::std::shared_ptr<::mce::TextureGroup>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_HumanoidAdditionalRendering();
     // NOLINTEND
 
 public:
@@ -145,9 +175,18 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD void $preRender(
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $preRender(
         ::BaseActorRenderContext& renderContext,
         ::ActorRenderData&        actorRenderData,
         ::RenderParams&           renderParams
@@ -157,5 +196,13 @@ public:
     $render(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData, ::RenderParams& renderParams);
 
     MCNAPI ::V2TempComponentRequirements $getV2Requirements() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

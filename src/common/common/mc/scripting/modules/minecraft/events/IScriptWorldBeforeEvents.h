@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptWeatherType.h"
 #include "mc/world/level/GameType.h"
 
@@ -12,20 +11,6 @@
 class Actor;
 class Player;
 class WorldClock;
-struct ActorAddEffectEvent;
-struct ActorBeforeAcquireItemEvent;
-struct ActorBeforeHealEvent;
-struct ActorBeforeHurtEvent;
-struct BlockTryDestroyByPlayerEvent;
-struct BlockTryPlaceByPlayerEvent;
-struct ChatEvent;
-struct ExplosionStartedEvent;
-struct ItemUseEvent;
-struct ItemUseOnEvent;
-struct PlayerInteractWithBlockBeforeEvent;
-struct PlayerInteractWithEntityBeforeEvent;
-struct PlayerItemAttackEntityBeforeEvent;
-struct ScriptingWorldInitializeEvent;
 namespace ScriptModuleMinecraft { struct ScriptActorAddEffectBeforeEvent; }
 namespace ScriptModuleMinecraft { struct ScriptActorHealBeforeEvent; }
 namespace ScriptModuleMinecraft { struct ScriptActorHurtBeforeEvent; }
@@ -43,6 +28,21 @@ namespace ScriptModuleMinecraft { struct ScriptPlayerItemAttackEntityBeforeEvent
 namespace ScriptModuleMinecraft { struct ScriptPlayerPlaceBlockBeforeEvent; }
 namespace ScriptModuleMinecraft { struct ScriptWeatherChangedBeforeEvent; }
 namespace ScriptModuleMinecraft { struct ScriptWorldClockRestartBeforeEvent; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+struct ActorAddEffectEvent;
+struct ActorBeforeAcquireItemEvent;
+struct ActorBeforeHealEvent;
+struct ActorBeforeHurtEvent;
+struct BlockTryDestroyByPlayerEvent;
+struct BlockTryPlaceByPlayerEvent;
+struct ChatEvent;
+struct ExplosionStartedEvent;
+struct ItemUseEvent;
+struct ItemUseOnEvent;
+struct PlayerInteractWithBlockBeforeEvent;
+struct PlayerInteractWithEntityBeforeEvent;
+struct PlayerItemAttackEntityBeforeEvent;
+struct ScriptingWorldInitializeEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -51,7 +51,7 @@ class IScriptWorldBeforeEvents {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IScriptWorldBeforeEvents() = default;
+    virtual ~IScriptWorldBeforeEvents();
 
     virtual ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptChatSendBeforeEvent>>
     onBeforeChat(::ChatEvent const& chatEvent, ::Player const& player);
@@ -132,6 +132,12 @@ public:
     virtual ::std::optional<
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldClockRestartBeforeEvent>>
     onBeforeWorldClockRestart(::gsl::not_null<::WorldClock*> clock, int newTime);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -216,8 +222,6 @@ public:
     MCNAPI ::std::optional<
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldClockRestartBeforeEvent>>
     $onBeforeWorldClockRestart(::gsl::not_null<::WorldClock*> clock, int newTime);
-
-
     // NOLINTEND
 
 public:

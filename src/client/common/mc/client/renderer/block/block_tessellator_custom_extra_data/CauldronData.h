@@ -11,9 +11,15 @@ class CauldronData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color> mColor;
-    ::ll::TypedStorage<4, 4, int>           mTextureIndex;
-    ::ll::TypedStorage<4, 4, int>           mRenderLayer;
+    ::mce::Color mColor;
+    int          mTextureIndex;
+    int          mRenderLayer;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CauldronData() = default;
     // NOLINTEND
 };
 

@@ -14,15 +14,17 @@ public:
         FailedWaitingToDeliver = 5,
     };
 
+#if !defined(LL_PLAT_A)
     using milliseconds = ::std::chrono::milliseconds;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                mMessageId;
-    ::ll::TypedStorage<1, 1, ::MessagePerformance::Status>                  mResult;
-    ::ll::TypedStorage<1, 1, bool>                                          mIsP2P;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::milliseconds>> mTimeToAccept;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::milliseconds>> mTimeToDeliver;
+    ::std::string                                mMessageId;
+    ::MessagePerformance::Status                 mResult;
+    bool                                         mIsP2P;
+    ::std::optional<::std::chrono::milliseconds> mTimeToAccept;
+    ::std::optional<::std::chrono::milliseconds> mTimeToDeliver;
     // NOLINTEND
 };

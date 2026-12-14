@@ -3,16 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/particlesystem/particle/components/EffectComponentBase.h"
 #include "mc/client/particlesystem/particle/components/EmitterShapeComponentBase.h"
 #include "mc/util/molang/ExpressionNode.h"
+#if defined(LL_PLAT_C)
+#include "mc/util/molang/IComplexExpression.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
 class Vec3;
-struct ConstDeserializeDataParams;
 namespace ParticleSystem { class ComponentAccessParticleEmitter; }
 namespace SharedTypes::v1_20_80 { struct ParticleEffectComponent; }
+struct ConstDeserializeDataParams;
 // clang-format on
 
 namespace ParticleSystem {
@@ -21,8 +25,8 @@ class EmitterShapePointComponent : public ::ParticleSystem::EmitterShapeComponen
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::ExpressionNode[3]> mOffsetExpr;
-    ::ll::TypedStorage<8, 48, ::ExpressionNode[3]> mDirectionExpr;
+    ::ExpressionNode mOffsetExpr[3];
+    ::ExpressionNode mDirectionExpr[3];
     // NOLINTEND
 
 public:
@@ -40,6 +44,16 @@ public:
         ::ParticleSystem::ComponentAccessParticleEmitter const& emitter,
         ::RenderParams&                                         renderParams
     ) /*override*/;
+
+    virtual ~EmitterShapePointComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -57,6 +71,14 @@ public:
         ::ParticleSystem::ComponentAccessParticleEmitter const& emitter,
         ::RenderParams&                                         renderParams
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

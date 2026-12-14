@@ -12,19 +12,35 @@ struct StorageContentItemData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                            mId;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mSize;
-    ::ll::TypedStorage<1, 2, ::std::optional<::OreUI::ContentItemType>> mContentType;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>           mImagePath;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>           mContentId;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>           mGameType;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>           mDescription;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>           mDate;
-    ::ll::TypedStorage<4, 8, ::std::optional<::World::SyncState>>       mCloudSyncState;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>           mVersion;
-    ::ll::TypedStorage<1, 1, bool>                                      mIsSelected;
-    ::ll::TypedStorage<1, 1, bool>                                      mHasErrors;
+    ::std::string                             mId;
+    ::std::string                             mName;
+    ::std::string                             mSize;
+    ::std::optional<::OreUI::ContentItemType> mContentType;
+    ::std::optional<::std::string>            mImagePath;
+    ::std::optional<::std::string>            mContentId;
+    ::std::optional<::std::string>            mGameType;
+    ::std::optional<::std::string>            mDescription;
+    ::std::optional<::std::string>            mDate;
+    ::std::optional<::World::SyncState>       mCloudSyncState;
+    ::std::optional<::std::string>            mVersion;
+    bool                                      mIsSelected;
+    bool                                      mHasErrors;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~StorageContentItemData();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

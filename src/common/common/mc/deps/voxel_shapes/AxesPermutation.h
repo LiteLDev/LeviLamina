@@ -9,12 +9,27 @@
 
 namespace VoxelShapes {
 
-class AxesPermutation {
+class AxesPermutation : public ::ll::IndirectReturn<AxesPermutation> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 3, ::Bedrock::DenseEnumMap<::VoxelShapes::Axis, ::VoxelShapes::Axis, 3>> mAxisPermutation;
-    ::ll::TypedStorage<1, 1, ::Bedrock::EnumSet<::VoxelShapes::Axis, 3>>                           mIsAxisInverted;
+    ::ll::UntypedStorage<1, 3> mAxisPermutation;
+    ::ll::UntypedStorage<1, 1> mIsAxisInverted;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AxesPermutation(
+        ::Bedrock::DenseEnumMap<::VoxelShapes::Axis, ::VoxelShapes::Axis, (::VoxelShapes::Axis)3>,
+        ::Bedrock::EnumSet<::VoxelShapes::Axis, (::VoxelShapes::Axis)3>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AxesPermutation();
     // NOLINTEND
 
 public:
@@ -22,6 +37,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::VoxelShapes::AxesPermutation const& Identity();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::VoxelShapes::AxesPermutation const& RotateX180();
 
     MCNAPI static ::VoxelShapes::AxesPermutation const& RotateX270();
@@ -39,6 +55,7 @@ public:
     MCNAPI static ::VoxelShapes::AxesPermutation const& RotateZ270();
 
     MCNAPI static ::VoxelShapes::AxesPermutation const& RotateZ90();
+#endif
     // NOLINTEND
 };
 

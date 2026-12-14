@@ -6,17 +6,11 @@ struct EncryptedZipAccessStrategyOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk6a7448;
-    ::ll::UntypedStorage<8, 24> mUnkf8d237;
-    ::ll::UntypedStorage<8, 8>  mUnk164bb0;
-    ::ll::UntypedStorage<8, 8>  mUnk43628c;
+    ::ll::UntypedStorage<8, 8>  mUnk39ff19;
+    ::ll::UntypedStorage<8, 24> mUnk609194;
+    ::ll::UntypedStorage<8, 8>  mUnk2bfe92;
+    ::ll::UntypedStorage<8, 8>  mUnk7e4295;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EncryptedZipAccessStrategyOptions& operator=(EncryptedZipAccessStrategyOptions const&);
-    EncryptedZipAccessStrategyOptions(EncryptedZipAccessStrategyOptions const&);
-    EncryptedZipAccessStrategyOptions();
 
 public:
     // member functions
@@ -25,8 +19,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EncryptedZipAccessStrategyOptions& operator=(EncryptedZipAccessStrategyOptions const&);
+    EncryptedZipAccessStrategyOptions();
+    EncryptedZipAccessStrategyOptions(EncryptedZipAccessStrategyOptions const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

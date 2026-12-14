@@ -10,8 +10,24 @@ struct ItemStackRequestSlotInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::FullContainerName>     mFullContainerName;
-    ::ll::TypedStorage<1, 1, uchar>                    mSlot;
-    ::ll::TypedStorage<8, 24, ::ItemStackNetIdVariant> mNetIdVariant;
+    ::FullContainerName     mFullContainerName;
+    uchar                   mSlot;
+    ::ItemStackNetIdVariant mNetIdVariant;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ItemStackRequestSlotInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

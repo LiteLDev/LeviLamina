@@ -15,23 +15,39 @@ class FindBlockDefinition : public ::BehaviorDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mBlockName;
-    ::ll::TypedStorage<8, 32, ::std::string> mBlockNameId;
-    ::ll::TypedStorage<4, 4, int>            mSearchRadius;
-    ::ll::TypedStorage<8, 32, ::std::string> mSearchRadiusId;
+    ::std::string mBlockName;
+    ::std::string mBlockNameId;
+    int           mSearchRadius;
+    ::std::string mSearchRadiusId;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void load(::Json::Value value, ::BehaviorFactory const& factory) /*override*/;
+
+    virtual ~FindBlockDefinition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $load(::Json::Value value, ::BehaviorFactory const& factory);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

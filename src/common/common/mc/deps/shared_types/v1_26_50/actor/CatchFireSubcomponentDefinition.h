@@ -11,14 +11,16 @@ struct CatchFireSubcomponentDefinition : public ::SharedTypes::v1_26_50::Project
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mOnFireTime;
-    ::ll::TypedStorage<1, 1, bool>  mFireAffectedByGriefing;
+    float mOnFireTime;
+    bool  mFireAffectedByGriefing;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::string_view const getName() const /*override*/;
+
+    virtual ~CatchFireSubcomponentDefinition() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -31,8 +33,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string_view const $getName() const;
-
-
     // NOLINTEND
 
 public:

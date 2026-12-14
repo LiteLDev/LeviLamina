@@ -5,12 +5,52 @@
 // auto generated forward declare list
 // clang-format off
 class BaseAttributeMap;
+struct MutableAttributeWithContext;
+struct ValidMutableAttributeWithContext;
 // clang-format on
 
 struct AttributeModificationContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BaseAttributeMap*> mAttributeMap;
+    ::BaseAttributeMap* mAttributeMap;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit AttributeModificationContext(::ValidMutableAttributeWithContext context);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AttributeModificationContext() = default;
+
+    explicit AttributeModificationContext(::BaseAttributeMap*);
+
+    explicit AttributeModificationContext(::MutableAttributeWithContext const);
+
+#if !defined(LL_PLAT_A)
+    explicit AttributeModificationContext(::ValidMutableAttributeWithContext context);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::AttributeModificationContext createNoUpdateContext();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ValidMutableAttributeWithContext context);
+#endif
     // NOLINTEND
 };

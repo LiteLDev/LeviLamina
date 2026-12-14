@@ -9,7 +9,19 @@ struct PlayerInventorySlotData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ContainerID> mContainerId;
-    ::ll::TypedStorage<4, 4, int>           mSlot;
+    ::ContainerID mContainerId;
+    int           mSlot;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerInventorySlotData(int, ::ContainerID);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerInventorySlotData();
     // NOLINTEND
 };

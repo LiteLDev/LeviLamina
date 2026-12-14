@@ -3,21 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
-#include "mc/deps/core/threading/SharedLockbox.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/Subject.h"
 #include "mc/locale/I18n.h"
+#include "mc/locale/ImmutableLocalization.h"
 
 // auto generated forward declare list
 // clang-format off
 class I18nObserver;
-class ImmutableLocalization;
 class Localization;
 class PackAccessStrategy;
 class PackManifest;
 class ResourceLoadManager;
 class ResourcePackManager;
+namespace Bedrock::Threading { template <typename T0, typename T1> class SharedLockbox; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Json { class Value; }
 // clang-format on
 
@@ -34,40 +33,34 @@ public:
         LocaleChanged = 1,
     };
 
+    using LockedCurrentLanguageInfo = ::Bedrock::Threading::
+        SharedLockbox<::I18nImpl::CurrentLanguageInfo, LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex)>;
+
     struct CurrentLanguageInfo {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ImmutableLocalization const>> mCurrentLanguage;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ImmutableLocalization const>> mCurrentPackMetaLanguage;
+        ::std::shared_ptr<::ImmutableLocalization const> mCurrentLanguage;
+        ::std::shared_ptr<::ImmutableLocalization const> mCurrentPackMetaLanguage;
         // NOLINTEND
     };
-
-    using LockedCurrentLanguageInfo =
-        ::Bedrock::Threading::SharedLockbox<::I18nImpl::CurrentLanguageInfo, ::std::shared_mutex>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Localization const>> mEmptyLanguage;
-    ::ll::TypedStorage<8, 40, ::Bedrock::Threading::SharedLockbox<::I18nImpl::CurrentLanguageInfo, ::std::shared_mutex>>
-                                                                                         mCurrentLanguageInfo;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ImmutableLocalization>>> mLanguages;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                              mLanguageCodes;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::string>>        mLanguageNames;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Bedrock::Threading::
-            SharedLockbox<::std::vector<::std::shared_ptr<::ImmutableLocalization>>, ::std::shared_mutex>>
-                                                                              mPackKeywordLanguages;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string> const>             mPackReservedKeys;
-    ::ll::TypedStorage<1, 1, bool>                                            mLanguageSupportsHypenSplitting;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager*>                          mResourcePackManager;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex>                             mAdditionalTranslationsBackupMutex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ImmutableLocalization>>         mAdditionalTranslationsBackup;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex>                             mLocalizationMutex;
-    ::ll::TypedStorage<8, 104, ::Core::Subject<::I18nObserver, ::std::mutex>> mSubject;
+    ::std::shared_ptr<::Localization const>                   mEmptyLanguage;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 176)>           mCurrentLanguageInfo;
+    ::std::vector<::std::shared_ptr<::ImmutableLocalization>> mLanguages;
+    ::std::vector<::std::string>                              mLanguageCodes;
+    ::std::unordered_map<::std::string, ::std::string>        mLanguageNames;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 168)>           mPackKeywordLanguages;
+    ::std::vector<::std::string> const                        mPackReservedKeys;
+    bool                                                      mLanguageSupportsHypenSplitting;
+    ::ResourcePackManager*                                    mResourcePackManager;
+    LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mAdditionalTranslationsBackupMutex;
+    ::std::vector<::ImmutableLocalization> mAdditionalTranslationsBackup;
+    LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mLocalizationMutex;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 64)> mSubject;
     // NOLINTEND
 
 public:
@@ -160,6 +153,8 @@ public:
     ) /*override*/;
 
     virtual bool isPackKeyword(::std::string const& key) /*override*/;
+
+    virtual ~I18nImpl() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -177,6 +172,10 @@ public:
 
     MCNAPI ::gsl::not_null<::std::shared_ptr<::ImmutableLocalization>>
     _getPackKeywordLocale(::std::string const& langCode);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _notifyLanguagesLoaded();
+#endif
     // NOLINTEND
 
 public:
@@ -188,7 +187,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -207,7 +214,7 @@ public:
         ::std::string const&                                 initLang
     );
 
-    MCAPI void $loadAllLanguages(::ResourcePackManager& resourcePackManager);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $loadAllLanguages(::ResourcePackManager& resourcePackManager);
 
     MCNAPI ::std::vector<::std::string> $getLanguageCodesFromPack(::PackAccessStrategy const& accessStrategy);
 
@@ -242,15 +249,18 @@ public:
 
     MCNAPI void $addI18nObserver(::I18nObserver& observer);
 
-    MCAPI void $chooseLanguage(::std::string const& code);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $chooseLanguage(::std::string const& code);
 
-    MCAPI ::std::string $get(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $get(
         ::std::string const&                          id,
         ::std::vector<::std::string> const&           params,
         ::std::shared_ptr<::Localization const> const locale
     );
 
-    MCAPI ::std::string $get(::std::string const& langString, ::std::shared_ptr<::Localization const> const locale);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $get(
+        ::std::string const&                          langString,
+        ::std::shared_ptr<::Localization const> const locale
+    );
 
     MCNAPI ::std::string $getPackKeywordValue(::PackManifest const& manifest, ::std::string const& key);
 
@@ -274,7 +284,13 @@ public:
     $getLocalizedAssetFileWithFallback(::std::string const& fileNamePrefix, ::std::string const& fileNameSuffix);
 
     MCNAPI bool $isPackKeyword(::std::string const& key);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

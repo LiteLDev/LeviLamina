@@ -4,12 +4,17 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/resources/ResourceHandlerBroker.h"
+#if defined(LL_PLAT_C)
 #include "mc/external/gameface/cohtml/IAsyncResourceHandler.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class IClientInstance;
 namespace Gameface { class IResourceHandler; }
+#if defined(LL_PLAT_A)
+namespace cohtml { class IAsyncResourceHandler; }
+#endif
 namespace cohtml { class IAsyncResourceRequest; }
 namespace cohtml { class IAsyncResourceResponse; }
 namespace cohtml { class IAsyncResourceStreamResponse; }
@@ -17,7 +22,14 @@ namespace cohtml { class IAsyncResourceStreamResponse; }
 
 namespace Gameface {
 
-class ResourceHandlerBrokerImpl : public ::Gameface::ResourceHandlerBroker, public ::cohtml::IAsyncResourceHandler {
+#if defined(LL_PLAT_C)
+class ResourceHandlerBrokerImpl : public ::Gameface::ResourceHandlerBroker,
+                                  public ::cohtml::IAsyncResourceHandler
+#else
+class ResourceHandlerBrokerImpl : public ::Gameface::ResourceHandlerBroker,
+                                  public ::ll::UntypedStorage<8, 8>
+#endif
+{
 public:
     // ResourceHandlerBrokerImpl inner types declare
     // clang-format off
@@ -29,22 +41,37 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                                  protocol;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Gameface::IResourceHandler>> resourceHandler;
+        ::std::string                                   protocol;
+        ::std::unique_ptr<::Gameface::IResourceHandler> resourceHandler;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ResourceHandlerData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Gameface::ResourceHandlerBrokerImpl::ResourceHandlerData>>
-        mResourceHandlers;
+    ::std::vector<::Gameface::ResourceHandlerBrokerImpl::ResourceHandlerData> mResourceHandlers;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ResourceHandlerBrokerImpl() /*override*/ = default;
+    virtual ~ResourceHandlerBrokerImpl() /*override*/;
 
     virtual void OnResourceRequest(
         ::cohtml::IAsyncResourceRequest const* request,
@@ -75,6 +102,18 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResourceHandlerBrokerImpl() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void
@@ -101,6 +140,14 @@ public:
     MCNAPI void $onAppPreSuspend();
 
     MCNAPI ::cohtml::IAsyncResourceHandler* $getCohtmlHandler();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

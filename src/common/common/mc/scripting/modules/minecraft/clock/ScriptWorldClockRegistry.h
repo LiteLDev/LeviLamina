@@ -10,23 +10,48 @@ namespace Scripting { struct ClassBinding; }
 
 namespace ScriptModuleMinecraft {
 
-class ScriptWorldClockRegistry {
+class ScriptWorldClockRegistry : public ::ll::IndirectReturn<ScriptWorldClockRegistry> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ScriptModuleMinecraft::ScriptCustomWorldClockRegistry&> mRegistry;
+    ::ScriptModuleMinecraft::ScriptCustomWorldClockRegistry& mRegistry;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ScriptWorldClockRegistry(::ScriptModuleMinecraft::ScriptCustomWorldClockRegistry& registry);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ScriptWorldClockRegistry(::ScriptModuleMinecraft::ScriptCustomWorldClockRegistry& registry);
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptWorldClockRegistry& operator=(ScriptWorldClockRegistry const&);
-    ScriptWorldClockRegistry(ScriptWorldClockRegistry const&);
     ScriptWorldClockRegistry();
+    // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptCustomWorldClockRegistry& registry);
+#endif
     // NOLINTEND
 };
 

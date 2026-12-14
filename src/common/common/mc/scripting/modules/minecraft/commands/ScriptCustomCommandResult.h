@@ -16,8 +16,8 @@ struct ScriptCustomCommandResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptCustomCommandStatus> mStatus;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                    mMessage;
+    ::ScriptModuleMinecraft::ScriptCustomCommandStatus mStatus;
+    ::std::optional<::std::string>                     mMessage;
     // NOLINTEND
 
 public:

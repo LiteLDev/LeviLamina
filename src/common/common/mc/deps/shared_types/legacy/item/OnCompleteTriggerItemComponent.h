@@ -16,7 +16,7 @@ struct OnCompleteTriggerItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::std::optional<::SharedTypes::Legacy::DefinitionTrigger>> mOnComplete;
+    ::std::optional<::SharedTypes::Legacy::DefinitionTrigger> mOnComplete;
     // NOLINTEND
 
 public:

@@ -27,7 +27,6 @@
 #include "mc/deps/core/resource/PackType.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/buffer_span.h"
 #include "mc/deps/input/InputMode.h"
 #include "mc/deps/input/enums/RawInputType.h"
 #include "mc/deps/shared_types/legacy/Difficulty.h"
@@ -58,7 +57,6 @@
 #include "mc/network/connection/DisconnectFailReason.h"
 #include "mc/network/connection/ReconnectionType.h"
 #include "mc/network/services/signaling/SignalServiceConnectStage.h"
-#include "mc/platform/brstd/function_ref.h"
 #include "mc/server/commands/CommandPermissionLevel.h"
 #include "mc/server/commands/PlayerPermissionLevel.h"
 #include "mc/server/safety/ChatFloodingAction.h"
@@ -91,27 +89,10 @@ class PackManifest;
 class PerfContextTrackerReport;
 class Player;
 class PlayerRespawnTelemetryData;
+class PushNotificationMessage;
 class ScriptPluginResult;
 class StructureEditorData;
 class StructureTelemetryClientData;
-struct AsyncJoinAllow;
-struct AsyncJoinDeny;
-struct ChunkRecyclerTelemetryOutput;
-struct DBStoragePerformanceTelemetryData;
-struct DimensionTransferTelemetryData;
-struct ImageTelemetryInfo;
-struct LevelStorageEventingContext;
-struct LowMemoryReport;
-struct NewBlockID;
-struct OnlineAudioStreamEnded;
-struct PacksInfoData;
-struct ProfilerLiteTelemetry;
-struct ResourceProcessingPerfData;
-struct SplitScreenUpdatedEventData;
-struct StackStats;
-struct WebviewDownloadInfo;
-struct WorldSaveAndExitPackTelemetryData;
-struct WorldSaveAndExitStorageTelemetryData;
 namespace Bedrock { class CrashTelemetryProcessor; }
 namespace Bedrock { struct DeviceIdContext; }
 namespace Bedrock { struct DirectoryEntry; }
@@ -131,15 +112,34 @@ namespace Social::Events { class IEventListener; }
 namespace Social::Events { class Measurement; }
 namespace Social::Events { class OptionChange; }
 namespace Social::Events { class Property; }
+namespace Social::Events { struct InboxSummaryData; }
 namespace Social::Events { struct OreUIScreenTrackingData; }
+namespace Social::Events { struct PageDisplayRecord; }
 namespace Social::Events { struct ServerTelemetryData; }
 namespace Webview { struct TelemetryCommonProperties; }
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace dragon::texturestreaming { struct TextureStreamingPerformanceTelemetryData; }
 namespace mce { class UUID; }
-class PushNotificationMessage;
+struct AsyncJoinAllow;
+struct AsyncJoinDeny;
+struct ChunkRecyclerTelemetryOutput;
+struct DBStoragePerformanceTelemetryData;
+struct DimensionTransferTelemetryData;
 struct ExtraLicenseData;
-namespace Social::Events { struct InboxSummaryData; }
-namespace Social::Events { struct PageDisplayRecord; }
+struct ImageTelemetryInfo;
+struct LevelStorageEventingContext;
+struct LowMemoryReport;
+struct NewBlockID;
+struct OnlineAudioStreamEnded;
+struct PacksInfoData;
+struct ProfilerLiteTelemetry;
+struct ResourceProcessingPerfData;
+struct SplitScreenUpdatedEventData;
+struct StackStats;
+struct WebviewDownloadInfo;
+struct WorldSaveAndExitPackTelemetryData;
+struct WorldSaveAndExitStorageTelemetryData;
+template <typename T0> class buffer_span;
 // clang-format on
 
 class IMinecraftEventing : public ::Bedrock::EnableNonOwnerReferences,
@@ -158,24 +158,26 @@ public:
 
     // IMinecraftEventing inner types define
     enum class AddedFriendLocation : int {
-        AddFriendsRecommendedFriends = 0,
-        AddFriendsRecentlyPlayedWith = 1,
-        AddFriendsFollowers          = 2,
-        AddFriendsSearch             = 3,
-        ProfileMain                  = 4,
-        JsonUI                       = 5,
-        ProfileFriendsList           = 6,
-        ProfileFollowersList         = 7,
-        SocialDrawerOpenParty        = 8,
-        SocialDrawerFriendRequests   = 9,
-        RealmInvite                  = 10,
+        AddFriends_RecommendedFriends = 0,
+        AddFriends_RecentlyPlayedWith = 1,
+        AddFriends_Followers          = 2,
+        AddFriends_Search             = 3,
+        Profile_Main                  = 4,
+        JsonUI                        = 5,
+        Profile_FriendsList           = 6,
+        Profile_FollowersList         = 7,
+        SocialDrawer_OpenParty        = 8,
+        SocialDrawer_FriendRequests   = 9,
+        Realm_Invite                  = 10,
     };
 
+#if !defined(LL_PLAT_A)
     enum class AuthenticationOutcome : int {
         Success         = 0,
         Failed          = 1,
         AccountRequired = 2,
     };
+#endif
 
     enum class CDNDownloadEventOrigin : int {
         Manifest                  = 0,
@@ -192,11 +194,13 @@ public:
         NotOnStack         = 5,
     };
 
+#if !defined(LL_PLAT_A)
     enum class ChunkCacheResultType : int {
         SuccessFromCache   = 0,
         SuccessFromNetwork = 1,
         Failure            = 2,
     };
+#endif
 
     enum class ClubsEngagementAction : int {
         Like    = 0,
@@ -230,13 +234,13 @@ public:
     };
 
     enum class DeviceAccountFailurePhase : int {
-        Unknown                 = 0,
-        SignIn                  = 1,
-        LoadCredentials         = 2,
-        TitleKey                = 3,
-        StoreVerify             = 4,
-        PlayFabCreateConfigured = 5,
-        PlayFabCreate           = 6,
+        Unknown                  = 0,
+        SignIn                   = 1,
+        LoadCredentials          = 2,
+        TitleKey                 = 3,
+        StoreVerify              = 4,
+        PlayFabCreate_Configured = 5,
+        PlayFabCreate            = 6,
     };
 
     enum class EducationLessonAction : int {
@@ -269,6 +273,7 @@ public:
         Completed = 1,
     };
 
+#if !defined(LL_PLAT_A)
     enum class FileTransmissionDirection : int {
         Download = 0,
         Upload   = 1,
@@ -283,12 +288,13 @@ public:
     };
 
     enum class FileTransmissionType : int {
-        RealmFile         = 1,
-        Dlc               = 2,
-        Remix3DDeprecated = 3,
-        DlcUpdateAuto     = 4,
-        DlcUpdateUser     = 5,
+        Realm_file         = 1,
+        Dlc                = 2,
+        Remix3D_DEPRECATED = 3,
+        DlcUpdate_Auto     = 4,
+        DlcUpdate_User     = 5,
     };
+#endif
 
     enum class IgnoredNotificationSource : int {
         OwnRealm     = 0,
@@ -314,11 +320,13 @@ public:
         FirstSyncBlob      = 3,
     };
 
+#if !defined(LL_PLAT_A)
     enum class MultiplayerSessionUpdateTrigger : int {
         None         = -1,
         PlayerJoined = 0,
         PlayerLeft   = 1,
     };
+#endif
 
     enum class PetDeathContext : int {
         DiedOfOtherCause = 0,
@@ -327,6 +335,7 @@ public:
         MobMurdered      = 3,
     };
 
+#if !defined(LL_PLAT_A)
     enum class ProfileError : int {
         None                              = 0,
         UserNotFound                      = 1,
@@ -336,6 +345,7 @@ public:
         NotLoggedInWithMSA                = 5,
         LoggedInWithMSAButPlatformProfile = 6,
     };
+#endif
 
     enum class PromotionType : int {
         Featured = 0,
@@ -343,11 +353,13 @@ public:
         None     = 2,
     };
 
+#if !defined(LL_PLAT_A)
     enum class PurchaseStage : int {
         Unknown     = 0,
         Store       = 1,
         Marketplace = 2,
     };
+#endif
 
     enum class RealmConnectionFlow : int {
         PlayScreen             = 0,
@@ -391,24 +403,24 @@ public:
     };
 
     enum class SignInAccountType : int {
-        Unknown         = 0,
-        PlayFabDevice   = 1,
-        XboxLive        = 2,
-        Psn             = 3,
-        PlayFabXboxLive = 4,
-        PlayFabPsn      = 5,
-        PlayFabNsa      = 6,
-        GooglePlayGames = 7,
+        Unknown          = 0,
+        PlayFab_Device   = 1,
+        XboxLive         = 2,
+        PSN              = 3,
+        PlayFab_XboxLive = 4,
+        PlayFab_PSN      = 5,
+        PlayFab_NSA      = 6,
+        GooglePlayGames  = 7,
     };
 
     enum class SignInStage : int {
-        Unknown             = 0,
-        Starting            = 1,
-        Failed              = 2,
-        Canceled            = 3,
-        Succeeded           = 4,
-        SucceededNewAccount = 5,
-        FailedCreate        = 6,
+        Unknown               = 0,
+        Starting              = 1,
+        Failed                = 2,
+        Canceled              = 3,
+        Succeeded             = 4,
+        Succeeded_New_Account = 5,
+        Failed_Create         = 6,
     };
 
     enum class StructureBlockActionType : int {
@@ -436,34 +448,40 @@ public:
         ResourceUri = 0,
     };
 
-    struct CommandParseTableEntry {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkf81146;
-        ::ll::UntypedStorage<8, 8> mUnk92e4f2;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        CommandParseTableEntry& operator=(CommandParseTableEntry const&);
-        CommandParseTableEntry(CommandParseTableEntry const&);
-        CommandParseTableEntry();
-    };
-
     using CommandParseTableDetails = ::std::vector<::IMinecraftEventing::CommandParseTableEntry>;
 
+#if !defined(LL_PLAT_A)
     using EventAndManagerWriter = ::brstd::function_ref<
         void(::Social::Events::EventManager&, ::Social::Events::Event&) const,
         void(::Social::Events::EventManager&, ::Social::Events::Event&)>;
+#endif
+#if defined(LL_PLAT_A)
+    using EventAndManagerWriter = ::brstd::function_ref<
+        void(::Social::Events::EventManager&, ::Social::Events::Event&) const,
+        void(::Social::Events::EventManager&, ::Social::Events::Event&)>;
+#endif
 
+#if !defined(LL_PLAT_A)
     using EventWriter = ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>;
+#endif
+#if defined(LL_PLAT_A)
+    using EventWriter = ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>;
+#endif
 
+#if !defined(LL_PLAT_A)
     using OptionsObserver = ::std::function<void(bool)>;
+#endif
 
+#if !defined(LL_PLAT_A)
     using RegisterOptionsObserver = ::brstd::function_ref<
         ::Bedrock::PubSub::Subscription(::std::function<void(bool)>) const,
         ::Bedrock::PubSub::Subscription(::std::function<void(bool)>)>;
+#endif
+#if defined(LL_PLAT_A)
+    using RegisterOptionsObserver = ::brstd::function_ref<
+        ::Bedrock::PubSub::Subscription(::std::function<void(bool)>) const,
+        ::Bedrock::PubSub::Subscription(::std::function<void(bool)>)>;
+#endif
 
     using SignInErrorDetails = ::std::vector<::std::pair<::std::string, ::std::string>>;
 
@@ -471,16 +489,36 @@ public:
 
     using WorldsSizeOnDiskFn = ::std::function<uint64()>;
 
+    struct CommandParseTableEntry {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<4, 4> mUnk58f724;
+        ::ll::UntypedStorage<8, 8> mUnk92e4f2;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        CommandParseTableEntry& operator=(CommandParseTableEntry const&);
+        CommandParseTableEntry();
+#endif
+        // NOLINTEND
+    };
+
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IMinecraftEventing() /*override*/ = default;
+    virtual ~IMinecraftEventing() /*override*/;
 
     virtual void init(::Bedrock::NonOwnerPointer<::AppPlatform> const& appPlatform) = 0;
 
     virtual void initDeviceAndSessionIds() = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void initEditorEventListener() = 0;
+#endif
 
     virtual void initOfflineEventListener() = 0;
 
@@ -518,11 +556,21 @@ public:
 
     virtual void updateClientId() const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void registerOptionsObserver(
         ::brstd::function_ref<
             ::Bedrock::PubSub::Subscription(::std::function<void(bool)>) const,
             ::Bedrock::PubSub::Subscription(::std::function<void(bool)>)> registerObserver
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void registerOptionsObserver(
+        ::brstd::function_ref<
+            ::Bedrock::PubSub::Subscription(::std::function<void(bool)>) const,
+            ::Bedrock::PubSub::Subscription(::std::function<void(bool)>)>
+    ) = 0;
+#endif
 
     virtual void addListener(::std::unique_ptr<::Social::Events::IEventListener> listener) = 0;
 
@@ -668,6 +716,7 @@ public:
         ::Core::Profile::FileCounters const& openForWrite
     ) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventStartupPerformance(
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer
     ) = 0;
@@ -691,6 +740,33 @@ public:
     virtual void fireEventOnDeviceLost(
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventStartupPerformance(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>
+    ) = 0;
+
+    virtual void fireEventOnAppStart(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>
+    ) = 0;
+
+    virtual void fireEventOnAppSuspend(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>,
+        ::IMinecraftEventing::SuspendTriggersDisconnect,
+        bool,
+        bool
+    ) = 0;
+
+    virtual void fireEventOnAppResume(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>,
+        ::std::optional<int64>
+    ) = 0;
+
+    virtual void fireEventOnDeviceLost(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>
+    ) = 0;
+#endif
 
     virtual void fireEventHardwareInfo() = 0;
 
@@ -716,16 +792,26 @@ public:
         ::Core::FileStorageArea::StorageAreaSpaceInfo        storageAreaSpaceInfo
     ) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventOptionsUpdated(
         bool                                                                                        onStartup,
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventOptionsUpdated(
+        bool,
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>
+    ) = 0;
+#endif
 
     virtual void fireEventChatSettingsUpdated(
         ::Player const*                                  player,
         ::std::vector<::Social::Events::Property> const& properties
     ) const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventPerformanceMetrics(
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer,
         ::ProfilerLiteTelemetry const&                                                              profileTelemetry,
@@ -739,6 +825,23 @@ public:
         bool                                                                                        IsEcoFrameThrottled,
         int                                                                                         fpsThrottle
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventPerformanceMetrics(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>,
+        ::ProfilerLiteTelemetry const&,
+        bool,
+        int
+    ) = 0;
+
+    virtual void fireEventPerformanceContext(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>,
+        ::PerfContextTrackerReport const&,
+        bool,
+        int
+    ) = 0;
+#endif
 
     virtual void fireEventProfilerUsed(::std::string_view const profilerName) = 0;
 
@@ -995,8 +1098,14 @@ public:
 
     virtual void fireEventPackImportTimeout(::std::string const& productId) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void
     fireEventFatalClientPackError(::FatalClientPackErrorType errorType, ::gsl::span<::std::string const> packIds) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventFatalClientPackError(::FatalClientPackErrorType, ::gsl::span<::std::string const>) = 0;
+#endif
 
     virtual void fireEventPackActivationError(
         ::std::string const& errorType,
@@ -1038,9 +1147,17 @@ public:
 
     virtual ::std::string getExperienceSessionId() const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventSearchCatalogRequest(
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventSearchCatalogRequest(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>
+    ) = 0;
+#endif
 
     virtual void fireEventStoreSessionResponse(
         ::std::string const& responseType,
@@ -1068,6 +1185,7 @@ public:
         bool const asyncServicesManager
     ) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventServerDrivenLayoutPageLoaded(
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer,
         ::std::string                                                                               pageID,
@@ -1083,6 +1201,25 @@ public:
         ::std::string                                                                               pageID,
         ::ImageTelemetryInfo const&                                                                 imageTelemetryInfo
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventServerDrivenLayoutPageLoaded(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>,
+        ::std::string,
+        int,
+        int,
+        int,
+        int,
+        int
+    ) = 0;
+
+    virtual void fireEventServerDrivenLayoutImagesLoaded(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>,
+        ::std::string,
+        ::ImageTelemetryInfo const&
+    ) = 0;
+#endif
 
     virtual void fireEventLockedItemGiven() = 0;
 
@@ -1100,12 +1237,23 @@ public:
 
     virtual void fireEventPlayerAttemptingExploit(::Player* player, ::IMinecraftEventing::ExploitType exploitType) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventWorldLoaded(
         ::Player* player,
         ::brstd::function_ref<
             void(::Social::Events::EventManager&, ::Social::Events::Event&) const,
             void(::Social::Events::EventManager&, ::Social::Events::Event&)> writer
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventWorldLoaded(
+        ::Player*,
+        ::brstd::function_ref<
+            void(::Social::Events::EventManager&, ::Social::Events::Event&) const,
+            void(::Social::Events::EventManager&, ::Social::Events::Event&)>
+    ) = 0;
+#endif
 
     virtual void fireEventMarkLevelForSync(
         ::std::string const&                         levelId,
@@ -1134,9 +1282,17 @@ public:
         ::std::string const& failurePoint
     ) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireWorldConversionAttemptEvent(
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireWorldConversionAttemptEvent(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>
+    ) = 0;
+#endif
 
     virtual void fireWorldConversionInitiatedEvent(::std::string const& converterVersion) = 0;
 
@@ -1354,9 +1510,17 @@ public:
 
     virtual void fireEventEduContentVerificationFailed() const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventLibrarySearch(
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer
     ) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventLibrarySearch(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>
+    ) const = 0;
+#endif
 
     virtual void fireEventLibrarySearchItemSelected(
         int const            sessionId,
@@ -1440,11 +1604,21 @@ public:
 
     virtual void fireEventRealmUrlGenerated(::std::string const& url, int64 const& worldId) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventStructureExport(
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer,
         ::IMinecraftEventing::ExportOutcome                                                         outcome,
         ::IMinecraftEventing::ExportStage                                                           stage
     ) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventStructureExport(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>,
+        ::IMinecraftEventing::ExportOutcome,
+        ::IMinecraftEventing::ExportStage
+    ) const = 0;
+#endif
 
     virtual void fireEventContentShared(
         ::std::string const&                   productId,
@@ -1454,7 +1628,13 @@ public:
 
     virtual void fireEventStorageReport(::std::string const& report) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventStackLoaded(::StackStats const& stats, ::gsl::span<::PackInstance const> packInstances) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventStackLoaded(::StackStats const&, ::gsl::span<::PackInstance const>) = 0;
+#endif
 
     virtual void fireEventUnknownBlockReceived(::NewBlockID const& blockId, ushort data) = 0;
 
@@ -1590,12 +1770,21 @@ public:
         ::std::string const& timeRemainingOnSale
     ) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventStoreOfferClicked(
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventStoreOfferClicked(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>
+    ) = 0;
+#endif
 
     virtual void fireEventStoreOfferClicked(::std::string const telemetryId, ::std::string const& productId) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventPersonaOfferClicked(
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer
     ) = 0;
@@ -1603,6 +1792,17 @@ public:
     virtual void fireEventStoreSearch(
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventPersonaOfferClicked(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>
+    ) = 0;
+
+    virtual void fireEventStoreSearch(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>
+    ) = 0;
+#endif
 
     virtual void fireEventSearchItemSelected(
         int const            correlationId,
@@ -1658,6 +1858,7 @@ public:
         int const            fileSizeKB
     ) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventRealmBackupDownloadFailed(
         int const                        realmId,
         ::std::string const&             reason,
@@ -1665,6 +1866,17 @@ public:
         int64 const                      availableStorageBytes,
         ::gsl::span<::std::string const> packIds
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventRealmBackupDownloadFailed(
+        int const,
+        ::std::string const&,
+        int64 const,
+        int64 const,
+        ::gsl::span<::std::string const>
+    ) = 0;
+#endif
 
     virtual void fireEventRealmUpload(
         ::std::string const& correlationId,
@@ -1888,10 +2100,19 @@ public:
 
     virtual void fireEventOreUIError(uint const& userId, ::std::string const& errorType) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventOreUIScreenPerformance(
         uint const&                                                                                 userId,
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventOreUIScreenPerformance(
+        uint const&,
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>
+    ) = 0;
+#endif
 
     virtual void
     fireEventOreUIScreenTracking(uint const& userId, ::Social::Events::OreUIScreenTrackingData const& trackingData) = 0;
@@ -2151,10 +2372,19 @@ public:
         ::std::vector<::std::string> const& associatedContentIDs
     ) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void fireEventLowMemoryDetected(
         ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)> writer,
         ::LowMemoryReport const&                                                                    report
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void fireEventLowMemoryDetected(
+        ::brstd::function_ref<void(::Social::Events::Event&) const, void(::Social::Events::Event&)>,
+        ::LowMemoryReport const&
+    ) = 0;
+#endif
 
     virtual void fireEventReceivedApplicationExitInfo(
         ::std::string const& description,
@@ -2191,10 +2421,42 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IMinecraftEventing() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $updatePlayerUndergroundStatus(::Player* player, bool isUnderground);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIConnectionEventing();
+
+    MCNAPI static void** $vftableForIExternalSessionTelemetry();
+
+    MCNAPI static void** $vftableForIMinecraftEventingProvider();
+
+    MCNAPI static void** $vftableForIPackTelemetry();
+
+    MCNAPI static void** $vftableForIPuvLoadEventing();
+
+    MCNAPI static void** $vftableForIScreenChangedEventing();
+
+    MCNAPI static void** $vftableForIUIEventTelemetry();
+#endif
     // NOLINTEND
 };

@@ -11,21 +11,15 @@ class DelegatingRandom : public ::IRandom {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IRandom&> mRandom;
+    ::IRandom& mRandom;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DelegatingRandom& operator=(DelegatingRandom const&);
-    DelegatingRandom(DelegatingRandom const&);
-    DelegatingRandom();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual int nextInt() /*override*/;
 
-    virtual int nextInt(int const bound) /*override*/;
+    virtual int nextInt(int const bound);
 
     virtual int64 nextLong() /*override*/;
 
@@ -38,6 +32,20 @@ public:
     virtual double nextGaussianDouble() /*override*/;
 
     virtual void consumeCount(uint count) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DelegatingRandom(::IRandom&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DelegatingRandom& operator=(DelegatingRandom const&);
+    DelegatingRandom();
+    DelegatingRandom(DelegatingRandom const&);
     // NOLINTEND
 
 public:
@@ -56,8 +64,6 @@ public:
     MCNAPI double $nextGaussianDouble();
 
     MCNAPI void $consumeCount(uint count);
-
-
     // NOLINTEND
 };
 

@@ -9,6 +9,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Actor;
+#endif
 class EntityContext;
 class Mob;
 class Path;
@@ -18,25 +21,49 @@ class BreakDoorAnnotationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                               mBreakTicks;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::Difficulty> mMinDifficulty;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                   mTargetID;
-    ::ll::TypedStorage<4, 4, int>                               mBreakingTime;
-    ::ll::TypedStorage<4, 16, ::std::optional<::BlockPos>>      mObstructionPos;
-    ::ll::TypedStorage<8, 8, uint64>                            mLastPathIndex;
+    int                               mBreakTicks;
+    ::SharedTypes::Legacy::Difficulty mMinDifficulty;
+    ::ActorUniqueID                   mTargetID;
+    int                               mBreakingTime;
+    ::std::optional<::BlockPos>       mObstructionPos;
+    uint64                            mLastPathIndex;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BreakDoorAnnotationComponent();
+#endif
+
     MCNAPI void _cleanUp(::Mob& mob);
 
     MCNAPI bool canMobBreakDoor(::Mob& mob, ::Path const& path) const;
 
     MCNAPI void clearProgress(::Mob& mob);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void initFromDefinition(::Actor& owner);
+#endif
+
     MCNAPI void obstructionCheck(::Mob& mob);
 
     MCNAPI void onComponentRemoved(::EntityContext& entity);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BreakDoorAnnotationComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

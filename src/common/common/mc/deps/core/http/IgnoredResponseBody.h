@@ -14,7 +14,13 @@ public:
     // NOLINTBEGIN
     virtual ::std::error_code start(::std::optional<uint64>) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::std::error_code write(::gsl::span<uchar const> source) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::std::error_code write(::gsl::span<uchar const>) /*override*/;
+#endif
 
     virtual void complete() /*override*/;
 
@@ -28,9 +34,15 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IgnoredResponseBody() = default;
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::error_code $start(::std::optional<uint64>);
 
     MCNAPI ::std::string const& $getLoggableDestination() const;
@@ -39,8 +51,6 @@ public:
 
     MCNAPI ::Bedrock::Http::ResponseBodyType $getType() const;
 #endif
-
-
     // NOLINTEND
 };
 

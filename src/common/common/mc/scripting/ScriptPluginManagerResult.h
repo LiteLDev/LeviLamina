@@ -5,22 +5,16 @@
 // auto generated forward declare list
 // clang-format off
 class ScriptPluginResult;
-struct PackIdVersion;
 namespace Scripting { struct ModuleDescriptor; }
+struct PackIdVersion;
 // clang-format on
 
 class ScriptPluginManagerResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk2bc955;
+    ::ll::UntypedStorage<8, 24> mUnk28fd8e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPluginManagerResult& operator=(ScriptPluginManagerResult const&);
-    ScriptPluginManagerResult(ScriptPluginManagerResult const&);
-    ScriptPluginManagerResult();
 
 public:
     // member functions
@@ -30,16 +24,31 @@ public:
 
     MCNAPI void logMessages() const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~ScriptPluginManagerResult();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    ScriptPluginManagerResult& operator=(ScriptPluginManagerResult const&);
+    ScriptPluginManagerResult();
+#endif
+
+#if !defined(LL_PLAT_S)
+    ScriptPluginManagerResult& operator=(ScriptPluginManagerResult const&);
+    ScriptPluginManagerResult();
+    ScriptPluginManagerResult(ScriptPluginManagerResult const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

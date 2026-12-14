@@ -12,6 +12,7 @@ class Dimension;
 // clang-format on
 
 namespace BiomeSourceUtil {
+
 // functions
 // NOLINTBEGIN
 MCNAPI short determineDestinationHeight(::Dimension const& dimension, ::BlockPos const& destination);
@@ -23,6 +24,7 @@ MCNAPI ::BlockPos determineUndergroundDestination(
     int                                          searchRadius
 );
 
+#if !defined(LL_PLAT_A)
 MCNAPI ::std::optional<::BlockPos> locateBiome(
     ::std::function<bool(::Biome const&)> const& predicate,
     ::BiomeSource const&                         biomeSource,
@@ -30,6 +32,32 @@ MCNAPI ::std::optional<::BlockPos> locateBiome(
     ::BoundingBox                                worldBounds,
     uint                                         resolution
 );
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI ::std::optional<::BlockPos> locateBiome(
+    ::std::function<bool(::Biome const&)> const& predicate,
+    ::BiomeSource const&                         biomeSource,
+    ::BlockPos const&                            center,
+    ::BoundingBox                                worldBounds,
+    uint const                                   resolution
+);
+
+MCNAPI ::std::optional<::BlockPos> locateBiome(
+    ::std::function<bool(::Biome const&)> const& predicate,
+    ::BiomeSource const&                         biomeSource,
+    ::BlockPos const&                            center,
+    ::BlockPos const&                            ranges,
+    uint const                                   resolution
+);
+
+MCNAPI ::std::optional<::BlockPos> locateBiome(
+    ::std::function<bool(::Biome const&)> const& predicate,
+    ::BiomeSource const&                         biomeSource,
+    ::BoundingBox const&                         bounds,
+    uint const                                   resolution
+);
+#endif
 // NOLINTEND
 
 } // namespace BiomeSourceUtil

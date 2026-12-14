@@ -2,26 +2,44 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/IDType.h"
-#include "mc/util/TagRegistry.h"
-
 // auto generated forward declare list
 // clang-format off
 class Biome;
 class BiomeRegistry;
+#if !defined(LL_PLAT_S)
 class BlockPalette;
+#endif
 class FeatureRegistry;
 struct BiomeDefinitionData;
 struct BiomeStringList;
 struct BiomeTagIDType;
 struct BiomeTagSetIDType;
+template <typename T0, typename T1> class TagRegistry;
+template <typename T0> struct IDType;
 // clang-format on
 
 namespace BiomeDefinitionListUtils {
+
 // functions
 // NOLINTBEGIN
-#ifdef LL_PLAT_C
+MCNAPI void populateBiomeData(
+    ::std::map<ushort, ::BiomeDefinitionData>&                                      biomeDataMap,
+    ::BiomeStringList&                                                              stringList,
+    bool                                                                            enableCSCG,
+    ::std::function<void(
+        ::Biome const&,
+        ::BiomeDefinitionData&,
+        bool,
+        ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>> const&,
+        ::FeatureRegistry const&,
+        ::BiomeStringList&
+    )> const&                                                                       serializeBiomeFunc,
+    ::BiomeRegistry const&                                                          biomeRegistry,
+    ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>> const& tagRegistry,
+    ::FeatureRegistry const&                                                        featureRegistry
+);
+
+#if !defined(LL_PLAT_S)
 MCNAPI void applyBiomeData(
     ::std::map<ushort, ::BiomeDefinitionData> const&                          biomeData,
     ::BiomeStringList const&                                                  stringList,
@@ -40,23 +58,6 @@ MCNAPI void applyBiomeData(
     ::FeatureRegistry&                                                        featureRegistry
 );
 #endif
-
-MCNAPI void populateBiomeData(
-    ::std::map<ushort, ::BiomeDefinitionData>&                                      biomeDataMap,
-    ::BiomeStringList&                                                              stringList,
-    bool                                                                            enableCSCG,
-    ::std::function<void(
-        ::Biome const&,
-        ::BiomeDefinitionData&,
-        bool,
-        ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>> const&,
-        ::FeatureRegistry const&,
-        ::BiomeStringList&
-    )> const&                                                                       serializeBiomeFunc,
-    ::BiomeRegistry const&                                                          biomeRegistry,
-    ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>> const& tagRegistry,
-    ::FeatureRegistry const&                                                        featureRegistry
-);
 // NOLINTEND
 
 } // namespace BiomeDefinitionListUtils

@@ -29,29 +29,23 @@ class DlcUIWrapper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DlcChecker>>                        mDlcChecker;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                               mExistenceTracker;
-    ::ll::TypedStorage<8, 8, ::ContentAcquisition&>                                  mContentAcquisition;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::DlcValidationState>>               mDlcState;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                               mOnCompleteCallback;
-    ::ll::TypedStorage<4, 4, ::DlcUIState>                                           mDlcUIState;
-    ::ll::TypedStorage<8, 8, ::MainMenuScreenController&>                            mMainMenuScreenController;
-    ::ll::TypedStorage<8, 8, ::MainMenuScreenModel&>                                 mMainMenuScreenModel;
-    ::ll::TypedStorage<8, 8, ::IDlcValidation&>                                      mDlcValidation;
-    ::ll::TypedStorage<8, 8, ::IDlcBatcher&>                                         mDlcBatcher;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager>> mWorldTemplateManager;
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                     mLevelListCache;
-    ::ll::TypedStorage<8, 8, ::IContentManager&>                                     mContentManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>>  mEntitlementManager;
-    ::ll::TypedStorage<8, 8, ::IStoreCatalogRepository&>                             mStoreCatalogRepository;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::TaskGroup>>>        mTaskGroup;
+    ::std::unique_ptr<::DlcChecker>                       mDlcChecker;
+    ::std::shared_ptr<bool>                               mExistenceTracker;
+    ::ContentAcquisition&                                 mContentAcquisition;
+    ::std::shared_ptr<::DlcValidationState>               mDlcState;
+    ::std::function<void()>                               mOnCompleteCallback;
+    ::DlcUIState                                          mDlcUIState;
+    ::MainMenuScreenController&                           mMainMenuScreenController;
+    ::MainMenuScreenModel&                                mMainMenuScreenModel;
+    ::IDlcValidation&                                     mDlcValidation;
+    ::IDlcBatcher&                                        mDlcBatcher;
+    ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager> mWorldTemplateManager;
+    ::ILevelListCache&                                    mLevelListCache;
+    ::IContentManager&                                    mContentManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>  mEntitlementManager;
+    ::IStoreCatalogRepository&                            mStoreCatalogRepository;
+    ::gsl::not_null<::std::unique_ptr<::TaskGroup>>       mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DlcUIWrapper& operator=(DlcUIWrapper const&);
-    DlcUIWrapper(DlcUIWrapper const&);
-    DlcUIWrapper();
 
 public:
     // member functions
@@ -69,11 +63,19 @@ public:
         ::MainMenuScreenController&                                  mainMenuScreenController
     );
 
+    MCNAPI ~DlcUIWrapper();
+
     MCNAPI void _checkForCopiedPremiumWorldTemplate(::std::shared_ptr<::DlcValidationState> dlcState);
 
+#if defined(LL_PLAT_C)
     MCNAPI bool _continueAllowed(::std::shared_ptr<::DlcValidationState> const dlcState) const;
+#endif
 
     MCNAPI void _showDlcMissingContentKeyModal();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isActive();
+#endif
 
     MCNAPI ::DlcUIWrapperResult tick();
 
@@ -107,14 +109,20 @@ public:
         ::PackIdVersion const&  worldPackId,
         ::std::function<void()> callback
     );
+    // NOLINTEND
 
-    MCNAPI ~DlcUIWrapper();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DlcUIWrapper& operator=(DlcUIWrapper const&);
+    DlcUIWrapper();
+    DlcUIWrapper(DlcUIWrapper const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::IDlcValidation&                                            dlcValidation,
         ::IDlcBatcher&                                               dlcBatcher,
         ::ILevelListCache&                                           levelListCache,
@@ -131,6 +139,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

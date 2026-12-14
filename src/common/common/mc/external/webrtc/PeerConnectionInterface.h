@@ -8,12 +8,10 @@
 #include "mc/external/webrtc/MediaConfig.h"
 #include "mc/external/webrtc/MediaType.h"
 #include "mc/external/webrtc/PortPrunePolicy.h"
-#include "mc/external/webrtc/RTCErrorOr.h"
 #include "mc/external/webrtc/RefCountInterface.h"
 #include "mc/external/webrtc/SdpSemantics.h"
 #include "mc/external/webrtc/TimeDelta.h"
 #include "mc/external/webrtc/VpnPreference.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -50,6 +48,8 @@ namespace webrtc { struct BitrateSettings; }
 namespace webrtc { struct DataChannelInit; }
 namespace webrtc { struct RtpEncodingParameters; }
 namespace webrtc { struct RtpTransceiverInit; }
+namespace webrtc { template <typename T0> class RTCErrorOr; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -65,101 +65,103 @@ public:
     // clang-format on
 
     // PeerConnectionInterface inner types define
-    enum class BundlePolicy : int {
-        KBundlePolicyBalanced  = 0,
-        KBundlePolicyMaxBundle = 1,
-        KBundlePolicyMaxCompat = 2,
+    enum class BundlePolicy : LL_PLATVAL_CA(int, uint){
+        kBundlePolicyBalanced  = 0,
+        kBundlePolicyMaxBundle = 1,
+        kBundlePolicyMaxCompat = 2,
     };
 
-    enum class CandidateNetworkPolicy : int {
-        KCandidateNetworkPolicyAll     = 0,
-        KCandidateNetworkPolicyLowCost = 1,
+    enum class CandidateNetworkPolicy : LL_PLATVAL_CA(int, uint){
+        kCandidateNetworkPolicyAll     = 0,
+        kCandidateNetworkPolicyLowCost = 1,
     };
 
-    enum class ContinualGatheringPolicy : int {
-        Once        = 0,
-        Continually = 1,
+    enum class ContinualGatheringPolicy : LL_PLATVAL_CA(int, uint){
+        GATHER_ONCE        = 0,
+        GATHER_CONTINUALLY = 1,
     };
 
-    enum class IceConnectionState : int {
-        KIceConnectionNew          = 0,
-        KIceConnectionChecking     = 1,
-        KIceConnectionConnected    = 2,
-        KIceConnectionCompleted    = 3,
-        KIceConnectionFailed       = 4,
-        KIceConnectionDisconnected = 5,
-        KIceConnectionClosed       = 6,
-        KIceConnectionMax          = 7,
+    enum class IceConnectionState : LL_PLATVAL_CA(int, uint){
+        kIceConnectionNew          = 0,
+        kIceConnectionChecking     = 1,
+        kIceConnectionConnected    = 2,
+        kIceConnectionCompleted    = 3,
+        kIceConnectionFailed       = 4,
+        kIceConnectionDisconnected = 5,
+        kIceConnectionClosed       = 6,
+        kIceConnectionMax          = 7,
     };
 
-    enum class IceGatheringState : int {
-        KIceGatheringNew       = 0,
-        KIceGatheringGathering = 1,
-        KIceGatheringComplete  = 2,
+    enum class IceGatheringState : LL_PLATVAL_CA(int, uint){
+        kIceGatheringNew       = 0,
+        kIceGatheringGathering = 1,
+        kIceGatheringComplete  = 2,
     };
 
-    enum class IceTransportsType : int {
-        KNone   = 0,
-        KRelay  = 1,
-        KNoHost = 2,
-        KAll    = 3,
+    enum class IceTransportsType : LL_PLATVAL_CA(int, uint){
+        kNone   = 0,
+        kRelay  = 1,
+        kNoHost = 2,
+        kAll    = 3,
     };
 
     enum class PeerConnectionState : int {
-        KNew          = 0,
-        KConnecting   = 1,
-        KConnected    = 2,
-        KDisconnected = 3,
-        KFailed       = 4,
-        KClosed       = 5,
+        kNew          = 0,
+        kConnecting   = 1,
+        kConnected    = 2,
+        kDisconnected = 3,
+        kFailed       = 4,
+        kClosed       = 5,
     };
 
     enum class RTCConfigurationType : int {
-        KSafe       = 0,
-        KAggressive = 1,
+        kSafe       = 0,
+        kAggressive = 1,
     };
 
-    enum class RtcpMuxPolicy : int {
-        KRtcpMuxPolicyNegotiate = 0,
-        KRtcpMuxPolicyRequire   = 1,
+    enum class RtcpMuxPolicy : LL_PLATVAL_CA(int, uint){
+        kRtcpMuxPolicyNegotiate = 0,
+        kRtcpMuxPolicyRequire   = 1,
     };
 
-    enum class SignalingState : int {
-        KStable             = 0,
-        KHaveLocalOffer     = 1,
-        KHaveLocalPrAnswer  = 2,
-        KHaveRemoteOffer    = 3,
-        KHaveRemotePrAnswer = 4,
-        KClosed             = 5,
+    enum class SignalingState : LL_PLATVAL_CA(int, uint){
+        kStable             = 0,
+        kHaveLocalOffer     = 1,
+        kHaveLocalPrAnswer  = 2,
+        kHaveRemoteOffer    = 3,
+        kHaveRemotePrAnswer = 4,
+        kClosed             = 5,
     };
 
-    enum class StatsOutputLevel : int {
-        KStatsOutputLevelStandard = 0,
-        KStatsOutputLevelDebug    = 1,
+    enum class StatsOutputLevel : LL_PLATVAL_CA(int, uint){
+        kStatsOutputLevelStandard = 0,
+        kStatsOutputLevelDebug    = 1,
     };
 
-    enum class TcpCandidatePolicy : int {
-        KTcpCandidatePolicyEnabled  = 0,
-        KTcpCandidatePolicyDisabled = 1,
+    enum class TcpCandidatePolicy : LL_PLATVAL_CA(int, uint){
+        kTcpCandidatePolicyEnabled  = 0,
+        kTcpCandidatePolicyDisabled = 1,
     };
 
-    enum class TlsCertPolicy : int {
-        KTlsCertPolicySecure          = 0,
-        KTlsCertPolicyInsecureNoCheck = 1,
+    enum class TlsCertPolicy : LL_PLATVAL_CA(int, uint){
+        kTlsCertPolicySecure          = 0,
+        kTlsCertPolicyInsecureNoCheck = 1,
     };
+
+    using IceServers = ::std::vector<::webrtc::PeerConnectionInterface::IceServer>;
 
     struct IceServer {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                                   uri;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                    urls;
-        ::ll::TypedStorage<8, 32, ::std::string>                                   username;
-        ::ll::TypedStorage<8, 32, ::std::string>                                   password;
-        ::ll::TypedStorage<4, 4, ::webrtc::PeerConnectionInterface::TlsCertPolicy> tls_cert_policy;
-        ::ll::TypedStorage<8, 32, ::std::string>                                   hostname;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                    tls_alpn_protocols;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                    tls_elliptic_curves;
+        ::std::string                                    uri;
+        ::std::vector<::std::string>                     urls;
+        ::std::string                                    username;
+        ::std::string                                    password;
+        ::webrtc::PeerConnectionInterface::TlsCertPolicy tls_cert_policy;
+        ::std::string                                    hostname;
+        ::std::vector<::std::string>                     tls_alpn_protocols;
+        ::std::vector<::std::string>                     tls_elliptic_curves;
         // NOLINTEND
 
     public:
@@ -169,26 +171,26 @@ public:
 
         MCNAPI IceServer(::webrtc::PeerConnectionInterface::IceServer const&);
 
+        MCNAPI ~IceServer();
+
         MCNAPI ::webrtc::PeerConnectionInterface::IceServer&
         operator=(::webrtc::PeerConnectionInterface::IceServer const&);
 
         MCNAPI bool operator==(::webrtc::PeerConnectionInterface::IceServer const& o) const;
-
-        MCNAPI ~IceServer();
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor();
+        MCNAPI void* $constructor();
 
-        MCNAPI void* $ctor(::webrtc::PeerConnectionInterface::IceServer const&);
+        MCNAPI void* $constructor(::webrtc::PeerConnectionInterface::IceServer const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -196,9 +198,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>  min_port;
-        ::ll::TypedStorage<4, 4, int>  max_port;
-        ::ll::TypedStorage<4, 4, uint> flags;
+        int  min_port;
+        int  max_port;
+        uint flags;
         // NOLINTEND
     };
 
@@ -206,56 +208,54 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::webrtc::PeerConnectionInterface::IceServer>>      servers;
-        ::ll::TypedStorage<4, 4, ::webrtc::PeerConnectionInterface::IceTransportsType>              type;
-        ::ll::TypedStorage<4, 4, ::webrtc::PeerConnectionInterface::BundlePolicy>                   bundle_policy;
-        ::ll::TypedStorage<4, 4, ::webrtc::PeerConnectionInterface::RtcpMuxPolicy>                  rtcp_mux_policy;
-        ::ll::TypedStorage<8, 24, ::std::vector<::webrtc::scoped_refptr<::webrtc::RTCCertificate>>> certificates;
-        ::ll::TypedStorage<4, 4, int>                                                       ice_candidate_pool_size;
-        ::ll::TypedStorage<1, 1, bool>                                                      disable_ipv6_on_wifi;
-        ::ll::TypedStorage<4, 4, int>                                                       max_ipv6_networks;
-        ::ll::TypedStorage<1, 1, bool>                                                      disable_link_local_networks;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>                                      screencast_min_bitrate;
-        ::ll::TypedStorage<4, 4, ::webrtc::PeerConnectionInterface::TcpCandidatePolicy>     tcp_candidate_policy;
-        ::ll::TypedStorage<4, 4, ::webrtc::PeerConnectionInterface::CandidateNetworkPolicy> candidate_network_policy;
-        ::ll::TypedStorage<4, 4, int>  audio_jitter_buffer_max_packets;
-        ::ll::TypedStorage<1, 1, bool> audio_jitter_buffer_fast_accelerate;
-        ::ll::TypedStorage<4, 4, int>  audio_jitter_buffer_min_delay_ms;
-        ::ll::TypedStorage<4, 4, int>  ice_connection_receiving_timeout;
-        ::ll::TypedStorage<4, 4, int>  ice_backup_candidate_pair_ping_interval;
-        ::ll::TypedStorage<4, 4, ::webrtc::PeerConnectionInterface::ContinualGatheringPolicy>
-                                                            continual_gathering_policy;
-        ::ll::TypedStorage<1, 1, bool>                      prioritize_most_likely_ice_candidate_pairs;
-        ::ll::TypedStorage<4, 24, ::webrtc::MediaConfig>    media_config;
-        ::ll::TypedStorage<1, 1, bool>                      prune_turn_ports;
-        ::ll::TypedStorage<4, 4, ::webrtc::PortPrunePolicy> turn_port_prune_policy;
-        ::ll::TypedStorage<1, 1, bool>                      presume_writable_when_fully_relayed;
-        ::ll::TypedStorage<1, 1, bool>                      enable_ice_renomination;
-        ::ll::TypedStorage<1, 1, bool>                      redetermine_role_on_ice_restart;
-        ::ll::TypedStorage<1, 1, bool>                      surface_ice_candidates_on_ice_transport_type_changed;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>      ice_check_interval_strong_connectivity;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>      ice_check_interval_weak_connectivity;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>      ice_check_min_interval;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>      ice_unwritable_timeout;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>      ice_unwritable_min_checks;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>      ice_inactive_timeout;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>      stun_candidate_keepalive_interval;
-        ::ll::TypedStorage<8, 8, ::webrtc::TurnCustomizer*> turn_customizer;
-        ::ll::TypedStorage<4, 8, ::std::optional<::webrtc::AdapterType>> network_preference;
-        ::ll::TypedStorage<4, 4, ::webrtc::SdpSemantics>                 sdp_semantics;
-        ::ll::TypedStorage<1, 1, bool>                                   active_reset_srtp_params;
-        ::ll::TypedStorage<8, 32, ::webrtc::CryptoOptions>               crypto_options;
-        ::ll::TypedStorage<1, 1, bool>                                   offer_extmap_allow_mixed;
-        ::ll::TypedStorage<8, 32, ::std::string>                         turn_logging_id;
-        ::ll::TypedStorage<1, 1, bool>                                   enable_implicit_rollback;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>                   report_usage_pattern_delay_ms;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>                   stable_writable_connection_ping_interval_ms;
-        ::ll::TypedStorage<4, 4, ::webrtc::VpnPreference>                vpn_preference;
-        ::ll::TypedStorage<8, 24, ::std::vector<::webrtc::NetworkMask>>  vpn_list;
-        ::ll::TypedStorage<4, 12, ::webrtc::PeerConnectionInterface::PortAllocatorConfig> port_allocator_config;
-        ::ll::TypedStorage<8, 16, ::std::optional<::webrtc::TimeDelta>>                   pacer_burst_interval;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::webrtc::StaticStunServer const>>>
-            static_stun_servers;
+        ::std::vector<::webrtc::PeerConnectionInterface::IceServer>      servers;
+        ::webrtc::PeerConnectionInterface::IceTransportsType             type;
+        ::webrtc::PeerConnectionInterface::BundlePolicy                  bundle_policy;
+        ::webrtc::PeerConnectionInterface::RtcpMuxPolicy                 rtcp_mux_policy;
+        ::std::vector<::webrtc::scoped_refptr<::webrtc::RTCCertificate>> certificates;
+        int                                                              ice_candidate_pool_size;
+        bool                                                             disable_ipv6_on_wifi;
+        int                                                              max_ipv6_networks;
+        bool                                                             disable_link_local_networks;
+        ::std::optional<int>                                             screencast_min_bitrate;
+        ::webrtc::PeerConnectionInterface::TcpCandidatePolicy            tcp_candidate_policy;
+        ::webrtc::PeerConnectionInterface::CandidateNetworkPolicy        candidate_network_policy;
+        int                                                              audio_jitter_buffer_max_packets;
+        bool                                                             audio_jitter_buffer_fast_accelerate;
+        int                                                              audio_jitter_buffer_min_delay_ms;
+        int                                                              ice_connection_receiving_timeout;
+        int                                                              ice_backup_candidate_pair_ping_interval;
+        ::webrtc::PeerConnectionInterface::ContinualGatheringPolicy      continual_gathering_policy;
+        bool                                                             prioritize_most_likely_ice_candidate_pairs;
+        ::webrtc::MediaConfig                                            media_config;
+        bool                                                             prune_turn_ports;
+        ::webrtc::PortPrunePolicy                                        turn_port_prune_policy;
+        bool                                                             presume_writable_when_fully_relayed;
+        bool                                                             enable_ice_renomination;
+        bool                                                             redetermine_role_on_ice_restart;
+        bool                                                   surface_ice_candidates_on_ice_transport_type_changed;
+        ::std::optional<int>                                   ice_check_interval_strong_connectivity;
+        ::std::optional<int>                                   ice_check_interval_weak_connectivity;
+        ::std::optional<int>                                   ice_check_min_interval;
+        ::std::optional<int>                                   ice_unwritable_timeout;
+        ::std::optional<int>                                   ice_unwritable_min_checks;
+        ::std::optional<int>                                   ice_inactive_timeout;
+        ::std::optional<int>                                   stun_candidate_keepalive_interval;
+        ::webrtc::TurnCustomizer*                              turn_customizer;
+        ::std::optional<::webrtc::AdapterType>                 network_preference;
+        ::webrtc::SdpSemantics                                 sdp_semantics;
+        bool                                                   active_reset_srtp_params;
+        ::webrtc::CryptoOptions                                crypto_options;
+        bool                                                   offer_extmap_allow_mixed;
+        ::std::string                                          turn_logging_id;
+        bool                                                   enable_implicit_rollback;
+        ::std::optional<int>                                   report_usage_pattern_delay_ms;
+        ::std::optional<int>                                   stable_writable_connection_ping_interval_ms;
+        ::webrtc::VpnPreference                                vpn_preference;
+        ::std::vector<::webrtc::NetworkMask>                   vpn_list;
+        ::webrtc::PeerConnectionInterface::PortAllocatorConfig port_allocator_config;
+        ::std::optional<::webrtc::TimeDelta>                   pacer_burst_interval;
+        ::std::vector<::std::shared_ptr<::webrtc::StaticStunServer const>> static_stun_servers;
         // NOLINTEND
 
     public:
@@ -263,28 +263,48 @@ public:
         // NOLINTBEGIN
         MCNAPI RTCConfiguration();
 
+#if defined(LL_PLAT_A)
+        MCNAPI explicit RTCConfiguration(::webrtc::PeerConnectionInterface::RTCConfigurationType type);
+#endif
+
         MCNAPI RTCConfiguration(::webrtc::PeerConnectionInterface::RTCConfiguration const&);
+
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~RTCConfiguration();
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator!=(::webrtc::PeerConnectionInterface::RTCConfiguration const& o) const;
+#endif
 
         MCNAPI ::webrtc::PeerConnectionInterface::RTCConfiguration&
         operator=(::webrtc::PeerConnectionInterface::RTCConfiguration const&);
 
         MCNAPI bool operator==(::webrtc::PeerConnectionInterface::RTCConfiguration const& o) const;
+        // NOLINTEND
 
-        MCAPI ~RTCConfiguration();
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        explicit RTCConfiguration(::webrtc::PeerConnectionInterface::RTCConfigurationType type);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor();
+        MCNAPI void* $constructor();
 
-        MCNAPI void* $ctor(::webrtc::PeerConnectionInterface::RTCConfiguration const&);
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::webrtc::PeerConnectionInterface::RTCConfigurationType type);
+#endif
+
+        MCNAPI void* $constructor(::webrtc::PeerConnectionInterface::RTCConfiguration const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCAPI void $dtor();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
         // NOLINTEND
     };
 
@@ -292,18 +312,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>  offer_to_receive_video;
-        ::ll::TypedStorage<4, 4, int>  offer_to_receive_audio;
-        ::ll::TypedStorage<1, 1, bool> voice_activity_detection;
-        ::ll::TypedStorage<1, 1, bool> ice_restart;
-        ::ll::TypedStorage<1, 1, bool> use_rtp_mux;
-        ::ll::TypedStorage<1, 1, bool> raw_packetization_for_video;
-        ::ll::TypedStorage<4, 4, int>  num_simulcast_layers;
-        ::ll::TypedStorage<1, 1, bool> use_obsolete_sctp_sdp;
+        int  offer_to_receive_video;
+        int  offer_to_receive_audio;
+        bool voice_activity_detection;
+        bool ice_restart;
+        bool use_rtp_mux;
+        bool raw_packetization_for_video;
+        int  num_simulcast_layers;
+        bool use_obsolete_sctp_sdp;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        RTCOfferAnswerOptions() = default;
+
+        RTCOfferAnswerOptions(int, int, bool, bool, bool);
         // NOLINTEND
     };
-
-    using IceServers = ::std::vector<::webrtc::PeerConnectionInterface::IceServer>;
 
 public:
     // virtual functions
@@ -478,22 +504,64 @@ public:
 
     virtual ::webrtc::NetworkControllerInterface* GetNetworkController() = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~PeerConnectionInterface() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~PeerConnectionInterface() /*override*/;
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view AsString(::webrtc::PeerConnectionInterface::SignalingState state);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::RTCError $RemoveTrackOrError(::webrtc::scoped_refptr<::webrtc::RtpSenderInterface> a1);
+
+    MCNAPI void $ClearStatsCache();
+
+    MCNAPI ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::DataChannelInterface>>
+    $CreateDataChannelOrError(::std::string const& a1, ::webrtc::DataChannelInit const* a2);
+#endif
+
     MCNAPI ::webrtc::scoped_refptr<::webrtc::DataChannelInterface>
     $CreateDataChannel(::std::string const& label, ::webrtc::DataChannelInit const* config);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $SetLocalDescription(
+        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>                a1,
+        ::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> a2
+    );
 
+    MCNAPI void $SetLocalDescription(::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> a1);
+
+    MCNAPI void $SetLocalDescription(::webrtc::SetSessionDescriptionObserver* a1);
+
+    MCNAPI void
+    $SetRemoteDescription(::webrtc::SetSessionDescriptionObserver* a1, ::webrtc::SessionDescriptionInterface* a2);
+
+    MCNAPI void
+    $AddIceCandidate(::std::unique_ptr<::webrtc::IceCandidate> a1, ::std::function<void(::webrtc::RTCError)> a2);
+
+    MCNAPI bool $RemoveIceCandidates(::std::vector<::webrtc::Candidate> const& a1);
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

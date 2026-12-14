@@ -9,8 +9,13 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class BlockSource;
+#endif
 class CompoundTag;
+#if defined(LL_PLAT_A)
+class IBlockSource;
+#endif
 // clang-format on
 
 namespace GameEvents {
@@ -23,23 +28,44 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::
-        TypedStorage<8, 24, ::std::variant<::std::pair<::ActorUniqueID, ::SharedTypes::Legacy::ActorLocation>, ::Vec3>>
-            mVariant;
+    ::std::variant<::std::pair<::ActorUniqueID, ::SharedTypes::Legacy::ActorLocation>, ::Vec3> mVariant;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::Vec3> getPosition(::IBlockSource const& region) const;
+#endif
+
     MCNAPI void serializeTo(::CompoundTag& tag) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PositionSource(::std::variant<::std::pair<::ActorUniqueID, ::SharedTypes::Legacy::ActorLocation>, ::Vec3>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PositionSource();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::optional<::Vec3>
     extractPosition(::CompoundTag const& data, char const* tagName, ::BlockSource const& region);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::GameEvents::PositionSource
+    forActor(::ActorUniqueID id, ::SharedTypes::Legacy::ActorLocation attachPos);
+
+    MCNAPI static ::GameEvents::PositionSource forFixedPos(::Vec3 const& pos);
 #endif
     // NOLINTEND
 };

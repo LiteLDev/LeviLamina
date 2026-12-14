@@ -22,10 +22,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleDebugUtilities::ScriptDiagnosticsViewChartOptions::DisplayType> mDisplayType;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                                              mYLabel;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>>                                                        mTickRange;
-    ::ll::TypedStorage<8, 16, ::std::optional<double>>                                                     mTargetValue;
+    ::ScriptModuleDebugUtilities::ScriptDiagnosticsViewChartOptions::DisplayType mDisplayType;
+    ::std::optional<::std::string>                                               mYLabel;
+    ::std::optional<uint>                                                        mTickRange;
+    ::std::optional<double>                                                      mTargetValue;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ScriptModuleDebugUtilities::ScriptDiagnosticsViewChartOptions const& other) const;
+#endif
     // NOLINTEND
 
 public:

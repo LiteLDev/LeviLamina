@@ -19,8 +19,28 @@ class ScriptDynamicPropertiesDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::DynamicPropertiesDefinition>  mDefinition;
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
+    ::DynamicPropertiesDefinition  mDefinition;
+    ::Scripting::WeakLifetimeScope mScope;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::DynamicPropertiesDefinition const& getDefinition() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptDynamicPropertiesDefinition(::Scripting::WeakLifetimeScope&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptDynamicPropertiesDefinition();
     // NOLINTEND
 
 public:

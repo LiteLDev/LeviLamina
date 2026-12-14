@@ -14,9 +14,9 @@ struct NoiseBlockSpecifier {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>            mNoise;
-    ::ll::TypedStorage<4, 4, float>                     mThreshold;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mRange;
-    ::ll::TypedStorage<8, 8, ::Block const*>            mBlock;
+    ::std::string             mNoise;
+    float                     mThreshold;
+    ::SharedTypes::FloatRange mRange;
+    ::Block const*            mBlock;
     // NOLINTEND
 };

@@ -13,7 +13,7 @@ class Flexfec03HeaderWriter : public ::webrtc::FecHeaderWriter {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Flexfec03HeaderWriter() /*override*/ = default;
+    virtual ~Flexfec03HeaderWriter() /*override*/;
 
     virtual uint64 MinPacketMaskSize(uchar const* packet_mask, uint64 packet_mask_size) const /*override*/;
 
@@ -34,7 +34,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -48,8 +56,6 @@ public:
         ::webrtc::ArrayView<::webrtc::FecHeaderWriter::ProtectedStream const> protected_streams,
         ::webrtc::ForwardErrorCorrection::Packet&                             fec_packet
     ) const;
-
-
     // NOLINTEND
 
 public:

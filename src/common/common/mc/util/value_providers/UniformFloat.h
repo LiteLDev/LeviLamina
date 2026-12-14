@@ -2,21 +2,30 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class Random;
+#endif
+// clang-format on
+
 namespace ValueProviders {
 
 struct UniformFloat {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkaa6d7f;
-    ::ll::UntypedStorage<4, 4> mUnke8f3d9;
+    ::ll::UntypedStorage<4, 4> mUnk65d51a;
+    ::ll::UntypedStorage<4, 4> mUnkfbd51a;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    UniformFloat& operator=(UniformFloat const&);
-    UniformFloat(UniformFloat const&);
-    UniformFloat();
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI float generateNext(::Random& random) const;
+#endif
+    // NOLINTEND
 };
 
 } // namespace ValueProviders

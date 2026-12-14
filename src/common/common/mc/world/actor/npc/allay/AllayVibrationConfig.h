@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/WeakEntityRef.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
+#include "mc/deps/game_refs/WeakRef.h"
+#endif
 #include "mc/world/events/gameevents/VibrationListenerConfig.h"
 
 // auto generated forward declare list
@@ -19,12 +23,8 @@ class AllayVibrationConfig : public ::VibrationListenerConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mActor;
+    ::WeakEntityRef mActor;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AllayVibrationConfig();
 
 public:
     // virtual functions
@@ -42,6 +42,8 @@ public:
     virtual bool isValidVibration(::GameEvent const& gameEvent) /*override*/;
 
     virtual bool shouldListen(::BlockSource&, ::GameEvent const&, ::GameEventContext const&) /*override*/;
+
+    virtual ~AllayVibrationConfig() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -51,9 +53,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AllayVibrationConfig();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Actor& actor, ushort);
+    MCNAPI void* $constructor(::Actor& actor, ushort);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -72,8 +88,6 @@ public:
     MCNAPI bool $isValidVibration(::GameEvent const& gameEvent);
 
     MCNAPI bool $shouldListen(::BlockSource&, ::GameEvent const&, ::GameEventContext const&);
-
-
     // NOLINTEND
 
 public:

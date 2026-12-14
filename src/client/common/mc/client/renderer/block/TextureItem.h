@@ -9,9 +9,25 @@ struct TextureItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>      defaultName;
-    ::ll::TypedStorage<8, 32, ::std::string>      carriedName;
-    ::ll::TypedStorage<8, 72, ::TextureAtlasItem> defaultItem;
-    ::ll::TypedStorage<8, 72, ::TextureAtlasItem> carriedItem;
+    ::std::string      defaultName;
+    ::std::string      carriedName;
+    ::TextureAtlasItem defaultItem;
+    ::TextureAtlasItem carriedItem;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~TextureItem();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -9,13 +9,25 @@ struct NameAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mNameFilters;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>    mOnNamed;
+    ::std::vector<::std::string> mNameFilters;
+    ::ActorDefinitionTrigger     mOnNamed;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void addNameFilterByName(::std::string const& name);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~NameAction();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

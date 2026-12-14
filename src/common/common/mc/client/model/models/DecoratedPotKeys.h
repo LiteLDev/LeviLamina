@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace DecoratedPotKeys {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::string const& ANIMATION();

@@ -9,16 +9,18 @@ class FloatControlOption : public ::ControlOption {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(float)>> mFloatSetter;
-    ::ll::TypedStorage<8, 64, ::std::function<float()>>     mFloatGetter;
-    ::ll::TypedStorage<4, 4, float>                         mMinValue;
-    ::ll::TypedStorage<4, 4, float>                         mMaxValue;
-    ::ll::TypedStorage<4, 4, float>                         mDefaultValue;
+    ::std::function<void(float)> mFloatSetter;
+    ::std::function<float()>     mFloatGetter;
+    float                        mMinValue;
+    float                        mMaxValue;
+    float                        mDefaultValue;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    FloatControlOption();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~FloatControlOption() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -34,9 +36,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FloatControlOption(::FloatControlOption const&) = default;
+
+    ::FloatControlOption& operator=(::FloatControlOption const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FloatControlOption();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         uint                         controlOptionId,
         ::std::function<void(float)> floatSetter,
         ::std::function<float()>     floatGetter,
@@ -44,6 +60,14 @@ public:
         float                        maxValue,
         float                        defaultValue
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

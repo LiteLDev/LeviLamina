@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/CoralFan.h"
+#include "mc/world/level/block/FoliageBlock.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -22,12 +24,8 @@ class CoralFanHang : public ::CoralFan {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString const> mCoralFanVersion;
+    ::HashedString const mCoralFanVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CoralFanHang();
 
 public:
     // virtual functions
@@ -46,6 +44,8 @@ public:
     virtual void checkAlive(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
 
     virtual bool mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
+
+    virtual ~CoralFanHang() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -62,14 +62,36 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CoralFanHang();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool hasSupport(::Block const& supportingBlock, uchar face);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&  nameId,
         int                   id,
         ::HashedString const& coralFanVersion,
         ::HashedString const& deadVersion
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -87,8 +109,6 @@ public:
     MCNAPI void $checkAlive(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI bool $mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const;
-
-
     // NOLINTEND
 
 public:

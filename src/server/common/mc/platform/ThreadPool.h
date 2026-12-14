@@ -9,42 +9,43 @@ namespace OS { struct ThreadPoolActionStatus; }
 
 namespace OS {
 
-class ThreadPool {
+class ThreadPool : public ::ll::IndirectReturn<ThreadPool> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk8fbfec;
+    ::ll::UntypedStorage<8, 8> mUnk49304a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ThreadPool& operator=(ThreadPool const&);
-    ThreadPool(ThreadPool const&);
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI long Initialize(void* context, void (*callback)(void*, ::OS::ThreadPoolActionStatus&));
+    MCNAPI ThreadPool();
+
+    MCNAPI ~ThreadPool();
+
+    MCNAPI int Initialize(void* context, void (*callback)(void*, ::OS::ThreadPoolActionStatus&));
 
     MCNAPI void Submit();
 
     MCNAPI void Terminate();
+    // NOLINTEND
 
-    MCNAPI ThreadPool();
-
-    MCNAPI ~ThreadPool();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ThreadPool& operator=(ThreadPool const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

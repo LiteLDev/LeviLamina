@@ -12,11 +12,17 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
+class Block;
 class BlockPos;
 class BlockType;
 class ComponentItem;
 class CompoundTag;
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
+#if !defined(LL_PLAT_S)
 class ItemStack;
+#endif
 class ItemStackBase;
 class SemVersion;
 namespace SharedTypes::v1_26_0 { struct PlanterItemComponent; }
@@ -35,25 +41,21 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::BlockType const*> mBlock;
-        ::ll::TypedStorage<1, 1, bool const>         mAlignedPlacement;
+        ::BlockType const* mBlock;
+        bool const         mAlignedPlacement;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockTypePtr>                    mBlock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mAllowedUseBlocks;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>  mOnUseOnSubscription;
-    ::ll::TypedStorage<1, 1, bool>                              mCanUseBlockAsIcon;
-    ::ll::TypedStorage<1, 1, bool>                              mReplaceBlockItem;
-    ::ll::TypedStorage<1, 1, bool>                              mAlignedPlacement;
+    ::BlockTypePtr                   mBlock;
+    ::std::vector<::BlockDescriptor> mAllowedUseBlocks;
+    ::Bedrock::PubSub::Subscription  mOnUseOnSubscription;
+    bool                             mCanUseBlockAsIcon;
+    bool                             mReplaceBlockItem;
+    bool                             mAlignedPlacement;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlanterItemComponent();
 
 public:
     // virtual functions
@@ -65,18 +67,41 @@ public:
     virtual ::std::unique_ptr<::CompoundTag> buildNetworkTag(::cereal::ReflectionCtx const& ctx) const /*override*/;
 
     virtual bool initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx) /*override*/;
+
+    virtual ~PlanterItemComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PlanterItemComponent(::Block const& block);
+#endif
+
     MCNAPI explicit PlanterItemComponent(::SharedTypes::v1_26_0::PlanterItemComponent component);
 
     MCNAPI bool
     calculatePlacePos(::ItemStackBase const& instance, ::Actor const& entity, uchar& face, ::BlockPos& pos) const;
 
-#ifdef LL_PLAT_C
-    MCAPI bool canUseOn(::ItemStack const& instance, ::Actor& entity, ::BlockPos const& pos, uchar face) const;
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool canUseOn(::ItemStack const& instance, ::Actor& entity, ::BlockPos const& pos, uchar face) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::HashedString const& getBlockIdentifier() const;
+
+    MCNAPI bool isReplacingBlockItem() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlanterItemComponent() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit PlanterItemComponent(::Block const& block);
 #endif
     // NOLINTEND
 
@@ -89,13 +114,34 @@ public:
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
 
-    MCAPI static ::PlanterItemComponent::BlockPlacementContext getBlockPlacementContext(::ItemStackBase const& item);
+#if defined(LL_PLAT_A)
+    MCNAPI static bool getAlignedPlacement(::BlockType const& block);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::PlanterItemComponent::BlockPlacementContext getBlockPlacementContext(::ItemStackBase const& item);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_0::PlanterItemComponent component);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Block const& block);
+#endif
+
+    MCNAPI void* $constructor(::SharedTypes::v1_26_0::PlanterItemComponent component);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -108,8 +154,6 @@ public:
     MCNAPI ::std::unique_ptr<::CompoundTag> $buildNetworkTag(::cereal::ReflectionCtx const& ctx) const;
 
     MCNAPI bool $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
-
-
     // NOLINTEND
 
 public:

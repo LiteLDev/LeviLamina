@@ -9,9 +9,23 @@ class PortalRecord {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mBaseBlockPos;
-    ::ll::TypedStorage<1, 1, schar>       mSpan;
-    ::ll::TypedStorage<1, 1, schar>       mXInc;
-    ::ll::TypedStorage<1, 1, schar>       mZInc;
+    ::BlockPos mBaseBlockPos;
+    schar      mSpan;
+    schar      mXInc;
+    schar      mZInc;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PortalRecord(::BlockPos const&);
+
+    PortalRecord(::BlockPos const&, int, int, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PortalRecord();
     // NOLINTEND
 };

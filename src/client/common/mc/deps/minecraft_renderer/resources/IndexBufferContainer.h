@@ -13,21 +13,26 @@ class IndexBufferContainer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk4020f2;
-    ::ll::UntypedStorage<4, 4>  mUnke8c3a1;
-    ::ll::UntypedStorage<4, 4>  mUnkcdebe6;
-    ::ll::UntypedStorage<4, 4>  mUnk22efce;
+    ::ll::UntypedStorage<8, 16> mUnk52a06e;
+    ::ll::UntypedStorage<4, 4>  mUnk54ad98;
+    ::ll::UntypedStorage<4, 4>  mUnk1d1c72;
+    ::ll::UntypedStorage<4, 4>  mUnkac13b8;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IndexBufferContainer& operator=(IndexBufferContainer const&);
-    IndexBufferContainer(IndexBufferContainer const&);
-    IndexBufferContainer();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI IndexBufferContainer();
+#endif
+
+    MCNAPI ~IndexBufferContainer();
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint getIndexCount() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void loadIndexBuffer(
         ::mce::BufferResourceService& bufferResourceService,
         uint                          stride,
@@ -35,14 +40,52 @@ public:
         uint                          count,
         ::std::string_view            debugName
     );
+#endif
 
-    MCNAPI ~IndexBufferContainer();
+#if defined(LL_PLAT_A)
+    MCNAPI void loadIndexBuffer(
+        ::mce::BufferResourceService& bufferResourceService,
+        uint const                    stride,
+        uchar const* const            data,
+        uint const                    count,
+        ::std::string_view const      debugName
+    );
+
+    MCNAPI void setIteration(int const iteration);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    IndexBufferContainer() = default;
+#endif
+
+    IndexBufferContainer(uint const, uchar const);
+
+    ::mce::IndexBufferContainer& operator=(::mce::IndexBufferContainer&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IndexBufferContainer& operator=(IndexBufferContainer const&);
+    IndexBufferContainer(IndexBufferContainer const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

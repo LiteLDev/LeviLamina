@@ -3,15 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/bgfx/RenderBind.h"
-#include "mc/external/bgfx/RenderCompute.h"
+#include "mc/external/bgfx/Access.h"
 #include "mc/external/bgfx/RenderDraw.h"
-#include "mc/external/bgfx/RenderNative.h"
-#include "mc/external/bgfx/SortKey.h"
-#include "mc/external/bgfx/access/Enum.h"
-#include "mc/external/bgfx/texture_format/Enum.h"
-#include "mc/external/bgfx/tinystl/unordered_set.h"
-#include "mc/external/bgfx/uniform_type/Enum.h"
+#include "mc/external/bgfx/TextureFormat.h"
+#include "mc/external/bgfx/UniformType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -26,6 +21,7 @@ namespace bgfx { struct ShaderBufferHandle; }
 namespace bgfx { struct TextureHandle; }
 namespace bgfx { struct TinyStlAllocator; }
 namespace bgfx { struct UniformHandle; }
+namespace tinystl { template <typename T0, typename T1> class unordered_set; }
 // clang-format on
 
 namespace bgfx {
@@ -38,25 +34,25 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::bgfx::Frame*>                                              m_frame;
-    ::ll::TypedStorage<4, 56, ::bgfx::SortKey>                                            m_key;
-    ::ll::TypedStorage<8, 128, ::bgfx::RenderDraw>                                        m_draw;
-    ::ll::TypedStorage<4, 64, ::bgfx::RenderCompute>                                      m_compute;
-    ::ll::TypedStorage<8, 64, ::bgfx::RenderNative>                                       m_native;
-    ::ll::TypedStorage<4, 1344, ::bgfx::RenderBind>                                       m_bind;
-    ::ll::TypedStorage<8, 8, ::bgfx::RangedBindings*>                                     m_rangedBindings;
-    ::ll::TypedStorage<1, 1, bool>                                                        m_isDirty;
-    ::ll::TypedStorage<4, 4, uint>                                                        m_numSubmitted;
-    ::ll::TypedStorage<4, 4, uint>                                                        m_numDropped;
-    ::ll::TypedStorage<4, 4, uint>                                                        m_uniformBegin;
-    ::ll::TypedStorage<4, 4, uint>                                                        m_uniformEnd;
-    ::ll::TypedStorage<4, 16, uint[4]>                                                    m_numVertices;
-    ::ll::TypedStorage<1, 1, uchar>                                                       m_uniformIdx;
-    ::ll::TypedStorage<1, 1, bool>                                                        m_discard;
-    ::ll::TypedStorage<8, 32, ::tinystl::unordered_set<ushort, ::bgfx::TinyStlAllocator>> m_uniformSet;
-    ::ll::TypedStorage<8, 32, ::tinystl::unordered_set<ushort, ::bgfx::TinyStlAllocator>> m_occlusionQuerySet;
-    ::ll::TypedStorage<8, 8, int64>                                                       m_cpuTimeBegin;
-    ::ll::TypedStorage<8, 8, int64>                                                       m_cpuTimeEnd;
+    ::bgfx::Frame*                                      m_frame;
+    ::ll::UntypedStorage<4, 16>                         m_key;
+    ::bgfx::RenderDraw                                  m_draw;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(64, 32), 64>     m_compute;
+    ::ll::UntypedStorage<64, 64>                        m_native;
+    ::ll::UntypedStorage<64, LL_PLATVAL_SC(1280, 1344)> m_bind;
+    ::bgfx::RangedBindings*                             m_rangedBindings;
+    bool                                                m_isDirty;
+    uint                                                m_numSubmitted;
+    uint                                                m_numDropped;
+    uint                                                m_uniformBegin;
+    uint                                                m_uniformEnd;
+    uint                                                m_numVertices[4];
+    uchar                                               m_uniformIdx;
+    bool                                                m_discard;
+    ::ll::UntypedStorage<8, 32>                         m_uniformSet;
+    ::ll::UntypedStorage<8, 32>                         m_occlusionQuerySet;
+    int64                                               m_cpuTimeBegin;
+    int64                                               m_cpuTimeEnd;
     // NOLINTEND
 
 public:
@@ -122,6 +118,14 @@ public:
         int                          _depth,
         bool                         _preserveState
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EncoderImpl() = default;
+
+    ~EncoderImpl() = default;
     // NOLINTEND
 };
 

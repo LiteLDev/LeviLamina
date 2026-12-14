@@ -41,28 +41,53 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::std::variant<
-            ::EndTag,
-            ::ByteTag,
-            ::ShortTag,
-            ::IntTag,
-            ::Int64Tag,
-            ::FloatTag,
-            ::DoubleTag,
-            ::ByteArrayTag,
-            ::StringTag,
-            ::ListTag,
-            ::CompoundTag,
-            ::IntArrayTag>>
+    ::std::variant<
+        ::EndTag,
+        ::ByteTag,
+        ::ShortTag,
+        ::IntTag,
+        ::Int64Tag,
+        ::FloatTag,
+        ::DoubleTag,
+        ::ByteArrayTag,
+        ::StringTag,
+        ::ListTag,
+        ::CompoundTag,
+        ::IntArrayTag>
         mTagStorage;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::Tag& emplace(::Tag&& tag);
+    LL_PLATVAL_CA(MCNAPI, MCAPI)::Tag& emplace(::Tag&& tag);
+
+#if defined(LL_PLAT_A)
+    MCAPI ~CompoundTagVariant();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CompoundTagVariant() = default;
+
+    CompoundTagVariant(::CompoundTagVariant const&) = default;
+
+    CompoundTagVariant(::CompoundTagVariant&&) = default;
+
+    explicit CompoundTagVariant(::Tag&&);
+
+    ::CompoundTagVariant& operator=(::CompoundTagVariant const&) = default;
+
+    ::CompoundTagVariant& operator=(::CompoundTagVariant&&) = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCAPI void $destructor();
+#endif
     // NOLINTEND
 };

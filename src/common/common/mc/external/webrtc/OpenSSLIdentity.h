@@ -12,6 +12,7 @@ namespace webrtc { class KeyParams; }
 namespace webrtc { class OpenSSLKeyPair; }
 namespace webrtc { class SSLCertChain; }
 namespace webrtc { struct SSLIdentityParams; }
+struct ssl_ctx_st;
 // clang-format on
 
 namespace webrtc {
@@ -20,15 +21,9 @@ class OpenSSLIdentity : public ::webrtc::SSLIdentity {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk9510e6;
-    ::ll::UntypedStorage<8, 8> mUnk930f23;
+    ::ll::UntypedStorage<8, 8> mUnkfd825f;
+    ::ll::UntypedStorage<8, 8> mUnk612467;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OpenSSLIdentity& operator=(OpenSSLIdentity const&);
-    OpenSSLIdentity(OpenSSLIdentity const&);
-    OpenSSLIdentity();
 
 public:
     // virtual functions
@@ -49,22 +44,52 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool ConfigureIdentity(::ssl_ctx_st* ctx);
+    MCNAPI OpenSSLIdentity(
+        ::std::unique_ptr<::webrtc::OpenSSLKeyPair>     key_pair,
+        ::std::unique_ptr<::webrtc::OpenSSLCertificate> certificate
+    );
 
     MCNAPI OpenSSLIdentity(
         ::std::unique_ptr<::webrtc::OpenSSLKeyPair> key_pair,
         ::std::unique_ptr<::webrtc::SSLCertChain>   cert_chain
     );
 
-    MCNAPI OpenSSLIdentity(
-        ::std::unique_ptr<::webrtc::OpenSSLKeyPair>     key_pair,
-        ::std::unique_ptr<::webrtc::OpenSSLCertificate> certificate
-    );
+    MCNAPI bool ConfigureIdentity(::ssl_ctx_st* ctx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator!=(::webrtc::OpenSSLIdentity const& other) const;
+
+    MCNAPI bool operator==(::webrtc::OpenSSLIdentity const& other) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OpenSSLIdentity(::webrtc::OpenSSLIdentity const&) = default;
+
+    ::webrtc::OpenSSLIdentity& operator=(::webrtc::OpenSSLIdentity const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OpenSSLIdentity();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::webrtc::OpenSSLIdentity> CreateForTest(::webrtc::SSLIdentityParams const& params);
+
+    MCNAPI static ::std::unique_ptr<::webrtc::SSLIdentity>
+    CreateFromPEMChainStrings(::std::string_view private_key, ::std::string_view certificate_chain);
+
+    MCNAPI static ::std::unique_ptr<::webrtc::SSLIdentity>
+    CreateFromPEMStrings(::std::string_view private_key, ::std::string_view certificate);
+#endif
+
     MCNAPI static ::std::unique_ptr<::webrtc::OpenSSLIdentity>
     CreateInternal(::webrtc::SSLIdentityParams const& params);
 
@@ -78,19 +103,21 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::std::unique_ptr<::webrtc::OpenSSLKeyPair> key_pair, ::std::unique_ptr<::webrtc::SSLCertChain> cert_chain);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::webrtc::OpenSSLKeyPair>     key_pair,
         ::std::unique_ptr<::webrtc::OpenSSLCertificate> certificate
+    );
+
+    MCNAPI void* $constructor(
+        ::std::unique_ptr<::webrtc::OpenSSLKeyPair> key_pair,
+        ::std::unique_ptr<::webrtc::SSLCertChain>   cert_chain
     );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -105,8 +132,6 @@ public:
     MCNAPI ::std::string $PublicKeyToPEMString() const;
 
     MCNAPI ::std::unique_ptr<::webrtc::SSLIdentity> $CloneInternal() const;
-
-
     // NOLINTEND
 
 public:

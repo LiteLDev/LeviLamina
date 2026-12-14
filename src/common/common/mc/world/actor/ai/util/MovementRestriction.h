@@ -9,7 +9,7 @@ struct MovementRestriction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mCenter;
-    ::ll::TypedStorage<4, 4, float>       mRadius;
+    ::BlockPos mCenter;
+    float      mRadius;
     // NOLINTEND
 };

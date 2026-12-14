@@ -15,18 +15,14 @@ class TrialUpsellScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsNewWorld;
-    ::ll::TypedStorage<1, 1, bool> mTimeExpired;
+    bool mIsNewWorld;
+    bool mTimeExpired;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TrialUpsellScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TrialUpsellScreenController() /*override*/ = default;
+    virtual ~TrialUpsellScreenController() /*override*/;
 
     virtual void handleLicenseChanged() /*override*/;
 
@@ -40,12 +36,28 @@ public:
     // NOLINTBEGIN
     MCNAPI
     TrialUpsellScreenController(::std::shared_ptr<::MinecraftScreenModel> model, bool isNewWorld, bool timeExpired);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TrialUpsellScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model, bool isNewWorld, bool timeExpired);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model, bool isNewWorld, bool timeExpired);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -56,5 +68,15 @@ public:
     MCNAPI ::ui::SceneType $getSceneType() const;
 
     MCNAPI ::std::string $_getButtonADescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

@@ -6,7 +6,15 @@ struct PlayerStartItemCooldownPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mItemCategory;
-    ::ll::TypedStorage<4, 4, int>            mDurationTicks;
+    ::std::string mItemCategory;
+    int           mDurationTicks;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerStartItemCooldownPacketPayload() = default;
+
+    PlayerStartItemCooldownPacketPayload(::std::string const&, int);
     // NOLINTEND
 };

@@ -10,14 +10,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> text;
-    ::ll::TypedStorage<4, 4, uint>           start;
-    ::ll::TypedStorage<4, 4, uint>           length;
+    ::std::string text;
+    uint          start;
+    uint          length;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OverloadSyntaxInformation();
 
 public:
     // member functions
@@ -26,8 +22,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OverloadSyntaxInformation();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& _text, uint _start, uint _end);
+    MCNAPI void* $constructor(::std::string const& _text, uint _start, uint _end);
     // NOLINTEND
 };

@@ -13,69 +13,79 @@ public:
     // clang-format on
 
     // DiskAccessDiagnostics inner types define
+    using OnBudgetAboveRecoverThreshold =
+        ::std::function<void(::std::chrono::nanoseconds, uint64, ::std::optional<uint64>, ::std::string const&)>;
+
+    using OnBudgetBelowLowThreshold = ::std::function<void(uint64, double, double, ::std::string const&)>;
+
+    using ShouldRepeatLowTelemetryFunc =
+        ::std::function<bool(::Core::DiskAccessDiagnostics::WriteBudgetTelemetryPeriodState&)>;
+
     struct WriteBudgetHistoryEntry {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk5ccd86;
+        ::ll::UntypedStorage<8, 8> mUnk8a70ba;
         ::ll::UntypedStorage<8, 8> mUnk9efbce;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         WriteBudgetHistoryEntry& operator=(WriteBudgetHistoryEntry const&);
-        WriteBudgetHistoryEntry(WriteBudgetHistoryEntry const&);
         WriteBudgetHistoryEntry();
+#endif
+        // NOLINTEND
     };
 
     struct WriteBudgetTelemetryPeriodState {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnk799b8c;
-        ::ll::UntypedStorage<8, 16> mUnk1c787a;
-        ::ll::UntypedStorage<8, 16> mUnkcca2d0;
-        ::ll::UntypedStorage<8, 8>  mUnk23685b;
-        ::ll::UntypedStorage<8, 32> mUnk9a656c;
-        ::ll::UntypedStorage<8, 16> mUnk268eb0;
+        ::ll::UntypedStorage<8, 8>                     mUnk799b8c;
+        ::ll::UntypedStorage<8, 16>                    mUnke458a4;
+        ::ll::UntypedStorage<8, 16>                    mUnk31289d;
+        ::ll::UntypedStorage<8, 8>                     mUnk3f4ba0;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk9bf7f6;
+        ::ll::UntypedStorage<8, 16>                    mUnk623557;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         WriteBudgetTelemetryPeriodState& operator=(WriteBudgetTelemetryPeriodState const&);
-        WriteBudgetTelemetryPeriodState(WriteBudgetTelemetryPeriodState const&);
         WriteBudgetTelemetryPeriodState();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnkd9cddd;
-    ::ll::UntypedStorage<8, 8>   mUnka49009;
-    ::ll::UntypedStorage<8, 8>   mUnkf40863;
-    ::ll::UntypedStorage<8, 8>   mUnk290b2b;
-    ::ll::UntypedStorage<8, 8>   mUnk86b77f;
-    ::ll::UntypedStorage<1, 1>   mUnk827706;
-    ::ll::UntypedStorage<8, 64>  mUnkf026ca;
-    ::ll::UntypedStorage<8, 64>  mUnk41af43;
-    ::ll::UntypedStorage<8, 64>  mUnk76de62;
-    ::ll::UntypedStorage<8, 16>  mUnk3728ac;
-    ::ll::UntypedStorage<8, 40>  mUnk723655;
-    ::ll::UntypedStorage<8, 104> mUnk62d933;
+    ::ll::UntypedStorage<8, 8>                                        mUnk2b34fe;
+    ::ll::UntypedStorage<8, 8>                                        mUnk6ede93;
+    ::ll::UntypedStorage<8, 8>                                        mUnkbb1949;
+    ::ll::UntypedStorage<8, 8>                                        mUnkd9049b;
+    ::ll::UntypedStorage<8, 8>                                        mUnk1b85c0;
+    ::ll::UntypedStorage<1, 1>                                        mUnk827706;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk31b6d5;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk41ea4b;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk2fbcf7;
+    ::ll::UntypedStorage<8, 16>                                       mUnkd89e59;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 48)>                    mUnk459c97;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 96)>                   mUnk18a609;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DiskAccessDiagnostics& operator=(DiskAccessDiagnostics const&);
-    DiskAccessDiagnostics(DiskAccessDiagnostics const&);
-    DiskAccessDiagnostics();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit DiskAccessDiagnostics(::std::chrono::nanoseconds logInterval);
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI void update(
         uint64                     byteWrittenPerPeriod,
         ::std::chrono::nanoseconds byteWriteLimitPeriodDuration,
@@ -88,9 +98,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit DiskAccessDiagnostics(::std::chrono::nanoseconds logInterval);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DiskAccessDiagnostics& operator=(DiskAccessDiagnostics const&);
+    DiskAccessDiagnostics();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::chrono::nanoseconds logInterval);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::chrono::nanoseconds logInterval);
+#endif
     // NOLINTEND
 };
 

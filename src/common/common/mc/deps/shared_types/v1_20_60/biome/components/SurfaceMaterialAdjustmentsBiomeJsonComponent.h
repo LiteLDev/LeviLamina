@@ -27,16 +27,12 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier>> mTopMaterial;
-        ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier>> mMidMaterial;
-        ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier>> mSeaFloorMaterial;
-        ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier>> mFoundationMaterial;
-        ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier>> mSeaMaterial;
+        ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier> mTopMaterial;
+        ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier> mMidMaterial;
+        ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier> mSeaFloorMaterial;
+        ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier> mFoundationMaterial;
+        ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier> mSeaMaterial;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SurfaceMaterialAdjustmentMaterials();
 
     public:
         // member functions
@@ -46,30 +42,57 @@ public:
                 SurfaceMaterialAdjustmentMaterials const&
         );
 
+        MCNAPI ~SurfaceMaterialAdjustmentMaterials();
+
+#if !defined(LL_PLAT_A)
         MCNAPI ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::
             SurfaceMaterialAdjustmentMaterials&
             operator=(::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::
                           SurfaceMaterialAdjustmentMaterials const&);
+#endif
 
         MCNAPI bool operator==(::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::
                                    SurfaceMaterialAdjustmentMaterials const&) const;
 
-        MCNAPI ~SurfaceMaterialAdjustmentMaterials();
+#if defined(LL_PLAT_A)
+        MCNAPI SurfaceMaterialAdjustmentMaterials(
+            ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::SurfaceMaterialAdjustmentMaterials&&
+        );
+
+        MCNAPI ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::
+            SurfaceMaterialAdjustmentMaterials&
+            operator=(::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::
+                          SurfaceMaterialAdjustmentMaterials&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        SurfaceMaterialAdjustmentMaterials& operator=(SurfaceMaterialAdjustmentMaterials const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(
+        MCNAPI void* $constructor(
             ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::
                 SurfaceMaterialAdjustmentMaterials const&
         );
+
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(
+            ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::SurfaceMaterialAdjustmentMaterials&&
+        );
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -77,27 +100,36 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            520,
-            ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::SurfaceMaterialAdjustmentMaterials>
-                                                                           mMaterials;
-        ::ll::TypedStorage<4, 12, ::std::optional<::std::array<float, 2>>> mNoiseRange;
-        ::ll::TypedStorage<8, 88, ::std::optional<::std::array<::SharedTypes::Util::MolangJsonContainer, 2>>>
-                                                         mHeightRange;
-        ::ll::TypedStorage<4, 8, ::std::optional<float>> mNoiseFrequencyScale;
+        ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::SurfaceMaterialAdjustmentMaterials
+                                                                                   mMaterials;
+        ::std::optional<::std::array<float, 2>>                                    mNoiseRange;
+        ::std::optional<::std::array<::SharedTypes::Util::MolangJsonContainer, 2>> mHeightRange;
+        ::std::optional<float>                                                     mNoiseFrequencyScale;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(
+            ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::SurfaceMaterialAdjustment const&
+        ) const;
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::std::optional<::std::vector<
-            ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::SurfaceMaterialAdjustment>>>
+    ::std::optional<
+        ::std::vector<::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::SurfaceMaterialAdjustment>>
         mAdjustments;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SurfaceMaterialAdjustmentsBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -110,6 +142,14 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> SCHEMA_NAME();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

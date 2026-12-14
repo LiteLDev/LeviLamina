@@ -11,4 +11,10 @@ public:
     // NOLINTBEGIN
     virtual ~EmptyGameTestFunctionContext() /*override*/ = default;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EmptyGameTestFunctionContext() = default;
+    // NOLINTEND
 };

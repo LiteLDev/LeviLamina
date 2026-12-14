@@ -11,8 +11,8 @@ struct ScoreInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Objective const*> mObjective;
-    ::ll::TypedStorage<1, 1, bool>               mValid;
-    ::ll::TypedStorage<4, 4, int>                mValue;
+    ::Objective const* mObjective;
+    bool               mValid;
+    int                mValue;
     // NOLINTEND
 };

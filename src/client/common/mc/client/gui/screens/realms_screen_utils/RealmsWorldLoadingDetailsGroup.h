@@ -17,10 +17,9 @@ struct RealmsWorldLoadingDetailsGroup {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::std::vector<::RealmsScreenUtils::RealmsWorldLoadingDetails>>>
-                                                                                   mRealmWorldLoadingDetailsList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Realms::World>>                      mRealmWorldList;
-    ::ll::TypedStorage<4, 4, ::RealmsScreenUtils::RealmsSubscriptionsLoadingState> mInitialLoadingState;
+    ::std::shared_ptr<::std::vector<::RealmsScreenUtils::RealmsWorldLoadingDetails>> mRealmWorldLoadingDetailsList;
+    ::std::vector<::Realms::World>                                                   mRealmWorldList;
+    ::RealmsScreenUtils::RealmsSubscriptionsLoadingState                             mInitialLoadingState;
     // NOLINTEND
 };
 

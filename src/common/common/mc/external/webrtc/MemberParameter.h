@@ -10,14 +10,17 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 8>  mUnk860b3a;
     ::ll::UntypedStorage<8, 8>  mUnkfd59c8;
-    ::ll::UntypedStorage<8, 16> mUnkc6130e;
+    ::ll::UntypedStorage<8, 16> mUnk53248d;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MemberParameter& operator=(MemberParameter const&);
-    MemberParameter(MemberParameter const&);
     MemberParameter();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc::struct_parser_impl

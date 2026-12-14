@@ -4,13 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/RefCountInterface.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class DtlsTransportInterface; }
 namespace webrtc { class SctpTransportInformation; }
 namespace webrtc { class SctpTransportObserverInterface; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -27,13 +27,17 @@ public:
 
     virtual void UnregisterObserver() = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~SctpTransportInterface() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

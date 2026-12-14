@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/ShapeType.h"
 #include "mc/world/level/block/BlockSupportType.h"
 #include "mc/world/level/block/BlockType.h"
@@ -20,10 +19,12 @@ class BlockSource;
 class GetCollisionShapeInterface;
 class HitResult;
 class IConstBlockSource;
+class Material;
 class Player;
 class Vec3;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class WallBlock : public ::BlockType {
@@ -75,13 +76,24 @@ public:
 
     virtual ::Block const* playerWillDestroy(::Player& player, ::BlockPos const& pos, ::Block const& block) const
         /*override*/;
+
+    virtual ~WallBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::WallConnectionType
-    _desiredConnectionState(::BlockSource& region, ::BlockPos const& pos, uchar const neighbor) const;
+#if defined(LL_PLAT_A)
+    MCNAPI WallBlock(::std::string const& nameId, int id, ::BlockType const& baseBlock);
+
+    MCNAPI WallBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::WallConnectionType _desiredConnectionState(
+        ::BlockSource&    region,
+        ::BlockPos const& pos,
+        uchar const       neighbor
+    ) const;
 
     MCNAPI bool _tryAddToTickingQueue(::BlockSource& region, ::BlockPos const& pos) const;
 
@@ -89,19 +101,55 @@ public:
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
+#if !defined(LL_PLAT_A)
     MCAPI void tryFixWallStates(::BlockSource& region, ::BlockPos const& pos, int updateFlags) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tryFixWallStates(::BlockSource& region, ::BlockPos const& pos, int const updateFlags) const;
+
+    MCNAPI bool _shouldBePost(::BlockSource& region, ::BlockPos const& pos, ::Block const& block) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    WallBlock(::std::string const& nameId, int id, ::BlockType const& baseBlock);
+
+    WallBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WallBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI static bool _shouldBePost(::BlockSource& region, ::BlockPos const& pos, ::Block const& block);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::BaseGameVersion const& WALL_DOESNT_BREAK_FALLING_BLOCK_VERSION();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::BlockType const& baseBlock);
+
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
+#endif
     // NOLINTEND
 
 public:
@@ -157,8 +205,6 @@ public:
     ) const;
 
     MCNAPI ::Block const* $playerWillDestroy(::Player& player, ::BlockPos const& pos, ::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

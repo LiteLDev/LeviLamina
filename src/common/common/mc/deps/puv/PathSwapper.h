@@ -16,21 +16,37 @@ struct PathSwapper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkb4921f;
-    ::ll::UntypedStorage<8, 80> mUnkb6ad25;
-    ::ll::UntypedStorage<1, 1>  mUnkb0d597;
+    ::ll::UntypedStorage<8, 8>                     mUnk855116;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk92c2b6;
+    ::ll::UntypedStorage<1, 1>                     mUnkb0d597;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PathSwapper& operator=(PathSwapper const&);
-    PathSwapper(PathSwapper const&);
-    PathSwapper();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~PathSwapper();
+
     MCNAPI void swap(::Bedrock::small_vector<::Puv::internal::PathElement, 1> temp);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PathSwapper(::Bedrock::small_vector<::Puv::internal::PathElement, 1>&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PathSwapper& operator=(PathSwapper const&);
+    PathSwapper();
+    PathSwapper(PathSwapper const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

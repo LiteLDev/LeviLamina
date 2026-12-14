@@ -3,10 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/screens/ProgressScreenNavigation.h"
-#include "mc/client/world/JoinRealmWorldResult.h"
-#include "mc/client/world/JoinServerWorldResult.h"
 
 namespace OreUI {
 
@@ -14,12 +11,24 @@ struct NetworkWorldJoinerSharedData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::JoinServerWorldResult>> mJoinThirdPartyServerTask;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::JoinServerWorldResult>> mJoinExternalServerTask;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::JoinServerWorldResult>> mJoinFriendServerTask;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::JoinServerWorldResult>> mJoinLANServerTask;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::JoinRealmWorldResult>>  mJoinRealmTask;
-    ::ll::TypedStorage<8, 104, ::ui::ProgressScreenNavigation>                           mProgressScreenNavigation;
+    ::ll::UntypedStorage<4, 16>    mJoinThirdPartyServerTask;
+    ::ll::UntypedStorage<4, 16>    mJoinExternalServerTask;
+    ::ll::UntypedStorage<4, 16>    mJoinFriendServerTask;
+    ::ll::UntypedStorage<4, 16>    mJoinLANServerTask;
+    ::ll::UntypedStorage<4, 16>    mJoinRealmTask;
+    ::ui::ProgressScreenNavigation mProgressScreenNavigation;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit NetworkWorldJoinerSharedData(::ui::ProgressScreenNavigation);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkWorldJoinerSharedData();
     // NOLINTEND
 };
 

@@ -20,25 +20,21 @@ class ScreenReaderFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::ScreenRe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::ITTSEventManager>> mTTSEventManager;
-    ::ll::TypedStorage<1, 1, bool>                                 mIsDirty;
-    ::ll::TypedStorage<8, 8, ::Option*>                            mChatTextToSpeechOption;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>     mChatTextToSpeechOptionSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                 mIsChatTextToSpeechEnabled;
-    ::ll::TypedStorage<8, 8, ::Option*>                            mUITextToSpeechOption;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>     mUITextToSpeechOptionSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                 mIsUITextToSpeechEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                 mIsIdle;
+    ::std::weak_ptr<::ITTSEventManager> mTTSEventManager;
+    bool                                mIsDirty;
+    ::Option*                           mChatTextToSpeechOption;
+    ::Bedrock::PubSub::Subscription     mChatTextToSpeechOptionSubscription;
+    bool                                mIsChatTextToSpeechEnabled;
+    ::Option*                           mUITextToSpeechOption;
+    ::Bedrock::PubSub::Subscription     mUITextToSpeechOptionSubscription;
+    bool                                mIsUITextToSpeechEnabled;
+    bool                                mIsIdle;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScreenReaderFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScreenReaderFacet() /*override*/ = default;
+    virtual ~ScreenReaderFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -70,19 +66,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenReaderFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[18]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::weak_ptr<::ITTSEventManager> ttsEventManager,
         ::gsl::not_null<::Option*>          chatTextToSpeechOption,
         ::gsl::not_null<::Option*>          uiTextToSpeechOption
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

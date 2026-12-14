@@ -9,8 +9,8 @@
 // auto generated forward declare list
 // clang-format off
 class ItemStack;
-struct FullContainerName;
 namespace Bedrock::PubSub { class Subscription; }
+struct FullContainerName;
 // clang-format on
 
 class IContainerManager {

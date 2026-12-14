@@ -8,23 +8,48 @@ struct WorldRecoveryTelemetryEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk931c78;
-    ::ll::UntypedStorage<8, 32> mUnk548801;
-    ::ll::UntypedStorage<8, 32> mUnk637363;
-    ::ll::UntypedStorage<4, 4>  mUnk43932e;
-    ::ll::UntypedStorage<4, 4>  mUnk9f41be;
-    ::ll::UntypedStorage<4, 4>  mUnk5ab5e0;
-    ::ll::UntypedStorage<8, 8>  mUnk2fa277;
-    ::ll::UntypedStorage<8, 8>  mUnk6a9fdf;
-    ::ll::UntypedStorage<8, 8>  mUnk7521ca;
-    ::ll::UntypedStorage<1, 1>  mUnke1636c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk57e69b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk935e62;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk200f1d;
+    ::ll::UntypedStorage<4, 4>                     mUnkbf1c36;
+    ::ll::UntypedStorage<4, 4>                     mUnk5e24dc;
+    ::ll::UntypedStorage<4, 4>                     mUnk74eed2;
+    ::ll::UntypedStorage<8, 8>                     mUnk2fa277;
+    ::ll::UntypedStorage<8, 8>                     mUnk6a9fdf;
+    ::ll::UntypedStorage<8, 8>                     mUnk7521ca;
+    ::ll::UntypedStorage<1, 1>                     mUnke1636c;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~WorldRecoveryTelemetryEvent();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     WorldRecoveryTelemetryEvent& operator=(WorldRecoveryTelemetryEvent const&);
-    WorldRecoveryTelemetryEvent(WorldRecoveryTelemetryEvent const&);
     WorldRecoveryTelemetryEvent();
+#endif
+
+#if defined(LL_PLAT_A)
+    WorldRecoveryTelemetryEvent& operator=(WorldRecoveryTelemetryEvent const&);
+    WorldRecoveryTelemetryEvent();
+    WorldRecoveryTelemetryEvent(WorldRecoveryTelemetryEvent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Bedrock

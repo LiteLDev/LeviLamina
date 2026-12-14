@@ -3,16 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/nether_net/ESessionError.h"
 #include "mc/network/services/signaling/json_rpc/ITransport.h"
-#include "mc/platform/ErrorInfo.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
 class ISignalingServiceTelemetry;
 class MessageTracker;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+namespace Bedrock { template <typename T0> struct ErrorInfo; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Json { class Value; }
 namespace NetherNet { struct NetworkID; }
 namespace NetherNet { struct StunRelayServer; }

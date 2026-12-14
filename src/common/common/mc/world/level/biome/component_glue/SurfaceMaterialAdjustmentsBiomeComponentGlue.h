@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/util/molang/ExpressionNode.h"
+#if !defined(LL_PLAT_A)
+#include "mc/util/molang/IComplexExpression.h"
+#endif
 #include "mc/world/level/biome/glue/IBiomeComponentGlue.h"
 
 // auto generated forward declare list
@@ -26,11 +29,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Block const*> mTopMaterialBlock;
-        ::ll::TypedStorage<8, 8, ::Block const*> mMidMaterialBlock;
-        ::ll::TypedStorage<8, 8, ::Block const*> mSeaFloorMaterialBlock;
-        ::ll::TypedStorage<8, 8, ::Block const*> mFoundationMaterialBlock;
-        ::ll::TypedStorage<8, 8, ::Block const*> mSeaMaterialBlock;
+        ::Block const* mTopMaterialBlock;
+        ::Block const* mMidMaterialBlock;
+        ::Block const* mSeaFloorMaterialBlock;
+        ::Block const* mFoundationMaterialBlock;
+        ::Block const* mSeaMaterialBlock;
         // NOLINTEND
     };
 
@@ -38,20 +41,15 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 40, ::SurfaceMaterialAdjustmentsBiomeComponentGlue::SurfaceMaterialAdjustmentBlocks>
-                                                                                      mBlocks;
-        ::ll::TypedStorage<8, 48, ::std::array<::std::optional<::ExpressionNode>, 2>> mHeightRangeExpressions;
+        ::SurfaceMaterialAdjustmentsBiomeComponentGlue::SurfaceMaterialAdjustmentBlocks mBlocks;
+        ::std::array<::std::optional<::ExpressionNode>, 2>                              mHeightRangeExpressions;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::SurfaceMaterialAdjustmentsBiomeComponentGlue::ResolvedSurfaceMaterialAdjustments>>
-        mAdjustments;
+    ::std::vector<::SurfaceMaterialAdjustmentsBiomeComponentGlue::ResolvedSurfaceMaterialAdjustments> mAdjustments;
     // NOLINTEND
 
 public:
@@ -60,6 +58,16 @@ public:
     virtual bool resolveAndValidate(::entt::meta_any const& biomeJsonComponent, ::BiomeRegistry const&) /*override*/;
 
     virtual void applyToBiome(::Biome& biome, ::entt::meta_any const& biomeJsonComponent) const /*override*/;
+
+    virtual ~SurfaceMaterialAdjustmentsBiomeComponentGlue() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -68,7 +76,13 @@ public:
     MCNAPI bool $resolveAndValidate(::entt::meta_any const& biomeJsonComponent, ::BiomeRegistry const&);
 
     MCNAPI void $applyToBiome(::Biome& biome, ::entt::meta_any const& biomeJsonComponent) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

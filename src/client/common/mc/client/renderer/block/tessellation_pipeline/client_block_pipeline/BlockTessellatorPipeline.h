@@ -11,11 +11,11 @@
 class AABB;
 class Block;
 class ChunkViewSource;
-struct TessellatorQuadInfo;
 namespace ClientBlockPipeline { class Description; }
 namespace ClientBlockPipeline { class Inputs; }
 namespace ClientBlockPipeline { struct Transforms; }
 namespace mce { class MeshData; }
+struct TessellatorQuadInfo;
 // clang-format on
 
 namespace ClientBlockPipeline {
@@ -24,14 +24,21 @@ class BlockTessellatorPipeline {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::ClientBlockPipeline::NamedMeshStreams> mMeshStreams;
+    ::ClientBlockPipeline::NamedMeshStreams mMeshStreams;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~BlockTessellatorPipeline();
+
     MCNAPI void _run(::ClientBlockPipeline::Description const& description, ::ClientBlockPipeline::Inputs& inputs);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void loadAllStreams(::mce::MeshData& outputMesh, ::std::vector<::TessellatorQuadInfo>& outputFaceInfo) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void mergeStreams(
         ::mce::MeshData&                            outputMesh,
         ::std::vector<::TessellatorQuadInfo>&       outputFaceInfo,
@@ -39,8 +46,19 @@ public:
         ::std::vector<::TessellatorQuadInfo> const& inputFaceInfo,
         bool                                        textureShiftsEnabled
     ) const;
+#endif
 
-    MCNAPI ~BlockTessellatorPipeline();
+#if defined(LL_PLAT_A)
+    MCNAPI void mergeStreams(
+        ::mce::MeshData&                            outputMesh,
+        ::std::vector<::TessellatorQuadInfo>&       outputFaceInfo,
+        ::mce::MeshData const&                      inputMesh,
+        ::std::vector<::TessellatorQuadInfo> const& inputFaceInfo,
+        bool const                                  textureShiftsEnabled
+    ) const;
+
+    MCNAPI void run(::ClientBlockPipeline::Description const& description, ::ClientBlockPipeline::Inputs&& inputs);
+#endif
     // NOLINTEND
 
 public:
@@ -60,21 +78,36 @@ public:
         ::ChunkViewSource&                  source
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::ClientBlockPipeline::Inputs setupSingleBlockInputs(
         ::Block const&                         block,
         ::ClientBlockPipeline::Transforms&&    transforms,
         bool                                   shouldCheckIgnoreBlockTransforms,
         ::ClientBlockPipeline::VisualReference visualReference
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ClientBlockPipeline::Inputs setupSingleBlockInputs(
+        ::Block const&                               block,
+        ::ClientBlockPipeline::Transforms&&          transforms,
+        bool const                                   shouldCheckIgnoreBlockTransforms,
+        ::ClientBlockPipeline::VisualReference const visualReference
+    );
+#endif
 
     MCNAPI static ::ClientBlockPipeline::Inputs
     setupStandardInputs(::AABB&& aabb, ::ClientBlockPipeline::Transforms&& transforms, ::ChunkViewSource& source);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool useNewTessellation(::Block const& block, bool onlyNew);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

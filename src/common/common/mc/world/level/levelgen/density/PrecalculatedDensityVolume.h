@@ -3,9 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/InstancedThreadLocal.h"
 #include "mc/world/level/levelgen/density/DensityCalculators.h"
 #include "mc/world/level/levelgen/density/DensityVolume.h"
+
+// auto generated forward declare list
+// clang-format off
+class DensityFunctionRegistry;
+struct DensityFunctionPtr;
+// clang-format on
 
 class PrecalculatedDensityVolume {
 public:
@@ -19,21 +24,27 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<float>>             mValueStorage;
-        ::ll::TypedStorage<8, 64, ::std::optional<::DensityVolume>> mDensityVolume;
+        ::std::vector<float>             mValueStorage;
+        ::std::optional<::DensityVolume> mDensityVolume;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::DensityCalculators> mDensityCalculators;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::Bedrock::Threading::InstancedThreadLocal<
-            ::PrecalculatedDensityVolume::DensityResults,
-            ::std::allocator<::PrecalculatedDensityVolume::DensityResults>>>
-        mLocalResults;
+    ::DensityCalculators                                                mDensityCalculators;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(168, 112)> mLocalResults;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PrecalculatedDensityVolume(::DensityFunctionPtr, ::DensityFunctionRegistry const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PrecalculatedDensityVolume();
     // NOLINTEND
 };

@@ -16,7 +16,7 @@ class HopMoveControl : public ::MoveControl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mJumpDelayTicks;
+    int mJumpDelayTicks;
     // NOLINTEND
 
 public:
@@ -26,6 +26,32 @@ public:
 
     virtual void
     setWantedPosition(::MoveControlComponent& parent, ::Mob& mob, ::Vec3 const& pos, float speed) /*override*/;
+
+    virtual ~HopMoveControl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI HopMoveControl();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HopMoveControl() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
@@ -34,8 +60,6 @@ public:
     MCNAPI void $tick(::MoveControlComponent& parent, ::Mob& mob);
 
     MCNAPI void $setWantedPosition(::MoveControlComponent& parent, ::Mob& mob, ::Vec3 const& pos, float speed);
-
-
     // NOLINTEND
 
 public:

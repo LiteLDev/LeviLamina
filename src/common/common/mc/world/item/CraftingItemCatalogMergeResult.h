@@ -20,20 +20,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>   mName;
-        ::ll::TypedStorage<8, 128, ::ItemInstance> mIcon;
+        ::std::string  mName;
+        ::ItemInstance mIcon;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCAPI ~Identifier();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~Identifier();
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCAPI void $dtor();
+        LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI) void $destructor();
         // NOLINTEND
     };
 
@@ -41,20 +41,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 168, ::std::optional<::CraftingItemCatalogMergeResult::Identifier>> mIdentifier;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ItemInstance>>                                  mItems;
+        ::std::optional<::CraftingItemCatalogMergeResult::Identifier> mIdentifier;
+        ::std::vector<::ItemInstance>                                 mItems;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCAPI ~Group();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~Group();
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCAPI void $dtor();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
         // NOLINTEND
     };
 
@@ -62,23 +62,47 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::CraftingItemCatalogMergeResult::Group>> mGroups;
+        ::std::vector<::CraftingItemCatalogMergeResult::Group> mGroups;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ::CraftingItemCatalogMergeResult::Group* findGroup(::std::string_view groupName);
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::CraftingItemCatalogMergeResult::Category> mConstructionCategory;
-    ::ll::TypedStorage<8, 24, ::CraftingItemCatalogMergeResult::Category> mNatureCategory;
-    ::ll::TypedStorage<8, 24, ::CraftingItemCatalogMergeResult::Category> mEquipmentCategory;
-    ::ll::TypedStorage<8, 24, ::CraftingItemCatalogMergeResult::Category> mItemsCategory;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<int>>                  mUsedItems;
+    ::CraftingItemCatalogMergeResult::Category mConstructionCategory;
+    ::CraftingItemCatalogMergeResult::Category mNatureCategory;
+    ::CraftingItemCatalogMergeResult::Category mEquipmentCategory;
+    ::CraftingItemCatalogMergeResult::Category mItemsCategory;
+    ::std::unordered_set<int>                  mUsedItems;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~CraftingItemCatalogMergeResult();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addItemToGroupIfNotDuplicateItem(
+        ::CraftingItemCatalogMergeResult::Group& group,
+        ::ItemInstance const&                    itemInstance,
+        ::std::string const&                     itemName
+    );
+
+    MCNAPI ::CraftingItemCatalogMergeResult::Category&
+    getCategory(::SharedTypes::v1_21_60::CraftingCatalogItemCategory itemCategory);
+
+    MCNAPI ::CraftingItemCatalogMergeResult::Category const&
+    getCategory(::SharedTypes::v1_21_60::CraftingCatalogItemCategory itemCategory) const;
+#endif
+
     MCNAPI void insertAfterGroup(
         ::SharedTypes::v1_21_60::CraftingCatalogItemCategory itemCategory,
         ::std::string_view                                   groupName,
@@ -90,13 +114,11 @@ public:
         ::std::string_view                                   itemName,
         ::CraftingItemCatalogMergeResult::Group              insertGroup
     );
-
-    MCNAPI ~CraftingItemCatalogMergeResult();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

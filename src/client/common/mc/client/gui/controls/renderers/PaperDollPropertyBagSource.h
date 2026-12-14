@@ -14,14 +14,8 @@ class PaperDollPropertyBagSource : public ::IPaperDollUIDefSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PropertyBag const&> mBag;
+    ::PropertyBag const& mBag;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PaperDollPropertyBagSource& operator=(PaperDollPropertyBagSource const&);
-    PaperDollPropertyBagSource(PaperDollPropertyBagSource const&);
-    PaperDollPropertyBagSource();
 
 public:
     // virtual functions
@@ -33,6 +27,40 @@ public:
     virtual ::std::string getAsString(::std::string_view key, ::std::string_view defaultValue) const /*override*/;
 
     virtual void markUnused(::std::string_view) const /*override*/;
+
+    virtual ~PaperDollPropertyBagSource() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PaperDollPropertyBagSource(::PropertyBag const& bag);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit PaperDollPropertyBagSource(::PropertyBag const& bag);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PaperDollPropertyBagSource& operator=(PaperDollPropertyBagSource const&);
+    PaperDollPropertyBagSource();
+    PaperDollPropertyBagSource(PaperDollPropertyBagSource const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::PropertyBag const& bag);
+#endif
     // NOLINTEND
 
 public:

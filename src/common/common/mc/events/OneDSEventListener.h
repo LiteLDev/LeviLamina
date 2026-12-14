@@ -8,6 +8,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Core { class Path; }
 namespace Json { class Value; }
 namespace Social::Events { class Event; }
 namespace Social::Events { class Property; }
@@ -17,34 +18,32 @@ namespace Social::Events {
 
 class OneDSEventListener : public ::Social::Events::AggregationEventListener {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnk86c723;
-    ::ll::UntypedStorage<8, 80> mUnka0f92a;
-    ::ll::UntypedStorage<8, 8>  mUnkf9a652;
-    ::ll::UntypedStorage<8, 8>  mUnkaf557e;
-    ::ll::UntypedStorage<8, 32> mUnk7c0d06;
-    ::ll::UntypedStorage<8, 24> mUnke85483;
-    ::ll::UntypedStorage<8, 8>  mUnk3d4c0b;
-    ::ll::UntypedStorage<4, 4>  mUnkb929d9;
-    ::ll::UntypedStorage<8, 32> mUnk10c2ec;
-    ::ll::UntypedStorage<8, 32> mUnk6bee5d;
-    ::ll::UntypedStorage<8, 32> mUnk480c9f;
-    ::ll::UntypedStorage<8, 32> mUnk3cbd4d;
-    ::ll::UntypedStorage<8, 32> mUnk50eed5;
-    ::ll::UntypedStorage<8, 8>  mUnka96ad9;
-    // NOLINTEND
+    // OneDSEventListener inner types define
+    using OnEventSerializedCallback = ::std::function<void(::std::string const&, ::std::string const&)>;
 
 public:
-    // prevent constructor by default
-    OneDSEventListener& operator=(OneDSEventListener const&);
-    OneDSEventListener(OneDSEventListener const&);
-    OneDSEventListener();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<1, 1>                                       mUnkc37316;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnk5539db;
+    ::ll::UntypedStorage<8, 8>                                       mUnke1ff57;
+    ::ll::UntypedStorage<8, 8>                                       mUnkfe7e0e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnk2c40d6;
+    ::ll::UntypedStorage<8, 24>                                      mUnkc57593;
+    ::ll::UntypedStorage<8, 8>                                       mUnk3d4c0b;
+    ::ll::UntypedStorage<4, 4>                                       mUnk1b41ca;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnk1d6084;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnkbb0d4a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnkac9411;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnk1d0a04;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnk8e6500;
+    ::ll::UntypedStorage<8, 8>                                       mUnk48ac61;
+    // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OneDSEventListener() /*override*/ = default;
+    virtual ~OneDSEventListener() /*override*/;
 
     virtual void sendEvent(::Social::Events::Event const& event) /*override*/;
 
@@ -66,6 +65,20 @@ public:
     MCNAPI bool _sendBatch();
 
     MCNAPI void _sendEvents(::std::string const& eventPayload, ::std::string const& endpoint);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit OneDSEventListener(::Core::Path);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OneDSEventListener& operator=(OneDSEventListener const&);
+    OneDSEventListener();
+    OneDSEventListener(OneDSEventListener const&);
     // NOLINTEND
 
 public:
@@ -97,6 +110,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $sendEvent(::Social::Events::Event const& event);
@@ -106,8 +125,14 @@ public:
     MCNAPI bool $_checkAgainstEventAllowlist(::Social::Events::Event const& event) const;
 
     MCNAPI void $_flushEventQueue();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

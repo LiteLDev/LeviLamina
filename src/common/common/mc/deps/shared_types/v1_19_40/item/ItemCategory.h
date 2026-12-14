@@ -13,7 +13,9 @@ struct ItemCategory {
 public:
     // ItemCategory inner types declare
     // clang-format off
+#if !defined(LL_PLAT_A)
     struct CREATIVE_ITEM_CATEGORY_MAPPING;
+#endif
     // clang-format on
 
     // ItemCategory inner types define
@@ -25,7 +27,7 @@ public:
         Items           = 4,
         ItemCommandOnly = 5,
         Undefined       = 6,
-        Count           = 7,
+        _Count          = 7,
     };
 
     enum class CreativeItemCategoryStringError : uchar {
@@ -33,14 +35,9 @@ public:
         NotFound    = 1,
     };
 
-    struct CREATIVE_ITEM_CATEGORY_MAPPING {
-    public:
-        // static variables
-        // NOLINTBEGIN
-        MCNAPI static ::std::initializer_list<::SharedTypes::v1_19_40::ItemCategory::CreativeItemCategory> const&
-        $RT1();
-        // NOLINTEND
-    };
+#if !defined(LL_PLAT_A)
+    struct CREATIVE_ITEM_CATEGORY_MAPPING {};
+#endif
 
 public:
     // static functions

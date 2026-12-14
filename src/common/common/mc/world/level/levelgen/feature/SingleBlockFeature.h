@@ -35,57 +35,77 @@ public:
         All      = 6,
         Sides    = 7,
         Diagonal = 8,
-        Count    = 9,
+        _Count   = 9,
     };
+
+    using PlacementConditions = ::Bedrock::DenseEnumMap<
+        ::SingleBlockFeature::CheckDirection,
+        ::std::vector<::BlockDescriptor>,
+        (::SingleBlockFeature::CheckDirection)9>;
 
     struct WeightedBlockDescriptor {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 176, ::BlockDescriptor> mBlockDescriptor;
-        ::ll::TypedStorage<4, 4, float>               mWeight;
+        ::BlockDescriptor mBlockDescriptor;
+        float             mWeight;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        WeightedBlockDescriptor() = default;
+
+        WeightedBlockDescriptor(::BlockDescriptor const&, float);
         // NOLINTEND
     };
-
-    using PlacementConditions =
-        ::Bedrock::DenseEnumMap<::SingleBlockFeature::CheckDirection, ::std::vector<::BlockDescriptor>, 9>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SingleBlockFeature::WeightedBlockDescriptor>> mPossibleBlocks;
-    ::ll::TypedStorage<
-        8,
-        216,
-        ::Bedrock::DenseEnumMap<::SingleBlockFeature::CheckDirection, ::std::vector<::BlockDescriptor>, 9>>
-        mMayAttachTo;
-    ::ll::TypedStorage<
-        8,
-        216,
-        ::Bedrock::DenseEnumMap<::SingleBlockFeature::CheckDirection, ::std::vector<::BlockDescriptor>, 9>>
-                                                                mMayNotAttachTo;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mMayReplace;
-    ::ll::TypedStorage<4, 4, int>                               mMinAttachedSides;
-    ::ll::TypedStorage<1, 1, bool>                              mEnforcePlacementRules;
-    ::ll::TypedStorage<1, 1, bool>                              mEnforceSurvivabilityRules;
-    ::ll::TypedStorage<1, 1, bool>                              mAutoRotate;
-    ::ll::TypedStorage<1, 1, bool>                              mRandomRotation;
-    ::ll::TypedStorage<1, 1, bool>                              mEnforceAttachmentRules;
+    ::std::vector<::SingleBlockFeature::WeightedBlockDescriptor> mPossibleBlocks;
+    ::ll::UntypedStorage<8, 216>                                 mMayAttachTo;
+    ::ll::UntypedStorage<8, 216>                                 mMayNotAttachTo;
+    ::std::vector<::BlockDescriptor>                             mMayReplace;
+    int                                                          mMinAttachedSides;
+    bool                                                         mEnforcePlacementRules;
+    bool                                                         mEnforceSurvivabilityRules;
+    bool                                                         mAutoRotate;
+    bool                                                         mRandomRotation;
+    bool                                                         mEnforceAttachmentRules;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SingleBlockFeature() /*override*/ = default;
+    virtual ~SingleBlockFeature() /*override*/;
 
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SingleBlockFeature() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

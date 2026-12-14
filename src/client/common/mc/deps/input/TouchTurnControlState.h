@@ -9,12 +9,12 @@ struct TouchTurnControlState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::TouchTurnState> touchTurnState;
-    ::ll::TypedStorage<4, 4, int>              activePointerId;
-    ::ll::TypedStorage<8, 8, double>           startTurnTime;
-    ::ll::TypedStorage<4, 4, float>            totalMoveDelta;
-    ::ll::TypedStorage<1, 1, bool>             holdGesture;
-    ::ll::TypedStorage<4, 4, float>            x0;
-    ::ll::TypedStorage<4, 4, float>            y0;
+    ::TouchTurnState touchTurnState;
+    int              activePointerId;
+    double           startTurnTime;
+    float            totalMoveDelta;
+    bool             holdGesture;
+    float            x0;
+    float            y0;
     // NOLINTEND
 };

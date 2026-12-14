@@ -8,17 +8,20 @@ class HashedString;
 // clang-format on
 
 namespace VanillaBlockTypeGroups {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& AliveCoralBlockIds();
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& AllSlabIds();
+#endif
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& AnvilIds();
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& CandleBlockIds();
 
-#ifdef LL_PLAT_C
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& CandleCakeBlockIds();
-#endif
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& CarpetBlockIds();
 
@@ -26,13 +29,21 @@ MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& Carv
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& ChemistryTableIds();
 
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& CoarseIds();
+#endif
+
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& CobblestoneWallIds();
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& ColoredTorchIds();
 
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& ConcreteBlockIds();
+#endif
+
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& ConcretePowderIds();
 
-MCAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& CopperBarsBlockIds();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::reference_wrapper<::HashedString const>> const& CopperBarsBlockIds();
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& CopperBlockIds();
 
@@ -52,6 +63,12 @@ MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& Cora
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& CoralWallFanIds();
 
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& CutCopperStairsBlockIds();
+
+MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& DeadCoralBlockIds();
+#endif
+
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& DeadCoralFanIds();
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& DeadCoralWallFanIds();
@@ -59,6 +76,10 @@ MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& Dead
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& DecayingBlocks();
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& DirtIds();
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& DoubleCutCopperSlabBlockIds();
+#endif
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& DoublePlantIds();
 
@@ -78,7 +99,7 @@ MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& Larg
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& LeavesBlockIds();
 
-MCAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& LightBlockIds();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::reference_wrapper<::HashedString const>> const& LightBlockIds();
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& LightningRodBlockIds();
 
@@ -90,11 +111,9 @@ MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& Lush
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& MossBlockIds();
 
-#ifdef LL_PLAT_C
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& NewStoneSlabIds();
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& OccludesLiquidNotFacingUp();
-#endif
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& OldLeavesBlockIds();
 
@@ -118,11 +137,15 @@ MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& Path
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& PrismarineIds();
 
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& PurpurBlockIds();
+
+MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& QuartzIds();
+#endif
+
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& RedSandstoneIds();
 
-#ifdef LL_PLAT_C
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& RemovedBlockIds();
-#endif
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& SandIds();
 
@@ -170,15 +193,13 @@ MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& Supp
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& TerracottaIds();
 
-MCAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& TntIds();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::reference_wrapper<::HashedString const>> const& TntIds();
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& TulipIds();
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& WoodAndStrippedWoodBlockIds();
 
-#ifdef LL_PLAT_C
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& WoodBlockIds();
-#endif
 
 MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const& WoodenDoubleSlabIds();
 

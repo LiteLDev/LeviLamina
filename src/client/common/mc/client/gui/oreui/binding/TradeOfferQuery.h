@@ -4,12 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace GameplayUI { struct GameplayUIContext; }
+namespace OreUI { class ClientDependencies; }
+namespace OreUI { class GameDependencies; }
 // clang-format on
 
 namespace OreUI {
@@ -18,28 +19,42 @@ class TradeOfferQuery : public ::OreUI::QueryBase<::OreUI::TradeOfferQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mIsOutOfUses;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>               mBuyAItemName;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>               mBuyBItemName;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>               mSellItemName;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>                                   mBuyAItemAmount;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>                                   mBuyBItemAmount;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>                                   mSellItemAmount;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>               mBuyAItemId;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>               mBuyBItemId;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>               mSellItemId;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mHasSecondaryBuyItem;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mPlayerHasItemsForTrade;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mIsSelectedTrade;
-    ::ll::TypedStorage<4, 4, int>                                                             mTradeTier;
-    ::ll::TypedStorage<4, 4, int>                                                             mTradeIndex;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext>> mContext;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mIsOutOfUses;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mBuyAItemName;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mBuyBItemName;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mSellItemName;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mBuyAItemAmount;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mBuyBItemAmount;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mSellItemAmount;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mBuyAItemId;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mBuyBItemId;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mSellItemId;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mHasSecondaryBuyItem;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mPlayerHasItemsForTrade;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mIsSelectedTrade;
+    int                                                            mTradeTier;
+    int                                                            mTradeIndex;
+    ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double) /*override*/;
+
+    virtual ~TradeOfferQuery() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TradeOfferQuery(::OreUI::GameDependencies const&, ::OreUI::ClientDependencies const&, int, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TradeOfferQuery();
     // NOLINTEND
 
 public:
@@ -49,9 +64,27 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update(double);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

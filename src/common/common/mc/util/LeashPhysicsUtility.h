@@ -11,11 +11,24 @@ struct LeashablePreset;
 // clang-format on
 
 namespace LeashPhysicsUtility {
+
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
 MCNAPI void
 applyBouncyForce(::Vec3 const& actorToLeashHolder, float distance, ::Actor& actor, ::LeashablePreset const& preset);
+#endif
 
+#if defined(LL_PLAT_A)
+MCNAPI void applyBouncyForce(
+    ::Vec3 const&            actorToLeashHolder,
+    float const              distance,
+    ::Actor&                 actor,
+    ::LeashablePreset const& preset
+);
+#endif
+
+#if !defined(LL_PLAT_A)
 MCNAPI void applyDampenedForce(
     ::Actor const&           leashHolder,
     float                    distance,
@@ -23,7 +36,19 @@ MCNAPI void applyDampenedForce(
     ::LeashableComponent&    leashableComponent,
     ::LeashablePreset const& preset
 );
+#endif
 
+#if defined(LL_PLAT_A)
+MCNAPI void applyDampenedForce(
+    ::Actor const&           leashHolder,
+    float const              distance,
+    ::Actor&                 actor,
+    ::LeashableComponent&    leashableComponent,
+    ::LeashablePreset const& preset
+);
+#endif
+
+#if !defined(LL_PLAT_A)
 MCNAPI void applyQuadDampenedForce(
     ::Actor const&           leashHolder,
     float                    distance,
@@ -31,6 +56,17 @@ MCNAPI void applyQuadDampenedForce(
     ::LeashableComponent&    leashableComponent,
     ::LeashablePreset const& preset
 );
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI void applyQuadDampenedForce(
+    ::Actor const&           leashHolder,
+    float const              distance,
+    ::Actor&                 actor,
+    ::LeashableComponent&    leashableComponent,
+    ::LeashablePreset const& preset
+);
+#endif
 // NOLINTEND
 
 } // namespace LeashPhysicsUtility

@@ -6,7 +6,15 @@ struct DisconnectPacketMessages {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mMessage;
-    ::ll::TypedStorage<8, 32, ::std::string> mFilteredMessage;
+    ::std::string mMessage;
+    ::std::string mFilteredMessage;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::DisconnectPacketMessages const&) const;
+#endif
     // NOLINTEND
 };

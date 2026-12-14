@@ -9,6 +9,6 @@ struct ElytraFlightTimeTicksComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Tick> mValue;
+    ::Tick mValue;
     // NOLINTEND
 };

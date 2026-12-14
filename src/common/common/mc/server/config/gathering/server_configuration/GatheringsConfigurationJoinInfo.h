@@ -2,50 +2,75 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace ServerConfiguration {
 
 struct GatheringsConfigurationJoinInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkb1c891;
-    ::ll::UntypedStorage<8, 32> mUnk8546c2;
-    ::ll::UntypedStorage<8, 24> mUnk358c16;
-    ::ll::UntypedStorage<8, 40> mUnkff611f;
-    ::ll::UntypedStorage<8, 32> mUnk6c520d;
-    ::ll::UntypedStorage<8, 24> mUnkd3c5e2;
-    ::ll::UntypedStorage<8, 40> mUnk5af099;
-    ::ll::UntypedStorage<8, 40> mUnk537d55;
+    ::ll::UntypedStorage<8, 16>                    mUnk7e720d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk2b535c;
+    ::ll::UntypedStorage<8, 24>                    mUnk8e3ab6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk11075d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk94a867;
+    ::ll::UntypedStorage<8, 24>                    mUnk2ecaa2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk58db74;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkcd42aa;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GatheringsConfigurationJoinInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI GatheringsConfigurationJoinInfo(::ServerConfiguration::GatheringsConfigurationJoinInfo const&);
 
-    MCNAPI ::ServerConfiguration::GatheringsConfigurationJoinInfo&
-    operator=(::ServerConfiguration::GatheringsConfigurationJoinInfo&&);
+    MCNAPI ~GatheringsConfigurationJoinInfo();
 
     MCNAPI ::ServerConfiguration::GatheringsConfigurationJoinInfo&
     operator=(::ServerConfiguration::GatheringsConfigurationJoinInfo const&);
 
-    MCNAPI ~GatheringsConfigurationJoinInfo();
+    MCNAPI ::ServerConfiguration::GatheringsConfigurationJoinInfo&
+    operator=(::ServerConfiguration::GatheringsConfigurationJoinInfo&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI GatheringsConfigurationJoinInfo(::ServerConfiguration::GatheringsConfigurationJoinInfo&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GatheringsConfigurationJoinInfo();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindPacketType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ServerConfiguration::GatheringsConfigurationJoinInfo const&);
+    MCNAPI void* $constructor(::ServerConfiguration::GatheringsConfigurationJoinInfo const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ServerConfiguration::GatheringsConfigurationJoinInfo&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

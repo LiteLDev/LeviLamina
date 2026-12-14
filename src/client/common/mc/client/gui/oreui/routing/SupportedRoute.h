@@ -12,9 +12,9 @@ struct SupportedRoute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>             mRoute;
-    ::ll::TypedStorage<4, 4, ::OreUI::RouteMode>         mModes;
-    ::ll::TypedStorage<4, 4, ::OreUI::RoutePrerequisite> mPrerequisites;
+    ::std::string              mRoute;
+    ::OreUI::RouteMode         mModes;
+    ::OreUI::RoutePrerequisite mPrerequisites;
     // NOLINTEND
 };
 

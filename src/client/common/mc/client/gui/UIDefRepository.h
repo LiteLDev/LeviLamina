@@ -7,7 +7,6 @@
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/json/Value.h"
 #include "mc/platform/brstd/move_only_function.h"
-#include "mc/platform/threading/SharedLock.h"
 #include "mc/resources/ResourceLoadType.h"
 
 // auto generated forward declare list
@@ -17,6 +16,7 @@ class PackReport;
 class ResourceLoadManager;
 class ResourceLocation;
 class ResourcePackLoader;
+namespace Bedrock::Threading { template <typename T0> class SharedLock; }
 struct PackInstanceId;
 // clang-format on
 
@@ -24,58 +24,99 @@ class UIDefRepository : public ::IUIDefRepository {
 public:
     // UIDefRepository inner types declare
     // clang-format off
-    class UIDefNamespace;
     struct DefEntry;
+    class UIDefNamespace;
     // clang-format on
 
     // UIDefRepository inner types define
-    class UIDefNamespace {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                                      mName;
-        ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::Json::Value>> mDefs;
-        // NOLINTEND
-    };
-
-    struct DefEntry {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>            collectionIndex;
-        ::ll::TypedStorage<8, 32, ::std::string> ns;
-        ::ll::TypedStorage<8, 32, ::std::string> name;
-        ::ll::TypedStorage<8, 32, ::std::string> refNs;
-        ::ll::TypedStorage<8, 32, ::std::string> refName;
-        ::ll::TypedStorage<8, 16, ::Json::Value> jsonVal;
-        // NOLINTEND
-    };
-
-    using VisitNodeFunc = ::std::function<
-        ::Json::Value&(::std::string const&, ::std::string const&, ::std::string const&, ::Json::Value&)>;
-
     using DefEntriesPtr = ::std::shared_ptr<::std::vector<::UIDefRepository::DefEntry>>;
 
     using ReportsPtr = ::std::shared_ptr<::std::unordered_map<::PackInstanceId, ::PackReport>>;
 
     using UIDefNamespaceMap = ::std::unordered_map<::std::string, ::UIDefRepository::UIDefNamespace>;
 
+    using VisitNodeFunc = ::std::function<
+        ::Json::Value&(::std::string const&, ::std::string const&, ::std::string const&, ::Json::Value&)>;
+
+    struct DefEntry {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int           collectionIndex;
+        ::std::string ns;
+        ::std::string name;
+        ::std::string refNs;
+        ::std::string refName;
+        ::Json::Value jsonVal;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~DefEntry();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    class UIDefNamespace {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string                                      mName;
+        ::std::unordered_map<::std::string, ::Json::Value> mDefs;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~UIDefNamespace();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit UIDefNamespace(::std::string const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        UIDefNamespace();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>> mResourceLoadManager;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::UIDefRepository::UIDefNamespace>> mDefNamespaces;
-    ::ll::TypedStorage<8, 16, ::Json::Value>                                                          mGlobalVariables;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex>                                                     mMutex;
+    ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>                   mResourceLoadManager;
+    ::std::unordered_map<::std::string, ::UIDefRepository::UIDefNamespace> mDefNamespaces;
+    ::Json::Value                                                          mGlobalVariables;
+    LL_PLATVAL_SC(::std::shared_timed_mutex, ::std::shared_mutex) mMutex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UIDefRepository();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual void loadDefsList(
         ::ResourceLocation const&                                                                      defsListFile,
         ::ResourcePackLoader const&                                                                    packLoader,
@@ -87,11 +128,27 @@ public:
         ::ResourcePackLoader const&                                                                    packLoader,
         ::brstd::move_only_function<void(::std::unordered_map<::PackInstanceId, ::PackReport>&) const> onReportsReady
     ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void loadDefsList(
+        ::ResourceLocation const&                                                                      defsListFile,
+        ::ResourcePackLoader const&                                                                    packLoader,
+        ::brstd::move_only_function<void(::std::unordered_map<::PackInstanceId, ::PackReport>&) const> onReportsReady
+    ) /*override*/;
+
+    virtual void validateDefEntries(
+        ::ResourceLocation const&                                                                      defsListFile,
+        ::ResourcePackLoader const&                                                                    packLoader,
+        ::brstd::move_only_function<void(::std::unordered_map<::PackInstanceId, ::PackReport>&) const> onReportsReady
+    ) const /*override*/;
+#endif
 
     virtual ::Json::Value const& findDef(::std::string const& defNamespace, ::std::string const& defName) const
         /*override*/;
 
-    virtual ::Bedrock::Threading::SharedLock<::std::shared_mutex> acquireSharedLock() const /*override*/;
+    virtual ::Bedrock::Threading::SharedLock<LL_PLATVAL_SC(::std::shared_timed_mutex, ::std::shared_mutex)>
+    acquireSharedLock() const /*override*/;
 
     virtual void syncUILoad() /*override*/;
 
@@ -113,6 +170,8 @@ public:
     virtual ::Json::Value const& getGlobalVariables() const /*override*/;
 
     virtual void translateLegacyItemIdsInRepository(::ItemRegistryRef const itemRegistry) /*override*/;
+
+    virtual ~UIDefRepository() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -120,7 +179,9 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit UIDefRepository(::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> resourceLoadManager);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _applyGlobalColorFormat();
+#endif
 
     MCNAPI void _collectAllDefEntries(
         ::ResourceLoadType                                                      loadType,
@@ -138,14 +199,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIDefRepository();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> resourceLoadManager);
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> resourceLoadManager);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void $loadDefsList(
         ::ResourceLocation const&                                                                      defsListFile,
         ::ResourcePackLoader const&                                                                    packLoader,
@@ -157,10 +233,29 @@ public:
         ::ResourcePackLoader const&                                                                    packLoader,
         ::brstd::move_only_function<void(::std::unordered_map<::PackInstanceId, ::PackReport>&) const> onReportsReady
     ) const;
+#endif
 
-    MCAPI ::Json::Value const& $findDef(::std::string const& defNamespace, ::std::string const& defName) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void $loadDefsList(
+        ::ResourceLocation const&                                                                      defsListFile,
+        ::ResourcePackLoader const&                                                                    packLoader,
+        ::brstd::move_only_function<void(::std::unordered_map<::PackInstanceId, ::PackReport>&) const> onReportsReady
+    );
 
-    MCNAPI ::Bedrock::Threading::SharedLock<::std::shared_mutex> $acquireSharedLock() const;
+    MCNAPI void $validateDefEntries(
+        ::ResourceLocation const&                                                                      defsListFile,
+        ::ResourcePackLoader const&                                                                    packLoader,
+        ::brstd::move_only_function<void(::std::unordered_map<::PackInstanceId, ::PackReport>&) const> onReportsReady
+    ) const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::Json::Value const& $findDef(
+        ::std::string const& defNamespace,
+        ::std::string const& defName
+    ) const;
+
+    MCNAPI ::Bedrock::Threading::SharedLock<LL_PLATVAL_SC(::std::shared_timed_mutex, ::std::shared_mutex)>
+    $acquireSharedLock() const;
 
     MCNAPI void $syncUILoad();
 
@@ -181,5 +276,13 @@ public:
     MCNAPI ::Json::Value const& $getGlobalVariables() const;
 
     MCNAPI void $translateLegacyItemIdsInRepository(::ItemRegistryRef const itemRegistry);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

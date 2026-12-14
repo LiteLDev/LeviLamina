@@ -15,8 +15,18 @@ struct AnyWorkItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IAsyncWorkItem>> mAsync;
-    ::ll::TypedStorage<4, 12, ::AssetLoadWorkKey>                 mKey;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ISyncWorkItem>>  mSync;
+    ::std::unique_ptr<::IAsyncWorkItem> mAsync;
+    ::AssetLoadWorkKey                  mKey;
+    ::std::unique_ptr<::ISyncWorkItem>  mSync;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AnyWorkItem() = default;
+
+    AnyWorkItem(::AssetLoadWorkKey const&, ::std::unique_ptr<::IAsyncWorkItem>);
+
+    AnyWorkItem(::AssetLoadWorkKey const&, ::std::unique_ptr<::ISyncWorkItem>);
     // NOLINTEND
 };

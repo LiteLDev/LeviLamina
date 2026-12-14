@@ -15,13 +15,29 @@ class DisplayObjective {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Objective const*>   mObjective;
-    ::ll::TypedStorage<1, 1, ::ObjectiveSortOrder> mSortOrder;
+    ::Objective const*   mObjective;
+    ::ObjectiveSortOrder mSortOrder;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::std::string const getBelowNameStringForId(::ScoreboardId const& scoreboardId) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Objective const& getObjective() const;
+
+    MCNAPI ::ObjectiveSortOrder getSortOrder() const;
+
+    MCNAPI bool isValid() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DisplayObjective() = default;
+
+    DisplayObjective(::Objective const&, ::ObjectiveSortOrder);
     // NOLINTEND
 };

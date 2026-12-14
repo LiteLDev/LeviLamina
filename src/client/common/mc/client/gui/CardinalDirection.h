@@ -4,7 +4,7 @@
 
 namespace ui {
 
-enum class CardinalDirection : schar {
+enum class CardinalDirection : char {
     None  = 0,
     Up    = 1,
     Down  = 2,

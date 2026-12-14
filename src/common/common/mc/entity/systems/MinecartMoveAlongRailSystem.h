@@ -2,12 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-#include "mc/deps/ecs/strict/Include.h"
-
 // auto generated forward declare list
 // clang-format off
 class IConstBlockSource;
@@ -22,7 +16,14 @@ struct PlayerComponent;
 struct RailMovementComponent;
 struct SnapOnRailComponent;
 struct StateVectorComponent;
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
 struct VehicleComponent;
+template <typename T0, typename... T1> class ViewT;
+template <typename T0> class Optional;
+template <typename... T0> class EntityModifier;
+template <typename... T0> struct Include;
 // clang-format on
 
 class MinecartMoveAlongRailSystem {
@@ -41,6 +42,7 @@ public:
         ::ActorRotationComponent const,
         ::LocalMoveVelocityComponent const>;
 
+#if !defined(LL_PLAT_A)
     using PostMoveView = ::ViewT<
         ::StrictEntityContext,
         ::Include<::RailMovementComponent>,
@@ -54,11 +56,13 @@ public:
         ::StateVectorComponent const,
         ::FallDistanceComponent,
         ::SnapOnRailComponent>;
+#endif
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void _calculateRailMovementSystem(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void _calculateRailMovementSystem(
         ::StrictEntityContext const&         context,
         ::RailMovementComponent const&       railMovementComponent,
         ::SnapOnRailComponent&               snapOnRailComponent,
@@ -89,5 +93,15 @@ public:
         ::EntityModifier<::ActorSetPositionRequestComponent> const& mod,
         ::IConstBlockSource const&                                  constBlockSource
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createCleanupSystem();
+
+    MCNAPI static ::TickingSystemWithInfo createPostRailMovementPositionSystem();
+
+    MCNAPI static ::TickingSystemWithInfo createPreRailMovementPositionSystem();
+
+    MCNAPI static ::TickingSystemWithInfo createRailMovementSystem();
+#endif
     // NOLINTEND
 };

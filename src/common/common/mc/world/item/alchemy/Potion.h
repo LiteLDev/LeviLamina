@@ -19,17 +19,13 @@ class Potion {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                 mId;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mNameId;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mPrefix;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobEffectInstance>> mEffects;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>       mDescriptionIds;
-    ::ll::TypedStorage<4, 4, ::PotionVariant>                     mVar;
+    int                                mId;
+    ::std::string                      mNameId;
+    ::std::string                      mPrefix;
+    ::std::vector<::MobEffectInstance> mEffects;
+    ::std::vector<::std::string>       mDescriptionIds;
+    ::PotionVariant                    mVar;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Potion();
 
 public:
     // member functions
@@ -60,13 +56,47 @@ public:
 
     MCNAPI ::std::string getDescriptionId() const;
 
-    MCAPI ::std::string getDescriptionId(::PotionType potionType) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getDescriptionId(::PotionType potionType) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::MobEffectInstance const& getMobEffect() const;
+
+    MCNAPI int getMobEffectId() const;
+
+    MCNAPI ::std::vector<::MobEffectInstance> const& getMobEffects() const;
+#endif
 
     MCNAPI ::std::string getNameId() const;
 
     MCNAPI ::std::string getPotencyDescription(::PotionType potionType, float timeMod) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getPotionId() const;
+
+    MCNAPI ::PotionVariant getPotionVariant() const;
+#endif
+
     MCNAPI ::std::string getPrefix() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI Potion(::Potion const&);
+
+    MCNAPI ~Potion();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit Potion(::std::string_view const);
+
+    ::Potion& operator=(::Potion const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Potion();
     // NOLINTEND
 
 public:
@@ -82,23 +112,54 @@ public:
         ::Player const&                      player
     );
 
-    MCAPI static ::std::string
-    effectDurationToString(::PotionType potionType, float timeMod, ::MobEffectInstance const& effect);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::string effectDurationToString(
+        ::PotionType               potionType,
+        float                      timeMod,
+        ::MobEffectInstance const& effect
+    );
 
     MCNAPI static ::std::string effectPotencyToString(::MobEffectInstance const& effect);
 
     MCNAPI static ::std::string getBasePotion(::PotionType type);
 
+#if defined(LL_PLAT_S)
+    MCNAPI static ::std::string getPotencyDescription(
+        ::PotionType               potionType,
+        float                      timeMod,
+        ::std::string_view         descID,
+        ::MobEffectInstance const& effect
+    );
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::string getPotencyDescription(
         ::PotionType               potionType,
         float                      timeMod,
         ::std::string_view const   descID,
         ::MobEffectInstance const& effect
     );
+#endif
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::shared_ptr<::Potion const> getPotion(::std::string_view potionNameId);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::shared_ptr<::Potion const> getPotion(::std::string_view const potionNameId);
+
+    MCNAPI static ::std::shared_ptr<::Potion const> getPotion(int potionId);
+
+    MCNAPI static int getPotionCount();
+
+    MCNAPI static ::std::vector<::std::shared_ptr<::Potion const>> getPotions();
+#endif
 
     MCNAPI static void initPotions(::BaseGameVersion const& baseGameVersion, ::Experiments const& experiments);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void shutdownPotions();
+#endif
     // NOLINTEND
 
 public:
@@ -124,7 +185,7 @@ public:
 
     MCNAPI static int& mLastId();
 
-    MCAPI static ::std::array<::std::shared_ptr<::Potion const>, 64>& mPotionsById();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::array<::std::shared_ptr<::Potion const>, 64>& mPotionsById();
 
     MCNAPI static ::std::unordered_map<::std::string, int>& mPotionsByName();
     // NOLINTEND
@@ -132,20 +193,32 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view const nameId, ::std::string_view const prefix);
+    MCNAPI void* $constructor(::std::string_view const nameId, ::std::string_view const prefix);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string_view const   nameId,
         ::std::string_view const   descriptionID,
         ::MobEffectInstance const& mobEffect,
         ::PotionVariant            var
     );
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string_view const           nameId,
         ::std::vector<::std::string>       descriptionIDs,
         ::std::vector<::MobEffectInstance> mobEffects,
         ::PotionVariant                    var
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Potion const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

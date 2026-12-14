@@ -4,9 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/DataChannelTransportInterface.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/DtlsTransportState.h"
+#endif
 #include "mc/external/webrtc/SctpTransportInterface.h"
 #include "mc/external/webrtc/SctpTransportState.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -14,6 +16,9 @@ namespace webrtc { class CopyOnWriteBuffer; }
 namespace webrtc { class DataChannelSink; }
 namespace webrtc { class DtlsTransport; }
 namespace webrtc { class DtlsTransportInterface; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class DtlsTransportInternal; }
+#endif
 namespace webrtc { class PriorityValue; }
 namespace webrtc { class RTCError; }
 namespace webrtc { class SctpTransportInformation; }
@@ -21,6 +26,7 @@ namespace webrtc { class SctpTransportInternal; }
 namespace webrtc { class SctpTransportObserverInterface; }
 namespace webrtc { struct SctpOptions; }
 namespace webrtc { struct SendDataParams; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -29,18 +35,12 @@ class SctpTransport : public ::webrtc::SctpTransportInterface, public ::webrtc::
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk9854a3;
-    ::ll::UntypedStorage<8, 40> mUnk1fa385;
-    ::ll::UntypedStorage<8, 8>  mUnk5d91c0;
-    ::ll::UntypedStorage<8, 8>  mUnk494399;
-    ::ll::UntypedStorage<8, 8>  mUnk4ed708;
+    ::ll::UntypedStorage<8, 8>  mUnk1a0479;
+    ::ll::UntypedStorage<8, 40> mUnka77a30;
+    ::ll::UntypedStorage<8, 8>  mUnk891dc6;
+    ::ll::UntypedStorage<8, 8>  mUnke1d6d1;
+    ::ll::UntypedStorage<8, 8>  mUnk210d13;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SctpTransport& operator=(SctpTransport const&);
-    SctpTransport(SctpTransport const&);
-    SctpTransport();
 
 public:
     // virtual functions
@@ -79,12 +79,18 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void Clear();
-
     MCNAPI SctpTransport(
         ::std::unique_ptr<::webrtc::SctpTransportInternal> internal,
         ::webrtc::scoped_refptr<::webrtc::DtlsTransport>   dtls_transport
     );
+
+    MCNAPI void Clear();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void OnAssociationChangeCommunicationUp();
+
+    MCNAPI void OnDtlsStateChange(::webrtc::DtlsTransportInternal* transport, ::webrtc::DtlsTransportState state);
+#endif
 
     MCNAPI void Start(::webrtc::SctpOptions const& options);
 
@@ -92,9 +98,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SctpTransport& operator=(SctpTransport const&);
+    SctpTransport();
+    SctpTransport(SctpTransport const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::webrtc::SctpTransportInternal> internal,
         ::webrtc::scoped_refptr<::webrtc::DtlsTransport>   dtls_transport
     );
@@ -103,7 +117,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -133,16 +147,20 @@ public:
     MCNAPI uint64 $buffered_amount_low_threshold(int channel_id) const;
 
     MCNAPI void $SetBufferedAmountLowThreshold(int channel_id, uint64 bytes);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForSctpTransportInterface();
-
     MCNAPI static void** $vftableForDataChannelTransportInterface();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForSctpTransportInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -18,19 +18,24 @@ public:
     enum class StartUsing : uchar {
         IfFirst = 0,
         Always  = 1,
-        Size    = 2,
+        _SIZE   = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_30::UseModifiersItemComponent::StartUsing> mStartUsing;
+    ::SharedTypes::v1_26_30::UseModifiersItemComponent::StartUsing mStartUsing;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::SharedTypes::v1_26_30::UseModifiersItemComponent
+    upgrade(::SharedTypes::v1_20_50::UseModifiersItemComponent const& oldComponent);
+#endif
     // NOLINTEND
 };
 

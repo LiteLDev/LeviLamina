@@ -9,7 +9,13 @@ struct IronGolemVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mOfferFlowerTick;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mAttackAnimationTick;
+    ::MolangVariableIndex mOfferFlowerTick;
+    ::MolangVariableIndex mAttackAnimationTick;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IronGolemVariableIndexComponent() = default;
     // NOLINTEND
 };

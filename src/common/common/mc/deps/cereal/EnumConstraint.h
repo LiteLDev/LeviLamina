@@ -17,7 +17,7 @@ class EnumConstraint : public ::cereal::ConstraintHandle<::cereal::EnumConstrain
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<int64>> mValues;
+    ::std::vector<int64> mValues;
     // NOLINTEND
 
 public:
@@ -25,21 +25,19 @@ public:
     // NOLINTBEGIN
     virtual ::cereal::internal::ConstraintDescription doDescription(::cereal::ContextArea) const /*override*/;
 
-    virtual ~EnumConstraint() /*override*/;
+    virtual ~EnumConstraint() /*override*/ = default;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::cereal::internal::ConstraintDescription $doDescription(::cereal::ContextArea) const;
-
-
     // NOLINTEND
 
 public:

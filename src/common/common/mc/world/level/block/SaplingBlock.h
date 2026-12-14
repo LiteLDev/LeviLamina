@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FoliageBlock.h"
 
 // auto generated forward declare list
@@ -19,14 +20,10 @@ class SaplingBlock : public ::FoliageBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mSingleSaplingTree;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mSingleSaplingTreeWithBeehive;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mQuadrupleSaplingTree;
+    ::std::optional<::std::string> mSingleSaplingTree;
+    ::std::optional<::std::string> mSingleSaplingTreeWithBeehive;
+    ::std::optional<::std::string> mQuadrupleSaplingTree;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SaplingBlock();
 
 public:
     // virtual functions
@@ -39,6 +36,8 @@ public:
 
     virtual bool canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const
         /*override*/;
+
+    virtual ~SaplingBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -52,22 +51,38 @@ public:
         ::std::optional<::std::string> quadrupleSaplingTree
     );
 
-    MCAPI ::std::optional<::BlockPos>
-    _getQuadrupleSaplingOffset(::BlockSource const& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::BlockPos> _getQuadrupleSaplingOffset(
+        ::BlockSource const& region,
+        ::BlockPos const&    pos
+    ) const;
 
     MCNAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SaplingBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&           nameId,
         int                            id,
         ::std::optional<::std::string> singleSaplingTree,
         ::std::optional<::std::string> singleSaplingTreeWithBeehive,
         ::std::optional<::std::string> quadrupleSaplingTree
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -79,7 +94,13 @@ public:
     $onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fertilizerType) const;
 
     MCNAPI bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

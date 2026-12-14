@@ -2,7 +2,7 @@ add_rules("mode.debug", "mode.release")
 
 add_repositories("liteldev-repo https://github.com/LiteLDev/xmake-repo.git")
 
-if not has_config("vs_runtime") then
+if not has_config("vs_runtime") and is_config("plat", "windows") then
     set_runtimes("MD")
 end
 
@@ -48,14 +48,26 @@ target("header")
         add_headerfiles(root .. "/(**.h)")
         add_includedirs(root)
     end
-    add_cxflags("/utf-8", "/permissive-", "/EHa", "/W0")
-    add_defines("UNICODE", "WIN32_LEAN_AND_MEAN", "_AMD64_", "NOMINMAX", "_CRT_SECURE_NO_WARNINGS")
-    if is_config("target_type", "server") then
-        add_defines("LL_PLAT_S")
-    else
-        add_defines("LL_PLAT_C")
+    if is_config("plat", "windows") then
+        add_cxflags("/utf-8", "/permissive-", "/EHa", "/W0")
+        add_defines("UNICODE", "WIN32_LEAN_AND_MEAN", "_AMD64_", "NOMINMAX", "_CRT_SECURE_NO_WARNINGS")
     end
-    add_shflags("/DELAYLOAD:bedrock_server.dll")
+    if is_config("target_type", "server") then
+        if is_config("plat", "android") then
+            add_defines("LL_PLAT_S")
+        else
+            raise("Android platform has no server")
+        end
+    else
+        if is_config("plat", "android") then
+            add_defines("LL_PLAT_A")
+        else
+            add_defines("LL_PLAT_C")
+        end
+    end
+    if is_config("plat", "windows") then
+        add_shflags("/DELAYLOAD:bedrock_server.dll")
+    end
     add_packages("gsl", "fmt", "entt", "leveldb", "type_safe", "rapidjson", "glm", "expected-lite", "concurrentqueue", "stb")
     on_load(function (target)
         local headers = ""

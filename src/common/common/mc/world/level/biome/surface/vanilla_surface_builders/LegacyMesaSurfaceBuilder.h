@@ -5,11 +5,16 @@
 // auto generated inclusion list
 #include "mc/world/level/biome/surface/ISurfaceBuilder.h"
 #include "mc/world/level/block/BlockColor.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/levelgen/synth/PerlinSimplexNoise.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class LevelSeed64;
+#if defined(LL_PLAT_A)
 class PerlinSimplexNoise;
+#endif
 class SurfaceBuilderData;
 // clang-format on
 
@@ -19,10 +24,10 @@ class LegacyMesaSurfaceBuilder : public ::ISurfaceBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 64, ::std::array<::BlockColor, 64>>         mColorBands;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinSimplexNoise>> mPillarNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinSimplexNoise>> mPillarRoofNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinSimplexNoise>> mBandsNoise;
+    ::std::array<::BlockColor, 64>          mColorBands;
+    ::std::unique_ptr<::PerlinSimplexNoise> mPillarNoise;
+    ::std::unique_ptr<::PerlinSimplexNoise> mPillarRoofNoise;
+    ::std::unique_ptr<::PerlinSimplexNoise> mBandsNoise;
     // NOLINTEND
 
 public:
@@ -41,12 +46,22 @@ public:
     ) const /*override*/;
 
     virtual bool getUsesDepthValue() const /*override*/;
+
+    virtual ~LegacyMesaSurfaceBuilder() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::BlockColor getBand(int worldX, int y, int worldZ, ::PerlinSimplexNoise const& noiseBuf) const;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -65,8 +80,14 @@ public:
     ) const;
 
     MCNAPI bool $getUsesDepthValue() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

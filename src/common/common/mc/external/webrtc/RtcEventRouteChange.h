@@ -12,14 +12,8 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnk791dd0;
-    ::ll::UntypedStorage<4, 4> mUnk246866;
+    ::ll::UntypedStorage<4, 4> mUnk4ebc4c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtcEventRouteChange& operator=(RtcEventRouteChange const&);
-    RtcEventRouteChange(RtcEventRouteChange const&);
-    RtcEventRouteChange();
 
 public:
     // virtual functions
@@ -35,18 +29,35 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RtcEventRouteChange(bool connected, uint overhead);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::webrtc::RtcEventRouteChange> Copy() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtcEventRouteChange(::webrtc::RtcEventRouteChange const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtcEventRouteChange& operator=(RtcEventRouteChange const&);
+    RtcEventRouteChange();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(bool connected, uint overhead);
+    MCNAPI void* $constructor(bool connected, uint overhead);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -55,8 +66,6 @@ public:
     MCNAPI ::webrtc::RtcEvent::Type $GetType() const;
 
     MCNAPI bool $IsConfigEvent() const;
-
-
     // NOLINTEND
 
 public:

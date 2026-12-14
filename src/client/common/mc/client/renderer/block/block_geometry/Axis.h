@@ -5,10 +5,10 @@
 namespace BlockGeometry {
 
 enum class Axis : int {
-    None = 0,
-    X    = 1,
-    Y    = 2,
-    Z    = 3,
+    NONE = 0,
+    x    = 1,
+    y    = 2,
+    z    = 3,
 };
 
 }

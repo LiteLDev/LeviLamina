@@ -8,16 +8,19 @@ struct ManifestData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk5622a4;
-    ::ll::UntypedStorage<8, 16> mUnkcd717f;
-    ::ll::UntypedStorage<8, 32> mUnkddaa74;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk910dbc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnkef0507;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd7fc2c;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ManifestData& operator=(ManifestData const&);
-    ManifestData(ManifestData const&);
     ManifestData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Bedrock::StorageMigration

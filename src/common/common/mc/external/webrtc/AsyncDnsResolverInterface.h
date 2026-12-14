@@ -2,11 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
-
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class AsyncDnsResolverResult; }
 namespace webrtc { class SocketAddress; }
 // clang-format on

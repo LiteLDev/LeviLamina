@@ -27,12 +27,19 @@ public:
 
     virtual int NumPreferredChannels() const;
 
+#if !defined(LL_PLAT_A)
+    virtual ~AudioTrackSinkInterface();
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ~AudioTrackSinkInterface() = default;
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void $OnData(
         void const* audio_data,
         int         bits_per_sample,
@@ -51,14 +58,15 @@ public:
     );
 
     MCNAPI int $NumPreferredChannels() const;
-
-
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

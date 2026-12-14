@@ -9,6 +9,6 @@ struct LoadingScreenStateChangeComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::LoadingScreenStateChangeType> mLoadingScreenStateChangeType;
+    ::LoadingScreenStateChangeType mLoadingScreenStateChangeType;
     // NOLINTEND
 };

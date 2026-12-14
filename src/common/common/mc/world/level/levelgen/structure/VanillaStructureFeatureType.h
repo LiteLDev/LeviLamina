@@ -8,6 +8,7 @@ class HashedString;
 // clang-format on
 
 namespace VanillaStructureFeatureType {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::HashedString const& AbandonedCampBambooJungle();
@@ -36,13 +37,13 @@ MCNAPI ::HashedString const& EndCity();
 
 MCNAPI ::HashedString const& Fortress();
 
-MCAPI ::HashedString const& Mineshaft();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Mineshaft();
 
 MCNAPI ::HashedString const& Monument();
 
 MCNAPI ::HashedString const& PillagerOutpost();
 
-MCAPI ::HashedString const& RuinedPortal();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& RuinedPortal();
 
 MCNAPI ::HashedString const& Ruins();
 
@@ -56,7 +57,7 @@ MCNAPI ::HashedString const& TrailRuins();
 
 MCNAPI ::HashedString const& TrialChambers();
 
-MCAPI ::HashedString const& Village();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Village();
 
 MCNAPI ::HashedString const& WoodlandMansion();
 // NOLINTEND

@@ -8,16 +8,19 @@ struct PoiInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 12> mUnkccca34;
-    ::ll::UntypedStorage<8, 8>  mUnkd79750;
-    ::ll::UntypedStorage<1, 1>  mUnkbc4185;
+    ::ll::UntypedStorage<4, 12> mUnkfaa014;
+    ::ll::UntypedStorage<8, 8>  mUnk85de09;
+    ::ll::UntypedStorage<1, 1>  mUnka1ea5e;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PoiInstance& operator=(PoiInstance const&);
-    PoiInstance(PoiInstance const&);
     PoiInstance();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Poi

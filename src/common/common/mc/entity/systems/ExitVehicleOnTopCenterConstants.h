@@ -8,6 +8,7 @@ class Vec3;
 // clang-format on
 
 namespace ExitVehicleOnTopCenterConstants {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::Vec3 const& EXIT_OFFSET();

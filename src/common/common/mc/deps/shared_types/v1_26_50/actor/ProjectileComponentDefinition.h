@@ -34,41 +34,41 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>        mProjectileOffset;
-    ::ll::TypedStorage<4, 4, float>          mProjectilePower;
-    ::ll::TypedStorage<1, 1, bool>           mLightningOnHit;
-    ::ll::TypedStorage<4, 4, float>          mGravity;
-    ::ll::TypedStorage<4, 4, float>          mUpwardsAngleOffset;
-    ::ll::TypedStorage<4, 4, ::ParticleType> mHitParticle;
-    ::ll::TypedStorage<4, 4, float>          mUncertaintyBase;
-    ::ll::TypedStorage<4, 4, float>          mUncertaintyMultiplier;
-    ::ll::TypedStorage<4, 4, float>          mOnFireTime;
-    ::ll::TypedStorage<4, 4, int>            mPotionEffect;
-    ::ll::TypedStorage<4, 4, float>          mSplashRange;
-    ::ll::TypedStorage<1, 1, bool>           mCatchFire;
-    ::ll::TypedStorage<1, 1, bool>           mSpreadFire;
-    ::ll::TypedStorage<4, 4, float>          mInertiaMod;
-    ::ll::TypedStorage<4, 4, float>          mLiquidInertia;
-    ::ll::TypedStorage<8, 32, ::std::string> mHitEntitySound;
-    ::ll::TypedStorage<8, 32, ::std::string> mHitGroundSound;
-    ::ll::TypedStorage<8, 32, ::std::string> mShootSound;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_50::ProjectileComponentDefinition::ProjectileAnchor> mAnchor;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_26_50::OnHitCommandsStorage>                           mOnHitCommands;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>                       mOnHitEvent;
-    ::ll::TypedStorage<1, 1, bool>                                                                     mIsDangerous;
-    ::ll::TypedStorage<1, 1, bool>                                                                     mReflectOnHurt;
-    ::ll::TypedStorage<1, 1, bool>                                                                     mDestroyOnHurt;
-    ::ll::TypedStorage<1, 1, bool>                                                                     mStopOnHurt;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mCritParticleOnHurt;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mShootTarget;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mIsHoming;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_50::ProjectileComponentDefinition::ShouldBounce> mShouldBounce;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mHitWater;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mMultipleHits;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Reference<1>>>                          mIgnoredEntities;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mHitNearestPassenger;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mIsolatedPhysics;
-    ::ll::TypedStorage<4, 4, float> mReflectImmunityInSeconds;
+    ::Vec3                                                                   mProjectileOffset;
+    float                                                                    mProjectilePower;
+    bool                                                                     mLightningOnHit;
+    float                                                                    mGravity;
+    float                                                                    mUpwardsAngleOffset;
+    ::ParticleType                                                           mHitParticle;
+    float                                                                    mUncertaintyBase;
+    float                                                                    mUncertaintyMultiplier;
+    float                                                                    mOnFireTime;
+    int                                                                      mPotionEffect;
+    float                                                                    mSplashRange;
+    bool                                                                     mCatchFire;
+    bool                                                                     mSpreadFire;
+    float                                                                    mInertiaMod;
+    float                                                                    mLiquidInertia;
+    ::std::string                                                            mHitEntitySound;
+    ::std::string                                                            mHitGroundSound;
+    ::std::string                                                            mShootSound;
+    ::SharedTypes::v1_26_50::ProjectileComponentDefinition::ProjectileAnchor mAnchor;
+    ::SharedTypes::v1_26_50::OnHitCommandsStorage                            mOnHitCommands;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger                         mOnHitEvent;
+    bool                                                                     mIsDangerous;
+    bool                                                                     mReflectOnHurt;
+    bool                                                                     mDestroyOnHurt;
+    bool                                                                     mStopOnHurt;
+    bool                                                                     mCritParticleOnHurt;
+    bool                                                                     mShootTarget;
+    bool                                                                     mIsHoming;
+    ::SharedTypes::v1_26_50::ProjectileComponentDefinition::ShouldBounce     mShouldBounce;
+    bool                                                                     mHitWater;
+    bool                                                                     mMultipleHits;
+    ::std::vector<::SharedTypes::Reference<(::SharedTypes::AssetType)1>>     mIgnoredEntities;
+    bool                                                                     mHitNearestPassenger;
+    bool                                                                     mIsolatedPhysics;
+    float                                                                    mReflectImmunityInSeconds;
     // NOLINTEND
 
 public:
@@ -76,19 +76,19 @@ public:
     // NOLINTBEGIN
     MCNAPI ProjectileComponentDefinition();
 
-    MCNAPI ProjectileComponentDefinition(::SharedTypes::v1_26_50::ProjectileComponentDefinition&&);
-
     MCNAPI ProjectileComponentDefinition(::SharedTypes::v1_26_50::ProjectileComponentDefinition const&);
 
-    MCNAPI ::SharedTypes::v1_26_50::ProjectileComponentDefinition&
-    operator=(::SharedTypes::v1_26_50::ProjectileComponentDefinition&&);
+    MCNAPI ProjectileComponentDefinition(::SharedTypes::v1_26_50::ProjectileComponentDefinition&&);
+
+    MCNAPI ~ProjectileComponentDefinition();
 
     MCNAPI ::SharedTypes::v1_26_50::ProjectileComponentDefinition&
     operator=(::SharedTypes::v1_26_50::ProjectileComponentDefinition const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_50::ProjectileComponentDefinition const&) const;
+    MCNAPI ::SharedTypes::v1_26_50::ProjectileComponentDefinition&
+    operator=(::SharedTypes::v1_26_50::ProjectileComponentDefinition&&);
 
-    MCNAPI ~ProjectileComponentDefinition();
+    MCNAPI bool operator==(::SharedTypes::v1_26_50::ProjectileComponentDefinition const&) const;
     // NOLINTEND
 
 public:
@@ -102,23 +102,25 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::Vec3 const& DEFAULT_OFFSET();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_50::ProjectileComponentDefinition&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_50::ProjectileComponentDefinition const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_50::ProjectileComponentDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_50::ProjectileComponentDefinition&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -3,7 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/Result.h"
+#include "mc/deps/audio/online_streaming/ConsumedAudioDataMode.h"
+
+// auto generated forward declare list
+// clang-format off
+#if !defined(LL_PLAT_S)
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+#endif
+// clang-format on
 
 namespace Audio {
 
@@ -20,41 +27,61 @@ public:
         // member variables
         // NOLINTBEGIN
         ::ll::UntypedStorage<8, 8>  mUnk897038;
-        ::ll::UntypedStorage<8, 24> mUnkf86328;
+        ::ll::UntypedStorage<8, 24> mUnkdc7a53;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         AudioChunk& operator=(AudioChunk const&);
-        AudioChunk(AudioChunk const&);
         AudioChunk();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnk83e231;
-    ::ll::UntypedStorage<8, 24> mUnkb707cf;
-    ::ll::UntypedStorage<8, 8>  mUnke3ce51;
-    ::ll::UntypedStorage<4, 4>  mUnk693d7a;
-    ::ll::UntypedStorage<8, 8>  mUnkff684d;
-    ::ll::UntypedStorage<8, 8>  mUnk885368;
-    ::ll::UntypedStorage<8, 8>  mUnkd58fce;
-    ::ll::UntypedStorage<8, 8>  mUnk746d9b;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnkd3b39b;
+    ::ll::UntypedStorage<8, 24>                                      mUnkaa30a3;
+    ::ll::UntypedStorage<8, 8>                                       mUnke3ce51;
+    ::ll::UntypedStorage<4, 4>                                       mUnk462d40;
+    ::ll::UntypedStorage<8, 8>                                       mUnkff684d;
+    ::ll::UntypedStorage<8, 8>                                       mUnk885368;
+    ::ll::UntypedStorage<8, 8>                                       mUnkd58fce;
+    ::ll::UntypedStorage<8, 8>                                       mUnk36630c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OnlineStreamedAudioBuffer& operator=(OnlineStreamedAudioBuffer const&);
-    OnlineStreamedAudioBuffer(OnlineStreamedAudioBuffer const&);
-    OnlineStreamedAudioBuffer();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 getContentLength() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::Bedrock::Result<::gsl::span<uchar>> tryRead(uint64 offset, ::gsl::span<uchar> outputBuffer) const;
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Result<::gsl::span<uchar>> tryRead(uint64 offset, ::gsl::span<uchar> outputBuffer) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OnlineStreamedAudioBuffer(uint64, ::Audio::ConsumedAudioDataMode);
+
+    ~OnlineStreamedAudioBuffer() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OnlineStreamedAudioBuffer& operator=(OnlineStreamedAudioBuffer const&);
+    OnlineStreamedAudioBuffer();
     // NOLINTEND
 };
 

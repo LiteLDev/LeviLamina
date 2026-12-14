@@ -8,6 +8,7 @@ namespace Scripting { struct Version; }
 // clang-format on
 
 namespace ScriptModuleServerGraphics::Releases {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::Scripting::Version const& V1_0_0();

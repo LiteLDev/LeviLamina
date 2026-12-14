@@ -12,7 +12,7 @@ class StaticMemoryBlockWriter : public ::bx::MemoryWriter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::bx::StaticMemoryBlock> m_smb;
+    ::bx::StaticMemoryBlock m_smb;
     // NOLINTEND
 
 public:
@@ -22,17 +22,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StaticMemoryBlockWriter(void*, uint);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StaticMemoryBlockWriter();
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForWriterI();
-
     MCNAPI static void** $vftableForSeekerI();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForWriterI();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

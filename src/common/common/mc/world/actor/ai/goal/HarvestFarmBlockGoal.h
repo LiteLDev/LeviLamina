@@ -3,11 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/BaseMoveToBlockGoal.h"
+#include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
+#include "mc/world/level/BlockPos.h"
 
 // auto generated forward declare list
 // clang-format off
-class BlockPos;
 class BlockSource;
 class Mob;
 struct GoalId;
@@ -17,24 +20,20 @@ class HarvestFarmBlockGoal : public ::BaseMoveToBlockGoal {
 public:
     // HarvestFarmBlockGoal inner types define
     enum class Task : int {
-        None = -1,
-        Reap = 0,
-        Sow  = 1,
+        NONE = -1,
+        REAP = 0,
+        SOW  = 1,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                          mMaximumTicksUntilSearch;
-    ::ll::TypedStorage<4, 4, int>                          mSearchCooldownMaximumTicks;
-    ::ll::TypedStorage<4, 4, int>                          mTaskCooldownTicks;
-    ::ll::TypedStorage<4, 4, int>                          mInventorySeedsIndex;
-    ::ll::TypedStorage<4, 4, ::HarvestFarmBlockGoal::Task> mCurrentTask;
+    int                          mMaximumTicksUntilSearch;
+    int                          mSearchCooldownMaximumTicks;
+    int                          mTaskCooldownTicks;
+    int                          mInventorySeedsIndex;
+    ::HarvestFarmBlockGoal::Task mCurrentTask;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HarvestFarmBlockGoal();
 
 public:
     // virtual functions
@@ -52,6 +51,8 @@ public:
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
 
     virtual bool isValidTarget(::BlockSource& region, ::BlockPos const& pos) /*override*/;
+
+    virtual ~HarvestFarmBlockGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -65,9 +66,21 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit HarvestFarmBlockGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HarvestFarmBlockGoal();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
@@ -81,13 +94,11 @@ public:
 
     MCNAPI void $stop();
 
-    MCAPI void $tick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
 
     MCNAPI bool $isValidTarget(::BlockSource& region, ::BlockPos const& pos);
-
-
     // NOLINTEND
 
 public:

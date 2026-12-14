@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/world/level/block/SculkBehavior.h"
-
 // auto generated forward declare list
 // clang-format off
 class Block;
@@ -15,15 +12,15 @@ class Random;
 class SculkSpreader;
 // clang-format on
 
-class SculkBlockBehavior : public ::SculkBehavior {
+class SculkBlockBehavior {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual int updateDecayDelay(int const) const /*override*/;
+    virtual int updateDecayDelay(int const) const;
 
-    virtual int updateFacingData(int const, ::Block const&) const /*override*/;
+    virtual int updateFacingData(int const, ::Block const&) const;
 
-    virtual bool canChangeBlockOnSpread() const /*override*/;
+    virtual bool canChangeBlockOnSpread() const;
 
     virtual bool attemptSpreadVeins(
         ::IBlockWorldGenAPI& target,
@@ -31,7 +28,7 @@ public:
         ::Block const&       block,
         int,
         ::SculkSpreader&
-    ) const /*override*/;
+    ) const;
 
     virtual int attemptUseCharge(
         ::IBlockWorldGenAPI& target,
@@ -43,9 +40,9 @@ public:
         ::Random&        random,
         ::SculkSpreader& spreader,
         bool const
-    ) const /*override*/;
+    ) const;
 
-    virtual void onDischarged(::IBlockWorldGenAPI&, ::BlockSource*, ::BlockPos const&) const /*override*/;
+    virtual void onDischarged(::IBlockWorldGenAPI&, ::BlockSource*, ::BlockPos const&) const;
     // NOLINTEND
 
 public:
@@ -65,7 +62,8 @@ public:
         ::SculkSpreader&
     ) const;
 
-    MCAPI int $attemptUseCharge(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    int $attemptUseCharge(
         ::IBlockWorldGenAPI& target,
         ::BlockSource*       region,
         ::BlockPos const&    originPos,
@@ -78,7 +76,13 @@ public:
     ) const;
 
     MCNAPI void $onDischarged(::IBlockWorldGenAPI&, ::BlockSource*, ::BlockPos const&) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -13,22 +13,56 @@ struct ScriptImageOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48>  mUnk56c529;
-    ::ll::UntypedStorage<8, 48>  mUnk6d5201;
-    ::ll::UntypedStorage<8, 224> mUnk2f447f;
-    ::ll::UntypedStorage<8, 120> mUnk57b224;
+    ::ll::UntypedStorage<8, 48>                      mUnkc6fd30;
+    ::ll::UntypedStorage<8, 48>                      mUnk277ac6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(224, 200)> mUnkd13f2a;
+    ::ll::UntypedStorage<8, 120>                     mUnk1c8ed4;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptImageOptions(::ScriptModuleMinecraftServerUI::ScriptImageOptions const&);
+
+    MCNAPI ScriptImageOptions(::ScriptModuleMinecraftServerUI::ScriptImageOptions&&);
+
+    MCNAPI ~ScriptImageOptions();
+
+    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptImageOptions&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptImageOptions&&);
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptImageOptions& operator=(ScriptImageOptions const&);
-    ScriptImageOptions(ScriptImageOptions const&);
     ScriptImageOptions();
+    // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptImageOptions const&);
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptImageOptions&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -10,7 +10,7 @@ struct BlockMapColorComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color> mMapColor;
-    ::ll::TypedStorage<1, 1, ::TintMethod>  mTintMethod;
+    ::mce::Color mMapColor;
+    ::TintMethod mTintMethod;
     // NOLINTEND
 };

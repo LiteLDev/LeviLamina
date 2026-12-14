@@ -3,15 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_S)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/external/render_dragon/rendering/LightingModels.h"
 #include "mc/options/GraphicsMode.h"
 #include "mc/options/IAdvancedGraphicsHardwareOptions.h"
+#endif
 
-class IAdvancedGraphicsOptions : public ::IAdvancedGraphicsHardwareOptions {
+#if defined(LL_PLAT_S)
+class IAdvancedGraphicsOptions
+#else
+class IAdvancedGraphicsOptions : public ::IAdvancedGraphicsHardwareOptions
+#endif
+{
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     virtual void unregisterResourcePackListener() = 0;
 
     virtual bool areRayTracingResourcesAvailable() const = 0;
@@ -48,16 +56,17 @@ public:
 
     virtual bool isPrevAdvancedGraphicsMode() const = 0;
 #endif
-
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI static ::std::string_view const& PBR_TAG();
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& RAY_TRACING_TAG();
 #endif
 
-    MCNAPI static ::std::string_view const& RAY_TRACING_TAG();
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::string_view const& PBR_TAG();
+#endif
     // NOLINTEND
 };

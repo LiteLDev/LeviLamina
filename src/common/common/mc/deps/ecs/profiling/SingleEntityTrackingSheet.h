@@ -17,17 +17,16 @@ namespace ECS::Profiling {
 
 class SingleEntityTrackingSheet : public ::ECS::Profiling::IEntityTrackingSheet {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>    mUnke7dde0;
-    ::ll::UntypedStorage<8, 3216> mUnk3c16cc;
-    // NOLINTEND
+    // SingleEntityTrackingSheet inner types define
+    using TimeCostBySystem =
+        ::Bedrock::small_vector<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>, 400>;
 
 public:
-    // prevent constructor by default
-    SingleEntityTrackingSheet& operator=(SingleEntityTrackingSheet const&);
-    SingleEntityTrackingSheet(SingleEntityTrackingSheet const&);
-    SingleEntityTrackingSheet();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<4, 4>    mUnk85a521;
+    ::ll::UntypedStorage<8, 3216> mUnk6f6e36;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -59,12 +58,32 @@ public:
         ::std::vector<
             ::Bedrock::small_vector<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>, 400>>>
     exportData() const /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~SingleEntityTrackingSheet() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SingleEntityTrackingSheet& operator=(SingleEntityTrackingSheet const&);
+    SingleEntityTrackingSheet();
+    SingleEntityTrackingSheet(SingleEntityTrackingSheet const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $clearAllEntities();
 
     MCNAPI void $zeroAllTimes();
@@ -91,14 +110,14 @@ public:
             ::Bedrock::small_vector<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>, 400>>>
     $exportData() const;
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -20,4 +20,18 @@ public:
     virtual void
     execute(::FunctionManager& functionManager, ::CommandOrigin const& origin, ::FunctionQueueOrder order) = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IFunctionEntry() = default;
+
+    IFunctionEntry(::IFunctionEntry const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IFunctionEntry& operator=(IFunctionEntry const&);
+    // NOLINTEND
 };

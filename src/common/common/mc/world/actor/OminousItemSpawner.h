@@ -20,15 +20,11 @@ class OminousItemSpawner : public ::Actor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>              mTicksBeforeRemoval;
-    ::ll::TypedStorage<4, 4, int>              mHasTicked;
-    ::ll::TypedStorage<8, 152, ::ItemStack>    mItemToSpawn;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mDisplayEntity;
+    int             mTicksBeforeRemoval;
+    int             mHasTicked;
+    ::ItemStack     mItemToSpawn;
+    ::WeakEntityRef mDisplayEntity;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OminousItemSpawner();
 
 public:
     // virtual functions
@@ -40,6 +36,8 @@ public:
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
 
     virtual void baseTick() /*override*/;
+
+    virtual ~OminousItemSpawner() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -51,25 +49,39 @@ public:
         ::EntityContext&                   entityContext
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::ItemStack const& _getItem();
 #endif
 
     MCNAPI void init(::ItemStack const& itemToSpawn, int ticksBeforeRemoval);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Actor* tryGetOrCreateDisplayEntity();
 #endif
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OminousItemSpawner();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -82,8 +94,6 @@ public:
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI void $baseTick();
-
-
     // NOLINTEND
 
 public:

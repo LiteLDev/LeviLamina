@@ -2,11 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/Include.h"
-
 // auto generated forward declare list
 // clang-format off
 class StrictEntityContext;
@@ -16,6 +11,12 @@ struct MovementInterpolatorComponent;
 struct PlayerPositionModeComponent;
 struct ServerPlayerComponent;
 struct StateVectorComponent;
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
+template <typename T0, typename... T1> class ViewT;
+template <typename T0> class Optional;
+template <typename... T0> struct Include;
 // clang-format on
 
 class TeleportInterpolatorResetSystem {
@@ -28,4 +29,12 @@ public:
         ::PlayerPositionModeComponent const,
         ::FallDistanceComponent,
         ::StateVectorComponent>;
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createTeleportInterpolatorResetSystem();
+#endif
+    // NOLINTEND
 };

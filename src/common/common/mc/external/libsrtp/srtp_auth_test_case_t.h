@@ -6,18 +6,21 @@ struct srtp_auth_test_case_t {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk50356f;
-    ::ll::UntypedStorage<8, 8> mUnk46bdf5;
-    ::ll::UntypedStorage<4, 4> mUnk12bb87;
-    ::ll::UntypedStorage<8, 8> mUnke4e871;
-    ::ll::UntypedStorage<4, 4> mUnkc491e4;
-    ::ll::UntypedStorage<8, 8> mUnk298e8d;
-    ::ll::UntypedStorage<8, 8> mUnkb49f20;
+    ::ll::UntypedStorage<4, 4> mUnk98c429;
+    ::ll::UntypedStorage<8, 8> mUnk46d650;
+    ::ll::UntypedStorage<4, 4> mUnk698da5;
+    ::ll::UntypedStorage<8, 8> mUnkc90b77;
+    ::ll::UntypedStorage<4, 4> mUnk12e73d;
+    ::ll::UntypedStorage<8, 8> mUnke0f07b;
+    ::ll::UntypedStorage<8, 8> mUnk1f88cb;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     srtp_auth_test_case_t& operator=(srtp_auth_test_case_t const&);
-    srtp_auth_test_case_t(srtp_auth_test_case_t const&);
     srtp_auth_test_case_t();
+#endif
+    // NOLINTEND
 };

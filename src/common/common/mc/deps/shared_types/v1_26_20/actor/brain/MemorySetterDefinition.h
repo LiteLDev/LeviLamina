@@ -11,20 +11,24 @@ struct MemorySetterDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                                  mMemoryName;
-    ::ll::TypedStorage<8, 40, ::std::variant<bool, int, float, ::std::string>> mValue;
+    ::HashedString                                  mMemoryName;
+    ::std::variant<bool, int, float, ::std::string> mValue;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~MemorySetterDefinition();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

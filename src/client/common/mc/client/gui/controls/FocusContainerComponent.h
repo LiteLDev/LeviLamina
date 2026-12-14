@@ -18,25 +18,20 @@ class FocusContainerComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::RecentFocusVector>          mRecentFocusList;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>> mLastFocusedControl;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ui::CardinalDirection, ::FocusNavigationMode>>
-        mDirectionalFocusOverrides;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ui::CardinalDirection, ::std::vector<::FocusContainerCustomData>>>
-                                                                                 mFocusContainerCustomOverrides;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::weak_ptr<::UIControl const>>> mSubFocusContainers;
-    ::ll::TypedStorage<1, 1, bool>                                               mUseLastFocus;
-    ::ll::TypedStorage<1, 1, bool>                                               mWrappingAllowed;
+    ::RecentFocusVector                                                  mRecentFocusList;
+    ::std::weak_ptr<::UIControl>                                         mLastFocusedControl;
+    ::std::unordered_map<::ui::CardinalDirection, ::FocusNavigationMode> mDirectionalFocusOverrides;
+    ::std::unordered_map<::ui::CardinalDirection, ::std::vector<::FocusContainerCustomData>>
+                                                      mFocusContainerCustomOverrides;
+    ::std::vector<::std::weak_ptr<::UIControl const>> mSubFocusContainers;
+    bool                                              mUseLastFocus;
+    bool                                              mWrappingAllowed;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FocusContainerComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FocusContainerComponent() /*override*/ = default;
+    virtual ~FocusContainerComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -48,34 +43,103 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit FocusContainerComponent(::UIControl& owner);
 
+#if defined(LL_PLAT_C)
     MCNAPI ::std::_Vector_const_iterator<::std::_Vector_val<::std::_Simple_types<::std::weak_ptr<::UIControl const>>>>
     _findSubFocusContainer(::std::shared_ptr<::UIControl const> focusContainerControl) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::__wrap_iter<::std::weak_ptr<::UIControl const> const*>
+    _findSubFocusContainer(::std::shared_ptr<::UIControl const> focusContainerControl) const;
+#endif
 
     MCNAPI ::FocusContainerComponent* _getParentFocusContainer();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void addFocusContainerDataToDirection(::ui::CardinalDirection dir, ::FocusContainerCustomData const& data);
+#endif
+
     MCNAPI void addRecentFocusControl(::std::weak_ptr<::UIControl> weakControl);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::UIControl> gainFocus(bool const includeMagnetControls);
+
+    MCNAPI bool getFocusContainerDataFromDirection(
+        ::ui::CardinalDirection                    dir,
+        ::std::vector<::FocusContainerCustomData>& outData
+    ) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::std::string getFocusNavigationModeName(::ui::CardinalDirection dir) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string getFocusNavigationModeName(::ui::CardinalDirection const dir) const;
+#endif
 
     MCNAPI ::std::shared_ptr<::UIControl> getLastFocusedControl();
 
     MCNAPI ::std::string getLastFocusedControlName() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::UIControl> getLastGoodFocusedControl(::std::shared_ptr<::UIControl> lastFocusedControl);
+
+    MCNAPI bool getUseLastFocus() const;
+#endif
+
     MCNAPI void initialize();
 
     MCNAPI bool isAncestorFocusContainer(::FocusContainerComponent& focusContainerComp) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isFocusNavigationModeContained(
+        ::ui::CardinalDirection const dir,
+        ::FocusContainerComponent*    toFocusContainerComp
+    ) const;
+
+    MCNAPI bool isFocusNavigationModeCustom(::ui::CardinalDirection const dir) const;
+
+    MCNAPI bool isFocusNavigationModeStop(::ui::CardinalDirection const dir) const;
+
+    MCNAPI bool isWrappingAllowed() const;
+#endif
+
     MCNAPI void loseFocus(::std::weak_ptr<::UIControl> lastControl);
 
+#if defined(LL_PLAT_C)
     MCNAPI void setFocusNavigationModeOverride(::ui::CardinalDirection dir, ::std::string const& str);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setFocusNavigationModeOverride(::ui::CardinalDirection const dir, ::std::string const& str);
+#endif
 
     MCNAPI void setLastFocusedControl(::std::weak_ptr<::UIControl> control);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setUseLastFocus(bool useLastFocus);
+
+    MCNAPI void setWrappingAllowed(bool isAllowed);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FocusContainerComponent();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIControl& owner);
+    MCNAPI void* $constructor(::UIControl& owner);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

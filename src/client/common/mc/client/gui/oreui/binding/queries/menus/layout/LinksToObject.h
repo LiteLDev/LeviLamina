@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
-#include "mc/client/store/services/LinkType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,17 +17,15 @@ class LinksToObject : public ::OreUI::PropertyObject<::OreUI::LinksToObject> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mId;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::Bedrock::Services::layout::model::LinkType, ::Bedrock::Services::layout::model::LinkType>>
-        mType;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mId;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mType;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    LinksToObject();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~LinksToObject() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -42,13 +38,35 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LinksToObject();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                               name,
         ::OreUI::Detail::IPropertyObject*                  parent,
         ::Bedrock::Services::layout::model::LinksTo const& src
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

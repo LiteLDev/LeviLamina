@@ -8,8 +8,8 @@ struct SignalNameSubscriberCount {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> name;
-    ::ll::TypedStorage<8, 8, uint64>         count;
+    ::std::string name;
+    uint64        count;
     // NOLINTEND
 };
 

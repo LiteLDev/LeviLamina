@@ -8,6 +8,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class Block;
 class BlockSource;
 class LabTableReaction;
 // clang-format on
@@ -16,26 +17,50 @@ class TerrainBurstReactionComponent : public ::LabTableReactionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>     mData;
-    ::ll::TypedStorage<4, 12, ::Vec3> mDims;
-    ::ll::TypedStorage<4, 12, ::Vec3> mDirRange;
-    ::ll::TypedStorage<4, 4, int>     mCount;
-    ::ll::TypedStorage<1, 1, bool>    mDirOneWay;
+    int    mData;
+    ::Vec3 mDims;
+    ::Vec3 mDirRange;
+    int    mCount;
+    bool   mDirOneWay;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TerrainBurstReactionComponent() /*override*/ = default;
+    virtual ~TerrainBurstReactionComponent() /*override*/;
 
     virtual void _onEnd(::LabTableReaction& owner, ::BlockSource& region) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TerrainBurstReactionComponent(::Block const&, ::Vec3 const&, ::Vec3 const&, int, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TerrainBurstReactionComponent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $_onEnd(::LabTableReaction& owner, ::BlockSource& region);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

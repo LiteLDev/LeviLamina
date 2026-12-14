@@ -8,14 +8,26 @@ struct Button {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mRawName;
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
+    ::std::string mRawName;
+    ::std::string mName;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::npc::Button& operator=(::std::string_view newName);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~Button();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

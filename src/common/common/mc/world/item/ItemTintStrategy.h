@@ -14,6 +14,6 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::variant<::NoItemTintStrategy, ::ActorItemTintStrategy>> mData;
+    ::std::variant<::NoItemTintStrategy, ::ActorItemTintStrategy> mData;
     // NOLINTEND
 };

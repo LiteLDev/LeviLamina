@@ -25,23 +25,19 @@ class RealmsStoriesReportsQueriesFacet
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::RealmsStories::FacetReportData>>     mReports;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::Stories::RealmsFeedModeration>> mFeedModeration;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::DateManager const>>         mDateManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>>          mProfanityContext;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mRealmModerationStateSubscriber;
-    ::ll::TypedStorage<1, 1, bool>                             mDirty;
+    ::std::vector<::OreUI::RealmsStories::FacetReportData>     mReports;
+    ::std::shared_ptr<::Realms::Stories::RealmsFeedModeration> mFeedModeration;
+    ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         mDateManager;
+    ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>          mProfanityContext;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::Bedrock::PubSub::Subscription                            mRealmModerationStateSubscriber;
+    bool                                                       mDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsStoriesReportsQueriesFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsStoriesReportsQueriesFacet() /*override*/ = default;
+    virtual ~RealmsStoriesReportsQueriesFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -66,15 +62,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsStoriesReportsQueriesFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[30]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::Realms::Stories::RealmsFeedModeration> feedModeration,
         ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager,
         ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>          profanityContext,
@@ -83,9 +91,23 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

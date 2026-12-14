@@ -17,8 +17,8 @@ struct DimensionDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mFormatVersion;
-    ::ll::TypedStorage<8, 120, ::SharedTypes::v1_26_50::DimensionDefinition::Dimension> mDimension;
+    ::std::string                                           mFormatVersion;
+    ::SharedTypes::v1_26_50::DimensionDefinition::Dimension mDimension;
     // NOLINTEND
 
 public:
@@ -42,7 +42,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

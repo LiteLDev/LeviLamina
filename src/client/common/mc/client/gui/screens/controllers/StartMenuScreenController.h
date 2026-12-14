@@ -4,15 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/certificates/identity/edu/CredentialsObserver.h"
-#include "mc/certificates/identity/edu/GenericCredentialsEvent.h"
 #include "mc/client/gui/DirtyFlag.h"
 #include "mc/client/gui/GameEventNotification.h"
 #include "mc/client/gui/SceneType.h"
 #include "mc/client/gui/ViewRequest.h"
 #include "mc/client/gui/screens/controllers/MainMenuScreenController.h"
 #include "mc/client/network/realms/GenericStatus.h"
-#include "mc/client/services/messaging/MessageData.h"
-#include "mc/client/social/ProfileImageOptions.h"
 #include "mc/client/social/UserPlatformConnectionResult.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -29,61 +26,58 @@ class MainMenuScreenModel;
 class SocialButtonScreenController;
 namespace Json { class Value; }
 namespace edu::auth { struct CredsAuthComplete; }
+namespace edu::auth { template <typename T0> struct GenericCredentialsEvent; }
 // clang-format on
 
 class StartMenuScreenController : public ::MainMenuScreenController, public ::edu::auth::CredentialsObserver {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SocialButtonScreenController>>    mSocialButtonScreenController;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>> mEntitlementManager;
-    ::ll::TypedStorage<1, 1, bool>                                                  mDirty;
-    ::ll::TypedStorage<4, 4, int>                                                   mPendingInvites;
-    ::ll::TypedStorage<1, 1, bool>                                                  mSigningIn;
-    ::ll::TypedStorage<1, 1, bool>                                                  mNewStoreOffersAvailable;
-    ::ll::TypedStorage<1, 1, bool>                                                  mErrorButtonHovered;
-    ::ll::TypedStorage<4, 4, int>                                                   mAnimationCount;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mAnimatedMessage;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>               mLastSigningInAnimation;
-    ::ll::TypedStorage<8, 8, int64>                                                 mNextContentFetchTime;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                              mExistenceTracker;
-    ::ll::TypedStorage<8, 104, ::Social::ProfileImageOptions>                       mProfileImage;
-    ::ll::TypedStorage<1, 1, bool>                                                  mProfileImageLoaded;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                      mProfileImageChangedSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                                  mSetFocusToSignInButton;
-    ::ll::TypedStorage<1, 1, bool>                                                  mCapabilitiesChanged;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                         mTaskGroup;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ButtonArtSurface>>       mStoreButtonArtSurface;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ButtonArtSurface>>       mPlayButtonArtSurface;
-    ::ll::TypedStorage<8, 848, ::std::optional<::MessageData>>                      mStoreButtonArtData;
-    ::ll::TypedStorage<8, 848, ::std::optional<::MessageData>>                      mPlayButtonArtData;
-    ::ll::TypedStorage<1, 1, bool>                                                  mStoreButtonHovered;
-    ::ll::TypedStorage<1, 1, bool>                                                  mPlayButtonHovered;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::InboxSurface>>           mInboxSurface;
-    ::ll::TypedStorage<4, 4, int>                                                   mUnreadInvites;
-    ::ll::TypedStorage<1, 1, bool>                                                  mInitialInboxAnimationPlayed;
-    ::ll::TypedStorage<1, 1, bool>                                                  mShowingNewPlayerFlowButtons;
-    ::ll::TypedStorage<4, 4, ::InboxIconFlightingState>                             mInboxIconState;
-    ::ll::TypedStorage<1, 1, bool>                                                  mNeedToPlayMainButtonsShowAnimation;
-    ::ll::TypedStorage<8, 248, ::std::optional<::ExperiencePromotion>>              mActivePromotion;
-    ::ll::TypedStorage<1, 1, bool>                                                  mOwnsRealmsSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                                  mRealmsFetched;
-    ::ll::TypedStorage<4, 4, ::Realms::GenericStatus>                               mRealmsStatus;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                      mPendingInviteCountSubscriber;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                      mPrimaryUserSignInSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                      mTrialModeUpdateSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                      mInboxIconStateSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                                  mIsTrialModeEnabled;
+    ::std::shared_ptr<::SocialButtonScreenController>    mSocialButtonScreenController;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager> mEntitlementManager;
+    bool                                                 mDirty;
+    int                                                  mPendingInvites;
+    bool                                                 mSigningIn;
+    bool                                                 mNewStoreOffersAvailable;
+    bool                                                 mErrorButtonHovered;
+    int                                                  mAnimationCount;
+    ::std::string                                        mAnimatedMessage;
+    ::std::chrono::steady_clock::time_point              mLastSigningInAnimation;
+    int64                                                mNextContentFetchTime;
+    ::std::shared_ptr<bool>                              mExistenceTracker;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(80, 104)>      mProfileImage;
+    bool                                                 mProfileImageLoaded;
+    ::Bedrock::PubSub::Subscription                      mProfileImageChangedSubscription;
+    bool                                                 mSetFocusToSignInButton;
+    bool                                                 mCapabilitiesChanged;
+    ::TaskGroup                                          mTaskGroup;
+    ::Bedrock::NonOwnerPointer<::ButtonArtSurface>       mStoreButtonArtSurface;
+    ::Bedrock::NonOwnerPointer<::ButtonArtSurface>       mPlayButtonArtSurface;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(704, 848)>     mStoreButtonArtData;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(704, 848)>     mPlayButtonArtData;
+    bool                                                 mStoreButtonHovered;
+    bool                                                 mPlayButtonHovered;
+    ::Bedrock::NonOwnerPointer<::InboxSurface>           mInboxSurface;
+    int                                                  mUnreadInvites;
+    bool                                                 mInitialInboxAnimationPlayed;
+    bool                                                 mShowingNewPlayerFlowButtons;
+    ::InboxIconFlightingState                            mInboxIconState;
+    bool                                                 mNeedToPlayMainButtonsShowAnimation;
+    ::std::optional<::ExperiencePromotion>               mActivePromotion;
+    bool                                                 mOwnsRealmsSubscription;
+    bool                                                 mRealmsFetched;
+    ::Realms::GenericStatus                              mRealmsStatus;
+    ::Bedrock::PubSub::Subscription                      mPendingInviteCountSubscriber;
+    ::Bedrock::PubSub::Subscription                      mPrimaryUserSignInSubscription;
+    ::Bedrock::PubSub::Subscription                      mTrialModeUpdateSubscription;
+    ::Bedrock::PubSub::Subscription                      mInboxIconStateSubscription;
+    bool                                                 mIsTrialModeEnabled;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StartMenuScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StartMenuScreenController() /*override*/ = default;
+    virtual ~StartMenuScreenController() /*override*/;
 
     virtual void handleLicenseChanged() /*override*/;
 
@@ -121,10 +115,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI StartMenuScreenController(
-        ::std::shared_ptr<::MainMenuScreenModel>             model,
-        ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager> entitlementManager
-    );
+    LL_PLATVAL_SC(MCNAPI, MCAPI) StartMenuScreenController(::std::shared_ptr<::MainMenuScreenModel> model, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager> entitlementManager);
 
     MCNAPI bool _YHelperVisible() const;
 
@@ -138,18 +129,39 @@ public:
 
     MCNAPI bool _realmsPromoEnabled() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+
+    MCNAPI void _updateProfileImage();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void resetInboxAnimation();
 
     MCNAPI void startInboxAnimation();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StartMenuScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel>             model,
         ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager> entitlementManager
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -159,17 +171,17 @@ public:
 
     MCNAPI ::ui::SceneType $getSceneType() const;
 
-    MCAPI void $onCreation();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onCreation();
 
     MCNAPI void $queueTitleNarration();
 
-    MCAPI void $onOpen();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onOpen();
 
     MCNAPI void $onEntered();
 
     MCNAPI void $onInit();
 
-    MCAPI ::ui::DirtyFlag $tick();
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::DirtyFlag $tick();
 
     MCNAPI ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
 
@@ -183,5 +195,17 @@ public:
 
     MCNAPI ::ui::ViewRequest
     $promptConnect(bool signInOnSuccess, ::std::function<void(::Social::UserPlatformConnectionResult)> signInCallback);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForCredentialsObserver();
+#endif
     // NOLINTEND
 };

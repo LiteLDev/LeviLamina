@@ -7,7 +7,11 @@
 #include "mc/deps/cereal/schema/SchemaReader.h"
 #include "mc/deps/json/Value.h"
 #include "mc/deps/json/ValueConstIterator.h"
-#include "mc/platform/Result.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+// clang-format on
 
 namespace cereal {
 
@@ -23,21 +27,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Json::Value const*>        mValue;
-        ::ll::TypedStorage<8, 16, ::Json::ValueConstIterator> mIt;
+        ::Json::Value const*       mValue;
+        ::Json::ValueConstIterator mIt;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::cereal::JSONCppSchemaReaderBase::State>> mState;
-    ::ll::TypedStorage<8, 16, ::Json::Value>                                           mValue;
+    ::std::vector<::cereal::JSONCppSchemaReaderBase::State> mState;
+    ::Json::Value                                           mValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JSONCppSchemaReaderBase();
 
 public:
     // virtual functions
@@ -72,8 +72,15 @@ public:
 
     virtual ::Bedrock::Result<::std::string> asString(uint64 maxInputLength) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::Bedrock::Result<void>
     asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::Bedrock::Result<void>
+    asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength) /*override*/;
+#endif
 
     virtual ::std::optional<bool> additionalDataAsBool() /*override*/;
 
@@ -115,7 +122,13 @@ public:
 
     virtual bool _allowAsDouble() = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~JSONCppSchemaReaderBase() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~JSONCppSchemaReaderBase() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
@@ -127,17 +140,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JSONCppSchemaReaderBase();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view data);
+    MCNAPI void* $constructor(::std::string_view data);
 
-    MCNAPI void* $ctor(::std::reference_wrapper<::Json::Value const> value);
+    MCNAPI void* $constructor(::std::reference_wrapper<::Json::Value const> value);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -173,8 +192,15 @@ public:
 
     MCNAPI ::Bedrock::Result<::std::string> $asString(uint64 maxInputLength);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::Result<void>
     $asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Result<void>
+    $asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength);
+#endif
 
     MCNAPI ::std::optional<bool> $additionalDataAsBool();
 
@@ -193,8 +219,6 @@ public:
     MCNAPI void $pushElement(uint64 index);
 
     MCNAPI void $pop();
-
-
     // NOLINTEND
 
 public:

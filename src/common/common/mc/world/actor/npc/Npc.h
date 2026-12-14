@@ -13,18 +13,14 @@ class ActorDamageSource;
 class ActorDefinitionGroup;
 class ActorHurtResult;
 class EntityContext;
+namespace mce { class Color; }
 struct ActorDefinitionIdentifier;
 struct HurtParameters;
 struct KnockbackParameters;
 struct VariantParameterList;
-namespace mce { class Color; }
 // clang-format on
 
 class Npc : public ::Mob {
-public:
-    // prevent constructor by default
-    Npc();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -56,6 +52,8 @@ public:
 
     virtual ::ActorHurtResult
     _hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters) /*override*/;
+
+    virtual ~Npc() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -65,6 +63,12 @@ public:
     Npc(::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Npc();
     // NOLINTEND
 
 public:
@@ -78,7 +82,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -114,7 +118,13 @@ public:
 
     MCNAPI ::ActorHurtResult
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

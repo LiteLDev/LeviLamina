@@ -34,8 +34,6 @@ public:
     MCNAPI void $StopLogging();
 
     MCNAPI void $Log(::std::unique_ptr<::webrtc::RtcEvent>);
-
-
     // NOLINTEND
 
 public:

@@ -12,7 +12,7 @@ enum class RecentlyPlayedTargetType : uchar {
     ExternalServer   = 4,
     ThirdPartyServer = 5,
     Experience       = 6,
-    Count            = 7,
+    COUNT            = 7,
 };
 
 }

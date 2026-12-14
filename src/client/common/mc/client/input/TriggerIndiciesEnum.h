@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class TriggerIndiciesEnum : int {
-    Lt   = 0,
-    Rt   = 1,
-    Size = 2,
+    LT   = 0,
+    RT   = 1,
+    SIZE = 2,
 };

@@ -17,17 +17,33 @@ struct ActorFactoryData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier> mIdentifier;
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier> mBaseIdentifier;
-    ::ll::TypedStorage<1, 1, bool>                          mAllowSummon;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<::Actor> (*)(::ActorDefinitionGroup*, ::ActorDefinitionIdentifier const&, ::EntityContext&)>
-                                                   mFactory;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>> mExperimentIndex;
-    ::ll::TypedStorage<4, 4, ::ActorType>          mActorType;
-    ::ll::TypedStorage<4, 4, float>                mWalkAnimSpeed;
-    ::ll::TypedStorage<1, 1, bool>                 mIsAlias;
+    ::ActorDefinitionIdentifier mIdentifier;
+    ::ActorDefinitionIdentifier mBaseIdentifier;
+    bool                        mAllowSummon;
+    ::std::unique_ptr<::Actor> (*mFactory)(
+        ::ActorDefinitionGroup*,
+        ::ActorDefinitionIdentifier const&,
+        ::EntityContext&
+    );
+    ::std::optional<int> mExperimentIndex;
+    ::ActorType          mActorType;
+    float                mWalkAnimSpeed;
+    bool                 mIsAlias;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ActorFactoryData();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -10,6 +10,42 @@ struct InternalSystemInfo : public ::SystemInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Bedrock::Profiler::details::PredeclaredAnnotation> mAnnotationForTick;
+    ::Bedrock::Profiler::details::PredeclaredAnnotation mAnnotationForTick;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~InternalSystemInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InternalSystemInfo(::InternalSystemInfo const&) = default;
+
+    InternalSystemInfo(::InternalSystemInfo&&) = default;
+
+    explicit InternalSystemInfo(::SystemInfo const&);
+
+    ::InternalSystemInfo& operator=(::InternalSystemInfo const&) = default;
+
+    ::InternalSystemInfo& operator=(::InternalSystemInfo&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InternalSystemInfo();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -16,8 +16,38 @@ struct PackedItemUseLegacyInventoryTransaction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ItemStackLegacyRequestId>     mID;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LegacySetSlot>> mSlots;
-    ::ll::TypedStorage<8, 272, ::ItemUseInventoryTransaction> mTransaction;
+    ::ItemStackLegacyRequestId     mID;
+    ::std::vector<::LegacySetSlot> mSlots;
+    ::ItemUseInventoryTransaction  mTransaction;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PackedItemUseLegacyInventoryTransaction(::PackedItemUseLegacyInventoryTransaction const&);
+
+    MCNAPI ~PackedItemUseLegacyInventoryTransaction();
+
+    MCNAPI ::PackedItemUseLegacyInventoryTransaction& operator=(::PackedItemUseLegacyInventoryTransaction const&);
+
+    MCNAPI ::PackedItemUseLegacyInventoryTransaction& operator=(::PackedItemUseLegacyInventoryTransaction&&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::PackedItemUseLegacyInventoryTransaction const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

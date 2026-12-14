@@ -4,7 +4,7 @@
 
 namespace World {
 
-enum class WorldCloudSyncResult : int {
+enum class WorldCloudSyncResult : LL_PLATVAL_SC(uint, int){
     Ok                    = 0,
     Unsupported           = 1,
     WorldNotCloudStored   = 2,

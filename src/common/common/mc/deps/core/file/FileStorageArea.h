@@ -9,20 +9,20 @@
 #include "mc/deps/core/file/StorageAreaState.h"
 #include "mc/deps/core/file/WriteOperation.h"
 #include "mc/deps/core/file/file_system/TransactionFlags.h"
-#include "mc/deps/core/threading/BasicLockbox.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/SingleThreadedLock.h"
-#include "mc/deps/core/utility/Subject.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::Threading { template <typename T0, typename T1> class BasicLockbox; }
 namespace Core { class FileIndexLru; }
+#if !defined(LL_PLAT_S)
+namespace Core { class FileStorageAreaObserver; }
+#endif
 namespace Core { class FileSystemImpl; }
 namespace Core { class FlatFileManifestTracker; }
 namespace Core { class PathView; }
 namespace Core { class Result; }
 namespace Core { class StorageAreasTree; }
-namespace Core { class FileStorageAreaObserver; }
 // clang-format on
 
 namespace Core {
@@ -53,36 +53,35 @@ public:
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         StorageAreaSpaceInfo& operator=(StorageAreaSpaceInfo const&);
-        StorageAreaSpaceInfo(StorageAreaSpaceInfo const&);
         StorageAreaSpaceInfo();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::std::recursive_mutex>                     mLock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Core::FileSystemImpl*>>     mAllTransactions;
-    ::ll::TypedStorage<1, 1, bool>                                        mCanAttemptExtendSave;
-    ::ll::TypedStorage<1, 1, bool>                                        mCachedFileUsageSize;
-    ::ll::TypedStorage<8, 64, ::Core::FileStats>                          mTransactionStats;
-    ::ll::TypedStorage<8, 64, ::Core::FileStats>                          mTotalStats;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Core::FileStorageArea>> mParent;
-    ::ll::TypedStorage<4, 4, ::Core::FileAccessType>                      mAccessType;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>          mRootPath;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Core::FileSystemImpl*>>     mWriteTransactions;
-    ::ll::TypedStorage<8, 32, ::Core::Subject<::Core::FileStorageAreaObserver, ::Core::SingleThreadedLock>> mSubject;
-    ::ll::TypedStorage<8, 144, ::Core::StorageAreaState>                                                    mState;
-    ::ll::TypedStorage<1, 1, ::std::atomic<bool>>                                 mFileIOSuspended;
-    ::ll::TypedStorage<8, 88, ::std::condition_variable_any>                      mResumeSignal;
-    ::ll::TypedStorage<1, 1, bool>                                                mLoggingEnabled;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Core::FlatFileManifestTracker>> mManifestTracker;
-    ::ll::TypedStorage<1, 1, bool>                                                mIsAccessedDirectly;
+    ::std::recursive_mutex                             mLock;
+    ::std::vector<::Core::FileSystemImpl*>             mAllTransactions;
+    bool                                               mCanAttemptExtendSave;
+    bool                                               mCachedFileUsageSize;
+    ::Core::FileStats                                  mTransactionStats;
+    ::Core::FileStats                                  mTotalStats;
+    ::std::shared_ptr<::Core::FileStorageArea>         mParent;
+    ::Core::FileAccessType                             mAccessType;
+    ::Core::PathBuffer<::std::string>                  mRootPath;
+    ::std::vector<::Core::FileSystemImpl*>             mWriteTransactions;
+    ::ll::UntypedStorage<8, 32>                        mSubject;
+    ::Core::StorageAreaState                           mState;
+    ::std::atomic<bool>                                mFileIOSuspended;
+    ::std::condition_variable_any                      mResumeSignal;
+    bool                                               mLoggingEnabled;
+    ::std::shared_ptr<::Core::FlatFileManifestTracker> mManifestTracker;
+    bool                                               mIsAccessedDirectly;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileStorageArea();
 
 public:
     // virtual functions
@@ -182,17 +181,43 @@ public:
 
     MCNAPI void _addReadOperation(bool succeeded, uint64 numBytesRead);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _addReadWriteOperation(bool succeeded, uint64 numBytesRead, uint64 numBytesWritten);
+#endif
+
     MCNAPI void _addWriteOperation(bool succeeded, uint64 numBytesWritten);
 
     MCNAPI void _beginTransaction(::Core::FileSystemImpl* pTransaction, bool);
 
     MCNAPI ::Core::Result _endTransaction(::Core::FileSystemImpl* pTransaction, bool fromChild);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void _onDeleteFile(::Core::PathView filePath);
+
+    MCNAPI void _onWriteFile(::Core::PathView filePath);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void addObserver(::Core::FileStorageAreaObserver& observer);
 #endif
 
     MCNAPI void checkUserStorage();
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 getRestrictedMaximumFileSize() const;
+
+    MCNAPI ::Core::PathBuffer<::std::string> const& getRootPath() const;
+
+    MCNAPI void setLoggingEnabled(bool enabled);
+
+    MCNAPI bool supportsFlatFiles() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileStorageArea();
     // NOLINTEND
 
 public:
@@ -201,8 +226,21 @@ public:
     MCNAPI static ::Core::Result
     _getStorageAreaForPathImpl(::std::shared_ptr<::Core::FileStorageArea>& fileStorageArea, ::Core::PathView path);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Core::Result
+    getStorageAreaForPath(::std::shared_ptr<::Core::FileStorageArea>& fileStorageArea, ::Core::PathView path);
+
+    MCNAPI static void getTotalBytesWrittenAndReadFromAllStorageAreas(uint64& outBytesWritten, uint64& outBytesRead);
+
+    MCNAPI static void teardown();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI static void tickStorageAreas();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Core::Result unloadAllStorageAreaFlatFileManifests(bool isInGame);
 #endif
     // NOLINTEND
 
@@ -218,7 +256,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Core::FileAccessType                     type,
         ::Core::PathView                           rootPath,
         bool                                       usesFlatFiles,
@@ -230,7 +268,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -306,8 +344,14 @@ public:
     MCNAPI ::Core::Result $_onTransactionsEmpty(bool);
 
     MCNAPI void $_onTeardown();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

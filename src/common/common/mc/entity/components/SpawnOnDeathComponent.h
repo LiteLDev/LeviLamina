@@ -11,38 +11,47 @@ struct SpawnOnDeathComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier> mEntityDefinition;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>           mFilterGroup;
-    ::ll::TypedStorage<8, 32, ::std::string>                mSpawnMethod;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::IntRange>       mAdditionalSpawnRange;
-    ::ll::TypedStorage<4, 4, int>                           mAmount;
-    ::ll::TypedStorage<1, 1, bool>                          mInheritName;
+    ::ActorDefinitionIdentifier mEntityDefinition;
+    ::ActorFilterGroup          mFilterGroup;
+    ::std::string               mSpawnMethod;
+    ::SharedTypes::IntRange     mAdditionalSpawnRange;
+    int                         mAmount;
+    bool                        mInheritName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SpawnOnDeathComponent& operator=(SpawnOnDeathComponent const&);
-    SpawnOnDeathComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI SpawnOnDeathComponent(::SpawnOnDeathComponent const&);
-
-    MCNAPI ::SpawnOnDeathComponent& operator=(::SpawnOnDeathComponent&&);
+#endif
 
     MCNAPI ~SpawnOnDeathComponent();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SpawnOnDeathComponent& operator=(::SpawnOnDeathComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SpawnOnDeathComponent& operator=(SpawnOnDeathComponent const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SpawnOnDeathComponent const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SpawnOnDeathComponent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

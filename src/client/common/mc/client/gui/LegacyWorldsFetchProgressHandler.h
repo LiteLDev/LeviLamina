@@ -16,15 +16,15 @@ class LegacyWorldsFetchProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mFetchSubscription;
-    ::ll::TypedStorage<4, 4, ::LoadingState>                   mLoadingState;
-    ::ll::TypedStorage<1, 1, bool>                             mExitRequested;
+    ::Bedrock::PubSub::Subscription mFetchSubscription;
+    ::LoadingState                  mLoadingState;
+    bool                            mExitRequested;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LegacyWorldsFetchProgressHandler() /*override*/ = default;
+    virtual ~LegacyWorldsFetchProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -41,6 +41,36 @@ public:
     virtual ::std::string getTitleText() const /*override*/;
 
     virtual ::std::string getName() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LegacyWorldsFetchProgressHandler();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    LegacyWorldsFetchProgressHandler() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

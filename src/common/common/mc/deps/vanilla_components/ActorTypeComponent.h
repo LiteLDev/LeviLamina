@@ -9,6 +9,6 @@ struct ActorTypeComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ActorType> mType;
+    ::ActorType mType;
     // NOLINTEND
 };

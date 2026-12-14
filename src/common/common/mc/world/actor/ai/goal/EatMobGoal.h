@@ -12,12 +12,13 @@
 // clang-format off
 class Mob;
 class Path;
+struct GoalId;
 // clang-format on
 
 class EatMobGoal : public ::BaseGoal {
 public:
     // EatMobGoal inner types define
-    enum class State : int {
+    enum class State : LL_PLATVAL_CA(int, uint){
         MoveToTarget = 0,
         EatAnimation = 1,
         Done         = 2,
@@ -26,27 +27,21 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                    mMob;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>           mTargetId;
-    ::ll::TypedStorage<4, 4, float>                     mRunSpeed;
-    ::ll::TypedStorage<4, 4, float>                     mEatAnimationTime;
-    ::ll::TypedStorage<4, 4, float>                     mPullInForce;
-    ::ll::TypedStorage<4, 4, float>                     mReachMobDistance;
-    ::ll::TypedStorage<8, 32, ::std::string>            mEatMobSound;
-    ::ll::TypedStorage<8, 32, ::std::string>            mLootTable;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Path>> mPath;
-    ::ll::TypedStorage<4, 4, ::EatMobGoal::State>       mState;
-    ::ll::TypedStorage<8, 8, ::Tick>                    mEatAnimationTimer;
-    ::ll::TypedStorage<8, 8, ::Tick>                    mLastPathCalculationTick;
-    ::ll::TypedStorage<1, 1, bool>                      mShouldKillTarget;
-    ::ll::TypedStorage<4, 12, ::Vec3>                   mDropPos;
+    ::Mob&                    mMob;
+    ::ActorUniqueID           mTargetId;
+    float                     mRunSpeed;
+    float                     mEatAnimationTime;
+    float                     mPullInForce;
+    float                     mReachMobDistance;
+    ::std::string             mEatMobSound;
+    ::std::string             mLootTable;
+    ::std::unique_ptr<::Path> mPath;
+    ::EatMobGoal::State       mState;
+    ::Tick                    mEatAnimationTimer;
+    ::Tick                    mLastPathCalculationTick;
+    bool                      mShouldKillTarget;
+    ::Vec3                    mDropPos;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EatMobGoal& operator=(EatMobGoal const&);
-    EatMobGoal(EatMobGoal const&);
-    EatMobGoal();
 
 public:
     // virtual functions
@@ -62,6 +57,50 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~EatMobGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI EatMobGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit EatMobGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    EatMobGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EatMobGoal& operator=(EatMobGoal const&);
+    EatMobGoal();
+    EatMobGoal(EatMobGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -78,8 +117,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

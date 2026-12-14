@@ -13,8 +13,26 @@ struct CachedScene {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::VisualTree>>        mVisualTree;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::UIControlFactory>> mControlFactory;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LayoutManager>>     mLayoutManager;
+    ::std::unique_ptr<::VisualTree>       mVisualTree;
+    ::std::shared_ptr<::UIControlFactory> mControlFactory;
+    ::std::unique_ptr<::LayoutManager>    mLayoutManager;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CachedScene(
+        ::std::unique_ptr<::VisualTree>,
+        ::std::shared_ptr<::UIControlFactory>,
+        ::std::unique_ptr<::LayoutManager>
+    );
+
+    ~CachedScene() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CachedScene();
     // NOLINTEND
 };

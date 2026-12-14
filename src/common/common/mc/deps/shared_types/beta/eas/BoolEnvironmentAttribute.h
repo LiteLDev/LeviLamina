@@ -11,8 +11,8 @@ struct BoolEnvironmentAttribute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                        mValue;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Beta::BoolAttributeOperation> mOperation;
+    bool                                        mValue;
+    ::SharedTypes::Beta::BoolAttributeOperation mOperation;
     // NOLINTEND
 };
 

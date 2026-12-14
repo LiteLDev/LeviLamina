@@ -14,16 +14,30 @@ class DeregisterTagsFromActorProxy : public ::IDeregisterTagsFromActorProxy {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DeregisterTagsFromActorProxy() /*override*/ = default;
+    virtual ~DeregisterTagsFromActorProxy() /*override*/;
 
     virtual void deregisterTagsFromActor(::Actor& actor) /*override*/;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $deregisterTagsFromActor(::Actor& actor);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

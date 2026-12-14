@@ -8,6 +8,7 @@ namespace dragon::texturestreaming { struct TextureStreamingConfiguration; }
 // clang-format on
 
 namespace mce::TextureStreamingConfigHelper {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::dragon::texturestreaming::TextureStreamingConfiguration createTextureStreamingConfig();

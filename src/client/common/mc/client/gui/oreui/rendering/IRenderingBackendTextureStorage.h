@@ -2,14 +2,15 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/platform/brstd/function_ref.h"
-
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace Gameface { struct BackendTextureStorageDependencies; }
+#endif
 namespace Gameface { struct VisitedRenderTarget; }
 namespace Gameface { struct VisitedSampler; }
 namespace Gameface { struct VisitedTexture; }
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace mce { struct ClientTexture; }
 namespace renoir { struct DepthStencilTexture; }
 namespace renoir { struct DepthStencilTextureObject; }
@@ -72,6 +73,7 @@ public:
 
     virtual void setPSTextures(::renoir::SetPSTexturesCmd const& cmd, ::renoir::Texture2DObject const* textures) = 0;
 
+#if defined(LL_PLAT_C)
     virtual void visitRenderTarget(
         ::renoir::SetRenderTargetCmd const& cmd,
         ::brstd::function_ref<
@@ -88,6 +90,33 @@ public:
         ::brstd::function_ref<void(::Gameface::VisitedSampler const&) const, void(::Gameface::VisitedSampler const&)>
             visitor
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void visitRenderTarget(
+        ::renoir::SetRenderTargetCmd const&,
+        ::brstd::function_ref<
+            void(::Gameface::VisitedRenderTarget const&) const,
+            void(::Gameface::VisitedRenderTarget const&)>
+    ) = 0;
+
+    virtual void visitMeshTextures(
+        ::brstd::function_ref<void(::Gameface::VisitedTexture const&) const, void(::Gameface::VisitedTexture const&)>
+    ) = 0;
+
+    virtual void visitMeshSamplers(
+        ::brstd::function_ref<void(::Gameface::VisitedSampler const&) const, void(::Gameface::VisitedSampler const&)>
+    ) = 0;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::Gameface::IRenderingBackendTextureStorage>
+    create(::Gameface::BackendTextureStorageDependencies&& deps);
+#endif
     // NOLINTEND
 };
 

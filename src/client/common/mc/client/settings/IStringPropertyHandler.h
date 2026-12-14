@@ -13,6 +13,12 @@ public:
     // NOLINTBEGIN
     virtual ~IStringPropertyHandler() /*override*/ = default;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IStringPropertyHandler() = default;
+    // NOLINTEND
 };
 
 } // namespace Settings

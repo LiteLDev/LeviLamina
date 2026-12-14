@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class ActorCategory : uint {
-    // bitfield representation
     None                    = 0,
     Player                  = 1u << 0,
     Mob                     = 1u << 1,
@@ -24,12 +23,12 @@ enum class ActorCategory : uint {
     Boat                    = 1u << 17,
     NonTargetable           = 1u << 18,
     Predictable             = 1u << 19,
+    BoatRideable            = Ridable | Boat,
+    MinecartRidable         = Ridable | Minecart,
     HumanoidMonster         = Monster | Humanoid,
     WaterAnimal             = Animal | WaterSpawning,
     TamableAnimal           = Animal | Tamable,
-    EvocationIllagerMonster = Monster | Humanoid | Villager,
     UndeadMonster           = Monster | Undead,
     ZombieMonster           = Monster | Zombie,
-    MinecartRidable         = Ridable | Minecart,
-    BoatRideable            = Ridable | Boat,
+    EvocationIllagerMonster = Monster | Humanoid | Villager,
 };

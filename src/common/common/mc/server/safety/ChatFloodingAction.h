@@ -5,9 +5,9 @@
 namespace Safety {
 
 enum class ChatFloodingAction : int {
-    None     = -1,
-    Suppress = 0,
-    Kick     = 1,
+    NONE     = -1,
+    SUPPRESS = 0,
+    KICK     = 1,
 };
 
 }

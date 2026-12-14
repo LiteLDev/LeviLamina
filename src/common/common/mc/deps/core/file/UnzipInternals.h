@@ -4,7 +4,7 @@
 
 namespace Core {
 
-class UnzipInternals {
+class UnzipInternals : public ::ll::IndirectReturn<UnzipInternals> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -12,10 +12,19 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit UnzipInternals(void*);
+
+    ~UnzipInternals() = default;
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     UnzipInternals& operator=(UnzipInternals const&);
-    UnzipInternals(UnzipInternals const&);
     UnzipInternals();
+    // NOLINTEND
 };
 
 } // namespace Core

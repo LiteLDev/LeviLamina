@@ -5,13 +5,13 @@
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec2.h"
 #include "mc/deps/core/math/Vec3.h"
-#include "mc/deps/shared_types/util/Identifier.h"
-#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_50/camera/CameraAimAssistCommandPresetDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::v1_21_70 {
@@ -27,35 +27,36 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Identifier<7>> mName;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<7>>  mInheritFrom;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mPosX;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mPosY;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mPosZ;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mRotX;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mRotY;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mCameraRotationSpeed;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>         mSnapToTarget;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>>      mHorizontalRotationLimit;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>>      mVerticalRotationLimit;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>         mContinueTargeting;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mTrackingRadius;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>>      mViewOffset;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>      mEntityOffset;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mRadius;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mYawLimitMin;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mYawLimitMax;
-    ::ll::TypedStorage<1, 2, ::std::optional<::SharedTypes::v1_21_70::CameraPreset::AudioListener>> mListener;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                                 mPlayerEffects;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mAlignTargetAndCameraForward;
-    ::ll::TypedStorage<8, 72, ::std::optional<::SharedTypes::v1_21_50::CameraAimAssistCommandPresetDefinition>>
-        mAimAssist;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                                   mName;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                                   mInheritFrom;
+    ::std::optional<float>                                                           mPosX;
+    ::std::optional<float>                                                           mPosY;
+    ::std::optional<float>                                                           mPosZ;
+    ::std::optional<float>                                                           mRotX;
+    ::std::optional<float>                                                           mRotY;
+    ::std::optional<float>                                                           mCameraRotationSpeed;
+    ::std::optional<bool>                                                            mSnapToTarget;
+    ::std::optional<::Vec2>                                                          mHorizontalRotationLimit;
+    ::std::optional<::Vec2>                                                          mVerticalRotationLimit;
+    ::std::optional<bool>                                                            mContinueTargeting;
+    ::std::optional<float>                                                           mTrackingRadius;
+    ::std::optional<::Vec2>                                                          mViewOffset;
+    ::std::optional<::Vec3>                                                          mEntityOffset;
+    ::std::optional<float>                                                           mRadius;
+    ::std::optional<float>                                                           mYawLimitMin;
+    ::std::optional<float>                                                           mYawLimitMax;
+    ::std::optional<::SharedTypes::v1_21_70::CameraPreset::AudioListener>            mListener;
+    ::std::optional<bool>                                                            mPlayerEffects;
+    ::std::optional<bool>                                                            mAlignTargetAndCameraForward;
+    ::std::optional<::SharedTypes::v1_21_50::CameraAimAssistCommandPresetDefinition> mAimAssist;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 };
 

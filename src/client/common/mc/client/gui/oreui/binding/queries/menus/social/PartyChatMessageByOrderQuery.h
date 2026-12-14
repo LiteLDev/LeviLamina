@@ -17,12 +17,14 @@ class PartyChatMessageByOrderQuery : public ::OreUI::QueryBase<::OreUI::PartyCha
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 1304, ::OreUI::ChatMessageObject> mMessage;
+    ::OreUI::ChatMessageObject mMessage;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PartyChatMessageByOrderQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PartyChatMessageByOrderQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -31,9 +33,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PartyChatMessageByOrderQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, uint order);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, uint order);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

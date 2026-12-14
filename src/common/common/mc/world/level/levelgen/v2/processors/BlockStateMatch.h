@@ -18,7 +18,7 @@ struct BlockStateMatch : public ::br::worldgen::processors::BlockRules::TestType
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlockState;
+    ::Block const* mBlockState;
     // NOLINTEND
 
 public:
@@ -27,6 +27,16 @@ public:
     virtual bool test(::Block const& block, ::IRandom&) const /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~BlockStateMatch() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::br::worldgen::processors::BlockRules::BlockStateMatch from(::Block const& block);
+#endif
     // NOLINTEND
 
 public:
@@ -35,8 +45,6 @@ public:
     MCNAPI bool $test(::Block const& block, ::IRandom&) const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

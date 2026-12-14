@@ -7,20 +7,21 @@
 #include "mc/network/Packet.h"
 #include "mc/network/packet/ClientboundAttributeLayerSyncPacketPayload.h"
 #include "mc/network/packet/cerealize/core/SerializationMode.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
 class BinaryStream;
 class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class ClientboundAttributeLayerSyncPacket : public ::ll::PayloadPacket<::ClientboundAttributeLayerSyncPacketPayload> {
+class ClientboundAttributeLayerSyncPacket : public ::Packet {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SerializationMode> mSerializationMode;
+    ::ClientboundAttributeLayerSyncPacketPayload mPayload;
+    ::SerializationMode                          mSerializationMode;
     // NOLINTEND
 
 public:
@@ -42,10 +43,17 @@ public:
 
     virtual void write(::BinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) const /*override*/;
 
-    virtual void write(::BinaryStream& stream) const /*override*/;
-
+#if defined(LL_PLAT_A)
     virtual ::Bedrock::Result<void>
     read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
+#endif
+
+    virtual void write(::BinaryStream& stream) const /*override*/;
+
+#if !defined(LL_PLAT_A)
+    virtual ::Bedrock::Result<void>
+    read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
+#endif
 
     virtual bool disallowBatching() const /*override*/;
 
@@ -59,6 +67,42 @@ public:
 
     virtual ::Bedrock::Result<void>
     _read(::ReadOnlyBinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
+
+    virtual ~ClientboundAttributeLayerSyncPacket() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ClientboundAttributeLayerSyncPacket();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ClientboundAttributeLayerSyncPacket() = default;
+#endif
+
+    explicit ClientboundAttributeLayerSyncPacket(::ClientboundAttributeLayerSyncPacketPayload);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -80,10 +124,17 @@ public:
 
     MCNAPI void $write(::BinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) const;
 
-    MCNAPI void $write(::BinaryStream& stream) const;
-
+#if defined(LL_PLAT_A)
     MCNAPI ::Bedrock::Result<void>
     $read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx);
+#endif
+
+    MCNAPI void $write(::BinaryStream& stream) const;
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Result<void>
+    $read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx);
+#endif
 
     MCNAPI bool $disallowBatching() const;
 
@@ -96,8 +147,6 @@ public:
     MCNAPI ::Bedrock::Result<void> $_read(::ReadOnlyBinaryStream& stream);
 
     MCNAPI ::Bedrock::Result<void> $_read(::ReadOnlyBinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx);
-
-
     // NOLINTEND
 
 public:

@@ -6,16 +6,19 @@ struct LabelSlot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkf24c41;
-    ::ll::UntypedStorage<4, 4> mUnk47f13b;
-    ::ll::UntypedStorage<4, 4> mUnka61460;
-    ::ll::UntypedStorage<4, 4> mUnk7b7265;
-    ::ll::UntypedStorage<8, 8> mUnk18d4e2;
+    ::ll::UntypedStorage<4, 4> mUnkcbc848;
+    ::ll::UntypedStorage<4, 4> mUnk6fb42f;
+    ::ll::UntypedStorage<4, 4> mUnk11b5c7;
+    ::ll::UntypedStorage<4, 4> mUnk55cfae;
+    ::ll::UntypedStorage<8, 8> mUnkbc21e7;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     LabelSlot& operator=(LabelSlot const&);
-    LabelSlot(LabelSlot const&);
     LabelSlot();
+#endif
+    // NOLINTEND
 };

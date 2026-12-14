@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/deps/script_core/script_engine/scripting/Closure.h"
 #include "mc/scripting/modules/minecraft/poi/OccupancyFilter.h"
 
 // auto generated forward declare list
@@ -18,6 +16,8 @@ namespace ScriptModuleMinecraft::Poi::Block { struct ScriptNameFilter; }
 namespace ScriptModuleMinecraft::Poi::Block { struct ScriptTagFilter; }
 namespace ScriptModuleMinecraft::Poi::Block { struct ScriptType; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0, typename... T1> class Closure; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft::Poi::Block {
@@ -26,9 +26,9 @@ struct ScriptManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Poi::Manager*>                 mManager;
-    ::ll::TypedStorage<8, 8, ::Poi::Registry const*>          mRegistry;
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
+    ::Poi::Manager*                mManager;
+    ::Poi::Registry const*         mRegistry;
+    ::Scripting::WeakLifetimeScope mScope;
     // NOLINTEND
 
 public:
@@ -55,6 +55,18 @@ public:
         ushort                                                                blockRadius,
         ::std::optional<::ScriptModuleMinecraft::Poi::Block::OccupancyFilter> occupancyFilter
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptManager(::Poi::Manager&, ::Poi::Registry const&, ::Scripting::WeakLifetimeScope);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptManager();
     // NOLINTEND
 
 public:

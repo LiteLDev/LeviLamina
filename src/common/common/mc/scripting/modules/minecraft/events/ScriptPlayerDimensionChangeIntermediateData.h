@@ -10,6 +10,7 @@
 // auto generated forward declare list
 // clang-format off
 class Level;
+class Player;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -18,19 +19,33 @@ struct ScriptPlayerDimensionChangeIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayer;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                           mFromDimension;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                   mFromLocation;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                           mToDimension;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                   mToLocation;
-    ::ll::TypedStorage<8, 8, ::Level&>                                  mLevel;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayer;
+    ::DimensionType                          mFromDimension;
+    ::Vec3                                   mFromLocation;
+    ::DimensionType                          mToDimension;
+    ::Vec3                                   mToLocation;
+    ::Level&                                 mLevel;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerDimensionChangeIntermediateData(
+        ::Player const&,
+        ::DimensionType&,
+        ::Vec3,
+        ::DimensionType&,
+        ::Vec3,
+        ::Level&
+    );
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptPlayerDimensionChangeIntermediateData& operator=(ScriptPlayerDimensionChangeIntermediateData const&);
-    ScriptPlayerDimensionChangeIntermediateData(ScriptPlayerDimensionChangeIntermediateData const&);
     ScriptPlayerDimensionChangeIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

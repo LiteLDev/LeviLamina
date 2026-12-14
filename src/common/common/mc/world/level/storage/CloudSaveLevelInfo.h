@@ -5,32 +5,35 @@
 // auto generated forward declare list
 // clang-format off
 class CompoundTag;
+class ListTag;
 // clang-format on
 
 class CloudSaveLevelInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mDriveItemId;
-    ::ll::TypedStorage<8, 32, ::std::string> mCTag;
-    ::ll::TypedStorage<8, 32, ::std::string> mUserId;
-    ::ll::TypedStorage<8, 32, ::std::string> mFileName;
-    ::ll::TypedStorage<1, 1, bool>           mNeedsUpload;
-    ::ll::TypedStorage<8, 32, ::std::string> mLastUpdated;
+    ::std::string mDriveItemId;
+    ::std::string mCTag;
+    ::std::string mUserId;
+    ::std::string mFileName;
+    bool          mNeedsUpload;
+    ::std::string mLastUpdated;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CloudSaveLevelInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CloudSaveLevelInfo();
+#endif
+
     MCNAPI CloudSaveLevelInfo(::CloudSaveLevelInfo const&);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI explicit CloudSaveLevelInfo(::CompoundTag const& tag);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI CloudSaveLevelInfo(
         ::std::string driveItemId,
         ::std::string cTag,
@@ -41,28 +44,93 @@ public:
     );
 #endif
 
-    MCNAPI ::CloudSaveLevelInfo& operator=(::CloudSaveLevelInfo&&);
+    MCNAPI ~CloudSaveLevelInfo();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& cTag() const;
+
+    MCNAPI ::std::string const& fileName() const;
+
+    MCNAPI bool const hasInfo() const;
+
+    MCNAPI ::std::string const& lastUpdated() const;
+
+    MCNAPI bool const& needsUpload() const;
+
+    MCNAPI bool operator!=(::CloudSaveLevelInfo const& other) const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::CloudSaveLevelInfo& operator=(::CloudSaveLevelInfo const&);
 
-#ifdef LL_PLAT_C
-    MCNAPI bool operator==(::CloudSaveLevelInfo const& other) const;
+    MCNAPI ::CloudSaveLevelInfo& operator=(::CloudSaveLevelInfo&&);
+#endif
 
+#if !defined(LL_PLAT_S)
+    MCNAPI bool operator==(::CloudSaveLevelInfo const& other) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void serialize(::CompoundTag& tag) const;
 #endif
 
-    MCNAPI ~CloudSaveLevelInfo();
+#if defined(LL_PLAT_A)
+    MCNAPI void setCloudFileName(::std::string const& fileName);
+
+    MCNAPI void setNeedsUpload(bool const& needsUpload);
+
+    MCNAPI ::std::string const& userId() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CloudSaveLevelInfo() = default;
+#endif
+
+#if !defined(LL_PLAT_C)
+    explicit CloudSaveLevelInfo(::CompoundTag const& tag);
+#endif
+
+    explicit CloudSaveLevelInfo(::ListTag const&);
+
+#if defined(LL_PLAT_S)
+    CloudSaveLevelInfo(
+        ::std::string driveItemId,
+        ::std::string cTag,
+        ::std::string userId,
+        ::std::string filename,
+        ::std::string lastUpdated,
+        bool          needsUpload
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    CloudSaveLevelInfo& operator=(CloudSaveLevelInfo const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::CloudSaveLevelInfo const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::CompoundTag const& tag);
+    MCNAPI void* $constructor(::CloudSaveLevelInfo const&);
 
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::CompoundTag const& tag);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::std::string driveItemId,
         ::std::string cTag,
         ::std::string userId,
@@ -76,6 +144,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

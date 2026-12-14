@@ -11,6 +11,16 @@ namespace Webview {
 
 struct Extension {
 public:
+    // Extension inner types define
+    using JSFunctionOnLoaded = ::std::function<void(::std::string)>;
+
+#if !defined(LL_PLAT_A)
+    using Message = ::std::string const;
+#endif
+
+    using MessageHandled = bool;
+
+public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~Extension() = default;
@@ -36,13 +46,11 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool $isShutdownInProgress();
 
     MCNAPI void $onShutdown();
 #endif
-
-
     // NOLINTEND
 };
 

@@ -16,41 +16,74 @@ class Abilities {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 240, ::std::array<::Ability, 20>> mAbilities;
+    ::std::array<::Ability, 20> mAbilities;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Abilities& operator=(Abilities const&);
-    Abilities();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI Abilities(::Abilities const& rhs);
-
     MCNAPI explicit Abilities(bool setToDefaults);
+
+    MCNAPI Abilities(::Abilities const& rhs);
 
     MCNAPI void addSaveData(::CompoundTag& parentTag) const;
 
-    MCNAPI void forEachAbility(
-        ::std::function<void(::Ability&, ::AbilitiesIndex)> const& callback,
-        ::Ability::Options                                         requiredOptions
-    );
-
+#if !defined(LL_PLAT_A)
     MCNAPI void forEachAbility(
         ::std::function<void(::Ability const&, char const*)> const& callback,
         ::Ability::Options                                          requiredOptions
     ) const;
+#endif
 
     MCNAPI void forEachAbility(
         ::std::function<void(::Ability const&, ::AbilitiesIndex)> const& callback,
         ::Ability::Options                                               requiredOptions
     ) const;
 
+    MCNAPI void forEachAbility(
+        ::std::function<void(::Ability&, ::AbilitiesIndex)> const& callback,
+        ::Ability::Options                                         requiredOptions
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool getBool(::AbilitiesIndex ability) const;
+
+    MCNAPI float getFloat(::AbilitiesIndex ability) const;
+
+    MCNAPI bool isAnyAbilitySet() const;
+#endif
+
     MCNAPI bool loadSaveData(::CompoundTag const& parentTag);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Abilities& operator=(::Abilities const& rhs);
+
+    MCNAPI void setAbility(::AbilitiesIndex ability, bool value);
+
+    MCNAPI void setAbilityDiff(::AbilitiesIndex ability, bool value, bool& diff);
+#endif
+
     MCNAPI void setFromPermissions(::PlayerPermissionLevel permissions);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void unSet();
+
+    MCNAPI void unSet(::AbilitiesIndex val);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ::Abilities& operator=(::Abilities const& rhs) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Abilities();
     // NOLINTEND
 
 public:
@@ -58,7 +91,13 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::array<::Ability const, 20> _initDefaultAbilities();
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI static char const* getAbilityName(::AbilitiesIndex abilityIndex);
+
+    MCNAPI static ::Ability const& getDefault(::AbilitiesIndex abilityIndex);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::optional<::std::string> getDiff(::Abilities const& lhs, ::Abilities const& rhs);
 #endif
 
@@ -68,11 +107,11 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::string const& DIFF_ABILITIY_AT();
 #endif
 
-    MCAPI static ::Ability& INVALID_ABILITY();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Ability& INVALID_ABILITY();
 
     MCNAPI static ::std::string const& SERIALIZATION_TAG();
     // NOLINTEND
@@ -80,8 +119,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Abilities const& rhs);
+    MCNAPI void* $constructor(bool setToDefaults);
 
-    MCNAPI void* $ctor(bool setToDefaults);
+    MCNAPI void* $constructor(::Abilities const& rhs);
     // NOLINTEND
 };

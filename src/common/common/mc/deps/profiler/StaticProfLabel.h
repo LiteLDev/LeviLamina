@@ -8,14 +8,22 @@ struct StaticProfLabel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnka09dc8;
+    ::ll::UntypedStorage<8, 16> mUnk2da846;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StaticProfLabel() = default;
+
+    StaticProfLabel(char const*, uint64);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     StaticProfLabel& operator=(StaticProfLabel const&);
-    StaticProfLabel(StaticProfLabel const&);
-    StaticProfLabel();
+    // NOLINTEND
 };
 
 } // namespace Bedrock::Profiler::details

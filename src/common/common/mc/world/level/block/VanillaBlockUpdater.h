@@ -63,6 +63,10 @@ public:
 
     MCNAPI static void addUpdaters_1_21_60(::CompoundTagUpdaterContext& context);
 
+#if defined(LL_PLAT_A)
+    MCNAPI static void destroy();
+#endif
+
     MCNAPI static ::CompoundTagUpdaterContext& get();
 
     MCNAPI static void initialize();

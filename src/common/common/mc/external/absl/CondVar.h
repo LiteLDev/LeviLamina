@@ -4,18 +4,26 @@
 
 namespace absl {
 
-class CondVar {
+class CondVar : public ::ll::IndirectReturn<CondVar> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkf34b20;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<8, 8> mUnkd96402;
+#endif
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    CondVar& operator=(CondVar const&);
-    CondVar(CondVar const&);
-    CondVar();
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CondVar() = default;
+
+    CondVar(::absl::CondVar const&) = default;
+
+    ::absl::CondVar& operator=(::absl::CondVar const&) = default;
+#endif
+    // NOLINTEND
 };
 
 } // namespace absl

@@ -8,11 +8,24 @@
 // auto generated forward declare list
 // clang-format off
 namespace Scripting { struct ErrorBinding; }
+struct TimeMarkerError;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
 
 struct ScriptWorldClockReloadTimeMarkerError : public ::Scripting::BaseError {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptWorldClockReloadTimeMarkerError(::TimeMarkerError const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldClockReloadTimeMarkerError();
+    // NOLINTEND
+
 public:
     // static functions
     // NOLINTBEGIN

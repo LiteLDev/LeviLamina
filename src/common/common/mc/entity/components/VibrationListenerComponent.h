@@ -14,7 +14,7 @@ struct VibrationListenerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::VibrationListener>> mVibrationListener;
+    ::std::weak_ptr<::VibrationListener> mVibrationListener;
     // NOLINTEND
 
 public:

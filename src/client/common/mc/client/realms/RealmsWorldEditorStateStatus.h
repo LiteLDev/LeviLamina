@@ -4,6 +4,11 @@
 
 namespace Realms {
 
-enum class RealmsWorldEditorStateStatus : int {};
+enum class RealmsWorldEditorStateStatus : int {
+    NoAction   = 0,
+    InProgress = 1,
+    Done       = 2,
+    Error      = 3,
+};
 
 }

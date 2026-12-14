@@ -17,11 +17,11 @@ struct TransformationProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                                               mTranslation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                               mScaleValue;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                               mScalePivot;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                               mRotationPivot;
-    ::ll::TypedStorage<4, 12, ::BlockTransformationSerializer::RotationBindingType> mRotation;
+    ::Vec3                                               mTranslation;
+    ::Vec3                                               mScaleValue;
+    ::Vec3                                               mScalePivot;
+    ::Vec3                                               mRotationPivot;
+    ::BlockTransformationSerializer::RotationBindingType mRotation;
     // NOLINTEND
 
 public:

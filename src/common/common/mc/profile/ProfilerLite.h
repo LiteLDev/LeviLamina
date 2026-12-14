@@ -5,18 +5,26 @@
 // auto generated inclusion list
 #include "mc/deps/core/file/OutputFileStream.h"
 #include "mc/deps/core/file/PathBuffer.h"
+#if defined(LL_PLAT_C)
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#endif
+#if !defined(LL_PLAT_S)
 #include "mc/network/TrackerType.h"
-#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/profile/ProfilerLiteTelemetry.h"
 
 // auto generated forward declare list
 // clang-format off
 class _ProfilerLiteTimer;
-struct NetworkStatMetrics;
-struct ProfilerResourceUsage;
+#if !defined(LL_PLAT_S)
 namespace Bedrock { class ScopeExit; }
 namespace Core { class Path; }
+#endif
+namespace brstd { template <typename T0, typename T1> class function_ref; }
+#if !defined(LL_PLAT_S)
+struct NetworkStatMetrics;
+struct ProfilerResourceUsage;
+#endif
 // clang-format on
 
 class ProfilerLite {
@@ -54,17 +62,22 @@ public:
         RenderTickLast  = 15,
     };
 
+    using EventSource = ::brstd::function_ref<
+        void(::brstd::function_ref<void(::std::string const&, double), void(::std::string const&, double)>)>;
+
+    using EventVisitor = ::brstd::function_ref<void(::std::string const&, double)>;
+
     struct RealtimeFrameData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>                       mGameUpdates;
-        ::ll::TypedStorage<4, 4, uint>                       mFrames;
-        ::ll::TypedStorage<4, 4, float>                      mFPS;
-        ::ll::TypedStorage<4, 4, float>                      mGameUpdateFPS;
-        ::ll::TypedStorage<4, 4, float>                      mFrameTime;
-        ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds> mLastFrame;
-        ::ll::TypedStorage<1, 1, bool>                       mFirstFrame;
+        uint                       mGameUpdates;
+        uint                       mFrames;
+        float                      mFPS;
+        float                      mGameUpdateFPS;
+        float                      mFrameTime;
+        ::std::chrono::nanoseconds mLastFrame;
+        bool                       mFirstFrame;
         // NOLINTEND
     };
 
@@ -72,84 +85,91 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, char const*>                                 mName;
-        ::ll::TypedStorage<4, 4, ::ProfilerLite::ScopeTag>                    mScope;
-        ::ll::TypedStorage<4, 4, ::ProfilerLite::ScopeTag>                    mBaseScope;
-        ::ll::TypedStorage<8, 8, ::ProfilerLite::ScopedData*>                 mParent;
-        ::ll::TypedStorage<4, 4, int>                                         mTabCount;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ProfilerLite::ScopedData*>> mChildren;
-        ::ll::TypedStorage<4, 4, int>                                         mHitCount;
-        ::ll::TypedStorage<8, 8, double>                                      mTotalTime;
-        ::ll::TypedStorage<8, 8, double>                                      mTotalInclusiveTime;
-        ::ll::TypedStorage<8, 8, double>                                      mMaxTimePerLoop;
-        ::ll::TypedStorage<8, 8, double>                                      mFrameAccumulatedTime;
+        char const*                                mName;
+        ::ProfilerLite::ScopeTag                   mScope;
+        ::ProfilerLite::ScopeTag                   mBaseScope;
+        ::ProfilerLite::ScopedData*                mParent;
+        int                                        mTabCount;
+        ::std::vector<::ProfilerLite::ScopedData*> mChildren;
+        int                                        mHitCount;
+        double                                     mTotalTime;
+        double                                     mTotalInclusiveTime;
+        double                                     mMaxTimePerLoop;
+        double                                     mFrameAccumulatedTime;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
         MCNAPI void resetRecursive();
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI ~ScopedData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
 
-    using EventSource = ::brstd::function_ref<
-        void(::brstd::function_ref<void(::std::string const&, double), void(::std::string const&, double)>)>;
-
-    using EventVisitor = ::brstd::function_ref<void(::std::string const&, double)>;
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 144, ::std::array<::ProfilerLite::ScopedData*, 18>> mCustomScopeDatas;
-    ::ll::TypedStorage<8, 96, ::ProfilerLite::ScopedData>                     mUninitializedScopedData;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>              mLogFileName;
-    ::ll::TypedStorage<8, 296, ::Core::OutputFileStream>                      mLogFile;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>              mScreenLoadLogFileName;
-    ::ll::TypedStorage<8, 296, ::Core::OutputFileStream>                      mScreenLoadLogFile;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>              mEventLogFileName;
-    ::ll::TypedStorage<8, 296, ::Core::OutputFileStream>                      mEventLogFile;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>              mSecondaryLogFileName;
-    ::ll::TypedStorage<8, 296, ::Core::OutputFileStream>                      mSecondaryLogFile;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>              mSecondaryScreenLoadLogFileName;
-    ::ll::TypedStorage<8, 296, ::Core::OutputFileStream>                      mSecondaryScreenLoadLogFile;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>              mSecondaryEventLogFileName;
-    ::ll::TypedStorage<8, 296, ::Core::OutputFileStream>                      mSecondaryEventLogFile;
-#ifdef LL_PLAT_C
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mMemTrackerConfigurationToggleSubscription;
+    ::std::array<::ProfilerLite::ScopedData*, 18> mCustomScopeDatas;
+    ::ProfilerLite::ScopedData                    mUninitializedScopedData;
+    ::Core::PathBuffer<::std::string>             mLogFileName;
+    ::Core::OutputFileStream                      mLogFile;
+    ::Core::PathBuffer<::std::string>             mScreenLoadLogFileName;
+    ::Core::OutputFileStream                      mScreenLoadLogFile;
+    ::Core::PathBuffer<::std::string>             mEventLogFileName;
+    ::Core::OutputFileStream                      mEventLogFile;
+    ::Core::PathBuffer<::std::string>             mSecondaryLogFileName;
+    ::Core::OutputFileStream                      mSecondaryLogFile;
+    ::Core::PathBuffer<::std::string>             mSecondaryScreenLoadLogFileName;
+    ::Core::OutputFileStream                      mSecondaryScreenLoadLogFile;
+    ::Core::PathBuffer<::std::string>             mSecondaryEventLogFileName;
+    ::Core::OutputFileStream                      mSecondaryEventLogFile;
+#if defined(LL_PLAT_C)
+    ::Bedrock::PubSub::Subscription mMemTrackerConfigurationToggleSubscription;
 #endif
-    ::ll::TypedStorage<4, 4, float>                                                 mSecondsPerUpdate;
-    ::ll::TypedStorage<8, 8, double>                                                mTime;
-    ::ll::TypedStorage<8, 8, double>                                                mStartTime;
-    ::ll::TypedStorage<8, 8, double>                                                mNextUpdateTime;
-    ::ll::TypedStorage<8, 8, double>                                                mLastUpdateTime;
-    ::ll::TypedStorage<8, 8, double>                                                mBenchmarkModeTime;
-    ::ll::TypedStorage<4, 4, int>                                                   mTicksToNextMemoryUpdate;
-    ::ll::TypedStorage<1, 1, bool>                                                  mBenchmarkModeDone;
-    ::ll::TypedStorage<1, 1, bool>                                                  mBenchmarkModeIsSetup;
-    ::ll::TypedStorage<1, 1, bool>                                                  mDefaultEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                                  mForceEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                                  mShouldCheckTreatments;
-    ::ll::TypedStorage<1, 1, bool>                                                  mCanLogToSecondaryFile;
-    ::ll::TypedStorage<8, 8, ::_ProfilerLiteTimer*>                                 mActiveScope;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::thread::id, ::_ProfilerLiteTimer*>> mThreadedActiveScopes;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mCurrentGamestate;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                            mDebugServerTickTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                            mDebugServerNetworkTime;
-    ::ll::TypedStorage<4, 4, float>                                                 mDebugRemoteServerTickTime;
-    ::ll::TypedStorage<8, 72, ::ProfilerLiteTelemetry>                              mTelemetry;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mCachedProfileString;
-    ::ll::TypedStorage<4, 16, ::std::array<uint, 4>>                                mLastNetworkStatSampleNum;
-    ::ll::TypedStorage<8, 8, uint64>                                                mPrevTotalBytesWritten;
-    ::ll::TypedStorage<8, 8, uint64>                                                mPrevTotalBytesRead;
-    ::ll::TypedStorage<8, 40, ::ProfilerLite::RealtimeFrameData>                    mFrameData;
+    float                                                                                   mSecondsPerUpdate;
+    double                                                                                  mTime;
+    double                                                                                  mStartTime;
+    double                                                                                  mNextUpdateTime;
+    double                                                                                  mLastUpdateTime;
+    double                                                                                  mBenchmarkModeTime;
+    int                                                                                     mTicksToNextMemoryUpdate;
+    bool                                                                                    mBenchmarkModeDone;
+    bool                                                                                    mBenchmarkModeIsSetup;
+    bool                                                                                    mDefaultEnabled;
+    bool                                                                                    mForceEnabled;
+    bool                                                                                    mShouldCheckTreatments;
+    bool                                                                                    mCanLogToSecondaryFile;
+    ::_ProfilerLiteTimer*                                                                   mActiveScope;
+    ::std::map<LL_PLATVAL_CA(::std::thread::id, ::std::__thread_id), ::_ProfilerLiteTimer*> mThreadedActiveScopes;
+    ::std::string                                                                           mCurrentGamestate;
+    ::std::chrono::nanoseconds                                                              mDebugServerTickTime;
+    ::std::chrono::nanoseconds                                                              mDebugServerNetworkTime;
+    float                                                                                   mDebugRemoteServerTickTime;
+    ::ProfilerLiteTelemetry                                                                 mTelemetry;
+    ::std::string                                                                           mCachedProfileString;
+    ::std::array<uint, 4>                                                                   mLastNetworkStatSampleNum;
+    uint64                                                                                  mPrevTotalBytesWritten;
+    uint64                                                                                  mPrevTotalBytesRead;
+    ::ProfilerLite::RealtimeFrameData                                                       mFrameData;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void _getProfileStringRecursive(
         ::ProfilerLite::ScopedData& scope,
         uint64&                     writeCount,
@@ -162,13 +182,31 @@ public:
     MCNAPI void applyProfilerOptions(bool isClientDiagnosticsEnabled);
 #endif
 
-    MCNAPI ::_ProfilerLiteTimer* getActiveScope(::std::thread::id threadId);
+#if defined(LL_PLAT_A)
+    MCNAPI void calculateAndSetServerNetworkTime(::std::chrono::steady_clock::time_point tp);
 
-#ifdef LL_PLAT_C
+    MCNAPI void calculateAndSetServerTickTimes(::std::chrono::steady_clock::time_point tp);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::_ProfilerLiteTimer* getActiveScope(::std::thread::id threadId);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::chrono::nanoseconds getServerTickTime() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::Bedrock::ScopeExit init(::Core::Path const& logFilePath);
 
     MCNAPI void initWithFlightingAndOptions(bool isClientDiagnosticsEnabled);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isBenchmarkModeDone();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void logMultipleTimedEvents(
         ::brstd::function_ref<
             void(::brstd::function_ref<void(::std::string const&, double), void(::std::string const&, double)>)> events
@@ -179,9 +217,11 @@ public:
     MCNAPI void reset();
 #endif
 
+#if !defined(LL_PLAT_A)
     MCNAPI void setActiveScope(::std::thread::id threadId, ::_ProfilerLiteTimer* newScope);
+#endif
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool tick(
         bool                           isVSynced,
         bool                           frameDiscarded,
@@ -191,15 +231,27 @@ public:
         bool                           logPackets
     );
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ProfilerLite();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ProfilerLite() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static void
     _writeHeadersIfEmpty(::std::string const& header, ::Core::Path logFileName, ::Core::OutputFileStream& file);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI static void getNetworkStats(::NetworkStatMetrics& stats, uint& lastSampleNum, ::TrackerType type);
 #endif
     // NOLINTEND
@@ -207,6 +259,18 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::ProfilerLite& gProfilerLiteInstance();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::ProfilerLite& gProfilerLiteInstance();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::__thread_id& sEmptyThreadID();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

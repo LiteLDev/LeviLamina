@@ -3,13 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/ResultSensorEntryDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
-class Vec3;
-struct WorldBlockPosition;
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -21,30 +18,39 @@ struct FindJumpableBlockSensorEntryDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>
-        mTargetBlockPosMemory;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::Vec3>> mJumpVelocityMemory;
-    ::ll::TypedStorage<4, 4, int>                                                                  mSearchRange;
-    ::ll::TypedStorage<4, 4, int>                                                                  mSearchHeight;
-    ::ll::TypedStorage<4, 4, uint>                                                                 mMinDistance;
-    ::ll::TypedStorage<4, 4, uint>                                                                 mMinPathLength;
-    ::ll::TypedStorage<4, 4, float>                                                                mMaxVelocity;
-    ::ll::TypedStorage<4, 4, float>                                                                mScaleFactor;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mTargetBlockPosMemory;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mJumpVelocityMemory;
+    int                                            mSearchRange;
+    int                                            mSearchHeight;
+    uint                                           mMinDistance;
+    uint                                           mMinPathLength;
+    float                                          mMaxVelocity;
+    float                                          mScaleFactor;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FindJumpableBlockSensorEntryDefinition& operator=(FindJumpableBlockSensorEntryDefinition const&);
-    FindJumpableBlockSensorEntryDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI FindJumpableBlockSensorEntryDefinition(
         ::SharedTypes::v1_26_30::Brain::MemorySensors::FindJumpableBlockSensorEntryDefinition const&
     );
+#endif
 
     MCNAPI ~FindJumpableBlockSensorEntryDefinition();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    operator==(::SharedTypes::v1_26_30::Brain::MemorySensors::FindJumpableBlockSensorEntryDefinition const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FindJumpableBlockSensorEntryDefinition& operator=(FindJumpableBlockSensorEntryDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -56,19 +62,24 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& TYPE_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindJumpableBlockSensorEntryDefinition const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindJumpableBlockSensorEntryDefinition const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

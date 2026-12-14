@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/InstancedThreadLocal.h"
 #include "mc/util/MultidimensionalArray.h"
 #include "mc/world/level/DividedPos2d.h"
 #include "mc/world/level/levelgen/WorldGenerator.h"
@@ -38,43 +37,36 @@ public:
     // clang-format on
 
     // TheEndGenerator inner types define
+#if !defined(LL_PLAT_A)
+    using CellPos2d = ::DividedPos2d<8>;
+#endif
+
+    using NoiseBuffer = ::Util::MultidimensionalArray<float, 3, 3, 33>;
+
     struct ThreadData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 262144, ::std::array<::Block const*, 32768>> blockBuffer;
+        ::std::array<::Block const*, 32768> blockBuffer;
         // NOLINTEND
     };
-
-    using CellPos2d = ::DividedPos2d<8>;
-
-    using NoiseBuffer = ::Util::MultidimensionalArray<float, 3, 3, 33>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        mLPerlinNoise1;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        mLPerlinNoise2;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        mPerlinNoise1;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SimplexNoise>>       mIslandNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinSimplexNoise>> mMaterialAdjNoise;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::Bedrock::Threading::
-            InstancedThreadLocal<::TheEndGenerator::ThreadData, ::std::allocator<::TheEndGenerator::ThreadData>>>
-                                                                    generatorHelpersPool;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::FixedBiomeSource>> mBiomeSource;
+    ::std::unique_ptr<::PerlinNoise>                                    mLPerlinNoise1;
+    ::std::unique_ptr<::PerlinNoise>                                    mLPerlinNoise2;
+    ::std::unique_ptr<::PerlinNoise>                                    mPerlinNoise1;
+    ::std::unique_ptr<::SimplexNoise>                                   mIslandNoise;
+    ::std::unique_ptr<::PerlinSimplexNoise>                             mMaterialAdjNoise;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(168, 112)> generatorHelpersPool;
+    ::std::unique_ptr<::FixedBiomeSource>                               mBiomeSource;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TheEndGenerator();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TheEndGenerator() /*override*/ = default;
+    virtual ~TheEndGenerator() /*override*/;
 
     virtual void loadChunk(::LevelChunk& levelChunk, bool forceImmediateReplacementDataLoad) /*override*/;
 
@@ -118,37 +110,60 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI TheEndGenerator(::Dimension& dimension, uint seed, ::Biome const* overrideBiome);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) TheEndGenerator(::Dimension& dimension, uint seed, ::Biome const* overrideBiome);
 
-    MCAPI float
-    getIslandHeightValue(int const chunkX, int const chunkZ, int const cellOffsetX, int const cellOffsetZ) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    float getIslandHeightValue(int const chunkX, int const chunkZ, int const cellOffsetX, int const cellOffsetZ) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TheEndGenerator();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isOutsideCentralIslandArea(::ChunkPos const& chunkPos);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Dimension& dimension, uint seed, ::Biome const* overrideBiome);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Dimension& dimension, uint seed, ::Biome const* overrideBiome);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $loadChunk(::LevelChunk& levelChunk, bool forceImmediateReplacementDataLoad);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $loadChunk(::LevelChunk& levelChunk, bool forceImmediateReplacementDataLoad);
 
     MCNAPI bool $structurePostProcessChunk(::ChunkViewSource& neighborhoodIn);
 
-    MCAPI bool $decorationPostProcessChunk(::ChunkViewSource& neighborhood);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $decorationPostProcessChunk(::ChunkViewSource& neighborhood);
 
     MCNAPI void $postProcessMobsAt(::BlockSource& region, int chunkWestBlock, int chunkNorthBlock, ::Random& random);
 
-    MCAPI void $prepareHeights(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $prepareHeights(
         ::BlockVolume&        box,
         ::ChunkPos const&     chunkPos,
         ::std::vector<short>* ZXheights,
         bool                  factorInBeardsAndShavers
     );
 
-    MCAPI ::std::optional<short> $getPreliminarySurfaceLevel(::DividedPos2d<4> worldQuartPos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<short> $getPreliminarySurfaceLevel(
+        ::DividedPos2d<4> worldQuartPos
+    ) const;
 
     MCNAPI ::BiomeArea $getBiomeArea(::BoundingBox const& area, uint scale) const;
 
@@ -166,9 +181,22 @@ public:
         ::ChunkPos const&    pos
     ) const;
 
-    MCAPI void
-    $decorateWorldGenPostProcess(::Biome const& biome, ::LevelChunk& lc, ::BlockSource& source, ::Random& random) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $decorateWorldGenPostProcess(
+        ::Biome const& biome,
+        ::LevelChunk&  lc,
+        ::BlockSource& source,
+        ::Random&      random
+    ) const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIPreliminarySurfaceProvider();
+#endif
     // NOLINTEND
 };

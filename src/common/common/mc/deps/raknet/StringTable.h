@@ -2,12 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated forward declare list
-// clang-format off
-struct StrAndBool;
-namespace DataStructures { class OrderedList; }
-// clang-format on
-
 namespace RakNet {
 
 class StringTable {
@@ -18,8 +12,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StringTable() = default;
+
+    ~StringTable() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void AddReference();
+#endif
+
     MCNAPI static void RemoveReference();
     // NOLINTEND
 

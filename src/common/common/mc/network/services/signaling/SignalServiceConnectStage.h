@@ -13,7 +13,7 @@ enum class SignalServiceConnectStage : int {
     EventLanMessageSent            = 7,
     EventWebRtcMessageReceived     = 8,
     EventLanMessageReceived        = 9,
-    DeprecateEventUnknown          = 10,
+    DEPRECATE_EventUnknown         = 10,
     EventPingSent                  = 11,
     EventWebSocketMessageAccepted  = 12,
     EventWebSocketMessageDelivered = 13,

@@ -19,8 +19,8 @@ class GestureComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mButtonDown;
-    ::ll::TypedStorage<4, 4, uint> mTrackpadButtonId;
+    bool mButtonDown;
+    uint mTrackpadButtonId;
     // NOLINTEND
 
 public:
@@ -36,6 +36,40 @@ public:
         ::UIAnimationController& animationController,
         ::ScreenEvent const&     screenEvent
     ) /*override*/;
+
+    virtual ~GestureComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit GestureComponent(::UIControl& owner);
+
+    MCNAPI void setTrackpadButtonId(uint const buttonId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit GestureComponent(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GestureComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
     // NOLINTEND
 
 public:

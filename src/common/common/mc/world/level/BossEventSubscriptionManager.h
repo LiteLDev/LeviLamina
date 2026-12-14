@@ -9,18 +9,20 @@
 // auto generated forward declare list
 // clang-format off
 class BossEventPacket;
-struct ActorUniqueID;
 namespace Bedrock::PubSub { class Subscription; }
+struct ActorUniqueID;
 // clang-format on
 
 class BossEventSubscriptionManager : public ::Bedrock::EnableNonOwnerReferences,
                                      public ::Bedrock::ImplBase<::BossEventSubscriptionManager> {
 public:
     // BossEventSubscriptionManager inner types define
+#if !defined(LL_PLAT_A)
     using onBossEventSignature = void(::BossEventUpdateType);
 
     using onBossEventWithPacketSignature =
         void(::BossEventUpdateType, ::ActorUniqueID const&, ::BossEventPacket const&);
+#endif
 
 public:
     // virtual functions
@@ -38,5 +40,9 @@ public:
     broadcastBossEvent(::BossEventUpdateType type, ::ActorUniqueID const& id, ::BossEventPacket const& packet) = 0;
 
     virtual bool areBossEventSubscribersReady() const = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~BossEventSubscriptionManager() /*override*/ = default;
+#endif
     // NOLINTEND
 };

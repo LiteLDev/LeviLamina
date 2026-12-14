@@ -4,7 +4,7 @@
 
 namespace cohtml::TextInput {
 
-enum class Direction : int {
+enum class Direction : LL_PLATVAL_SC(uint, int){
     None     = 0,
     Forward  = 1,
     Backward = 2,

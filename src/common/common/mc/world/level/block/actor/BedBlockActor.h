@@ -3,8 +3,18 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/EnumSet.h"
+#include "mc/deps/core/math/Vec3.h"
 #include "mc/legacy/ActorUniqueID.h"
+#include "mc/safety/RedactableString.h"
+#include "mc/world/actor/ActorTerrainInterlockData.h"
+#include "mc/world/level/block/actor/BlockActor.h"
+#include "mc/world/level/block/actor/BlockActorRendererId.h"
 #include "mc/world/level/block/actor/VanillaBlockActor.h"
+#include "mc/world/level/block/actor/component/IVanillaMainBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaRenderBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaTickBlockActorComponent.h"
+#include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,7 +25,6 @@ class BlockSource;
 class CompoundTag;
 class DataLoadHelper;
 class ILevel;
-class IVanillaRenderBlockActorComponent;
 class SaveContext;
 // clang-format on
 
@@ -23,17 +32,11 @@ class BedBlockActor : public ::VanillaBlockActor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>             mDyeColor;
-    ::ll::TypedStorage<1, 1, bool>            mDirty;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mPetSleepingOnBed;
-    ::ll::TypedStorage<8, 8, ::Block const&>  mBedBlock;
+    int             mDyeColor;
+    bool            mDirty;
+    ::ActorUniqueID mPetSleepingOnBed;
+    ::Block const&  mBedBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BedBlockActor& operator=(BedBlockActor const&);
-    BedBlockActor(BedBlockActor const&);
-    BedBlockActor();
 
 public:
     // virtual functions
@@ -58,6 +61,8 @@ public:
     virtual ::std::unique_ptr<::BlockActorDataPacket> _getUpdatePacket(::BlockSource&) /*override*/;
 
     virtual void _onUpdatePacket(::CompoundTag const& data, ::BlockSource& region) /*override*/;
+
+    virtual ~BedBlockActor() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -65,13 +70,31 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit BedBlockActor(::BlockPos const& pos);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool claimPetSleepOnBed(::ActorUniqueID petId);
+
+    MCNAPI int getColorIndex() const;
+
+    MCNAPI void setColorIndex(int color);
+
+    MCNAPI void startSleepingOn();
+#endif
+
     MCNAPI void stopSleepingOn(::BlockSource& region, bool forcefulAwake);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BedBlockActor& operator=(BedBlockActor const&);
+    BedBlockActor();
+    BedBlockActor(BedBlockActor const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos);
+    MCNAPI void* $constructor(::BlockPos const& pos);
     // NOLINTEND
 
 public:
@@ -96,19 +119,23 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForBlockActor();
+#endif
 
     MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
 
-    MCNAPI static void** $vftableForBlockActor();
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
 
     MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

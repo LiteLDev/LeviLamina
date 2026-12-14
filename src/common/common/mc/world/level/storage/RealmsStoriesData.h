@@ -14,23 +14,17 @@ class RealmsStoriesData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk28ab59;
-    ::ll::UntypedStorage<8, 16> mUnk61f101;
-    ::ll::UntypedStorage<8, 8>  mUnk6e3afa;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk913d8e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnkbf0462;
+    ::ll::UntypedStorage<8, 8>                     mUnk6be1a4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsStoriesData& operator=(RealmsStoriesData const&);
-    RealmsStoriesData(RealmsStoriesData const&);
-    RealmsStoriesData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit RealmsStoriesData(::LevelStorage& levelStorage);
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI void clearAllRealmEventsInLevelData();
 #endif
 
@@ -39,13 +33,28 @@ public:
     MCNAPI void setWorldRealmEventPublished(::RealmEventId eventId);
 
     MCNAPI bool wasPlayerRealmEventPublished(::RealmEventId eventId, ::std::string const& xuid) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool wasWorldRealmEventPublished(::RealmEventId eventId) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsStoriesData& operator=(RealmsStoriesData const&);
+    RealmsStoriesData();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::RealmEventId getRealmEventIdFromInternalName(::std::string const& internalName);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string const& getRealmEventInternalName(::RealmEventId eventId);
 #endif
     // NOLINTEND
 
@@ -60,6 +69,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::LevelStorage& levelStorage);
+    MCNAPI void* $constructor(::LevelStorage& levelStorage);
     // NOLINTEND
 };

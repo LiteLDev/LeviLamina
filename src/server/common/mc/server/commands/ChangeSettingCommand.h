@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/Difficulty.h"
+#include "mc/server/commands/Command.h"
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
 #include "mc/server/commands/ServerCommand.h"
 
 // auto generated forward declare list
@@ -23,16 +26,24 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ChangeSettingCommand::Setting>   mSetting;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::Difficulty> mDifficulty;
-    ::ll::TypedStorage<4, 4, int>                               mIntValue;
-    ::ll::TypedStorage<1, 1, bool>                              mBoolValue;
+    ::ChangeSettingCommand::Setting   mSetting;
+    ::SharedTypes::Legacy::Difficulty mDifficulty;
+    int                               mIntValue;
+    bool                              mBoolValue;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const&, ::CommandOutput& output) const /*override*/;
+
+    virtual ~ChangeSettingCommand() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChangeSettingCommand() = default;
     // NOLINTEND
 
 public:

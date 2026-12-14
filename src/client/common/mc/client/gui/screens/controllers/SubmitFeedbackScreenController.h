@@ -18,29 +18,25 @@ class SubmitFeedbackScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>          mAsyncTaskGroup;
-    ::ll::TypedStorage<1, 1, bool>                                    mDirty;
-    ::ll::TypedStorage<1, 1, bool>                                    mPendingAsyncOperation;
-    ::ll::TypedStorage<1, 1, bool>                                    mEnableSubmitButton;
-    ::ll::TypedStorage<1, 1, bool>                                    mShowScreen;
-    ::ll::TypedStorage<1, 1, bool>                                    mSubmitFeedbackInProgress;
-    ::ll::TypedStorage<4, 4, int>                                     mFeedbackTextLimit;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mResponseMsg;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastUpdate;
-    ::ll::TypedStorage<4, 4, uint>                                    mResponseCode;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mIdentifier;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mFeedbackText;
-    ::ll::TypedStorage<4, 4, ::FeedbackType>                          mFeedbackType;
+    ::std::unique_ptr<::TaskGroup>          mAsyncTaskGroup;
+    bool                                    mDirty;
+    bool                                    mPendingAsyncOperation;
+    bool                                    mEnableSubmitButton;
+    bool                                    mShowScreen;
+    bool                                    mSubmitFeedbackInProgress;
+    int                                     mFeedbackTextLimit;
+    ::std::string                           mResponseMsg;
+    ::std::chrono::steady_clock::time_point mLastUpdate;
+    uint                                    mResponseCode;
+    ::std::string                           mIdentifier;
+    ::std::string                           mFeedbackText;
+    ::FeedbackType                          mFeedbackType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SubmitFeedbackScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SubmitFeedbackScreenController() /*override*/ = default;
+    virtual ~SubmitFeedbackScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -63,9 +59,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SubmitFeedbackScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::FeedbackType                           feedbackType,
         ::std::string const&                     identifier,
@@ -74,10 +76,26 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

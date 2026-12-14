@@ -4,6 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/entity/components_json_legacy/MobEffectSubcomponent.h"
+#include "mc/entity/components_json_legacy/OnHitSubcomponent.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/effect/EffectDuration.h"
+#include "mc/world/effect/MobEffect.h"
+#endif
+#include "mc/world/effect/MobEffectInstance.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,7 +23,7 @@ class ArrowEffectSubcomponent : public ::MobEffectSubcomponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mApplyEffectToBlockingTargets;
+    bool mApplyEffectToBlockingTargets;
     // NOLINTEND
 
 public:
@@ -30,6 +36,8 @@ public:
     virtual void doOnHitEffect(::Actor& owner, ::ProjectileComponent& component) /*override*/;
 
     virtual char const* getName() const /*override*/;
+
+    virtual ~ArrowEffectSubcomponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -42,7 +50,13 @@ public:
     MCNAPI void $doOnHitEffect(::Actor& owner, ::ProjectileComponent& component);
 
     MCNAPI char const* $getName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

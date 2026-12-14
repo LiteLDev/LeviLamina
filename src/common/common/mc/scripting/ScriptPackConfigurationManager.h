@@ -11,30 +11,27 @@
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraftNet { struct ScriptNetModuleConfig; }
+#if defined(LL_PLAT_S)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 class ScriptPackConfigurationManager : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::Core::PathBuffer<::std::string>> const>       mConfigDirectory;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::ScriptPackConfiguration>> mPackConfigurations;
-    ::ll::TypedStorage<8, 224, ::ScriptPackConfiguration>                                     mDefaultPackConfiguration;
-    ::ll::TypedStorage<8, 104, ::std::optional<::CommandsRegistryConfiguration>> mCommandsRegistryConfiguration;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>>                              mSentryMaxEventsPerWindow;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::seconds>>           mSentryRateLimitWindow;
+    ::std::optional<::Core::PathBuffer<::std::string>> const       mConfigDirectory;
+    ::std::unordered_map<::std::string, ::ScriptPackConfiguration> mPackConfigurations;
+    ::ScriptPackConfiguration                                      mDefaultPackConfiguration;
+    ::std::optional<::CommandsRegistryConfiguration>               mCommandsRegistryConfiguration;
+    ::std::optional<uint>                                          mSentryMaxEventsPerWindow;
+    ::std::optional<::std::chrono::seconds>                        mSentryRateLimitWindow;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPackConfigurationManager& operator=(ScriptPackConfigurationManager const&);
-    ScriptPackConfigurationManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptPackConfigurationManager() /*override*/;
+    virtual ~ScriptPackConfigurationManager() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -44,28 +41,41 @@ public:
 
     MCNAPI explicit ScriptPackConfigurationManager(::std::optional<::Core::PathBuffer<::std::string>> configDirectory);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::CommandsRegistryConfiguration> const& getCommandsRegistryConfiguration() const;
+
+    MCNAPI ::ScriptPackConfiguration& getDefaultPackConfiguration();
+#endif
+
     MCNAPI ::ScriptModuleMinecraftNet::ScriptNetModuleConfig
     getNetModuleConfig(::std::string const& packIdentifier) const;
 
     MCNAPI ::ScriptPackConfiguration const& getPackConfiguration(::std::string const& packIdentifier) const;
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI void loadConfigs(::cereal::ReflectionCtx const& ctx);
 #endif
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPackConfigurationManager& operator=(ScriptPackConfigurationManager const&);
+    ScriptPackConfigurationManager();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptPackConfigurationManager const&);
+    MCNAPI void* $constructor(::ScriptPackConfigurationManager const&);
 
-    MCNAPI void* $ctor(::std::optional<::Core::PathBuffer<::std::string>> configDirectory);
+    MCNAPI void* $constructor(::std::optional<::Core::PathBuffer<::std::string>> configDirectory);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

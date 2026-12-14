@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
 #include "mc/world/level/GameType.h"
 
 // auto generated forward declare list
@@ -20,9 +18,12 @@ struct OnGroundFlagComponent;
 struct ServerPlayerCurrentMovementComponent;
 struct StateVectorComponent;
 struct WasInWaterFlagComponent;
+template <typename T0> class Optional;
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 namespace FoodExhaustionSystemImpl {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void doFoodExhaustion(

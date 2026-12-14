@@ -16,21 +16,25 @@ struct LevelSummary;
 struct WorldContentSource : public ::ContentSource {
 public:
     // WorldContentSource inner types define
+#if defined(LL_PLAT_C)
     using CanAccessWorldCallback = ::brstd::move_only_function<bool(::LevelSummary const&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using CanAccessWorldCallback = ::brstd::move_only_function<bool(::LevelSummary const&) const>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ILevelListCache*>             mLevelListCache;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LevelSummary>> mLevelSummaryList;
-    ::ll::TypedStorage<8, 64, ::gsl::not_null<::brstd::move_only_function<bool(::LevelSummary const&) const>> const>
-        mCanAccessWorld;
+    ::ILevelListCache*                             mLevelListCache;
+    ::std::vector<::LevelSummary>                  mLevelSummaryList;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCanAccessWorld;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldContentSource() /*override*/ = default;
+    virtual ~WorldContentSource() /*override*/;
 
     virtual void load() /*override*/;
 
@@ -39,6 +43,30 @@ public:
     virtual void deleteContentFiles(::std::vector<::std::shared_ptr<::ContentItem const>> const& items) /*override*/;
 
     virtual void postDeleteContent(::std::vector<::std::shared_ptr<::ContentItem const>> const& items) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    WorldContentSource(::ILevelListCache&, ::brstd::move_only_function<bool(::LevelSummary const&) const>&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    WorldContentSource(::ILevelListCache&, ::brstd::move_only_function<bool(::LevelSummary const&) const>&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldContentSource();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -51,5 +79,13 @@ public:
     MCNAPI void $deleteContentFiles(::std::vector<::std::shared_ptr<::ContentItem const>> const& items);
 
     MCNAPI void $postDeleteContent(::std::vector<::std::shared_ptr<::ContentItem const>> const& items);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

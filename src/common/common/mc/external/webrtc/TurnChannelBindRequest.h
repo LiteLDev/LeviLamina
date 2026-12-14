@@ -19,22 +19,16 @@ class TurnChannelBindRequest : public ::webrtc::StunRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkc9921e;
-    ::ll::UntypedStorage<8, 8>  mUnk6941be;
-    ::ll::UntypedStorage<2, 2>  mUnk43a0b4;
-    ::ll::UntypedStorage<8, 80> mUnk64eeb7;
+    ::ll::UntypedStorage<8, 8>                     mUnkcc77ed;
+    ::ll::UntypedStorage<8, 8>                     mUnkac7ffc;
+    ::ll::UntypedStorage<2, 2>                     mUnkf21dad;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkc34683;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TurnChannelBindRequest& operator=(TurnChannelBindRequest const&);
-    TurnChannelBindRequest(TurnChannelBindRequest const&);
-    TurnChannelBindRequest();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TurnChannelBindRequest() /*override*/ = default;
+    virtual ~TurnChannelBindRequest() /*override*/;
 
     virtual void OnSent() /*override*/;
 
@@ -57,14 +51,30 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TurnChannelBindRequest& operator=(TurnChannelBindRequest const&);
+    TurnChannelBindRequest();
+    TurnChannelBindRequest(TurnChannelBindRequest const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::TurnPort*            port,
         ::webrtc::TurnEntry*           entry,
         ushort                         channel_id,
         ::webrtc::SocketAddress const& ext_addr
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -77,8 +87,6 @@ public:
     MCNAPI void $OnErrorResponse(::webrtc::StunMessage* response);
 
     MCNAPI void $OnTimeout();
-
-
     // NOLINTEND
 
 public:

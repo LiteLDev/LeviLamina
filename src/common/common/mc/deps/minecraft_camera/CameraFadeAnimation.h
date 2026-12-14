@@ -14,26 +14,36 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mTime;
-        ::ll::TypedStorage<4, 4, float> mValue;
+        float mTime;
+        float mValue;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::CameraFadeAnimation::Keyframe>> mKeyframes;
-    ::ll::TypedStorage<4, 4, float>                                           mCurrentValue;
-    ::ll::TypedStorage<4, 4, float>                                           mElapsedTime;
+    ::std::vector<::CameraFadeAnimation::Keyframe> mKeyframes;
+    float                                          mCurrentValue;
+    float                                          mElapsedTime;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void _addKeyframe(float time, float value);
 
     MCNAPI void addFade(float inTime, float requestedHoldTime, float outTime, float targetAlpha);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void advanceTime(float deltaTime);
+
+    MCNAPI float getCurrentValue() const;
+
+    MCNAPI bool isActive() const;
+
+    MCNAPI void reset();
 #endif
     // NOLINTEND
 };

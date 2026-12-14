@@ -21,10 +21,16 @@ class CommandOutput;
 class CommandOutputSender;
 class CommandRegistry;
 class DeferredCommandBase;
+#if defined(LL_PLAT_A)
+class DeferredScriptCommand;
+#endif
 class Experiments;
 class ICommandsContextProvider;
 class ItemRegistryRef;
 class Level;
+#if defined(LL_PLAT_A)
+class Packet;
+#endif
 class Recipes;
 struct MCRESULT;
 struct MinecraftCommandsArguments;
@@ -34,26 +40,20 @@ class MinecraftCommands {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ICommandsContextProvider&>              mContextProvider;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandRegistry>>     mRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandOutputSender>> mOutputSender;
-    ::ll::TypedStorage<1, 1, ::CommandPermissionLevel>                 mOpPermissionLevel;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                 mChatPermissionsCallback;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::std::unique_ptr<::Command>>> mCompiledCommandMap;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::DeferredCommandBase>>>            mDeferredCommands;
-    ::ll::TypedStorage<8, 8, uint64> mDeferredScriptCommandCount;
+    ::ICommandsContextProvider&                                        mContextProvider;
+    ::std::unique_ptr<::CommandRegistry>                               mRegistry;
+    ::std::unique_ptr<::CommandOutputSender>                           mOutputSender;
+    ::CommandPermissionLevel                                           mOpPermissionLevel;
+    ::std::function<bool()>                                            mChatPermissionsCallback;
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::Command>> mCompiledCommandMap;
+    ::std::vector<::std::unique_ptr<::DeferredCommandBase>>            mDeferredCommands;
+    uint64                                                             mDeferredScriptCommandCount;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftCommands& operator=(MinecraftCommands const&);
-    MinecraftCommands(MinecraftCommands const&);
-    MinecraftCommands();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecraftCommands() = default;
+    virtual ~MinecraftCommands();
     // NOLINTEND
 
 public:
@@ -61,12 +61,23 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit MinecraftCommands(::MinecraftCommandsArguments&& args);
 
+#if !defined(LL_PLAT_A)
     MCAPI ::Command* compileCommand(
         ::HashedString const&                       commandStr,
         ::CommandOrigin&                            origin,
         ::CurrentCmdVersion                         commandVersion,
         ::std::function<void(::std::string const&)> onParserError
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCAPI ::Command* compileCommand(
+        ::HashedString const&                       commandStr,
+        ::CommandOrigin&                            origin,
+        ::CurrentCmdVersion const                   commandVersion,
+        ::std::function<void(::std::string const&)> onParserError
+    );
+#endif
 
     MCNAPI void enqueueDeferredCommand(
         ::std::unique_ptr<::CommandContext> context,
@@ -78,10 +89,23 @@ public:
     MCNAPI void
     enqueueDeferredCompiledCommand(::gsl::not_null<::Command*> command, ::std::unique_ptr<::CommandOrigin> origin);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool enqueueDeferredScriptCommand(::std::unique_ptr<::DeferredScriptCommand> scriptCommand);
+#endif
+
     MCAPI ::MCRESULT executeCommand(::CommandContext& context, bool suppressOutput) const;
 
-    MCAPI void handleOutput(::CommandOrigin const& origin, ::CommandOutput const& output) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::CommandOutputSender& getOutputSender() const;
 
+    MCNAPI ::CommandRegistry& getRegistry();
+
+    MCNAPI ::CommandRegistry const& getRegistry() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void handleOutput(::CommandOrigin const& origin, ::CommandOutput const& output) const;
+
+#if !defined(LL_PLAT_A)
     MCNAPI void initCoreEnums(
         ::ItemRegistryRef        itemRegistry,
         ::Level const&           level,
@@ -89,6 +113,17 @@ public:
         ::Experiments const&     experiments,
         ::BaseGameVersion const& worldBaseGameVersion
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void initCoreEnums(
+        ::ItemRegistryRef const  itemRegistry,
+        ::Level const&           level,
+        ::ActorFactory const&    actorFactory,
+        ::Experiments const&     experiments,
+        ::BaseGameVersion const& worldBaseGameVersion
+    );
+#endif
 
     MCNAPI void initCoreEnumsServer(
         ::ActorDefinitionGroup const& actorDefinitionGroup,
@@ -96,13 +131,13 @@ public:
         ::Recipes const&              recipes
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void registerChatPermissionsCallback(::std::function<bool()> callback);
 #endif
 
     MCNAPI ::MCRESULT requestCommandExecution(::CommandContext& context, bool suppressOutput);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::MCRESULT requestCommandExecution(
         ::std::unique_ptr<::CommandOrigin> origin,
         ::std::string const&               commandLine,
@@ -111,10 +146,33 @@ public:
     );
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void runCommand(::Command& command, ::CommandOrigin& origin);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI void
     runCommand(::HashedString const& commandStr, ::CommandOrigin& origin, ::CurrentCmdVersion commandVersion);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    runCommand(::HashedString const& commandStr, ::CommandOrigin& origin, ::CurrentCmdVersion const commandVersion);
+
+    MCNAPI void setOutputSender(::std::unique_ptr<::CommandOutputSender> outputSender);
+
+    MCNAPI void setRegistryNetworkUpdateCallback(::std::function<void(::Packet const&)> callback) const;
+#endif
 
     MCNAPI void tick();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftCommands& operator=(MinecraftCommands const&);
+    MinecraftCommands();
+    MinecraftCommands(MinecraftCommands const&);
     // NOLINTEND
 
 public:
@@ -128,7 +186,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::MinecraftCommandsArguments&& args);
+    MCNAPI void* $constructor(::MinecraftCommandsArguments&& args);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -6,6 +6,18 @@ class PreviousDefinitionsComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::vector<::std::string> const*> mPreviousDefinitions;
+    ::std::vector<::std::string> const* mPreviousDefinitions;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PreviousDefinitionsComponent(::std::vector<::std::string> const*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PreviousDefinitionsComponent();
     // NOLINTEND
 };

@@ -20,17 +20,11 @@ class BlendedMultiNoiseBiomeProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OverworldNoises3d const&> mOverworldNoises;
-    ::ll::TypedStorage<8, 192, ::ParameterList>          mParameterList;
-    ::ll::TypedStorage<8, 8, ::ChunkBlenderFactory&>     mAttenuationFactory;
-    ::ll::TypedStorage<8, 8, ::BiomeRegistry const&>     mBiomeRegistry;
+    ::OverworldNoises3d const& mOverworldNoises;
+    ::ParameterList            mParameterList;
+    ::ChunkBlenderFactory&     mAttenuationFactory;
+    ::BiomeRegistry const&     mBiomeRegistry;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlendedMultiNoiseBiomeProvider& operator=(BlendedMultiNoiseBiomeProvider const&);
-    BlendedMultiNoiseBiomeProvider(BlendedMultiNoiseBiomeProvider const&);
-    BlendedMultiNoiseBiomeProvider();
 
 public:
     // member functions
@@ -49,16 +43,43 @@ public:
         ::ChunkLocalNoiseCache::CacheEntry const& xzCacheEntry,
         ::RTree::Hint*                            hint
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~BlendedMultiNoiseBiomeProvider();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlendedMultiNoiseBiomeProvider& operator=(BlendedMultiNoiseBiomeProvider const&);
+    BlendedMultiNoiseBiomeProvider();
+#endif
+
+#if defined(LL_PLAT_A)
+    BlendedMultiNoiseBiomeProvider& operator=(BlendedMultiNoiseBiomeProvider const&);
+    BlendedMultiNoiseBiomeProvider();
+    BlendedMultiNoiseBiomeProvider(BlendedMultiNoiseBiomeProvider const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::OverworldNoises3d const& overworldNoises,
         ::ParameterList            parameterList,
         ::ChunkBlenderFactory&     attenuatorFactory,
         ::BiomeRegistry const&     biomeRegistry
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

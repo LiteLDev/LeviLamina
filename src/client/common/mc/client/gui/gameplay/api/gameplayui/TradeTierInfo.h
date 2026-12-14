@@ -8,10 +8,10 @@ struct TradeTierInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> tierName;
-    ::ll::TypedStorage<1, 1, bool>           isTierVisible;
-    ::ll::TypedStorage<1, 1, bool>           isTierUnlocked;
-    ::ll::TypedStorage<4, 4, int>            tradeOffers;
+    ::std::string tierName;
+    bool          isTierVisible;
+    bool          isTierUnlocked;
+    int           tradeOffers;
     // NOLINTEND
 };
 

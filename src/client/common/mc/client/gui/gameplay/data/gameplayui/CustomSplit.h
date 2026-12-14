@@ -11,9 +11,9 @@ struct CustomSplit {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::GameplayUI::ContainerSlot> slot;
-    ::ll::TypedStorage<4, 4, int>                         amount;
-    ::ll::TypedStorage<4, 4, int>                         max;
+    ::GameplayUI::ContainerSlot slot;
+    int                         amount;
+    int                         max;
     // NOLINTEND
 };
 

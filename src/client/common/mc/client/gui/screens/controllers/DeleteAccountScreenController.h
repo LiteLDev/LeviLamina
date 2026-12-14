@@ -15,22 +15,18 @@ class DeleteAccountScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>          mIsRealmsEnabled;
-    ::ll::TypedStorage<1, 1, bool>          mConfirm0;
-    ::ll::TypedStorage<1, 1, bool>          mConfirm1;
-    ::ll::TypedStorage<1, 1, bool>          mConfirm2;
-    ::ll::TypedStorage<1, 1, bool>          mConfirm3;
-    ::ll::TypedStorage<8, 336, ::TaskGroup> mTaskGroup;
+    bool        mIsRealmsEnabled;
+    bool        mConfirm0;
+    bool        mConfirm1;
+    bool        mConfirm2;
+    bool        mConfirm3;
+    ::TaskGroup mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DeleteAccountScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DeleteAccountScreenController() /*override*/ = default;
+    virtual ~DeleteAccountScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
     // NOLINTEND
@@ -39,17 +35,45 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit DeleteAccountScreenController(::std::shared_ptr<::MinecraftScreenModel> model);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+
+    MCNAPI void _registerEventHandlers();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeleteAccountScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onOpen();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

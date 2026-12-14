@@ -13,7 +13,7 @@ struct LightDampeningComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar> mLightLevel;
+    uchar mLightLevel;
     // NOLINTEND
 
 public:

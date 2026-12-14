@@ -4,6 +4,11 @@
 
 namespace bgfx {
 
-enum class InitResult : int {};
+enum class InitResult : int {
+    Successful           = 0,
+    Partial_SyncOptional = 1,
+    Partial_SyncRequired = 2,
+    Failed               = 3,
+};
 
 }

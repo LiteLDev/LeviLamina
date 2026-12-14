@@ -11,8 +11,23 @@ struct ItemDeprecatedComponentData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::Legacy::OnConsumeTriggerItemComponent>>
-        legacyOnConsumeTriggerItemComponent;
+    ::std::optional<::SharedTypes::Legacy::OnConsumeTriggerItemComponent> legacyOnConsumeTriggerItemComponent;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ItemDeprecatedComponentData();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

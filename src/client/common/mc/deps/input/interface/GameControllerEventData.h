@@ -15,12 +15,12 @@ union GameControllerEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 44, ::GameControllerButtonEvent>  buttonEvent;
-    ::ll::TypedStorage<4, 44, ::GameControllerStickEvent>   stickEvent;
-    ::ll::TypedStorage<4, 44, ::GameControllerTriggerEvent> triggerEvent;
-    ::ll::TypedStorage<1, 44, ::ConnectionStateData>        connectionEvent;
-    ::ll::TypedStorage<1, 44, ::AddClientData>              joinEvent;
-    ::ll::TypedStorage<1, 44, ::ChangeUserData>             changeUserEvent;
-    ::ll::TypedStorage<4, 44, ::TouchPadTouchEventData>     touchPadEvent;
+    ::GameControllerButtonEvent  buttonEvent;
+    ::GameControllerStickEvent   stickEvent;
+    ::GameControllerTriggerEvent triggerEvent;
+    ::ConnectionStateData        connectionEvent;
+    ::AddClientData              joinEvent;
+    ::ChangeUserData             changeUserEvent;
+    ::TouchPadTouchEventData     touchPadEvent;
     // NOLINTEND
 };

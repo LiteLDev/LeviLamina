@@ -17,11 +17,10 @@ class LocalConnector : public ::Connector, public ::std::enable_shared_from_this
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::std::mutex>         mMutex;
-    ::ll::TypedStorage<8, 176, ::NetworkIdentifier> mLocalId;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::NetworkIdentifier, ::std::weak_ptr<::LocalConnector>>>
-                                                                      mConnectionsMap;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::function<void()>>> mCallbackQueue;
+    ::std::mutex                                                                 mMutex;
+    ::NetworkIdentifier                                                          mLocalId;
+    ::std::unordered_map<::NetworkIdentifier, ::std::weak_ptr<::LocalConnector>> mConnectionsMap;
+    ::std::vector<::std::function<void()>>                                       mCallbackQueue;
     // NOLINTEND
 
 public:
@@ -49,11 +48,35 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI LocalConnector(::Connector::ConnectionCallbacks& callbacks, ::NetworkIdentifier const& localId);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool connect(::NetworkIdentifier const& id);
 #endif
 
     MCNAPI void disconnect(bool skipMessage);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void host(::NetworkIdentifier const& id);
+
+    MCNAPI void runEvents();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LocalConnector(::Connector::ConnectionCallbacks& callbacks, ::NetworkIdentifier const& localId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalConnector();
     // NOLINTEND
 
 public:
@@ -63,9 +86,17 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Connector::ConnectionCallbacks& callbacks, ::NetworkIdentifier const& localId);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -86,8 +117,6 @@ public:
     MCNAPI ushort $getIPv6Port() const;
 
     MCNAPI ::TransportLayer $getNetworkType() const;
-
-
     // NOLINTEND
 
 public:

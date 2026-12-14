@@ -19,14 +19,8 @@ class ContextProxy : public ::NetherNet::IContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkaedcad;
+    ::ll::UntypedStorage<8, 24> mUnk772a85;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ContextProxy& operator=(ContextProxy const&);
-    ContextProxy(ContextProxy const&);
-    ContextProxy();
 
 public:
     // virtual functions
@@ -49,7 +43,14 @@ public:
 
     virtual void setLoggingLevel(::NetherNet::LogSeverity min) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual void _logMessage(::NetherNet::LogSeverity level, char const* fmt, char* args) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void _logMessage(::NetherNet::LogSeverity level, char const* fmt, __builtin_va_list args) const
+        /*override*/;
+#endif
     // NOLINTEND
 
 public:
@@ -59,15 +60,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContextProxy& operator=(ContextProxy const&);
+    ContextProxy();
+    ContextProxy(ContextProxy const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::NetherNet::IContext& target);
+    MCNAPI void* $constructor(::NetherNet::IContext& target);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -89,9 +98,13 @@ public:
 
     MCNAPI void $setLoggingLevel(::NetherNet::LogSeverity min);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $_logMessage(::NetherNet::LogSeverity level, char const* fmt, char* args) const;
+#endif
 
-
+#if defined(LL_PLAT_A)
+    MCNAPI void $_logMessage(::NetherNet::LogSeverity level, char const* fmt, __builtin_va_list args) const;
+#endif
     // NOLINTEND
 
 public:

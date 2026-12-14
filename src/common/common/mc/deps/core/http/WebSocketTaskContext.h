@@ -8,15 +8,10 @@ class WebSocketTaskContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16>  mUnk682321;
-    ::ll::UntypedStorage<8, 16>  mUnkaa026c;
-    ::ll::UntypedStorage<8, 336> mUnk151035;
+    ::ll::UntypedStorage<8, 16>                      mUnk599c51;
+    ::ll::UntypedStorage<8, 16>                      mUnk2ad0b6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(336, 240)> mUnkd63d7b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WebSocketTaskContext& operator=(WebSocketTaskContext const&);
-    WebSocketTaskContext(WebSocketTaskContext const&);
 
 public:
     // member functions
@@ -25,9 +20,21 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ~WebSocketTaskContext() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WebSocketTaskContext& operator=(WebSocketTaskContext const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };
 

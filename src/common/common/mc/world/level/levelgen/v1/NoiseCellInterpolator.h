@@ -6,29 +6,65 @@ class NoiseCellInterpolator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::gsl::span<float const>> mInputValues;
-    ::ll::TypedStorage<4, 4, float>                     mNoise000;
-    ::ll::TypedStorage<4, 4, float>                     mNoise100;
-    ::ll::TypedStorage<4, 4, float>                     mNoise001;
-    ::ll::TypedStorage<4, 4, float>                     mNoise101;
-    ::ll::TypedStorage<4, 4, float>                     mNoise010;
-    ::ll::TypedStorage<4, 4, float>                     mNoise110;
-    ::ll::TypedStorage<4, 4, float>                     mNoise011;
-    ::ll::TypedStorage<4, 4, float>                     mNoise111;
-    ::ll::TypedStorage<4, 4, float>                     mValueXY00;
-    ::ll::TypedStorage<4, 4, float>                     mValueXY10;
-    ::ll::TypedStorage<4, 4, float>                     mValueXY01;
-    ::ll::TypedStorage<4, 4, float>                     mValueXY11;
-    ::ll::TypedStorage<4, 4, float>                     mValueY0;
-    ::ll::TypedStorage<4, 4, float>                     mValueY1;
-    ::ll::TypedStorage<4, 4, float>                     mLerpedValue;
-    ::ll::TypedStorage<4, 4, float>                     mXZDeltaSize;
-    ::ll::TypedStorage<4, 4, float>                     mYDeltaSize;
+    ::gsl::span<float const> mInputValues;
+    float                    mNoise000;
+    float                    mNoise100;
+    float                    mNoise001;
+    float                    mNoise101;
+    float                    mNoise010;
+    float                    mNoise110;
+    float                    mNoise011;
+    float                    mNoise111;
+    float                    mValueXY00;
+    float                    mValueXY10;
+    float                    mValueXY01;
+    float                    mValueXY11;
+    float                    mValueY0;
+    float                    mValueY1;
+    float                    mLerpedValue;
+    float                    mXZDeltaSize;
+    float                    mYDeltaSize;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI float getLerpedValue() const;
+#endif
+
     MCNAPI void selectCellXZ(int xzMinMinIdx, int xzMinMaxIdx, int xzMaxMinIdx, int xzMaxMaxIdx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updateForX(uchar x);
+
+    MCNAPI void updateForZ(uchar z);
+
+    MCNAPI NoiseCellInterpolator(::gsl::span<float const> noiseBuffer, int blocksPerCellXZ, int blocksPerCellY);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NoiseCellInterpolator() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit NoiseCellInterpolator(::gsl::span<float const>);
+
+    NoiseCellInterpolator(::gsl::span<float const>, int, int);
+#endif
+
+#if defined(LL_PLAT_A)
+    explicit NoiseCellInterpolator(::gsl::span<float const>);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::gsl::span<float const> noiseBuffer, int blocksPerCellXZ, int blocksPerCellY);
+#endif
     // NOLINTEND
 };

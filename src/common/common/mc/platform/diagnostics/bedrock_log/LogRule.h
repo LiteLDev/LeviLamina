@@ -4,7 +4,7 @@
 
 namespace BedrockLog {
 
-enum class LogRule : int {
+enum class LogRule : LL_PLATVAL_CA(int, uint){
     DefaultRules    = 0,
     ClientAndServer = 1,
 };

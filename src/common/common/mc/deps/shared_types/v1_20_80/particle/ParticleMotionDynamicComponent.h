@@ -17,33 +17,43 @@ struct ParticleMotionDynamicComponent : public ::SharedTypes::v1_20_80::Particle
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 144, ::std::array<::SharedTypes::Legacy::ExpressionNode, 3>> mLinearAccelerationExpr;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode>                   mLinearDragCoefficientExpr;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode>                   mRotationAccelerationExpr;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode>                   mRotationDragCoefficientExpr;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 3> mLinearAccelerationExpr;
+    ::SharedTypes::Legacy::ExpressionNode                  mLinearDragCoefficientExpr;
+    ::SharedTypes::Legacy::ExpressionNode                  mRotationAccelerationExpr;
+    ::SharedTypes::Legacy::ExpressionNode                  mRotationDragCoefficientExpr;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ParticleMotionDynamicComponent& operator=(ParticleMotionDynamicComponent const&);
-    ParticleMotionDynamicComponent();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+    virtual ~ParticleMotionDynamicComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI ParticleMotionDynamicComponent(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent&&);
-
+#if !defined(LL_PLAT_S)
     MCNAPI ParticleMotionDynamicComponent(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent const&);
+
+    MCNAPI ParticleMotionDynamicComponent(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_80::ParticleMotionDynamicComponent&
+    operator=(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent const&);
+
+    MCNAPI ::SharedTypes::v1_20_80::ParticleMotionDynamicComponent&
+    operator=(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ParticleMotionDynamicComponent& operator=(ParticleMotionDynamicComponent const&);
 #endif
     // NOLINTEND
 
@@ -56,18 +66,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent&&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -75,14 +85,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

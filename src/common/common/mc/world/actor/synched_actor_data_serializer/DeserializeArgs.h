@@ -14,16 +14,19 @@ struct DeserializeArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor&>                 mActor;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>> mTargetFrame;
-    ::ll::TypedStorage<8, 8, ::ReplayStateComponent*>  mReplay;
+    ::Actor&                mActor;
+    ::std::optional<uint64> mTargetFrame;
+    ::ReplayStateComponent* mReplay;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     DeserializeArgs& operator=(DeserializeArgs const&);
-    DeserializeArgs(DeserializeArgs const&);
     DeserializeArgs();
+#endif
+    // NOLINTEND
 };
 
 } // namespace SynchedActorDataSerializer

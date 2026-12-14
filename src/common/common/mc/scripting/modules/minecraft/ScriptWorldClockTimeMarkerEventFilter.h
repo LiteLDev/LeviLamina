@@ -18,25 +18,31 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                  mClockName;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mTimeMarkerName;
+    ::std::string                  mClockName;
+    ::std::optional<::std::string> mTimeMarkerName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptWorldClockTimeMarkerEventFilter(ScriptWorldClockTimeMarkerEventFilter const&);
-    ScriptWorldClockTimeMarkerEventFilter();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptWorldClockTimeMarkerEventFilter();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptWorldClockTimeMarkerEventFilter&
     operator=(::ScriptModuleMinecraft::EventFilters::ScriptWorldClockTimeMarkerEventFilter const&);
+#endif
 
     MCNAPI bool
     shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptWorldClockTimeMarkerEventFilterData const& filterData);
+    // NOLINTEND
 
-    MCNAPI ~ScriptWorldClockTimeMarkerEventFilter();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptWorldClockTimeMarkerEventFilter();
+    ScriptWorldClockTimeMarkerEventFilter(ScriptWorldClockTimeMarkerEventFilter const&);
+#endif
     // NOLINTEND
 
 public:
@@ -48,7 +54,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

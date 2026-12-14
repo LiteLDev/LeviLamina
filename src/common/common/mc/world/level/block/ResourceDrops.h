@@ -11,19 +11,19 @@ struct ResourceDrops {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>> mItems;
-    ::ll::TypedStorage<4, 4, int>                         mExperienceCount;
+    ::std::vector<::ItemStack> mItems;
+    int                        mExperienceCount;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~ResourceDrops();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ResourceDrops();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

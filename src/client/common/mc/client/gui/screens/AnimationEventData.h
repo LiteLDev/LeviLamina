@@ -6,6 +6,6 @@ struct AnimationEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> id;
+    uint id;
     // NOLINTEND
 };

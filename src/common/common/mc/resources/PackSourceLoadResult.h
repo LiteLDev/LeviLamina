@@ -6,15 +6,9 @@ struct PackSourceLoadResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk305d64;
-    ::ll::UntypedStorage<8, 24> mUnk718822;
+    ::ll::UntypedStorage<8, 8>  mUnk171816;
+    ::ll::UntypedStorage<8, 24> mUnk211361;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackSourceLoadResult& operator=(PackSourceLoadResult const&);
-    PackSourceLoadResult(PackSourceLoadResult const&);
-    PackSourceLoadResult();
 
 public:
     // member functions
@@ -23,8 +17,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackSourceLoadResult& operator=(PackSourceLoadResult const&);
+    PackSourceLoadResult();
+    PackSourceLoadResult(PackSourceLoadResult const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

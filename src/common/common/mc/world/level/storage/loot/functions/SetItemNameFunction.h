@@ -18,12 +18,8 @@ class SetItemNameFunction : public ::LootItemFunction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
+    ::std::string mName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetItemNameFunction();
 
 public:
     // virtual functions
@@ -31,13 +27,35 @@ public:
     virtual ::LootItemFunction::FunctionType getFunctionType() const /*override*/;
 
     virtual void applyPreVersion(::ItemStackBase& item, ::Random&, ::LootTableContext&) /*override*/;
+
+    virtual ~SetItemNameFunction() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI
     SetItemNameFunction(::std::vector<::std::unique_ptr<::LootItemCondition>>& predicates, ::std::string const& name);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getName() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    SetItemNameFunction(::std::vector<::std::unique_ptr<::LootItemCondition>>& predicates, ::std::string const& name);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SetItemNameFunction();
     // NOLINTEND
 
 public:
@@ -50,7 +68,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::vector<::std::unique_ptr<::LootItemCondition>>& predicates, ::std::string const& name);
+#if !defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::std::vector<::std::unique_ptr<::LootItemCondition>>& predicates, ::std::string const& name);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -59,8 +88,6 @@ public:
     MCNAPI ::LootItemFunction::FunctionType $getFunctionType() const;
 
     MCNAPI void $applyPreVersion(::ItemStackBase& item, ::Random&, ::LootTableContext&);
-
-
     // NOLINTEND
 
 public:

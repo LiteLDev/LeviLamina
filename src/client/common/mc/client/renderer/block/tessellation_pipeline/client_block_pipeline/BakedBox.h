@@ -11,10 +11,10 @@ struct BakedBox {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mCenter;
-    ::ll::TypedStorage<4, 12, ::Vec3> mScale;
-    ::ll::TypedStorage<4, 12, ::Vec3> mRotation;
-    ::ll::TypedStorage<4, 12, ::Vec3> mPivot;
+    ::Vec3 mCenter;
+    ::Vec3 mScale;
+    ::Vec3 mRotation;
+    ::Vec3 mPivot;
     // NOLINTEND
 };
 

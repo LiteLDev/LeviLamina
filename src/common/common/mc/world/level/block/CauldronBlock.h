@@ -3,14 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/deps/shared_types/legacy/LevelEvent.h"
 #include "mc/deps/shared_types/v1_26_20/block/MaterialType.h"
 #include "mc/events/MinecraftEventing.h"
 #include "mc/world/level/ShapeType.h"
 #include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockSupportType.h"
-#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/CauldronLiquidType.h"
 
 // auto generated forward declare list
@@ -21,28 +19,30 @@ class Block;
 class BlockActor;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class CauldronBlockActor;
 class GetCollisionShapeInterface;
 class HitResult;
 class IConstBlockSource;
 class ItemInstance;
 class ItemStack;
+#if !defined(LL_PLAT_S)
 class Level;
+#endif
 class Player;
+#if !defined(LL_PLAT_S)
 class Random;
+#endif
 class Vec3;
-struct BlockAnimateTickData;
-struct Brightness;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+struct BlockAnimateTickData;
+struct Brightness;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class CauldronBlock : public ::ActorBlock {
-public:
-    // prevent constructor by default
-    CauldronBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -100,6 +100,8 @@ public:
     virtual ::Brightness getLight(::Block const& block) const /*override*/;
 
     virtual ::Brightness getLightEmission(::Block const& block) const /*override*/;
+
+    virtual ~CauldronBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -111,17 +113,63 @@ public:
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
+#if !defined(LL_PLAT_A)
     MCAPI void
     setLiquidLevel(::BlockSource& region, ::BlockPos const& pos, int liquidLevel, ::CauldronLiquidType type) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setLiquidLevel(
+        ::BlockSource&             region,
+        ::BlockPos const&          pos,
+        int                        liquidLevel,
+        ::CauldronLiquidType const type
+    ) const;
+#endif
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
-    MCAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _sendCauldronUsedEventToClient(
+        ::Player const&                              player,
+        short                                        itemId,
+        ::MinecraftEventing::POIBlockInteractionType interactionType
+    ) const;
+
+    MCNAPI void _spawnCauldronEvent(
+        ::BlockSource&                    region,
+        ::BlockPos const&                 pos,
+        ::SharedTypes::Legacy::LevelEvent levelEvent
+    ) const;
+
+    MCNAPI bool _useDyeableComponent(
+        ::ItemStack&          itemInstance,
+        ::Player&             player,
+        ::BlockPos const&     pos,
+        ::CauldronBlockActor& blockEntity,
+        ::BlockSource&        region,
+        int                   fillLevel,
+        bool                  isEmpty,
+        bool                  isWater,
+        bool                  isCleanWater
+    ) const;
+
+    MCNAPI void _useInventory(::Player& player, ::ItemStack& current, ::ItemStack& replaceWith, int useCount) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CauldronBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI static void _sendCauldronUsedEventToClient(
         ::Player const&                              player,
         short                                        itemId,
@@ -150,8 +198,19 @@ public:
         ::BlockPos const&                     pos,
         ::SharedTypes::v1_26_20::MaterialType liquidType
     );
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI static bool canReceiveStalactiteDrip(
+        ::BlockSource&                              region,
+        ::BlockPos const&                           pos,
+        ::SharedTypes::v1_26_20::MaterialType const liquidType
+    );
+
+    MCNAPI static int clampLiquidLevel(int fillLevel);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI static void spawnBubbleParticles(::Level& level, ::Vec3 const& pos, ::Random&, int, int count);
 
     MCNAPI static void spawnLavaParticles(::Level& level, ::Vec3 const& pos, ::Random&, int count);
@@ -171,7 +230,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -229,8 +288,6 @@ public:
     MCNAPI ::Brightness $getLight(::Block const& block) const;
 
     MCNAPI ::Brightness $getLightEmission(::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

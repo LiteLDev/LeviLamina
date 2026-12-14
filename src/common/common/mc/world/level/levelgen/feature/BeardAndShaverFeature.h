@@ -6,6 +6,7 @@
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/level/block/BlockDescriptor.h"
 #include "mc/world/level/levelgen/feature/IFeature.h"
+#include "mc/world/level/levelgen/feature/gamerefs_feature/GameRefsFeature.h"
 #include "mc/world/level/levelgen/structure/BoundingBox.h"
 
 // auto generated forward declare list
@@ -17,19 +18,19 @@ class BeardAndShaverFeature : public ::IFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::IFeature>> mFeatureRef;
-    ::ll::TypedStorage<4, 24, ::BoundingBox>         mBoundingBox;
-    ::ll::TypedStorage<4, 4, float>                  mYDelta;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>    mSurfaceBlock;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>    mSupportBlock;
-    ::ll::TypedStorage<4, 4, float>                  mBeardRaggednessMin;
-    ::ll::TypedStorage<4, 4, float>                  mBeardRaggednessMax;
+    ::WeakRef<::IFeature> mFeatureRef;
+    ::BoundingBox         mBoundingBox;
+    float                 mYDelta;
+    ::BlockDescriptor     mSurfaceBlock;
+    ::BlockDescriptor     mSupportBlock;
+    float                 mBeardRaggednessMin;
+    float                 mBeardRaggednessMax;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BeardAndShaverFeature() /*override*/ = default;
+    virtual ~BeardAndShaverFeature() /*override*/;
 
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
     // NOLINTEND
@@ -43,15 +44,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
-
-
     // NOLINTEND
 
 public:

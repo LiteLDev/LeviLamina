@@ -11,8 +11,8 @@ struct SwapActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::ItemStackRequestCereal::SlotInfoData> mSource;
-    ::ll::TypedStorage<8, 40, ::ItemStackRequestCereal::SlotInfoData> mDestination;
+    ::ItemStackRequestCereal::SlotInfoData mSource;
+    ::ItemStackRequestCereal::SlotInfoData mDestination;
     // NOLINTEND
 };
 

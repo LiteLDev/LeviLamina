@@ -16,7 +16,7 @@ struct PickupItemsGoalDefinition : public ::SharedTypes::v1_26_20::PickupItemsGo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mStopIfHoldingItem;
+    bool mStopIfHoldingItem;
     // NOLINTEND
 
 public:

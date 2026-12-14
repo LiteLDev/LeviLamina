@@ -8,7 +8,9 @@
 // auto generated forward declare list
 // clang-format off
 class ISecureStorageKeySystem;
+#if !defined(LL_PLAT_A)
 class SecureStorageKey;
+#endif
 namespace Core { class Path; }
 namespace Core { class PathView; }
 // clang-format on
@@ -30,7 +32,13 @@ public:
 
         virtual void setData(::std::string const& data, ::Core::Path path);
 
-        virtual ~StorageSystem() = default;
+        virtual ~StorageSystem();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
 
     public:
@@ -39,8 +47,14 @@ public:
         MCNAPI bool $getData(::std::string& output, ::Core::Path path);
 
         MCNAPI void $setData(::std::string const& data, ::Core::Path path);
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -48,14 +62,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 80> mUnk915657;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnkd4fbe3;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        FileStorageSystem& operator=(FileStorageSystem const&);
-        FileStorageSystem(FileStorageSystem const&);
-        FileStorageSystem();
 
     public:
         // virtual functions
@@ -63,6 +71,24 @@ public:
         virtual bool getData(::std::string& output, ::Core::Path path) /*override*/;
 
         virtual void setData(::std::string const& data, ::Core::Path path) /*override*/;
+
+        virtual ~FileStorageSystem() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        FileStorageSystem& operator=(FileStorageSystem const&);
+        FileStorageSystem();
+        FileStorageSystem(FileStorageSystem const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
@@ -71,40 +97,36 @@ public:
         MCNAPI bool $getData(::std::string& output, ::Core::Path path);
 
         MCNAPI void $setData(::std::string const& data, ::Core::Path path);
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnk3dbac1;
-    ::ll::UntypedStorage<8, 16> mUnk8a969d;
-    ::ll::UntypedStorage<8, 8>  mUnk7832e5;
-    ::ll::UntypedStorage<8, 64> mUnkd32604;
-    ::ll::UntypedStorage<8, 64> mUnk356a0f;
-    ::ll::UntypedStorage<8, 8>  mUnkf95aee;
-    ::ll::UntypedStorage<8, 8>  mUnke454b5;
-    ::ll::UntypedStorage<8, 8>  mUnk2e3cf8;
-    ::ll::UntypedStorage<8, 8>  mUnk2b701a;
-    ::ll::UntypedStorage<8, 32> mUnkebdbd6;
+    ::ll::UntypedStorage<1, 1>                                        mUnk3dbac1;
+    ::ll::UntypedStorage<8, 16>                                       mUnk78229a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(8, 152)>                    LL_PLATVAL_CA(mUnkb1fd20, mUnk19d117);
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk5af21b;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk408182;
+    ::ll::UntypedStorage<8, 8>                                        mUnk380beb;
+    ::ll::UntypedStorage<8, 8>                                        mUnk4aeb65;
+    ::ll::UntypedStorage<8, 8>                                        mUnk20fe3b;
+    ::ll::UntypedStorage<8, 8>                                        mUnkcdaffc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk23f42a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileSecureStorage& operator=(FileSecureStorage const&);
-    FileSecureStorage(FileSecureStorage const&);
-    FileSecureStorage();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    virtual ~FileSecureStorage() /*override*/ = default;
-#else // LL_PLAT_C
     virtual ~FileSecureStorage() /*override*/;
-#endif
 
     virtual bool add(::std::string const& key, ::std::string const& value) /*override*/;
 
@@ -128,15 +150,11 @@ public:
 
     MCNAPI ::std::string _contentKeyObfuscator(::std::string const& codedData, ::std::string const& identifier);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::SecureStorageKey _getSecureStorageKey() const;
-
-#ifdef LL_PLAT_C
-    MCNAPI bool _init(bool expectedFailure);
 #endif
 
-#ifdef LL_PLAT_S
     MCNAPI bool _init(bool expectedFailure);
-#endif
 
     MCNAPI void _initalizeSymmetricEncyrption(::std::string& symmetricKey, bool force);
 
@@ -144,9 +162,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileSecureStorage& operator=(FileSecureStorage const&);
+    FileSecureStorage();
+    FileSecureStorage(FileSecureStorage const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Core::PathView                    settingsPath,
         ::Core::PathView                    baseSettingsPath,
         ::ISecureStorageKeySystem*          sskSystem,
@@ -158,9 +184,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -173,7 +197,13 @@ public:
     MCNAPI bool $remove(::std::string const& key);
 
     MCNAPI bool $get(::std::string const& key, ::std::string& outValue);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

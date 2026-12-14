@@ -6,7 +6,7 @@ struct EmotePlayedTelemetryDataComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mEmoteProductId;
-    ::ll::TypedStorage<4, 4, int>            mEmoteSlotNumber;
+    ::std::string mEmoteProductId;
+    int           mEmoteSlotNumber;
     // NOLINTEND
 };

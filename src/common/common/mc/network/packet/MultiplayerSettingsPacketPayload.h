@@ -9,6 +9,6 @@ struct MultiplayerSettingsPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::MultiplayerSettingsPacketType> mPacketType;
+    ::MultiplayerSettingsPacketType mPacketType;
     // NOLINTEND
 };

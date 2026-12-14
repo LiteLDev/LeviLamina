@@ -15,6 +15,12 @@ namespace Bedrock {
 
 class ResultLogger {
 public:
+    // ResultLogger inner types define
+#if !defined(LL_PLAT_A)
+    using hook_t = void(::Bedrock::LogLevel, ::LogAreaID, ::std::string const&);
+#endif
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void

@@ -15,19 +15,13 @@ struct GameControllerInputMapping {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::GameControllerButtonBinding>>        buttonBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GameControllerStickBinding>>         stickBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GameControllerTriggerBinding>>       triggerBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GameControllerStickToButtonBinding>> stickToButtonBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::GameControllerStickDirectionToButtonBinding>>
-                                  stickDirectionToButtonBindings;
-    ::ll::TypedStorage<4, 4, int> turnStickId;
+    ::std::vector<::GameControllerButtonBinding>                 buttonBindings;
+    ::std::vector<::GameControllerStickBinding>                  stickBindings;
+    ::std::vector<::GameControllerTriggerBinding>                triggerBindings;
+    ::std::vector<::GameControllerStickToButtonBinding>          stickToButtonBindings;
+    ::std::vector<::GameControllerStickDirectionToButtonBinding> stickDirectionToButtonBindings;
+    int                                                          turnStickId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameControllerInputMapping& operator=(GameControllerInputMapping const&);
-    GameControllerInputMapping();
 
 public:
     // member functions
@@ -38,14 +32,20 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameControllerInputMapping& operator=(GameControllerInputMapping const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GameControllerInputMapping const&);
+    MCNAPI void* $constructor(::GameControllerInputMapping const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

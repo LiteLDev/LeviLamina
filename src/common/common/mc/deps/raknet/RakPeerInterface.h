@@ -8,10 +8,10 @@
 #include "mc/deps/raknet/PacketPriority.h"
 #include "mc/deps/raknet/PacketReliability.h"
 #include "mc/deps/raknet/StartupResult.h"
-#include "mc/deps/raknet/data_structures/List.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace DataStructures { template <typename T0> class List; }
 namespace RakNet { class BitStream; }
 namespace RakNet { class PluginInterface2; }
 namespace RakNet { class RakNetSocket2; }
@@ -112,6 +112,10 @@ public:
         uint                          forceReceiptNumber
     ) = 0;
 
+#if defined(LL_PLAT_A)
+    virtual void SendLoopback(char const*, int const) = 0;
+#endif
+
     virtual uint Send(
         ::RakNet::BitStream const*    bitStream,
         ::PacketPriority              priority,
@@ -122,7 +126,9 @@ public:
         uint                          forceReceiptNumber
     ) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual void SendLoopback(char const* data, int const length) = 0;
+#endif
 
     virtual uint SendList(
         char const**                  data,
@@ -296,7 +302,15 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void DestroyInstance(::RakNet::RakPeerInterface* i);
+#endif
+
     MCNAPI static uint64 Get64BitUniqueRandomNumber();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::RakNet::RakPeerInterface* GetInstance();
+#endif
     // NOLINTEND
 };
 

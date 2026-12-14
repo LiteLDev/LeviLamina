@@ -14,18 +14,14 @@ class AdhocInProgressScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const> mEnableAdhoc;
-    ::ll::TypedStorage<1, 1, bool>       mHasTriggered;
+    bool const mEnableAdhoc;
+    bool       mHasTriggered;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AdhocInProgressScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AdhocInProgressScreenController() /*override*/ = default;
+    virtual ~AdhocInProgressScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
     // NOLINTEND
@@ -33,13 +29,37 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI AdhocInProgressScreenController(::std::shared_ptr<::MinecraftScreenModel> model, bool enableAdhoc);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI AdhocInProgressScreenController(::std::shared_ptr<::MinecraftScreenModel> model, bool const enableAdhoc);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AdhocInProgressScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model, bool enableAdhoc);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model, bool enableAdhoc);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model, bool const enableAdhoc);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -51,8 +71,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

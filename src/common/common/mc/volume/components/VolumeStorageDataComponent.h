@@ -9,6 +9,14 @@ class VolumeStorageDataComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID> mUID;
+    ::mce::UUID mUID;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VolumeStorageDataComponent() = default;
+
+    explicit VolumeStorageDataComponent(::mce::UUID);
     // NOLINTEND
 };

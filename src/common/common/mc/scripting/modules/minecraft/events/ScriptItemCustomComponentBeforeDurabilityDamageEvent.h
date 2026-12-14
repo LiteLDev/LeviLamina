@@ -3,17 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/scripting/modules/minecraft/events/ScriptCustomComponentPubSubConnectors.h"
+#include "mc/scripting/modules/minecraft/events/ScriptCustomComponentBeforeEvent.h"
+#include "mc/scripting/modules/minecraft/events/ScriptCustomComponentPubSubAdapterBeforeEvent.h"
 #include "mc/scripting/modules/minecraft/events/ScriptItemCustomComponentBeforeEvent.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if defined(LL_PLAT_A)
+class ComponentItem;
+#endif
 class ItemStack;
 class Mob;
-namespace ScriptModuleMinecraft { class ScriptActor; }
-namespace ScriptModuleMinecraft { class ScriptItemStack; }
+namespace ScriptModuleMinecraft { template <typename T0, typename... T1> struct ScriptCustomComponentPubSubConnectors; }
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -29,15 +32,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mDurabilityDamage;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>>>
-                                                                                                          mScriptItem;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mHitEntity;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>
-        mAttackingEntity;
+    int                         mDurabilityDamage;
+    ::ll::UntypedStorage<8, 40> mScriptItem;
+    ::ll::UntypedStorage<8, 32> mHitEntity;
+    ::ll::UntypedStorage<8, 32> mAttackingEntity;
     // NOLINTEND
 
 public:
@@ -46,12 +44,75 @@ public:
     virtual void updateEngineEvent(int& durabilityDamage, ::ItemStack& item, ::Actor&, ::Mob&) const /*override*/;
 
     virtual bool shouldCancel() const /*override*/;
+
+    virtual ~ScriptItemCustomComponentBeforeDurabilityDamageEvent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptItemCustomComponentBeforeDurabilityDamageEvent(
+        int&                                  durabilityDamage,
+        ::ItemStack&                          item,
+        ::Actor&                              hitEntity,
+        ::Mob&                                attackingEntity,
+        ::Scripting::WeakLifetimeScope const& scope
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptItemCustomComponentBeforeDurabilityDamageEvent(
+        int&                                  durabilityDamage,
+        ::ItemStack&                          item,
+        ::Actor&                              hitEntity,
+        ::Mob&                                attackingEntity,
+        ::Scripting::WeakLifetimeScope const& scope
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptItemCustomComponentBeforeDurabilityDamageEvent();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ScriptModuleMinecraft::ScriptCustomComponentPubSubConnectors<
+        void(int&, ::ItemStack&, ::Actor&, ::Mob&)> getConnectors(::ComponentItem& item);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        int&                                  durabilityDamage,
+        ::ItemStack&                          item,
+        ::Actor&                              hitEntity,
+        ::Mob&                                attackingEntity,
+        ::Scripting::WeakLifetimeScope const& scope
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -60,8 +121,14 @@ public:
     MCNAPI void $updateEngineEvent(int& durabilityDamage, ::ItemStack& item, ::Actor&, ::Mob&) const;
 
     MCNAPI bool $shouldCancel() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

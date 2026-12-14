@@ -13,10 +13,18 @@ class SortedSplittedPackets {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::RakNet::InternalPacket**> data;
-    ::ll::TypedStorage<4, 4, uint>                       allocation_size;
-    ::ll::TypedStorage<4, 4, uint>                       addedPacketsCount;
-    ::ll::TypedStorage<2, 2, ushort>                     packetId;
+    ::RakNet::InternalPacket** data;
+    uint                       allocation_size;
+    uint                       addedPacketsCount;
+    ushort                     packetId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SortedSplittedPackets() = default;
+
+    ~SortedSplittedPackets() = default;
     // NOLINTEND
 };
 

@@ -5,13 +5,13 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
-#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
-#include "mc/client/network/realms/World.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/client/realms/RealmsMembership.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace Realms { class RealmsMembership; }
+namespace Realms { struct World; }
 // clang-format on
 
 namespace OreUI {
@@ -20,25 +20,22 @@ class RealmsMembershipFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Real
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsMembership>>               mRealmsMembership;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                                     mLifeTimeTracker;
-    ::ll::TypedStorage<1, 2, ::std::optional<::Realms::RealmsMembership::FetchRealmError>> mFetchRealmError;
-    ::ll::TypedStorage<1, 2, ::std::optional<::Realms::RealmsMembership::JoinRealmError>>  mJoinRealmError;
-    ::ll::TypedStorage<8, 736, ::OreUI::FacetTaskTracker<::Realms::World>>                 mFetchRealmTaskTracker;
-    ::ll::TypedStorage<8, 80, ::OreUI::FacetTaskTracker<::Realms::RealmsMembership::JoinRealmResult>>
-                                                                           mJoinRealmTaskTracker;
-    ::ll::TypedStorage<1, 1, ::Realms::RealmsMembership::LeaveRealmResult> mLeaveRealmResult;
-    ::ll::TypedStorage<4, 12, ::OreUI::FacetTaskTracker<::std::monostate>> mLeaveRealmTaskTracker;
+    ::std::shared_ptr<::Realms::RealmsMembership>                mRealmsMembership;
+    ::std::shared_ptr<bool>                                      mLifeTimeTracker;
+    ::std::optional<::Realms::RealmsMembership::FetchRealmError> mFetchRealmError;
+    ::std::optional<::Realms::RealmsMembership::JoinRealmError>  mJoinRealmError;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(624, 736)>             mFetchRealmTaskTracker;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(64, 80)>               mJoinRealmTaskTracker;
+    ::Realms::RealmsMembership::LeaveRealmResult                 mLeaveRealmResult;
+    ::ll::UntypedStorage<4, 12>                                  mLeaveRealmTaskTracker;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsMembershipFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~RealmsMembershipFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -78,15 +75,35 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsMembershipFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[25]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::RealmsMembership> realmsJoinRealm);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::RealmsMembership> realmsJoinRealm);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

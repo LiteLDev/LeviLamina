@@ -8,8 +8,24 @@ struct AsyncProgressCancelInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>           mCancelLabel;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mCancelCallback;
+    ::std::string           mCancelLabel;
+    ::std::function<void()> mCancelCallback;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~AsyncProgressCancelInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

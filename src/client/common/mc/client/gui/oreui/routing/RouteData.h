@@ -16,10 +16,44 @@ struct RouteData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                          mFileName;
-    ::ll::TypedStorage<4, 4, ::OreUI::EntryPoints::RouteFlags>        mScope;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mDefaultRoute;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::SupportedRoute>> mSupportedRoutes;
+    ::std::string                          mFileName;
+    ::OreUI::EntryPoints::RouteFlags       mScope;
+    ::std::string                          mDefaultRoute;
+    ::std::vector<::OreUI::SupportedRoute> mSupportedRoutes;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RouteData(::OreUI::RouteData const&);
+
+    MCNAPI ~RouteData();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    RouteData& operator=(RouteData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::OreUI::RouteData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

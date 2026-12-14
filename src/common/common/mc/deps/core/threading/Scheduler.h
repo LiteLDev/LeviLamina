@@ -9,6 +9,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BackgroundTaskBase;
+#endif
 class WorkerPool;
 // clang-format on
 
@@ -31,71 +34,89 @@ public:
         No  = 1,
     };
 
+#if !defined(LL_PLAT_A)
+    using Clock = ::std::chrono::steady_clock;
+#endif
+
+    using FPSVal = ::SchedulerDetails::FPSVal;
+
     struct CoroutinePolicy {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 64> mUnkd19b34;
-        ::ll::UntypedStorage<4, 4>  mUnk2b34eb;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>                 LL_PLATVAL_CA(mUnkd3a145, mUnkadd5c7);
+        ::ll::UntypedStorage<LL_PLATVAL_CA(4, 8), LL_PLATVAL_CA(4, 8)> LL_PLATVAL_CA(mUnkd60f53, mUnk75fd5b);
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        CoroutinePolicy(::brstd::move_only_function<bool() const>, ::std::thread::id);
+#endif
+
+        ~CoroutinePolicy() = default;
+
+#if defined(LL_PLAT_A)
+        CoroutinePolicy(::brstd::move_only_function<bool() const>, ::std::__thread_id);
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         CoroutinePolicy& operator=(CoroutinePolicy const&);
-        CoroutinePolicy(CoroutinePolicy const&);
         CoroutinePolicy();
+        // NOLINTEND
     };
 
-    class ScopedChangeScheduler {
+    class ScopedChangeScheduler : public ::ll::IndirectReturn<ScopedChangeScheduler> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk3a05ca;
+        ::ll::UntypedStorage<8, 8> mUnk6aca42;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ScopedChangeScheduler() = default;
+
+        ~ScopedChangeScheduler() = default;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         ScopedChangeScheduler& operator=(ScopedChangeScheduler const&);
-        ScopedChangeScheduler(ScopedChangeScheduler const&);
-        ScopedChangeScheduler();
+#endif
+        // NOLINTEND
     };
-
-    using Clock = ::std::chrono::steady_clock;
-
-    using FPSVal = ::SchedulerDetails::FPSVal;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Scheduler::CoroutinePolicy>> mCoroutinePolicy;
-    ::ll::TypedStorage<4, 4, uint>                                           mConsideredGoodFrames;
-    ::ll::TypedStorage<4, 4, uint>                                           mObservedGoodFrames;
-    ::ll::TypedStorage<4, 4, uint>                                           mConsideredBadFrames;
-    ::ll::TypedStorage<4, 4, uint>                                           mObservedBadFrames;
-    ::ll::TypedStorage<2, 2, ushort>                                         mIdealNonBoostedFPS;
-    ::ll::TypedStorage<2, 2, ushort>                                         mIdealFPS;
-    ::ll::TypedStorage<2, 2, ushort>                                         mEffectiveTargetFPS;
-    ::ll::TypedStorage<4, 4, uint>                                           mTotalRunCoroutines;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                     mTotalCoroutineDuration;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                     mPredictedCoroutineDuration;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::WorkerPool>>                mCoroutinePool;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>        mNextStarveCheckTime;
-    ::ll::TypedStorage<4, 4, ::std::thread::id>                              mThreadID;
+    ::std::weak_ptr<::Scheduler::CoroutinePolicy> mCoroutinePolicy;
+    uint                                          mConsideredGoodFrames;
+    uint                                          mObservedGoodFrames;
+    uint                                          mConsideredBadFrames;
+    uint                                          mObservedBadFrames;
+    ushort                                        mIdealNonBoostedFPS;
+    ushort                                        mIdealFPS;
+    ushort                                        mEffectiveTargetFPS;
+    uint                                          mTotalRunCoroutines;
+    ::std::chrono::nanoseconds                    mTotalCoroutineDuration;
+    ::std::chrono::nanoseconds                    mPredictedCoroutineDuration;
+    ::std::unique_ptr<::WorkerPool>               mCoroutinePool;
+    ::std::chrono::steady_clock::time_point       mNextStarveCheckTime;
+    LL_PLATVAL_CA(::std::thread::id, ::std::__thread_id) mThreadID;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Scheduler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    virtual ~Scheduler() /*override*/ = default;
-#else // LL_PLAT_C
     virtual ~Scheduler() /*override*/;
-#endif
-
     // NOLINTEND
 
 public:
@@ -103,34 +124,58 @@ public:
     // NOLINTBEGIN
     MCNAPI Scheduler(::std::string_view name, ::SchedulerDetails::FPSVal idealFPS);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::WorkerPool& getCoroutinePool();
+#endif
+
     MCNAPI void processCoroutines(
         ::std::chrono::nanoseconds     timeSinceSwap,
         ::Scheduler::MinimumTimeBudget ensureNonZeroRunTime,
         ::Scheduler::MaximumTimeBudget limitMaxRunTime
     );
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void queueCallback(::std::shared_ptr<::BackgroundTaskBase> task);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::std::shared_ptr<void> setCoroutinePolicy(::brstd::move_only_function<bool() const> policy);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setIdealFPS(::SchedulerDetails::FPSVal idealFPS);
+
+    MCNAPI void setSchedulingBoost(bool boosted);
+
+    MCNAPI void changeThread(::std::__thread_id newOwner);
+
     MCNAPI ::std::shared_ptr<void> setCoroutinePolicy(::brstd::move_only_function<bool() const> policy);
 #endif
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Scheduler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view name, ::SchedulerDetails::FPSVal idealFPS);
+    MCNAPI void* $constructor(::std::string_view name, ::SchedulerDetails::FPSVal idealFPS);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

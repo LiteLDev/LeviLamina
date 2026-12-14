@@ -17,8 +17,16 @@ struct TargetWhenPushedGoalDefinition : public ::SharedTypes::BaseGoalDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                  mPercentChance;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_21_120::EntityTypes> mEntityTypes;
+    float                                 mPercentChance;
+    ::SharedTypes::v1_21_120::EntityTypes mEntityTypes;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~TargetWhenPushedGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -30,7 +38,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

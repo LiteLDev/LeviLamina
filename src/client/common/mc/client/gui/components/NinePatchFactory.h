@@ -8,23 +8,19 @@
 // auto generated forward declare list
 // clang-format off
 class NinePatchLayer;
-struct IntRectangle;
 namespace mce { class TextureGroup; }
+struct IntRectangle;
 // clang-format on
 
 class NinePatchFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::TextureGroup>> mTextureGroup;
-    ::ll::TypedStorage<8, 56, ::ResourceLocation>                     mResourceLocation;
-    ::ll::TypedStorage<4, 4, int>                                     mWidth;
-    ::ll::TypedStorage<4, 4, int>                                     mHeight;
+    ::std::shared_ptr<::mce::TextureGroup> mTextureGroup;
+    ::ResourceLocation                     mResourceLocation;
+    int                                    mWidth;
+    int                                    mHeight;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NinePatchFactory();
 
 public:
     // member functions
@@ -32,21 +28,28 @@ public:
     MCNAPI
     NinePatchFactory(::std::shared_ptr<::mce::TextureGroup> textureGroup, ::ResourceLocation const& resourceLocation);
 
+    MCNAPI ~NinePatchFactory();
+
     MCNAPI ::std::unique_ptr<::NinePatchLayer>
     createSymmetrical(::IntRectangle const& src, int xCutAt, int yCutAt, float w, float h);
+    // NOLINTEND
 
-    MCNAPI ~NinePatchFactory();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NinePatchFactory();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::mce::TextureGroup> textureGroup, ::ResourceLocation const& resourceLocation);
+    MCNAPI void*
+    $constructor(::std::shared_ptr<::mce::TextureGroup> textureGroup, ::ResourceLocation const& resourceLocation);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

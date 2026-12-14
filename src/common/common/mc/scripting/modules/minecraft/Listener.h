@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraft { class IScriptWorldAfterEvents; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils {
@@ -17,10 +17,51 @@ struct Listener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 16, ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldAfterEvents>>
-                                   mScriptEventsHandle;
-    ::ll::TypedStorage<1, 1, bool> mIsV010;
+    ::Scripting::WeakLifetimeScope mScope;
+    ::ll::UntypedStorage<8, 16>    mScriptEventsHandle;
+    bool                           mIsV010;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI Listener(
+        ::Scripting::WeakLifetimeScope                                                   scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldAfterEvents> events,
+        bool                                                                             isV010
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Listener(
+        ::Scripting::WeakLifetimeScope                                                   scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldAfterEvents> events,
+        bool                                                                             isV010
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Listener();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Scripting::WeakLifetimeScope                                                   scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldAfterEvents> events,
+        bool                                                                             isV010
+    );
+#endif
     // NOLINTEND
 };
 

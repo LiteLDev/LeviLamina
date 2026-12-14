@@ -12,8 +12,24 @@ struct ScriptRecipeCraftingContextConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::PlayerUISlot>>                                 mInputsMappings;
-    ::ll::TypedStorage<8, 64, ::std::optional<::ScriptModuleMinecraft::ScriptRecipeMapping>> mRecipeMapping;
+    ::std::vector<::PlayerUISlot>                                 mInputsMappings;
+    ::std::optional<::ScriptModuleMinecraft::ScriptRecipeMapping> mRecipeMapping;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ScriptRecipeCraftingContextConfig();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

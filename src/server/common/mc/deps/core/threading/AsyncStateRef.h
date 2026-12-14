@@ -2,18 +2,17 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class AsyncStateRef {
+// auto generated forward declare list
+// clang-format off
+struct AsyncState;
+// clang-format on
+
+class AsyncStateRef : public ::ll::IndirectReturn<AsyncStateRef> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk7d86af;
+    ::ll::UntypedStorage<8, 8> mUnk1a2c4e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncStateRef& operator=(AsyncStateRef const&);
-    AsyncStateRef(AsyncStateRef const&);
-    AsyncStateRef();
 
 public:
     // member functions
@@ -22,8 +21,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AsyncStateRef() = default;
+
+    AsyncStateRef(::AsyncStateRef const&) = default;
+
+    AsyncStateRef(::AsyncStateRef&&) = default;
+
+    explicit AsyncStateRef(::AsyncState*);
+
+    ::AsyncStateRef& operator=(::AsyncStateRef const&) = default;
+
+    ::AsyncStateRef& operator=(::AsyncStateRef&&) = default;
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

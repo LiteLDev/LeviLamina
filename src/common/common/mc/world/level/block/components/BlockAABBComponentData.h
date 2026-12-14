@@ -9,8 +9,8 @@ struct BlockAABBComponentData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>    mEnabled;
-    ::ll::TypedStorage<4, 24, ::AABB> mOriginalAABB;
-    ::ll::TypedStorage<4, 24, ::AABB> mTransformedAABB;
+    bool   mEnabled;
+    ::AABB mOriginalAABB;
+    ::AABB mTransformedAABB;
     // NOLINTEND
 };

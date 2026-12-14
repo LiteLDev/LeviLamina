@@ -16,27 +16,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnka3802d;
+        ::ll::UntypedStorage<8, 8> mUnke146d7;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ConnectorEntry& operator=(ConnectorEntry const&);
-        ConnectorEntry(ConnectorEntry const&);
-        ConnectorEntry();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkacb403;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk743c83;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     BiomeComponentConnectorRegistry& operator=(BiomeComponentConnectorRegistry const&);
-    BiomeComponentConnectorRegistry(BiomeComponentConnectorRegistry const&);
     BiomeComponentConnectorRegistry();
+#endif
+    // NOLINTEND
 };
 
 } // namespace EAS

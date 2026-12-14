@@ -14,28 +14,35 @@ class ActionQueue {
 public:
     // ActionQueue inner types declare
     // clang-format off
+#if !defined(LL_PLAT_A)
     class Definition;
+#endif
     // clang-format on
 
     // ActionQueue inner types define
+#if !defined(LL_PLAT_A)
     class Definition {};
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnk56b053;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 48)> mUnkef0536;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActionQueue& operator=(ActionQueue const&);
-    ActionQueue(ActionQueue const&);
-    ActionQueue();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::AgentComponents::Actions::QueueItem pop();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActionQueue& operator=(ActionQueue const&);
+    ActionQueue();
+#endif
     // NOLINTEND
 
 public:

@@ -15,19 +15,27 @@ namespace webrtc {
 
 class PriorityValue : public ::webrtc::StrongAlias<::webrtc::PriorityValueTag, ushort> {
 public:
-    // prevent constructor by default
-    PriorityValue();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit PriorityValue(::webrtc::Priority priority);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PriorityValue(ushort);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PriorityValue();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::Priority priority);
+    MCNAPI void* $constructor(::webrtc::Priority priority);
     // NOLINTEND
 };
 

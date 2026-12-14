@@ -14,6 +14,24 @@ class SignalingConsumerRefCount {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::SignalingService>> mSignalingService;
+    ::Bedrock::NotNullNonOwnerPtr<::SignalingService> mSignalingService;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SignalingConsumerRefCount(::SignalingConsumerRefCount const&) = default;
+
+    explicit SignalingConsumerRefCount(::Bedrock::NotNullNonOwnerPtr<::SignalingService>);
+
+    ~SignalingConsumerRefCount() = default;
+
+    ::SignalingConsumerRefCount& operator=(::SignalingConsumerRefCount const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SignalingConsumerRefCount();
     // NOLINTEND
 };

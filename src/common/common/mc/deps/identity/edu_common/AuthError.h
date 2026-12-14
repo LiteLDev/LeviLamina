@@ -8,31 +8,40 @@ struct AuthError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk6518e2;
-    ::ll::UntypedStorage<4, 8>  mUnkf663fa;
-    ::ll::UntypedStorage<4, 8>  mUnk94f526;
-    ::ll::UntypedStorage<8, 64> mUnk68889d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka078f5;
+    ::ll::UntypedStorage<4, 8>                     mUnk5e950f;
+    ::ll::UntypedStorage<4, 8>                     mUnk5c5d6d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkc1f1eb;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AuthError& operator=(AuthError const&);
-    AuthError(AuthError const&);
-    AuthError();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~AuthError();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    AuthError& operator=(AuthError const&);
+    AuthError();
+#endif
+
+#if !defined(LL_PLAT_S)
+    AuthError& operator=(AuthError const&);
+    AuthError();
+    AuthError(AuthError const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

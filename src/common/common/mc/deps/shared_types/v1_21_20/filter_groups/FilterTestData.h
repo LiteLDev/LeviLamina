@@ -17,30 +17,31 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                    mTest;
-    ::ll::TypedStorage<8, 48, ::std::optional<::std::variant<bool, int, float, ::std::string>>> mSubject;
-    ::ll::TypedStorage<8, 48, ::std::optional<::std::variant<bool, int, float, ::std::string>>> mOperator;
-    ::ll::TypedStorage<8, 48, ::std::optional<::std::variant<bool, int, float, ::std::string>>> mDomain;
-    ::ll::TypedStorage<8, 48, ::std::optional<::std::variant<bool, int, float, ::std::string>>> mValue;
+    ::std::string                                                    mTest;
+    ::std::optional<::std::variant<bool, int, float, ::std::string>> mSubject;
+    ::std::optional<::std::variant<bool, int, float, ::std::string>> mOperator;
+    ::std::optional<::std::variant<bool, int, float, ::std::string>> mDomain;
+    ::std::optional<::std::variant<bool, int, float, ::std::string>> mValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FilterTestData& operator=(FilterTestData const&);
-    FilterTestData();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI FilterTestData(::SharedTypes::v1_21_20::FilterTestData const&);
+
     MCNAPI FilterTestData(::SharedTypes::v1_21_20::FilterTestData&&);
 
-    MCNAPI FilterTestData(::SharedTypes::v1_21_20::FilterTestData const&);
+    MCNAPI ~FilterTestData();
 
     MCNAPI ::SharedTypes::v1_21_20::FilterTestData& operator=(::SharedTypes::v1_21_20::FilterTestData&&);
 
     MCNAPI bool operator==(::SharedTypes::v1_21_20::FilterTestData const&) const;
+    // NOLINTEND
 
-    MCNAPI ~FilterTestData();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FilterTestData& operator=(FilterTestData const&);
     // NOLINTEND
 
 public:
@@ -52,15 +53,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_20::FilterTestData&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::FilterTestData const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_21_20::FilterTestData const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::FilterTestData&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -5,11 +5,11 @@
 namespace Facing {
 
 enum class Rotation : int {
-    None  = 0,
-    Ccw   = 1,
-    Opp   = 2,
-    Cw    = 3,
-    Count = 4,
+    NONE   = 0,
+    CCW    = 1,
+    OPP    = 2,
+    CW     = 3,
+    _count = 4,
 };
 
 }

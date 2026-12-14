@@ -4,13 +4,17 @@
 
 // auto generated inclusion list
 #include "mc/world/inventory/network/ItemStackRequestScope.h"
+#if !defined(LL_PLAT_S)
 #include "mc/world/inventory/network/TypedClientNetId.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class ContainerController;
 class ItemInstance;
+#if !defined(LL_PLAT_S)
 struct ItemStackRequestIdTag;
+#endif
 struct ItemTransferAmount;
 struct SlotData;
 // clang-format on
@@ -19,22 +23,15 @@ struct CreateContainerItemScope {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SlotData const* const>                   mSrcSlot;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContainerController>> mCreatedItemContainerController;
-    ::ll::TypedStorage<8, 16, ::ItemStackRequestScope>                  mItemStackRequestScope;
+    ::SlotData const* const                  mSrcSlot;
+    ::std::shared_ptr<::ContainerController> mCreatedItemContainerController;
+    ::ItemStackRequestScope                  mItemStackRequestScope;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    CreateContainerItemScope();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI CreateContainerItemScope(
         ::ItemStackRequestScope&&                requestScope,
         ::SlotData const&                        createdItemOutputSlot,
@@ -43,21 +40,53 @@ public:
         ::std::shared_ptr<::ContainerController> createdItemOutputContainerController
     );
 
+    MCNAPI ~CreateContainerItemScope();
+
     MCNAPI void _createItemStack(
         ::ItemStackRequestId const& currentRequestId,
         ::SlotData const&           createdItemOutputSlot,
         ::ItemInstance const&       item,
         ::ItemTransferAmount        takeAmount
     );
-
-    MCNAPI ~CreateContainerItemScope();
 #endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CreateContainerItemScope() = default;
+
+    explicit CreateContainerItemScope(::std::nullptr_t);
+
+    CreateContainerItemScope(::CreateContainerItemScope const&) = default;
+
+    CreateContainerItemScope(::CreateContainerItemScope&&) = default;
+
+#if defined(LL_PLAT_S)
+    CreateContainerItemScope(
+        ::ItemStackRequestScope&&                requestScope,
+        ::SlotData const&                        createdItemOutputSlot,
+        ::ItemInstance const&                    item,
+        ::ItemTransferAmount                     takeAmount,
+        ::std::shared_ptr<::ContainerController> createdItemOutputContainerController
+    );
+#endif
+
+    explicit CreateContainerItemScope(::SlotData const&);
+
+#if defined(LL_PLAT_S)
+    ~CreateContainerItemScope() = default;
+#endif
+
+    ::CreateContainerItemScope& operator=(::CreateContainerItemScope const&) = default;
+
+    ::CreateContainerItemScope& operator=(::CreateContainerItemScope&&) = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::CreateContainerItemScope _createInnerScope(
         ::ItemStackRequestScope const&           requestScope,
         ::SlotData const&                        createdItemOutputSlot,
@@ -71,8 +100,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::ItemStackRequestScope&&                requestScope,
         ::SlotData const&                        createdItemOutputSlot,
         ::ItemInstance const&                    item,
@@ -85,8 +114,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

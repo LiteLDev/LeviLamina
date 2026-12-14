@@ -4,7 +4,7 @@
 
 namespace Bedrock::PackedPointer {
 
-template <typename T0, int T1, int T2>
+template <typename T0, bool T1, uint64 T2>
 class Packed {};
 
 } // namespace Bedrock::PackedPointer

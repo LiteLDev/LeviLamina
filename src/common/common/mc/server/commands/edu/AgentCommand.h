@@ -3,8 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#endif
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#endif
 #include "mc/server/commands/CommandItem.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/commands/CommandPosition.h"
 #include "mc/world/actor/agent/agent_components/CollectionSpecification.h"
 #include "mc/world/actor/agent/agent_components/Direction.h"
@@ -14,15 +23,19 @@
 class CommandOrigin;
 class CommandOutput;
 class CommandRegistry;
+#if !defined(LL_PLAT_A)
 class Player;
 namespace AgentCommands { class Command; }
+#endif
 // clang-format on
 
 class AgentCommand : public ::Command {
 public:
     // AgentCommand inner types declare
     // clang-format off
+#if !defined(LL_PLAT_A)
     struct CommandInfo;
+#endif
     // clang-format on
 
     // AgentCommand inner types define
@@ -49,40 +62,44 @@ public:
         Place          = 13,
         SetItem        = 14,
         Till           = 15,
-        Tp             = 16,
+        TP             = 16,
         Transfer       = 17,
         Turn           = 18,
     };
 
-    struct CommandInfo {};
-
+#if !defined(LL_PLAT_A)
     using AgentCommandFunction = ::std::function<::std::unique_ptr<::AgentCommands::Command>(::Player&)>;
 
     using AgentCommandReturnType = ::std::unique_ptr<::AgentCommands::Command>;
 
+    struct CommandInfo {};
+#endif
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::AgentCommand::Mode>                       mMode;
-    ::ll::TypedStorage<1, 1, ::AgentComponents::CollectionSpecification> mCollectMode;
-    ::ll::TypedStorage<1, 1, ::AgentComponents::Direction>               mDirection;
-    ::ll::TypedStorage<8, 8, ::CommandItem>                              mItem;
-    ::ll::TypedStorage<4, 4, int>                                        mSlot;
-    ::ll::TypedStorage<4, 4, int>                                        mDestination;
-    ::ll::TypedStorage<4, 4, int>                                        mQuantity;
-    ::ll::TypedStorage<4, 4, int>                                        mAux;
-    ::ll::TypedStorage<4, 16, ::CommandPosition>                         mPos;
-    ::ll::TypedStorage<4, 16, ::CommandPosition>                         mFacing;
-    ::ll::TypedStorage<1, 1, bool>                                       mIsPosSet;
-    ::ll::TypedStorage<4, 4, ::AgentCommand::FacingResult>               mHaveFacing;
-    ::ll::TypedStorage<4, 4, float>                                      mYRot;
-    ::ll::TypedStorage<1, 1, bool>                                       mIsYRotSet;
+    ::AgentCommand::Mode                       mMode;
+    ::AgentComponents::CollectionSpecification mCollectMode;
+    ::AgentComponents::Direction               mDirection;
+    ::CommandItem                              mItem;
+    int                                        mSlot;
+    int                                        mDestination;
+    int                                        mQuantity;
+    int                                        mAux;
+    ::CommandPosition                          mPos;
+    ::CommandPosition                          mFacing;
+    bool                                       mIsPosSet;
+    ::AgentCommand::FacingResult               mHaveFacing;
+    float                                      mYRot;
+    bool                                       mIsYRotSet;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~AgentCommand() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -92,16 +109,28 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AgentCommand() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void setup(::CommandRegistry& registry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

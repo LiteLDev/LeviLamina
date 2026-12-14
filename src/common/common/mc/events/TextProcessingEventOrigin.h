@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class TextProcessingEventOrigin : int {
-    Unknown            = -1,
+    unknown            = -1,
     ServerChatPublic   = 0,
     ServerChatWhisper  = 1,
     SignText           = 2,
@@ -20,5 +20,5 @@ enum class TextProcessingEventOrigin : int {
     SummonCommand      = 13,
     ServerForm         = 14,
     DataDrivenUI       = 15,
-    Count              = 16,
+    COUNT              = 16,
 };

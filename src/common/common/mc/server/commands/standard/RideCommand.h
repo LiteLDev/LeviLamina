@@ -4,7 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/commands/CommandSelector.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandSelectorBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -45,35 +52,57 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Actor>>       mTargets;
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Actor>>       mVehicle;
-    ::ll::TypedStorage<1, 1, ::RideCommand::VehicleAction>       mAction;
-    ::ll::TypedStorage<1, 1, ::RideCommand::TeleportRules>       mTeleportRules;
-    ::ll::TypedStorage<1, 1, ::RideCommand::VehicleFillType>     mFillType;
-    ::ll::TypedStorage<1, 1, ::RideCommand::RideRules>           mRideRules;
-    ::ll::TypedStorage<8, 8, ::ActorDefinitionIdentifier const*> mActorId;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mEventName;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mActorName;
-    ::ll::TypedStorage<1, 1, bool>                               mNameSet;
+    ::CommandSelector<::Actor>         mTargets;
+    ::CommandSelector<::Actor>         mVehicle;
+    ::RideCommand::VehicleAction       mAction;
+    ::RideCommand::TeleportRules       mTeleportRules;
+    ::RideCommand::VehicleFillType     mFillType;
+    ::RideCommand::RideRules           mRideRules;
+    ::ActorDefinitionIdentifier const* mActorId;
+    ::std::string                      mEventName;
+    ::std::string                      mActorName;
+    bool                               mNameSet;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~RideCommand() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RideCommand() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void setup(::CommandRegistry& registry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

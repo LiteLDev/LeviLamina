@@ -9,8 +9,8 @@ struct ScreenThreshold {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ui::SceneType> mSceneType;
-    ::ll::TypedStorage<4, 4, ::ui::SceneType> mSceneTypeToExclude;
-    ::ll::TypedStorage<4, 4, int>             mThresholdNumberOfScreens;
+    ::ui::SceneType mSceneType;
+    ::ui::SceneType mSceneTypeToExclude;
+    int             mThresholdNumberOfScreens;
     // NOLINTEND
 };

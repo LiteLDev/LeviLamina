@@ -21,8 +21,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::HashedString>> mTemplateItemToPatternIdMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::HashedString>> mPatternIdToTemplateItemMap;
+    ::std::unordered_map<::HashedString, ::HashedString> mTemplateItemToPatternIdMap;
+    ::std::unordered_map<::HashedString, ::HashedString> mPatternIdToTemplateItemMap;
     // NOLINTEND
 
 public:
@@ -32,16 +32,28 @@ public:
 
     MCNAPI ::std::vector<::TrimPattern> getAllEntries() const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::HashedString const& getItemIdByPattern(::HashedString const& patternId) const;
 #endif
 
     MCNAPI ::std::optional<::HashedString> getPatternIdByItem(::HashedString const& itemId) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void initializeFromTrimPatterns(::std::vector<::TrimPattern> const& patterns);
 #endif
 
-    MCAPI void initializeServer(::ItemRegistryRef itemRegistry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void initializeServer(::ItemRegistryRef itemRegistry);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~TrimPatternRegistry();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

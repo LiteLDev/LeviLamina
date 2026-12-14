@@ -12,7 +12,10 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     zip_filelist& operator=(zip_filelist const&);
-    zip_filelist(zip_filelist const&);
     zip_filelist();
+#endif
+    // NOLINTEND
 };

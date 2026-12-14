@@ -4,6 +4,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace gametest { class BaseGameTestInstance; }
 namespace gametest { struct GameTestError; }
 // clang-format on
 
@@ -13,16 +14,10 @@ class GameTestSequence {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk10d998;
-    ::ll::UntypedStorage<8, 8>  mUnk8825e0;
-    ::ll::UntypedStorage<8, 24> mUnkb23583;
+    ::ll::UntypedStorage<4, 4>  mUnk4621e6;
+    ::ll::UntypedStorage<8, 8>  mUnkf4a7a8;
+    ::ll::UntypedStorage<8, 24> mUnkbc1ef2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameTestSequence& operator=(GameTestSequence const&);
-    GameTestSequence(GameTestSequence const&);
-    GameTestSequence();
 
 public:
     // member functions
@@ -42,12 +37,31 @@ public:
 
     MCNAPI void thenFail(::gametest::GameTestError error);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::gametest::GameTestSequence& thenIdle(int tickDelay);
+#endif
+
     MCNAPI void thenSucceed();
 
     MCNAPI ::gametest::GameTestSequence& thenWait(::std::function<::std::optional<::gametest::GameTestError>()> fn);
 
     MCNAPI ::gametest::GameTestSequence&
     thenWaitAfter(int tickDelay, ::std::function<::std::optional<::gametest::GameTestError>()> fn);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit GameTestSequence(::gametest::BaseGameTestInstance&);
+
+    ~GameTestSequence() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameTestSequence& operator=(GameTestSequence const&);
+    GameTestSequence();
     // NOLINTEND
 };
 

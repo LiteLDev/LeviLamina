@@ -18,11 +18,11 @@ class StructurePoolBlockPredicateAxisAlignedPosition : public ::IStructurePoolBl
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float const> mMinChance;
-    ::ll::TypedStorage<4, 4, float const> mMaxChance;
-    ::ll::TypedStorage<4, 4, int const>   mMinDist;
-    ::ll::TypedStorage<4, 4, int const>   mMaxDist;
-    ::ll::TypedStorage<1, 1, uchar const> mAxis;
+    float const mMinChance;
+    float const mMaxChance;
+    int const   mMinDist;
+    int const   mMaxDist;
+    uchar const mAxis;
     // NOLINTEND
 
 public:
@@ -35,6 +35,56 @@ public:
     virtual ::StructurePoolBlockPredicateType getType() const /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~StructurePoolBlockPredicateAxisAlignedPosition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI StructurePoolBlockPredicateAxisAlignedPosition(
+        float const minChance,
+        float const maxChance,
+        int const   mMinDistance,
+        int const   mMaxDistance,
+        uchar const axis
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StructurePoolBlockPredicateAxisAlignedPosition(
+        float const minChance,
+        float const maxChance,
+        int const   mMinDistance,
+        int const   mMaxDistance,
+        uchar const axis
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructurePoolBlockPredicateAxisAlignedPosition();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        float const minChance,
+        float const maxChance,
+        int const   mMinDistance,
+        int const   mMaxDistance,
+        uchar const axis
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -47,8 +97,6 @@ public:
     MCNAPI ::StructurePoolBlockPredicateType $getType() const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

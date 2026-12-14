@@ -11,8 +11,8 @@ struct CustomGeometryFace {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                 mMaterialInstance;
-    ::ll::TypedStorage<4, 32, ::ClientBlockPipeline::UvTransform> mUvTransform;
+    int                                mMaterialInstance;
+    ::ClientBlockPipeline::UvTransform mUvTransform;
     // NOLINTEND
 };
 

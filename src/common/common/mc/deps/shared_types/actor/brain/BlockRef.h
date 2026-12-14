@@ -17,9 +17,21 @@ struct BlockRef {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*>  mBlock;
-    ::ll::TypedStorage<4, 12, ::BlockPos>     mPosition;
-    ::ll::TypedStorage<4, 4, ::DimensionType> mDimensionID;
+    ::Block const*  mBlock;
+    ::BlockPos      mPosition;
+    ::DimensionType mDimensionID;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockRef(::Block const*, ::BlockPos, ::DimensionType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockRef();
     // NOLINTEND
 };
 

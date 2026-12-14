@@ -30,14 +30,50 @@ public:
     virtual ::std::string buildDescriptionId(::Block const&) const /*override*/;
 
     virtual int getVariant(::Block const& block) const /*override*/;
+
+    virtual ~SnifferEggBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SnifferEggBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SnifferEggBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SnifferEggBlock();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void _addToRandomTickingQueue(::BlockSource& region, ::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -52,8 +88,6 @@ public:
     MCNAPI ::std::string $buildDescriptionId(::Block const&) const;
 
     MCNAPI int $getVariant(::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

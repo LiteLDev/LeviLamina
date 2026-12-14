@@ -6,13 +6,7 @@ struct SyncWorkResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk7a3ec9;
-    ::ll::UntypedStorage<4, 4> mUnk3b1ff2;
+    ::ll::UntypedStorage<4, 4> mUnk5d3df4;
+    ::ll::UntypedStorage<4, 4> mUnk44e233;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SyncWorkResult& operator=(SyncWorkResult const&);
-    SyncWorkResult(SyncWorkResult const&);
-    SyncWorkResult();
 };

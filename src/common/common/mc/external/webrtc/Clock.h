@@ -14,7 +14,7 @@ class Clock {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Clock() = default;
+    virtual ~Clock();
 
     virtual ::webrtc::Timestamp CurrentTime() = 0;
 
@@ -24,7 +24,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI int64 TimeInMilliseconds();
+#endif
     // NOLINTEND
 
 public:
@@ -34,9 +36,19 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

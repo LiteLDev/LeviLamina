@@ -2,27 +2,34 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/shared_types/item/CreativeItemCategory.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
 class Recipe;
+#if !defined(LL_PLAT_S)
 class Recipes;
+#endif
 // clang-format on
 
 class UnlockedRecipesClientComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                  mUnlockedCategories;
-    ::ll::TypedStorage<4, 4, int>                                  mNewlyUnlockedCategories;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<int>>           mUnlockedItems;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::std::string>> mUnlockedRecipes;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::std::string>> mNewlyUnlockedRecipes;
+    int                                 mUnlockedCategories;
+    int                                 mNewlyUnlockedCategories;
+    ::std::unordered_set<int>           mUnlockedItems;
+    ::std::unordered_set<::std::string> mUnlockedRecipes;
+    ::std::unordered_set<::std::string> mNewlyUnlockedRecipes;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI UnlockedRecipesClientComponent();
 
     MCNAPI void addUnlockedRecipes(
@@ -32,22 +39,52 @@ public:
     );
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void clearNewlyUnlockedData();
+
+    MCNAPI ::std::unordered_set<::std::string> const& getNewlyUnlockedRecipes() const;
+
+    MCNAPI bool isCategoryUnlocked(::SharedTypes::CreativeItemCategory category) const;
+
+    MCNAPI bool isItemUnlocked(int idAux) const;
+#endif
+
     MCNAPI bool isRecipeUnlocked(::Recipe const& recipe) const;
 
     MCNAPI bool isRecipeUnlocked(::std::string const& recipeId) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void removeAllRecipes();
 
     MCNAPI void removeRecipes(::Recipes const& recipes, ::std::vector<::std::string> const& unlockedRecipeIds);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~UnlockedRecipesClientComponent();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    UnlockedRecipesClientComponent() = default;
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

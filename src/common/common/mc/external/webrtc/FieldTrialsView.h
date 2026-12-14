@@ -16,7 +16,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI bool IsDisabled(::std::string_view key) const;
+#endif
 
     MCNAPI bool IsEnabled(::std::string_view key) const;
     // NOLINTEND

@@ -21,20 +21,34 @@ class ContainerInteractionsHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                          mDoneActionThisClick;
-    ::ll::TypedStorage<1, 1, bool>                                          mPressWasDoubleClick;
-    ::ll::TypedStorage<1, 1, bool>                                          mIsDistributingItem;
-    ::ll::TypedStorage<1, 1, bool>                                          mJustSetCustomSplit;
-    ::ll::TypedStorage<4, 12, ::std::optional<::GameplayUI::ContainerSlot>> mGamepadSplitCustomCandidate;
-    ::ll::TypedStorage<1, 1, bool>                                          mGamepadDidPlaceStack;
-    ::ll::TypedStorage<1, 1, bool>                                          mGamepadDidPlaceOne;
-    ::ll::TypedStorage<4, 8, ::GameplayUI::ContainerSlot>                   mDistributeSource;
-    ::ll::TypedStorage<4, 48, ::GameplayUI::ContainerInteractionState>      mState;
+    bool                                         mDoneActionThisClick;
+    bool                                         mPressWasDoubleClick;
+    bool                                         mIsDistributingItem;
+    bool                                         mJustSetCustomSplit;
+    ::std::optional<::GameplayUI::ContainerSlot> mGamepadSplitCustomCandidate;
+    bool                                         mGamepadDidPlaceStack;
+    bool                                         mGamepadDidPlaceOne;
+    ::GameplayUI::ContainerSlot                  mDistributeSource;
+    ::GameplayUI::ContainerInteractionState      mState;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::GameplayUI::ContainerInteractionState const& getState() const;
+
+    MCNAPI ::GameplayUI::ContainerAction handleBackgroundMouseRelease(::OreUI::MouseButton button);
+
+    MCNAPI ::GameplayUI::ContainerAction handleBackgroundTouchTap();
+
+    MCNAPI void handleBundleSlotTouchTap(int bundleID, int index);
+
+    MCNAPI ::GameplayUI::ContainerAction handleGamepadRelease(::OreUI::GamepadButton button);
+
+    MCNAPI void handlePanelMouseRelease();
+#endif
+
     MCNAPI ::GameplayUI::ContainerAction handleSlotGamepadDrag(
         ::GameplayUI::ContainerInteractionsContext context,
         ::OreUI::GamepadButton                     button,
@@ -42,12 +56,30 @@ public:
         int                                        slot
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::GameplayUI::ContainerAction handleSlotGamepadLongPress(
+        ::GameplayUI::ContainerInteractionsContext context,
+        ::OreUI::GamepadButton                     button,
+        ::ContainerEnumName                        container,
+        int                                        slot
+    );
+#endif
+
     MCNAPI ::GameplayUI::ContainerAction handleSlotGamepadPress(
         ::GameplayUI::ContainerInteractionsContext context,
         ::OreUI::GamepadButton                     button,
         ::ContainerEnumName                        container,
         int                                        slot
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::GameplayUI::ContainerAction handleSlotMouseDrag(
+        ::GameplayUI::ContainerInteractionsContext context,
+        ::OreUI::MouseButton                       button,
+        ::ContainerEnumName                        container,
+        int                                        slot
+    );
+#endif
 
     MCNAPI ::GameplayUI::ContainerAction handleSlotMousePress(
         ::GameplayUI::ContainerInteractionsContext context,
@@ -63,8 +95,25 @@ public:
         int                                        slot
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::GameplayUI::ContainerAction
+    handleSlotTouchDrag(::GameplayUI::ContainerInteractionsContext context, ::ContainerEnumName container, int slot);
+
+    MCNAPI void handleSlotTouchLongPressMove(::GameplayUI::ContainerInteractionsContext context, float normalizedValue);
+
+    MCNAPI void handleSlotTouchLongPressStart(
+        ::GameplayUI::ContainerInteractionsContext context,
+        ::ContainerEnumName                        container,
+        int                                        slot
+    );
+#endif
+
     MCNAPI ::GameplayUI::ContainerAction
     handleSlotTouchRelease(::GameplayUI::ContainerInteractionsContext context, ::ContainerEnumName container, int slot);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void handleTouchEnd();
+#endif
     // NOLINTEND
 };
 

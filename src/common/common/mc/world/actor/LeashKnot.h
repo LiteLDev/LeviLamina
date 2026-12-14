@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/Actor.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
 #include "mc/world/actor/HangingActor.h"
 #include "mc/world/item/HandSlot.h"
@@ -22,10 +23,6 @@ struct VariantParameterList;
 // clang-format on
 
 class LeashKnot : public ::HangingActor {
-public:
-    // prevent constructor by default
-    LeashKnot();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -58,6 +55,8 @@ public:
         int           sourceEntityType,
         bool          keepVelocity
     ) /*override*/;
+
+    virtual ~LeashKnot() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -71,9 +70,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LeashKnot();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -107,8 +112,6 @@ public:
 
     MCNAPI void
     $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
-
-
     // NOLINTEND
 
 public:

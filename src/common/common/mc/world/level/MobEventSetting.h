@@ -9,7 +9,15 @@ struct MobEventSetting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MobEventsIndex> mIndex;
-    ::ll::TypedStorage<1, 1, bool>             mEnabled;
+    ::MobEventsIndex mIndex;
+    bool             mEnabled;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MobEventSetting() = default;
+
+    MobEventSetting(::MobEventsIndex, bool);
     // NOLINTEND
 };

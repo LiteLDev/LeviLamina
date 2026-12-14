@@ -8,6 +8,7 @@ class EntitySystems;
 // clang-format on
 
 namespace BoatMove {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerMoveIntentSystems(::EntitySystems& systemRegistry, bool isClientSide);

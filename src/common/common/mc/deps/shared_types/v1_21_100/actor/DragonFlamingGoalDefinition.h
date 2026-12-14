@@ -5,25 +5,42 @@
 // auto generated inclusion list
 #include "mc/deps/shared_types/actor/BaseGoalDefinition.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_21_100 {
 
 struct DragonFlamingGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>            mGroundFlameAttackCount;
-    ::ll::TypedStorage<4, 4, float>          mCooldownTime;
-    ::ll::TypedStorage<4, 4, float>          mFlameTime;
-    ::ll::TypedStorage<4, 4, float>          mRoarTime;
-    ::ll::TypedStorage<4, 4, float>          mSmokeRadius;
-    ::ll::TypedStorage<4, 4, float>          mSmokeTime;
-    ::ll::TypedStorage<8, 32, ::std::string> mSmokeColor;
+    int           mGroundFlameAttackCount;
+    float         mCooldownTime;
+    float         mFlameTime;
+    float         mRoarTime;
+    float         mSmokeRadius;
+    float         mSmokeTime;
+    ::std::string mSmokeColor;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

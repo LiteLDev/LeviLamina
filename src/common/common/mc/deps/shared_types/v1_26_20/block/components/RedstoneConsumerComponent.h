@@ -13,8 +13,8 @@ struct RedstoneConsumerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>  mPropagatePower;
-    ::ll::TypedStorage<1, 1, uchar> mMinPower;
+    bool  mPropagatePower;
+    uchar mMinPower;
     // NOLINTEND
 
 public:
@@ -26,11 +26,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& MinPowerId();
+#endif
 
     MCNAPI static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& PropagatesPowerId();
+#endif
     // NOLINTEND
 };
 

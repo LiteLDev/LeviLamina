@@ -11,17 +11,11 @@ class CerealSchemaUpgrade {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkb0e3c9;
-    ::ll::UntypedStorage<8, 32> mUnk40e0d7;
-    ::ll::UntypedStorage<8, 32> mUnkc96bdc;
-    ::ll::UntypedStorage<8, 16> mUnkd8210b;
+    ::ll::UntypedStorage<8, 24>                    mUnk38d16b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk8a5ddc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk7080c6;
+    ::ll::UntypedStorage<8, 16>                    mUnkf0dd0b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CerealSchemaUpgrade& operator=(CerealSchemaUpgrade const&);
-    CerealSchemaUpgrade(CerealSchemaUpgrade const&);
-    CerealSchemaUpgrade();
 
 public:
     // virtual functions
@@ -53,6 +47,7 @@ public:
         ::std::string const& jsonMemberName
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool checkAndUpgradeToNext(
         ::rapidjson::GenericDocument<
             ::rapidjson::UTF8<char>,
@@ -60,12 +55,21 @@ public:
             ::rapidjson::CrtAllocator>& document,
         ::SemVersion const&             documentOriginalVersion
     ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CerealSchemaUpgrade& operator=(CerealSchemaUpgrade const&);
+    CerealSchemaUpgrade();
+    CerealSchemaUpgrade(CerealSchemaUpgrade const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string_view   fileType,
         ::SemVersion         targetVersion,
         ::std::string const& schemaKey,
@@ -76,7 +80,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -89,8 +93,6 @@ public:
             ::rapidjson::CrtAllocator>& document,
         ::SemVersion const&             documentOriginalVersion
     ) const;
-
-
     // NOLINTEND
 
 public:

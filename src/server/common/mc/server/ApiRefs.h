@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace ApiRefs {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void GlobalRelease();

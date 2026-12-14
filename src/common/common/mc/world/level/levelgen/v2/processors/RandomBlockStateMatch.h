@@ -18,8 +18,8 @@ struct RandomBlockStateMatch : public ::br::worldgen::processors::BlockRules::Te
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlockState;
-    ::ll::TypedStorage<4, 4, float>          mProbability;
+    ::Block const* mBlockState;
+    float          mProbability;
     // NOLINTEND
 
 public:
@@ -28,6 +28,17 @@ public:
     virtual bool test(::Block const& block, ::IRandom& random) const /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~RandomBlockStateMatch() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::br::worldgen::processors::BlockRules::RandomBlockStateMatch
+    from(::Block const& block, float probability);
+#endif
     // NOLINTEND
 
 public:
@@ -36,8 +47,6 @@ public:
     MCNAPI bool $test(::Block const& block, ::IRandom& random) const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

@@ -20,6 +20,8 @@ class StringHash;
 class TaskGroup;
 class TaskResult;
 class UIPropertyBag;
+namespace Json { class Value; }
+namespace mce { class Color; }
 struct ActorUniqueID;
 struct FocusMoveScreenEventData;
 struct InputModeChangeScreenEventData;
@@ -30,8 +32,6 @@ struct ScreenEvent;
 struct TextEditScreenEventData;
 struct TextEditSelectedStateChangeEventData;
 struct ToggleChangeEventData;
-namespace Json { class Value; }
-namespace mce { class Color; }
 // clang-format on
 
 class ScreenController : public ::IScreenController {
@@ -56,107 +56,237 @@ public:
         Finalized    = 2,
     };
 
-    struct ButtonEventCallbackKeyHasher {};
-
-    using FocusMoveEventHandlerCallback =
-        ::brstd::move_only_function<::ui::ViewRequest(::FocusMoveScreenEventData&) const>;
-
-    using InputModeChangedEventHandlerCallback =
-        ::brstd::move_only_function<::ui::ViewRequest(::InputModeChangeScreenEventData&) const>;
-
-    using PointerHeldEventHandlerCallback =
-        ::brstd::move_only_function<::ui::ViewRequest(::PointerHeldScreenEventData&) const>;
-
-    using ButtonEventHandlerCallback = ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>;
-
-    using TextEventHandlerCallback =
-        ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>;
-
-    using ToggleChangeEventHandlerCallback =
-        ::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const>;
-
-    using TextEditSelectedStateChangeEventHandlerCallback =
-        ::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const>;
-
-    using SliderChangeEventHandlerCallback = ::brstd::move_only_function<::ui::ViewRequest(int, float) const>;
-
+#if defined(LL_PLAT_C)
     using AnimationEventHandlerCallback = ::brstd::move_only_function<::ui::ViewRequest() const>;
+#endif
+#if defined(LL_PLAT_A)
+    using AnimationEventHandlerCallback = ::brstd::move_only_function<::ui::ViewRequest() const>;
+#endif
 
-    using RawInputEventHandlerCallback =
-        ::brstd::move_only_function<::ui::ViewRequest(::RawInputScreenEventData&) const>;
+#if defined(LL_PLAT_C)
+    using AnimationEventHandlerCallbackMap =
+        ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using AnimationEventHandlerCallbackMap =
+        ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>>;
+#endif
 
-    using ClippedCollectionEventHandlerCallback =
-        ::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const>;
+#if defined(LL_PLAT_C)
+    using AnimationEventHandlerCallbackVector = ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>;
+#endif
+#if defined(LL_PLAT_A)
+    using AnimationEventHandlerCallbackVector = ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>;
+#endif
 
-    using ClipStateChangeEventHandlerCallback =
-        ::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const>;
-
-    using CustomRendererEventHandlerCallback = ::brstd::move_only_function<::ui::ViewRequest() const>;
-
-    using BindPredicate = ::brstd::move_only_function<bool() const>;
-
-    using BindStringCallback = ::brstd::move_only_function<::std::string() const>;
-
-    using BindBoolCallback = ::brstd::move_only_function<bool() const>;
-
-    using BindIntCallback = ::brstd::move_only_function<int() const>;
-
-    using BindFloatCallback = ::brstd::move_only_function<float() const>;
-
-    using BindGridSizeCallback = ::brstd::move_only_function<::glm::ivec2() const>;
-
-    using BindGlobalGridSizeCallback = ::brstd::move_only_function<void(::std::string const&, ::UIPropertyBag&) const>;
-
-    using BindColorCallback = ::brstd::move_only_function<::mce::Color() const>;
-
-    using BindColorWithBagCallback = ::brstd::move_only_function<::mce::Color(::UIPropertyBag&) const>;
-
-    using BindCollectionPredicate = ::brstd::move_only_function<bool(int) const>;
-
-    using BindStringForCollectionCallback = ::brstd::move_only_function<::std::string(int) const>;
-
-    using BindBoolForCollectionCallback = ::brstd::move_only_function<bool(int) const>;
-
-    using BindFloatForCollectionCallback = ::brstd::move_only_function<float(int) const>;
-
-    using BindIntForCollectionCallback = ::brstd::move_only_function<int(int) const>;
-
-    using BindColorForCollectionCallback = ::brstd::move_only_function<::mce::Color(int) const>;
-
+#if defined(LL_PLAT_C)
     using BindAnyCollectionPredicate = ::brstd::move_only_function<bool(::std::string const&, int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindAnyCollectionPredicate = ::brstd::move_only_function<bool(::std::string const&, int) const>;
+#endif
 
-    using BindItemDataForAnyCollectionCallback =
-        ::brstd::move_only_function<::ItemRendererData(::std::string const&, int) const>;
+#if defined(LL_PLAT_C)
+    using BindBoolCallback = ::brstd::move_only_function<bool() const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindBoolCallback = ::brstd::move_only_function<bool() const>;
+#endif
 
-    using BindStringForAnyCollectionCallback =
-        ::brstd::move_only_function<::std::string(::std::string const&, int) const>;
-
+#if defined(LL_PLAT_C)
     using BindBoolForAnyCollectionCallback = ::brstd::move_only_function<bool(::std::string const&, int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindBoolForAnyCollectionCallback = ::brstd::move_only_function<bool(::std::string const&, int) const>;
+#endif
 
-    using BindIntForAnyCollectionCallback = ::brstd::move_only_function<int(::std::string const&, int) const>;
+#if defined(LL_PLAT_C)
+    using BindBoolForCollectionCallback = ::brstd::move_only_function<bool(int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindBoolForCollectionCallback = ::brstd::move_only_function<bool(int) const>;
+#endif
 
-    using BindFloatForAnyCollectionCallback = ::brstd::move_only_function<float(::std::string const&, int) const>;
+#if defined(LL_PLAT_C)
+    using BindCollectionPredicate = ::brstd::move_only_function<bool(int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindCollectionPredicate = ::brstd::move_only_function<bool(int) const>;
+#endif
 
+#if defined(LL_PLAT_C)
+    using BindColorCallback = ::brstd::move_only_function<::mce::Color() const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindColorCallback = ::brstd::move_only_function<::mce::Color() const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using BindColorForCollectionCallback = ::brstd::move_only_function<::mce::Color(int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindColorForCollectionCallback = ::brstd::move_only_function<::mce::Color(int) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using BindColorWithBagCallback = ::brstd::move_only_function<::mce::Color(::UIPropertyBag&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindColorWithBagCallback = ::brstd::move_only_function<::mce::Color(::UIPropertyBag&) const>;
+#endif
+
+#if defined(LL_PLAT_C)
     using BindDoubleForAnyCollectionCallback = ::brstd::move_only_function<double(::std::string const&, int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindDoubleForAnyCollectionCallback = ::brstd::move_only_function<double(::std::string const&, int) const>;
+#endif
 
+#if defined(LL_PLAT_C)
+    using BindFloatCallback = ::brstd::move_only_function<float() const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindFloatCallback = ::brstd::move_only_function<float() const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using BindFloatForAnyCollectionCallback = ::brstd::move_only_function<float(::std::string const&, int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindFloatForAnyCollectionCallback = ::brstd::move_only_function<float(::std::string const&, int) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using BindFloatForCollectionCallback = ::brstd::move_only_function<float(int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindFloatForCollectionCallback = ::brstd::move_only_function<float(int) const>;
+#endif
+
+#if defined(LL_PLAT_C)
     using BindForAnyCollectionCallback =
         ::brstd::move_only_function<void(int, ::std::string const&, ::UIPropertyBag&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindForAnyCollectionCallback =
+        ::brstd::move_only_function<void(int, ::std::string const&, ::UIPropertyBag&) const>;
+#endif
 
+#if defined(LL_PLAT_C)
     using BindForCollectionCallback =
         ::brstd::move_only_function<void(::std::string const&, int, ::std::string const&, ::UIPropertyBag&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindForCollectionCallback =
+        ::brstd::move_only_function<void(::std::string const&, int, ::std::string const&, ::UIPropertyBag&) const>;
+#endif
 
+#if defined(LL_PLAT_C)
     using BindForGlobalCallback = ::brstd::move_only_function<void(::std::string const&, ::UIPropertyBag&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindForGlobalCallback = ::brstd::move_only_function<void(::std::string const&, ::UIPropertyBag&) const>;
+#endif
 
-    using ButtonEventCallbackKey = ::std::tuple<uint, ::ButtonState>;
+#if defined(LL_PLAT_C)
+    using BindGlobalGridSizeCallback = ::brstd::move_only_function<void(::std::string const&, ::UIPropertyBag&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindGlobalGridSizeCallback = ::brstd::move_only_function<void(::std::string const&, ::UIPropertyBag&) const>;
+#endif
 
+#if defined(LL_PLAT_C)
+    using BindGridSizeCallback = ::brstd::move_only_function<::glm::ivec2() const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindGridSizeCallback = ::brstd::move_only_function<::glm::ivec2() const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using BindIntCallback = ::brstd::move_only_function<int() const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindIntCallback = ::brstd::move_only_function<int() const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using BindIntForAnyCollectionCallback = ::brstd::move_only_function<int(::std::string const&, int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindIntForAnyCollectionCallback = ::brstd::move_only_function<int(::std::string const&, int) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using BindIntForCollectionCallback = ::brstd::move_only_function<int(int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindIntForCollectionCallback = ::brstd::move_only_function<int(int) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using BindItemDataForAnyCollectionCallback =
+        ::brstd::move_only_function<::ItemRendererData(::std::string const&, int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindItemDataForAnyCollectionCallback =
+        ::brstd::move_only_function<::ItemRendererData(::std::string const&, int) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using BindPredicate = ::brstd::move_only_function<bool() const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindPredicate = ::brstd::move_only_function<bool() const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using BindStringCallback = ::brstd::move_only_function<::std::string() const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindStringCallback = ::brstd::move_only_function<::std::string() const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using BindStringForAnyCollectionCallback =
+        ::brstd::move_only_function<::std::string(::std::string const&, int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindStringForAnyCollectionCallback =
+        ::brstd::move_only_function<::std::string(::std::string const&, int) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using BindStringForCollectionCallback = ::brstd::move_only_function<::std::string(int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using BindStringForCollectionCallback = ::brstd::move_only_function<::std::string(int) const>;
+#endif
+
+#if defined(LL_PLAT_C)
     using ButtonEventCallbackInfo = ::std::tuple<
         ::ScreenController::PreviousButtonStateRequirement,
         ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>;
+#endif
+#if defined(LL_PLAT_A)
+    using ButtonEventCallbackInfo = ::std::tuple<
+        ::ScreenController::PreviousButtonStateRequirement,
+        ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>;
+#endif
 
+#if defined(LL_PLAT_C)
     using ButtonEventCallbackInfoVector = ::std::vector<::std::tuple<
         ::ScreenController::PreviousButtonStateRequirement,
         ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using ButtonEventCallbackInfoVector = ::std::vector<::std::tuple<
+        ::ScreenController::PreviousButtonStateRequirement,
+        ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>;
+#endif
 
+    using ButtonEventCallbackKey = ::std::tuple<uint, ::ButtonState>;
+
+#if defined(LL_PLAT_C)
     using ButtonEventCallbackMap = ::std::unordered_map<
         ::std::tuple<uint, ::ButtonState>,
         ::std::vector<::std::tuple<
@@ -164,207 +294,473 @@ public:
             ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>,
         ::ScreenController::ButtonEventCallbackKeyHasher,
         ::std::equal_to<::std::tuple<uint, ::ButtonState>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using ButtonEventCallbackMap = ::std::unordered_map<
+        ::std::tuple<uint, ::ButtonState>,
+        ::std::vector<::std::tuple<
+            ::ScreenController::PreviousButtonStateRequirement,
+            ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>,
+        ::ScreenController::ButtonEventCallbackKeyHasher,
+        ::std::equal_to<::std::tuple<uint, ::ButtonState>>>;
+#endif
 
-    using ButtonInteractedEventCallbackVector =
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>;
+#if defined(LL_PLAT_C)
+    using ButtonEventHandlerCallback = ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using ButtonEventHandlerCallback = ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>;
+#endif
 
+#if defined(LL_PLAT_C)
     using ButtonInteractedEventCallbackMap = ::std::
         unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using ButtonInteractedEventCallbackMap = ::std::
+        unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>;
+#endif
 
-    using ToggleChangeEventCallbackVector =
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const>>;
+#if defined(LL_PLAT_C)
+    using ButtonInteractedEventCallbackVector =
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>;
+#endif
+#if defined(LL_PLAT_A)
+    using ButtonInteractedEventCallbackVector =
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>;
+#endif
 
-    using ToggleChangeEventCallbackMap = ::std::unordered_map<
+#if defined(LL_PLAT_C)
+    using ClipStateChangeEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using ClipStateChangeEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using ClipStateChangeEventHandlerCallbackMap = ::std::unordered_map<
         uint,
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const>>>;
-
-    using TextEditSelectedStateChangeEventCallbackVector =
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const>>;
-
-    using TextEditSelectedStateChangeEventCallbackMap = ::std::unordered_map<
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using ClipStateChangeEventHandlerCallbackMap = ::std::unordered_map<
         uint,
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const>>>;
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const>>>;
+#endif
 
-    using SliderChangeEventHandlerCallbackInfo = ::std::
-        tuple<::ScreenController::SliderChangeType, ::brstd::move_only_function<::ui::ViewRequest(int, float) const>>;
+#if defined(LL_PLAT_C)
+    using ClipStateChangeHandlerCallbackVector =
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const>>;
+#endif
+#if defined(LL_PLAT_A)
+    using ClipStateChangeHandlerCallbackVector =
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const>>;
+#endif
 
-    using SliderChangeEventCallbackVector = ::std::vector<::std::tuple<
-        ::ScreenController::SliderChangeType,
-        ::brstd::move_only_function<::ui::ViewRequest(int, float) const>>>;
+#if defined(LL_PLAT_C)
+    using ClippedCollectionEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using ClippedCollectionEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const>;
+#endif
 
+#if defined(LL_PLAT_C)
+    using ClippedCollectionEventHandlerCallbackMap = ::std::unordered_map<
+        uint,
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using ClippedCollectionEventHandlerCallbackMap = ::std::unordered_map<
+        uint,
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const>>>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using ClippedCollectionEventHandlerCallbackVector =
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const>>;
+#endif
+#if defined(LL_PLAT_A)
+    using ClippedCollectionEventHandlerCallbackVector =
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const>>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using CustomRendererEventHandlerCallback = ::brstd::move_only_function<::ui::ViewRequest() const>;
+#endif
+#if defined(LL_PLAT_A)
+    using CustomRendererEventHandlerCallback = ::brstd::move_only_function<::ui::ViewRequest() const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using CustomRendererEventHandlerCallbackMap =
+        ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using CustomRendererEventHandlerCallbackMap =
+        ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using CustomRendererEventHandlerCallbackVector =
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>;
+#endif
+#if defined(LL_PLAT_A)
+    using CustomRendererEventHandlerCallbackVector =
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using FocusMoveEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::FocusMoveScreenEventData&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using FocusMoveEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::FocusMoveScreenEventData&) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using InputModeChangedEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::InputModeChangeScreenEventData&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using InputModeChangedEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::InputModeChangeScreenEventData&) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using PointerHeldEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::PointerHeldScreenEventData&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using PointerHeldEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::PointerHeldScreenEventData&) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using RawInputEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::RawInputScreenEventData&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using RawInputEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::RawInputScreenEventData&) const>;
+#endif
+
+#if defined(LL_PLAT_C)
     using SliderChangeEventCallbackMap = ::std::unordered_map<
         uint,
         ::std::vector<::std::tuple<
             ::ScreenController::SliderChangeType,
             ::brstd::move_only_function<::ui::ViewRequest(int, float) const>>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using SliderChangeEventCallbackMap = ::std::unordered_map<
+        uint,
+        ::std::vector<::std::tuple<
+            ::ScreenController::SliderChangeType,
+            ::brstd::move_only_function<::ui::ViewRequest(int, float) const>>>>;
+#endif
 
+#if defined(LL_PLAT_C)
+    using SliderChangeEventCallbackVector = ::std::vector<::std::tuple<
+        ::ScreenController::SliderChangeType,
+        ::brstd::move_only_function<::ui::ViewRequest(int, float) const>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using SliderChangeEventCallbackVector = ::std::vector<::std::tuple<
+        ::ScreenController::SliderChangeType,
+        ::brstd::move_only_function<::ui::ViewRequest(int, float) const>>>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using SliderChangeEventHandlerCallback = ::brstd::move_only_function<::ui::ViewRequest(int, float) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using SliderChangeEventHandlerCallback = ::brstd::move_only_function<::ui::ViewRequest(int, float) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using SliderChangeEventHandlerCallbackInfo = ::std::
+        tuple<::ScreenController::SliderChangeType, ::brstd::move_only_function<::ui::ViewRequest(int, float) const>>;
+#endif
+#if defined(LL_PLAT_A)
+    using SliderChangeEventHandlerCallbackInfo = ::std::
+        tuple<::ScreenController::SliderChangeType, ::brstd::move_only_function<::ui::ViewRequest(int, float) const>>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using TextEditSelectedStateChangeEventCallbackMap = ::std::unordered_map<
+        uint,
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using TextEditSelectedStateChangeEventCallbackMap = ::std::unordered_map<
+        uint,
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const>>>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using TextEditSelectedStateChangeEventCallbackVector =
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const>>;
+#endif
+#if defined(LL_PLAT_A)
+    using TextEditSelectedStateChangeEventCallbackVector =
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const>>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using TextEditSelectedStateChangeEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using TextEditSelectedStateChangeEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+    using TextEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using TextEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>;
+#endif
+
+#if defined(LL_PLAT_C)
     using TextEventHandlerCallbackInfo =
         ::std::tuple<bool, ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>>;
+#endif
+#if defined(LL_PLAT_A)
+    using TextEventHandlerCallbackInfo =
+        ::std::tuple<bool, ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>>;
+#endif
 
-    using TextEventHandlerCallbackVector = ::std::vector<
-        ::std::tuple<bool, ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>>>;
-
+#if defined(LL_PLAT_C)
     using TextEventHandlerCallbackMap = ::std::unordered_map<
         uint,
         ::std::vector<
             ::std::tuple<bool, ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>>>>;
-
-    using AnimationEventHandlerCallbackVector = ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>;
-
-    using AnimationEventHandlerCallbackMap =
-        ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>>;
-
-    using ClippedCollectionEventHandlerCallbackVector =
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const>>;
-
-    using ClippedCollectionEventHandlerCallbackMap = ::std::unordered_map<
+#endif
+#if defined(LL_PLAT_A)
+    using TextEventHandlerCallbackMap = ::std::unordered_map<
         uint,
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const>>>;
+        ::std::vector<
+            ::std::tuple<bool, ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>>>>;
+#endif
 
-    using ClipStateChangeHandlerCallbackVector =
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const>>;
+#if defined(LL_PLAT_C)
+    using TextEventHandlerCallbackVector = ::std::vector<
+        ::std::tuple<bool, ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using TextEventHandlerCallbackVector = ::std::vector<
+        ::std::tuple<bool, ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>>>;
+#endif
 
-    using ClipStateChangeEventHandlerCallbackMap = ::std::unordered_map<
+#if defined(LL_PLAT_C)
+    using ToggleChangeEventCallbackMap = ::std::unordered_map<
         uint,
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const>>>;
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using ToggleChangeEventCallbackMap = ::std::unordered_map<
+        uint,
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const>>>;
+#endif
 
-    using CustomRendererEventHandlerCallbackVector =
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>;
+#if defined(LL_PLAT_C)
+    using ToggleChangeEventCallbackVector =
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const>>;
+#endif
+#if defined(LL_PLAT_A)
+    using ToggleChangeEventCallbackVector =
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const>>;
+#endif
 
-    using CustomRendererEventHandlerCallbackMap =
-        ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>>;
+#if defined(LL_PLAT_C)
+    using ToggleChangeEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using ToggleChangeEventHandlerCallback =
+        ::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const>;
+#endif
+
+    struct ButtonEventCallbackKeyHasher {};
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&, ::UIPropertyBag const&)>>
-        mControlCreateCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&, ::std::string const&)>>
-                                                                           mControlDestroyCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&)>> mControlDestroyAllCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&)>> mScreenViewSendManualInputEventCallback;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScreenControllerProxy>>   mProxy;
-    ::ll::TypedStorage<1, 1, bool>                                         mCreateInitialized;
-    ::ll::TypedStorage<1, 1, bool>                                         mInitialized;
-    ::ll::TypedStorage<1, 1, bool>                                         mUsesErrorInfo;
-    ::ll::TypedStorage<8, 1728, ::ScreenViewCommand>                       mScreenViewCommand;
-    ::ll::TypedStorage<1, 1, bool>                                         mIsScrollingLocked;
-    ::ll::TypedStorage<1, 1, bool>                                         mBindingRefreshRequested;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::tuple<uint, ::ButtonState>,
-            ::std::vector<::std::tuple<
-                ::ScreenController::PreviousButtonStateRequirement,
-                ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>,
-            ::ScreenController::ButtonEventCallbackKeyHasher,
-            ::std::equal_to<::std::tuple<uint, ::ButtonState>>>>
+    ::std::function<void(::std::string const&, ::UIPropertyBag const&)> mControlCreateCallback;
+    ::std::function<void(::std::string const&, ::std::string const&)>   mControlDestroyCallback;
+    ::std::function<void(::std::string const&)>                         mControlDestroyAllCallback;
+    ::std::function<void(::std::string const&)>                         mScreenViewSendManualInputEventCallback;
+    ::std::unique_ptr<::ScreenControllerProxy>                          mProxy;
+    bool                                                                mCreateInitialized;
+    bool                                                                mInitialized;
+    bool                                                                mUsesErrorInfo;
+    ::ScreenViewCommand                                                 mScreenViewCommand;
+    bool                                                                mIsScrollingLocked;
+    bool                                                                mBindingRefreshRequested;
+#if defined(LL_PLAT_C)
+    ::std::unordered_map<
+        ::std::tuple<uint, ::ButtonState>,
+        ::std::vector<::std::tuple<
+            ::ScreenController::PreviousButtonStateRequirement,
+            ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>,
+        ::ScreenController::ButtonEventCallbackKeyHasher,
+        ::std::equal_to<::std::tuple<uint, ::ButtonState>>>
         mButtonEventCallbackMap;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::
-            unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::unordered_map<
+        ::std::tuple<uint, ::ButtonState>,
+        ::std::vector<::std::tuple<
+            ::ScreenController::PreviousButtonStateRequirement,
+            ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>,
+        ::ScreenController::ButtonEventCallbackKeyHasher,
+        ::std::equal_to<::std::tuple<uint, ::ButtonState>>>
+        mButtonEventCallbackMap;
+#endif
+#if defined(LL_PLAT_C)
+    ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>
         mButtonInteractedEventCallbackMap;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<::ui::ViewRequest(::RawInputScreenEventData&) const>>
-        mRawInputEventHandlerCallback;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::FocusMoveScreenEventData&) const>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>
+        mButtonInteractedEventCallbackMap;
+#endif
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mRawInputEventHandlerCallback;
+#if defined(LL_PLAT_C)
+    ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::FocusMoveScreenEventData&) const>>
         mFocusMoveEventCallbacks;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::InputModeChangeScreenEventData&) const>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::FocusMoveScreenEventData&) const>>
+        mFocusMoveEventCallbacks;
+#endif
+#if defined(LL_PLAT_C)
+    ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::InputModeChangeScreenEventData&) const>>
         mInputModeChangedEventCallbacks;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::PointerHeldScreenEventData&) const>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::InputModeChangeScreenEventData&) const>>
+        mInputModeChangedEventCallbacks;
+#endif
+#if defined(LL_PLAT_C)
+    ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::PointerHeldScreenEventData&) const>>
         mPointerHeldEventCallbacks;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            uint,
-            ::std::vector<::std::tuple<
-                bool,
-                ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>>>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::PointerHeldScreenEventData&) const>>
+        mPointerHeldEventCallbacks;
+#endif
+#if defined(LL_PLAT_C)
+    ::std::unordered_map<
+        uint,
+        ::std::vector<
+            ::std::tuple<bool, ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>>>>
         mTextEditEventCallbackMap;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            uint,
-            ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const>>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::unordered_map<
+        uint,
+        ::std::vector<
+            ::std::tuple<bool, ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const>>>>
+        mTextEditEventCallbackMap;
+#endif
+#if defined(LL_PLAT_C)
+    ::std::unordered_map<
+        uint,
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const>>>
         mToggleChangeEventCallbackMap;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            uint,
-            ::std::vector<
-                ::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const>>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::unordered_map<
+        uint,
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const>>>
+        mToggleChangeEventCallbackMap;
+#endif
+#if defined(LL_PLAT_C)
+    ::std::unordered_map<
+        uint,
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const>>>
         mTextEditSelectedStateChangeEventCallbackMap;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ScreenController>>> mSubControllers;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            uint,
-            ::std::vector<::std::tuple<
-                ::ScreenController::SliderChangeType,
-                ::brstd::move_only_function<::ui::ViewRequest(int, float) const>>>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::unordered_map<
+        uint,
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const>>>
+        mTextEditSelectedStateChangeEventCallbackMap;
+#endif
+    ::std::vector<::std::shared_ptr<::ScreenController>> mSubControllers;
+#if defined(LL_PLAT_C)
+    ::std::unordered_map<
+        uint,
+        ::std::vector<::std::tuple<
+            ::ScreenController::SliderChangeType,
+            ::brstd::move_only_function<::ui::ViewRequest(int, float) const>>>>
         mSliderChangeEventCallbackMap;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::unordered_map<
+        uint,
+        ::std::vector<::std::tuple<
+            ::ScreenController::SliderChangeType,
+            ::brstd::move_only_function<::ui::ViewRequest(int, float) const>>>>
+        mSliderChangeEventCallbackMap;
+#endif
+#if defined(LL_PLAT_C)
+    ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>>
         mAnimationEventCallbackMap;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            uint,
-            ::std::vector<::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const>>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>>
+        mAnimationEventCallbackMap;
+#endif
+#if defined(LL_PLAT_C)
+    ::std::unordered_map<
+        uint,
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const>>>
         mClippedCollectionEventCallbackMap;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            uint,
-            ::std::vector<::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const>>>>
-        mClipStateChangeEventCallbackMap;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::unordered_map<
+        uint,
+        ::std::vector<::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const>>>
+        mClippedCollectionEventCallbackMap;
+#endif
+#if defined(LL_PLAT_C)
+    ::std::
+        unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const>>>
+            mClipStateChangeEventCallbackMap;
+#endif
+#if defined(LL_PLAT_A)
+    ::std::
+        unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const>>>
+            mClipStateChangeEventCallbackMap;
+#endif
+#if defined(LL_PLAT_C)
+    ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>>
         mCustomRendererEventHandlerCallbackMap;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<uint, ::brstd::move_only_function<void(::std::string const&, ::UIPropertyBag&)>>>
+#endif
+#if defined(LL_PLAT_A)
+    ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest() const>>>
+        mCustomRendererEventHandlerCallbackMap;
+#endif
+    ::std::unordered_map<uint, ::brstd::move_only_function<void(::std::string const&, ::UIPropertyBag&)>>
         mBindCallbacks;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<uint, ::brstd::move_only_function<void(int, ::std::string const&, ::UIPropertyBag&)>>>
+    ::std::unordered_map<uint, ::brstd::move_only_function<void(int, ::std::string const&, ::UIPropertyBag&)>>
         mCollectionBindCallbacks;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            uint,
-            ::brstd::move_only_function<void(::std::string const&, int, ::std::string const&, ::UIPropertyBag&)>>>
-                                                             mAnyCollectionBindCallbacks;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>> mTaskGroup;
+    ::std::unordered_map<
+        uint,
+        ::brstd::move_only_function<void(::std::string const&, int, ::std::string const&, ::UIPropertyBag&)>>
+                                   mAnyCollectionBindCallbacks;
+    ::std::unique_ptr<::TaskGroup> mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScreenController();
 
 public:
     // virtual functions
@@ -464,12 +860,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit ScreenController(bool useTaskGroup);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) explicit ScreenController(bool useTaskGroup);
 
     MCNAPI ::ui::ViewRequest _handleEvent(::ScreenEvent& screenEvent);
 
     MCNAPI void _registerSubController(::std::shared_ptr<::ScreenController> controller);
 
+#if defined(LL_PLAT_C)
     MCAPI void bindBool(
         ::StringHash const&                       bindingName,
         ::brstd::move_only_function<bool() const> callback,
@@ -533,17 +930,17 @@ public:
         ::brstd::move_only_function<bool(int) const>  condition
     );
 
-    MCAPI void bindForAnyCollection(
-        ::StringHash const&                                                                  bindingName,
-        ::brstd::move_only_function<void(int, ::std::string const&, ::UIPropertyBag&) const> callback,
-        ::brstd::move_only_function<bool(::std::string const&, int) const>                   condition
-    );
-
     MCNAPI void bindForAnyCollection(
         ::StringHash const& bindingName,
         ::brstd::move_only_function<void(::std::string const&, int, ::std::string const&, ::UIPropertyBag&) const>
                                                                            callback,
         ::brstd::move_only_function<bool(::std::string const&, int) const> condition
+    );
+
+    MCAPI void bindForAnyCollection(
+        ::StringHash const&                                                                  bindingName,
+        ::brstd::move_only_function<void(int, ::std::string const&, ::UIPropertyBag&) const> callback,
+        ::brstd::move_only_function<bool(::std::string const&, int) const>                   condition
     );
 
     MCNAPI void bindForGlobalGridSize(
@@ -601,13 +998,26 @@ public:
         ::brstd::move_only_function<::std::string(int) const> callback,
         ::brstd::move_only_function<bool(int) const>          condition
     );
+#endif
 
     MCNAPI bool consumeBindingRefreshRequest();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void focusControl(::std::string const& controlName, bool delayed);
+
+    MCNAPI void
+    focusControl(::std::string const& focusId, ::std::string const& collectionIndexName, int collectionIndex);
+#endif
+
     MCNAPI bool hasFinishedAsyncTasks() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void prepareFocusForModalPopup();
+#endif
 
     MCNAPI void queueAsyncTask(::brstd::move_only_function<::TaskResult()>&& task, ::std::function<void()>&& callback);
 
+#if defined(LL_PLAT_C)
     MCNAPI void
     registerAnimationEventHandler(uint eventId, ::brstd::move_only_function<::ui::ViewRequest() const> callback);
 
@@ -674,7 +1084,13 @@ public:
         uint                                                                           buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const> callback
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void requestBindingRefresh();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void
     setControlFactoryCreateCallback(::std::function<void(::std::string const&, ::UIPropertyBag const&)> callback);
 
@@ -682,58 +1098,314 @@ public:
 
     MCNAPI void
     setControlFactoryDestroyCallback(::std::function<void(::std::string const&, ::std::string const&)> callback);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void bindBool(
+        ::StringHash const&                       bindingName,
+        ::brstd::move_only_function<bool() const> callback,
+        ::brstd::move_only_function<bool() const> condition
+    );
+
+    MCNAPI void bindBoolForAnyCollection(
+        ::StringHash const&                                                bindingName,
+        ::brstd::move_only_function<bool(::std::string const&, int) const> callback,
+        ::brstd::move_only_function<bool(::std::string const&, int) const> condition
+    );
+
+    MCNAPI void bindBoolForCollection(
+        ::StringHash const&                          collectionName,
+        ::StringHash const&                          bindingName,
+        ::brstd::move_only_function<bool(int) const> callback,
+        ::brstd::move_only_function<bool(int) const> condition
+    );
+
+    MCNAPI void bindColor(
+        ::StringHash const&                               bindingName,
+        ::brstd::move_only_function<::mce::Color() const> callback,
+        ::brstd::move_only_function<bool() const>         condition
+    );
+
+    MCNAPI void bindColorForCollection(
+        ::StringHash const&                                  collectionName,
+        ::StringHash const&                                  bindingName,
+        ::brstd::move_only_function<::mce::Color(int) const> callback,
+        ::brstd::move_only_function<bool(int) const>         condition
+    );
+
+    MCNAPI void bindColorWithPropertyBag(
+        ::StringHash const&                                               bindingName,
+        ::brstd::move_only_function<::mce::Color(::UIPropertyBag&) const> callback,
+        ::brstd::move_only_function<bool() const>                         condition
+    );
+
+    MCNAPI void bindDoubleForAnyCollection(
+        ::StringHash const&                                                  bindingName,
+        ::brstd::move_only_function<double(::std::string const&, int) const> callback,
+        ::brstd::move_only_function<bool(::std::string const&, int) const>   condition
+    );
+
+    MCNAPI void bindFloat(
+        ::StringHash const&                        bindingName,
+        ::brstd::move_only_function<float() const> callback,
+        ::brstd::move_only_function<bool() const>  condition
+    );
+
+    MCNAPI void bindFloatForAnyCollection(
+        ::StringHash const&                                                 bindingName,
+        ::brstd::move_only_function<float(::std::string const&, int) const> callback,
+        ::brstd::move_only_function<bool(::std::string const&, int) const>  condition
+    );
+
+    MCNAPI void bindFloatForCollection(
+        ::StringHash const&                           collectionName,
+        ::StringHash const&                           bindingName,
+        ::brstd::move_only_function<float(int) const> callback,
+        ::brstd::move_only_function<bool(int) const>  condition
+    );
+
+    MCNAPI void bindForAnyCollection(
+        ::StringHash const& bindingName,
+        ::brstd::move_only_function<void(::std::string const&, int, ::std::string const&, ::UIPropertyBag&) const>
+                                                                           callback,
+        ::brstd::move_only_function<bool(::std::string const&, int) const> condition
+    );
+
+    MCNAPI void bindForAnyCollection(
+        ::StringHash const&                                                                  bindingName,
+        ::brstd::move_only_function<void(int, ::std::string const&, ::UIPropertyBag&) const> callback,
+        ::brstd::move_only_function<bool(::std::string const&, int) const>                   condition
+    );
+
+    MCNAPI void bindForCollection(
+        ::StringHash const&                                                                  collectionName,
+        ::StringHash const&                                                                  bindingName,
+        ::brstd::move_only_function<void(int, ::std::string const&, ::UIPropertyBag&) const> func
+    );
+
+    MCNAPI void bindForGlobal(
+        ::StringHash const&                                                             bindingName,
+        ::brstd::move_only_function<void(::std::string const&, ::UIPropertyBag&) const> func
+    );
+
+    MCNAPI void bindForGlobalGridSize(
+        ::StringHash const&                                                             bindingName,
+        ::brstd::move_only_function<void(::std::string const&, ::UIPropertyBag&) const> callback,
+        ::brstd::move_only_function<bool() const>                                       condition
+    );
+
+    MCNAPI void bindGridSize(
+        ::StringHash const&                               bindingName,
+        ::brstd::move_only_function<::glm::ivec2() const> callback,
+        ::brstd::move_only_function<bool() const>         condition
+    );
+
+    MCNAPI void bindInt(
+        ::StringHash const&                       bindingName,
+        ::brstd::move_only_function<int() const>  callback,
+        ::brstd::move_only_function<bool() const> condition
+    );
+
+    MCNAPI void bindIntForAnyCollection(
+        ::StringHash const&                                                bindingName,
+        ::brstd::move_only_function<int(::std::string const&, int) const>  callback,
+        ::brstd::move_only_function<bool(::std::string const&, int) const> condition
+    );
+
+    MCNAPI void bindIntForCollection(
+        ::StringHash const&                          collectionName,
+        ::StringHash const&                          bindingName,
+        ::brstd::move_only_function<int(int) const>  callback,
+        ::brstd::move_only_function<bool(int) const> condition
+    );
+
+    MCNAPI void bindItemDataForAnyCollection(
+        ::StringHash const&                                                              bindingName,
+        ::brstd::move_only_function<::ItemRendererData(::std::string const&, int) const> callback,
+        ::brstd::move_only_function<bool(::std::string const&, int) const>               condition
+    );
+
+    MCAPI void bindString(
+        ::StringHash const&                                bindingName,
+        ::brstd::move_only_function<::std::string() const> callback,
+        ::brstd::move_only_function<bool() const>          condition
+    );
+
+    MCNAPI void bindStringForAnyCollection(
+        ::StringHash const&                                                         bindingName,
+        ::brstd::move_only_function<::std::string(::std::string const&, int) const> callback,
+        ::brstd::move_only_function<bool(::std::string const&, int) const>          condition
+    );
+
+    MCNAPI void bindStringForCollection(
+        ::StringHash const&                                   collectionName,
+        ::StringHash const&                                   bindingName,
+        ::brstd::move_only_function<::std::string(int) const> callback,
+        ::brstd::move_only_function<bool(int) const>          condition
+    );
+
+    MCNAPI void
+    registerAnimationEventHandler(uint const eventId, ::brstd::move_only_function<::ui::ViewRequest() const> callback);
+
+    MCNAPI void registerButtonEventHandler(
+        uint const                                                             buttonId,
+        ::ButtonState                                                          currentState,
+        ::ButtonState                                                          previousState,
+        ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
+    );
+
+    MCNAPI void registerButtonEventHandler(
+        uint const                                                             buttonId,
+        ::ButtonState                                                          currentState,
+        ::ScreenController::PreviousButtonStateRequirement                     previousStateRequirement,
+        ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
+    );
+
+    MCNAPI void registerButtonInteractedHandler(
+        uint const                                                             buttonId,
+        ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
+    );
+
+    MCNAPI void registerButtonPressedHandler(
+        uint const                                                             buttonId,
+        ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
+    );
+
+    MCNAPI void registerButtonReleasedHandler(
+        uint const                                                             buttonId,
+        ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
+    );
+
+    MCNAPI void registerClipStateChangeEventHandler(
+        uint const                                                                   eventId,
+        ::brstd::move_only_function<::ui::ViewRequest(bool, ::UIPropertyBag&) const> callback
+    );
+
+    MCNAPI void registerClippedCollectionEventHandler(
+        ::StringHash const&                                                              collectionName,
+        ::brstd::move_only_function<::ui::ViewRequest(int, int, ::UIPropertyBag&) const> callback
+    );
+
+    MCNAPI void registerCustomRendererEventHandler(
+        uint const                                             eventId,
+        ::brstd::move_only_function<::ui::ViewRequest() const> callback
+    );
+
+    MCNAPI void registerFocusMovedEventHandler(
+        ::brstd::move_only_function<::ui::ViewRequest(::FocusMoveScreenEventData&) const> callback
+    );
+
+    MCNAPI void registerInputModechangedEventHandler(
+        ::brstd::move_only_function<::ui::ViewRequest(::InputModeChangeScreenEventData&) const> callback
+    );
+
+    MCNAPI void registerPointerHeldEventHandler(
+        ::brstd::move_only_function<::ui::ViewRequest(::PointerHeldScreenEventData&) const> callback
+    );
+
+    MCNAPI void registerRawInputEventHandler(
+        ::brstd::move_only_function<::ui::ViewRequest(::RawInputScreenEventData&) const> callback
+    );
+
+    MCNAPI void registerSliderChangedEventHandler(
+        uint const                                                       buttonId,
+        ::brstd::move_only_function<::ui::ViewRequest(int, float) const> callback
+    );
+
+    MCNAPI void registerSliderFinishedEventHandler(
+        uint const                                                       buttonId,
+        ::brstd::move_only_function<::ui::ViewRequest(int, float) const> callback
+    );
+
+    MCNAPI void registerSliderNotFinishedEventHandler(
+        uint const                                                       buttonId,
+        ::brstd::move_only_function<::ui::ViewRequest(int, float) const> callback
+    );
+
+    MCNAPI void registerTextEditChangedEventHandler(
+        uint const                                                                            buttonId,
+        ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const> callback
+    );
+
+    MCNAPI void registerTextEditFinishedEventHandler(
+        uint const                                                                            buttonId,
+        ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const> callback
+    );
+
+    MCNAPI void registerTextEditSelectedStateChangeEventHandler(
+        uint const                                                                                    buttonId,
+        ::brstd::move_only_function<::ui::ViewRequest(::TextEditSelectedStateChangeEventData&) const> callback
+    );
+
+    MCNAPI void registerTextEventHandler(
+        ::brstd::move_only_function<::ui::ViewRequest(::TextEditScreenEventData&, int) const> callback
+    );
+
+    MCNAPI void registerToggleChangeEventHandler(
+        uint const                                                                     buttonId,
+        ::brstd::move_only_function<::ui::ViewRequest(::ToggleChangeEventData&) const> callback
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(bool useTaskGroup);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(bool useTaskGroup);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::ui::DirtyFlag $tick();
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::DirtyFlag $tick();
 
-    MCFOLD void $preFrameTick();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $preFrameTick();
 
-    MCAPI ::ui::ViewRequest $handleEvent(::ScreenEvent& screenEvent);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::ViewRequest $handleEvent(::ScreenEvent& screenEvent);
 
-    MCFOLD ::std::optional<::std::string> $getRoute() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)::std::optional<::std::string> $getRoute() const;
 
-    MCFOLD void $setScreenState(::std::vector<::std::pair<::std::string_view, ::std::string_view>> const&);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $setScreenState(::std::vector<::std::pair<::std::string_view, ::std::string_view>> const&);
 
-    MCAPI void $onOpen();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onOpen();
 
-    MCAPI void $queueTitleNarration();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $queueTitleNarration();
 
-    MCFOLD void $onTerminate();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onTerminate();
 
-    MCAPI void $onInit();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onInit();
 
-    MCFOLD void $onDelete();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onDelete();
 
-    MCAPI bool $canExit();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $canExit();
 
     MCNAPI ::ui::ViewRequest $tryExit();
 
-    MCAPI void $onCreation();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onCreation();
 
-    MCFOLD void $onReload();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onReload();
 
-    MCAPI void $onLeave();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onLeave();
 
-    MCFOLD void $leaveScreen(::std::string const& expectedScreenName);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $leaveScreen(::std::string const& expectedScreenName);
 
-    MCFOLD ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
 
-    MCAPI bool $bind(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool $bind(
         ::std::string const& collectionName,
         uint                 collectionNameHash,
         int                  collectionIndex,
@@ -743,49 +1415,59 @@ public:
         ::UIPropertyBag&     bag
     );
 
-    MCAPI bool $bind(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool $bind(
         ::std::string const& bindingName,
         uint                 bindingNameHash,
         ::std::string const& bindingNameOverride,
         ::UIPropertyBag&     bag
     );
 
-    MCFOLD void $handleLicenseChanged();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $handleLicenseChanged();
 
-    MCFOLD void $setAssociatedBlockPos(::BlockPos const& pos);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $setAssociatedBlockPos(::BlockPos const& pos);
 
-    MCFOLD void $setAssociatedEntityUniqueID(::ActorUniqueID const unqiueID);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $setAssociatedEntityUniqueID(::ActorUniqueID const unqiueID);
 
-    MCFOLD void $setSuspendInput(bool suspendInput);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $setSuspendInput(bool suspendInput);
 
-    MCFOLD void $setSuspendDirectionalInput(bool suspendDirectionalInput);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $setSuspendDirectionalInput(bool suspendDirectionalInput);
 
-    MCAPI void $setViewCommand(::ScreenViewCommand const& callback);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $setViewCommand(::ScreenViewCommand const& callback);
 
-    MCFOLD void $addStaticScreenVars(::Json::Value& globalVars);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $addStaticScreenVars(::Json::Value& globalVars);
 
-    MCFOLD ::std::string $getAdditionalScreenInfo() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)::std::string $getAdditionalScreenInfo() const;
 
-    MCFOLD ::std::string $getTelemetryOverride() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)::std::string $getTelemetryOverride() const;
 
-    MCFOLD void $addEventProperties(::std::unordered_map<::std::string, ::std::string>& eventProperties) const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $addEventProperties(::std::unordered_map<::std::string, ::std::string>& eventProperties) const;
 
-    MCFOLD ::ui::SceneType $getSceneType() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)::ui::SceneType $getSceneType() const;
 
-    MCFOLD int $getScreenVersion() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) int $getScreenVersion() const;
 
-    MCFOLD uint $getSceneId() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) uint $getSceneId() const;
 
-    MCAPI ::ScreenControllerProxy* $getProxy();
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ScreenControllerProxy* $getProxy();
 
-    MCFOLD void $onEntered();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onEntered();
 
-    MCFOLD void $onScreenPushedAbove();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onScreenPushedAbove();
 
-    MCFOLD void $onEntering();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onEntering();
 
     MCNAPI bool $_doesScreenHaveExitBehavior() const;
 
-    MCNAPI bool $_isContainerScreen() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $_isContainerScreen() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

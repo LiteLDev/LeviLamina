@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/scripting/IScriptServerNetworkInterface.h"
 #include "mc/server/commands/CommandPermissionLevel.h"
 #include "mc/server/commands/PlayerPermissionLevel.h"
@@ -13,29 +12,26 @@
 // auto generated forward declare list
 // clang-format off
 class Player;
+class ServerNetworkHandler;
+class ServerNetworkSystem;
 class TextFilteringProcessor;
 class UserEntityIdentifierComponent;
 namespace Scripting { struct EngineError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 class ScriptServerNetworkInterface : public ::IScriptServerNetworkInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkc3dc66;
-    ::ll::UntypedStorage<8, 24> mUnk7ba394;
+    ::ll::UntypedStorage<8, 8>  mUnk38d68a;
+    ::ll::UntypedStorage<8, 24> mUnk788f4f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptServerNetworkInterface& operator=(ScriptServerNetworkInterface const&);
-    ScriptServerNetworkInterface(ScriptServerNetworkInterface const&);
-    ScriptServerNetworkInterface();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptServerNetworkInterface() /*override*/ = default;
+    virtual ~ScriptServerNetworkInterface() /*override*/;
 
     virtual ::Scripting::Result<int64, ::Scripting::EngineError> getPlayerPingInMs(::Player const& player) const
         /*override*/;
@@ -61,8 +57,51 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptServerNetworkInterface(
+        ::ServerNetworkSystem&                             networkSystem,
+        ::Bedrock::NonOwnerPointer<::ServerNetworkHandler> networkHandler
+    );
+#endif
+
     MCNAPI ::Scripting::Result<::UserEntityIdentifierComponent const*, ::Scripting::EngineError>
     _getNetIdentity(::Player const& player) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptServerNetworkInterface(
+        ::ServerNetworkSystem&                             networkSystem,
+        ::Bedrock::NonOwnerPointer<::ServerNetworkHandler> networkHandler
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptServerNetworkInterface& operator=(ScriptServerNetworkInterface const&);
+    ScriptServerNetworkInterface();
+    ScriptServerNetworkInterface(ScriptServerNetworkInterface const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ServerNetworkSystem&                             networkSystem,
+        ::Bedrock::NonOwnerPointer<::ServerNetworkHandler> networkHandler
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -86,8 +125,6 @@ public:
 
     MCNAPI ::Scripting::Result<::std::optional<::SubClientId>, ::Scripting::EngineError>
     $tryGetPlayerSplitScreenClientId(::Player const& player) const;
-
-
     // NOLINTEND
 
 public:

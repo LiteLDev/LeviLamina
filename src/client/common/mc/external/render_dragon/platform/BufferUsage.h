@@ -4,6 +4,9 @@
 
 namespace dragon::platform {
 
-enum class BufferUsage : int {};
+enum class BufferUsage : int {
+    UnboundedRange        = 0,
+    AccelerationStructure = 1,
+};
 
 }

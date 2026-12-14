@@ -14,14 +14,14 @@ namespace OreUI::Detail {
 class IQuery {
 public:
     // IQuery inner types define
-    using NameType = char const*;
-
     using ListenerSignature = ::std::function<void()>;
+
+    using NameType = char const*;
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IQuery() = default;
+    virtual ~IQuery();
 
     virtual void update(double) = 0;
 
@@ -36,6 +36,26 @@ public:
     virtual void destroy(::OreUI::Detail::Binder const& binder) = 0;
 
     virtual ::Bedrock::PubSub::Subscription setObserver(::std::function<void()> const& observer) = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IQuery() = default;
+
+    IQuery(::OreUI::Detail::IQuery const&) = default;
+
+    IQuery(::OreUI::Detail::IQuery&&) = default;
+
+    ::OreUI::Detail::IQuery& operator=(::OreUI::Detail::IQuery const&) = default;
+
+    ::OreUI::Detail::IQuery& operator=(::OreUI::Detail::IQuery&&) = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

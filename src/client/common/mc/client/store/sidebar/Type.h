@@ -4,6 +4,10 @@
 
 namespace sidebar::navigationLayout {
 
-enum class Type : uint {};
+enum class Type : uint {
+    Marketplace = 0,
+    Persona     = 1,
+    None        = 2,
+};
 
 }

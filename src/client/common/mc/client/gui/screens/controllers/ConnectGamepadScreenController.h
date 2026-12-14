@@ -17,18 +17,14 @@ class ConnectGamepadScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>  mOnCompleteCallback;
-    ::ll::TypedStorage<1, 1, ::GameControllerErrorType> mControllerError;
+    ::std::function<void()>   mOnCompleteCallback;
+    ::GameControllerErrorType mControllerError;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ConnectGamepadScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ConnectGamepadScreenController() /*override*/ = default;
+    virtual ~ConnectGamepadScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -44,23 +40,55 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ConnectGamepadScreenController(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::GameControllerErrorType                 controllerError,
         ::std::function<void()>                   onCompleteCallback
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ConnectGamepadScreenController(
+        ::std::shared_ptr<::MinecraftScreenModel> model,
+        ::GameControllerErrorType const           controllerError,
+        ::std::function<void()>                   onCompleteCallback
+    );
+#endif
 
     MCNAPI void _showGamepadRequiredPopup();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ConnectGamepadScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::GameControllerErrorType                 controllerError,
         ::std::function<void()>                   onCompleteCallback
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::MinecraftScreenModel> model,
+        ::GameControllerErrorType const           controllerError,
+        ::std::function<void()>                   onCompleteCallback
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -80,8 +108,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

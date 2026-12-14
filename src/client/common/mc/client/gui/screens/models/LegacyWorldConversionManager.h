@@ -18,22 +18,15 @@ class LegacyWorldConversionManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>     mLevelListCache;
-    ::ll::TypedStorage<8, 8, ::IContentAcquisition&> mContentAcquisition;
-    ::ll::TypedStorage<8, 8, ::IDlcValidation&>      mDlcValidation;
-    ::ll::TypedStorage<8, 64, ::std::function<::IDlcBatchModel&(::std::vector<::PackIdVersion> const&)>>
-                                                       mDlcBatchModelProvider;
-    ::ll::TypedStorage<4, 4, ::LoadingState>           mConversionState;
-    ::ll::TypedStorage<4, 4, float>                    mLegacyWorldConversionProgress;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>> mExistenceTracker;
-    ::ll::TypedStorage<8, 8, ::IDlcBatchModel*>        mDownloadingContent;
+    ::ILevelListCache&                                                        mLevelListCache;
+    ::IContentAcquisition&                                                    mContentAcquisition;
+    ::IDlcValidation&                                                         mDlcValidation;
+    ::std::function<::IDlcBatchModel&(::std::vector<::PackIdVersion> const&)> mDlcBatchModelProvider;
+    ::LoadingState                                                            mConversionState;
+    float                                                                     mLegacyWorldConversionProgress;
+    ::std::shared_ptr<bool>                                                   mExistenceTracker;
+    ::IDlcBatchModel*                                                         mDownloadingContent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacyWorldConversionManager& operator=(LegacyWorldConversionManager const&);
-    LegacyWorldConversionManager(LegacyWorldConversionManager const&);
-    LegacyWorldConversionManager();
 
 public:
     // virtual functions
@@ -51,14 +44,32 @@ public:
         ::std::function<::IDlcBatchModel&(::std::vector<::PackIdVersion> const&)> dlcBatchModelProvider
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::LoadingState getConversionState() const;
+
+    MCNAPI float getProgress() const;
+
+    MCNAPI void reset();
+
+    MCNAPI void setLegacyWorldConversionProgress(float progress);
+#endif
+
     MCNAPI void
     tryAcquireMissingDlc(::std::string const& levelId, ::std::function<void(bool)> downloadCompleteCallback);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LegacyWorldConversionManager& operator=(LegacyWorldConversionManager const&);
+    LegacyWorldConversionManager();
+    LegacyWorldConversionManager(LegacyWorldConversionManager const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ILevelListCache&                                                        levelListCache,
         ::IContentAcquisition&                                                    contentAcquisition,
         ::IDlcValidation&                                                         dlcValidation,
@@ -69,7 +80,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

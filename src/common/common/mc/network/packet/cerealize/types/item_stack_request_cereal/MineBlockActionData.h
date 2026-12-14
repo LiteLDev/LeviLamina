@@ -11,9 +11,9 @@ struct MineBlockActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                      mSlot;
-    ::ll::TypedStorage<4, 4, int>                      mPredictedDurability;
-    ::ll::TypedStorage<8, 24, ::ItemStackNetIdVariant> mNetIdVariant;
+    int                     mSlot;
+    int                     mPredictedDurability;
+    ::ItemStackNetIdVariant mNetIdVariant;
     // NOLINTEND
 };
 

@@ -11,10 +11,10 @@ struct ScreenPerformanceSnapshot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::OreUI::ScreenPhase>                         lastPhase;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::nanoseconds>> lastFrameTime;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::nanoseconds>> lastAdvanceDuration;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::nanoseconds>> meaningfulPaintWithRendering;
+    ::OreUI::ScreenPhase                        lastPhase;
+    ::std::optional<::std::chrono::nanoseconds> lastFrameTime;
+    ::std::optional<::std::chrono::nanoseconds> lastAdvanceDuration;
+    ::std::optional<::std::chrono::nanoseconds> meaningfulPaintWithRendering;
     // NOLINTEND
 };
 

@@ -4,7 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/v1_20_60/biome/components/IBiomeJsonComponent.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/v1_20_60/block/BlockSpecifier.h"
+#endif
 #include "mc/deps/shared_types/v1_21_100/biome/components/CappedSurfaceSettings.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/v1_21_100/biome/components/DefaultSurfaceSettings.h"
+#endif
 #include "mc/deps/shared_types/v1_21_100/biome/components/FrozenOceanSurfaceSettings.h"
 #include "mc/deps/shared_types/v1_21_100/biome/components/MesaSurfaceSettings.h"
 #include "mc/deps/shared_types/v1_21_100/biome/components/OverworldSurfaceSettings.h"
@@ -22,17 +28,20 @@ struct SurfaceBuilderBiomeJsonComponent : public ::SharedTypes::v1_20_60::IBiome
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        696,
-        ::std::variant<
-            ::SharedTypes::v1_21_100::SurfaceBuilder::OverworldSurfaceSettings,
-            ::SharedTypes::v1_21_100::SurfaceBuilder::FrozenOceanSurfaceSettings,
-            ::SharedTypes::v1_21_100::SurfaceBuilder::MesaSurfaceSettings,
-            ::SharedTypes::v1_21_100::SurfaceBuilder::SwampSurfaceSettings,
-            ::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings,
-            ::SharedTypes::v1_21_100::SurfaceBuilder::TheEndSurfaceSettings>>
+    ::std::variant<
+        ::SharedTypes::v1_21_100::SurfaceBuilder::OverworldSurfaceSettings,
+        ::SharedTypes::v1_21_100::SurfaceBuilder::FrozenOceanSurfaceSettings,
+        ::SharedTypes::v1_21_100::SurfaceBuilder::MesaSurfaceSettings,
+        ::SharedTypes::v1_21_100::SurfaceBuilder::SwampSurfaceSettings,
+        ::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings,
+        ::SharedTypes::v1_21_100::SurfaceBuilder::TheEndSurfaceSettings>
         mBuilder;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SurfaceBuilderBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -45,6 +54,14 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> SCHEMA_NAME();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

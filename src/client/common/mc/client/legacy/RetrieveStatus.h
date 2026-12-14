@@ -4,6 +4,10 @@
 
 namespace Legacy {
 
-enum class RetrieveStatus : int {};
+enum class RetrieveStatus : int {
+    NewData = 0,
+    Done    = 1,
+    Failed  = 2,
+};
 
 }

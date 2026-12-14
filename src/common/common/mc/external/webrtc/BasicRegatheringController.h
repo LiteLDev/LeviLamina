@@ -4,10 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/external/sigslot/has_slots.h"
-#include "mc/external/sigslot/single_threaded.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace sigslot { class single_threaded; }
 namespace webrtc { class IceTransportInternal; }
 namespace webrtc { class PacketTransportInternal; }
 namespace webrtc { class Thread; }
@@ -28,36 +28,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk555f05;
+        ::ll::UntypedStorage<4, 4> mUnk6f7d98;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Config& operator=(Config const&);
-        Config(Config const&);
-        Config();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk397e3e;
-    ::ll::UntypedStorage<4, 4> mUnka21c63;
-    ::ll::UntypedStorage<8, 8> mUnk4cb467;
-    ::ll::UntypedStorage<8, 8> mUnk25690a;
-    ::ll::UntypedStorage<8, 8> mUnk9a9c4e;
+    ::ll::UntypedStorage<8, 8> mUnk6bbc75;
+    ::ll::UntypedStorage<4, 4> mUnk6b2953;
+    ::ll::UntypedStorage<8, 8> mUnkbb6f8e;
+    ::ll::UntypedStorage<8, 8> mUnk2e8f57;
+    ::ll::UntypedStorage<8, 8> mUnk163a0f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BasicRegatheringController& operator=(BasicRegatheringController const&);
-    BasicRegatheringController(BasicRegatheringController const&);
-    BasicRegatheringController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BasicRegatheringController() /*override*/ = default;
+    virtual ~BasicRegatheringController() /*override*/;
     // NOLINTEND
 
 public:
@@ -85,13 +73,34 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BasicRegatheringController() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BasicRegatheringController& operator=(BasicRegatheringController const&);
+    BasicRegatheringController(BasicRegatheringController const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::BasicRegatheringController::Config const& config,
         ::webrtc::IceTransportInternal*                     ice_transport,
         ::webrtc::Thread*                                   thread
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

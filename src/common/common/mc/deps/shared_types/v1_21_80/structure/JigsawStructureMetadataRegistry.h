@@ -5,6 +5,9 @@
 // auto generated forward declare list
 // clang-format off
 namespace SharedTypes::v1_21_80 { struct JigsawStructureMetadata; }
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::v1_21_80 {
@@ -13,7 +16,15 @@ struct JigsawStructureMetadataRegistry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::SharedTypes::v1_21_80::JigsawStructureMetadata>> mMetadata;
+    ::std::unordered_map<uint64, ::SharedTypes::v1_21_80::JigsawStructureMetadata> mMetadata;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 };
 

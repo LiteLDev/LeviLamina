@@ -9,6 +9,9 @@
 // auto generated forward declare list
 // clang-format off
 class BlockComponentStorage;
+#if defined(LL_PLAT_A)
+class CerealSchemaUpgradeSet;
+#endif
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -16,10 +19,10 @@ struct BlockQueuedTickingDescription : public ::BlockComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                 mDelayIntervalMinTicks;
-    ::ll::TypedStorage<4, 4, uint>                 mDelayIntervalMaxTicks;
-    ::ll::TypedStorage<1, 1, bool>                 mLooping;
-    ::ll::TypedStorage<8, 56, ::DefinitionTrigger> mOnTimeDown;
+    uint                mDelayIntervalMinTicks;
+    uint                mDelayIntervalMaxTicks;
+    bool                mLooping;
+    ::DefinitionTrigger mOnTimeDown;
     // NOLINTEND
 
 public:
@@ -28,12 +31,18 @@ public:
     virtual ::std::string const& getName() const /*override*/;
 
     virtual void initializeComponent(::BlockComponentStorage& blockComponentStorage) const /*override*/;
+
+    virtual ~BlockQueuedTickingDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void registerVersionUpgrades(::CerealSchemaUpgradeSet& schemaUpgrades);
+#endif
     // NOLINTEND
 
 public:
@@ -43,13 +52,19 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string const& $getName() const;
 
     MCNAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
-
-
     // NOLINTEND
 
 public:

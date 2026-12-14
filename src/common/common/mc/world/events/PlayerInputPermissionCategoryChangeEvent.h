@@ -10,8 +10,8 @@ struct PlayerInputPermissionCategoryChangeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>          mPlayer;
-    ::ll::TypedStorage<1, 1, ::ClientInputLockCategory> mCategory;
-    ::ll::TypedStorage<1, 1, bool>                      mState;
+    ::WeakEntityRef           mPlayer;
+    ::ClientInputLockCategory mCategory;
+    bool                      mState;
     // NOLINTEND
 };

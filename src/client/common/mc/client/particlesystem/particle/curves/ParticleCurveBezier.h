@@ -31,6 +31,8 @@ public:
     virtual float _evaluateCurve(float t, ::RenderParams& renderParams) /*override*/;
 
     virtual ::ParticleSystem::ParticleCurveType getCurveType() const /*override*/;
+
+    virtual ~ParticleCurveBezier() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -47,6 +49,14 @@ public:
     MCNAPI float $_evaluateCurve(float t, ::RenderParams& renderParams);
 
     MCNAPI ::ParticleSystem::ParticleCurveType $getCurveType() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

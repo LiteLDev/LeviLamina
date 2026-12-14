@@ -10,6 +10,7 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class StalkAndPounceOnTargetGoal : public ::BaseGoal {
@@ -26,26 +27,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                             mStalkSpeed;
-    ::ll::TypedStorage<4, 4, float>                                             mStalkingMaxDistanceSqr;
-    ::ll::TypedStorage<4, 4, float>                                             mLeapHeight;
-    ::ll::TypedStorage<4, 4, float>                                             mLeapDistance;
-    ::ll::TypedStorage<4, 4, float>                                             mMaxPounceDistanceSqr;
-    ::ll::TypedStorage<4, 4, float>                                             mStrikeDistanceSqr;
-    ::ll::TypedStorage<4, 4, int>                                               mInterestedTicks;
-    ::ll::TypedStorage<4, 4, int>                                               mStuckTicks;
-    ::ll::TypedStorage<8, 8, ::Tick>                                            mEndTimestamp;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                               mStuckBlockList;
-    ::ll::TypedStorage<1, 1, ::StalkAndPounceOnTargetGoal::StalkAndPounceState> mState;
-    ::ll::TypedStorage<8, 8, ::Mob&>                                            mMob;
-    ::ll::TypedStorage<1, 1, bool>                                              mSetPersistent;
+    float                                             mStalkSpeed;
+    float                                             mStalkingMaxDistanceSqr;
+    float                                             mLeapHeight;
+    float                                             mLeapDistance;
+    float                                             mMaxPounceDistanceSqr;
+    float                                             mStrikeDistanceSqr;
+    int                                               mInterestedTicks;
+    int                                               mStuckTicks;
+    ::Tick                                            mEndTimestamp;
+    ::ActorFilterGroup                                mStuckBlockList;
+    ::StalkAndPounceOnTargetGoal::StalkAndPounceState mState;
+    ::Mob&                                            mMob;
+    bool                                              mSetPersistent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StalkAndPounceOnTargetGoal& operator=(StalkAndPounceOnTargetGoal const&);
-    StalkAndPounceOnTargetGoal(StalkAndPounceOnTargetGoal const&);
-    StalkAndPounceOnTargetGoal();
 
 public:
     // virtual functions
@@ -63,6 +58,50 @@ public:
     virtual bool canBeInterrupted() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~StalkAndPounceOnTargetGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI StalkAndPounceOnTargetGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit StalkAndPounceOnTargetGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    StalkAndPounceOnTargetGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StalkAndPounceOnTargetGoal& operator=(StalkAndPounceOnTargetGoal const&);
+    StalkAndPounceOnTargetGoal();
+    StalkAndPounceOnTargetGoal(StalkAndPounceOnTargetGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -81,8 +120,6 @@ public:
     MCNAPI bool $canBeInterrupted();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

@@ -2,5 +2,5 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-template <int T0>
+template <uint T0>
 class DividedPos {};

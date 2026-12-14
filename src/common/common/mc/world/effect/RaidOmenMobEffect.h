@@ -18,6 +18,8 @@ public:
     virtual void applyEffects(::Actor& target, ::EffectDuration durationTicks, int amplification) const /*override*/;
 
     virtual void onEffectExpired(::Actor& target) const /*override*/;
+
+    virtual ~RaidOmenMobEffect() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -26,7 +28,13 @@ public:
     MCNAPI void $applyEffects(::Actor& target, ::EffectDuration durationTicks, int amplification) const;
 
     MCNAPI void $onEffectExpired(::Actor& target) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

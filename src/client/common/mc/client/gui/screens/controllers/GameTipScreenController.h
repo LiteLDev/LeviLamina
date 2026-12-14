@@ -25,32 +25,28 @@ class GameTipScreenController : public ::ClientInstanceScreenController, public 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::HudContainerManagerController>>     mHudContainerManagerController;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::GameTip>>>            mAvailableTips;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::GameTip>>                             mActiveNowTip;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::GameTip>>                             mInterruptedTip;
-    ::ll::TypedStorage<4, 4, float>                                                   mActiveNowTipGuiScale;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                         mActiveDisplayFactoryName;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::GameTipConstants::Interruption>> mInterruptions;
-    ::ll::TypedStorage<8, 8, ::std::chrono::seconds>                                  mCooldownAfterStoppedDisplaying;
-    ::ll::TypedStorage<8, 8, ::std::chrono::seconds>                                  mCooldownAfterInterruption;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                 mLastTipStoppedDisplayingTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                 mLastInterruptionFinishedTime;
-    ::ll::TypedStorage<4, 4, ::InputMode>                                             mInputModeLastTick;
-    ::ll::TypedStorage<1, 1, bool>                                                    mFirstTick;
-    ::ll::TypedStorage<1, 1, bool>                                                    mUpdateBinds;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                        mGametipOptionSubscription;
-    ::ll::TypedStorage<1, 1, bool>                                                    mShowGameTipsAnimations;
+    ::std::shared_ptr<::HudContainerManagerController>     mHudContainerManagerController;
+    ::std::vector<::std::shared_ptr<::GameTip>>            mAvailableTips;
+    ::std::weak_ptr<::GameTip>                             mActiveNowTip;
+    ::std::weak_ptr<::GameTip>                             mInterruptedTip;
+    float                                                  mActiveNowTipGuiScale;
+    ::std::optional<::std::string>                         mActiveDisplayFactoryName;
+    ::std::unordered_set<::GameTipConstants::Interruption> mInterruptions;
+    ::std::chrono::seconds                                 mCooldownAfterStoppedDisplaying;
+    ::std::chrono::seconds                                 mCooldownAfterInterruption;
+    ::std::chrono::steady_clock::time_point                mLastTipStoppedDisplayingTime;
+    ::std::chrono::steady_clock::time_point                mLastInterruptionFinishedTime;
+    ::InputMode                                            mInputModeLastTick;
+    bool                                                   mFirstTick;
+    bool                                                   mUpdateBinds;
+    ::Bedrock::PubSub::Subscription                        mGametipOptionSubscription;
+    bool                                                   mShowGameTipsAnimations;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameTipScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GameTipScreenController() /*override*/ = default;
+    virtual ~GameTipScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -67,10 +63,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI GameTipScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel>     model,
         ::std::shared_ptr<::HudContainerManagerController> mHudScreenManagerController
     );
+#endif
 
     MCNAPI void _addInterruption(::GameTipConstants::Interruption interruption);
 
@@ -84,18 +82,45 @@ public:
 
     MCNAPI void _instantiateTips();
 
+#if defined(LL_PLAT_C)
     MCNAPI void _removeInterruption(::GameTipConstants::Interruption interruption);
 
     MCNAPI void _stopDisplayingActiveTip();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    GameTipScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel>     model,
+        ::std::shared_ptr<::HudContainerManagerController> mHudScreenManagerController
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameTipScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel>     model,
         ::std::shared_ptr<::HudContainerManagerController> mHudScreenManagerController
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -110,5 +135,17 @@ public:
     MCNAPI void $handleToastEvent(::IToastEventListener::ToastEventType const eventType, ::ToastMessage const msg);
 
     MCNAPI ::ui::DirtyFlag $handleGameEventNotification(::ui::GameEventNotification notification);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForIToastEventListener();
+#endif
     // NOLINTEND
 };

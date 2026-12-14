@@ -2,12 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BlockType;
+#endif
 class IConstBlockSource;
 class NavigationComponent;
 class StrictEntityContext;
@@ -18,9 +17,12 @@ struct CanStandOnPowderSnowComponent;
 struct CanStandOnPowderSnowFromEquipmentComponent;
 struct StateVectorComponent;
 struct TickingSystemWithInfo;
+template <typename T0> class Optional;
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 namespace MobMovementClimb {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void forAutoClimbSystems(::std::function<void(::TickingSystemWithInfo&&)> const& func);
@@ -47,6 +49,24 @@ MCNAPI void tickAutoClimbingMobInLava(
     ::EntityModifier<::AutoClimbTravelFlagComponent> const&        climbModifier,
     ::IConstBlockSource const&                                     region
 );
+
+#if defined(LL_PLAT_A)
+MCNAPI bool canAutoClimbNow(
+    ::ActorDataFlagComponent const& synchedActorData,
+    ::AABBShapeComponent const&     aabbShape,
+    ::StateVectorComponent const&   stateVector,
+    bool                            canClimbInPowderSnow,
+    ::IConstBlockSource const&      region
+);
+
+MCNAPI ::BlockType const& getBlockTypeAtFeet(
+    ::AABBShapeComponent const&   aabbShape,
+    ::StateVectorComponent const& stateVector,
+    ::IConstBlockSource const&    constBlockSource
+);
+
+MCNAPI bool isAutoClimbableBlock(bool canClimbInPowderSnow, ::BlockType const& block);
+#endif
 // NOLINTEND
 
 } // namespace MobMovementClimb

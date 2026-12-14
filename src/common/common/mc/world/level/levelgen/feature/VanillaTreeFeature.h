@@ -3,11 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/json_util/JsonParseState.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/level/levelgen/feature/IFeature.h"
 #include "mc/world/level/levelgen/feature/ITreeFeature.h"
-#include "mc/world/level/levelgen/feature/feature_loading/ConcreteFeatureHolder.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,14 +12,17 @@ class BlockPos;
 class ITreeCanopyWrapper;
 class ITreeTrunkWrapper;
 namespace FeatureLoading { struct FeatureRootParseContext; }
+namespace FeatureLoading { template <typename T0> struct ConcreteFeatureHolder; }
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonParseState; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 class VanillaTreeFeature : public ::ITreeFeature {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~VanillaTreeFeature() /*override*/ = default;
+    virtual ~VanillaTreeFeature() /*override*/;
 
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
     // NOLINTEND
@@ -48,10 +48,24 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

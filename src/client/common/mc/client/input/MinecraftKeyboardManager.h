@@ -18,29 +18,23 @@ class MinecraftKeyboardManager : public ::KeyboardManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                        mDelayedInputResume;
-    bool                                                  mIsKeyboardActive    : 1;
-    bool                                                  mIsKeyboardEnabled   : 1;
-    bool                                                  mKeyboardClosedEvent : 1;
-    ::ll::TypedStorage<4, 4, float>                       mKeyboardForcedHeight;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>    mResumeInputCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(int)>> mDisableInputToOtherClientsCallback;
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>          mClientInstance;
-    ::ll::TypedStorage<1, 1, bool>                        mWasEnabledWithMultiline;
-    ::ll::TypedStorage<1, 1, bool>                        mIsNumbersOnly;
-    ::ll::TypedStorage<4, 4, int>                         mMaxLength;
+    bool                       mDelayedInputResume;
+    bool                       mIsKeyboardActive    : 1;
+    bool                       mIsKeyboardEnabled   : 1;
+    bool                       mKeyboardClosedEvent : 1;
+    float                      mKeyboardForcedHeight;
+    ::std::function<void()>    mResumeInputCallback;
+    ::std::function<void(int)> mDisableInputToOtherClientsCallback;
+    ::IClientInstance&         mClientInstance;
+    bool                       mWasEnabledWithMultiline;
+    bool                       mIsNumbersOnly;
+    int                        mMaxLength;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftKeyboardManager& operator=(MinecraftKeyboardManager const&);
-    MinecraftKeyboardManager(MinecraftKeyboardManager const&);
-    MinecraftKeyboardManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecraftKeyboardManager() /*override*/ = default;
+    virtual ~MinecraftKeyboardManager() /*override*/;
 
     virtual bool tryEnableKeyboard(
         ::std::string const& currentText,
@@ -94,17 +88,63 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MinecraftKeyboardManager(::IClientInstance& clientInstance);
+#endif
+
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::GuiData const> _getGuiData() const;
 
     MCNAPI float _getGuiScale() const;
 
     MCNAPI float _getInvGuiScale() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void delayedInputResume();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit MinecraftKeyboardManager(::IClientInstance& clientInstance);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftKeyboardManager& operator=(MinecraftKeyboardManager const&);
+    MinecraftKeyboardManager();
+    MinecraftKeyboardManager(MinecraftKeyboardManager const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool keyboardIsOwned();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static int& mGlobalKeyboardOwnerId();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IClientInstance& clientInstance);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

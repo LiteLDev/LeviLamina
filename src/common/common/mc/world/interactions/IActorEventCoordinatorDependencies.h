@@ -17,9 +17,23 @@ class IActorEventCoordinatorDependencies {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IActorEventCoordinatorDependencies() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IActorEventCoordinatorDependencies();
+#endif
 
     virtual void sendActorUseItemEvent(::EntityContext& actor, ::ItemStack& item, ::ItemUseMethod useMethod) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

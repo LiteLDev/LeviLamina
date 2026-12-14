@@ -2,6 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/json/ValueType.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
 class I18n;
@@ -18,46 +23,84 @@ public:
     // JsonValidator inner types define
     class Property {
     public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24> mUnk693a69;
-        ::ll::UntypedStorage<1, 1>  mUnk7ec7d1;
-        ::ll::UntypedStorage<1, 1>  mUnk88cb04;
-        ::ll::UntypedStorage<8, 32> mUnk3f6a10;
-        ::ll::UntypedStorage<8, 16> mUnk255cfa;
-        ::ll::UntypedStorage<8, 24> mUnk1d2869;
-        ::ll::UntypedStorage<8, 24> mUnk87cb33;
-        ::ll::UntypedStorage<8, 64> mUnk1a4adc;
-        // NOLINTEND
+        // Property inner types define
+        using PropertyPtr = ::std::shared_ptr<::JsonValidator::Property>;
 
     public:
-        // prevent constructor by default
-        Property& operator=(Property const&);
-        Property();
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<8, 24>                    mUnk267bc1;
+        ::ll::UntypedStorage<1, 1>                     mUnk7ec7d1;
+        ::ll::UntypedStorage<1, 1>                     mUnk88cb04;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk8cd004;
+        ::ll::UntypedStorage<8, 16>                    mUnkcdd134;
+        ::ll::UntypedStorage<8, 24>                    mUnk1e386f;
+        ::ll::UntypedStorage<8, 24>                    mUnk171b22;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkc8200a;
+        // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI Property(::JsonValidator::Property const&);
 
+        MCNAPI ~Property();
+
+#if defined(LL_PLAT_A)
+        MCNAPI ::JsonValidator::Property& addChildProperty(::JsonValidator::Property const& prop);
+#endif
+
         MCNAPI ::JsonValidator::Property&
         addConditionalProperty(::Json::Value const& value, ::JsonValidator::Property const& prop);
 
+#if defined(LL_PLAT_A)
+        MCNAPI ::JsonValidator::Property& addType(::Json::ValueType type);
+
+        MCNAPI ::JsonValidator::Property& description(::std::string const& description);
+#endif
+
         MCNAPI ::JsonValidator::Property& operator[](::std::string const& propName);
 
-        MCNAPI ~Property();
+#if defined(LL_PLAT_A)
+        MCNAPI ::JsonValidator::Property& requireConditionalProperty();
+
+        MCNAPI ::JsonValidator::Property& required();
+
+        MCNAPI Property(::JsonValidator::Property&&);
+
+        MCNAPI ::JsonValidator::Property& operator=(::JsonValidator::Property const&);
+
+        MCNAPI ::JsonValidator::Property& operator=(::JsonValidator::Property&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Property& operator=(Property const&);
+        Property();
+#endif
+
+#if defined(LL_PLAT_A)
+        Property();
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::JsonValidator::Property const&);
+        MCNAPI void* $constructor(::JsonValidator::Property const&);
+
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::JsonValidator::Property&&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 

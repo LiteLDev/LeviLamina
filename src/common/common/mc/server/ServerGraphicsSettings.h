@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct ServerGraphicsSettings {
+struct ServerGraphicsSettings : public ::ll::IndirectReturn<ServerGraphicsSettings> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -10,8 +10,19 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool getDisableClientVibrantVisuals() const;
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ServerGraphicsSettings& operator=(ServerGraphicsSettings const&);
-    ServerGraphicsSettings(ServerGraphicsSettings const&);
     ServerGraphicsSettings();
+#endif
+    // NOLINTEND
 };

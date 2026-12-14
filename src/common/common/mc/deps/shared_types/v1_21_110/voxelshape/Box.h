@@ -11,8 +11,8 @@ struct Box {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mMin;
-    ::ll::TypedStorage<4, 12, ::Vec3> mMax;
+    ::Vec3 mMin;
+    ::Vec3 mMax;
     // NOLINTEND
 };
 

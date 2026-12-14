@@ -3,14 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/WeakTypedObjectHandle.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
-#include "mc/deps/script_core/script_engine/scripting/Closure.h"
-#include "mc/deps/script_core/script_engine/scripting/Promise.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 #include "mc/scripting/modules/minecraft/block/ScriptFluidType.h"
 #include "mc/world/level/GameType.h"
@@ -33,6 +26,13 @@ namespace ScriptModuleMinecraft { class ScriptItemType; }
 namespace Scripting { class ScriptObjectFactory; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct Error; }
+namespace Scripting { template <typename T0, typename... T1> class Closure; }
+namespace Scripting { template <typename T0, typename... T1> class Promise; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+namespace Scripting { template <typename T0> class WeakTypedObjectHandle; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 namespace gametest { class BaseGameTestHelper; }
 namespace gametest { struct GameTestCompletedError; }
 namespace gametest { struct GameTestError; }
@@ -44,19 +44,11 @@ class ScriptGameTestHelper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gametest::BaseGameTestHelper&> mTestHelper;
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 16, ::Scripting::TypedObjectHandle<::ScriptModuleGameTest::ScriptGameTestHelper>>
-        mScriptHandle;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ScriptModuleGameTest::ScriptGameTestSequence>>>
-        mSequences;
+    ::gametest::BaseGameTestHelper&                                                  mTestHelper;
+    ::Scripting::WeakLifetimeScope                                                   mScope;
+    ::ll::UntypedStorage<8, 16>                                                      mScriptHandle;
+    ::std::vector<::std::unique_ptr<::ScriptModuleGameTest::ScriptGameTestSequence>> mSequences;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptGameTestHelper& operator=(ScriptGameTestHelper const&);
-    ScriptGameTestHelper(ScriptGameTestHelper const&);
-    ScriptGameTestHelper();
 
 public:
     // member functions
@@ -196,6 +188,12 @@ public:
 
     MCNAPI ::Scripting::Result<::Scripting::Promise<void, ::Scripting::Error>, ::gametest::GameTestCompletedError>
     idle(::Scripting::ScriptObjectFactory& factory, int tickDelay);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isTestInstanceCleaningUp() const;
+
+    MCNAPI bool isTestInstanceCompleted() const;
+#endif
 
     MCNAPI ::Scripting::Result<void, ::gametest::GameTestError, ::gametest::GameTestCompletedError> killAllEntities();
 
@@ -350,8 +348,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptGameTestHelper(::ScriptModuleGameTest::ScriptGameTestHelper const&) = default;
+
+    ScriptGameTestHelper(::gametest::BaseGameTestHelper&, ::Scripting::WeakLifetimeScope);
+
+    ~ScriptGameTestHelper() = default;
+
+    ::ScriptModuleGameTest::ScriptGameTestHelper&
+    operator=(::ScriptModuleGameTest::ScriptGameTestHelper const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptGameTestHelper();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::gametest::GameTestError> _callClosure(::Scripting::Closure<void()> const& closure);
+#endif
+
     MCNAPI static ::Scripting::ClassBinding bind();
     // NOLINTEND
 };

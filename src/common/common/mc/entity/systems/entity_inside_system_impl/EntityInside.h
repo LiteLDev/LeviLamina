@@ -3,17 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/ecs/strict/AddRemove.h"
-#include "mc/deps/ecs/strict/EntityFactoryT.h"
-#include "mc/deps/ecs/strict/Filter.h"
-#include "mc/deps/ecs/strict/GlobalRead.h"
-#include "mc/deps/ecs/strict/GlobalWrite.h"
-#include "mc/deps/ecs/strict/IStrictTickingSystem.h"
-#include "mc/deps/ecs/strict/Read.h"
-#include "mc/deps/ecs/strict/StrictExecutionContext.h"
-#include "mc/deps/ecs/strict/Write.h"
-#include "mc/entity/components/InsideBlockWithPosAndBlockComponent.h"
-#include "mc/entity/components/InsideBlockWithPosComponent.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/ViewT.h"
+#include "mc/deps/ecs/strict/EntityModifier.h"
+#include "mc/deps/ecs/strict/OptionalGlobal.h"
+#include "mc/deps/ecs/systems/ISystem.h"
+#endif
+#include "mc/deps/ecs/systems/ITickingSystem.h"
 #include "mc/entity/systems/entity_inside_system_impl/EntityInsideViews.h"
 
 // auto generated forward declare list
@@ -49,48 +45,27 @@ struct SweetBerryBushBlockFlag;
 struct WasInWaterFlagComponent;
 struct WaterlilyBlockFlag;
 struct WebBlockFlag;
+template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+#if !defined(LL_PLAT_A)
+template <typename T0> class IStrictTickingSystem;
+#endif
+template <typename T0> struct InsideBlockWithPosAndBlockComponent;
+template <typename T0> struct InsideBlockWithPosComponent;
+template <typename... T0> struct AddRemove;
+template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Filter;
+template <typename... T0> struct GlobalRead;
+template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Read;
+template <typename... T0> struct Write;
 // clang-format on
 
 namespace EntityInsideSystemImpl {
 
-struct EntityInside : public ::IStrictTickingSystem<::StrictExecutionContext<
-                          ::Filter<
-                              ::InterpolateMovementNeededComponent,
-                              ::BoatFlagComponent,
-                              ::FreezingImmuneFromEquipmentComponent,
-                              ::IsDeadFlagComponent,
-                              ::PlayerComponent,
-                              ::WasInWaterFlagComponent>,
-                          ::Read<
-                              ::AABBShapeComponent,
-                              ::ActorMovementTickNeededComponent,
-                              ::ActorGameTypeComponent,
-                              ::BlockMovementSlowdownImmunityComponent,
-                              ::DimensionTypeComponent,
-                              ::MovementAbilitiesComponent>,
-                          ::Write<
-                              ::BlockMovementSlowdownMultiplierComponent,
-                              ::FallDistanceComponent,
-                              ::InsideBlockComponent,
-                              ::StateVectorComponent>,
-                          ::AddRemove<
-                              ::BlockMovementSlowdownAppliedComponent,
-                              ::FreezingComponent,
-                              ::IgnoresEntityInsideFlagComponent,
-                              ::InsideBubbleColumnBlockComponent,
-                              ::InsideBlockWithPosAndBlockComponent<::CactusBlockFlag>,
-                              ::InsideBlockWithPosAndBlockComponent<::EndPortalBlockFlag>,
-                              ::InsideGenericBlockComponent,
-                              ::InsideBlockWithPosAndBlockComponent<::HoneyBlockFlag>,
-                              ::InsideBlockWithPosAndBlockComponent<::PowderSnowBlockFlag>,
-                              ::InsideBlockWithPosAndBlockComponent<::SweetBerryBushBlockFlag>,
-                              ::InsideBlockWithPosComponent<::WaterlilyBlockFlag>,
-                              ::InsideBlockWithPosAndBlockComponent<::WebBlockFlag>>,
-                          ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-                          ::GlobalWrite<>,
-                          ::EntityFactoryT<>>> {
+struct EntityInside : public ::ITickingSystem {
 public:
     // EntityInside inner types define
+#if !defined(LL_PLAT_A)
     using Base = ::IStrictTickingSystem<::StrictExecutionContext<
         ::Filter<
             ::InterpolateMovementNeededComponent,
@@ -127,17 +102,19 @@ public:
         ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
         ::GlobalWrite<>,
         ::EntityFactoryT<>>>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const>                                                     mIsClientSide;
-    ::ll::TypedStorage<8, 840, ::std::optional<::EntityInsideSystemImpl::EntityInsideViews>> mViews;
+    bool const                                                   mIsClientSide;
+    ::std::optional<::EntityInsideSystemImpl::EntityInsideViews> mViews;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -216,11 +193,104 @@ public:
             ::EntityFactoryT<>>& executionContext,
         ::StrictEntityContext&   entityContext
     ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void tick(
+        ::StrictExecutionContext<
+            ::Filter<
+                ::InterpolateMovementNeededComponent,
+                ::BoatFlagComponent,
+                ::FreezingImmuneFromEquipmentComponent,
+                ::IsDeadFlagComponent,
+                ::PlayerComponent,
+                ::WasInWaterFlagComponent>,
+            ::Read<
+                ::AABBShapeComponent,
+                ::ActorMovementTickNeededComponent,
+                ::ActorGameTypeComponent,
+                ::BlockMovementSlowdownImmunityComponent,
+                ::DimensionTypeComponent,
+                ::MovementAbilitiesComponent>,
+            ::Write<
+                ::BlockMovementSlowdownMultiplierComponent,
+                ::FallDistanceComponent,
+                ::InsideBlockComponent,
+                ::StateVectorComponent>,
+            ::AddRemove<
+                ::BlockMovementSlowdownAppliedComponent,
+                ::FreezingComponent,
+                ::IgnoresEntityInsideFlagComponent,
+                ::InsideBubbleColumnBlockComponent,
+                ::InsideBlockWithPosAndBlockComponent<::CactusBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::EndPortalBlockFlag>,
+                ::InsideGenericBlockComponent,
+                ::InsideBlockWithPosAndBlockComponent<::HoneyBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::PowderSnowBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::SweetBerryBushBlockFlag>,
+                ::InsideBlockWithPosComponent<::WaterlilyBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::WebBlockFlag>>,
+            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
+            ::GlobalWrite<>,
+            ::EntityFactoryT<>>& executionContext
+    ) /*override*/;
+
+    virtual void singleTick(
+        ::StrictExecutionContext<
+            ::Filter<
+                ::InterpolateMovementNeededComponent,
+                ::BoatFlagComponent,
+                ::FreezingImmuneFromEquipmentComponent,
+                ::IsDeadFlagComponent,
+                ::PlayerComponent,
+                ::WasInWaterFlagComponent>,
+            ::Read<
+                ::AABBShapeComponent,
+                ::ActorMovementTickNeededComponent,
+                ::ActorGameTypeComponent,
+                ::BlockMovementSlowdownImmunityComponent,
+                ::DimensionTypeComponent,
+                ::MovementAbilitiesComponent>,
+            ::Write<
+                ::BlockMovementSlowdownMultiplierComponent,
+                ::FallDistanceComponent,
+                ::InsideBlockComponent,
+                ::StateVectorComponent>,
+            ::AddRemove<
+                ::BlockMovementSlowdownAppliedComponent,
+                ::FreezingComponent,
+                ::IgnoresEntityInsideFlagComponent,
+                ::InsideBubbleColumnBlockComponent,
+                ::InsideBlockWithPosAndBlockComponent<::CactusBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::EndPortalBlockFlag>,
+                ::InsideGenericBlockComponent,
+                ::InsideBlockWithPosAndBlockComponent<::HoneyBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::PowderSnowBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::SweetBerryBushBlockFlag>,
+                ::InsideBlockWithPosComponent<::WaterlilyBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::WebBlockFlag>>,
+            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
+            ::GlobalWrite<>,
+            ::EntityFactoryT<>>& executionContext,
+        ::StrictEntityContext&   entityContext
+    ) /*override*/;
+#endif
+
+    virtual ~EntityInside() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EntityInside() = default;
+
+    explicit EntityInside(bool);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -299,8 +369,88 @@ public:
             ::EntityFactoryT<>>& executionContext,
         ::StrictEntityContext&   entityContext
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $tick(
+        ::StrictExecutionContext<
+            ::Filter<
+                ::InterpolateMovementNeededComponent,
+                ::BoatFlagComponent,
+                ::FreezingImmuneFromEquipmentComponent,
+                ::IsDeadFlagComponent,
+                ::PlayerComponent,
+                ::WasInWaterFlagComponent>,
+            ::Read<
+                ::AABBShapeComponent,
+                ::ActorMovementTickNeededComponent,
+                ::ActorGameTypeComponent,
+                ::BlockMovementSlowdownImmunityComponent,
+                ::DimensionTypeComponent,
+                ::MovementAbilitiesComponent>,
+            ::Write<
+                ::BlockMovementSlowdownMultiplierComponent,
+                ::FallDistanceComponent,
+                ::InsideBlockComponent,
+                ::StateVectorComponent>,
+            ::AddRemove<
+                ::BlockMovementSlowdownAppliedComponent,
+                ::FreezingComponent,
+                ::IgnoresEntityInsideFlagComponent,
+                ::InsideBubbleColumnBlockComponent,
+                ::InsideBlockWithPosAndBlockComponent<::CactusBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::EndPortalBlockFlag>,
+                ::InsideGenericBlockComponent,
+                ::InsideBlockWithPosAndBlockComponent<::HoneyBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::PowderSnowBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::SweetBerryBushBlockFlag>,
+                ::InsideBlockWithPosComponent<::WaterlilyBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::WebBlockFlag>>,
+            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
+            ::GlobalWrite<>,
+            ::EntityFactoryT<>>& executionContext
+    );
 
+    MCNAPI void $singleTick(
+        ::StrictExecutionContext<
+            ::Filter<
+                ::InterpolateMovementNeededComponent,
+                ::BoatFlagComponent,
+                ::FreezingImmuneFromEquipmentComponent,
+                ::IsDeadFlagComponent,
+                ::PlayerComponent,
+                ::WasInWaterFlagComponent>,
+            ::Read<
+                ::AABBShapeComponent,
+                ::ActorMovementTickNeededComponent,
+                ::ActorGameTypeComponent,
+                ::BlockMovementSlowdownImmunityComponent,
+                ::DimensionTypeComponent,
+                ::MovementAbilitiesComponent>,
+            ::Write<
+                ::BlockMovementSlowdownMultiplierComponent,
+                ::FallDistanceComponent,
+                ::InsideBlockComponent,
+                ::StateVectorComponent>,
+            ::AddRemove<
+                ::BlockMovementSlowdownAppliedComponent,
+                ::FreezingComponent,
+                ::IgnoresEntityInsideFlagComponent,
+                ::InsideBubbleColumnBlockComponent,
+                ::InsideBlockWithPosAndBlockComponent<::CactusBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::EndPortalBlockFlag>,
+                ::InsideGenericBlockComponent,
+                ::InsideBlockWithPosAndBlockComponent<::HoneyBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::PowderSnowBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::SweetBerryBushBlockFlag>,
+                ::InsideBlockWithPosComponent<::WaterlilyBlockFlag>,
+                ::InsideBlockWithPosAndBlockComponent<::WebBlockFlag>>,
+            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
+            ::GlobalWrite<>,
+            ::EntityFactoryT<>>& executionContext,
+        ::StrictEntityContext&   entityContext
+    );
+#endif
     // NOLINTEND
 
 public:

@@ -13,22 +13,33 @@ struct ClampedNormalFloat {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk2faf21;
-    ::ll::UntypedStorage<4, 4> mUnk1f8356;
-    ::ll::UntypedStorage<4, 4> mUnk25b93c;
-    ::ll::UntypedStorage<4, 4> mUnkd8f4e6;
+    ::ll::UntypedStorage<4, 4> mUnkbb7cc3;
+    ::ll::UntypedStorage<4, 4> mUnkd23deb;
+    ::ll::UntypedStorage<4, 4> mUnk351973;
+    ::ll::UntypedStorage<4, 4> mUnk84621f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ClampedNormalFloat& operator=(ClampedNormalFloat const&);
-    ClampedNormalFloat(ClampedNormalFloat const&);
-    ClampedNormalFloat();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI float generateNext(::Random& random) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ClampedNormalFloat& operator=(ClampedNormalFloat const&);
+    ClampedNormalFloat();
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static float generateNext(::Random& random, float mean, float deviation, float min, float max);
+#endif
     // NOLINTEND
 };
 

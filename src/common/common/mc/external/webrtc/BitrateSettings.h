@@ -8,34 +8,51 @@ struct BitrateSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnka119d8;
-    ::ll::UntypedStorage<4, 8> mUnk47f1d8;
-    ::ll::UntypedStorage<4, 8> mUnk63432a;
+    ::ll::UntypedStorage<4, 8> mUnk53fa65;
+    ::ll::UntypedStorage<4, 8> mUnk838422;
+    ::ll::UntypedStorage<4, 8> mUnk9cec72;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BitrateSettings& operator=(BitrateSettings const&);
-    BitrateSettings(BitrateSettings const&);
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI BitrateSettings();
 
+#if defined(LL_PLAT_A)
+    MCNAPI BitrateSettings(::webrtc::BitrateSettings const&);
+#endif
+
     MCNAPI ~BitrateSettings();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BitrateSettings(::webrtc::BitrateSettings const&) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BitrateSettings& operator=(BitrateSettings const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::BitrateSettings const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

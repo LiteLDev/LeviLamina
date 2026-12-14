@@ -24,8 +24,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint> subCommandFirstValue;
-        ::ll::TypedStorage<4, 4, uint> subCommandSecondValue;
+        uint subCommandFirstValue;
+        uint subCommandSecondValue;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::AvailableCommandsPacketPayload::ChainedSubcommandRelationship const& other) const;
+#endif
         // NOLINTEND
     };
 
@@ -33,29 +41,39 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> name;
-        ::ll::TypedStorage<8, 24, ::std::vector<::AvailableCommandsPacketPayload::ChainedSubcommandRelationship>>
-            values;
+        ::std::string                                                                  name;
+        ::std::vector<::AvailableCommandsPacketPayload::ChainedSubcommandRelationship> values;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ChainedSubcommandData& operator=(ChainedSubcommandData const&);
-        ChainedSubcommandData();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ChainedSubcommandData(::AvailableCommandsPacketPayload::ChainedSubcommandData const&);
 
         MCNAPI ::AvailableCommandsPacketPayload::ChainedSubcommandData&
         operator=(::AvailableCommandsPacketPayload::ChainedSubcommandData&&);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::AvailableCommandsPacketPayload::ChainedSubcommandData const& other) const;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ChainedSubcommandData& operator=(ChainedSubcommandData const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::AvailableCommandsPacketPayload::ChainedSubcommandData const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::AvailableCommandsPacketPayload::ChainedSubcommandData const&);
+#endif
         // NOLINTEND
     };
 
@@ -63,9 +81,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>                  enumValueSymbol;
-        ::ll::TypedStorage<4, 4, uint>                  enumSymbol;
-        ::ll::TypedStorage<8, 24, ::std::vector<uchar>> constraints;
+        uint                 enumValueSymbol;
+        uint                 enumSymbol;
+        ::std::vector<uchar> constraints;
         // NOLINTEND
     };
 
@@ -73,27 +91,34 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>       name;
-        ::ll::TypedStorage<8, 24, ::std::vector<uint>> values;
+        ::std::string       name;
+        ::std::vector<uint> values;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        EnumData& operator=(EnumData const&);
-        EnumData();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI EnumData(::AvailableCommandsPacketPayload::EnumData const&);
 
         MCNAPI ::AvailableCommandsPacketPayload::EnumData& operator=(::AvailableCommandsPacketPayload::EnumData&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        EnumData& operator=(EnumData const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::AvailableCommandsPacketPayload::EnumData const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::AvailableCommandsPacketPayload::EnumData const&);
+#endif
         // NOLINTEND
     };
 
@@ -101,10 +126,18 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> name;
-        ::ll::TypedStorage<4, 4, uint>           parseSymbol;
-        ::ll::TypedStorage<1, 1, bool>           optional;
-        ::ll::TypedStorage<1, 1, uchar>          paramOptions;
+        ::std::string name;
+        uint          parseSymbol;
+        bool          optional;
+        uchar         paramOptions;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::AvailableCommandsPacketPayload::ParamData const& other) const;
+#endif
         // NOLINTEND
     };
 
@@ -112,8 +145,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::AvailableCommandsPacketPayload::ParamData>> params;
-        ::ll::TypedStorage<1, 1, bool>                                                        isChaining;
+        ::std::vector<::AvailableCommandsPacketPayload::ParamData> params;
+        bool                                                       isChaining;
         // NOLINTEND
 
     public:
@@ -127,44 +160,51 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                                                 name;
-        ::ll::TypedStorage<8, 32, ::std::string>                                                 description;
-        ::ll::TypedStorage<2, 2, ushort>                                                         flags;
-        ::ll::TypedStorage<1, 1, ::CommandPermissionLevel>                                       permission;
-        ::ll::TypedStorage<8, 24, ::std::vector<::AvailableCommandsPacketPayload::OverloadData>> overloads;
-        ::ll::TypedStorage<8, 24, ::std::vector<uint>> chainedSubcommandIndexes;
-        ::ll::TypedStorage<4, 4, int>                  aliasEnum;
+        ::std::string                                                 name;
+        ::std::string                                                 description;
+        ushort                                                        flags;
+        ::CommandPermissionLevel                                      permission;
+        ::std::vector<::AvailableCommandsPacketPayload::OverloadData> overloads;
+        ::std::vector<uint>                                           chainedSubcommandIndexes;
+        int                                                           aliasEnum;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        CommandData();
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCAPI CommandData(::AvailableCommandsPacketPayload::CommandData const&);
+        LL_PLATVAL_CA(MCAPI, MCNAPI) CommandData(::AvailableCommandsPacketPayload::CommandData const&);
 
-        MCAPI ::AvailableCommandsPacketPayload::CommandData& operator=(::AvailableCommandsPacketPayload::CommandData&&);
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~CommandData();
 
+#if !defined(LL_PLAT_A)
         MCNAPI ::AvailableCommandsPacketPayload::CommandData&
         operator=(::AvailableCommandsPacketPayload::CommandData const&);
+#endif
+
+        LL_PLATVAL_CA(MCAPI, MCNAPI)::AvailableCommandsPacketPayload::CommandData&
+        operator=(::AvailableCommandsPacketPayload::CommandData&&);
 
         MCNAPI bool operator==(::AvailableCommandsPacketPayload::CommandData const& other) const;
+        // NOLINTEND
 
-        MCAPI ~CommandData();
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        CommandData& operator=(CommandData const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCAPI void* $ctor(::AvailableCommandsPacketPayload::CommandData const&);
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::AvailableCommandsPacketPayload::CommandData const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCAPI void $dtor();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
         // NOLINTEND
     };
 
@@ -172,40 +212,46 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                name;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> values;
+        ::std::string                name;
+        ::std::vector<::std::string> values;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI bool operator==(::AvailableCommandsPacketPayload::SoftEnumData const& other) const;
+
+#if defined(LL_PLAT_A)
+        MCNAPI ~SoftEnumData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                              mEnumValues;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                              mPostfixes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AvailableCommandsPacketPayload::EnumData>> mEnums;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                              mChainedSubcommandValues;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AvailableCommandsPacketPayload::ChainedSubcommandData>>
-                                                                                             mChainedSubcommands;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AvailableCommandsPacketPayload::CommandData>>  mCommands;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AvailableCommandsPacketPayload::SoftEnumData>> mSoftEnums;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AvailableCommandsPacketPayload::ConstrainedValueData>> mConstraints;
+    ::std::vector<::std::string>                                           mEnumValues;
+    ::std::vector<::std::string>                                           mPostfixes;
+    ::std::vector<::AvailableCommandsPacketPayload::EnumData>              mEnums;
+    ::std::vector<::std::string>                                           mChainedSubcommandValues;
+    ::std::vector<::AvailableCommandsPacketPayload::ChainedSubcommandData> mChainedSubcommands;
+    ::std::vector<::AvailableCommandsPacketPayload::CommandData>           mCommands;
+    ::std::vector<::AvailableCommandsPacketPayload::SoftEnumData>          mSoftEnums;
+    ::std::vector<::AvailableCommandsPacketPayload::ConstrainedValueData>  mConstraints;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AvailableCommandsPacketPayload& operator=(AvailableCommandsPacketPayload const&);
-    AvailableCommandsPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI AvailableCommandsPacketPayload(::AvailableCommandsPacketPayload const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) AvailableCommandsPacketPayload(::AvailableCommandsPacketPayload const&);
 
     MCNAPI AvailableCommandsPacketPayload(
         ::std::vector<::std::string> const&                                      enumValues,
@@ -218,15 +264,47 @@ public:
         ::std::vector<::AvailableCommandsPacketPayload::SoftEnumData>&&          softEnumData
     );
 
-    MCAPI ~AvailableCommandsPacketPayload();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~AvailableCommandsPacketPayload();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::string> const& getChainedSubcommandValues() const;
+
+    MCNAPI ::std::vector<::AvailableCommandsPacketPayload::ChainedSubcommandData> const& getChainedSubcommands() const;
+
+    MCNAPI ::std::vector<::AvailableCommandsPacketPayload::CommandData> const& getCommands() const;
+
+    MCNAPI ::std::vector<::AvailableCommandsPacketPayload::ConstrainedValueData> const& getConstraints() const;
+
+    MCNAPI ::std::vector<::AvailableCommandsPacketPayload::EnumData> const& getEnums() const;
+
+    MCNAPI ::std::vector<::std::string> const& getPostfixes() const;
+
+    MCNAPI ::std::vector<::AvailableCommandsPacketPayload::SoftEnumData> const& getSoftEnums() const;
+
+    MCNAPI ::AvailableCommandsPacketPayload& operator=(::AvailableCommandsPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AvailableCommandsPacketPayload() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AvailableCommandsPacketPayload& operator=(AvailableCommandsPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::AvailableCommandsPacketPayload const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::AvailableCommandsPacketPayload const&);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::vector<::std::string> const&                                      enumValues,
         ::std::vector<::std::string> const&                                      chainedSubcommandValues,
         ::std::vector<::std::string> const&                                      postfixes,
@@ -241,6 +319,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

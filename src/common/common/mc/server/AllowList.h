@@ -3,44 +3,47 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/UUID.h"
+#include "mc/server/AllowListEntry.h"
 #include "mc/server/IJsonSerializable.h"
 
 // auto generated forward declare list
 // clang-format off
-class AllowListEntry;
 namespace Json { class Value; }
-namespace mce { class UUID; }
 // clang-format on
 
 class AllowList : public ::IJsonSerializable {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::AllowListEntry>> mEntries;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>         mSyncCallback;
-    ::ll::TypedStorage<1, 1, bool>                             mIsEnabled;
+    ::std::vector<::AllowListEntry> mEntries;
+    ::std::function<void()>         mSyncCallback;
+    bool                            mIsEnabled;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    AllowList();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::Json::Value serialize() const /*override*/;
 
     virtual void deserialize(::Json::Value const& root) /*override*/;
+
+    virtual ~AllowList() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit AllowList(::std::function<void()> syncCallback);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool addByNsaId(::std::string_view nsaId);
+
+    MCNAPI bool addByPsnId(::std::string_view psnId);
+
+    MCNAPI bool addByXuid(::std::string_view xuid);
 #endif
 
     MCNAPI bool isAllowed(
@@ -50,7 +53,13 @@ public:
         ::std::string_view nsaId
     ) const;
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEnabled();
+
+    MCNAPI bool isIgnoringPlayerLimit(::mce::UUID const& uuid, ::std::string_view xuid) const;
+#endif
+
+#if defined(LL_PLAT_S)
     MCNAPI bool removeByName(::std::string_view name);
 
     MCNAPI bool removeEntry(
@@ -59,6 +68,10 @@ public:
         ::std::string_view psnId,
         ::std::string_view nintendoId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setIsEnabled(bool isEnabled);
 #endif
 
     MCNAPI bool tryUpdateEntries(
@@ -71,10 +84,28 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AllowList() = default;
+
+#if defined(LL_PLAT_S)
+    explicit AllowList(::std::function<void()> syncCallback);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::function<void()> syncCallback);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::function<void()> syncCallback);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -84,13 +115,13 @@ public:
     MCNAPI ::Json::Value $serialize() const;
 
     MCNAPI void $deserialize(::Json::Value const& root);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

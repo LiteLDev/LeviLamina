@@ -3,12 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/BaseMoveToBlockGoal.h"
+#include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
+#include "mc/world/level/BlockPos.h"
 
 // auto generated forward declare list
 // clang-format off
 class Block;
-class BlockPos;
 class BlockSource;
 class Level;
 class Mob;
@@ -19,13 +22,9 @@ class StompBlockGoal : public ::BaseMoveToBlockGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlockToRemove;
-    ::ll::TypedStorage<4, 4, int>            mTicksSinceReachedGoal;
+    ::Block const* mBlockToRemove;
+    int            mTicksSinceReachedGoal;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StompBlockGoal();
 
 public:
     // virtual functions
@@ -57,11 +56,14 @@ public:
     virtual void _playBreakProgressSound(::Level& level, ::BlockSource& region, ::BlockPos pos);
 
     virtual void _playDestroySound(::Level& level, ::BlockSource& region, ::BlockPos pos);
+
+    virtual ~StompBlockGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI StompBlockGoal(
         ::Block const*  block,
         ::Mob&          mob,
@@ -73,12 +75,14 @@ public:
         float           goalRadius,
         int             interval
     );
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    StompBlockGoal(
         ::Block const*  block,
         ::Mob&          mob,
         ::std::string   name,
@@ -89,6 +93,33 @@ public:
         float           goalRadius,
         int             interval
     );
+#endif
+
+    StompBlockGoal(::Block const*, ::Mob&, float, int, int, float, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StompBlockGoal();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Block const*  block,
+        ::Mob&          mob,
+        ::std::string   name,
+        ::GoalId const& goalId,
+        float           speedModifier,
+        int             horizontalSearchRange,
+        int             verticalSearchRange,
+        float           goalRadius,
+        int             interval
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -106,7 +137,9 @@ public:
 
     MCNAPI void $tick();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+#endif
 
     MCNAPI bool $isValidTarget(::BlockSource& region, ::BlockPos const& pos);
 
@@ -114,6 +147,7 @@ public:
 
     MCNAPI bool $_canReach(::BlockPos const& pos);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $_createBreakProgressParticles(::Level& level, ::BlockSource& region, ::BlockPos pos);
 
     MCNAPI void $_createDestroyParticles(::Level& level, ::BlockSource& region, ::BlockPos pos);
@@ -121,13 +155,14 @@ public:
     MCNAPI void $_playBreakProgressSound(::Level& level, ::BlockSource& region, ::BlockPos pos);
 
     MCNAPI void $_playDestroySound(::Level& level, ::BlockSource& region, ::BlockPos pos);
-
-
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

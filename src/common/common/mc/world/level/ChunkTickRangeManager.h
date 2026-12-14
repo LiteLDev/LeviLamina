@@ -12,23 +12,32 @@ class ChunkSource;
 class Dimension;
 class ILevelChunkEventManagerConnector;
 class LevelChunk;
+#if defined(LL_PLAT_A)
+class LevelSettings;
+#endif
 // clang-format on
 
 class ChunkTickRangeManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnChunkLoaded;
-    ::ll::TypedStorage<4, 4, uint>                             mChunkTickRange;
-    ::ll::TypedStorage<4, 4, uint>                             mMaxSimRadiusInChunks;
+    ::Bedrock::PubSub::Subscription mOnChunkLoaded;
+    uint                            mChunkTickRange;
+    uint                            mMaxSimRadiusInChunks;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ChunkTickRangeManager(uint chunkTickRange, uint maxSimRadiusInChunks);
+#endif
+
     MCNAPI void _onChunkLoaded(::ChunkSource&, ::LevelChunk& levelChunk, int closestPlayerDistanceSquared);
 
-    MCNAPI bool isChunkInTickRange(::LevelChunk const& lc, ::std::optional<int> minDistToPlayer) const;
+#if defined(LL_PLAT_A)
+    MCNAPI uint getAdjustedChunkTickRange(::LevelSettings const& levelSettings);
+#endif
 
     MCNAPI bool isChunkInTickRange(
         ::ChunkPos const&  chunkPos,
@@ -39,6 +48,30 @@ public:
         int                numActiveUsers
     ) const;
 
+    MCNAPI bool isChunkInTickRange(::LevelChunk const& lc, ::std::optional<int> minDistToPlayer) const;
+
     MCNAPI void registerForLevelChunkEvents(::ILevelChunkEventManagerConnector& levelChunkEventManagerConnector);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChunkTickRangeManager(uint chunkTickRange, uint maxSimRadiusInChunks);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChunkTickRangeManager();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(uint chunkTickRange, uint maxSimRadiusInChunks);
+#endif
     // NOLINTEND
 };

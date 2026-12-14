@@ -8,7 +8,7 @@ struct LogArchetype {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mStrippedBlock;
+    ::std::string mStrippedBlock;
     // NOLINTEND
 };
 

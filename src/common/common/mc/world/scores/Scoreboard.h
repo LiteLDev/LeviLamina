@@ -9,7 +9,13 @@
 #include "mc/world/events/PlayerScoreboardEventListener.h"
 #include "mc/world/events/ScoreboardEventCoordinator.h"
 #include "mc/world/scores/IdentityDictionary.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/scores/ObjectiveRenderType.h"
+#endif
 #include "mc/world/scores/ObjectiveSortOrder.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/scores/PlayerScoreSetFunction.h"
+#endif
 #include "mc/world/scores/ScoreboardId.h"
 #include "mc/world/scores/ScoreboardOperationResult.h"
 
@@ -32,27 +38,22 @@ class Scoreboard {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::CommandSoftEnumRegistry>                                            mRegistry;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::DisplayObjective>>             mDisplayObjectives;
-    ::ll::TypedStorage<8, 256, ::IdentityDictionary>                                               mIdentityDict;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ScoreboardId, ::ScoreboardIdentityRef>>       mIdentityRefs;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mShouldUpdateUI;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::Objective>>> mObjectives;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::Bedrock::NonOwnerPointer<::Objective>>>
-        mObjectivesHashLookup;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::ObjectiveCriteria>>> mCriteria;
-    ::ll::TypedStorage<8, 96, ::ScoreboardEventCoordinator>    mScoreboardEventCoordinator;
-    ::ll::TypedStorage<8, 72, ::PlayerScoreboardEventListener> mPlayerListener;
+    ::CommandSoftEnumRegistry                                                   mRegistry;
+    ::std::unordered_map<::std::string, ::DisplayObjective>                     mDisplayObjectives;
+    ::IdentityDictionary                                                        mIdentityDict;
+    ::std::unordered_map<::ScoreboardId, ::ScoreboardIdentityRef>               mIdentityRefs;
+    bool                                                                        mShouldUpdateUI;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::Objective>>         mObjectives;
+    ::std::unordered_map<uint64, ::Bedrock::NonOwnerPointer<::Objective>>       mObjectivesHashLookup;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::ObjectiveCriteria>> mCriteria;
+    ::ScoreboardEventCoordinator                                                mScoreboardEventCoordinator;
+    ::PlayerScoreboardEventListener                                             mPlayerListener;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Scoreboard();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Scoreboard() = default;
+    virtual ~Scoreboard();
 
     virtual ::DisplayObjective const* setDisplayObjective(
         ::std::string const&       displaySlotName,
@@ -94,8 +95,15 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit Scoreboard(::CommandSoftEnumRegistry registry);
 
-    MCAPI ::Objective*
-    addObjective(::std::string const& name, ::std::string const& displayName, ::ObjectiveCriteria const& criteria);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Objective* addObjective(
+        ::std::string const&       name,
+        ::std::string const&       displayName,
+        ::ObjectiveCriteria const& criteria
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addScoreListener(::Player& player, ::std::string const& objective);
+#endif
 
     MCNAPI int applyPlayerOperation(
         ::ScoreboardOperationResult&   result,
@@ -107,53 +115,148 @@ public:
         ::CommandOperator              opCode
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool clearScoreboardIdentity(::ScoreboardId const& scoreboardId);
 #endif
 
-    MCAPI ::ObjectiveCriteria* getCriteria(::std::string const& criteriaName) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::ObjectiveCriteria const&
+    createObjectiveCriteria(::std::string const& name, bool readOnly, ::ObjectiveRenderType renderType);
+
+    MCNAPI void forEachIdentityRef(::std::function<void(::ScoreboardIdentityRef&)> const callback);
+
+    MCNAPI void forEachObjective(::std::function<void(::Objective&)> const callback);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ObjectiveCriteria* getCriteria(::std::string const& criteriaName) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::string> getCriteriaNames() const;
+
+    MCNAPI ::ObjectiveCriteria const& getDefaultCriteria() const;
+#endif
 
     MCNAPI ::std::vector<::PlayerScore> getDisplayInfoFiltered(::std::string const& displaySlot) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ::std::vector<::PlayerScore> getDisplayInfoSorted(
         ::std::string const&                                                       displaySlot,
         ::std::function<void(::ObjectiveSortOrder, ::std::vector<::PlayerScore>&)> sortMethod
     ) const;
 #endif
 
-    MCAPI ::DisplayObjective const* getDisplayObjective(::std::string const& displaySlotName) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::PlayerScore> getDisplayInfoSorted(
+        ::std::string const&                                                             displaySlot,
+        ::std::function<void(::ObjectiveSortOrder, ::std::vector<::PlayerScore>&)> const sortMethod
+    ) const;
+#endif
 
-    MCAPI ::std::vector<::std::string> getDisplayObjectiveSlotNames() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::DisplayObjective const* getDisplayObjective(
+        ::std::string const& displaySlotName
+    ) const;
 
-    MCAPI ::Objective* getObjective(::std::string const& name) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::string> getDisplayObjectiveSlotNames() const;
 
-    MCAPI ::ScoreboardId const& getScoreboardId(::Actor const& entity) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::ScoreInfo> getIdScores(::ScoreboardId const& id) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Objective* getObjective(::std::string const& name) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::string> getObjectiveNames() const;
+
+    MCNAPI ::std::vector<::Objective const*> getObjectives() const;
+
+    MCNAPI ::ScoreboardEventCoordinator& getScoreboardEventCoordinator();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ScoreboardId const& getScoreboardId(::Actor const& entity) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScoreboardId const& getScoreboardId(::Player const& player) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ScoreboardId const& getScoreboardId(::std::string const& name) const;
 
     MCNAPI ::ScoreboardId const& getScoreboardId(::ActorUniqueID const& entityId) const;
 
-    MCAPI ::ScoreboardId const& getScoreboardId(::std::string const& name) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScoreboardId const& getScoreboardId(::PlayerScoreboardId const& playerId) const;
 
-    MCAPI ::std::vector<::ScoreboardId> getTrackedIds() const;
+    MCNAPI ::ScoreboardIdentityRef* getScoreboardIdentityRef(::ScoreboardId const& scoreboardId);
+
+    MCNAPI ::std::vector<::ScoreboardIdentityRef> getScoreboardIdentityRefs() const;
+#endif
+
+    LL_PLATVAL_AS(MCNAPI, MCAPI)::std::vector<::ScoreboardId> getTrackedIds() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasIdentityFor(::ScoreboardId const& scoreboardId) const;
+
+    MCNAPI bool isObjectiveDisplayed(::Objective const& objective) const;
+
+    MCNAPI int modifyPlayerScore(
+        ::ScoreboardOperationResult& result,
+        ::ScoreboardIdentityRef*     identityRef,
+        ::Objective&                 objective,
+        int                          scoreValue,
+        ::PlayerScoreSetFunction     action
+    );
+
+    MCNAPI int modifyPlayerScore(
+        ::ScoreboardOperationResult& result,
+        ::ScoreboardId const&        id,
+        ::Objective&                 objective,
+        int                          scoreValue,
+        ::PlayerScoreSetFunction     action
+    );
+
+    MCNAPI void onUpdateUI();
+
+    MCNAPI ::ScoreboardIdentityRef const&
+    registerScoreboardIdentity(::ScoreboardId const& scoreboardId, ::std::string const& name);
+
+    MCNAPI ::ScoreboardIdentityRef const&
+    registerScoreboardIdentity(::ScoreboardId const& scoreboardId, ::ActorUniqueID const& entityId);
+#endif
 
     MCNAPI ::ScoreboardIdentityRef const&
     registerScoreboardIdentity(::ScoreboardId const& scoreboardId, ::PlayerScoreboardId const& playerId);
 
-    MCAPI bool removeObjective(::Objective* objective);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool removeObjective(::Objective* objective);
 
     MCNAPI void removeScoreListener(::Player const& player, ::std::string const& objective);
 
-    MCAPI bool resetPlayerScore(::ScoreboardId const& id, ::Objective& objective);
+#if defined(LL_PLAT_A)
+    MCNAPI void replaceFakePlayer(::ScoreboardId const& scoreboardId, ::PlayerScoreboardId const& playerId);
+#endif
 
-    MCAPI void resetPlayerScore(::ScoreboardId const& id);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void resetPlayerScore(::ScoreboardId const& id);
 
-    MCAPI ::std::optional<::ScoreInfo> tryGetIdScore(::ScoreboardId const& id, uint64 const& objectiveHash) const;
+    LL_PLATVAL_AS(MCNAPI, MCAPI) bool resetPlayerScore(::ScoreboardId const& id, ::Objective& objective);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldUpdateUI() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::ScoreInfo> tryGetIdScore(
+        ::ScoreboardId const& id,
+        uint64 const&         objectiveHash
+    ) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Scoreboard();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::std::string const& DEFAULT_CRITERIA();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string const& DEFAULT_CRITERIA();
 
     MCNAPI static ::std::string const& DISPLAY_SLOT_BELOWNAME();
 
@@ -161,13 +264,23 @@ public:
 
     MCNAPI static ::std::string const& DISPLAY_SLOT_SIDEBAR();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static char const*& OBJECTIVES_ENUM();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::CommandSoftEnumRegistry registry);
+    MCNAPI void* $constructor(::CommandSoftEnumRegistry registry);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -206,7 +319,13 @@ public:
     MCNAPI void $writeToLevelStorage();
 
     MCNAPI bool $isClientSide() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

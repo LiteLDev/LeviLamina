@@ -8,14 +8,22 @@ struct Sampler2DObject {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd39144;
+    ::ll::UntypedStorage<4, 4> mUnkaa63e4;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Sampler2DObject() = default;
+
+    explicit Sampler2DObject(uint);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     Sampler2DObject& operator=(Sampler2DObject const&);
-    Sampler2DObject(Sampler2DObject const&);
-    Sampler2DObject();
+    // NOLINTEND
 };
 
 } // namespace renoir

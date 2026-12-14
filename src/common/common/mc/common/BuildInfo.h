@@ -8,37 +8,38 @@ struct BuildInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mGameVersion;
-    ::ll::TypedStorage<8, 32, ::std::string> mBuildId;
-    ::ll::TypedStorage<8, 32, ::std::string> mCommitId;
-    ::ll::TypedStorage<8, 32, ::std::string> mBranchId;
-    ::ll::TypedStorage<8, 32, ::std::string> mFlavor;
-    ::ll::TypedStorage<8, 32, ::std::string> mMergeBaseSha;
+    ::std::string mGameVersion;
+    ::std::string mBuildId;
+    ::std::string mCommitId;
+    ::std::string mBranchId;
+    ::std::string mFlavor;
+    ::std::string mMergeBaseSha;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BuildInfo& operator=(BuildInfo const&);
-    BuildInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI BuildInfo(::Common::BuildInfo const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) BuildInfo(::Common::BuildInfo const&);
 
     MCAPI ~BuildInfo();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BuildInfo& operator=(BuildInfo const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCFOLD void* $ctor(::Common::BuildInfo const&);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void* $constructor(::Common::BuildInfo const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCAPI) void $destructor();
     // NOLINTEND
 };
 

@@ -8,13 +8,14 @@ namespace cereal { class StringConstraint; }
 // clang-format on
 
 namespace SharedTypes::Constraints {
+
 // functions
 // NOLINTBEGIN
-MCNAPI ::cereal::StringConstraint cullingLayerConstraint();
-
 MCNAPI ::cereal::StringConstraint locIdStringConstraint();
 
 MCNAPI ::cereal::StringConstraint resourceIdentifierConstraint();
+
+MCNAPI ::cereal::StringConstraint cullingLayerConstraint();
 // NOLINTEND
 
 } // namespace SharedTypes::Constraints

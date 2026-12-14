@@ -15,7 +15,7 @@ struct ActorAttachableDerivitiveData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::EnumSet<::AttachableSlotIndex, 7>>> mAttachablesEquippedState;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack const*>>                           mAttachedItems;
+    ::std::vector<::Bedrock::EnumSet<::AttachableSlotIndex, (::AttachableSlotIndex)7>> mAttachablesEquippedState;
+    ::std::vector<::ItemStack const*>                                                  mAttachedItems;
     // NOLINTEND
 };

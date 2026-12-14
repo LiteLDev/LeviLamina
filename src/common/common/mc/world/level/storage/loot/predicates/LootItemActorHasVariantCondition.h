@@ -16,14 +16,8 @@ class LootItemActorHasVariantCondition : public ::LootItemCondition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkc4f662;
+    ::ll::UntypedStorage<4, 4> mUnkc83dc0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LootItemActorHasVariantCondition& operator=(LootItemActorHasVariantCondition const&);
-    LootItemActorHasVariantCondition(LootItemActorHasVariantCondition const&);
-    LootItemActorHasVariantCondition();
 
 public:
     // virtual functions
@@ -31,6 +25,30 @@ public:
     virtual ::LootItemCondition::ConditionType getConditionType() const /*override*/;
 
     virtual bool _applies(::Random&, ::LootTableContext& context) /*override*/;
+
+    virtual ~LootItemActorHasVariantCondition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI int getValue() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LootItemActorHasVariantCondition(int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootItemActorHasVariantCondition& operator=(LootItemActorHasVariantCondition const&);
+    LootItemActorHasVariantCondition();
+    LootItemActorHasVariantCondition(LootItemActorHasVariantCondition const&);
     // NOLINTEND
 
 public:
@@ -45,7 +63,13 @@ public:
     MCNAPI ::LootItemCondition::ConditionType $getConditionType() const;
 
     MCNAPI bool $_applies(::Random&, ::LootTableContext& context);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

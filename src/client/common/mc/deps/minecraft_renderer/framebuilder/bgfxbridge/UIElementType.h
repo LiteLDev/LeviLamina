@@ -4,6 +4,9 @@
 
 namespace mce::framebuilder::bgfxbridge {
 
-enum class UIElementType : int {};
+enum class UIElementType : int {
+    Mesh = 0,
+    Text = 1,
+};
 
 }

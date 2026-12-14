@@ -6,7 +6,7 @@ struct PlayerPartyInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> partyId;
-    ::ll::TypedStorage<1, 1, bool>           isLeader;
+    ::std::string partyId;
+    bool          isLeader;
     // NOLINTEND
 };

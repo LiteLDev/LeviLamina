@@ -14,32 +14,44 @@ namespace ScriptModuleMinecraft {
 struct ScriptActorRemoveAfterEvent {
 public:
     // ScriptActorRemoveAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptActorRemoveAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mRemovedActorId;
-    ::ll::TypedStorage<8, 32, ::std::string> mTypeId;
+    ::std::string mRemovedActorId;
+    ::std::string mTypeId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorRemoveAfterEvent& operator=(ScriptActorRemoveAfterEvent const&);
-    ScriptActorRemoveAfterEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptActorRemoveAfterEvent(::ScriptModuleMinecraft::ScriptActorRemoveAfterEvent const&);
-
     MCNAPI ScriptActorRemoveAfterEvent(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorRemoveAfterEventIntermediateData> const& actorRemoveEvent,
         ::Scripting::WeakLifetimeScope const&
     );
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptActorRemoveAfterEvent(::ScriptModuleMinecraft::ScriptActorRemoveAfterEvent const&);
+
     MCNAPI ::ScriptModuleMinecraft::ScriptActorRemoveAfterEvent&
     operator=(::ScriptModuleMinecraft::ScriptActorRemoveAfterEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptActorRemoveAfterEvent& operator=(ScriptActorRemoveAfterEvent const&);
+    ScriptActorRemoveAfterEvent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptActorRemoveAfterEvent();
+#endif
     // NOLINTEND
 
 public:
@@ -51,12 +63,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptActorRemoveAfterEvent const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorRemoveAfterEventIntermediateData> const& actorRemoveEvent,
         ::Scripting::WeakLifetimeScope const&
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptActorRemoveAfterEvent const&);
+#endif
     // NOLINTEND
 };
 

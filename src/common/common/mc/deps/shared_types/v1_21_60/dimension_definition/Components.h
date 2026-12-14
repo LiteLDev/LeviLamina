@@ -12,8 +12,8 @@ struct Components {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::SharedTypes::v1_21_60::DimensionDefinition::Bounds>      mDimensionBoundsComponent;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::v1_21_60::DimensionDefinition::Generation> mGeneration;
+    ::SharedTypes::v1_21_60::DimensionDefinition::Bounds     mDimensionBoundsComponent;
+    ::SharedTypes::v1_21_60::DimensionDefinition::Generation mGeneration;
     // NOLINTEND
 };
 

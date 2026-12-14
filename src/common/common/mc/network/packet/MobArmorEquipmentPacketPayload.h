@@ -15,48 +15,64 @@ struct MobArmorEquipmentPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>              mRuntimeId;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor> mHead;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor> mTorso;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor> mLegs;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor> mFeet;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor> mBody;
+    ::ActorRuntimeID             mRuntimeId;
+    ::NetworkItemStackDescriptor mHead;
+    ::NetworkItemStackDescriptor mTorso;
+    ::NetworkItemStackDescriptor mLegs;
+    ::NetworkItemStackDescriptor mFeet;
+    ::NetworkItemStackDescriptor mBody;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MobArmorEquipmentPacketPayload& operator=(MobArmorEquipmentPacketPayload const&);
-    MobArmorEquipmentPacketPayload(MobArmorEquipmentPacketPayload const&);
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI MobArmorEquipmentPacketPayload();
-
-    MCNAPI MobArmorEquipmentPacketPayload(::MobArmorEquipmentPacketPayload&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) MobArmorEquipmentPacketPayload();
 
     MCNAPI explicit MobArmorEquipmentPacketPayload(::Actor const& e);
 
-#ifdef LL_PLAT_C
+    MCNAPI MobArmorEquipmentPacketPayload(::MobArmorEquipmentPacketPayload&&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~MobArmorEquipmentPacketPayload();
+
+#if !defined(LL_PLAT_S)
     MCNAPI void fillIn(::Actor& e) const;
 #endif
 
-    MCAPI ~MobArmorEquipmentPacketPayload();
+#if defined(LL_PLAT_A)
+    MCNAPI MobArmorEquipmentPacketPayload(::MobArmorEquipmentPacketPayload const&);
+
+    MCNAPI ::MobArmorEquipmentPacketPayload& operator=(::MobArmorEquipmentPacketPayload const&);
+
+    MCNAPI ::MobArmorEquipmentPacketPayload& operator=(::MobArmorEquipmentPacketPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MobArmorEquipmentPacketPayload& operator=(MobArmorEquipmentPacketPayload const&);
+    MobArmorEquipmentPacketPayload(MobArmorEquipmentPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor();
 
-    MCNAPI void* $ctor(::MobArmorEquipmentPacketPayload&&);
+    MCNAPI void* $constructor(::Actor const& e);
 
-    MCNAPI void* $ctor(::Actor const& e);
+    MCNAPI void* $constructor(::MobArmorEquipmentPacketPayload&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::MobArmorEquipmentPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

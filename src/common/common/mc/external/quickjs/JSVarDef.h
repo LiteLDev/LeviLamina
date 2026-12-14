@@ -6,20 +6,23 @@ struct JSVarDef {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk792033;
-    ::ll::UntypedStorage<4, 4> mUnkfce3ae;
-    ::ll::UntypedStorage<4, 4> mUnk549197;
-    uchar                      mUnk1479af : 1;
-    uchar                      mUnk160ff4 : 1;
-    uchar                      mUnkef6e84 : 1;
-    uchar                      mUnk156ed2 : 1;
-    uchar                      mUnkceebca : 4;
-    int                        mUnkf000da : 24;
+    ::ll::UntypedStorage<4, 4> mUnk1f30e7;
+    ::ll::UntypedStorage<4, 4> mUnk5a9ca3;
+    ::ll::UntypedStorage<4, 4> mUnkf1db12;
+    uchar                      mUnk755772 : 1;
+    uchar                      mUnk44fc17 : 1;
+    uchar                      mUnk7c3585 : 1;
+    uchar                      mUnkd39727 : 1;
+    uchar                      mUnkb7391e : 4;
+    int                        mUnkec41de : 24;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSVarDef& operator=(JSVarDef const&);
-    JSVarDef(JSVarDef const&);
     JSVarDef();
+#endif
+    // NOLINTEND
 };

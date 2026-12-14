@@ -15,6 +15,9 @@ class ActorSoundIdentifier;
 class BlockPatternMatcher;
 class BlockSource;
 class ChunkViewSource;
+#if defined(LL_PLAT_A)
+class CompoundTag;
+#endif
 class EnderCrystal;
 class EnderDragon;
 // clang-format on
@@ -28,62 +31,91 @@ public:
 
     // EndDragonFight inner types define
     enum class GatewayTask : uchar {
-        GeneratePair = 0,
-        VerifyPair   = 1,
-        NoTask       = 2,
+        GENERATE_PAIR = 0,
+        VERIFY_PAIR   = 1,
+        NO_TASK       = 2,
     };
 
     struct GateWayGenerator {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                                 mPlaceNewBlocks;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ChunkViewSource>> mSource;
-        ::ll::TypedStorage<4, 12, ::BlockPos>                          mPosition;
+        bool                                 mPlaceNewBlocks;
+        ::std::unique_ptr<::ChunkViewSource> mSource;
+        ::BlockPos                           mPosition;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~GateWayGenerator();
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        GateWayGenerator() = default;
+
+        GateWayGenerator(bool, ::std::unique_ptr<::ChunkViewSource>, ::BlockPos);
+
+        GateWayGenerator(::EndDragonFight::GateWayGenerator const&) = default;
+
+        GateWayGenerator(::EndDragonFight::GateWayGenerator&&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        GateWayGenerator& operator=(GateWayGenerator const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockSource*>                                 mRegion;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                            mGateways;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockPatternMatcher const>> mExitPortalPattern;
-    ::ll::TypedStorage<4, 4, int>                                            mNumCrystalsAlive;
-    ::ll::TypedStorage<4, 4, int>                                            mTicksSinceCrystalsScanned;
-    ::ll::TypedStorage<4, 4, int>                                            mTicksSincePortalScanned;
-    ::ll::TypedStorage<4, 4, int>                                            mTicksSinceLastPlayerScan;
-    ::ll::TypedStorage<1, 1, bool>                                           mDragonKilled;
-    ::ll::TypedStorage<1, 1, bool>                                           mPreviouslyKilled;
-    ::ll::TypedStorage<1, 1, bool>                                           mDragonSpawned;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                                mDragonUUID;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                    mPortalLocation;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                              mDragonSpawnPos;
-    ::ll::TypedStorage<4, 4, ::RespawnAnimation>                             mRespawnStage;
-    ::ll::TypedStorage<4, 4, int>                                            mRespawnTime;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorUniqueID>>                mRespawnCrystals;
-    ::ll::TypedStorage<1, 1, ::EndDragonFightVersion>                        mFightVersion;
-    ::ll::TypedStorage<8, 32, ::EndDragonFight::GateWayGenerator>            mEntryGenerator;
-    ::ll::TypedStorage<8, 32, ::EndDragonFight::GateWayGenerator>            mExitGenerator;
-    ::ll::TypedStorage<1, 1, ::EndDragonFight::GatewayTask>                  mBuildingOrVerifyingEndGatewayPair;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::deque<::std::tuple<
-            ::EndDragonFight::GatewayTask,
-            ::EndDragonFight::GateWayGenerator,
-            ::EndDragonFight::GateWayGenerator>>>
+    ::BlockSource*                                 mRegion;
+    ::std::vector<int>                             mGateways;
+    ::std::unique_ptr<::BlockPatternMatcher const> mExitPortalPattern;
+    int                                            mNumCrystalsAlive;
+    int                                            mTicksSinceCrystalsScanned;
+    int                                            mTicksSincePortalScanned;
+    int                                            mTicksSinceLastPlayerScan;
+    bool                                           mDragonKilled;
+    bool                                           mPreviouslyKilled;
+    bool                                           mDragonSpawned;
+    ::ActorUniqueID                                mDragonUUID;
+    ::BlockPos                                     mPortalLocation;
+    ::BlockPos const                               mDragonSpawnPos;
+    ::RespawnAnimation                             mRespawnStage;
+    int                                            mRespawnTime;
+    ::std::vector<::ActorUniqueID>                 mRespawnCrystals;
+    ::EndDragonFightVersion                        mFightVersion;
+    ::EndDragonFight::GateWayGenerator             mEntryGenerator;
+    ::EndDragonFight::GateWayGenerator             mExitGenerator;
+    ::EndDragonFight::GatewayTask                  mBuildingOrVerifyingEndGatewayPair;
+    ::std::deque<::std::tuple<
+        ::EndDragonFight::GatewayTask,
+        ::EndDragonFight::GateWayGenerator,
+        ::EndDragonFight::GateWayGenerator>>
         mGatewayTasks;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void _createNewDragon();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _createNewDragon();
 
     MCNAPI void _initializeDragon(::EnderDragon& enderDragon);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _makeEndIslandFeature(::BlockSource& region, ::BlockPos const position);
+#endif
 
     MCNAPI ::ActorSoundIdentifier _makeSoundIdentifier() const;
 
@@ -105,6 +137,10 @@ public:
             ::EndDragonFight::GateWayGenerator>& task
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void loadData(::CompoundTag const& tag);
+#endif
+
     MCNAPI void onCrystalDestroyed(::EnderCrystal const& crystal, ::ActorDamageSource const& source);
 
     MCNAPI void resetSpikeCrystals();
@@ -112,12 +148,32 @@ public:
     MCNAPI void spawnNewGatewayChunks(::BlockPos const& pos, bool placeEntryBlocks, bool placeExitBlocks);
 
     MCNAPI void tryRespawn();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~EndDragonFight();
+
+    MCNAPI bool _canSpawnNewGateway(::ChunkViewSource* source, ::BlockPos const& pos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit EndDragonFight(::BlockSource&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EndDragonFight();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _canSpawnNewGateway(::ChunkViewSource* source, ::BlockPos const& pos);
+#endif
 
     MCNAPI static bool _setEndGatewayBlockActorExitPosition(
         ::BlockSource&    entrySource,
@@ -126,5 +182,13 @@ public:
         ::BlockPos const& destinationPos,
         bool              lookForGateway
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

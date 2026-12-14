@@ -3,20 +3,30 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/deps/core/file/DirectoryIterationFlags.h"
 #include "mc/deps/core/file/FileBufferingMode.h"
-#include "mc/deps/core/file/PathBuffer.h"
-#include "mc/platform/brstd/function_ref.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace Core { class FileImpl; }
 namespace Core { class FileOpenMode; }
+#endif
+namespace Core { class FileSystemImpl; }
+namespace Core { class FlatFileManifestTracker; }
 namespace Core { class FlatFileSearchResult; }
 namespace Core { class PathView; }
 namespace Core { class Result; }
+#if !defined(LL_PLAT_A)
 namespace Core { struct DirectoryIterationItem; }
 namespace Core { struct ExcludedPath; }
+#endif
+namespace Core { template <typename T0> class PathBuffer; }
+#if !defined(LL_PLAT_A)
+namespace brstd { template <typename T0, typename T1> class function_ref; }
+#endif
 // clang-format on
 
 namespace Core {
@@ -25,15 +35,9 @@ class FlatFileSystemImpl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnke799e3;
-    ::ll::UntypedStorage<8, 16> mUnkf2e326;
+    ::ll::UntypedStorage<8, 8>  mUnk15fa79;
+    ::ll::UntypedStorage<8, 16> mUnkf7d34c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FlatFileSystemImpl& operator=(FlatFileSystemImpl const&);
-    FlatFileSystemImpl(FlatFileSystemImpl const&);
-    FlatFileSystemImpl();
 
 public:
     // member functions
@@ -48,6 +52,7 @@ public:
         uint64&          fileSizeOut
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Core::Result copyFlatFile(
         ::Core::PathView                           sourceDirectoryPath,
         ::Core::PathView                           targetDirectoryPath,
@@ -65,9 +70,11 @@ public:
     );
 
     MCNAPI bool fileOrDirectoryExists(::Core::PathView path, ::Core::PathView manifestPath);
+#endif
 
     MCNAPI bool isDirectoryPathAFlatFile(::Core::PathView directoryPath);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Core::Result iterateOverDirectory(
         ::Core::PathView                                                             directoryPath,
         ::Core::PathView                                                             manifestPath,
@@ -82,12 +89,26 @@ public:
         ::Core::FileOpenMode                 openMode,
         ::Core::FileBufferingMode            fileBufferingMode
     );
+#endif
 
     MCNAPI bool shouldAccessFlatFile(
         ::Core::PathView                   path,
         ::Core::PathBuffer<::std::string>& manifestFilePath,
         bool                               shouldIncludeParentDir
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FlatFileSystemImpl(::Core::FileSystemImpl&, ::std::shared_ptr<::Core::FlatFileManifestTracker>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FlatFileSystemImpl& operator=(FlatFileSystemImpl const&);
+    FlatFileSystemImpl();
     // NOLINTEND
 };
 

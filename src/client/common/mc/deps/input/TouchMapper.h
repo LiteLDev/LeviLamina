@@ -22,21 +22,17 @@ class TouchMapper : public ::InputDeviceMapper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TouchControlSet>>               mTouchControlSet;
-    ::ll::TypedStorage<4, 4, int>                                                mYAxisInversionFactor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<int, int>>>              touchIdsWithFlags;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::vector<::RectangleArea>()>> mAreaFunc;
-    ::ll::TypedStorage<4, 4, int>                                                mPrimaryGameControllerId;
+    ::std::unique_ptr<::TouchControlSet>              mTouchControlSet;
+    int                                               mYAxisInversionFactor;
+    ::std::vector<::std::pair<int, int>>              touchIdsWithFlags;
+    ::std::function<::std::vector<::RectangleArea>()> mAreaFunc;
+    int                                               mPrimaryGameControllerId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TouchMapper();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TouchMapper() /*override*/ = default;
+    virtual ~TouchMapper() /*override*/;
 
     virtual void setMapping(
         ::InputEventQueue&      eventQueue,
@@ -70,9 +66,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TouchMapper();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::function<::std::vector<::RectangleArea>()> areaFunc);
+    MCNAPI void* $constructor(::std::function<::std::vector<::RectangleArea>()> areaFunc);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

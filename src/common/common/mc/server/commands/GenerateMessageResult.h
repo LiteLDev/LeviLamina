@@ -6,19 +6,23 @@ struct GenerateMessageResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mMessage;
-    ::ll::TypedStorage<1, 1, bool>           mIsValid;
+    ::std::string mMessage;
+    bool          mIsValid;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI ~GenerateMessageResult();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+#if !defined(LL_PLAT_A)
+    MCFOLD void $destructor();
+#endif
     // NOLINTEND
 };

@@ -3,15 +3,19 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/particlesystem/particle/components/EffectComponentBase.h"
 #include "mc/client/particlesystem/particle/components/EmitterInitialComponentBase.h"
 #include "mc/util/molang/ExpressionNode.h"
+#if defined(LL_PLAT_C)
+#include "mc/util/molang/IComplexExpression.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ConstDeserializeDataParams;
 namespace ParticleSystem { class ComponentAccessParticleEmitter; }
 namespace SharedTypes::v1_20_80 { struct ParticleEffectComponent; }
+struct ConstDeserializeDataParams;
 // clang-format on
 
 namespace ParticleSystem {
@@ -20,8 +24,8 @@ class EmitterInitialExpressionComponent : public ::ParticleSystem::EmitterInitia
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ExpressionNode> mSetupExpr;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode> mUpdateExpr;
+    ::ExpressionNode mSetupExpr;
+    ::ExpressionNode mUpdateExpr;
     // NOLINTEND
 
 public:
@@ -38,6 +42,16 @@ public:
 
     virtual void
     update(::ParticleSystem::ComponentAccessParticleEmitter& emitter, ::RenderParams& renderParams) /*override*/;
+
+    virtual ~EmitterInitialExpressionComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -52,6 +66,14 @@ public:
     MCNAPI void $setupInitial(::ParticleSystem::ComponentAccessParticleEmitter& emitter, ::RenderParams& renderParams);
 
     MCNAPI void $update(::ParticleSystem::ComponentAccessParticleEmitter& emitter, ::RenderParams& renderParams);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

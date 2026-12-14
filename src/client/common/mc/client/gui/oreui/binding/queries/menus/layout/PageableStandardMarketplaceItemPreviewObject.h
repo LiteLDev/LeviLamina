@@ -3,13 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
-#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace OreUI { class StandardMarketplaceItemPreviewObject; }
+namespace Bedrock::Services::layout::model { struct PageableStandardMarketplaceItemPreview; }
+namespace OreUI::Detail { class IPropertyObject; }
 // clang-format on
 
 namespace OreUI {
@@ -19,15 +18,46 @@ class PageableStandardMarketplaceItemPreviewObject
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-        mContinuationToken;
-    ::ll::TypedStorage<
-        8,
-        120,
-        ::OreUI::PropertyVector<
-            ::OreUI::StandardMarketplaceItemPreviewObject,
-            ::OreUI::StandardMarketplaceItemPreviewObject>>
-        mItems;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mContinuationToken;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mItems;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PageableStandardMarketplaceItemPreviewObject() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PageableStandardMarketplaceItemPreviewObject(
+        ::std::string const&,
+        ::OreUI::Detail::IPropertyObject*,
+        ::Bedrock::Services::layout::model::PageableStandardMarketplaceItemPreview const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PageableStandardMarketplaceItemPreviewObject();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

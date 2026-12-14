@@ -8,20 +8,36 @@ struct CodecSpecificInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>    mUnk2a767b;
-    ::ll::UntypedStorage<8, 1624> mUnkdd9f05;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<4, 4>    mUnk6e44fd;
+    ::ll::UntypedStorage<8, 1624> mUnkd17755;
     ::ll::UntypedStorage<1, 1>    mUnk8f3921;
-    ::ll::UntypedStorage<8, 224>  mUnkc3fc56;
-    ::ll::UntypedStorage<8, 136>  mUnk421860;
-    ::ll::UntypedStorage<1, 2>    mUnk6f3e12;
-    ::ll::UntypedStorage<8, 56>   mUnkfdc005;
+    ::ll::UntypedStorage<8, 224>  mUnk8b9097;
+    ::ll::UntypedStorage<8, 136>  mUnkd1143e;
+    ::ll::UntypedStorage<1, 2>    mUnka3dbc7;
+    ::ll::UntypedStorage<8, 56>   mUnk1e5ba1;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CodecSpecificInfo() = default;
+
+    CodecSpecificInfo(::webrtc::CodecSpecificInfo const&) = default;
+
+    ~CodecSpecificInfo() = default;
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     CodecSpecificInfo& operator=(CodecSpecificInfo const&);
-    CodecSpecificInfo(CodecSpecificInfo const&);
-    CodecSpecificInfo();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

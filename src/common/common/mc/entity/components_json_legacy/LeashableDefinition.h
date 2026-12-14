@@ -3,28 +3,28 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
 
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
 class LeashableComponent;
-struct LeashablePreset;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct LeashablePreset;
 // clang-format on
 
 class LeashableDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::LeashablePreset>> mPresets;
-    ::ll::TypedStorage<1, 1, bool>                              mCanBeCut;
-    ::ll::TypedStorage<1, 1, bool>                              mCanBeStolen;
-    ::ll::TypedStorage<1, 1, bool>                              mUnleashOnRemoval;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>        mOnLeash;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>        mOnUnleash;
-    ::ll::TypedStorage<1, 1, bool>                              mOnUnleashInteractOnly;
+    ::std::vector<::LeashablePreset> mPresets;
+    bool                             mCanBeCut;
+    bool                             mCanBeStolen;
+    bool                             mUnleashOnRemoval;
+    ::ActorDefinitionTrigger         mOnLeash;
+    ::ActorDefinitionTrigger         mOnUnleash;
+    bool                             mOnUnleashInteractOnly;
     // NOLINTEND
 
 public:

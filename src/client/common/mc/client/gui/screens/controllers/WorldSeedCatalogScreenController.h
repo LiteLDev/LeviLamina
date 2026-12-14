@@ -16,19 +16,16 @@ class WorldSeedCatalogScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&, ::std::string const&, ::Core::Path const&)>>
-                                             mCloseCallback;
-    ::ll::TypedStorage<8, 32, ::std::string> mFilter;
+    ::std::function<void(::std::string const&, ::std::string const&, ::Core::Path const&)> mCloseCallback;
+    ::std::string                                                                          mFilter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldSeedCatalogScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ui::DirtyFlag tick() /*override*/;
+
+    virtual ~WorldSeedCatalogScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -38,20 +35,50 @@ public:
         ::std::shared_ptr<::MainMenuScreenModel>                                               model,
         ::std::function<void(::std::string const&, ::std::string const&, ::Core::Path const&)> closeCallback
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+
+    MCNAPI void _registerEventHandlers();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldSeedCatalogScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel>                                               model,
         ::std::function<void(::std::string const&, ::std::string const&, ::Core::Path const&)> closeCallback
     );
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

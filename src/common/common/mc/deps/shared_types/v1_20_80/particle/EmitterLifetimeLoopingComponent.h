@@ -17,14 +17,41 @@ struct EmitterLifetimeLoopingComponent : public ::SharedTypes::v1_20_80::Particl
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode> mActivationTimeExpr;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode> mSleepTimeExpr;
+    ::SharedTypes::Legacy::ExpressionNode mActivationTimeExpr;
+    ::SharedTypes::Legacy::ExpressionNode mSleepTimeExpr;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+#if !defined(LL_PLAT_C)
+    virtual ~EmitterLifetimeLoopingComponent() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_C)
+    virtual ~EmitterLifetimeLoopingComponent() /*override*/;
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_80::EmitterLifetimeLoopingComponent&
+    operator=(::SharedTypes::v1_20_80::EmitterLifetimeLoopingComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    EmitterLifetimeLoopingComponent& operator=(EmitterLifetimeLoopingComponent const&);
+    EmitterLifetimeLoopingComponent();
+    EmitterLifetimeLoopingComponent(EmitterLifetimeLoopingComponent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -36,8 +63,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -45,14 +72,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -4,10 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/world/ContainerID.h"
+#if !defined(LL_PLAT_S)
 #include "mc/world/containers/ContainerEnumName.h"
+#endif
 #include "mc/world/containers/managers/models/ContainerManagerModel.h"
 #include "mc/world/containers/models/FilterResult.h"
+#if !defined(LL_PLAT_S)
 #include "mc/world/containers/models/TextSearchMode.h"
+#endif
 #include "mc/world/item/ItemInstance.h"
 #include "mc/world/item/crafting/RecipeIngredientSet.h"
 #include "mc/world/level/BlockPos.h"
@@ -16,8 +20,10 @@
 // clang-format off
 class ContainerModel;
 class ContainerScreenContext;
+#if !defined(LL_PLAT_S)
 class CreativeItemGroupCategory;
 class FilteredContainerModel;
+#endif
 class ItemStack;
 class Player;
 // clang-format on
@@ -30,35 +36,34 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                          mBlockPos;
-    ::ll::TypedStorage<1, 1, bool>                                 mWorkbench;
-    ::ll::TypedStorage<1, 1, bool>                                 mPocket;
-    ::ll::TypedStorage<1, 1, bool>                                 mCraftableFilterOn;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mSearchString;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mCaseFoldedSearchString;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContainerModel>> mInventoryContainerModel;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContainerModel>> mCraftingInputContainerModel;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContainerModel>> mHotbarContainerModel;
-    ::ll::TypedStorage<8, 64, ::RecipeIngredientSet>               mIngredientSet;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                     mLastCraftedItem;
-    ::ll::TypedStorage<4, 4, int>                                  mContainerPopulationTabIndex;
-    ::ll::TypedStorage<8, 8, uint64>                               mContainerPopulationGroupIndex;
-    ::ll::TypedStorage<8, 8, uint64>                               mContainerPopulationGroupItemIndex;
-    ::ll::TypedStorage<8, 8, uint64>                               mContainerPopulationItemIndex;
-    ::ll::TypedStorage<8, 8, uint64>                               mContainerPopulationTotalItemCount;
+    ::BlockPos                          mBlockPos;
+    bool                                mWorkbench;
+    bool                                mPocket;
+    bool                                mCraftableFilterOn;
+    ::std::string                       mSearchString;
+    ::std::string                       mCaseFoldedSearchString;
+    ::std::shared_ptr<::ContainerModel> mInventoryContainerModel;
+    ::std::shared_ptr<::ContainerModel> mCraftingInputContainerModel;
+    ::std::shared_ptr<::ContainerModel> mHotbarContainerModel;
+    ::RecipeIngredientSet               mIngredientSet;
+    ::ItemInstance                      mLastCraftedItem;
+    int                                 mContainerPopulationTabIndex;
+    uint64                              mContainerPopulationGroupIndex;
+    uint64                              mContainerPopulationGroupItemIndex;
+    uint64                              mContainerPopulationItemIndex;
+    uint64                              mContainerPopulationTotalItemCount;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    CraftingContainerManagerModel();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~CraftingContainerManagerModel() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~CraftingContainerManagerModel() /*override*/;
+#endif
 
     virtual ::std::vector<::ItemStack> getItemCopies() const /*override*/;
 
@@ -80,7 +85,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI CraftingContainerManagerModel(
         ::ContainerID        containerId,
         ::Player&            player,
@@ -100,7 +105,10 @@ public:
 
     MCNAPI ::FilterResult _filterByInventory(::ItemInstance const& item, bool includeCursorItem) const;
 
-    MCAPI ::FilterResult _filterByText(::ItemInstance const& item, ::TextSearchMode searchMode) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::FilterResult _filterByText(
+        ::ItemInstance const& item,
+        ::TextSearchMode      searchMode
+    ) const;
 
     MCNAPI bool _foundInStartOfAnyWord(::std::string const& itemName) const;
 
@@ -117,10 +125,10 @@ public:
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    CraftingContainerManagerModel(
         ::ContainerID        containerId,
         ::Player&            player,
         bool                 workbench,
@@ -133,9 +141,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CraftingContainerManagerModel();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::ContainerID        containerId,
+        ::Player&            player,
+        bool                 workbench,
+        bool                 pocket,
+        bool                 craftableFilterOn,
+        ::BlockPos const&    pos,
+        ::std::string const& inventorySearch
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::vector<::ItemStack> $getItemCopies() const;
 
     MCNAPI void $setSlot(int, ::ItemStack const&, bool);
@@ -152,7 +190,13 @@ public:
 
     MCNAPI ::ContainerScreenContext $_postInit();
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

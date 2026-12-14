@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/external/webrtc/AudioReceiveStreamInterface.h"
 #include "mc/external/webrtc/AudioSendStream.h"
 #include "mc/external/webrtc/FlexfecReceiveStream.h"
@@ -11,24 +12,22 @@
 #include "mc/external/webrtc/RtcpFeedbackType.h"
 #include "mc/external/webrtc/VideoReceiveStreamInterface.h"
 #include "mc/external/webrtc/VideoSendStream.h"
-#include "mc/external/webrtc/scoped_refptr.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
-namespace webrtc { class AudioReceiveStreamInterface; }
-namespace webrtc { class AudioSendStream; }
+#if !defined(LL_PLAT_A)
 namespace webrtc { class FecController; }
-namespace webrtc { class FlexfecReceiveStream; }
 namespace webrtc { class PacketReceiver; }
 namespace webrtc { class PayloadTypeSuggester; }
 namespace webrtc { class Resource; }
 namespace webrtc { class RtpTransportControllerSendInterface; }
 namespace webrtc { class TaskQueueBase; }
 namespace webrtc { class VideoEncoderConfig; }
-namespace webrtc { class VideoReceiveStreamInterface; }
-namespace webrtc { class VideoSendStream; }
 namespace webrtc { struct BitrateSettings; }
 namespace webrtc { struct SentPacketInfo; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -45,24 +44,28 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4>  mUnke1b4e6;
-        ::ll::UntypedStorage<4, 4>  mUnkaec353;
-        ::ll::UntypedStorage<4, 4>  mUnke83da3;
+        ::ll::UntypedStorage<4, 4>  mUnkf74d5e;
+        ::ll::UntypedStorage<4, 4>  mUnk3d04bd;
+        ::ll::UntypedStorage<4, 4>  mUnkee99c9;
         ::ll::UntypedStorage<8, 8>  mUnk70bc50;
         ::ll::UntypedStorage<8, 8>  mUnk8d7733;
-        ::ll::UntypedStorage<8, 16> mUnka7a827;
+        ::ll::UntypedStorage<8, 16> mUnkfc3c6c;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Stats& operator=(Stats const&);
-        Stats(Stats const&);
         Stats();
+#endif
+        // NOLINTEND
     };
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ::webrtc::AudioSendStream* CreateAudioSendStream(::webrtc::AudioSendStream::Config const&) = 0;
 
     virtual void DestroyAudioSendStream(::webrtc::AudioSendStream*) = 0;
@@ -132,6 +135,7 @@ public:
     virtual ::webrtc::TaskQueueBase* worker_thread() const = 0;
 
     virtual ~Call() = default;
+#endif
     // NOLINTEND
 };
 

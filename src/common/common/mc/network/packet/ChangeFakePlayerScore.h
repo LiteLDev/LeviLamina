@@ -9,28 +9,47 @@ struct ChangeFakePlayerScore {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ScoreboardId> mScoreboardId;
-    ::ll::TypedStorage<8, 32, ::std::string>  mObjectiveName;
-    ::ll::TypedStorage<4, 4, int>             mScoreValue;
-    ::ll::TypedStorage<8, 32, ::std::string>  mFakePlayerName;
+    ::ScoreboardId mScoreboardId;
+    ::std::string  mObjectiveName;
+    int            mScoreValue;
+    ::std::string  mFakePlayerName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChangeFakePlayerScore& operator=(ChangeFakePlayerScore const&);
-    ChangeFakePlayerScore();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI ChangeFakePlayerScore(::ChangeFakePlayerScore const&);
+#endif
 
     MCNAPI bool operator==(::ChangeFakePlayerScore const&) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ChangeFakePlayerScore();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChangeFakePlayerScore& operator=(ChangeFakePlayerScore const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::ChangeFakePlayerScore const&);
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::ChangeFakePlayerScore const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

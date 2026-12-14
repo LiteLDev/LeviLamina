@@ -3,31 +3,28 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/response/EventResponseBase.h"
+#endif
 #include "mc/world/response/EventResponse.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct EventResponseCollection;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct EventResponseCollection;
+template <typename T0, typename... T1> class Factory;
 // clang-format on
 
 class ParticleEffectResponse : public ::EventResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkaddbd0;
-    ::ll::UntypedStorage<4, 4>  mUnk971c30;
-    ::ll::UntypedStorage<2, 2>  mUnk2885fb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk52cf34;
+    ::ll::UntypedStorage<4, 4>                     mUnkc6f3f9;
+    ::ll::UntypedStorage<2, 2>                     mUnkedf58b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ParticleEffectResponse& operator=(ParticleEffectResponse const&);
-    ParticleEffectResponse(ParticleEffectResponse const&);
-    ParticleEffectResponse();
 
 public:
     // virtual functions
@@ -40,12 +37,30 @@ public:
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::EventResponseCollection>>& root,
         ::Factory<::EventResponse> const&                                                                       factory
     ) const /*override*/;
+
+    virtual ~ParticleEffectResponse() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ParticleEffectResponse& operator=(ParticleEffectResponse const&);
+    ParticleEffectResponse();
+    ParticleEffectResponse(ParticleEffectResponse const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string const& NameID();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -59,8 +74,6 @@ public:
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::EventResponseCollection>>& root,
         ::Factory<::EventResponse> const&                                                                       factory
     ) const;
-
-
     // NOLINTEND
 
 public:

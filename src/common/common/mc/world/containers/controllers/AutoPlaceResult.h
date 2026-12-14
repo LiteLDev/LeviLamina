@@ -6,30 +6,39 @@ struct AutoPlaceResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk6ad71a;
-    ::ll::UntypedStorage<4, 4>  mUnkcc0bf9;
-    ::ll::UntypedStorage<1, 1>  mUnkec3cd5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk13b263;
+    ::ll::UntypedStorage<4, 4>                     mUnk77c6b2;
+    ::ll::UntypedStorage<1, 1>                     mUnkec3cd5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AutoPlaceResult& operator=(AutoPlaceResult const&);
-    AutoPlaceResult(AutoPlaceResult const&);
-    AutoPlaceResult();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI AutoPlaceResult(::std::string const& _collectionName, int _collectionIndex, bool _slotEmpty);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    AutoPlaceResult(::std::string const& _collectionName, int _collectionIndex, bool _slotEmpty);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AutoPlaceResult& operator=(AutoPlaceResult const&);
+    AutoPlaceResult();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::string const& _collectionName, int _collectionIndex, bool _slotEmpty);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::string const& _collectionName, int _collectionIndex, bool _slotEmpty);
 #endif
     // NOLINTEND
 };

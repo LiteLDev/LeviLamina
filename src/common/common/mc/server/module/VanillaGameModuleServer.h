@@ -28,22 +28,16 @@ class VanillaGameModuleServer : public ::GameModuleServer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk7ee23b;
-    ::ll::UntypedStorage<8, 8>  mUnk3398c6;
-    ::ll::UntypedStorage<8, 8>  mUnkf51e1c;
-    ::ll::UntypedStorage<8, 16> mUnkf08fc4;
+    ::ll::UntypedStorage<8, 8>  mUnka65135;
+    ::ll::UntypedStorage<8, 8>  mUnk47da0c;
+    ::ll::UntypedStorage<8, 8>  mUnk3a57d5;
+    ::ll::UntypedStorage<8, 16> mUnk3845bb;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VanillaGameModuleServer& operator=(VanillaGameModuleServer const&);
-    VanillaGameModuleServer(VanillaGameModuleServer const&);
-    VanillaGameModuleServer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~VanillaGameModuleServer() /*override*/ = default;
+    virtual ~VanillaGameModuleServer() /*override*/;
 
     virtual void init(::ServerInstance& server, ::Bedrock::NotNullNonOwnerPtr<::Level> const& level) /*override*/;
 
@@ -85,6 +79,43 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI VanillaGameModuleServer();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    VanillaGameModuleServer() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VanillaGameModuleServer& operator=(VanillaGameModuleServer const&);
+    VanillaGameModuleServer(VanillaGameModuleServer const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $init(::ServerInstance& server, ::Bedrock::NotNullNonOwnerPtr<::Level> const& level);
@@ -116,14 +147,12 @@ public:
 
     MCNAPI void $tick();
 
-    MCAPI void $setupCommands(::CommandRegistry& commandRegistry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setupCommands(::CommandRegistry& commandRegistry);
 
     MCNAPI void $configureServerNetworkHandler(
         ::ServerInstance&                                     server,
         ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler> handler
     );
-
-
     // NOLINTEND
 
 public:

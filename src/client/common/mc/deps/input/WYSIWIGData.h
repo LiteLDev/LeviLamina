@@ -9,10 +9,10 @@ struct WYSIWIGData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::set<uint>> mActiveControlOptions;
-    ::ll::TypedStorage<1, 1, bool>              mOtherConfigsExistInThisCategory;
-    ::ll::TypedStorage<4, 4, int>               mNumberOfActiveConfigs;
-    ::ll::TypedStorage<4, 4, int>               mNumberOfEnabledConfigs;
-    ::ll::TypedStorage<4, 4, ::WYSIWYGState>    mWYSIWYGState;
+    ::std::set<uint> mActiveControlOptions;
+    bool             mOtherConfigsExistInThisCategory;
+    int              mNumberOfActiveConfigs;
+    int              mNumberOfEnabledConfigs;
+    ::WYSIWYGState   mWYSIWYGState;
     // NOLINTEND
 };

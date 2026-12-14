@@ -16,20 +16,14 @@ class DebuggerClientDiagnosticsListener : public ::ServerNetworkEventListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnkb180f9;
-    ::ll::UntypedStorage<8, 216> mUnkf772fe;
+    ::ll::UntypedStorage<8, 8>                       mUnk27a06b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(216, 208)> mUnkb61670;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DebuggerClientDiagnosticsListener& operator=(DebuggerClientDiagnosticsListener const&);
-    DebuggerClientDiagnosticsListener(DebuggerClientDiagnosticsListener const&);
-    DebuggerClientDiagnosticsListener();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DebuggerClientDiagnosticsListener() /*override*/ = default;
+    virtual ~DebuggerClientDiagnosticsListener() /*override*/;
 
     virtual ::EventResult onDiagnostics(::DiagnosticsEvent const& diagnosticsEvent) /*override*/;
     // NOLINTEND
@@ -41,17 +35,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DebuggerClientDiagnosticsListener& operator=(DebuggerClientDiagnosticsListener const&);
+    DebuggerClientDiagnosticsListener();
+    DebuggerClientDiagnosticsListener(DebuggerClientDiagnosticsListener const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ServerNetworkEventCoordinator& networkEventCoordinator);
+    MCNAPI void* $constructor(::ServerNetworkEventCoordinator& networkEventCoordinator);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::EventResult $onDiagnostics(::DiagnosticsEvent const& diagnosticsEvent);
-
-
     // NOLINTEND
 
 public:

@@ -16,9 +16,9 @@ struct ScriptStructureCreateOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                        mIncludeEntities;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                        mIncludeBlocks;
-    ::ll::TypedStorage<1, 2, ::std::optional<::StructureRedstoneSaveMode>> mSaveMode;
+    ::std::optional<bool>                        mIncludeEntities;
+    ::std::optional<bool>                        mIncludeBlocks;
+    ::std::optional<::StructureRedstoneSaveMode> mSaveMode;
     // NOLINTEND
 
 public:

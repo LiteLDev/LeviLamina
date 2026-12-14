@@ -17,24 +17,22 @@ namespace webrtc {
 
 class RtpPacketizerVp8 : public ::webrtc::RtpPacketizer {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk8d6496;
-    ::ll::UntypedStorage<8, 16> mUnk7f1f0d;
-    ::ll::UntypedStorage<8, 24> mUnk8fa4a4;
-    ::ll::UntypedStorage<8, 8>  mUnkd0225c;
-    // NOLINTEND
+    // RtpPacketizerVp8 inner types define
+    using RawHeader = ::absl::InlinedVector<uchar, 6, ::std::allocator<uchar>>;
 
 public:
-    // prevent constructor by default
-    RtpPacketizerVp8& operator=(RtpPacketizerVp8 const&);
-    RtpPacketizerVp8(RtpPacketizerVp8 const&);
-    RtpPacketizerVp8();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 24> mUnk342aaa;
+    ::ll::UntypedStorage<8, 16> mUnkf93ac5;
+    ::ll::UntypedStorage<8, 24> mUnkea100d;
+    ::ll::UntypedStorage<8, 8>  LL_PLATVAL_CA(mUnk9e74dc, mUnk2d72b3);
+    // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RtpPacketizerVp8() /*override*/ = default;
+    virtual ~RtpPacketizerVp8() /*override*/;
 
     virtual uint64 NumPackets() const /*override*/;
 
@@ -52,6 +50,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtpPacketizerVp8(::webrtc::RtpPacketizerVp8 const&) = default;
+
+    ::webrtc::RtpPacketizerVp8& operator=(::webrtc::RtpPacketizerVp8 const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpPacketizerVp8();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::absl::InlinedVector<uchar, 6, ::std::allocator<uchar>>
@@ -61,11 +73,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::ArrayView<uchar const>           payload,
         ::webrtc::RtpPacketizer::PayloadSizeLimits limits,
         ::webrtc::RTPVideoHeaderVP8 const&         hdr_info
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -74,8 +94,6 @@ public:
     MCNAPI uint64 $NumPackets() const;
 
     MCNAPI bool $NextPacket(::webrtc::RtpPacketToSend* packet);
-
-
     // NOLINTEND
 
 public:

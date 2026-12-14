@@ -18,25 +18,41 @@ struct ScriptActorItemPickupEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope>           mScope;
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mActorData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>>               mItems;
+    ::Scripting::WeakLifetimeScope           mScope;
+    ::ScriptModuleMinecraft::ScriptActorData mActorData;
+    ::std::vector<::ItemStack>               mItems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorItemPickupEventFilterData();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptActorItemPickupEventFilterData(
         ::Scripting::WeakLifetimeScope           scope,
         ::ScriptModuleMinecraft::ScriptActorData actorData,
         ::std::vector<::ItemStack>               items
     );
+#endif
 
     MCNAPI ~ScriptActorItemPickupEventFilterData();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptActorItemPickupEventFilterData(
+        ::Scripting::WeakLifetimeScope           scope,
+        ::ScriptModuleMinecraft::ScriptActorData actorData,
+        ::std::vector<::ItemStack>               items
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorItemPickupEventFilterData();
     // NOLINTEND
 
 public:
@@ -58,17 +74,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::Scripting::WeakLifetimeScope           scope,
         ::ScriptModuleMinecraft::ScriptActorData actorData,
         ::std::vector<::ItemStack>               items
     );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

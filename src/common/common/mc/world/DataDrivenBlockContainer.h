@@ -18,7 +18,7 @@ class DataDrivenBlockContainer : public ::Container {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>> mItems;
+    ::std::vector<::ItemStack> mItems;
     // NOLINTEND
 
 public:
@@ -39,14 +39,50 @@ public:
         int                                            count,
         ::std::function<void(int, ::ItemStack const&)> onNetIdChanged
     ) /*override*/;
+
+    virtual ~DataDrivenBlockContainer() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit DataDrivenBlockContainer(int slotCount);
+#endif
+
     MCNAPI void load(::CompoundTag const& tag, ::ILevel& level);
 
     MCNAPI void save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit DataDrivenBlockContainer(int slotCount);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenBlockContainer();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(int slotCount);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -67,8 +103,6 @@ public:
         int                                            count,
         ::std::function<void(int, ::ItemStack const&)> onNetIdChanged
     );
-
-
     // NOLINTEND
 
 public:

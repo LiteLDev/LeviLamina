@@ -4,19 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
-#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
-#include "mc/client/social/XboxAPICallResult.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace OreUI { class AddFriendObject; }
 namespace OreUI { class ClientDependencies; }
 namespace OreUI { class GameDependencies; }
 namespace OreUI { class IResourceAllowList; }
-namespace OreUI { class SocialPlayerObject; }
 namespace Parties { class IPartyProvider; }
 namespace Social { class IUserManager; }
 namespace Social { class RecentlyPlayedWithList; }
@@ -28,23 +23,23 @@ class RecentlyPlayedWithListQuery : public ::OreUI::QueryBase<::OreUI::RecentlyP
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>>       mPartyProvider;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager const>> mUserManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>>  mResourceAllowList;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::RecentlyPlayedWithList>>         mRecentlyPlayedWithList;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mRecentlyPlayedWithListSubscriber;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mRecentlyPlayedWithFilteredListSubscriber;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::OreUI::AddFriendObject, ::OreUI::AddFriendObject>>
-        mFilteredAddFriendList;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::OreUI::SocialPlayerObject, ::OreUI::SocialPlayerObject>>
-                                                                                            mFilteredPartyInviteList;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                               mIsLoading;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::XboxAPICallResult, ::XboxAPICallResult>> mXboxApiCallResult;
+    ::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>       mPartyProvider;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager const> mUserManager;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>  mResourceAllowList;
+    ::std::shared_ptr<::Social::RecentlyPlayedWithList>         mRecentlyPlayedWithList;
+    ::Bedrock::PubSub::Subscription                             mRecentlyPlayedWithListSubscriber;
+    ::Bedrock::PubSub::Subscription                             mRecentlyPlayedWithFilteredListSubscriber;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>            mFilteredAddFriendList;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>            mFilteredPartyInviteList;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>            mIsLoading;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>            mXboxApiCallResult;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RecentlyPlayedWithListQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RecentlyPlayedWithListQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -56,9 +51,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RecentlyPlayedWithListQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

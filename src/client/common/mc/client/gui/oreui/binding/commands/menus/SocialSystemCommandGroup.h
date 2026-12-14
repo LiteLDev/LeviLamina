@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,15 +18,17 @@ class SocialSystemCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Socia
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::SocialDrawerManager>>        mSocialDrawerManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::ReceivedFriendRequestsList>> mReceivedFriendRequestsList;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, bool>>              mReportIsDrawerVisible;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, bool>>              mSetPollingForReceivedRequests;
+    ::std::shared_ptr<::Social::SocialDrawerManager>                    mSocialDrawerManager;
+    ::std::shared_ptr<::Social::ReceivedFriendRequestsList>             mReceivedFriendRequestsList;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mReportIsDrawerVisible;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetPollingForReceivedRequests;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SocialSystemCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SocialSystemCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -36,9 +37,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SocialSystemCommandGroup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

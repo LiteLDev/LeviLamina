@@ -16,26 +16,21 @@ class TextureData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mUnk5e7a90;
-    ::ll::UntypedStorage<4, 24> mUnk88ed42;
-    ::ll::UntypedStorage<8, 56> mUnkd6a048;
-    ::ll::UntypedStorage<4, 24> mUnkc99e19;
-    ::ll::UntypedStorage<4, 16> mUnkcb1222;
-    ::ll::UntypedStorage<4, 64> mUnkad2404;
-    ::ll::UntypedStorage<4, 64> mUnkde35ba;
-    ::ll::UntypedStorage<1, 1>  mUnkfaf113;
-    ::ll::UntypedStorage<1, 1>  mUnk6b1650;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(48, 56)> mUnk1d4212;
+    ::ll::UntypedStorage<4, 24>                    mUnk1c5cb4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(48, 56)> mUnkcfdb0d;
+    ::ll::UntypedStorage<4, 24>                    mUnka15f51;
+    ::ll::UntypedStorage<4, 16>                    mUnk5ef889;
+    ::ll::UntypedStorage<4, 64>                    mUnk7bd572;
+    ::ll::UntypedStorage<4, 64>                    mUnkf56939;
+    ::ll::UntypedStorage<1, 1>                     mUnkfaf113;
+    ::ll::UntypedStorage<1, 1>                     mUnk1cb6fd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextureData& operator=(TextureData const&);
-    TextureData(TextureData const&);
-    TextureData();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI TextureData(
         ::ResourceLocation const&       location,
         ::ResourceLocation const&       tintMapLocation,
@@ -45,12 +40,14 @@ public:
         bool                            multiChannelTint,
         ::cg::TextureSetLayerType const textureSetLayerType
     );
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    TextureData(
         ::ResourceLocation const&       location,
         ::ResourceLocation const&       tintMapLocation,
         ::mce::Color const&             tintColor,
@@ -59,5 +56,29 @@ public:
         bool                            multiChannelTint,
         ::cg::TextureSetLayerType const textureSetLayerType
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextureData& operator=(TextureData const&);
+    TextureData();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::ResourceLocation const&       location,
+        ::ResourceLocation const&       tintMapLocation,
+        ::mce::Color const&             tintColor,
+        ::TintMapColor const&           multiChannelTintBaseColor,
+        ::TintMapColor const&           multiChannelTintColor,
+        bool                            multiChannelTint,
+        ::cg::TextureSetLayerType const textureSetLayerType
+    );
+#endif
     // NOLINTEND
 };

@@ -5,24 +5,22 @@
 // auto generated forward declare list
 // clang-format off
 class MainMenuScreenModel;
+#if defined(LL_PLAT_A)
+namespace mce { class Color; }
+#endif
 // clang-format on
 
 struct EduLibraryCategory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   categoryLabel;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   icon;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   screenshot;
-    ::ll::TypedStorage<4, 12, ::std::array<float, 3>>                                          defaultColor;
-    ::ll::TypedStorage<4, 12, ::std::array<float, 3>>                                          interactColor;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::shared_ptr<::MainMenuScreenModel>)>> interactCallback;
+    ::std::string                                                   categoryLabel;
+    ::std::string                                                   icon;
+    ::std::string                                                   screenshot;
+    ::std::array<float, 3>                                          defaultColor;
+    ::std::array<float, 3>                                          interactColor;
+    ::std::function<void(::std::shared_ptr<::MainMenuScreenModel>)> interactCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduLibraryCategory& operator=(EduLibraryCategory const&);
-    EduLibraryCategory();
 
 public:
     // member functions
@@ -30,17 +28,35 @@ public:
     MCNAPI EduLibraryCategory(::EduLibraryCategory const&);
 
     MCNAPI ~EduLibraryCategory();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::Color getDefaultColor() const;
+
+    MCNAPI ::mce::Color getInteractColor() const;
+
+    MCNAPI EduLibraryCategory(::EduLibraryCategory&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduLibraryCategory& operator=(EduLibraryCategory const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::EduLibraryCategory const&);
+    MCNAPI void* $constructor(::EduLibraryCategory const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::EduLibraryCategory&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

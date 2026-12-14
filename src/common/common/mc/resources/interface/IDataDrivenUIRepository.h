@@ -38,7 +38,6 @@ namespace SharedTypes::v1_21_130::DataDrivenUI { struct PanelText; }
 namespace SharedTypes::v1_21_130::DataDrivenUI { struct ScrollableGridLayout; }
 namespace SharedTypes::v1_21_130::DataDrivenUI { struct Visibility; }
 namespace mce { class UUID; }
-class IStyleTextureInfoProvider;
 // clang-format on
 
 class IDataDrivenUIRepository : public ::Bedrock::EnableNonOwnerReferences {

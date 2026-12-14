@@ -12,32 +12,64 @@ struct UpdateTradePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ContainerID>                        mContainerId;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::Legacy::ContainerType> mType;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mDisplayName;
-    ::ll::TypedStorage<4, 4, int>                                  mSize;
-    ::ll::TypedStorage<4, 4, int>                                  mTraderTier;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                      mEntityUniqueID;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                      mLastTradingPlayer;
-    ::ll::TypedStorage<8, 24, ::CompoundTag>                       mData;
-    ::ll::TypedStorage<1, 1, bool>                                 mUseNewTradeScreen;
-    ::ll::TypedStorage<1, 1, bool>                                 mUsingEconomyTrade;
+    ::ContainerID                        mContainerId;
+    ::SharedTypes::Legacy::ContainerType mType;
+    ::std::string                        mDisplayName;
+    int                                  mSize;
+    int                                  mTraderTier;
+    ::ActorUniqueID                      mEntityUniqueID;
+    ::ActorUniqueID                      mLastTradingPlayer;
+    ::CompoundTag                        mData;
+    bool                                 mUseNewTradeScreen;
+    bool                                 mUsingEconomyTrade;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UpdateTradePacketPayload& operator=(UpdateTradePacketPayload const&);
-    UpdateTradePacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI UpdateTradePacketPayload(::UpdateTradePacketPayload const& other);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~UpdateTradePacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UpdateTradePacketPayload() = default;
+
+    UpdateTradePacketPayload(
+        ::ContainerID,
+        ::SharedTypes::Legacy::ContainerType,
+        int const,
+        ::std::string const&,
+        ::CompoundTag&&,
+        ::ActorUniqueID const&,
+        ::ActorUniqueID const&,
+        int,
+        bool,
+        bool
+    );
+
+    UpdateTradePacketPayload(::UpdateTradePacketPayload&&) = default;
+
+    ::UpdateTradePacketPayload& operator=(::UpdateTradePacketPayload const&) = default;
+
+    ::UpdateTradePacketPayload& operator=(::UpdateTradePacketPayload&&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UpdateTradePacketPayload const& other);
+    MCNAPI void* $constructor(::UpdateTradePacketPayload const& other);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

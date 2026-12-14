@@ -23,17 +23,13 @@ class ClientAutomationCommandOrigin : public ::CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mRequestId;
+    ::std::string mRequestId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ClientAutomationCommandOrigin();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ClientAutomationCommandOrigin() /*override*/ = default;
+    virtual ~ClientAutomationCommandOrigin() /*override*/;
 
     virtual ::std::string const& getRequestId() const /*override*/;
 
@@ -75,9 +71,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientAutomationCommandOrigin();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& requestId);
+    MCNAPI void* $constructor(::std::string const& requestId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -114,8 +122,6 @@ public:
     MCNAPI ::CompoundTag $serialize() const;
 
     MCNAPI bool $isValid() const;
-
-
     // NOLINTEND
 
 public:

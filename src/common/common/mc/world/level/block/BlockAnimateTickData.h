@@ -15,14 +15,17 @@ struct BlockAnimateTickData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos const> mPos;
-    ::ll::TypedStorage<8, 8, ::BlockSource&>    mRegion;
-    ::ll::TypedStorage<8, 8, ::Random&>         mRandom;
+    ::BlockPos const mPos;
+    ::BlockSource&   mRegion;
+    ::Random&        mRandom;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     BlockAnimateTickData& operator=(BlockAnimateTickData const&);
-    BlockAnimateTickData(BlockAnimateTickData const&);
     BlockAnimateTickData();
+#endif
+    // NOLINTEND
 };

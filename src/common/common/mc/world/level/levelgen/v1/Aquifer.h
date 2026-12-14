@@ -9,6 +9,7 @@
 // clang-format off
 class AquiferNoises;
 class Block;
+class ChunkPos;
 class SurfaceLevelCache;
 struct OverworldNoises3d;
 // clang-format on
@@ -22,21 +23,31 @@ public:
     // clang-format on
 
     // Aquifer inner types define
+    using AquifierGridPos = ::BlockPos;
+
     struct FluidSample {
     public:
         // FluidSample inner types define
         enum class FluidType : schar {
-            Water = 0,
-            Lava  = 1,
-            None  = 2,
+            WATER = 0,
+            LAVA  = 1,
+            NONE  = 2,
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::BlockPos>                       pos;
-        ::ll::TypedStorage<4, 4, int>                               blockLevel;
-        ::ll::TypedStorage<1, 1, ::Aquifer::FluidSample::FluidType> fluidType;
+        ::BlockPos                        pos;
+        int                               blockLevel;
+        ::Aquifer::FluidSample::FluidType fluidType;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        FluidSample() = default;
+
+        FluidSample(::BlockPos const, int, ::Aquifer::FluidSample::FluidType);
         // NOLINTEND
     };
 
@@ -44,41 +55,36 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Block const&> mWater;
-        ::ll::TypedStorage<8, 8, ::Block const&> mLava;
+        ::Block const& mWater;
+        ::Block const& mLava;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         LocalRegistry& operator=(LocalRegistry const&);
-        LocalRegistry(LocalRegistry const&);
         LocalRegistry();
+#endif
+        // NOLINTEND
     };
-
-    using AquifierGridPos = ::BlockPos;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::AquiferNoises const&>                 mAquiferNoises;
-    ::ll::TypedStorage<8, 8, ::OverworldNoises3d const&>             mTerrainNoises;
-    ::ll::TypedStorage<8, 8, ::SurfaceLevelCache const&>             mSurfaceLevelCache;
-    ::ll::TypedStorage<4, 4, int>                                    mSeaLevel;
-    ::ll::TypedStorage<4, 4, int>                                    mLastFluidLevel;
-    ::ll::TypedStorage<4, 4, float>                                  mLastBarrierDensity;
-    ::ll::TypedStorage<1, 1, ::Aquifer::FluidSample::FluidType>      mLastFluidType;
-    ::ll::TypedStorage<1, 1, bool>                                   mShouldScheduleFluidUpdate;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                            mMinGrid;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                            mGridSize;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Aquifer::FluidSample>> mFluidLevelCache;
-    ::ll::TypedStorage<8, 16, ::Aquifer::LocalRegistry>              mLocalRegistry;
+    ::AquiferNoises const&                mAquiferNoises;
+    ::OverworldNoises3d const&            mTerrainNoises;
+    ::SurfaceLevelCache const&            mSurfaceLevelCache;
+    int                                   mSeaLevel;
+    int                                   mLastFluidLevel;
+    float                                 mLastBarrierDensity;
+    ::Aquifer::FluidSample::FluidType     mLastFluidType;
+    bool                                  mShouldScheduleFluidUpdate;
+    ::BlockPos                            mMinGrid;
+    ::BlockPos                            mGridSize;
+    ::std::vector<::Aquifer::FluidSample> mFluidLevelCache;
+    ::Aquifer::LocalRegistry              mLocalRegistry;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Aquifer& operator=(Aquifer const&);
-    Aquifer(Aquifer const&);
-    Aquifer();
 
 public:
     // member functions
@@ -86,6 +92,37 @@ public:
     MCNAPI ::Aquifer::FluidSample _computeAquifer(::BlockPos const& cellCenter) const;
 
     MCNAPI void computeAt(::BlockPos const& worldPos);
+
+#if defined(LL_PLAT_A)
+    MCNAPI float getLastBarrier() const;
+
+    MCNAPI ::Block const* getLastFluidBlockType() const;
+
+    MCNAPI int getLastFluidLevel() const;
+
+    MCNAPI bool shouldScheduleFluidUpdate() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Aquifer(
+        ::ChunkPos const&,
+        ::AquiferNoises const&,
+        ::OverworldNoises3d const&,
+        ::SurfaceLevelCache const&,
+        int const,
+        int const,
+        int const
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Aquifer& operator=(Aquifer const&);
+    Aquifer();
     // NOLINTEND
 
 public:

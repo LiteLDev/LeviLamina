@@ -16,6 +16,9 @@ class LinkedAssetValidator;
 class MinEngineVersion;
 class ResourcePackManager;
 namespace Json { class Value; }
+#if defined(LL_PLAT_A)
+namespace brstd { template <typename T0, typename T1> class function_ref; }
+#endif
 // clang-format on
 
 class FeatureRegistry {
@@ -30,63 +33,84 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> featureName;
-        ::ll::TypedStorage<8, 32, ::std::string> binaryJsonOutput;
+        ::std::string featureName;
+        ::std::string binaryJsonOutput;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        FeatureBinaryJsonFormat& operator=(FeatureBinaryJsonFormat const&);
-        FeatureBinaryJsonFormat();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI FeatureBinaryJsonFormat(::FeatureRegistry::FeatureBinaryJsonFormat const&);
-
-        MCNAPI ::FeatureRegistry::FeatureBinaryJsonFormat& operator=(::FeatureRegistry::FeatureBinaryJsonFormat&&);
+#endif
 
         MCNAPI ~FeatureBinaryJsonFormat();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::FeatureRegistry::FeatureBinaryJsonFormat& operator=(::FeatureRegistry::FeatureBinaryJsonFormat&&);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::FeatureRegistry::FeatureBinaryJsonFormat const& rhs) const;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        FeatureBinaryJsonFormat& operator=(FeatureBinaryJsonFormat const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::FeatureRegistry::FeatureBinaryJsonFormat const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::FeatureRegistry::FeatureBinaryJsonFormat const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>>        mValidator;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::IFeature>>>              mFeatureRegistry;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OwnerPtr<::IFeature>>>                     mFeatureSlots;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, uint64>>              mFeatureLookupMap;
-    ::ll::TypedStorage<8, 24, ::std::vector<::FeatureRegistry::FeatureBinaryJsonFormat>> mFeatureSerializeData;
-    ::ll::TypedStorage<1, 1, bool>                                                       mClientInitialized;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                              mLargeFeaturePasses;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                              mSmallFeaturePasses;
+    ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>        mValidator;
+    ::std::vector<::std::unique_ptr<::IFeature>>              mFeatureRegistry;
+    ::std::vector<::OwnerPtr<::IFeature>>                     mFeatureSlots;
+    ::std::unordered_map<::HashedString, uint64>              mFeatureLookupMap;
+    ::std::vector<::FeatureRegistry::FeatureBinaryJsonFormat> mFeatureSerializeData;
+    bool                                                      mClientInitialized;
+    ::std::vector<::std::string>                              mLargeFeaturePasses;
+    ::std::vector<::std::string>                              mSmallFeaturePasses;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FeatureRegistry();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit FeatureRegistry(::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit FeatureRegistry(::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator);
 
-    MCAPI void _registerFeature(::std::string const& name, ::std::unique_ptr<::IFeature> featurePtr);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _registerFeature(::std::string const& name, ::std::unique_ptr<::IFeature> featurePtr);
 
-#ifdef LL_PLAT_C
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _setupFeature(
+        ::IWorldRegistriesProvider&  worldRegistries,
+        bool                         isBasePack,
+        ::ResourcePackManager const& rpm,
+        ::std::string const&         featureName,
+        ::Json::Value const&         jsonDefinition,
+        ::MinEngineVersion const&    minEngineVersion,
+        bool                         serializeFeatures
+    );
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool _setupFeature(
         ::IWorldRegistriesProvider&  worldRegistries,
         bool                         isBasePack,
@@ -98,25 +122,34 @@ public:
     );
 #endif
 
-    MCAPI bool _setupFeature(
-        ::IWorldRegistriesProvider&  worldRegistries,
-        bool                         isBasePack,
-        ::ResourcePackManager const& rpm,
-        ::std::string const&         featureName,
-        ::Json::Value const&         jsonDefinition,
-        ::MinEngineVersion const&    minEngineVersion,
-        bool                         serializeFeatures
-    );
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    forEachFeature(::brstd::function_ref<void(::HashedString const&, ::WeakRef<::IFeature>)> callback) const;
 
-    MCAPI bool isFeaturePassDefined(::std::string const& featurePass) const;
+    MCNAPI ::std::vector<::std::string> getLargeFeaturePasses() const;
 
+    MCNAPI ::std::vector<::std::string> getSmallFeaturePasses() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isFeaturePassDefined(::std::string const& featurePass) const;
+
+#if !defined(LL_PLAT_A)
     MCAPI void loadFromDefinitions(
         ::IWorldRegistriesProvider&  worldRegistries,
         ::ResourcePackManager const& rpm,
         bool                         clientSideGenEnabled
     );
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void loadFromDefinitions(
+        ::IWorldRegistriesProvider&  worldRegistries,
+        ::ResourcePackManager const& rpm,
+        bool const                   clientSideGenEnabled
+    );
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void loadFromJsonData(
         ::IWorldRegistriesProvider&                                      worldRegistries,
         ::ResourcePackManager const&                                     rpm,
@@ -124,20 +157,38 @@ public:
     );
 #endif
 
-    MCAPI ::WeakRef<::IFeature> lookupByName(::std::string const& name) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::WeakRef<::IFeature> lookupByName(::std::string const& name) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::WeakRef<::IFeature> lookupOrReserveFeature(::std::string const& featureName);
+#endif
 
     MCNAPI ::WeakRef<::IFeature> reserveFeature(::std::string const& name);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& reverseLookupString(::IFeature const& feature) const;
+#endif
 
     MCNAPI void setLargeFeaturePasses(::std::vector<::std::string> largeFeaturePasses);
 
     MCNAPI void setSmallFeaturePasses(::std::vector<::std::string> smallFeaturePasses);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~FeatureRegistry();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FeatureRegistry();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::std::string
-    _featureIdentifierFromInput(::std::string_view filePath, ::Json::Value const& jsonDefinition);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::string _featureIdentifierFromInput(::std::string_view filePath, ::Json::Value const& jsonDefinition);
     // NOLINTEND
 
 public:
@@ -145,7 +196,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::string const& AFTER_SKY_PASS();
 
-    MCAPI static ::std::string const& AFTER_SURFACE_PASS();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string const& AFTER_SURFACE_PASS();
 
     MCNAPI static ::std::string const& AFTER_UNDERGROUND_PASS();
 
@@ -171,6 +222,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -2,13 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/platform/brstd/function_ref.h"
-
 // auto generated forward declare list
 // clang-format off
 class InventoryItemRenderer;
 class PropertyBag;
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace GeometryAtlas {
@@ -25,9 +23,17 @@ public:
 
     virtual ::PropertyBag const& getBag() const = 0;
 
+#if defined(LL_PLAT_C)
     virtual void visitItem(
         ::brstd::function_ref<void(::InventoryItemRenderer&) const, void(::InventoryItemRenderer&)> visitor
     ) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void visitItem(
+        ::brstd::function_ref<void(::InventoryItemRenderer&) const, void(::InventoryItemRenderer&)>
+    ) const = 0;
+#endif
     // NOLINTEND
 };
 

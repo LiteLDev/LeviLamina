@@ -15,30 +15,39 @@ struct ConnectionAuthInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PrivateKeyManager const&> userSigner;
-    ::ll::TypedStorage<4, 4, ::PlayerAuthenticationType> authenticationType;
-    ::ll::TypedStorage<8, 32, ::RawGameServerToken>      gameServerToken;
+    ::PrivateKeyManager const& userSigner;
+    ::PlayerAuthenticationType authenticationType;
+    ::RawGameServerToken       gameServerToken;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ConnectionAuthInfo& operator=(ConnectionAuthInfo const&);
-    ConnectionAuthInfo(ConnectionAuthInfo const&);
-    ConnectionAuthInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ~ConnectionAuthInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    ConnectionAuthInfo& operator=(ConnectionAuthInfo const&);
+    ConnectionAuthInfo();
+#endif
+
+#if defined(LL_PLAT_C)
+    ConnectionAuthInfo& operator=(ConnectionAuthInfo const&);
+    ConnectionAuthInfo();
+    ConnectionAuthInfo(ConnectionAuthInfo const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

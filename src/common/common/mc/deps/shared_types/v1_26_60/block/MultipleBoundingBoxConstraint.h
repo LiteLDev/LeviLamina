@@ -19,14 +19,16 @@ class MultipleBoundingBoxConstraint
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mMinBounds;
-    ::ll::TypedStorage<4, 12, ::Vec3> mMaxBounds;
+    ::Vec3 mMinBounds;
+    ::Vec3 mMaxBounds;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::cereal::internal::ConstraintDescription doDescription(::cereal::ContextArea) const /*override*/;
+
+    virtual ~MultipleBoundingBoxConstraint() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -39,8 +41,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::cereal::internal::ConstraintDescription $doDescription(::cereal::ContextArea) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

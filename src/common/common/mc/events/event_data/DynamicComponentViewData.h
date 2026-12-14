@@ -8,15 +8,18 @@ struct DynamicComponentViewData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk66a84b;
-    ::ll::UntypedStorage<8, 8> mUnk1f705b;
+    ::ll::UntypedStorage<8, 8> mUnkdbc466;
+    ::ll::UntypedStorage<8, 8> mUnk2652ca;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     DynamicComponentViewData& operator=(DynamicComponentViewData const&);
-    DynamicComponentViewData(DynamicComponentViewData const&);
     DynamicComponentViewData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Social::Events

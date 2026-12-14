@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class CanJumpIntoNode : uchar {
-    Jumpable    = 1,
-    Nonjumpable = 0,
+enum class CanJumpIntoNode : bool {
+    JUMPABLE    = 1,
+    NONJUMPABLE = 0,
 };

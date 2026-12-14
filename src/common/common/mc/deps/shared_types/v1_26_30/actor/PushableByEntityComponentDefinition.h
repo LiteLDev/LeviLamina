@@ -17,7 +17,7 @@ struct PushableByEntityComponentDefinition : public ::SharedTypes::v1_26_20::Pus
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_30::PushableByEntityPreset>> mPresets;
+    ::std::vector<::SharedTypes::v1_26_30::PushableByEntityPreset> mPresets;
     // NOLINTEND
 
 public:
@@ -29,7 +29,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

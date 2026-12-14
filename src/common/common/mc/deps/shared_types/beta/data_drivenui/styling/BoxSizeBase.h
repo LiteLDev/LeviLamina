@@ -8,10 +8,16 @@ struct BoxSizeBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mTop;
-    ::ll::TypedStorage<4, 4, int> mRight;
-    ::ll::TypedStorage<4, 4, int> mBottom;
-    ::ll::TypedStorage<4, 4, int> mLeft;
+    int mTop;
+    int mRight;
+    int mBottom;
+    int mLeft;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BoxSizeBase() = default;
     // NOLINTEND
 };
 

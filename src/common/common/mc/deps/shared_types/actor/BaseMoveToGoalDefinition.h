@@ -16,9 +16,9 @@ struct BaseMoveToGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float> mCooldownTimeout;
-    ::ll::TypedStorage<4, 4, float> mGoalRadius;
+    float mSpeedMultiplier;
+    float mCooldownTimeout;
+    float mGoalRadius;
     // NOLINTEND
 
 public:
@@ -30,7 +30,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

@@ -4,8 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/shared_types/world/level/levelgen/structure/JigsawJointType.h"
+#endif
 #include "mc/platform/brstd/once_flag.h"
 #include "mc/util/Rotation.h"
+#include "mc/world/level/BlockPos.h"
+#include "mc/world/level/levelgen/structure/JigsawEditorData.h"
 #include "mc/world/level/levelgen/structure/PostProcessSettings.h"
 #include "mc/world/level/levelgen/structure/Projection.h"
 #include "mc/world/level/levelgen/structure/structurepools/JigsawBlockInfo.h"
@@ -17,7 +22,6 @@
 
 // auto generated forward declare list
 // clang-format off
-class BlockPos;
 class BlockSource;
 class BoundingBox;
 class IRandom;
@@ -30,10 +34,10 @@ class StructurePoolActorRule;
 class StructurePoolBlockRule;
 class StructurePoolBlockTagRule;
 class StructureTemplate;
-struct ActorDefinitionIdentifier;
-struct StructureTemplateRegistrationContext;
 namespace SharedTypes::v1_21_80 { struct JigsawStructureMetadata; }
 namespace br::worldgen { struct StructureProcessor; }
+struct ActorDefinitionIdentifier;
+struct StructureTemplateRegistrationContext;
 // clang-format on
 
 class StructurePoolElement {
@@ -45,6 +49,13 @@ public:
     // clang-format on
 
     // StructurePoolElement inner types define
+#if !defined(LL_PLAT_A)
+    using StructureProcessorList =
+        ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>>;
+
+    using StructureProcessorPtr = ::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>;
+#endif
+
     class ITemplate {
     public:
         // virtual functions
@@ -63,14 +74,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            16,
-            ::std::variant<
-                ::std::reference_wrapper<::StructureTemplate>,
-                ::std::reference_wrapper<::LegacyStructureTemplate>>>
-                                                                    mStructureVariant;
-        ::ll::TypedStorage<8, 24, ::std::vector<::JigsawBlockInfo>> mJigsawMarkers;
+        ::std::
+            variant<::std::reference_wrapper<::StructureTemplate>, ::std::reference_wrapper<::LegacyStructureTemplate>>
+                                         mStructureVariant;
+        ::std::vector<::JigsawBlockInfo> mJigsawMarkers;
         // NOLINTEND
 
     public:
@@ -81,6 +88,24 @@ public:
         virtual ::BlockPos getSize(::Rotation rotation) const /*override*/;
 
         virtual bool isLegacyStructure() const /*override*/;
+
+        virtual ~LazyTemplate() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        LazyTemplate(
+            ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager>,
+            ::std::string const&,
+            ::std::vector<::std::unique_ptr<::StructurePoolBlockTagRule>> const*
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        LazyTemplate();
         // NOLINTEND
 
     public:
@@ -93,6 +118,14 @@ public:
         // NOLINTEND
 
     public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI ::std::vector<::JigsawBlockInfo> const& $getJigsawMarkers() const;
@@ -100,8 +133,6 @@ public:
         MCNAPI ::BlockPos $getSize(::Rotation rotation) const;
 
         MCNAPI bool $isLegacyStructure() const;
-
-
         // NOLINTEND
 
     public:
@@ -111,35 +142,23 @@ public:
         // NOLINTEND
     };
 
-    using StructureProcessorList =
-        ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>>;
-
-    using StructureProcessorPtr = ::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>;
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SharedTypes::v1_21_80::JigsawStructureMetadata>> mMetadata;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                                        mMetadataMutex;
-    ::ll::TypedStorage<4, 4, ::brstd::once_flag>                                                   mTemplateOnceFlag;
-    ::ll::TypedStorage<8, 56, ::std::optional<::StructurePoolElement::LazyTemplate>>               mTemplate;
-    ::ll::TypedStorage<8, 8, uint64>                                                               mMetadataKey;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                       mLocation;
-    ::ll::TypedStorage<8, 32, ::JigsawStructureUtils::StructureElementId>                          mId;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager>>          mManager;
-    ::ll::TypedStorage<8, 32, ::StructurePoolElementSettings>                                      mSettings;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::gsl::not_null<::std::shared_ptr<
-            ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>> const>>>
-                                   mProcessors;
-    ::ll::TypedStorage<1, 1, bool> mValid;
+    ::std::shared_ptr<::SharedTypes::v1_21_80::JigsawStructureMetadata> mMetadata;
+    ::std::mutex                                                        mMetadataMutex;
+    ::brstd::once_flag                                                  mTemplateOnceFlag;
+    ::std::optional<::StructurePoolElement::LazyTemplate>               mTemplate;
+    uint64                                                              mMetadataKey;
+    ::std::string                                                       mLocation;
+    ::JigsawStructureUtils::StructureElementId                          mId;
+    ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager>          mManager;
+    ::StructurePoolElementSettings                                      mSettings;
+    ::gsl::not_null<::std::shared_ptr<
+        ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>> const>>
+         mProcessors;
+    bool mValid;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StructurePoolElement();
 
 public:
     // virtual functions
@@ -210,23 +229,10 @@ public:
     MCNAPI StructurePoolElement(
         ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager,
         ::std::string const&                                       location,
-        ::StructurePoolElementSettings                             settings
-    );
-
-    MCNAPI StructurePoolElement(
-        ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager,
-        ::std::string const&                                       location,
         ::gsl::not_null<::std::shared_ptr<
             ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>> const>>
                      processors,
         ::Projection projection
-    );
-
-    MCNAPI StructurePoolElement(
-        ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager,
-        ::std::string const&                                       location,
-        ::Projection                                               projection,
-        ::PostProcessSettings                                      postProcessSettings
     );
 
     MCNAPI StructurePoolElement(
@@ -239,20 +245,52 @@ public:
         ::PostProcessSettings                                                postProcessSettings
     );
 
+    MCNAPI StructurePoolElement(
+        ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager,
+        ::std::string const&                                       location,
+        ::Projection                                               projection,
+        ::PostProcessSettings                                      postProcessSettings
+    );
+
+    MCNAPI StructurePoolElement(
+        ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager,
+        ::std::string const&                                       location,
+        ::StructurePoolElementSettings                             settings
+    );
+
     MCNAPI ::SharedTypes::v1_21_80::JigsawStructureMetadata const& _getMetadata() const;
 
     MCNAPI uint64 _getMetadataKey() const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getId() const;
+
+    MCNAPI ::SharedTypes::v1_21_80::JigsawStructureMetadata const& getMetadata() const;
+
+    MCNAPI uint64 getMetadataKey() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void setId(::JigsawStructureUtils::StructureElementId id);
 #endif
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructurePoolElement();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI static ::std::function<::StructurePoolElement const&(::StructureTemplateRegistrationContext, ::Projection)>
-    single(::std::string_view location, ::std::string id);
+    empty();
+
+    MCNAPI static ::std::function<::StructurePoolElement const&(::StructureTemplateRegistrationContext, ::Projection)>
+    single(::std::string_view location);
+#endif
 
     MCNAPI static ::std::function<::StructurePoolElement const&(::StructureTemplateRegistrationContext, ::Projection)>
     single(
@@ -261,18 +299,15 @@ public:
             ::std::vector<::gsl::not_null<::std::shared_ptr<::br::worldgen::StructureProcessor const>>> const>>
             processors
     );
+
+    MCNAPI static ::std::function<::StructurePoolElement const&(::StructureTemplateRegistrationContext, ::Projection)>
+    single(::std::string_view location, ::std::string id);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager,
-        ::std::string const&                                       location,
-        ::StructurePoolElementSettings                             settings
-    );
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager,
         ::std::string const&                                       location,
         ::gsl::not_null<::std::shared_ptr<
@@ -281,14 +316,7 @@ public:
         ::Projection projection
     );
 
-    MCNAPI void* $ctor(
-        ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager,
-        ::std::string const&                                       location,
-        ::Projection                                               projection,
-        ::PostProcessSettings                                      postProcessSettings
-    );
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager>           manager,
         ::std::string const&                                                 location,
         ::std::vector<::std::unique_ptr<::StructurePoolBlockRule>> const*    blockRules,
@@ -297,12 +325,25 @@ public:
         ::Projection                                                         projection,
         ::PostProcessSettings                                                postProcessSettings
     );
+
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager,
+        ::std::string const&                                       location,
+        ::Projection                                               projection,
+        ::PostProcessSettings                                      postProcessSettings
+    );
+
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager,
+        ::std::string const&                                       location,
+        ::StructurePoolElementSettings                             settings
+    );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -367,8 +408,6 @@ public:
     MCNAPI ::StructurePoolElementType $type() const;
 
     MCNAPI ::std::shared_ptr<::SharedTypes::v1_21_80::JigsawStructureMetadata> $createMetadata() const;
-
-
     // NOLINTEND
 
 public:

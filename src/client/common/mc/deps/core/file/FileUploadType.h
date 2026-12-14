@@ -4,6 +4,10 @@
 
 namespace Core {
 
-enum class FileUploadType : int {};
+enum class FileUploadType : int {
+    UnknownFile = 0,
+    WorldFile   = 1,
+    PackFile    = 2,
+};
 
 }

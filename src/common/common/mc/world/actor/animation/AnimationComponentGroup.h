@@ -9,7 +9,9 @@
 // clang-format off
 class AnimationComponent;
 class AnimationComponentID;
+#if !defined(LL_PLAT_S)
 struct AnimationComponentArguments;
+#endif
 // clang-format on
 
 class AnimationComponentGroup {
@@ -22,7 +24,7 @@ public:
     MCNAPI static ::std::shared_ptr<::AnimationComponent>
     getAnimationComponent(::AnimationComponentGroupType groupType, ::AnimationComponentID ownerUUID);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void onFrameRendered();
 
     MCNAPI static void

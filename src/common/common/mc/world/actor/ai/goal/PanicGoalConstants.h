@@ -6,6 +6,7 @@
 #include "mc/deps/shared_types/legacy/actor/ActorDamageCause.h"
 
 namespace PanicGoalConstants {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::array<::SharedTypes::Legacy::ActorDamageCause, 18> const&

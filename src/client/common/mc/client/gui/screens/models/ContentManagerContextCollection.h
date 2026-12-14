@@ -11,6 +11,6 @@ class ContentManagerContextCollection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::IContentManagerContext*>> mContexts;
+    ::std::vector<::IContentManagerContext*> mContexts;
     // NOLINTEND
 };

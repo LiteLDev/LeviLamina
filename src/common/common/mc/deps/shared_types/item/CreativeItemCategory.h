@@ -12,7 +12,7 @@ enum class CreativeItemCategory : uchar {
     Items           = 4,
     ItemCommandOnly = 5,
     Undefined       = 6,
-    NumCategories   = 7,
+    NUM_CATEGORIES  = 7,
 };
 
 }

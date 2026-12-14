@@ -15,10 +15,10 @@ struct ResolvedDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                        identifier;
-    ::ll::TypedStorage<8, 24, ::std::vector<::UI::Resources::ResolvedControlData>>  controlData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::UI::Resources::ResolvedTextureData>>  textureData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::UI::Resources::ResolvedPropertyData>> propertyData;
+    ::std::string                                        identifier;
+    ::std::vector<::UI::Resources::ResolvedControlData>  controlData;
+    ::std::vector<::UI::Resources::ResolvedTextureData>  textureData;
+    ::std::vector<::UI::Resources::ResolvedPropertyData> propertyData;
     // NOLINTEND
 
 public:
@@ -30,7 +30,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

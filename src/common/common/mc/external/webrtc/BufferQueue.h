@@ -8,23 +8,29 @@ class BufferQueue {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnkde6b74;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1>  mUnk314e7d;
     ::ll::UntypedStorage<8, 8>  mUnk640b01;
     ::ll::UntypedStorage<8, 8>  mUnk3aa751;
-    ::ll::UntypedStorage<8, 40> mUnkd64d1a;
-    ::ll::UntypedStorage<8, 24> mUnka5a835;
+    ::ll::UntypedStorage<8, 40> mUnk9b4032;
+    ::ll::UntypedStorage<8, 24> mUnkd54fdf;
+#else
+    union {
+        ::ll::UntypedStorage<1, 1> mUnk314e7d;
+        ::ll::UntypedStorage<8, 8> mUnk640b01;
+    };
+    ::ll::UntypedStorage<8, 8>  mUnk3aa751;
+    ::ll::UntypedStorage<8, 48> mUnk9b4032;
+    ::ll::UntypedStorage<8, 24> mUnkd54fdf;
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BufferQueue& operator=(BufferQueue const&);
-    BufferQueue(BufferQueue const&);
-    BufferQueue();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI BufferQueue(uint64 capacity, uint64 default_size);
+
+    MCNAPI ~BufferQueue();
 
     MCNAPI void Clear();
 
@@ -33,20 +39,32 @@ public:
     MCNAPI bool WriteBack(void const* buffer, uint64 bytes, uint64* bytes_written);
 
     MCNAPI uint64 size() const;
+    // NOLINTEND
 
-    MCNAPI ~BufferQueue();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BufferQueue(::webrtc::BufferQueue const&) = default;
+
+    ::webrtc::BufferQueue& operator=(::webrtc::BufferQueue const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BufferQueue();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(uint64 capacity, uint64 default_size);
+    MCNAPI void* $constructor(uint64 capacity, uint64 default_size);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

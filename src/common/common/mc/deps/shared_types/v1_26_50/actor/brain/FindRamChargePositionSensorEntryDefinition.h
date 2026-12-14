@@ -3,13 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/ResultSensorEntryDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
-struct WorldBlockPosition;
-namespace SharedTypes::Brain { struct EntityRef; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -21,25 +18,13 @@ struct FindRamChargePositionSensorEntryDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
-        mTargetEntityMemory;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>
-        mChargePositionMemory;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>
-        mTargetPositionMemory;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>
-                                  mRamPositionMemory;
-    ::ll::TypedStorage<4, 4, int> mMinRamDistance;
-    ::ll::TypedStorage<4, 4, int> mMaxRamDistance;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mTargetEntityMemory;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mChargePositionMemory;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mTargetPositionMemory;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mRamPositionMemory;
+    int                                            mMinRamDistance;
+    int                                            mMaxRamDistance;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FindRamChargePositionSensorEntryDefinition& operator=(FindRamChargePositionSensorEntryDefinition const&);
-    FindRamChargePositionSensorEntryDefinition();
 
 public:
     // member functions
@@ -49,6 +34,24 @@ public:
     );
 
     MCNAPI ~FindRamChargePositionSensorEntryDefinition();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    operator==(::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition const&) const;
+
+    MCNAPI FindRamChargePositionSensorEntryDefinition(
+        ::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition&&
+    );
+
+    MCNAPI ::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition&
+    operator=(::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FindRamChargePositionSensorEntryDefinition& operator=(FindRamChargePositionSensorEntryDefinition const&);
     // NOLINTEND
 
 public:
@@ -60,20 +63,27 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& TYPE_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition const&);
+    $constructor(::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

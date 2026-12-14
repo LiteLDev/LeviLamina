@@ -2,4 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct ClientboundDataDrivenUIReloadPacketPayload {};
+struct ClientboundDataDrivenUIReloadPacketPayload {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientboundDataDrivenUIReloadPacketPayload() = default;
+    // NOLINTEND
+};

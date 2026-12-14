@@ -16,11 +16,11 @@ class StructureStart {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::BoundingBox>                                      boundingBox;
-    ::ll::TypedStorage<4, 4, int>                                                 chunkX;
-    ::ll::TypedStorage<4, 4, int>                                                 chunkZ;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::StructurePiece>>> pieces;
-    ::ll::TypedStorage<4, 4, int>                                                 maxYSpawnOffset;
+    ::BoundingBox                                      boundingBox;
+    int                                                chunkX;
+    int                                                chunkZ;
+    ::std::vector<::std::unique_ptr<::StructurePiece>> pieces;
+    int                                                maxYSpawnOffset;
     // NOLINTEND
 
 public:
@@ -40,23 +40,48 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void calculateBoundingBox();
+
+    MCNAPI void moveBoundingBoxes(int yOffset);
+
+    MCNAPI void moveInsideHeights(::Random& random, short lowestAllowed, short highestAllowed);
+
+    MCNAPI void moveToBelowSeaLevel(short seaLevel, short minYPos, ::Random& random, int offset);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StructureStart(int, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructureStart();
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
 
-    MCFOLD bool $isValid() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isValid() const;
 
-    MCFOLD int $getMaxYSpawnOffset() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getMaxYSpawnOffset() const;
 
-    MCFOLD bool $requiresNeighborAwareBlockUpgrade() const;
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $requiresNeighborAwareBlockUpgrade() const;
     // NOLINTEND
 
 public:

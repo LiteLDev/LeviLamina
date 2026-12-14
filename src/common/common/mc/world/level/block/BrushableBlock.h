@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FallingBlock.h"
 
 // auto generated forward declare list
@@ -30,12 +31,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::BrushableBlock::Type> mType;
+    ::BrushableBlock::Type mType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BrushableBlock();
 
 public:
     // virtual functions
@@ -60,6 +57,8 @@ public:
         /*override*/;
 
     virtual ::Block const& getInitialDefaultState() /*override*/;
+
+    virtual ~BrushableBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -71,6 +70,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BrushableBlock();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::HashedString const& EmptyBrushedBlock();
@@ -79,7 +84,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameID, int id);
+    MCNAPI void* $constructor(::std::string const& nameID, int id);
     // NOLINTEND
 
 public:
@@ -103,8 +108,6 @@ public:
     MCNAPI bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
 
     MCNAPI ::Block const& $getInitialDefaultState();
-
-
     // NOLINTEND
 
 public:

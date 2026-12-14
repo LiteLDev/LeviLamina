@@ -13,16 +13,19 @@ struct ScriptCustomFormButtonData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 216> mUnka629be;
-    ::ll::UntypedStorage<8, 112> mUnk6ad934;
-    ::ll::UntypedStorage<8, 464> mUnkfdafcc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(216, 192)> mUnk1ea02e;
+    ::ll::UntypedStorage<8, 112>                     mUnk4ea295;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(464, 440)> mUnk8c8e30;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptCustomFormButtonData& operator=(ScriptCustomFormButtonData const&);
-    ScriptCustomFormButtonData(ScriptCustomFormButtonData const&);
     ScriptCustomFormButtonData();
+#endif
+    // NOLINTEND
 
 public:
     // static functions

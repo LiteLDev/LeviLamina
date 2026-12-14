@@ -4,10 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/OptionProperty.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
-#include "mc/client/gui/oreui/input/InputMethod.h"
-#include "mc/client/input/KeyboardType.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -22,25 +18,23 @@ class InputQuery : public ::OreUI::QueryBase<::OreUI::InputQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::IClientInstance>> mClientInstance;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mEnableTooltipsOptionSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mKeyboardTypeOptionSubscription;
-    ::ll::TypedStorage<8, 120, ::OreUI::OptionProperty<bool>>             mSwapABButtons;
-    ::ll::TypedStorage<8, 120, ::OreUI::OptionProperty<bool>>             mSwapXYButtons;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::InputMethod, ::OreUI::InputMethod>> mCurrentInputType;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mEnableControllerHints;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::KeyboardType, ::KeyboardType>>             mKeyboardType;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mInteractionModelLocked;
+    ::std::reference_wrapper<::IClientInstance>      mClientInstance;
+    ::Bedrock::PubSub::Subscription                  mEnableTooltipsOptionSubscription;
+    ::Bedrock::PubSub::Subscription                  mKeyboardTypeOptionSubscription;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mSwapABButtons;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mSwapXYButtons;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mCurrentInputType;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mEnableControllerHints;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mKeyboardType;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mInteractionModelLocked;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InputQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double const time) /*override*/;
+
+    virtual ~InputQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -50,15 +44,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InputQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update(double const time);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

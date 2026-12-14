@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
-#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
@@ -18,26 +17,20 @@ class PetSleepWithOwnerGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                       mSpeedModifier;
-    ::ll::TypedStorage<4, 4, int>                                         mSearchRange;
-    ::ll::TypedStorage<4, 4, int>                                         mSearchHeight;
-    ::ll::TypedStorage<4, 4, float>                                       mGoalRadius;
-    ::ll::TypedStorage<8, 8, ::Mob&>                                      mMob;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PetSleepWithOwnerState>> mState;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                     mBedTargetPos;
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Mob>>                          mOwner;
+    float                                       mSpeedModifier;
+    int                                         mSearchRange;
+    int                                         mSearchHeight;
+    float                                       mGoalRadius;
+    ::Mob&                                      mMob;
+    ::std::unique_ptr<::PetSleepWithOwnerState> mState;
+    ::Vec3                                      mBedTargetPos;
+    ::ll::UntypedStorage<8, 40>                 mOwner;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PetSleepWithOwnerGoal& operator=(PetSleepWithOwnerGoal const&);
-    PetSleepWithOwnerGoal(PetSleepWithOwnerGoal const&);
-    PetSleepWithOwnerGoal();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PetSleepWithOwnerGoal() /*override*/ = default;
+    virtual ~PetSleepWithOwnerGoal() /*override*/;
 
     virtual bool canUse() /*override*/;
 
@@ -59,9 +52,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PetSleepWithOwnerGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PetSleepWithOwnerGoal& operator=(PetSleepWithOwnerGoal const&);
+    PetSleepWithOwnerGoal();
+    PetSleepWithOwnerGoal(PetSleepWithOwnerGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -78,8 +91,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

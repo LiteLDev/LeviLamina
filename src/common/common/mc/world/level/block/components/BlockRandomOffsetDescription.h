@@ -24,29 +24,45 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mRange;
-        ::ll::TypedStorage<4, 4, uint>                      mSteps;
+        ::SharedTypes::FloatRange mRange;
+        uint                      mSteps;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockRandomOffsetDescription::RangeAndSteps> mRangeX;
-    ::ll::TypedStorage<4, 12, ::BlockRandomOffsetDescription::RangeAndSteps> mRangeY;
-    ::ll::TypedStorage<4, 12, ::BlockRandomOffsetDescription::RangeAndSteps> mRangeZ;
+    ::BlockRandomOffsetDescription::RangeAndSteps mRangeX;
+    ::BlockRandomOffsetDescription::RangeAndSteps mRangeY;
+    ::BlockRandomOffsetDescription::RangeAndSteps mRangeZ;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BlockRandomOffsetDescription() /*override*/ = default;
+    virtual ~BlockRandomOffsetDescription() /*override*/;
 
     virtual ::std::string const& getName() const /*override*/;
 
     virtual void initializeComponent(::BlockComponentStorage& blockComponentStorage) const /*override*/;
 
     virtual void initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockRandomOffsetDescription();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockRandomOffsetDescription() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -62,6 +78,20 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string const& $getName() const;
@@ -69,8 +99,6 @@ public:
     MCNAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
 
     MCNAPI void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
-
-
     // NOLINTEND
 
 public:

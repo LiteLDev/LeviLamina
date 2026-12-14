@@ -4,7 +4,7 @@
 
 namespace ranges {
 
-template <typename T0, int T1>
+template <typename T0, auto T1>
 struct view_interface {};
 
 } // namespace ranges

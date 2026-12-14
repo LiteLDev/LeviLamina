@@ -11,9 +11,9 @@
 class ISceneStack;
 class LocalPlayer;
 class SceneFactory;
-struct ActorUniqueID;
 namespace OreUI { class RouteMatcher; }
 namespace ui { class ScreenTechStackSelector; }
+struct ActorUniqueID;
 // clang-format on
 
 namespace OreUI::EntryPoints {
@@ -22,15 +22,9 @@ class PlayerPermissions : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ui::ScreenTechStackSelector const&> mScreenTechStackSelector;
-    ::ll::TypedStorage<8, 64, ::std::function<::LocalPlayer*()>>   mGetPrimaryLocalPlayer;
+    ::ui::ScreenTechStackSelector const& mScreenTechStackSelector;
+    ::std::function<::LocalPlayer*()>    mGetPrimaryLocalPlayer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerPermissions& operator=(PlayerPermissions const&);
-    PlayerPermissions(PlayerPermissions const&);
-    PlayerPermissions();
 
 public:
     // virtual functions
@@ -42,6 +36,38 @@ public:
     ) const /*override*/;
 
     virtual bool shouldAddToConfiguration() const /*override*/;
+
+    virtual ~PlayerPermissions() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PlayerPermissions(
+        ::ui::ScreenTechStackSelector const& screenTechStackSelector,
+        ::std::function<::LocalPlayer*()>    getPrimaryLocalPlayer
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PlayerPermissions(
+        ::ui::ScreenTechStackSelector const& screenTechStackSelector,
+        ::std::function<::LocalPlayer*()>    getPrimaryLocalPlayer
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerPermissions& operator=(PlayerPermissions const&);
+    PlayerPermissions();
+    PlayerPermissions(PlayerPermissions const&);
     // NOLINTEND
 
 public:
@@ -57,7 +83,32 @@ public:
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[27]> LEGACY_ROUTE();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[20]> ROUTE();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ui::ScreenTechStackSelector const& screenTechStackSelector,
+        ::std::function<::LocalPlayer*()>    getPrimaryLocalPlayer
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

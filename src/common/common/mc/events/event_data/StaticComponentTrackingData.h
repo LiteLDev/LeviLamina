@@ -8,15 +8,18 @@ struct StaticComponentTrackingData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk9f5bc9;
-    ::ll::UntypedStorage<8, 24> mUnk2d5c55;
+    ::ll::UntypedStorage<8, 24> mUnk3cc03d;
+    ::ll::UntypedStorage<8, 24> mUnkaec3f9;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     StaticComponentTrackingData& operator=(StaticComponentTrackingData const&);
-    StaticComponentTrackingData(StaticComponentTrackingData const&);
     StaticComponentTrackingData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Social::Events

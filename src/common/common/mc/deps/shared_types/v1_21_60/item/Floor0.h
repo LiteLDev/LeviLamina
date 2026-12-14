@@ -6,12 +6,12 @@ struct Floor0 {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar>      order;
-    ::ll::TypedStorage<2, 2, ushort>     rate;
-    ::ll::TypedStorage<2, 2, ushort>     bark_map_size;
-    ::ll::TypedStorage<1, 1, uchar>      amplitude_bits;
-    ::ll::TypedStorage<1, 1, uchar>      amplitude_offset;
-    ::ll::TypedStorage<1, 1, uchar>      number_of_books;
-    ::ll::TypedStorage<1, 16, uchar[16]> book_list;
+    uchar  order;
+    ushort rate;
+    ushort bark_map_size;
+    uchar  amplitude_bits;
+    uchar  amplitude_offset;
+    uchar  number_of_books;
+    uchar  book_list[16];
     // NOLINTEND
 };

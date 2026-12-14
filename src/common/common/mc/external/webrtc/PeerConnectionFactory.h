@@ -6,8 +6,6 @@
 #include "mc/external/webrtc/MediaType.h"
 #include "mc/external/webrtc/PeerConnectionFactoryInterface.h"
 #include "mc/external/webrtc/PeerConnectionInterface.h"
-#include "mc/external/webrtc/RTCErrorOr.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,15 +14,25 @@ namespace webrtc { class AudioTrackInterface; }
 namespace webrtc { class Call; }
 namespace webrtc { class ConnectionContext; }
 namespace webrtc { class Environment; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class MediaEngineInterface; }
+#endif
 namespace webrtc { class MediaStreamInterface; }
 namespace webrtc { class NetworkControllerFactoryInterface; }
-namespace webrtc { class PeerConnectionInterface; }
 namespace webrtc { class VideoTrackInterface; }
 namespace webrtc { class VideoTrackSourceInterface; }
 namespace webrtc { struct AudioOptions; }
 namespace webrtc { struct PeerConnectionDependencies; }
 namespace webrtc { struct PeerConnectionFactoryDependencies; }
 namespace webrtc { struct RtpCapabilities; }
+namespace webrtc { template <typename T0> class RTCErrorOr; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
+#if defined(LL_PLAT_A)
+struct __sFILE;
+#endif
+#if !defined(LL_PLAT_A)
+struct _iobuf;
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -33,24 +41,18 @@ class PeerConnectionFactory : public ::webrtc::PeerConnectionFactoryInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk9585ba;
-    ::ll::UntypedStorage<4, 12> mUnkf54a1e;
-    ::ll::UntypedStorage<8, 96> mUnk5e1d4f;
-    ::ll::UntypedStorage<8, 8>  mUnk7b661a;
-    ::ll::UntypedStorage<8, 8>  mUnk2383ee;
-    ::ll::UntypedStorage<8, 8>  mUnkb3b8c7;
-    ::ll::UntypedStorage<8, 8>  mUnkef1122;
-    ::ll::UntypedStorage<8, 8>  mUnk54b71d;
-    ::ll::UntypedStorage<8, 8>  mUnk24d11d;
-    ::ll::UntypedStorage<8, 8>  mUnka749b1;
-    ::ll::UntypedStorage<8, 8>  mUnk5c809d;
+    ::ll::UntypedStorage<8, 8>  mUnkda0895;
+    ::ll::UntypedStorage<4, 12> mUnk9bc3f9;
+    ::ll::UntypedStorage<8, 96> mUnkfc542d;
+    ::ll::UntypedStorage<8, 8>  mUnke834d7;
+    ::ll::UntypedStorage<8, 8>  mUnk87e37f;
+    ::ll::UntypedStorage<8, 8>  mUnk7c5cd1;
+    ::ll::UntypedStorage<8, 8>  mUnk48ebca;
+    ::ll::UntypedStorage<8, 8>  mUnkc41941;
+    ::ll::UntypedStorage<8, 8>  mUnk5805e8;
+    ::ll::UntypedStorage<8, 8>  mUnkbbbea1;
+    ::ll::UntypedStorage<8, 8>  mUnk51f718;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PeerConnectionFactory& operator=(PeerConnectionFactory const&);
-    PeerConnectionFactory(PeerConnectionFactory const&);
-    PeerConnectionFactory();
 
 public:
     // virtual functions
@@ -81,7 +83,13 @@ public:
     virtual ::webrtc::scoped_refptr<::webrtc::AudioTrackInterface>
     CreateAudioTrack(::std::string const& id, ::webrtc::AudioSourceInterface* source) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual bool StartAecDump(::_iobuf* file, int64 max_size_bytes) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool StartAecDump(::__sFILE* file, int64 max_size_bytes) /*override*/;
+#endif
 
     virtual void StopAecDump() /*override*/;
 
@@ -91,35 +99,56 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI PeerConnectionFactory(
+        ::webrtc::scoped_refptr<::webrtc::ConnectionContext> context,
+        ::webrtc::PeerConnectionFactoryDependencies*         dependencies
+    );
+
+    MCNAPI explicit PeerConnectionFactory(::webrtc::PeerConnectionFactoryDependencies dependencies);
+
     MCNAPI ::std::unique_ptr<::webrtc::Call> CreateCall_w(
         ::webrtc::Environment const&                                   env,
         ::webrtc::PeerConnectionInterface::RTCConfiguration const&     configuration,
         ::std::unique_ptr<::webrtc::NetworkControllerFactoryInterface> per_call_network_controller_factory
     );
 
-    MCNAPI explicit PeerConnectionFactory(::webrtc::PeerConnectionFactoryDependencies dependencies);
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::MediaEngineInterface* media_engine() const;
+#endif
+    // NOLINTEND
 
-    MCNAPI PeerConnectionFactory(
-        ::webrtc::scoped_refptr<::webrtc::ConnectionContext> context,
-        ::webrtc::PeerConnectionFactoryDependencies*         dependencies
-    );
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PeerConnectionFactory& operator=(PeerConnectionFactory const&);
+    PeerConnectionFactory();
+    PeerConnectionFactory(PeerConnectionFactory const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::webrtc::scoped_refptr<::webrtc::PeerConnectionFactory>
+    Create(::webrtc::PeerConnectionFactoryDependencies dependencies);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::PeerConnectionFactoryDependencies dependencies);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::scoped_refptr<::webrtc::ConnectionContext> context,
         ::webrtc::PeerConnectionFactoryDependencies*         dependencies
     );
+
+    MCNAPI void* $constructor(::webrtc::PeerConnectionFactoryDependencies dependencies);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -149,11 +178,15 @@ public:
     MCNAPI ::webrtc::scoped_refptr<::webrtc::AudioTrackInterface>
     $CreateAudioTrack(::std::string const& id, ::webrtc::AudioSourceInterface* source);
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool $StartAecDump(::_iobuf* file, int64 max_size_bytes);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $StartAecDump(::__sFILE* file, int64 max_size_bytes);
+#endif
 
     MCNAPI void $StopAecDump();
-
-
     // NOLINTEND
 
 public:

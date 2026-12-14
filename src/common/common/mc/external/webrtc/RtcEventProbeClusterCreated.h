@@ -11,22 +11,16 @@ class RtcEventProbeClusterCreated : public ::webrtc::RtcEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk6c10ff;
-    ::ll::UntypedStorage<4, 4> mUnkd1befc;
-    ::ll::UntypedStorage<4, 4> mUnkcf8f00;
-    ::ll::UntypedStorage<4, 4> mUnka6a08d;
+    ::ll::UntypedStorage<4, 4> mUnkfdf000;
+    ::ll::UntypedStorage<4, 4> mUnk9809da;
+    ::ll::UntypedStorage<4, 4> mUnk1eed50;
+    ::ll::UntypedStorage<4, 4> mUnk1f6011;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtcEventProbeClusterCreated& operator=(RtcEventProbeClusterCreated const&);
-    RtcEventProbeClusterCreated(RtcEventProbeClusterCreated const&);
-    RtcEventProbeClusterCreated();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RtcEventProbeClusterCreated() /*override*/ = default;
+    virtual ~RtcEventProbeClusterCreated() /*override*/;
 
     virtual ::webrtc::RtcEvent::Type GetType() const /*override*/;
 
@@ -37,12 +31,29 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RtcEventProbeClusterCreated(int id, int bitrate_bps, uint min_probes, uint min_bytes);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::webrtc::RtcEventProbeClusterCreated> Copy() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtcEventProbeClusterCreated(::webrtc::RtcEventProbeClusterCreated const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtcEventProbeClusterCreated& operator=(RtcEventProbeClusterCreated const&);
+    RtcEventProbeClusterCreated();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(int id, int bitrate_bps, uint min_probes, uint min_bytes);
+    MCNAPI void* $constructor(int id, int bitrate_bps, uint min_probes, uint min_bytes);
     // NOLINTEND
 
 public:
@@ -51,8 +62,6 @@ public:
     MCNAPI ::webrtc::RtcEvent::Type $GetType() const;
 
     MCNAPI bool $IsConfigEvent() const;
-
-
     // NOLINTEND
 
 public:

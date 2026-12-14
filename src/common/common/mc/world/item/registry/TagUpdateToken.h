@@ -6,18 +6,36 @@ class TagUpdateToken {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::std::atomic<int>>> mTokenCount;
+    ::std::weak_ptr<::std::atomic<int>> mTokenCount;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~TagUpdateToken();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~TagUpdateToken();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TagUpdateToken(::TagUpdateToken&&) = default;
+
+    explicit TagUpdateToken(::std::weak_ptr<::std::atomic<int>>);
+
+    ::TagUpdateToken& operator=(::TagUpdateToken&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TagUpdateToken& operator=(TagUpdateToken const&);
+    TagUpdateToken();
+    TagUpdateToken(TagUpdateToken const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

@@ -2,10 +2,16 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class StringHash {
+class StringHash : public ::ll::IndirectReturn<StringHash> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> m_hash;
+    uint m_hash;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StringHash();
     // NOLINTEND
 };

@@ -8,7 +8,7 @@ struct DeletePage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mPageIndex;
+    int mPageIndex;
     // NOLINTEND
 };
 

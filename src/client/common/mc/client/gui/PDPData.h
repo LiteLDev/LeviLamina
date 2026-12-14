@@ -15,13 +15,16 @@ struct PDPData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::StoreCatalogItem&>                                            item;
-    ::ll::TypedStorage<8, 16, ::std::map<::PDPSectionType, ::std::unique_ptr<::PDPSection>>> sections;
+    ::StoreCatalogItem&                                           item;
+    ::std::map<::PDPSectionType, ::std::unique_ptr<::PDPSection>> sections;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     PDPData& operator=(PDPData const&);
-    PDPData(PDPData const&);
     PDPData();
+#endif
+    // NOLINTEND
 };

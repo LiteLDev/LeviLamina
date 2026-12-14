@@ -17,7 +17,7 @@ class ActorDimensionTransferProxy : public ::IActorDimensionTransferProxy {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ActorDimensionTransferProxy() /*override*/ = default;
+    virtual ~ActorDimensionTransferProxy() /*override*/;
 
     virtual void transferTickingArea(::Actor& actor, ::Dimension& dimension) const /*override*/;
 
@@ -29,6 +29,36 @@ public:
         ::Vec3 const&                    targetPosition,
         ::std::unique_ptr<::CompoundTag> saveTag
     ) const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ActorDimensionTransferProxy();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActorDimensionTransferProxy() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -44,8 +74,6 @@ public:
         ::Vec3 const&                    targetPosition,
         ::std::unique_ptr<::CompoundTag> saveTag
     ) const;
-
-
     // NOLINTEND
 
 public:

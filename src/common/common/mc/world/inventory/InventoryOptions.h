@@ -11,10 +11,18 @@ struct InventoryOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::InventoryLeftTabIndex>  mLeftInventoryTab;
-    ::ll::TypedStorage<4, 4, ::InventoryRightTabIndex> mRightInventoryTab;
-    ::ll::TypedStorage<1, 1, bool>                     mFiltering;
-    ::ll::TypedStorage<4, 4, ::InventoryLayout>        mLayoutInv;
-    ::ll::TypedStorage<4, 4, ::InventoryLayout>        mLayoutCraft;
+    ::InventoryLeftTabIndex  mLeftInventoryTab;
+    ::InventoryRightTabIndex mRightInventoryTab;
+    bool                     mFiltering;
+    ::InventoryLayout        mLayoutInv;
+    ::InventoryLayout        mLayoutCraft;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InventoryOptions() = default;
+
+    InventoryOptions(::InventoryLeftTabIndex, ::InventoryRightTabIndex, bool, ::InventoryLayout, ::InventoryLayout);
     // NOLINTEND
 };

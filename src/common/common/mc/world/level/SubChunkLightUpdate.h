@@ -10,11 +10,19 @@ struct SubChunkLightUpdate {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SubChunkBlockPos> mPos;
-    ::ll::TypedStorage<1, 1, ::Brightness>       mOldBrightness;
-    ::ll::TypedStorage<1, 1, ::Brightness>       mNewBrightness;
-    ::ll::TypedStorage<1, 1, ::Brightness>       mOldAbsorption;
-    ::ll::TypedStorage<1, 1, ::Brightness>       mNewAbsorption;
-    ::ll::TypedStorage<1, 1, bool>               mIsSkyLight;
+    ::SubChunkBlockPos mPos;
+    ::Brightness       mOldBrightness;
+    ::Brightness       mNewBrightness;
+    ::Brightness       mOldAbsorption;
+    ::Brightness       mNewAbsorption;
+    bool               mIsSkyLight;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SubChunkLightUpdate() = default;
+
+    SubChunkLightUpdate(::SubChunkBlockPos const&, ::Brightness, ::Brightness, ::Brightness, ::Brightness, bool);
     // NOLINTEND
 };

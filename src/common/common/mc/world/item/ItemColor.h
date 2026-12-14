@@ -19,5 +19,5 @@ enum class ItemColor : uchar {
     Magenta   = 13,
     Orange    = 14,
     White     = 15,
-    Count     = 16,
+    _count    = 16,
 };

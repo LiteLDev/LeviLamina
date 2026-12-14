@@ -5,16 +5,20 @@
 // auto generated inclusion list
 #include "mc/client/gui/screens/models/OfferCatalogModelBase.h"
 #include "mc/client/gui/screens/models/OfferCatalogStatus.h"
-#include "mc/client/services/catalog/CommonImage.h"
-#include "mc/client/services/catalog/ImageMetaListDocument.h"
-#include "mc/util/RetryDelay.h"
+#include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
 // clang-format off
 class ContentCatalogService;
-struct MinecoinSearchResults;
+class DateManager;
+class FlightingService;
+class IOfferRepository;
+class ImageMetaListDocument;
 namespace Bedrock::Http { class Status; }
 namespace Core { class Path; }
+namespace Social { class IUserManager; }
+struct CommonImage;
+struct MinecoinSearchResults;
 // clang-format on
 
 class MinecoinCatalogModel : public ::OfferCatalogModelBase {
@@ -38,28 +42,55 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 20, ::RetryDelay>                                               mRetryDelay;
-        ::ll::TypedStorage<8, 32, ::std::string>                                              mActiveModelProductId;
-        ::ll::TypedStorage<8, 192, ::CommonImage>                                             mImage;
-        ::ll::TypedStorage<8, 24, ::ImageMetaListDocument>                                    mImageListDoc;
-        ::ll::TypedStorage<1, 1, ::MinecoinCatalogModel::ActiveModelImageTracker::FetchState> mFetchState;
-        ::ll::TypedStorage<4, 4, uint>                                                        mRefetchCount;
+        ::ll::UntypedStorage<4, 20>                                 mRetryDelay;
+        ::std::string                                               mActiveModelProductId;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(144, 192)>            mImage;
+        ::ll::UntypedStorage<8, 24>                                 mImageListDoc;
+        ::MinecoinCatalogModel::ActiveModelImageTracker::FetchState mFetchState;
+        uint                                                        mRefetchCount;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ActiveModelImageTracker();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ActiveModelImageTracker(::std::string const&, ::CommonImage const&, ::ImageMetaListDocument const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ActiveModelImageTracker();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ContentCatalogService>> mContentCatalogService;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MinecoinCatalogModel::ActiveModelImageTracker>>
-                                                       mActiveModelImageTrackerList;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>> mExistenceTracker;
+    ::std::unique_ptr<::ContentCatalogService>                     mContentCatalogService;
+    ::std::vector<::MinecoinCatalogModel::ActiveModelImageTracker> mActiveModelImageTrackerList;
+    ::std::shared_ptr<bool>                                        mExistenceTracker;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecoinCatalogModel() /*override*/ = default;
+    virtual ~MinecoinCatalogModel() /*override*/;
 
     virtual ::OfferCatalogStatus update() /*override*/;
 
@@ -88,10 +119,41 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MinecoinCatalogModel(
+        ::Bedrock::NotNullNonOwnerPtr<::FlightingService> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const> const
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecoinCatalogModel();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::OfferCatalogStatus $update();
 
     MCNAPI void $fetchAllCoinOffers();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

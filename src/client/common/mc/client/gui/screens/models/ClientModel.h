@@ -80,4 +80,10 @@ public:
 
     virtual void notifyForLeaveGame() = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientModel() = default;
+    // NOLINTEND
 };

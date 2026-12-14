@@ -9,25 +9,45 @@ struct Shareable {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor> itemDescriptor;
-    ::ll::TypedStorage<4, 4, int>               wantAmount;
-    ::ll::TypedStorage<4, 4, int>               surplusAmount;
-    ::ll::TypedStorage<4, 4, int>               maxAmount;
-    ::ll::TypedStorage<4, 4, int>               pickupLimit;
-    ::ll::TypedStorage<4, 4, int>               craftIntoItem;
-    ::ll::TypedStorage<4, 4, int>               craftIntoItemAux;
-    ::ll::TypedStorage<4, 4, int>               itemPriority;
-    ::ll::TypedStorage<1, 1, bool>              admire;
-    ::ll::TypedStorage<1, 1, bool>              barter;
-    ::ll::TypedStorage<1, 1, bool>              storedInInventory;
-    ::ll::TypedStorage<1, 1, bool>              consumeItem;
-    ::ll::TypedStorage<1, 1, bool>              pickupOnly;
-    ::ll::TypedStorage<1, 1, bool>              singularPickup;
+    ::ItemDescriptor itemDescriptor;
+    int              wantAmount;
+    int              surplusAmount;
+    int              maxAmount;
+    int              pickupLimit;
+    int              craftIntoItem;
+    int              craftIntoItemAux;
+    int              itemPriority;
+    bool             admire;
+    bool             barter;
+    bool             storedInInventory;
+    bool             consumeItem;
+    bool             pickupOnly;
+    bool             singularPickup;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI Shareable();
+#endif
+
     MCNAPI void setCraftInto(::std::string const& name);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Shareable() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

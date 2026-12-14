@@ -15,14 +15,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::cg::VariationMap>> mMaterialJsonVariationMap;
-    ::ll::TypedStorage<8, 16, ::Json::Value>                                 mVariantJson;
+    ::std::map<::std::string, ::cg::VariationMap> mMaterialJsonVariationMap;
+    ::Json::Value                                 mVariantJson;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~VariationMap();
 #endif
     // NOLINTEND
@@ -30,8 +30,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -8,6 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class AABB;
+#endif
 class Block;
 // clang-format on
 
@@ -17,18 +20,22 @@ struct EntityType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SpawnCategory::Type> mType;
-    ::ll::TypedStorage<8, 48, ::HashedString>       mId;
-    ::ll::TypedStorage<1, 1, bool>                  mIsSummonable;
-    ::ll::TypedStorage<1, 1, bool>                  mImmuneFire;
-    ::ll::TypedStorage<4, 4, float>                 mHeight;
-    ::ll::TypedStorage<4, 4, float>                 mWidth;
+    ::SpawnCategory::Type mType;
+    ::HashedString        mId;
+    bool                  mIsSummonable;
+    bool                  mImmuneFire;
+    float                 mHeight;
+    float                 mWidth;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI bool isBlockDangerous(::Block const& block) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::AABB spawnAabb(float x, float y, float z) const;
+#endif
     // NOLINTEND
 };
 

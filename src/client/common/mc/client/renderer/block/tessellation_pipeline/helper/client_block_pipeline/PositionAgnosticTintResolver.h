@@ -22,12 +22,25 @@ public:
     // NOLINTBEGIN
     virtual ::mce::Color
     _get(::Block const& block, ::BlockPos const&, ::TintMethod tintMethod, ::BiomeTintCache*) /*override*/;
+
+    virtual ~PositionAgnosticTintResolver() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::mce::Color $_get(::Block const& block, ::BlockPos const&, ::TintMethod tintMethod, ::BiomeTintCache*);
+    LL_PLATVAL_SC(
+        MCNAPI,
+        MCAPI
+    )::mce::Color $_get(::Block const& block, ::BlockPos const&, ::TintMethod tintMethod, ::BiomeTintCache*);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

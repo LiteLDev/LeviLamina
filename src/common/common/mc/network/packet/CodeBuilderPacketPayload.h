@@ -6,7 +6,15 @@ struct CodeBuilderPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mURL;
-    ::ll::TypedStorage<1, 1, bool>           mShouldOpenCodeBuilder;
+    ::std::string mURL;
+    bool          mShouldOpenCodeBuilder;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CodeBuilderPacketPayload() = default;
+
+    CodeBuilderPacketPayload(::std::string const&, bool);
     // NOLINTEND
 };

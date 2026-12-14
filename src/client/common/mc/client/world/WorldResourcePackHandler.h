@@ -11,8 +11,6 @@
 #include "mc/client/world/PackStatus.h"
 #include "mc/client/world/PendingPackActionHash.h"
 #include "mc/client/world/PendingPackActionKey.h"
-#include "mc/client/world/PendingPackActivation.h"
-#include "mc/client/world/PendingPackRemoval.h"
 #include "mc/client/world/WorldID.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
@@ -28,17 +26,19 @@ class IContentTierManager;
 class IEntitlementManager;
 class IMinecraftEventing;
 class IResourcePackRepository;
-struct ContentItem;
-struct ContentViews;
-struct LevelSummary;
-struct PackIdVersion;
 namespace World { class IWorldResourcePackDownloader; }
 namespace World { struct PackCheckResult; }
 namespace World { struct PackCollection; }
 namespace World { struct PackDetails; }
 namespace World { struct PackDownloadProgressInfo; }
 namespace World { struct PackViewAndItem; }
+namespace World { struct PendingPackActivation; }
+namespace World { struct PendingPackRemoval; }
 namespace World { struct WorldPacks; }
+struct ContentItem;
+struct ContentViews;
+struct LevelSummary;
+struct PackIdVersion;
 // clang-format on
 
 namespace World {
@@ -51,56 +51,63 @@ public:
     // clang-format on
 
     // WorldResourcePackHandler inner types define
-    struct Contexts {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IContentManagerContext>> mContext;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IContentManagerContext>> mGlobalContext;
-        // NOLINTEND
-    };
-
     using ConstContentItemPtr = ::std::shared_ptr<::ContentItem const>;
 
     using ContentItemPtr = ::std::shared_ptr<::ContentItem>;
 
+    struct Contexts {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::unique_ptr<::IContentManagerContext> mContext;
+        ::std::unique_ptr<::IContentManagerContext> mGlobalContext;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~Contexts();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IContentManager&>                                          mContentManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository>>   mResourcePackRepository;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>>       mEntitlementManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>> mContentTierManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::IWorldResourcePackDownloader>>    mWorldResourcePackDownloader;
-    ::ll::TypedStorage<8, 8, ::IContentAcquisition&>                                      mContentAcquisition;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&>                                       mEventing;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnSourcesReloadedSubscription;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::World::WorldID, ::World::WorldPacks>> mWorldPacks;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::World::PendingPackActionKey,
-            ::std::variant<::World::PendingPackActivation, ::World::PendingPackRemoval>,
-            ::World::PendingPackActionHash,
-            ::std::equal_to<::World::PendingPackActionKey>>>
-                                                mPendingPackActions;
-    ::ll::TypedStorage<1, 1, bool>              mIsEditorWorld;
-    ::ll::TypedStorage<8, 32, ::World::WorldID> mCurrentWorldID;
-    ::ll::TypedStorage<1, 1, bool>              mDirty;
-    ::ll::TypedStorage<1, 1, bool>              mWorldPacksDirty;
+    ::IContentManager&                                          mContentManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository>    mResourcePackRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>        mEntitlementManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>  mContentTierManager;
+    ::std::unique_ptr<::World::IWorldResourcePackDownloader>    mWorldResourcePackDownloader;
+    ::IContentAcquisition&                                      mContentAcquisition;
+    ::IMinecraftEventing&                                       mEventing;
+    ::Bedrock::PubSub::Subscription                             mOnSourcesReloadedSubscription;
+    ::std::unordered_map<::World::WorldID, ::World::WorldPacks> mWorldPacks;
+    ::std::unordered_map<
+        ::World::PendingPackActionKey,
+        ::std::variant<::World::PendingPackActivation, ::World::PendingPackRemoval>,
+        ::World::PendingPackActionHash,
+        ::std::equal_to<::World::PendingPackActionKey>>
+                     mPendingPackActions;
+    bool             mIsEditorWorld;
+    ::World::WorldID mCurrentWorldID;
+    bool             mDirty;
+    bool             mWorldPacksDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldResourcePackHandler& operator=(WorldResourcePackHandler const&);
-    WorldResourcePackHandler(WorldResourcePackHandler const&);
-    WorldResourcePackHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldResourcePackHandler() /*override*/ = default;
+    virtual ~WorldResourcePackHandler() /*override*/;
 
     virtual ::World::WorldPacks& loadPackContentForWorld(::LevelSummary const& levelSummary) /*override*/;
 
@@ -250,6 +257,34 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WorldResourcePackHandler(
+        ::IContentManager&,
+        ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository>,
+        ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>,
+        ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>,
+        ::IContentAcquisition&,
+        ::std::unique_ptr<::World::IWorldResourcePackDownloader>,
+        ::IMinecraftEventing&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldResourcePackHandler& operator=(WorldResourcePackHandler const&);
+    WorldResourcePackHandler();
+    WorldResourcePackHandler(WorldResourcePackHandler const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::World::WorldPacks& $loadPackContentForWorld(::LevelSummary const& levelSummary);
@@ -324,6 +359,14 @@ public:
     MCNAPI bool $getResourcePacksDirty();
 
     MCNAPI void $refreshPacksData();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

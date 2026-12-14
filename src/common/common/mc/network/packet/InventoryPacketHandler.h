@@ -16,16 +16,8 @@ class InventoryPacketHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::variant<::std::shared_ptr<::MobEquipmentPacket>, ::std::shared_ptr<::InventoryTransactionPacket>>>
-        mPacket;
+    ::std::variant<::std::shared_ptr<::MobEquipmentPacket>, ::std::shared_ptr<::InventoryTransactionPacket>> mPacket;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InventoryPacketHandler();
 
 public:
     // member functions
@@ -34,7 +26,11 @@ public:
 
     MCNAPI explicit InventoryPacketHandler(::gsl::not_null<::std::shared_ptr<::MobEquipmentPacket>> packet);
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~InventoryPacketHandler();
+
+#if !defined(LL_PLAT_A)
     MCNAPI void _handleMobEquipmentPacket(::MobEquipmentPacket const& packet, ::ServerPlayer& player) const;
+#endif
 
     MCNAPI void handle(
         ::ServerPlayer&             player,
@@ -43,21 +39,25 @@ public:
         ::ActorRotationComponent&   actorRotation,
         bool                        isAimAssist
     ) const;
+    // NOLINTEND
 
-    MCAPI ~InventoryPacketHandler();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InventoryPacketHandler();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::gsl::not_null<::std::shared_ptr<::InventoryTransactionPacket>> packet);
+    MCNAPI void* $constructor(::gsl::not_null<::std::shared_ptr<::InventoryTransactionPacket>> packet);
 
-    MCNAPI void* $ctor(::gsl::not_null<::std::shared_ptr<::MobEquipmentPacket>> packet);
+    MCNAPI void* $constructor(::gsl::not_null<::std::shared_ptr<::MobEquipmentPacket>> packet);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

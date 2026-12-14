@@ -15,37 +15,27 @@ class Container;
 class DynamicContainerTracker;
 class ItemStack;
 class Player;
-struct PlayerContainerRefresher;
 namespace Bedrock::PubSub { class Subscription; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
+struct PlayerContainerRefresher;
 // clang-format on
 
 class BaseContainerMenu : public ::ContainerContentChangeListener, public ::IContainerManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player&>                                     mPlayer;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>>                   mLastSlots;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlayerContainerRefresher>> mContainerRefresher;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::DynamicContainerTracker>> mDynamicContainerTracker;
-    ::ll::TypedStorage<1, 1, ::ContainerID>                                 mContainerId;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::Legacy::ContainerType>          mContainerType;
-    ::ll::TypedStorage<4, 4, int>                                           mTicksSinceLastCleanup;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<::Bedrock::PubSub::Publisher<
-            void(::SharedTypes::Legacy::ContainerType),
-            ::Bedrock::PubSub::ThreadModel::SingleThreaded,
-            0>>>
+    ::Player&                                     mPlayer;
+    ::std::vector<::ItemStack>                    mLastSlots;
+    ::std::unique_ptr<::PlayerContainerRefresher> mContainerRefresher;
+    ::std::shared_ptr<::DynamicContainerTracker>  mDynamicContainerTracker;
+    ::ContainerID                                 mContainerId;
+    ::SharedTypes::Legacy::ContainerType          mContainerType;
+    int                                           mTicksSinceLastCleanup;
+    ::std::unique_ptr<
+        ::Bedrock::PubSub::
+            Publisher<void(::SharedTypes::Legacy::ContainerType), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
         mContainerTypeSubscribers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BaseContainerMenu& operator=(BaseContainerMenu const&);
-    BaseContainerMenu(BaseContainerMenu const&);
-    BaseContainerMenu();
 
 public:
     // virtual functions
@@ -92,9 +82,43 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BaseContainerMenu(::Player& player, ::SharedTypes::Legacy::ContainerType containerType);
+
+    MCNAPI void _saveLastSlots(::Container* container);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BaseContainerMenu(::Player& player, ::SharedTypes::Legacy::ContainerType containerType);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseContainerMenu& operator=(BaseContainerMenu const&);
+    BaseContainerMenu();
+    BaseContainerMenu(BaseContainerMenu const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Player& player, ::SharedTypes::Legacy::ContainerType containerType);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -124,7 +148,15 @@ public:
     $registerContainerTypeListener(::std::function<void(::SharedTypes::Legacy::ContainerType)> callback) const;
 
     MCNAPI void $broadcastChanges();
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIContainerManager();
+#endif
     // NOLINTEND
 };

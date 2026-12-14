@@ -22,15 +22,11 @@ class MSDFFont : public ::Font {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mFontPagePrefix;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, float>>  mUnicodeWidths;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<int>>         mSheetScannedForWidthsAndOffsets;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, int>>    mRemappedGlyphs;
+    ::Core::PathBuffer<::std::string> mFontPagePrefix;
+    ::std::unordered_map<int, float>  mUnicodeWidths;
+    ::std::unordered_set<int>         mSheetScannedForWidthsAndOffsets;
+    ::std::unordered_map<int, int>    mRemappedGlyphs;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MSDFFont();
 
 public:
     // virtual functions
@@ -92,6 +88,8 @@ public:
 
     virtual ::std::pair<::Core::PathBuffer<::std::string> const&, ::Core::PathBuffer<::std::string> const&>
     getFontSources() const /*override*/;
+
+    virtual ~MSDFFont() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -107,13 +105,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MSDFFont();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Core::Path const&                    fontPagePrefix,
         ::std::shared_ptr<::mce::TextureGroup> textureGroup,
         bool                                   uploadOnConstruction
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -176,5 +188,13 @@ public:
 
     MCNAPI ::std::pair<::Core::PathBuffer<::std::string> const&, ::Core::PathBuffer<::std::string> const&>
     $getFontSources() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

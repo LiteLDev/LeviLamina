@@ -17,60 +17,131 @@ class RouterLocation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::AbstractScene>> mScene;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mUrl;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mPath;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mQuery;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mFragment;
-    ::ll::TypedStorage<4, 4, ::OreUI::RouteMode>                mMode;
-    ::ll::TypedStorage<4, 4, ::OreUI::RouteType>                mType;
+    ::std::weak_ptr<::AbstractScene> mScene;
+    ::std::string                    mUrl;
+    ::std::string                    mPath;
+    ::std::string                    mQuery;
+    ::std::string                    mFragment;
+    ::OreUI::RouteMode               mMode;
+    ::OreUI::RouteType               mType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RouterLocation(RouterLocation const&);
-    RouterLocation();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI RouterLocation(
         ::std::weak_ptr<::AbstractScene> scene,
         ::std::string const&             url,
         ::OreUI::RouteMode               mode,
         ::OreUI::RouteType               routeType
     );
+#endif
 
-    MCAPI ::std::string getTelemetryId() const;
+#if defined(LL_PLAT_A)
+    MCNAPI RouterLocation(
+        ::std::weak_ptr<::AbstractScene> const scene,
+        ::std::string const&                   url,
+        ::OreUI::RouteMode                     mode,
+        ::OreUI::RouteType                     routeType
+    );
+#endif
 
-    MCAPI bool isValid() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~RouterLocation();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getFragment() const;
+
+    MCNAPI ::OreUI::RouteMode getMode() const;
+
+    MCNAPI ::std::string const& getPath() const;
+
+    MCNAPI ::std::string const& getQuery() const;
+
+    MCNAPI ::std::weak_ptr<::AbstractScene> getScene() const;
+
+    MCNAPI bool getShouldSendTelemetryEvents() const;
+
+    MCNAPI ::std::unordered_map<::std::string, ::std::string> getTelemetryEventProperties() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::string getTelemetryId() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getTelemetryScreenVersion() const;
+
+    MCNAPI ::OreUI::RouteType getType() const;
+
+    MCNAPI ::std::string const& getUrl() const;
+
+    MCNAPI bool hasSameSceneAs(::OreUI::RouterLocation const& location) const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool isValid() const;
+
+#if defined(LL_PLAT_C)
     MCNAPI ::OreUI::RouterLocation& operator=(::OreUI::RouterLocation const&);
+#endif
 
-    MCAPI ~RouterLocation();
+#if defined(LL_PLAT_A)
+    MCNAPI void setMode(::OreUI::RouteMode mode);
+
+    MCNAPI RouterLocation(::OreUI::RouterLocation const&);
+
+    MCNAPI bool _isRealmsStoriesScreen(::std::string const& routeName) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RouterLocation();
+    RouterLocation(RouterLocation const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    RouterLocation& operator=(RouterLocation const&);
+    RouterLocation();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static bool _isRealmsStoriesScreen(::std::string const& routeName);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::weak_ptr<::AbstractScene> scene,
         ::std::string const&             url,
         ::OreUI::RouteMode               mode,
         ::OreUI::RouteType               routeType
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::weak_ptr<::AbstractScene> const scene,
+        ::std::string const&                   url,
+        ::OreUI::RouteMode                     mode,
+        ::OreUI::RouteType                     routeType
+    );
+
+    MCNAPI void* $constructor(::OreUI::RouterLocation const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };
 

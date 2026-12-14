@@ -12,16 +12,10 @@ class RtcEventIceCandidatePair : public ::webrtc::RtcEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnka93886;
-    ::ll::UntypedStorage<4, 4> mUnk8f56d4;
-    ::ll::UntypedStorage<4, 4> mUnk574913;
+    ::ll::UntypedStorage<4, 4> mUnk35a0ef;
+    ::ll::UntypedStorage<4, 4> mUnk8f0b30;
+    ::ll::UntypedStorage<4, 4> mUnkbcc39a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtcEventIceCandidatePair& operator=(RtcEventIceCandidatePair const&);
-    RtcEventIceCandidatePair(RtcEventIceCandidatePair const&);
-    RtcEventIceCandidatePair();
 
 public:
     // virtual functions
@@ -38,18 +32,35 @@ public:
     // NOLINTBEGIN
     MCNAPI
     RtcEventIceCandidatePair(::webrtc::IceCandidatePairEventType type, uint candidate_pair_id, uint transaction_id);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::webrtc::RtcEventIceCandidatePair> Copy() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtcEventIceCandidatePair(::webrtc::RtcEventIceCandidatePair const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtcEventIceCandidatePair& operator=(RtcEventIceCandidatePair const&);
+    RtcEventIceCandidatePair();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::IceCandidatePairEventType type, uint candidate_pair_id, uint transaction_id);
+    MCNAPI void* $constructor(::webrtc::IceCandidatePairEventType type, uint candidate_pair_id, uint transaction_id);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -58,8 +69,6 @@ public:
     MCNAPI ::webrtc::RtcEvent::Type $GetType() const;
 
     MCNAPI bool $IsConfigEvent() const;
-
-
     // NOLINTEND
 
 public:

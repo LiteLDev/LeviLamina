@@ -13,6 +13,7 @@
 // auto generated forward declare list
 // clang-format off
 class BlockPalette;
+class InventoryTransaction;
 class ItemStack;
 class Player;
 // clang-format on
@@ -29,19 +30,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>                                 mRuntimeId;
-    ::ll::TypedStorage<4, 4, ::ItemUseOnActorInventoryTransaction::ActionType> mActionType;
-    ::ll::TypedStorage<4, 4, int>                                              mSlot;
-    ::ll::TypedStorage<1, 1, ::HandSlot>                                       mHand;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor>                    mItem;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                          mFromPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                          mHitPos;
+    ::ActorRuntimeID                                 mRuntimeId;
+    ::ItemUseOnActorInventoryTransaction::ActionType mActionType;
+    int                                              mSlot;
+    ::HandSlot                                       mHand;
+    ::NetworkItemStackDescriptor                     mItem;
+    ::Vec3                                           mFromPos;
+    ::Vec3                                           mHitPos;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemUseOnActorInventoryTransaction(ItemUseOnActorInventoryTransaction const&);
-    ItemUseOnActorInventoryTransaction();
 
 public:
     // virtual functions
@@ -58,15 +54,49 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::ItemUseOnActorInventoryTransaction& operator=(::ItemUseOnActorInventoryTransaction const&);
+#endif
 
     MCNAPI ::ItemUseOnActorInventoryTransaction& setSelectedItem(::ItemStack const& item);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ItemUseOnActorInventoryTransaction(::ItemUseOnActorInventoryTransaction const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemUseOnActorInventoryTransaction() = default;
+
+    explicit ItemUseOnActorInventoryTransaction(::InventoryTransaction const& transaction);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ItemUseOnActorInventoryTransaction(ItemUseOnActorInventoryTransaction const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ItemUseOnActorInventoryTransaction& operator=(ItemUseOnActorInventoryTransaction const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ItemUseOnActorInventoryTransaction const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -76,9 +106,7 @@ public:
 
     MCNAPI void $onTransactionError(::Player& player, ::InventoryTransactionError error) const;
 
-    MCAPI ::InventoryTransactionError $handle(::Player& player, bool isSenderAuthority) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InventoryTransactionError $handle(::Player& player, bool isSenderAuthority) const;
     // NOLINTEND
 
 public:

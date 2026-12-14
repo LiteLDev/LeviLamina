@@ -8,11 +8,27 @@ struct DevServer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                          mId;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mHostName;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mUrl;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>           mPaths;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastUpdate;
+    ::std::string                           mId;
+    ::std::string                           mHostName;
+    ::std::string                           mUrl;
+    ::std::vector<::std::string>            mPaths;
+    ::std::chrono::steady_clock::time_point mLastUpdate;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~DevServer();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -26,22 +26,18 @@ class MarketplacePassWorldTemplateManager : public ::World::DownloadableTemplate
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsDirty;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IStoreCatalogRepository>> mStoreCatalogRepository;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IMarketplaceContentOffersProvider>>   mSuggestedContentOffersProvider;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOfferPurchaseSuccessSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mTemplateManagerModificationSubscription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::World::MarketplaceWorldTemplateData>> mMarketplacePassWorldTemplateList;
+    bool                                                     mIsDirty;
+    ::Bedrock::NotNullNonOwnerPtr<::IStoreCatalogRepository> mStoreCatalogRepository;
+    ::std::shared_ptr<::IMarketplaceContentOffersProvider>   mSuggestedContentOffersProvider;
+    ::Bedrock::PubSub::Subscription                          mOfferPurchaseSuccessSubscription;
+    ::Bedrock::PubSub::Subscription                          mTemplateManagerModificationSubscription;
+    ::std::vector<::World::MarketplaceWorldTemplateData>     mMarketplacePassWorldTemplateList;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MarketplacePassWorldTemplateManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MarketplacePassWorldTemplateManager() /*override*/ = default;
+    virtual ~MarketplacePassWorldTemplateManager() /*override*/;
 
     virtual void _templateDownloadedCallback(::std::string const& templateId, bool success) /*override*/;
     // NOLINTEND
@@ -60,29 +56,82 @@ public:
         ::MarketplaceServicesManager&                            marketplaceServicesManager
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::World::MarketplaceWorldTemplateData> _getTemplates();
+#endif
+
     MCNAPI void _localWorldUpdateCallback(::std::pair<::std::string, bool> const& updatedTemplateData);
 
     MCNAPI void _onOfferPurchased(::std::string const& productId);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _prepareOffers();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool areSuggestedOffersLoaded() const;
+
+    MCNAPI ::std::vector<::World::MarketplaceWorldTemplateData> const& getMarketplacePassWorldTemplateList() const;
+
+    MCNAPI ::std::string getSeeMorePageId() const;
+
+    MCNAPI ::std::optional<::std::string> getSuggestedOffersTitle() const;
+
+    MCNAPI bool isDirty() const;
+#endif
 
     MCNAPI void isTemplateOwnedThroughPassOnly(::std::string const& templateId, ::std::function<void(bool)> callback);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void refreshOffers();
+#endif
 
     MCNAPI void update(double);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MarketplacePassWorldTemplateManager(
+        ::Bedrock::NotNullNonOwnerPtr<::IStoreCatalogRepository>,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager>,
+        ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>,
+        ::Bedrock::NotNullNonOwnerPtr<::IWorldTemplateManager>,
+        ::IContentAcquisition&,
+        ::std::shared_ptr<::IMarketplaceContentOffersProvider>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MarketplacePassWorldTemplateManager();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> MARKETPLACE_PASS_TEMPLATES_TITLE();
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[31]> MARKETPLACE_PASS_TEMPLATES_TITLE();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> REALMS_PLUS_QUERY_NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[17]> REALMS_PLUS_QUERY_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IStoreCatalogRepository> storeCatalogRepository,
         ::Bedrock::NotNullNonOwnerPtr<::DateManager>             dateManager,
         ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>     entitlementManager,
@@ -95,9 +144,23 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $_templateDownloadedCallback(::std::string const& templateId, bool success);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

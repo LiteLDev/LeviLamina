@@ -9,6 +9,18 @@ struct ChunkPositionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ChunkPos> mChunkPosition;
+    ::ChunkPos mChunkPosition;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChunkPositionComponent() = default;
+
+    explicit ChunkPositionComponent(::ChunkPos const&);
+
+    ChunkPositionComponent(::ChunkPositionComponent const&) = default;
+
+    ::ChunkPositionComponent& operator=(::ChunkPositionComponent const&) = default;
     // NOLINTEND
 };

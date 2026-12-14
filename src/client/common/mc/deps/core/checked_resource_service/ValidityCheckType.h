@@ -4,6 +4,9 @@
 
 namespace mce {
 
-enum class ValidityCheckType : uchar {};
+enum class ValidityCheckType : uchar {
+    Increment = 0,
+    Immutable = 1,
+};
 
 }

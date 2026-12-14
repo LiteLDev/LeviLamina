@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
 class IClientInstance;
+namespace OreUI { class ClientDependencies; }
 // clang-format on
 
 namespace OreUI {
@@ -17,14 +17,54 @@ class LocalPlayerWakeUpCommand : public ::OreUI::CommandGroupBase<::OreUI::Local
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::IClientInstance>> mClient;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>       mWakeUp;
+    ::std::reference_wrapper<::IClientInstance>                         mClient;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mWakeUp;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~LocalPlayerWakeUpCommand() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit LocalPlayerWakeUpCommand(::OreUI::ClientDependencies const& client);
+#endif
+
     MCNAPI void wakeUp();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit LocalPlayerWakeUpCommand(::OreUI::ClientDependencies const& client);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalPlayerWakeUpCommand();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

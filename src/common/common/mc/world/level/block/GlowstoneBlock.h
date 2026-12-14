@@ -9,6 +9,7 @@
 // clang-format off
 class BlockSource;
 class Container;
+class Material;
 class Vec3;
 // clang-format on
 
@@ -18,14 +19,44 @@ public:
     // NOLINTBEGIN
     virtual bool dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const
         /*override*/;
+
+    virtual ~GlowstoneBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GlowstoneBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GlowstoneBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GlowstoneBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
-
-
     // NOLINTEND
 
 public:

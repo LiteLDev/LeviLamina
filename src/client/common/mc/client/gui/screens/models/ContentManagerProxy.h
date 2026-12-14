@@ -9,6 +9,20 @@ class ContentManagerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::ContentManagerProxyCallbacks> mCallbacks;
+    ::ContentManagerProxyCallbacks mCallbacks;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ContentManagerProxy(::ContentManagerProxyCallbacks&&);
+
+    ~ContentManagerProxy() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContentManagerProxy();
     // NOLINTEND
 };

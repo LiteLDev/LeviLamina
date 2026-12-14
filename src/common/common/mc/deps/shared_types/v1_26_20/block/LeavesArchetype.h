@@ -8,7 +8,7 @@ struct LeavesArchetype {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mSapling;
+    ::std::string mSapling;
     // NOLINTEND
 };
 

@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/application/app_extensions/AppExtensionsNonOwner.h"
+#if defined(LL_PLAT_C)
+#include "mc/deps/application/app_extensions/IAppExtensionsNonOwner.h"
+#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -37,7 +40,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~GameModuleClient() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~GameModuleClient() /*override*/;
+#endif
 
     virtual void init(::IClientInstance& client, ::Bedrock::NotNullNonOwnerPtr<::Level> const& level) = 0;
 
@@ -90,5 +99,37 @@ public:
     virtual ::ServerboundDiagnosticsPacket createServerboundDiagnosticsPacket() = 0;
 
     virtual ::std::shared_ptr<void const> getWorldSystemsScope() = 0;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GameModuleClient();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    GameModuleClient() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

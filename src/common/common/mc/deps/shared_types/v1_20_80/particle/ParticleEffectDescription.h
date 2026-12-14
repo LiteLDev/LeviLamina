@@ -5,44 +5,68 @@
 // auto generated inclusion list
 #include "mc/deps/shared_types/v1_20_80/particle/ParticleBasicRenderParameters.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_20_80 {
 
 struct ParticleEffectDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mIdentifier;
-    ::ll::TypedStorage<8, 80, ::SharedTypes::v1_20_80::ParticleBasicRenderParameters> mBasicRenderParams;
+    ::std::string                                          mIdentifier;
+    ::SharedTypes::v1_20_80::ParticleBasicRenderParameters mBasicRenderParams;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ParticleEffectDescription& operator=(ParticleEffectDescription const&);
-    ParticleEffectDescription();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ParticleEffectDescription(::SharedTypes::v1_20_80::ParticleEffectDescription const&);
-
-    MCNAPI ::SharedTypes::v1_20_80::ParticleEffectDescription&
-    operator=(::SharedTypes::v1_20_80::ParticleEffectDescription&&);
-
-    MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleEffectDescription const&) const;
+#endif
 
     MCNAPI ~ParticleEffectDescription();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_80::ParticleEffectDescription&
+    operator=(::SharedTypes::v1_20_80::ParticleEffectDescription&&);
+#endif
+
+    MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleEffectDescription const&) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ParticleEffectDescription& operator=(ParticleEffectDescription const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::ParticleEffectDescription const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleEffectDescription const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

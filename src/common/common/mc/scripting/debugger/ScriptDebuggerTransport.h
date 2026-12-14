@@ -5,27 +5,26 @@
 // auto generated inclusion list
 #include "mc/deps/script_core/runtime/scripting/IDebuggerTransport.h"
 
+// auto generated forward declare list
+// clang-format off
+class IScriptDebuggerWatchdog;
+// clang-format on
+
 class ScriptDebuggerTransport : public ::Scripting::IDebuggerTransport {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnkeffb26;
-    ::ll::UntypedStorage<8, 8>   mUnk264430;
-    ::ll::UntypedStorage<8, 136> mUnkf9bbd8;
-    ::ll::UntypedStorage<8, 8>   mUnk34b362;
+    ::ll::UntypedStorage<8, 8>   mUnkf96316;
+    ::ll::UntypedStorage<8, 8>   mUnk323082;
+    ::ll::UntypedStorage<8, 136> mUnk91cb9a;
+    ::ll::UntypedStorage<8, 8>   mUnk9fb879;
     ::ll::UntypedStorage<8, 8>   mUnk23a39e;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptDebuggerTransport& operator=(ScriptDebuggerTransport const&);
-    ScriptDebuggerTransport(ScriptDebuggerTransport const&);
-    ScriptDebuggerTransport();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptDebuggerTransport() /*override*/ = default;
+    virtual ~ScriptDebuggerTransport() /*override*/;
 
     virtual bool listen(ushort port) /*override*/;
 
@@ -53,7 +52,29 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI bool listen(ushort port, ::std::optional<::std::string> const& bindAddress);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptDebuggerTransport(::IScriptDebuggerWatchdog&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptDebuggerTransport& operator=(ScriptDebuggerTransport const&);
+    ScriptDebuggerTransport();
+    ScriptDebuggerTransport(ScriptDebuggerTransport const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -80,8 +101,6 @@ public:
     MCNAPI bool $receive(char* buffer, uint64 length);
 
     MCNAPI void $send(char const* buffer, uint64 length);
-
-
     // NOLINTEND
 
 public:

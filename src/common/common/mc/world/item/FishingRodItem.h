@@ -16,15 +16,11 @@ class ItemStack;
 class ItemStackBase;
 class Mob;
 class Player;
-struct ResolvedItemIconInfo;
 namespace cereal { struct ReflectionCtx; }
+struct ResolvedItemIconInfo;
 // clang-format on
 
 class FishingRodItem : public ::ComponentItem {
-public:
-    // prevent constructor by default
-    FishingRodItem();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -54,6 +50,8 @@ public:
     virtual ::Item& setIconInfo(::std::string const& name, int id) /*override*/;
 
     virtual ::std::string buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const*) const /*override*/;
+
+    virtual ~FishingRodItem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -63,9 +61,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FishingRodItem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, int id, ::cereal::ReflectionCtx& ctx);
+    MCNAPI void* $constructor(::std::string const& name, int id, ::cereal::ReflectionCtx& ctx);
     // NOLINTEND
 
 public:
@@ -74,7 +78,7 @@ public:
     MCNAPI ::ResolvedItemIconInfo
     $getIconInfo(::ItemStackBase const& item, int newAnimationFrame, bool inInventoryPane) const;
 
-    MCAPI ::ItemStack& $use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack& $use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const;
 
     MCNAPI bool $isHandEquipped() const;
 
@@ -97,7 +101,13 @@ public:
     MCNAPI ::Item& $setIconInfo(::std::string const& name, int id);
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const*) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

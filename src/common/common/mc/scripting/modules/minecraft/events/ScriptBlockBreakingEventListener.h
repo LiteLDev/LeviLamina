@@ -22,38 +22,29 @@ public:
     // clang-format on
 
     // ScriptBlockBreakingEventListener inner types define
-    struct PlayerBreakingBlockInfo {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::BlockPos> mBlockPos;
-        ::ll::TypedStorage<1, 1, uchar>       mFace;
-        // NOLINTEND
-    };
-
     using SendCancelBreakingFunction = ::std::function<void(::Player&, ::BlockPos const&, ::Block const&, uchar, int)>;
 
     using SendStartBreakingFunction = ::std::function<void(::Player&, ::BlockPos const&, ::Block const&, uchar)>;
 
+    struct PlayerBreakingBlockInfo {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::BlockPos mBlockPos;
+        uchar      mFace;
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::ActorUniqueID,
-            ::ScriptModuleMinecraft::ScriptBlockBreakingEventListener::PlayerBreakingBlockInfo>>
-        mPlayerBreakingBlock;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Player&, ::BlockPos const&, ::Block const&, uchar)>>
-        mSendStartBreakingFunction;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Player&, ::BlockPos const&, ::Block const&, uchar, int)>>
-        mSendCancelBreakingFunction;
+    ::std::unordered_map<
+        ::ActorUniqueID,
+        ::ScriptModuleMinecraft::ScriptBlockBreakingEventListener::PlayerBreakingBlockInfo>
+                                                                                    mPlayerBreakingBlock;
+    ::std::function<void(::Player&, ::BlockPos const&, ::Block const&, uchar)>      mSendStartBreakingFunction;
+    ::std::function<void(::Player&, ::BlockPos const&, ::Block const&, uchar, int)> mSendCancelBreakingFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBlockBreakingEventListener();
 
 public:
     // member functions
@@ -63,8 +54,17 @@ public:
         ::std::function<void(::Player&, ::BlockPos const&, ::Block const&, uchar, int)> sendCancelBreakingFunction
     );
 
-    MCNAPI void _flushPlayerBreaking(::Player& player, int previousProgress);
+    MCNAPI ~ScriptBlockBreakingEventListener();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void _flushPlayerBreaking(::Player& player, int previousProgress);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _flushPlayerBreaking(::Player& player, int const previousProgress);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void _startBreakingBlock(
         ::Player&         player,
         ::BlockPos const& blockPos,
@@ -72,16 +72,63 @@ public:
         uchar             face,
         int               previousProgress
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _startBreakingBlock(
+        ::Player&         player,
+        ::BlockPos const& blockPos,
+        ::Block const&    hitBlock,
+        uchar const       face,
+        int const         previousProgress
+    );
+
+    MCNAPI void onBlockBreakingContinued(
+        ::Player&         player,
+        ::BlockPos const& blockPos,
+        ::Block const&    hitBlock,
+        uchar const       face,
+        int const         previousProgress
+    );
+
+    MCNAPI void onBlockBreakingStarted(
+        ::Player&         player,
+        ::BlockPos const& blockPos,
+        ::Block const&    hitBlock,
+        uchar const       face,
+        int const         previousProgress
+    );
+
+    MCNAPI void onBlockBreakingStopped(::Player& player, int const progress);
+#endif
 
     MCNAPI void onBreakBlock(::Player& player);
+    // NOLINTEND
 
-    MCNAPI ~ScriptBlockBreakingEventListener();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBlockBreakingEventListener(::ScriptModuleMinecraft::ScriptBlockBreakingEventListener const&) = default;
+
+    ScriptBlockBreakingEventListener(::ScriptModuleMinecraft::ScriptBlockBreakingEventListener&&) = default;
+
+    ::ScriptModuleMinecraft::ScriptBlockBreakingEventListener&
+    operator=(::ScriptModuleMinecraft::ScriptBlockBreakingEventListener const&) = default;
+
+    ::ScriptModuleMinecraft::ScriptBlockBreakingEventListener&
+    operator=(::ScriptModuleMinecraft::ScriptBlockBreakingEventListener&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockBreakingEventListener();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<void(::Player&, ::BlockPos const&, ::Block const&, uchar)>      sendStartBreakingFunction,
         ::std::function<void(::Player&, ::BlockPos const&, ::Block const&, uchar, int)> sendCancelBreakingFunction
     );
@@ -90,7 +137,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

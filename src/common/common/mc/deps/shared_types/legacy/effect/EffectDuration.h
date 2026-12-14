@@ -8,7 +8,7 @@ struct EffectDuration {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mTicks;
+    int mTicks;
     // NOLINTEND
 };
 

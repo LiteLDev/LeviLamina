@@ -23,47 +23,48 @@ class ResourcePackManager;
 class Tessellator;
 class Vec2;
 class Vec3;
-struct NameTagRenderObject;
 namespace mce { class Color; }
 namespace mce { class TextureGroup; }
+struct NameTagRenderObject;
 // clang-format on
 
 class ActorRenderDispatcher {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::std::shared_ptr<::ActorRenderer>>>
-        mNonDataDrivenRenderers;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::std::shared_ptr<::DataDrivenRenderer>>>
-        mDataDrivenRenderers;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::function<void(
-            ::Bedrock::NotNullNonOwnerPtr<::ActorResourceDefinitionGroup> const&,
-            ::std::shared_ptr<::mce::TextureGroup>
-        )>>>
-                                            mGameSpecificRegistrationCallbacks;
-    ::ll::TypedStorage<1, 1, ::SubClientId> mClientSubId;
-    ::ll::TypedStorage<8, 8, int64 const>   mResourceLoadTimeStamp;
+    ::std::unordered_map<::HashedString, ::std::shared_ptr<::ActorRenderer>>      mNonDataDrivenRenderers;
+    ::std::unordered_map<::HashedString, ::std::shared_ptr<::DataDrivenRenderer>> mDataDrivenRenderers;
+    ::std::vector<::std::function<void(
+        ::Bedrock::NotNullNonOwnerPtr<::ActorResourceDefinitionGroup> const&,
+        ::std::shared_ptr<::mce::TextureGroup>
+    )>>
+                  mGameSpecificRegistrationCallbacks;
+    ::SubClientId mClientSubId;
+    int64 const   mResourceLoadTimeStamp;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ActorRenderDispatcher() = default;
+    virtual ~ActorRenderDispatcher();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ActorRenderDispatcher(::SubClientId clientId);
+#endif
+
+#if defined(LL_PLAT_C)
     MCAPI ::std::shared_ptr<::ActorRenderer> _getRenderer(::Actor& actor) const;
+#endif
 
     MCNAPI void cleanupIndependentRenderer(::HashedString const& name);
 
     MCNAPI void clearEntityRenderers();
 
-    MCAPI ::std::vector<::NameTagRenderObject> extractRenderTextObjects(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::vector<::NameTagRenderObject> extractRenderTextObjects(
         ::Font&              font,
         ::Tessellator&       tessellator,
         ::Actor&             actor,
@@ -73,9 +74,23 @@ public:
         ::mce::Color         color
     );
 
-    MCAPI ::std::shared_ptr<::DataDrivenRenderer> getDataDrivenRenderer(::HashedString const& rendererName) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::shared_ptr<::DataDrivenRenderer> getDataDrivenRenderer(
+        ::HashedString const& rendererName
+    ) const;
 
-    MCAPI ::std::shared_ptr<::ActorRenderer> getRenderer(::HashedString const& rendererName) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unordered_map<::HashedString, ::std::shared_ptr<::DataDrivenRenderer>>& getDataDrivenRenderers();
+
+    MCNAPI ::std::shared_ptr<::ActorRenderer> getRenderer(::Actor const& actor) const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::shared_ptr<::ActorRenderer> getRenderer(
+        ::HashedString const& rendererName
+    ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasWaterHole(::Actor& actor) const;
+#endif
 
     MCNAPI void initializeEntityRenderers(
         ::Bedrock::NotNullNonOwnerPtr<::GeometryGroup> const&                geometryGroup,
@@ -92,9 +107,21 @@ public:
         ::std::shared_ptr<::mce::TextureGroup>       textureGroup
     );
 
-    MCAPI void render(::BaseActorRenderContext& entityRenderContext, ::Actor& entity, bool ignoreLighting);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void render(::BaseActorRenderContext& entityRenderContext, ::Actor& entity, bool ignoreLighting);
 
-    MCAPI void render(
+#if defined(LL_PLAT_A)
+    MCNAPI void render(
+        ::BaseActorRenderContext& entityRenderContext,
+        ::Actor&                  entity,
+        ::Vec3 const&             pos,
+        ::Vec2 const&             rot,
+        bool                      ignoreLighting
+    );
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void render(
         ::BaseActorRenderContext& entityRenderContext,
         ::Actor&                  entity,
         ::Vec3 const&             cameraTargetPos,
@@ -107,6 +134,34 @@ public:
 
     MCNAPI void
     renderWaterHole(::BaseActorRenderContext& actorRenderContext, ::Actor& actor, ::Vec3 const& cameraTargetPos);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit ActorRenderDispatcher(::SubClientId clientId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorRenderDispatcher();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SubClientId clientId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -8,5 +8,5 @@ enum class EducationServicesEnvironment : int {
     Production    = 2,
     Local         = 3,
     PreProduction = 4,
-    Count         = 5,
+    COUNT         = 5,
 };

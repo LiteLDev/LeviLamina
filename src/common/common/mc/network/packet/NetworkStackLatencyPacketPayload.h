@@ -6,7 +6,15 @@ struct NetworkStackLatencyPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mCreateTime;
-    ::ll::TypedStorage<1, 1, bool>                                    mFromServer;
+    ::std::chrono::steady_clock::time_point mCreateTime;
+    bool                                    mFromServer;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NetworkStackLatencyPacketPayload() = default;
+
+    NetworkStackLatencyPacketPayload(::std::chrono::steady_clock::time_point const, bool const);
     // NOLINTEND
 };

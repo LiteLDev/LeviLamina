@@ -17,12 +17,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::cereal::ContextArea>                mContextArea;
-    ::ll::TypedStorage<1, 1, ::cereal::SerializationTraits>        mSerializationTraits;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>>                mScope;
-    ::ll::TypedStorage<1, 1, ::cereal::internal::DescriptionExtra> mExtraInfo;
-    ::ll::TypedStorage<1, 1, bool>                                 mIgnoreDeprecatedMembers;
-    ::ll::TypedStorage<1, 1, bool>                                 mIsTopLevel;
+    ::cereal::ContextArea                mContextArea;
+    ::cereal::SerializationTraits        mSerializationTraits;
+    ::std::optional<uint>                mScope;
+    ::cereal::internal::DescriptionExtra mExtraInfo;
+    bool                                 mIgnoreDeprecatedMembers;
+    bool                                 mIsTopLevel;
     // NOLINTEND
 };
 

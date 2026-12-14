@@ -15,4 +15,10 @@ public:
 
     virtual ::std::vector<::std::shared_ptr<::IScriptPluginSource>> const& getPluginSources() const = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IScriptPluginSourceEnumerator() = default;
+    // NOLINTEND
 };

@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class CornerHandleFlag : uchar {
-    Z = 1,
-    Y = 2,
-    X = 4,
+    CORNER_HANDLE_FLAG_Z = 1,
+    CORNER_HANDLE_FLAG_Y = 2,
+    CORNER_HANDLE_FLAG_X = 4,
 };

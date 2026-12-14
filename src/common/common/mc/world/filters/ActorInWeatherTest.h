@@ -7,9 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Json { class Value; }
 struct FilterContext;
 struct FilterInputs;
-namespace Json { class Value; }
 // clang-format on
 
 class ActorInWeatherTest : public ::FilterTest {
@@ -26,14 +26,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk5d8074;
+    ::ll::UntypedStorage<4, 4> mUnkdd7135;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorInWeatherTest& operator=(ActorInWeatherTest const&);
-    ActorInWeatherTest(ActorInWeatherTest const&);
-    ActorInWeatherTest();
 
 public:
     // virtual functions
@@ -47,6 +41,16 @@ public:
     virtual ::std::optional<::std::variant<bool, int, float, ::std::string>> getValue() const /*override*/;
 
     virtual ::Json::Value _serializeValue() const /*override*/;
+
+    virtual ~ActorInWeatherTest() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorInWeatherTest& operator=(ActorInWeatherTest const&);
+    ActorInWeatherTest();
+    ActorInWeatherTest(ActorInWeatherTest const&);
     // NOLINTEND
 
 public:
@@ -61,7 +65,13 @@ public:
     MCNAPI ::std::optional<::std::variant<bool, int, float, ::std::string>> $getValue() const;
 
     MCNAPI ::Json::Value $_serializeValue() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

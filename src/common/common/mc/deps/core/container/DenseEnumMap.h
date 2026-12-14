@@ -4,7 +4,7 @@
 
 namespace Bedrock {
 
-template <typename T0, typename T1, int T2>
+template <typename T0, typename T1, T0 T2>
 class DenseEnumMap {};
 
 } // namespace Bedrock

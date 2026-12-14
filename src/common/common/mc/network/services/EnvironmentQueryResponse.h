@@ -13,15 +13,9 @@ struct EnvironmentQueryResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnkd85b5a;
-    ::ll::UntypedStorage<8, 64> mUnkd6b7df;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk73e169;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk4e3d91;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EnvironmentQueryResponse& operator=(EnvironmentQueryResponse const&);
-    EnvironmentQueryResponse(EnvironmentQueryResponse const&);
-    EnvironmentQueryResponse();
 
 public:
     // member functions
@@ -30,7 +24,7 @@ public:
         ::Bedrock::Services::discovery::model::EnvironmentQueryResponseData&& responseData
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string GetDefaultEnvironment() const;
 
     MCNAPI ::std::string GetPropertyValue(::std::string const& serviceName, ::std::string const& propertyKey) const;
@@ -41,9 +35,21 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EnvironmentQueryResponse() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EnvironmentQueryResponse& operator=(EnvironmentQueryResponse const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::Services::discovery::model::EnvironmentQueryResponseData&& responseData);
+    MCNAPI void* $constructor(::Bedrock::Services::discovery::model::EnvironmentQueryResponseData&& responseData);
     // NOLINTEND
 };
 

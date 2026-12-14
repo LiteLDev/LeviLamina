@@ -21,27 +21,21 @@ struct ContextConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk785f32;
-    ::ll::UntypedStorage<8, 32> mUnk8946f9;
-    ::ll::UntypedStorage<8, 96> mUnkc9edc0;
-    ::ll::UntypedStorage<8, 32> mUnk8d4a5a;
-    ::ll::UntypedStorage<1, 1>  mUnkae7c5b;
-    ::ll::UntypedStorage<8, 24> mUnk8dcce4;
-    ::ll::UntypedStorage<4, 4>  mUnke423f8;
-    ::ll::UntypedStorage<4, 8>  mUnk67ca24;
-    ::ll::UntypedStorage<4, 8>  mUnkcb7615;
-    ::ll::UntypedStorage<8, 40> mUnk3c790a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk19e278;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk653858;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 80)> mUnk93976a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka5bf3d;
+    ::ll::UntypedStorage<1, 1>                     mUnk154d2f;
+    ::ll::UntypedStorage<8, 24>                    mUnk4bb7fd;
+    ::ll::UntypedStorage<4, 4>                     mUnkd5081e;
+    ::ll::UntypedStorage<4, 8>                     mUnkf36864;
+    ::ll::UntypedStorage<4, 8>                     mUnkfb63e5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk740879;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ContextConfig();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ContextConfig(::Scripting::ContextConfig const&);
-
     MCNAPI ContextConfig(
         ::std::string                                        runtimeName_,
         ::std::string                                        manifestUUID_,
@@ -54,19 +48,25 @@ public:
         ::std::optional<::Scripting::ContextBaseGameVersion> baseGameVersion_
     );
 
-    MCNAPI ::Scripting::ContextConfig& operator=(::Scripting::ContextConfig&&);
+    MCNAPI ContextConfig(::Scripting::ContextConfig const&);
+
+    MCNAPI ~ContextConfig();
 
     MCNAPI ::Scripting::ContextConfig& operator=(::Scripting::ContextConfig const&);
 
-    MCNAPI ~ContextConfig();
+    MCNAPI ::Scripting::ContextConfig& operator=(::Scripting::ContextConfig&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContextConfig();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Scripting::ContextConfig const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string                                        runtimeName_,
         ::std::string                                        manifestUUID_,
         ::Scripting::ModuleDescriptor                        moduleDescriptor_,
@@ -77,12 +77,14 @@ public:
         ::std::optional<::Scripting::ContextCommandVersion>  commandVersion_,
         ::std::optional<::Scripting::ContextBaseGameVersion> baseGameVersion_
     );
+
+    MCNAPI void* $constructor(::Scripting::ContextConfig const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

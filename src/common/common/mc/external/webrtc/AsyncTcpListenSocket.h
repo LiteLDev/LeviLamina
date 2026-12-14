@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/external/sigslot/has_slots.h"
+#include "mc/external/sigslot/signal_with_thread_policy.h"
 #include "mc/external/webrtc/AsyncListenSocket.h"
 
 // auto generated forward declare list
@@ -17,14 +19,8 @@ class AsyncTcpListenSocket : public ::webrtc::AsyncListenSocket {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk3a450b;
+    ::ll::UntypedStorage<8, 8> mUnk4e7424;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncTcpListenSocket& operator=(AsyncTcpListenSocket const&);
-    AsyncTcpListenSocket(AsyncTcpListenSocket const&);
-    AsyncTcpListenSocket();
 
 public:
     // virtual functions
@@ -47,9 +43,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncTcpListenSocket& operator=(AsyncTcpListenSocket const&);
+    AsyncTcpListenSocket();
+    AsyncTcpListenSocket(AsyncTcpListenSocket const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::unique_ptr<::webrtc::Socket> socket);
+    MCNAPI void* $constructor(::std::unique_ptr<::webrtc::Socket> socket);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -60,8 +72,6 @@ public:
     MCNAPI ::webrtc::SocketAddress $GetLocalAddress() const;
 
     MCNAPI void $HandleIncomingConnection(::webrtc::Socket* socket);
-
-
     // NOLINTEND
 
 public:

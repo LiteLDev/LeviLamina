@@ -12,14 +12,14 @@ struct MoveRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::AABB>            mOriginalAABBShape;
-    ::ll::TypedStorage<4, 24, ::AABB>            mMoveCollisionLastFetchedBox;
-    ::ll::TypedStorage<4, 12, ::Vec3>            mPreCollisionSpeed;
-    ::ll::TypedStorage<4, 12, ::Vec3>            mSpeed;
-    ::ll::TypedStorage<4, 12, ::Vec3>            mMaxDepenetration;
-    ::ll::TypedStorage<1, 1, bool>               mIsPenetrating;
-    ::ll::TypedStorage<1, 1, bool>               mSneaking;
-    ::ll::TypedStorage<8, 56, ::CollisionShapes> mCollisionShapes;
-    ::ll::TypedStorage<4, 8, ::Vec2>             mPreviousHorizontalDelta;
+    ::AABB            mOriginalAABBShape;
+    ::AABB            mMoveCollisionLastFetchedBox;
+    ::Vec3            mPreCollisionSpeed;
+    ::Vec3            mSpeed;
+    ::Vec3            mMaxDepenetration;
+    bool              mIsPenetrating;
+    bool              mSneaking;
+    ::CollisionShapes mCollisionShapes;
+    ::Vec2            mPreviousHorizontalDelta;
     // NOLINTEND
 };

@@ -7,6 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Vec3;
+#endif
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -16,8 +19,7 @@ struct SelectionBoxComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 28, ::std::variant<bool, ::SharedTypes::v1_26_20::BlockDefinition::BoundingBoxData>>
-        mSelectionBox;
+    ::std::variant<bool, ::SharedTypes::v1_26_20::BlockDefinition::BoundingBoxData> mSelectionBox;
     // NOLINTEND
 
 public:
@@ -29,6 +31,12 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Vec3 const& MAX_BOUNDS();
+
+    MCNAPI static ::Vec3 const& MIN_BOUNDS();
+#endif
+
     MCNAPI static ::std::string_view const& NameId();
     // NOLINTEND
 };

@@ -20,12 +20,12 @@ struct BlockRedstoneProducerDescription
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, schar>                                  mPower;
-    ::ll::TypedStorage<2, 4, ::std::optional<::SharedTypes::Facing>> mStronglyPoweredFace;
-    ::ll::TypedStorage<1, 1, ::Bedrock::EnumSet<::Facing::Name, 6>>  mConnectedFaces;
-    ::ll::TypedStorage<1, 1, bool>                                   mIsTransformRelative;
-    ::ll::TypedStorage<1, 1, bool>                                   mAllowPowerUp;
-    ::ll::TypedStorage<1, 1, bool>                                   mAllowPowerDown;
+    schar                                  mPower;
+    ::std::optional<::SharedTypes::Facing> mStronglyPoweredFace;
+    ::ll::UntypedStorage<1, 1>             mConnectedFaces;
+    bool                                   mIsTransformRelative;
+    bool                                   mAllowPowerUp;
+    bool                                   mAllowPowerDown;
     // NOLINTEND
 
 public:
@@ -40,6 +40,40 @@ public:
     virtual ::CompoundTag buildUnboundDataNetworkTag() const /*override*/;
 
     virtual void initializeUnboundDataFromNetwork(::CompoundTag const& tag) /*override*/;
+
+    virtual ~BlockRedstoneProducerDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockRedstoneProducerDescription(
+        int                                                   outputPower,
+        uchar                                                 stronglyPoweredFace,
+        ::Bedrock::EnumSet<::Facing::Name, (::Facing::Name)6> connectedFaces,
+        bool                                                  isTransformRelative,
+        bool                                                  allowPowerUp,
+        bool                                                  allowPowerDown
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockRedstoneProducerDescription() = default;
+
+#if !defined(LL_PLAT_A)
+    BlockRedstoneProducerDescription(
+        int                                                   outputPower,
+        uchar                                                 stronglyPoweredFace,
+        ::Bedrock::EnumSet<::Facing::Name, (::Facing::Name)6> connectedFaces,
+        bool                                                  isTransformRelative,
+        bool                                                  allowPowerUp,
+        bool                                                  allowPowerDown
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -55,6 +89,21 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        int                                                   outputPower,
+        uchar                                                 stronglyPoweredFace,
+        ::Bedrock::EnumSet<::Facing::Name, (::Facing::Name)6> connectedFaces,
+        bool                                                  isTransformRelative,
+        bool                                                  allowPowerUp,
+        bool                                                  allowPowerDown
+    );
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string const& $getName() const;
@@ -66,8 +115,6 @@ public:
     MCNAPI ::CompoundTag $buildUnboundDataNetworkTag() const;
 
     MCNAPI void $initializeUnboundDataFromNetwork(::CompoundTag const& tag);
-
-
     // NOLINTEND
 
 public:

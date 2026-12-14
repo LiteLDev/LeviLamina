@@ -2,12 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/utility/typeid_t.h"
-
 // auto generated forward declare list
 // clang-format off
 class ITickingSystem;
+namespace Bedrock { template <typename T0> class typeid_t; }
 struct ComponentInfo;
 struct EntitySystemTickingMode;
 struct ISystem;
@@ -28,12 +26,23 @@ public:
     // NOLINTBEGIN
     virtual ~IEntitySystemsCollection() = default;
 
+#if !defined(LL_PLAT_A)
     virtual void registerTickingSystem(
         ::gsl::span<::Bedrock::typeid_t<::SystemCategory> const> categories,
         ::std::unique_ptr<::ITickingSystem>                      system,
         ::SystemInfo const&                                      info,
         ::EntitySystemTickingMode                                tickingMode
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void registerTickingSystem(
+        ::gsl::span<::Bedrock::typeid_t<::SystemCategory> const>,
+        ::std::unique_ptr<::ITickingSystem>,
+        ::SystemInfo const&,
+        ::EntitySystemTickingMode
+    ) = 0;
+#endif
 
     virtual void registerSystem(::std::unique_ptr<::ISystem> system, ::SystemInfo const& info) = 0;
 
@@ -60,5 +69,13 @@ public:
     virtual void initPerfHints() = 0;
 
     virtual bool _isValidIndex(uint index) const = 0;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool isValidTickingSystemId(::TickingSystemId id) const;
+#endif
     // NOLINTEND
 };

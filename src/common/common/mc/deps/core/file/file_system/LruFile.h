@@ -3,12 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/file/file_system/FileImpl.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Core { class FileOpenMode; }
+namespace Core { class FileSystemImpl; }
+namespace Core { class PathView; }
 namespace Core { class Result; }
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 namespace Core {
@@ -17,15 +20,9 @@ class LruFile : public ::Core::FileImpl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkbe8510;
-    ::ll::UntypedStorage<8, 32> mUnkf989ef;
+    ::ll::UntypedStorage<8, 8>                     mUnk31e030;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc353fa;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LruFile& operator=(LruFile const&);
-    LruFile(LruFile const&);
-    LruFile();
 
 public:
     // virtual functions
@@ -59,6 +56,22 @@ public:
     virtual ::Core::Result _getSize(uint64*) /*override*/;
 
     virtual ::Core::Result _getRemainingSize(uint64*) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LruFile(::Core::FileSystemImpl*, ::Core::FileOpenMode, ::Core::PathView, ::std::unique_ptr<::Core::FileImpl>);
+
+    LruFile(::Core::LruFile const&) = default;
+
+    ::Core::LruFile& operator=(::Core::LruFile const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LruFile();
     // NOLINTEND
 };
 

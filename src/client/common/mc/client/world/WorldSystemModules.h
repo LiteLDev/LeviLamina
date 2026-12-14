@@ -33,33 +33,47 @@ struct WorldSystemModules {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsEditorMode;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::ExternalServerWorldList>>       mExternalServerWorldList;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::FriendServerWorldList>>         mFriendServerWorldList;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::World::LocalWorldList>>               mLocalWorldList;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::ThirdPartyWorldList>>           mThirdPartyWorldList;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::LanServerWorldList>>            mLanServerWorldList;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::WorldResourcePackHandler>>      mWorldResourcePackHandler;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::WorldStorageHandler>>           mWorldStorageHandler;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::WorldEditor>>                   mWorldEditor;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::IWorldCloudSyncer>>             mWorldCloudSyncer;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::World::WorldActivitySessionTracker>>  mWorldActivitySessionTracker;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::World::RecentlyPlayedSessionTracker>> mRecentlyPlayedSessionTracker;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::LocalWorldStarter>>             mLocalWorldStarter;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::NetworkWorldJoiner>>            mNetworkWorldJoiner;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::WorldTransferer>>               mWorldTransferer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::InfiniteWorldConverter>>        mWorldSizeConverter;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::WorldPlayerListTracker>>        mWorldPlayerListTracker;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::FeaturedWorldTemplateManager>>  mFeaturedWorldTemplateManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::MarketplacePassWorldTemplateManager>>
-        mMarketplacePassWorldTemplateManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::OwnedWorldTemplateManager>> mOwnedWorldTemplateManager;
+    bool                                                            mIsEditorMode;
+    ::std::unique_ptr<::World::ExternalServerWorldList>             mExternalServerWorldList;
+    ::std::unique_ptr<::World::FriendServerWorldList>               mFriendServerWorldList;
+    ::std::shared_ptr<::World::LocalWorldList>                      mLocalWorldList;
+    ::std::unique_ptr<::World::ThirdPartyWorldList>                 mThirdPartyWorldList;
+    ::std::unique_ptr<::World::LanServerWorldList>                  mLanServerWorldList;
+    ::std::unique_ptr<::World::WorldResourcePackHandler>            mWorldResourcePackHandler;
+    ::std::unique_ptr<::World::WorldStorageHandler>                 mWorldStorageHandler;
+    ::std::unique_ptr<::World::WorldEditor>                         mWorldEditor;
+    ::std::unique_ptr<::World::IWorldCloudSyncer>                   mWorldCloudSyncer;
+    ::std::shared_ptr<::World::WorldActivitySessionTracker>         mWorldActivitySessionTracker;
+    ::std::shared_ptr<::World::RecentlyPlayedSessionTracker>        mRecentlyPlayedSessionTracker;
+    ::std::unique_ptr<::World::LocalWorldStarter>                   mLocalWorldStarter;
+    ::std::unique_ptr<::World::NetworkWorldJoiner>                  mNetworkWorldJoiner;
+    ::std::unique_ptr<::World::WorldTransferer>                     mWorldTransferer;
+    ::std::unique_ptr<::World::InfiniteWorldConverter>              mWorldSizeConverter;
+    ::std::unique_ptr<::World::WorldPlayerListTracker>              mWorldPlayerListTracker;
+    ::std::unique_ptr<::World::FeaturedWorldTemplateManager>        mFeaturedWorldTemplateManager;
+    ::std::unique_ptr<::World::MarketplacePassWorldTemplateManager> mMarketplacePassWorldTemplateManager;
+    ::std::unique_ptr<::World::OwnedWorldTemplateManager>           mOwnedWorldTemplateManager;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~WorldSystemModules();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WorldSystemModules() = default;
+
+    WorldSystemModules(::World::WorldSystemModules&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldSystemModules& operator=(WorldSystemModules const&);
+    WorldSystemModules(WorldSystemModules const&);
     // NOLINTEND
 
 public:
@@ -74,7 +88,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

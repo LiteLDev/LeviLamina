@@ -4,7 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/actor/ActorDamageCause.h"
+#endif
 #include "mc/world/actor/ActorEvent.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/animal/Animal.h"
 
 // auto generated forward declare list
@@ -16,7 +20,6 @@ class ActorHurtResult;
 class CompoundTag;
 class DataLoadHelper;
 class EntityContext;
-class Mob;
 struct ActorDefinitionIdentifier;
 struct HurtParameters;
 // clang-format on
@@ -25,17 +28,13 @@ class Wolf : public ::Animal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mShakeAnim;
-    ::ll::TypedStorage<4, 4, float> mShakeAnimO;
-    ::ll::TypedStorage<4, 4, float> mInterestedAngle;
-    ::ll::TypedStorage<4, 4, float> mInterestedAngleO;
-    ::ll::TypedStorage<1, 1, bool>  mIsWet;
-    ::ll::TypedStorage<1, 1, bool>  mIsShaking;
+    float mShakeAnim;
+    float mShakeAnimO;
+    float mInterestedAngle;
+    float mInterestedAngleO;
+    bool  mIsWet;
+    bool  mIsShaking;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Wolf();
 
 public:
     // virtual functions
@@ -58,6 +57,8 @@ public:
 
     virtual ::ActorHurtResult
     _hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters) /*override*/;
+
+    virtual ~Wolf() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -71,13 +72,38 @@ public:
 
     MCNAPI void _updateTintColor();
 
+#if defined(LL_PLAT_A)
+    MCNAPI float getHeadRollAngle(float a);
+
+    MCNAPI float getShakeAnim() const;
+
+    MCNAPI float getTailAngle();
+
+    MCNAPI bool isShaking() const;
+#endif
+
     MCNAPI void postNormalTick();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Wolf();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::SharedTypes::Legacy::LevelSoundEvent>
+    getCustomHurtSound(::Mob const& mob, ::SharedTypes::Legacy::ActorDamageCause cause);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -105,8 +131,6 @@ public:
 
     MCNAPI ::ActorHurtResult
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
-
-
     // NOLINTEND
 
 public:

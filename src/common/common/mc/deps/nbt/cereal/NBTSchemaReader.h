@@ -5,7 +5,12 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/schema/SchemaRWType.h"
 #include "mc/deps/cereal/schema/SchemaReader.h"
-#include "mc/platform/Result.h"
+
+// auto generated forward declare list
+// clang-format off
+class Tag;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+// clang-format on
 
 class NBTSchemaReader : public ::cereal::SchemaReader {
 public:
@@ -19,29 +24,26 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnkf5c495;
-        ::ll::UntypedStorage<8, 16> mUnk2f9cfd;
+        ::ll::UntypedStorage<8, 8>  mUnk86e91c;
+        ::ll::UntypedStorage<8, 16> LL_PLATVAL_CA(mUnkdd3cd5, mUnkc16b69);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         State& operator=(State const&);
-        State(State const&);
         State();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkeee2fe;
-    ::ll::UntypedStorage<8, 8>  mUnkf954e9;
+    ::ll::UntypedStorage<8, 24> mUnk9d99a7;
+    ::ll::UntypedStorage<8, 8>  mUnkce3107;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NBTSchemaReader& operator=(NBTSchemaReader const&);
-    NBTSchemaReader(NBTSchemaReader const&);
-    NBTSchemaReader();
 
 public:
     // virtual functions
@@ -76,8 +78,15 @@ public:
 
     virtual ::Bedrock::Result<::std::string> asString(uint64 maxInputLength) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::Bedrock::Result<void>
     asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::Bedrock::Result<void>
+    asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength) /*override*/;
+#endif
 
     virtual ::std::optional<bool> additionalDataAsBool() /*override*/;
 
@@ -97,13 +106,51 @@ public:
 
     virtual void pop() /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~NBTSchemaReader() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~NBTSchemaReader() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit NBTSchemaReader(::gsl::not_null<::Tag const*> tag);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit NBTSchemaReader(::gsl::not_null<::Tag const*> tag);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NBTSchemaReader& operator=(NBTSchemaReader const&);
+    NBTSchemaReader();
+    NBTSchemaReader(NBTSchemaReader const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::gsl::not_null<::Tag const*> tag);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -139,8 +186,15 @@ public:
 
     MCNAPI ::Bedrock::Result<::std::string> $asString(uint64 maxInputLength);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::Result<void>
     $asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Result<void>
+    $asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength);
+#endif
 
     MCNAPI ::std::optional<bool> $additionalDataAsBool();
 
@@ -159,8 +213,6 @@ public:
     MCNAPI void $pushElement(uint64 index);
 
     MCNAPI void $pop();
-
-
     // NOLINTEND
 
 public:

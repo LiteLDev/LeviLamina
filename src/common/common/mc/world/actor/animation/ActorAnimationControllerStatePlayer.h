@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/molang/MolangVersion.h"
+#endif
 #include "mc/world/actor/SkeletalHierarchyIndex.h"
 #include "mc/world/actor/animation/ActorAnimationPlayer.h"
 #include "mc/world/actor/animation/ActorAnimationType.h"
@@ -11,31 +14,28 @@
 // clang-format off
 class ActorAnimationControllerPlayer;
 class ActorAnimationControllerState;
+#if defined(LL_PLAT_A)
+class ActorSkeletalAnimationPtr;
+#endif
 class AnimationComponent;
 class ApplyAnimationContext;
 class BoneOrientation;
 class ExpressionNode;
 class HashedString;
 class RenderParams;
-struct AnimationVisitor;
 namespace Util { struct HashStringHashGreater; }
+struct AnimationVisitor;
 // clang-format on
 
 class ActorAnimationControllerStatePlayer : public ::ActorAnimationPlayer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorAnimationControllerPlayer&>                         mOwner;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ActorAnimationControllerState>>       mControllerState;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ActorAnimationPlayer>>> mAnimationPlayers;
-    ::ll::TypedStorage<4, 4, float>                                                     mStateTime;
+    ::ActorAnimationControllerPlayer&                        mOwner;
+    ::std::shared_ptr<::ActorAnimationControllerState>       mControllerState;
+    ::std::vector<::std::shared_ptr<::ActorAnimationPlayer>> mAnimationPlayers;
+    float                                                    mStateTime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorAnimationControllerStatePlayer& operator=(ActorAnimationControllerStatePlayer const&);
-    ActorAnimationControllerStatePlayer(ActorAnimationControllerStatePlayer const&);
-    ActorAnimationControllerStatePlayer();
 
 public:
     // virtual functions
@@ -62,12 +62,14 @@ public:
     virtual ::HashedString const& getRawName() const /*override*/;
 
     virtual void visit(::AnimationVisitor&& dispatcher) /*override*/;
+
+    virtual ~ActorAnimationControllerStatePlayer() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ActorAnimationControllerStatePlayer(
         ::HashedString const&                                      friendlyName,
         ::ActorAnimationControllerPlayer&                          owner,
@@ -77,13 +79,36 @@ public:
         ::std::set<::HashedString, ::Util::HashStringHashGreater>& animationControllerNameStack
     );
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addAnimation(
+        ::AnimationComponent&       animationComponent,
+        ::HashedString const&       friendlyName,
+        ::ActorSkeletalAnimationPtr animation
+    );
+
+    MCNAPI void addTransition(
+        ::std::string const&  stateName,
+        ::std::string const&  expression,
+        ::MolangVersion const molangVersion,
+        bool                  createEvenIfAlreadyExists
+    );
+
+    MCNAPI bool allAnimationsFinished() const;
+
+    MCNAPI bool anyAnimationsFinished() const;
+
+    MCNAPI float getStateTime() const;
+
+    MCNAPI void setBlendTransitionTime(float time);
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    ActorAnimationControllerStatePlayer(
         ::HashedString const&                                      friendlyName,
         ::ActorAnimationControllerPlayer&                          owner,
         ::std::shared_ptr<::ActorAnimationControllerState>         animationControllerState,
@@ -95,9 +120,41 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorAnimationControllerStatePlayer& operator=(ActorAnimationControllerStatePlayer const&);
+    ActorAnimationControllerStatePlayer();
+    ActorAnimationControllerStatePlayer(ActorAnimationControllerStatePlayer const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::HashedString const&                                      friendlyName,
+        ::ActorAnimationControllerPlayer&                          owner,
+        ::std::shared_ptr<::ActorAnimationControllerState>         animationControllerState,
+        ::AnimationComponent&                                      animationComponent,
+        ::ExpressionNode const&                                    blendExpression,
+        ::std::set<::HashedString, ::Util::HashStringHashGreater>& animationControllerNameStack
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $applyToPose(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $applyToPose(
         ::ApplyAnimationContext const&                                                    applyContext,
         ::RenderParams&                                                                   renderParams,
         ::std::unordered_map<::SkeletalHierarchyIndex, ::std::vector<::BoneOrientation>>& destBoneOrientationsMap,
@@ -119,7 +176,13 @@ public:
     MCNAPI ::HashedString const& $getRawName() const;
 
     MCNAPI void $visit(::AnimationVisitor&& dispatcher);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

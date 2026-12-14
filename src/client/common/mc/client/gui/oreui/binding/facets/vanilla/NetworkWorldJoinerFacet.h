@@ -34,31 +34,25 @@ class NetworkWorldJoinerFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Ne
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::World::NetworkWorldJoiner&>                          mNetworkWorldJoiner;
-    ::ll::TypedStorage<8, 8, ::DateManager const&>                                  mDateManager;
-    ::ll::TypedStorage<8, 8, ::IEntitlementManager&>                                mEntitlementManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlatformMultiplayerRestrictions>>  mPlatformMultiplayerRestrictions;
-    ::ll::TypedStorage<8, 64, ::brstd::move_only_function<bool()>>                  mIsUsingUnifiedJoinRealmFlow;
-    ::ll::TypedStorage<8, 80, ::std::optional<::OreUI::RealmJoinFailureData>>       mRealmJoinFailureData;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Editor::IEditorManager>> mEditorManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Parties::PartySystem>>   mPartySystem;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::User>>                    mCurrentUser;
-    ::ll::TypedStorage<8, 8, ::OreUI::Router&>                                      mUiRouter;
-    ::ll::TypedStorage<1, 1, bool>                                                  mIsDirty;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUI::NetworkWorldJoinerSharedData>> mSharedData;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mRealmsWorldJoinerJoinRealmWorldResultSubscription;
+    ::World::NetworkWorldJoiner&                             mNetworkWorldJoiner;
+    ::DateManager const&                                     mDateManager;
+    ::IEntitlementManager&                                   mEntitlementManager;
+    ::std::unique_ptr<::PlatformMultiplayerRestrictions>     mPlatformMultiplayerRestrictions;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>           mIsUsingUnifiedJoinRealmFlow;
+    ::std::optional<::OreUI::RealmJoinFailureData>           mRealmJoinFailureData;
+    ::Bedrock::NonOwnerPointer<::Editor::IEditorManager>     mEditorManager;
+    ::Bedrock::NonOwnerPointer<::Parties::PartySystem>       mPartySystem;
+    ::std::shared_ptr<::Social::User>                        mCurrentUser;
+    ::OreUI::Router&                                         mUiRouter;
+    bool                                                     mIsDirty;
+    ::std::shared_ptr<::OreUI::NetworkWorldJoinerSharedData> mSharedData;
+    ::Bedrock::PubSub::Subscription                          mRealmsWorldJoinerJoinRealmWorldResultSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkWorldJoinerFacet& operator=(NetworkWorldJoinerFacet const&);
-    NetworkWorldJoinerFacet(NetworkWorldJoinerFacet const&);
-    NetworkWorldJoinerFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NetworkWorldJoinerFacet() /*override*/ = default;
+    virtual ~NetworkWorldJoinerFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -132,15 +126,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkWorldJoinerFacet& operator=(NetworkWorldJoinerFacet const&);
+    NetworkWorldJoinerFacet();
+    NetworkWorldJoinerFacet(NetworkWorldJoinerFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[27]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::World::NetworkWorldJoiner&                         networkWorldJoiner,
         ::ui::ProgressScreenNavigation                       progressScreenNavigation,
         ::DateManager const&                                 dateManager,
@@ -155,9 +163,23 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

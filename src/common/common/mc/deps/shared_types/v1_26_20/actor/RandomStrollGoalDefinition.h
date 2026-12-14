@@ -16,10 +16,10 @@ struct RandomStrollGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSpeedModifier;
-    ::ll::TypedStorage<4, 4, int>   mXZDist;
-    ::ll::TypedStorage<4, 4, int>   mYDist;
-    ::ll::TypedStorage<4, 4, int>   mInterval;
+    float mSpeedModifier;
+    int   mXZDist;
+    int   mYDist;
+    int   mInterval;
     // NOLINTEND
 
 public:
@@ -31,7 +31,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

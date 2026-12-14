@@ -16,13 +16,9 @@ class DataProviderManager_DEPRECATED {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SuggestedContentOffersProvider>> mSuggestedContentOffersProvider;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUI::WorldSettingsProvider_DEPRECATED>> mWorldSettingsProvider;
+    ::std::shared_ptr<::SuggestedContentOffersProvider>          mSuggestedContentOffersProvider;
+    ::std::shared_ptr<::OreUI::WorldSettingsProvider_DEPRECATED> mWorldSettingsProvider;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DataProviderManager_DEPRECATED();
 
 public:
     // member functions
@@ -31,12 +27,25 @@ public:
         ::IMinecraftGame&                        minecraftGame,
         ::std::shared_ptr<::MainMenuScreenModel> mainMenuScreenModel
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::SuggestedContentOffersProvider> getSuggestedContentOffersProvider();
+
+    MCNAPI ::std::shared_ptr<::OreUI::WorldSettingsProvider_DEPRECATED> getWorldSettingsProvider();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataProviderManager_DEPRECATED();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IMinecraftGame& minecraftGame, ::std::shared_ptr<::MainMenuScreenModel> mainMenuScreenModel);
+    MCNAPI void*
+    $constructor(::IMinecraftGame& minecraftGame, ::std::shared_ptr<::MainMenuScreenModel> mainMenuScreenModel);
     // NOLINTEND
 };
 

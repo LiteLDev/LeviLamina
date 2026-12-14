@@ -5,11 +5,13 @@
 // auto generated inclusion list
 #include "mc/deps/shared_types/v1_26_20/block/MaterialType.h"
 
-class Material {
+class Material : public ::ll::IndirectReturn<Material> {
 public:
     // Material inner types declare
     // clang-format off
+#if !defined(LL_PLAT_A)
     class Builder;
+#endif
     // clang-format on
 
     // Material inner types define
@@ -22,20 +24,74 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::MaterialType> mType;
-    bool                                                            mNeverBuildable      : 1;
-    bool                                                            mLiquid              : 1;
-    bool                                                            mBlocksMotion        : 1;
-    bool                                                            mBlocksPrecipitation : 1;
-    bool                                                            mSolid               : 1;
-    bool                                                            mSuperHot            : 1;
+    ::SharedTypes::v1_26_20::MaterialType mType;
+    bool                                  mNeverBuildable      : 1;
+    bool                                  mLiquid              : 1;
+    bool                                  mBlocksMotion        : 1;
+    bool                                  mBlocksPrecipitation : 1;
+    bool                                  mSolid               : 1;
+    bool                                  mSuperHot            : 1;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool getBlocksMotion() const;
+
+    MCNAPI bool isLiquid() const;
+
+    MCNAPI bool isSolid() const;
+
+    MCNAPI bool isSolidBlocking() const;
+
+    MCNAPI bool isSuperHot() const;
+
+    MCNAPI bool isTopSolid(bool includeWater, bool includeLeaves) const;
+
+    MCNAPI bool isType(::SharedTypes::v1_26_20::MaterialType type) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Material(::SharedTypes::v1_26_20::MaterialType, ::Material::Settings);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Material();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Material const& getMaterial(::SharedTypes::v1_26_20::MaterialType type);
+#endif
     // NOLINTEND
 };
 
-class Material::Builder {
+#if !defined(LL_PLAT_A)
+class Material::Builder : public ::ll::IndirectReturn<Builder> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::Material> mMaterial;
+    ::Material mMaterial;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Builder(::SharedTypes::v1_26_20::MaterialType, ::Material::Settings);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Builder();
     // NOLINTEND
 };
+#endif

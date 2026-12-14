@@ -19,29 +19,29 @@ class JsepSessionDescription : public ::webrtc::SessionDescriptionInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnka6f262;
-    ::ll::UntypedStorage<8, 32> mUnk45b0d1;
-    ::ll::UntypedStorage<8, 32> mUnkf608db;
-    ::ll::UntypedStorage<4, 4>  mUnk429f56;
-    ::ll::UntypedStorage<8, 24> mUnk9b3179;
+    ::ll::UntypedStorage<8, 8>                     mUnkf78928;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd19a99;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka6fb1b;
+    ::ll::UntypedStorage<4, 4>                     mUnkdec66d;
+    ::ll::UntypedStorage<8, 24>                    mUnke7651b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JsepSessionDescription& operator=(JsepSessionDescription const&);
-    JsepSessionDescription(JsepSessionDescription const&);
-    JsepSessionDescription();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~JsepSessionDescription() /*override*/ = default;
+    virtual ~JsepSessionDescription() /*override*/;
 
     virtual ::std::unique_ptr<::webrtc::SessionDescriptionInterface> Clone() const /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual ::webrtc::SessionDescription* description() /*override*/;
+#endif
+
     virtual ::webrtc::SessionDescription const* description() const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::webrtc::SessionDescription* description() /*override*/;
+#endif
 
     virtual ::std::string session_id() const /*override*/;
 
@@ -65,6 +65,23 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit JsepSessionDescription(::std::string const& type);
+
+    MCNAPI explicit JsepSessionDescription(::webrtc::SdpType type);
+#endif
+
+    MCNAPI JsepSessionDescription(
+        ::webrtc::SdpType                               type,
+        ::std::unique_ptr<::webrtc::SessionDescription> description,
+        ::std::string_view                              session_id,
+        ::std::string_view                              session_version
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI int GetMediasectionIndex(::std::string_view mid) const;
+#endif
+
     MCNAPI bool GetMediasectionIndex(::webrtc::IceCandidate const* candidate, uint64* index) const;
 
     MCNAPI bool Initialize(
@@ -73,7 +90,43 @@ public:
         ::std::string const&                            session_version
     );
 
-    MCNAPI JsepSessionDescription(
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsValidMLineIndex(int index) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit JsepSessionDescription(::std::string const& type);
+#endif
+
+    JsepSessionDescription(::webrtc::JsepSessionDescription const&) = default;
+
+#if !defined(LL_PLAT_A)
+    explicit JsepSessionDescription(::webrtc::SdpType type);
+#endif
+
+    ::webrtc::JsepSessionDescription& operator=(::webrtc::JsepSessionDescription const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JsepSessionDescription();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& type);
+
+    MCNAPI void* $constructor(::webrtc::SdpType type);
+#endif
+
+    MCNAPI void* $constructor(
         ::webrtc::SdpType                               type,
         ::std::unique_ptr<::webrtc::SessionDescription> description,
         ::std::string_view                              session_id,
@@ -82,14 +135,11 @@ public:
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::webrtc::SdpType                               type,
-        ::std::unique_ptr<::webrtc::SessionDescription> description,
-        ::std::string_view                              session_id,
-        ::std::string_view                              session_version
-    );
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -97,9 +147,15 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::webrtc::SessionDescriptionInterface> $Clone() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::SessionDescription* $description();
+#endif
+
     MCNAPI ::webrtc::SessionDescription const* $description() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::webrtc::SessionDescription* $description();
+#endif
 
     MCNAPI ::std::string $session_id() const;
 
@@ -118,8 +174,6 @@ public:
     MCNAPI ::webrtc::IceCandidateCollection const* $candidates(uint64 mediasection_index) const;
 
     MCNAPI bool $ToString(::std::string* out) const;
-
-
     // NOLINTEND
 
 public:

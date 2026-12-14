@@ -7,6 +7,12 @@
 
 namespace webrtc {
 
-class DataRate : public ::webrtc::rtc_units_impl::RelativeUnit<::webrtc::DataRate> {};
+class DataRate : public ::webrtc::rtc_units_impl::RelativeUnit<::webrtc::DataRate> {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DataRate() = default;
+    // NOLINTEND
+};
 
 } // namespace webrtc

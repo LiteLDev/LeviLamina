@@ -9,7 +9,7 @@ struct ActorDefinitionBreedItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor> mItemDescriptor;
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor> mResultItem;
+    ::ItemDescriptor mItemDescriptor;
+    ::ItemDescriptor mResultItem;
     // NOLINTEND
 };

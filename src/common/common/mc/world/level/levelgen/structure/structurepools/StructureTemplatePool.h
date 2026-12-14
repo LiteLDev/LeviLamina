@@ -17,14 +17,10 @@ class StructureTemplatePool {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                mName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::StructurePoolElement const*>> mTemplates;
-    ::ll::TypedStorage<8, 32, ::std::string>                                mFallback;
+    ::std::string                                mName;
+    ::std::vector<::StructurePoolElement const*> mTemplates;
+    ::std::string                                mFallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StructureTemplatePool();
 
 public:
     // member functions
@@ -35,15 +31,48 @@ public:
         ::std::vector<::std::pair<::StructurePoolElement const*, int>> const& templates
     );
 
-    MCAPI ::std::vector<uint64> getShuffledTemplateIndexes(::Random& random) const;
-
     MCNAPI ~StructureTemplatePool();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getFallback() const;
+
+    MCNAPI int getMaxHeight() const;
+
+    MCNAPI ::StructurePoolElement const* getRandomTemplate(::Random& random) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<uint64> getShuffledTemplateIndexes(::Random& random) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::StructurePoolElement const* getTemplate(uint64 index) const;
+
+    MCNAPI ::std::vector<::StructurePoolElement const*> const& getTemplates() const;
+
+    MCNAPI bool isValid() const;
+
+    MCNAPI uint64 size() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StructureTemplatePool() = default;
+
+    StructureTemplatePool(
+        ::StructureTemplateRegistrationContext,
+        ::std::string_view,
+        ::std::string_view,
+        ::Projection,
+        ::std::initializer_list<::WeightedStructureTemplateRegistration>
+    );
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::std::unique_ptr<::StructureTemplatePool> create(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::unique_ptr<::StructureTemplatePool> create(
         ::StructureTemplateRegistrationContext                           context,
         ::std::string_view                                               name,
         ::std::string_view                                               fallback,
@@ -55,7 +84,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string                                                         name,
         ::std::string                                                         fallback,
         ::std::vector<::std::pair<::StructurePoolElement const*, int>> const& templates
@@ -65,6 +94,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

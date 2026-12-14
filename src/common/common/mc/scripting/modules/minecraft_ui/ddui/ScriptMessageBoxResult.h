@@ -13,15 +13,18 @@ struct ScriptMessageBoxResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnk2bd4fd;
-    ::ll::UntypedStorage<4, 4> mUnkf6cb48;
+    ::ll::UntypedStorage<4, 8> mUnk2a6c1b;
+    ::ll::UntypedStorage<4, 4> mUnk8f63cb;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptMessageBoxResult& operator=(ScriptMessageBoxResult const&);
-    ScriptMessageBoxResult(ScriptMessageBoxResult const&);
     ScriptMessageBoxResult();
+#endif
+    // NOLINTEND
 
 public:
     // static functions

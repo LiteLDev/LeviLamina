@@ -8,14 +8,28 @@ class RtpSendRates {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnk7d8ffe;
+    ::ll::UntypedStorage<8, 40> mUnk1a530a;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtpSendRates() = default;
+
+#if defined(LL_PLAT_A)
+    RtpSendRates(::webrtc::RtpSendRates const&) = default;
+
+    ::webrtc::RtpSendRates& operator=(::webrtc::RtpSendRates const&) = default;
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     RtpSendRates& operator=(RtpSendRates const&);
-    RtpSendRates(RtpSendRates const&);
-    RtpSendRates();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

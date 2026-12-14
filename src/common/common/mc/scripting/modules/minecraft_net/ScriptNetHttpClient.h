@@ -4,29 +4,37 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/script_engine/scripting/Promise.h"
+#if !defined(LL_PLAT_A)
 #include "mc/scripting/modules/minecraft_net/ScriptNetContentEncoding.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class Scheduler;
 namespace ScriptModuleMinecraftNet { class INativeHttpDelegate; }
 namespace ScriptModuleMinecraftNet { class IScriptNetContentEncoder; }
+#if !defined(LL_PLAT_A)
 namespace ScriptModuleMinecraftNet { class ScriptHttpRequestLimitExceededError; }
 namespace ScriptModuleMinecraftNet { class ScriptInternalHttpRequestError; }
 namespace ScriptModuleMinecraftNet { class ScriptMalformedUriError; }
+#endif
 namespace ScriptModuleMinecraftNet { class ScriptNetSerializationRegistry; }
+#if !defined(LL_PLAT_A)
 namespace ScriptModuleMinecraftNet { class ScriptRequestBodyTooLargeError; }
 namespace ScriptModuleMinecraftNet { class ScriptTLSOnlyError; }
 namespace ScriptModuleMinecraftNet { class ScriptUriNotAllowedError; }
+#endif
 namespace ScriptModuleMinecraftNet { struct ScriptNetModuleConfig; }
+#if !defined(LL_PLAT_A)
 namespace ScriptModuleMinecraftNet { struct ScriptNetRequest; }
 namespace ScriptModuleMinecraftNet { struct ScriptNetResponse; }
 namespace Scripting { class ScriptObjectFactory; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct Error; }
+namespace Scripting { template <typename T0, typename... T1> class Promise; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraftNet {
@@ -52,40 +60,38 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, 32> mUnk7040dc;
-            ::ll::UntypedStorage<8, 24> mUnk39c507;
-            ::ll::UntypedStorage<4, 4>  mUnk52f0cd;
-            ::ll::UntypedStorage<1, 2>  mUnkb48fb5;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                 mUnk18142e;
+            ::ll::UntypedStorage<8, 24>                                    mUnkaf4c38;
+            ::ll::UntypedStorage<4, 4>                                     mUnkf8a62c;
+            ::ll::UntypedStorage<LL_PLATVAL_CA(1, 4), LL_PLATVAL_CA(2, 8)> mUnk85a44a;
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
             PreparedRequest& operator=(PreparedRequest const&);
-            PreparedRequest(PreparedRequest const&);
             PreparedRequest();
+#endif
+            // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 80>  mUnk81b151;
-        ::ll::UntypedStorage<8, 8>   mUnk824904;
-        ::ll::UntypedStorage<8, 8>   mUnk3ae71d;
-        ::ll::UntypedStorage<8, 136> mUnk701c9f;
-        ::ll::UntypedStorage<8, 8>   mUnk6b00db;
-        ::ll::UntypedStorage<8, 24>  mUnkb286a1;
-        ::ll::UntypedStorage<8, 8>   mUnk48495f;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnkf4e98e;
+        ::ll::UntypedStorage<8, 8>                                       mUnkc6402a;
+        ::ll::UntypedStorage<8, 8>                                       mUnk116017;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(136, 112)>                 mUnkea85fc;
+        ::ll::UntypedStorage<8, 8>                                       mUnkdac8ce;
+        ::ll::UntypedStorage<8, 24>                                      mUnk518dc7;
+        ::ll::UntypedStorage<8, 8>                                       mUnkad7674;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        RequestProcessor& operator=(RequestProcessor const&);
-        RequestProcessor(RequestProcessor const&);
-        RequestProcessor();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI void _encodeAndSendRequest(
             uint                                                                               requestId,
             ::ScriptModuleMinecraftNet::ScriptNetHttpClient::RequestProcessor::PreparedRequest request,
@@ -118,24 +124,40 @@ public:
             ::Scripting::ScriptObjectFactory&                                                         factory,
             ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftNet::ScriptNetRequest> const& requestHandle
         );
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        RequestProcessor(
+            ::std::string&&,
+            ::Bedrock::NonOwnerPointer<::Scheduler>,
+            ::ScriptModuleMinecraftNet::ScriptNetModuleConfig,
+            ::std::unique_ptr<::ScriptModuleMinecraftNet::INativeHttpDelegate>,
+            ::Bedrock::NonOwnerPointer<::ScriptModuleMinecraftNet::ScriptNetSerializationRegistry>,
+            ::std::unique_ptr<::ScriptModuleMinecraftNet::IScriptNetContentEncoder>
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        RequestProcessor& operator=(RequestProcessor const&);
+        RequestProcessor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk5f1385;
+    ::ll::UntypedStorage<8, 16> mUnk699ae0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptNetHttpClient& operator=(ScriptNetHttpClient const&);
-    ScriptNetHttpClient(ScriptNetHttpClient const&);
-    ScriptNetHttpClient();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptNetHttpClient(
         ::std::string const&                                                                   descriptorString,
         ::Bedrock::NonOwnerPointer<::Scheduler>                                                serverScheduler,
@@ -144,18 +166,14 @@ public:
         ::Bedrock::NonOwnerPointer<::ScriptModuleMinecraftNet::ScriptNetSerializationRegistry> serializationRegistry,
         ::std::unique_ptr<::ScriptModuleMinecraftNet::IScriptNetContentEncoder>                contentEncoder
     );
+#endif
     // NOLINTEND
 
 public:
-    // static functions
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI static ::Scripting::ClassBinding bind();
-    // NOLINTEND
-
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    ScriptNetHttpClient(
         ::std::string const&                                                                   descriptorString,
         ::Bedrock::NonOwnerPointer<::Scheduler>                                                serverScheduler,
         ::ScriptModuleMinecraftNet::ScriptNetModuleConfig                                      config,
@@ -163,6 +181,39 @@ public:
         ::Bedrock::NonOwnerPointer<::ScriptModuleMinecraftNet::ScriptNetSerializationRegistry> serializationRegistry,
         ::std::unique_ptr<::ScriptModuleMinecraftNet::IScriptNetContentEncoder>                contentEncoder
     );
+#endif
+
+    ~ScriptNetHttpClient() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptNetHttpClient& operator=(ScriptNetHttpClient const&);
+    ScriptNetHttpClient();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::ClassBinding bind();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string const&                                                                   descriptorString,
+        ::Bedrock::NonOwnerPointer<::Scheduler>                                                serverScheduler,
+        ::ScriptModuleMinecraftNet::ScriptNetModuleConfig                                      config,
+        ::std::unique_ptr<::ScriptModuleMinecraftNet::INativeHttpDelegate>                     delegate,
+        ::Bedrock::NonOwnerPointer<::ScriptModuleMinecraftNet::ScriptNetSerializationRegistry> serializationRegistry,
+        ::std::unique_ptr<::ScriptModuleMinecraftNet::IScriptNetContentEncoder>                contentEncoder
+    );
+#endif
     // NOLINTEND
 };
 

@@ -9,6 +9,6 @@ struct CameraSetFovInstructionEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::CameraInstructionOptions::FovInstruction> mCameraSetFovInstruction;
+    ::CameraInstructionOptions::FovInstruction mCameraSetFovInstruction;
     // NOLINTEND
 };

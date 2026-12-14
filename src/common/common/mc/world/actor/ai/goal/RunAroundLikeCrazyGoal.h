@@ -9,22 +9,17 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class RunAroundLikeCrazyGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>  mMob;
-    ::ll::TypedStorage<4, 4, float>   mSpeedModifier;
-    ::ll::TypedStorage<4, 12, ::Vec3> mPos;
+    ::Mob& mMob;
+    float  mSpeedModifier;
+    ::Vec3 mPos;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RunAroundLikeCrazyGoal& operator=(RunAroundLikeCrazyGoal const&);
-    RunAroundLikeCrazyGoal(RunAroundLikeCrazyGoal const&);
-    RunAroundLikeCrazyGoal();
 
 public:
     // virtual functions
@@ -36,6 +31,42 @@ public:
     virtual bool canContinueToUse() /*override*/;
 
     virtual void appendDebugInfo(::std::string& debugInfo) const /*override*/;
+
+    virtual ~RunAroundLikeCrazyGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RunAroundLikeCrazyGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RunAroundLikeCrazyGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    RunAroundLikeCrazyGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RunAroundLikeCrazyGoal& operator=(RunAroundLikeCrazyGoal const&);
+    RunAroundLikeCrazyGoal();
+    RunAroundLikeCrazyGoal(RunAroundLikeCrazyGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -48,8 +79,6 @@ public:
     MCNAPI bool $canContinueToUse();
 
     MCNAPI void $appendDebugInfo(::std::string& debugInfo) const;
-
-
     // NOLINTEND
 
 public:

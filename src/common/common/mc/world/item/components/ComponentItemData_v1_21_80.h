@@ -16,14 +16,30 @@ struct ComponentItemData_v1_21_80 {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 88, ::SharedTypes::v1_21_60::ItemDescription>              mDescription;
-    ::ll::TypedStorage<8, 1208, ::SharedTypes::v1_21_80::ComponentItemComponentData> mItemComponents;
-    ::ll::TypedStorage<8, 872, ::SharedTypes::v1_20_50::ItemDeprecatedComponentData> mDeprecatedItemComponents;
+    ::SharedTypes::v1_21_60::ItemDescription             mDescription;
+    ::SharedTypes::v1_21_80::ComponentItemComponentData  mItemComponents;
+    ::SharedTypes::v1_20_50::ItemDeprecatedComponentData mDeprecatedItemComponents;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ComponentItemData_v1_21_80();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::SemVersionConstant const& VERSION();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

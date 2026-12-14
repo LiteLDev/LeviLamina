@@ -8,14 +8,18 @@ class DependencyLocator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk5eb976;
+    ::ll::UntypedStorage<8, 24> mUnk92a59e;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    DependencyLocator& operator=(DependencyLocator const&);
-    DependencyLocator(DependencyLocator const&);
-    DependencyLocator();
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DependencyLocator() = default;
+
+    DependencyLocator(::Scripting::DependencyLocator const&) = default;
+
+    ::Scripting::DependencyLocator& operator=(::Scripting::DependencyLocator const&) = default;
+    // NOLINTEND
 };
 
 } // namespace Scripting

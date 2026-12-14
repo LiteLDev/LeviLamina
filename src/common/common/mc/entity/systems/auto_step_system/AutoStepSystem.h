@@ -11,6 +11,7 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace AutoStepSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::TickingSystemWithInfo createSystem();

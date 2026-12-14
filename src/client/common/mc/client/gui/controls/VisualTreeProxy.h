@@ -9,6 +9,20 @@ class VisualTreeProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 192, ::VisualTreeProxyCallbacks const> mCallbacks;
+    ::VisualTreeProxyCallbacks const mCallbacks;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit VisualTreeProxy(::VisualTreeProxyCallbacks const&);
+
+    ~VisualTreeProxy() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VisualTreeProxy();
     // NOLINTEND
 };

@@ -12,20 +12,14 @@ class RtcEventProbeResultFailure : public ::webrtc::RtcEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd643d6;
-    ::ll::UntypedStorage<4, 4> mUnkd3c1c8;
+    ::ll::UntypedStorage<4, 4> mUnk83fe57;
+    ::ll::UntypedStorage<4, 4> mUnk97be60;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtcEventProbeResultFailure& operator=(RtcEventProbeResultFailure const&);
-    RtcEventProbeResultFailure(RtcEventProbeResultFailure const&);
-    RtcEventProbeResultFailure();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RtcEventProbeResultFailure() /*override*/ = default;
+    virtual ~RtcEventProbeResultFailure() /*override*/;
 
     virtual ::webrtc::RtcEvent::Type GetType() const /*override*/;
 
@@ -36,12 +30,29 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RtcEventProbeResultFailure(int id, ::webrtc::ProbeFailureReason failure_reason);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::webrtc::RtcEventProbeResultFailure> Copy() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtcEventProbeResultFailure(::webrtc::RtcEventProbeResultFailure const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtcEventProbeResultFailure& operator=(RtcEventProbeResultFailure const&);
+    RtcEventProbeResultFailure();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(int id, ::webrtc::ProbeFailureReason failure_reason);
+    MCNAPI void* $constructor(int id, ::webrtc::ProbeFailureReason failure_reason);
     // NOLINTEND
 
 public:
@@ -50,8 +61,6 @@ public:
     MCNAPI ::webrtc::RtcEvent::Type $GetType() const;
 
     MCNAPI bool $IsConfigEvent() const;
-
-
     // NOLINTEND
 
 public:

@@ -15,23 +15,45 @@ class WorldsClipboardScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 704, ::WorldsClipboardCallbacks> mScreenCallbacks;
+    ::WorldsClipboardCallbacks mScreenCallbacks;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    WorldsClipboardScreenController();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~WorldsClipboardScreenController() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit WorldsClipboardScreenController(::std::shared_ptr<::MainMenuScreenModel> model);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerEventHandlers();
+
+    MCNAPI void setCallbacks(::WorldsClipboardCallbacks callbacks);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldsClipboardScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -39,6 +61,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -16,31 +16,25 @@ public:
     public:
         // Message inner types define
         enum class DataType : int {
-            KString = 0,
-            KBinary = 1,
+            kString = 0,
+            kBinary = 1,
         };
 
         enum class Direction : int {
-            KSend    = 0,
-            KReceive = 1,
+            kSend    = 0,
+            kReceive = 1,
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnkf2acf6;
-        ::ll::UntypedStorage<4, 4>  mUnk17c463;
-        ::ll::UntypedStorage<8, 32> mUnk267f7d;
-        ::ll::UntypedStorage<4, 4>  mUnkdb791f;
-        ::ll::UntypedStorage<4, 4>  mUnk9362d4;
-        ::ll::UntypedStorage<8, 24> mUnk99fbcf;
+        ::ll::UntypedStorage<8, 8>                     mUnkf2acf6;
+        ::ll::UntypedStorage<4, 4>                     mUnk9c97a0;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkefb97b;
+        ::ll::UntypedStorage<4, 4>                     mUnk15f51d;
+        ::ll::UntypedStorage<4, 4>                     mUnk23e67a;
+        ::ll::UntypedStorage<8, 24>                    mUnk51bc6b;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Message& operator=(Message const&);
-        Message(Message const&);
-        Message();
 
     public:
         // member functions
@@ -49,18 +43,28 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Message& operator=(Message const&);
+        Message();
+        Message(Message const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~DataChannelEventObserverInterface() = default;
 
     virtual void OnMessage(::webrtc::DataChannelEventObserverInterface::Message const&) = 0;
+#endif
     // NOLINTEND
 };
 

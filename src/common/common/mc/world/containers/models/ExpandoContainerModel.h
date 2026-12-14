@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/world/containers/models/ContainerCategory.h"
 #include "mc/world/containers/models/ContainerExpandStatus.h"
 #include "mc/world/containers/models/ContainerModel.h"
 
@@ -14,6 +15,7 @@ class ItemInstance;
 class ItemStack;
 class ItemStackBase;
 struct ExpandoModelElement;
+struct FullContainerName;
 // clang-format on
 
 class ExpandoContainerModel : public ::ContainerModel {
@@ -24,17 +26,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::ItemInstance, uint>>>      mItems;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpandoModelElement>>                  mCurrentItems;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::CreativeItemRegistry>> mCreativeItemRegistry;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpandoModelElement>>                  mExpandedItems;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&, int, int)>> mOnItemExpanded;
+    ::std::vector<::std::pair<::ItemInstance, uint>>      mItems;
+    ::std::vector<::ExpandoModelElement>                  mCurrentItems;
+    ::Bedrock::NotNullNonOwnerPtr<::CreativeItemRegistry> mCreativeItemRegistry;
+    ::std::vector<::ExpandoModelElement>                  mExpandedItems;
+    ::std::function<void(::std::string const&, int, int)> mOnItemExpanded;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ExpandoContainerModel() /*override*/ = default;
+    virtual ~ExpandoContainerModel() /*override*/;
 
     virtual void containerContentChanged(int slot) /*override*/;
 
@@ -78,6 +80,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ExpandoContainerModel(
+        ::FullContainerName const&,
+        int,
+        ::ContainerCategory,
+        ::Bedrock::NotNullNonOwnerPtr<::CreativeItemRegistry>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExpandoContainerModel();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $containerContentChanged(int slot);
@@ -111,7 +138,13 @@ public:
     MCNAPI int $getIndexForCreativeItem(::ItemStackBase const& item) const;
 
     MCNAPI void $_init();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

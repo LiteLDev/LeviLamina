@@ -14,6 +14,7 @@ namespace Puv { class Logger; }
 // clang-format on
 
 namespace LoadResultHelpers {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::string buildLogMessage(

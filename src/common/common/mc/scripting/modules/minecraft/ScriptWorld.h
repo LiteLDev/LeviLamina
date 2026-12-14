@@ -3,25 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 
 // auto generated forward declare list
 // clang-format off
 class ServerLevel;
 class Vec3;
-namespace ScriptModuleMinecraft { class ScriptAimAssistRegistry; }
 namespace ScriptModuleMinecraft { class ScriptGlobalEventListeners; }
-namespace ScriptModuleMinecraft { class ScriptLootTableManager; }
-namespace ScriptModuleMinecraft { class ScriptPrimitiveManager; }
-namespace ScriptModuleMinecraft { class ScriptSoundDefinitionRegistry; }
-namespace ScriptModuleMinecraft { class ScriptStructureManager; }
-namespace ScriptModuleMinecraft { class ScriptTickingAreaManager; }
-namespace ScriptModuleMinecraft { class ScriptV010Events; }
+#if defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class ScriptWorldAfterEvents; }
 namespace ScriptModuleMinecraft { class ScriptWorldBeforeEvents; }
+#endif
 namespace ScriptModuleMinecraft { struct ScriptMusicOptions; }
 namespace ScriptModuleMinecraft { struct ScriptWorldSoundOptions; }
 namespace Scripting { class DependencyLocator; }
@@ -31,6 +23,11 @@ namespace Scripting { struct ContextConfig; }
 namespace Scripting { struct Error; }
 namespace Scripting { struct PropertyOutOfBoundsError; }
 namespace Scripting { struct Version; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+#if defined(LL_PLAT_A)
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -43,36 +40,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::ServerLevel*>> mLevel;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptV010Events>>
-        mLevelV010EventsHandle;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldBeforeEvents>>
-        mBeforeEventsHandle;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldAfterEvents>>
-        mAfterEventsHandle;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptStructureManager>>
-        mStructureManager;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptAimAssistRegistry>>
-        mAimAssistRegistry;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptLootTableManager>>
-        mLootTableManager;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptTickingAreaManager>>
-        mTickingAreaManager;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPrimitiveManager>>
-        mPrimitiveShapesManager;
-    ::ll::TypedStorage<
-        8,
-        32,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSoundDefinitionRegistry>>
-        mSoundDefinitionRegistry;
+    ::Scripting::WeakLifetimeScope  mScope;
+    ::gsl::not_null<::ServerLevel*> mLevel;
+    ::ll::UntypedStorage<8, 32>     mLevelV010EventsHandle;
+    ::ll::UntypedStorage<8, 32>     mBeforeEventsHandle;
+    ::ll::UntypedStorage<8, 32>     mAfterEventsHandle;
+    ::ll::UntypedStorage<8, 32>     mStructureManager;
+    ::ll::UntypedStorage<8, 32>     mAimAssistRegistry;
+    ::ll::UntypedStorage<8, 32>     mLootTableManager;
+    ::ll::UntypedStorage<8, 32>     mTickingAreaManager;
+    ::ll::UntypedStorage<8, 32>     mPrimitiveShapesManager;
+    ::ll::UntypedStorage<8, 32>     mSoundDefinitionRegistry;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptWorld& operator=(ScriptWorld const&);
-    ScriptWorld(ScriptWorld const&);
-    ScriptWorld();
 
 public:
     // member functions
@@ -87,6 +66,10 @@ public:
         ::Scripting::ContextConfig const&                    config,
         ::Scripting::Version                                 serverModuleVersion
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptWorld();
+#endif
 
     MCNAPI ::Scripting::Result<void, ::Scripting::PropertyOutOfBoundsError> _playOrQueueMusic(
         ::std::string const&                                         trackID,
@@ -111,6 +94,23 @@ public:
         ::std::variant<double, float, bool, ::std::string, ::Vec3> const* value
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getAbsoluteTime() const;
+
+    MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldAfterEvents> getAfterEvents() const;
+
+    MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldBeforeEvents>
+    getBeforeEvents() const;
+
+    MCNAPI bool getCheatsAllowed() const;
+
+    MCNAPI int getDay() const;
+
+    MCNAPI bool getIsHardcore() const;
+
+    MCNAPI int getTimeOfDay() const;
+#endif
+
     MCNAPI ::Scripting::Result<void, ::Scripting::PropertyOutOfBoundsError>
     playMusic(::std::string const& trackID, ::std::optional<::ScriptModuleMinecraft::ScriptMusicOptions> musicOptions);
 
@@ -132,8 +132,24 @@ public:
         ::std::string const&                                                               key,
         ::std::optional<::std::variant<double, float, bool, ::std::string, ::Vec3>> const& value
     );
+    // NOLINTEND
 
-    MCNAPI ~ScriptWorld();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ~ScriptWorld() = default;
+#endif
+
+    ::ScriptModuleMinecraft::ScriptWorld& operator=(::ScriptModuleMinecraft::ScriptWorld&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorld& operator=(ScriptWorld const&);
+    ScriptWorld();
+    ScriptWorld(ScriptWorld const&);
     // NOLINTEND
 
 public:
@@ -145,9 +161,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptWorld&&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptWorld&&);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Scripting::WeakLifetimeScope const&                scope,
         ::gsl::not_null<::ServerLevel*>                      level,
         ::ScriptModuleMinecraft::ScriptGlobalEventListeners& listeners,
@@ -160,7 +176,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

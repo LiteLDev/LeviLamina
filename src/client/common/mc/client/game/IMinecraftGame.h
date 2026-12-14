@@ -16,9 +16,6 @@
 #include "mc/common/IMinecraftApp.h"
 #include "mc/common/SubClientId.h"
 #include "mc/deps/application/app_extensions/AppExtensionsOwner.h"
-#include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/threading/Async.h"
-#include "mc/deps/core/threading/DeferredTasksManager.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/input/InputMode.h"
@@ -122,15 +119,12 @@ class TrialManager;
 class UIMeasureStrategy;
 class Vec3;
 class WorldTemplateManager;
-struct ActorUniqueID;
-struct ControllerIDtoClientMap;
-struct DimensionType;
-struct PlayerJoinWorldContext;
-struct ScreenshotOptions;
 namespace Bedrock { class ActivationArguments; }
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace ClientBlockPipeline { class SchematicsRepository; }
 namespace Core { class FilePathManager; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace OreUI { class DataProviderManager_DEPRECATED; }
 namespace OreUI { class IResourceAllowList; }
 namespace OreUI { class Router; }
@@ -151,6 +145,12 @@ namespace Social { class User; }
 namespace World { class WorldSystem; }
 namespace mce { class TextureGroup; }
 namespace mce { class UUID; }
+struct ActorUniqueID;
+struct ControllerIDtoClientMap;
+struct DimensionType;
+struct PlayerJoinWorldContext;
+struct ScreenshotOptions;
+template <typename T0> class DeferredTasksManager;
 // clang-format on
 
 class IMinecraftGame : public ::Bedrock::EnableNonOwnerReferences,
@@ -168,7 +168,7 @@ public:
     // NOLINTBEGIN
     virtual void initialize() = 0;
 
-    virtual ~IMinecraftGame() /*override*/ = default;
+    virtual ~IMinecraftGame() /*override*/;
 
     virtual void update() = 0;
 
@@ -610,7 +610,9 @@ public:
 
     virtual ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> getLinkedAssetValidator() const = 0;
 
+#if defined(LL_PLAT_C)
     virtual ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> getLinkedAssetValidator() = 0;
+#endif
 
     virtual void addSubClientInstanceAndAssociateToUser(int controllerId) = 0;
 
@@ -633,6 +635,10 @@ public:
     virtual ::Bedrock::NotNullNonOwnerPtr<::ScreenshotRecorder> getScreenshotRecorder() = 0;
 
     virtual ::Bedrock::NonOwnerPointer<::ContentLogFileEndPoint> const getContentFileLogEndPoint() const = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> getLinkedAssetValidator() = 0;
+#endif
 
     virtual ::Bedrock::NonOwnerPointer<::EduSystems const> getEduSystems() const = 0;
 
@@ -685,5 +691,39 @@ public:
     virtual ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> getProfanityContext() = 0;
 
     virtual double getGameUpdateDurationInSeconds() const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForAppExtensionsOwner();
+
+    MCNAPI static void** $vftableForIClientInstances();
+
+    MCNAPI static void** $vftableForIGameEventNotifier();
+
+    MCNAPI static void** $vftableForIGameServerStartup();
+
+    MCNAPI static void** $vftableForIMinecraftApp();
+
+    MCNAPI static void** $vftableForINetworkGameConnector();
+
+    MCNAPI static void** $vftableForISplitScreenChangedPublisher();
+
+    MCNAPI static void** $vftableForIGameServerShutdown();
+
+    MCNAPI static void** $vftableForIWorldTransfer();
+#endif
     // NOLINTEND
 };

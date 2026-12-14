@@ -8,7 +8,6 @@
 #include "mc/client/gui/SettingsTabIndex.h"
 #include "mc/client/realms/PlayerRoleActions.h"
 #include "mc/client/storagemanager/ContentType.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/input/InputBindingMode.h"
@@ -36,14 +35,15 @@ class StoreCatalogRepository;
 class TaskGroup;
 class TrialManager;
 class WorldSettingsRules;
-struct SettingsScreenCapabilities;
 namespace Bedrock::PubSub { class Subscription; }
 namespace Core { class FilePathManager; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace SDL { class SessionBinaries; }
 namespace Settings { class Eventing; }
 namespace Social { class IGameConnectionInfoProvider; }
 namespace Social { class User; }
 namespace StorageManager { class WorldConverter; }
+struct SettingsScreenCapabilities;
 // clang-format on
 
 namespace Settings::RegistryBuilder {

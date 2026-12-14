@@ -10,6 +10,7 @@ namespace cereal {
 struct SpecValue {
 public:
     // SpecValue inner types define
+#if !defined(LL_PLAT_A)
     using Array = ::std::vector<::cereal::SpecValue>;
 
     using Bool = bool;
@@ -29,6 +30,7 @@ public:
     using String = ::std::string;
 
     using StringValueMap = ::std::unordered_map<::std::string, ::cereal::SpecValue>;
+#endif
 
     using ValueType = ::std::variant<
         ::std::monostate,
@@ -45,20 +47,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        72,
-        ::std::variant<
-            ::std::monostate,
-            ::std::unordered_map<uint, ::cereal::SpecValue>,
-            bool,
-            int64,
-            double,
-            ::std::string,
-            ::std::vector<::cereal::SpecValue>,
-            ::std::unordered_map<int64, ::cereal::SpecValue>,
-            ::std::unordered_map<::std::string, ::cereal::SpecValue>,
-            ::cereal::SpecValueStorage>>
+    ::std::variant<
+        ::std::monostate,
+        ::std::unordered_map<uint, ::cereal::SpecValue>,
+        bool,
+        int64,
+        double,
+        ::std::string,
+        ::std::vector<::cereal::SpecValue>,
+        ::std::unordered_map<int64, ::cereal::SpecValue>,
+        ::std::unordered_map<::std::string, ::cereal::SpecValue>,
+        ::cereal::SpecValueStorage>
         mValue;
     // NOLINTEND
 };

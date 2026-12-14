@@ -12,6 +12,18 @@ namespace webrtc { class PayloadTypeTag; }
 
 namespace webrtc {
 
-class PayloadType : public ::webrtc::StrongAlias<::webrtc::PayloadTypeTag, uchar> {};
+class PayloadType : public ::webrtc::StrongAlias<::webrtc::PayloadTypeTag, uchar> {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PayloadType(uchar);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PayloadType();
+    // NOLINTEND
+};
 
 } // namespace webrtc

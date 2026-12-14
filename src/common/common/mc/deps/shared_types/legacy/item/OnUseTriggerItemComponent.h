@@ -16,7 +16,7 @@ struct OnUseTriggerItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::std::optional<::SharedTypes::Legacy::DefinitionTrigger>> mOnUseTrigger;
+    ::std::optional<::SharedTypes::Legacy::DefinitionTrigger> mOnUseTrigger;
     // NOLINTEND
 
 public:

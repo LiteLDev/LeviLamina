@@ -9,7 +9,15 @@ struct ServerboundDataDrivenScreenClosedPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                           mFormId;
-    ::ll::TypedStorage<1, 1, ::DataDrivenScreenClosedReason> mCloseReason;
+    uint                           mFormId;
+    ::DataDrivenScreenClosedReason mCloseReason;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerboundDataDrivenScreenClosedPacketPayload() = default;
+
+    ServerboundDataDrivenScreenClosedPacketPayload(uint, ::DataDrivenScreenClosedReason);
     // NOLINTEND
 };

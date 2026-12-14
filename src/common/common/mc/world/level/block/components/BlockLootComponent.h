@@ -6,6 +6,12 @@ struct BlockLootComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mLootTable;
+    ::std::string mLootTable;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockLootComponent() = default;
     // NOLINTEND
 };

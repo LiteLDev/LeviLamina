@@ -13,8 +13,8 @@ struct FloatRange {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mMin;
-    ::ll::TypedStorage<4, 4, float> mMax;
+    float mMin;
+    float mMax;
     // NOLINTEND
 
 public:

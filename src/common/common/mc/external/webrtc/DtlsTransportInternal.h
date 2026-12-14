@@ -7,7 +7,6 @@
 #include "mc/external/webrtc/DtlsTransportState.h"
 #include "mc/external/webrtc/PacketTransportInternal.h"
 #include "mc/external/webrtc/SSLRole.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,6 +14,7 @@ namespace webrtc { class IceTransportInternal; }
 namespace webrtc { class RTCCertificate; }
 namespace webrtc { class RTCError; }
 namespace webrtc { class SSLCertChain; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -23,14 +23,9 @@ class DtlsTransportInternal : public ::webrtc::PacketTransportInternal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkc9908b;
-    ::ll::UntypedStorage<8, 32> mUnkf7beac;
+    ::ll::UntypedStorage<8, 32> mUnkeaa483;
+    ::ll::UntypedStorage<8, 32> mUnkcfa91f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DtlsTransportInternal& operator=(DtlsTransportInternal const&);
-    DtlsTransportInternal(DtlsTransportInternal const&);
 
 public:
     // virtual functions
@@ -86,15 +81,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DtlsTransportInternal(::webrtc::DtlsTransportInternal const&) = default;
+
+    ::webrtc::DtlsTransportInternal& operator=(::webrtc::DtlsTransportInternal const&) = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -13,6 +13,7 @@ struct CameraInstruction;
 // clang-format on
 
 namespace CameraInstructionSender {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void

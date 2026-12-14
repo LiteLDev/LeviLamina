@@ -17,15 +17,27 @@ class CommandBlockComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 192, ::BaseCommandBlock> mBaseCommandBlock;
-    ::ll::TypedStorage<4, 4, int>                  mCurrentTickCount;
-    ::ll::TypedStorage<1, 1, bool>                 mTicking;
+    ::BaseCommandBlock mBaseCommandBlock;
+    int                mCurrentTickCount;
+    bool               mTicking;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CommandBlockComponent();
+#endif
+
     MCNAPI void addAdditionalSaveData(::CompoundTag& entityTag) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int decrementTickCount();
+
+    MCNAPI int getCurrentTickCount() const;
+
+    MCNAPI bool getTicking() const;
+#endif
 
     MCNAPI void initFromDefinition(::Actor& owner);
 
@@ -41,10 +53,48 @@ public:
     MCNAPI void
     readAdditionalSaveData(::Actor& owner, ::CompoundTag const& entityTag, ::DataLoadHelper& dataLoadHelper);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void resetCurrentTick();
+#endif
+
     MCNAPI void setLastOutput(::Actor& owner, ::std::string const& lastOutput);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void setName(::Actor& owner, ::Bedrock::Safety::RedactableString const& name);
+
+    MCNAPI void setTicking(bool ticking);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setTrackOutput(::Actor& owner, bool trackOutput);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~CommandBlockComponent();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CommandBlockComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

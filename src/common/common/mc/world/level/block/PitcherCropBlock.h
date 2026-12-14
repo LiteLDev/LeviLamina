@@ -3,8 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
+#include "mc/deps/core/math/Vec3.h"
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FoliageBlock.h"
 #include "mc/world/phys/AABB.h"
 
@@ -19,19 +20,16 @@ class GetCollisionShapeInterface;
 class IConstBlockSource;
 class ItemInstance;
 namespace BlockEvents { class BlockRandomTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class PitcherCropBlock : public ::FoliageBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::AABB> mBottomCollisionShapeSmall;
-    ::ll::TypedStorage<4, 24, ::AABB> mBottomCollisionShape;
+    ::AABB mBottomCollisionShapeSmall;
+    ::AABB mBottomCollisionShape;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PitcherCropBlock();
 
 public:
     // virtual functions
@@ -70,6 +68,8 @@ public:
     virtual bool
     onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fType) const
         /*override*/;
+
+    virtual ~PitcherCropBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -77,15 +77,31 @@ public:
     // NOLINTBEGIN
     MCNAPI PitcherCropBlock(::std::string const& nameId, int id);
 
-    MCAPI bool _grow(::BlockSource& region, ::BlockPos const& pos, bool instantGrowth) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool _grow(::BlockSource& region, ::BlockPos const& pos, bool instantGrowth) const;
 
     MCNAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PitcherCropBlock();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static int getLastOneBlockGrowthStage();
+
+    MCNAPI static int getMaxGrowthStage();
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -114,14 +130,12 @@ public:
 
     MCNAPI bool $mayPlace(::BlockSource& region, ::BlockPos const& pos, uchar face) const;
 
-    MCFOLD bool $mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 
     MCNAPI bool
     $onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* actor, ::FertilizerType fType) const;
-
-
     // NOLINTEND
 
 public:

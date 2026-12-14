@@ -10,10 +10,10 @@
 class Block;
 class BlockPos;
 class BlockSource;
-struct BlockAnimateTickData;
-struct Brightness;
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRandomTickEvent; }
+struct BlockAnimateTickData;
+struct Brightness;
 // clang-format on
 
 class MagmaBlock : public ::BlockType {
@@ -30,14 +30,42 @@ public:
     virtual ::Brightness getEmissiveBrightness(::Block const&) const /*override*/;
 
     virtual bool shouldTickOnSetBlock() const /*override*/;
+
+    virtual ~MagmaBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MagmaBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MagmaBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MagmaBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -52,8 +80,6 @@ public:
     MCNAPI ::Brightness $getEmissiveBrightness(::Block const&) const;
 
     MCNAPI bool $shouldTickOnSetBlock() const;
-
-
     // NOLINTEND
 
 public:

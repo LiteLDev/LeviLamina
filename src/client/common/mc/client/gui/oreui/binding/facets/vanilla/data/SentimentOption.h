@@ -13,24 +13,38 @@ struct SentimentOption {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mId;
-    ::ll::TypedStorage<8, 32, ::std::string> mText;
+    ::std::string mId;
+    ::std::string mText;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SentimentOption();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit SentimentOption(::SentimentOptionData const& option);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit SentimentOption(::SentimentOptionData const& option);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SentimentOption();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SentimentOptionData const& option);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::SentimentOptionData const& option);
+#endif
     // NOLINTEND
 };
 

@@ -17,13 +17,13 @@ class ItemComponent : public ::IItemComponentLegacyFactoryData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ComponentItem*> mOwner;
+    ::ComponentItem* mOwner;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ItemComponent() /*override*/ = default;
+    virtual ~ItemComponent() /*override*/;
 
     virtual bool checkComponentDataForContentErrors() const;
 
@@ -38,6 +38,42 @@ public:
     virtual void handleVersionBasedInitialization(::SemVersion const& originalJsonVersion);
 
     virtual void _initializeComponent(::ComponentItem& owner);
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void initializeComponent(::ComponentItem* owner);
+
+    MCNAPI bool initializeComponentFromNetwork(
+        ::CompoundTag const&           tag,
+        ::cereal::ReflectionCtx const& ctx,
+        ::ComponentItem*               owner
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemComponent() = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindItemComponentType(::cereal::ReflectionCtx& ctx);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,8 +92,6 @@ public:
     MCNAPI void $handleVersionBasedInitialization(::SemVersion const& originalJsonVersion);
 
     MCNAPI void $_initializeComponent(::ComponentItem& owner);
-
-
     // NOLINTEND
 
 public:

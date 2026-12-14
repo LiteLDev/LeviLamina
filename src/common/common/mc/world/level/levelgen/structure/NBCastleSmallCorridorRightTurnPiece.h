@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/level/levelgen/structure/NetherFortressPiece.h"
+#include "mc/world/level/levelgen/structure/StructurePiece.h"
 #include "mc/world/level/levelgen/structure/StructurePieceType.h"
 
 // auto generated forward declare list
@@ -11,14 +12,13 @@
 class BlockSource;
 class BoundingBox;
 class Random;
-class StructurePiece;
 // clang-format on
 
 class NBCastleSmallCorridorRightTurnPiece : public ::NetherFortressPiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> shouldPlaceChest;
+    bool shouldPlaceChest;
     // NOLINTEND
 
 public:
@@ -33,6 +33,16 @@ public:
     ) /*override*/;
 
     virtual bool postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB) /*override*/;
+
+    virtual ~NBCastleSmallCorridorRightTurnPiece() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NBCastleSmallCorridorRightTurnPiece() = default;
+
+    NBCastleSmallCorridorRightTurnPiece(int, ::Random&, ::BoundingBox const&, int);
     // NOLINTEND
 
 public:
@@ -47,7 +57,13 @@ public:
     );
 
     MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

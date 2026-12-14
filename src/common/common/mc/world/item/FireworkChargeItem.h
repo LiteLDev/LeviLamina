@@ -20,13 +20,13 @@ namespace mce { class Color; }
 class FireworkChargeItem : public ::Item {
 public:
     // FireworkChargeItem inner types define
-    enum class Shape : int {
-        None        = 0,
-        LargeBall   = 1,
-        Star        = 2,
-        HeadCreeper = 3,
-        Burst       = 4,
-        Count       = 5,
+    enum class Shape : LL_PLATVAL_CA(int, uint){
+        SHAPE_NONE         = 0,
+        SHAPE_LARGE_BALL   = 1,
+        SHAPE_STAR         = 2,
+        SHAPE_HEAD_CREEPER = 3,
+        SHAPE_BURST        = 4,
+        SHAPE_COUNT        = 5,
     };
 
 public:
@@ -37,7 +37,7 @@ public:
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           advancedToolTips
-    ) const /*override*/;
+    ) const;
 
     virtual bool hasSameRelevantUserData(::ItemStackBase const& stack, ::ItemStackBase const& other) const /*override*/;
 
@@ -46,12 +46,37 @@ public:
     virtual ::mce::Color getColor(::CompoundTag const* userData, ::ItemDescriptor const&) const /*override*/;
 
     virtual bool isValidAuxValue(int auxValue) const /*override*/;
+
+    virtual ~FireworkChargeItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FireworkChargeItem(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FireworkChargeItem(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FireworkChargeItem();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void _initFireworkChargeItem(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void _initFireworkChargeItem(
         ::ItemStackBase&            itemInstance,
         ::FireworkChargeItem::Shape shape,
         ::std::vector<uchar>        colors,
@@ -63,7 +88,8 @@ public:
     MCNAPI static void
     appendColors(::Bedrock::Safety::RedactableString& hovertext, ::std::vector<uchar> const& colorList);
 
-    MCAPI static void getFormattedHoverText(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void getFormattedHoverText(
         ::CompoundTag const&                 explosion,
         ::Bedrock::Safety::RedactableString& hovertext,
         ::std::string const&                 indent
@@ -105,6 +131,14 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $appendFormattedHovertext(
@@ -121,8 +155,6 @@ public:
     MCNAPI ::mce::Color $getColor(::CompoundTag const* userData, ::ItemDescriptor const&) const;
 
     MCNAPI bool $isValidAuxValue(int auxValue) const;
-
-
     // NOLINTEND
 
 public:

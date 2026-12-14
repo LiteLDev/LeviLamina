@@ -4,7 +4,7 @@
 
 namespace BedrockLog {
 
-enum class LogCategory : int {
+enum class LogCategory : LL_PLATVAL_CA(int, uint){
     LogArea          = 0,
     LogWorldGen      = 1,
     LogLoot          = 2,

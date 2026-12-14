@@ -10,7 +10,15 @@ struct ServerboundLoadingScreenPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ServerboundLoadingScreenPacketType> mServerboundLoadingScreenPacketType;
-    ::ll::TypedStorage<4, 8, ::LoadingScreenId>                    mLoadingScreenId;
+    ::ServerboundLoadingScreenPacketType mServerboundLoadingScreenPacketType;
+    ::LoadingScreenId                    mLoadingScreenId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerboundLoadingScreenPacketPayload() = default;
+
+    ServerboundLoadingScreenPacketPayload(::ServerboundLoadingScreenPacketType, ::LoadingScreenId);
     // NOLINTEND
 };

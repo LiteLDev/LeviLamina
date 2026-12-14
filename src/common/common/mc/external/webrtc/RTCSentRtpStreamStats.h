@@ -18,15 +18,9 @@ class RTCSentRtpStreamStats : public ::webrtc::RTCRtpStreamStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk1a0b82;
-    ::ll::UntypedStorage<8, 16> mUnk3e735c;
+    ::ll::UntypedStorage<8, 16> mUnk21f51d;
+    ::ll::UntypedStorage<8, 16> mUnk289b3a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTCSentRtpStreamStats& operator=(RTCSentRtpStreamStats const&);
-    RTCSentRtpStreamStats(RTCSentRtpStreamStats const&);
-    RTCSentRtpStreamStats();
 
 public:
     // virtual functions
@@ -47,6 +41,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTCSentRtpStreamStats& operator=(RTCSentRtpStreamStats const&);
+    RTCSentRtpStreamStats();
+    RTCSentRtpStreamStats(RTCSentRtpStreamStats const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> kType();
@@ -55,13 +57,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string id, ::webrtc::Timestamp timestamp);
+    MCNAPI void* $constructor(::std::string id, ::webrtc::Timestamp timestamp);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -72,8 +74,6 @@ public:
     MCNAPI ::std::unique_ptr<::webrtc::RTCStats> $copy() const;
 
     MCNAPI char const* $type() const;
-
-
     // NOLINTEND
 
 public:

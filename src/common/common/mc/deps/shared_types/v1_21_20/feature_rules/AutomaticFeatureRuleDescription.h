@@ -8,36 +8,45 @@ struct AutomaticFeatureRuleDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mIdentifier;
-    ::ll::TypedStorage<8, 32, ::std::string> mPlacesFeature;
+    ::std::string mIdentifier;
+    ::std::string mPlacesFeature;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AutomaticFeatureRuleDescription& operator=(AutomaticFeatureRuleDescription const&);
-    AutomaticFeatureRuleDescription();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI AutomaticFeatureRuleDescription(::SharedTypes::v1_21_20::AutomaticFeatureRuleDescription const&);
-
-    MCNAPI ::SharedTypes::v1_21_20::AutomaticFeatureRuleDescription&
-    operator=(::SharedTypes::v1_21_20::AutomaticFeatureRuleDescription&&);
+#endif
 
     MCNAPI ~AutomaticFeatureRuleDescription();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_20::AutomaticFeatureRuleDescription&
+    operator=(::SharedTypes::v1_21_20::AutomaticFeatureRuleDescription&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AutomaticFeatureRuleDescription& operator=(AutomaticFeatureRuleDescription const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_20::AutomaticFeatureRuleDescription const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::AutomaticFeatureRuleDescription const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

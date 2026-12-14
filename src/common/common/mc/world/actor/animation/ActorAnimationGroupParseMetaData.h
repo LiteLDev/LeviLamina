@@ -15,7 +15,38 @@ struct ActorAnimationGroupParseMetaData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ActorAnimationGroup>> mActorAnimationGroup;
-    ::ll::TypedStorage<4, 4, ::CurrentCmdVersion>                                   mCurrentCommandVersion;
+    ::Bedrock::NotNullNonOwnerPtr<::ActorAnimationGroup> mActorAnimationGroup;
+    ::CurrentCmdVersion                                  mCurrentCommandVersion;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ActorAnimationGroupParseMetaData();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorAnimationGroupParseMetaData(
+        ::Bedrock::NotNullNonOwnerPtr<::ActorAnimationGroup> const&,
+        ::CurrentCmdVersion const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorAnimationGroupParseMetaData();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

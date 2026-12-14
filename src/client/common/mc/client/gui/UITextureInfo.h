@@ -14,10 +14,22 @@ class UITextureInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::ui::SliceSize>                           mNineslice;
-    ::ll::TypedStorage<1, 1, bool>                                       mHasNineslice;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                mBaseUVSize;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AsepriteFrameInformation>> mAsepriteFrames;
-    ::ll::TypedStorage<4, 4, int>                                        mTotalDurationInMilliseconds;
+    ::ui::SliceSize                           mNineslice;
+    bool                                      mHasNineslice;
+    ::glm::vec2                               mBaseUVSize;
+    ::std::vector<::AsepriteFrameInformation> mAsepriteFrames;
+    int                                       mTotalDurationInMilliseconds;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::glm::vec2 const& getBaseUVSize() const;
+
+    MCNAPI void getPositionAfterMilliseconds(int ms, int& x, int& y) const;
+
+    MCNAPI bool hasNineslice() const;
+#endif
     // NOLINTEND
 };

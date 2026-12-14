@@ -6,6 +6,11 @@
 #include "mc/client/gui/screens/controllers/MinecraftScreenController.h"
 #include "mc/client/gui/screens/controllers/ipjsc/Inputs.h"
 
+// auto generated forward declare list
+// clang-format off
+class MinecraftScreenModel;
+// clang-format on
+
 class IPJoinScreenController : public ::MinecraftScreenController {
 public:
     // IPJoinScreenController inner types declare
@@ -19,35 +24,78 @@ public:
         Cancel    = 1,
     };
 
+    using OnJoinAttempt =
+        ::std::function<::IPJoinScreenController::JoinRequest(::IPJoinScreenController::JoinData const&)>;
+
     struct JoinData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> connectionId;
-        ::ll::TypedStorage<8, 32, ::std::string> netherNetId;
-        ::ll::TypedStorage<8, 32, ::std::string> playerMessagingId;
+        ::std::string connectionId;
+        ::std::string netherNetId;
+        ::std::string playerMessagingId;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~JoinData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
-
-    using OnJoinAttempt =
-        ::std::function<::IPJoinScreenController::JoinRequest(::IPJoinScreenController::JoinData const&)>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::IPJoinScreenController::JoinData> mJoinData;
-    ::ll::TypedStorage<1, 1, ::IPJSC::Inputs>                     mHoveredInputs;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<::IPJoinScreenController::JoinRequest(::IPJoinScreenController::JoinData const&)>>
-                                             mOnJoinAttempt;
-    ::ll::TypedStorage<8, 32, ::std::string> mHeaderText;
+    ::IPJoinScreenController::JoinData                                                                mJoinData;
+    ::IPJSC::Inputs                                                                                   mHoveredInputs;
+    ::std::function<::IPJoinScreenController::JoinRequest(::IPJoinScreenController::JoinData const&)> mOnJoinAttempt;
+    ::std::string                                                                                     mHeaderText;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IPJoinScreenController() /*override*/ = default;
+    virtual ~IPJoinScreenController() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IPJoinScreenController(
+        ::std::shared_ptr<::MinecraftScreenModel>,
+        ::std::function<::IPJoinScreenController::JoinRequest(::IPJoinScreenController::JoinData const&)>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IPJoinScreenController();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

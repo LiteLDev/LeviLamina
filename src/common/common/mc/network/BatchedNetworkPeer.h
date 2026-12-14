@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/SPSCQueue.h"
 #include "mc/deps/core/utility/BinaryStream.h"
 #include "mc/deps/core/utility/ReadOnlyBinaryStream.h"
 #include "mc/network/Compressibility.h"
@@ -27,35 +26,47 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>           data;
-        ::ll::TypedStorage<4, 4, ::Compressibility>        compressible;
-        ::ll::TypedStorage<8, 64, ::std::function<void()>> callback;
+        ::std::string           data;
+        ::Compressibility       compressible;
+        ::std::function<void()> callback;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~DataCallback();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::BinaryStream>                                       mOutgoingData;
-    ::ll::TypedStorage<8, 8, uint64>                                                mCompressibleBytes;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mIncomingDataBuffer;
-    ::ll::TypedStorage<8, 80, ::std::optional<::ReadOnlyBinaryStream>>              mIncomingData;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                        mTaskGroup;
-    ::ll::TypedStorage<8, 80, ::SPSCQueue<::BatchedNetworkPeer::DataCallback, 512>> mSendQueue;
-    ::ll::TypedStorage<1, 1, ::std::atomic<bool>>                                   mTaskRunning;
-    ::ll::TypedStorage<8, 8, ::std::atomic<uint64>>                                 mQueuedPackets;
-    ::ll::TypedStorage<8, 8, uint64>                                                mSentPackets;
-    ::ll::TypedStorage<1, 1, bool>                                                  mAsyncEnabled;
+    ::BinaryStream                          mOutgoingData;
+    uint64                                  mCompressibleBytes;
+    ::std::string                           mIncomingDataBuffer;
+    ::std::optional<::ReadOnlyBinaryStream> mIncomingData;
+    ::std::unique_ptr<::TaskGroup>          mTaskGroup;
+    ::ll::UntypedStorage<8, 80>             mSendQueue;
+    ::std::atomic<bool>                     mTaskRunning;
+    ::std::atomic<uint64>                   mQueuedPackets;
+    uint64                                  mSentPackets;
+    bool                                    mAsyncEnabled;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BatchedNetworkPeer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BatchedNetworkPeer() /*override*/ = default;
+    virtual ~BatchedNetworkPeer() /*override*/;
 
     virtual void flush(::std::function<void()>&& callback) /*override*/;
 
@@ -79,31 +90,53 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI BatchedNetworkPeer(::std::shared_ptr<::NetworkPeer> peer, ::Scheduler& scheduler);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setAsyncEnabled(bool val);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BatchedNetworkPeer();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::NetworkPeer> peer, ::Scheduler& scheduler);
+    MCNAPI void* $constructor(::std::shared_ptr<::NetworkPeer> peer, ::Scheduler& scheduler);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $flush(::std::function<void()>&& callback);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $flush(::std::function<void()>&& callback);
 
-    MCAPI void
-    $sendPacket(::std::string const& data, ::NetworkPeer::Reliability reliability, ::Compressibility compressible);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $sendPacket(::std::string const& data, ::NetworkPeer::Reliability reliability, ::Compressibility compressible);
 
     MCNAPI ::NetworkPeer::NetworkStatus $getNetworkStatus() const;
 
     MCNAPI void $update();
 
-    MCAPI ::NetworkPeer::DataStatus $_receivePacket(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::NetworkPeer::DataStatus $_receivePacket(
         ::std::string&                                                    outData,
         ::std::shared_ptr<::std::chrono::steady_clock::time_point> const& timepointPtr
     );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

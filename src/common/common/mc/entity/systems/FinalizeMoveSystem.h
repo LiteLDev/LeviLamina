@@ -2,11 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-
 // auto generated forward declare list
 // clang-format off
 class StrictEntityContext;
@@ -19,7 +14,13 @@ struct MovementAbilitiesComponent;
 struct OffsetsComponent;
 struct OnGroundFlagComponent;
 struct StateVectorComponent;
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
 struct VerticalCollisionFlagComponent;
+template <typename T0, typename... T1> class ViewT;
+template <typename T0> class Optional;
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 struct FinalizeMoveSystem {
@@ -40,4 +41,12 @@ public:
         ::StateVectorComponent,
         ::Optional<::OnGroundFlagComponent const>,
         ::Optional<::MovementAbilitiesComponent const>>;
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo create();
+#endif
+    // NOLINTEND
 };

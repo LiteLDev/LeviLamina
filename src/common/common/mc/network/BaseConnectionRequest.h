@@ -18,10 +18,15 @@ class AnimatedImageData;
 class MinEngineVersion;
 class SerializedPersonaPieceHandle;
 class TintMapColor;
-struct ConnectionAuthInfo;
-struct ConnectionSkinInfo;
 namespace Social { struct Nonce; }
 namespace mce { class Color; }
+#if !defined(LL_PLAT_S)
+struct ConnectionAuthInfo;
+struct ConnectionSkinInfo;
+#endif
+#if defined(LL_PLAT_A)
+struct SyncedClientOptionsComponent;
+#endif
 // clang-format on
 
 class BaseConnectionRequest {
@@ -36,8 +41,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 136, ::std::optional<::WebToken>> rawToken;
-        ::ll::TypedStorage<8, 16, ::Json::Value>                authData;
+        ::std::optional<::WebToken> rawToken;
+        ::Json::Value               authData;
         // NOLINTEND
 
     public:
@@ -49,22 +54,17 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 136, ::std::optional<::WebToken>> mRawToken;
-    ::ll::TypedStorage<8, 32, ::RawGameServerToken>         mUnverifiedGameServerToken;
-    ::ll::TypedStorage<4, 4, ::PlayerAuthenticationType>    mAuthenticationType;
+    ::std::optional<::WebToken> mRawToken;
+    ::RawGameServerToken        mUnverifiedGameServerToken;
+    ::PlayerAuthenticationType  mAuthenticationType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BaseConnectionRequest& operator=(BaseConnectionRequest const&);
-    BaseConnectionRequest();
 
 public:
     // virtual functions
@@ -77,81 +77,102 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI BaseConnectionRequest(::BaseConnectionRequest const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) BaseConnectionRequest(::BaseConnectionRequest const& other);
 
     MCNAPI BaseConnectionRequest(::std::optional<::WebToken> rawToken, ::Json::Value const& authentication);
 
-    MCAPI ::std::vector<::AnimatedImageData> getAnimatedImageData() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::RawGameServerToken const& _getGameServerToken() const;
 
-    MCAPI ::std::string getArmSize() const;
+    MCNAPI ::WebToken const& _getRawRequest() const;
+#endif
 
-    MCAPI ::std::vector<uchar> getCapeData() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::AnimatedImageData> getAnimatedImageData() const;
 
-    MCAPI ::std::string getCapeId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getArmSize() const;
 
-    MCAPI ushort getCapeImageHeight() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::PlayerAuthenticationType getAuthenticationType() const;
+#endif
 
-    MCAPI ushort getCapeImageWidth() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<uchar> getCapeData() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getCapeId() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ushort getCapeImageHeight() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ushort getCapeImageWidth() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::SyncedClientOptionsComponent getClientOptions() const;
+#endif
 
     MCNAPI uint64 getClientRandomId() const;
 
     MCNAPI ::InputMode getCurrentInputMode() const;
 
-    MCAPI ::std::string getDeviceId() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Json::Value getData(::std::string const& key) const;
+#endif
 
-    MCAPI ::BuildPlatform getDeviceOS() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getDeviceId() const;
 
-    MCNAPI ::std::string getLanguageCode() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BuildPlatform getDeviceOS() const;
+
+    LL_PLATVAL_CA(MCNAPI, MCAPI)::std::string getLanguageCode() const;
 
     MCNAPI ::std::optional<::Social::Nonce> getNonce() const;
 
-    MCAPI ::std::vector<::SerializedPersonaPieceHandle> getPersonaPieces() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::SerializedPersonaPieceHandle> getPersonaPieces() const;
 
-    MCAPI ::std::unordered_map<::SharedTypes::persona::PieceType, ::TintMapColor> getPieceTintColors() const;
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::std::unordered_map<::SharedTypes::persona::PieceType, ::TintMapColor> getPieceTintColors() const;
 
     MCNAPI ::std::string getPlatformId() const;
 
-    MCAPI ::std::string getPlatformOfflineId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getPlatformOfflineId() const;
 
-    MCAPI ::std::string getPlatformOnlineId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getPlatformOnlineId() const;
 
     MCNAPI ::PlatformType getPlatformType() const;
 
-    MCAPI ::std::string getProfileHash() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getProfileHash() const;
 
-    MCAPI ::std::string getSelfSignedId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getSelfSignedId() const;
 
-    MCAPI ::std::string getSkinAnimationData() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getSkinAnimationData() const;
 
-    MCAPI ::mce::Color getSkinColor() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::mce::Color getSkinColor() const;
 
-    MCAPI ::std::vector<uchar> getSkinData() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<uchar> getSkinData() const;
 
-    MCAPI ::std::string getSkinGeometry() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getSkinGeometry() const;
 
-    MCAPI ::MinEngineVersion getSkinGeometryMinEngineVersion() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MinEngineVersion getSkinGeometryMinEngineVersion() const;
 
-    MCAPI ::std::string getSkinId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getSkinId() const;
 
-    MCAPI ushort getSkinImageHeight() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ushort getSkinImageHeight() const;
 
-    MCAPI ushort getSkinImageWidth() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ushort getSkinImageWidth() const;
 
-    MCAPI ::std::string getSkinResourcePatch() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getSkinResourcePatch() const;
 
-    MCAPI ::std::string getThirdPartyName() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getThirdPartyName() const;
 
-    MCAPI bool isCapeOnClassicSkin() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isCapeOnClassicSkin() const;
 
     MCNAPI bool isCompatibleWithClientSideChunkGen() const;
 
-    MCAPI bool isOverrideSkin() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isOverrideSkin() const;
 
-    MCAPI bool isPersonaSkin() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isPersonaSkin() const;
 
-    MCAPI bool isPremiumSkin() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isPremiumSkin() const;
 
-    MCAPI bool isTrustedSkin() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isTrustedSkin() const;
 
     MCNAPI bool isWellFormed() const;
 
@@ -159,9 +180,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseConnectionRequest& operator=(BaseConnectionRequest const&);
+    BaseConnectionRequest();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::Json::Value _createAuthJson(::ConnectionAuthInfo const& authInfo);
 
     MCNAPI static void _fillPersonaJson(::Json::Value& root, ::ConnectionSkinInfo const& skinInfo);
@@ -173,15 +201,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BaseConnectionRequest const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::BaseConnectionRequest const& other);
 
-    MCNAPI void* $ctor(::std::optional<::WebToken> rawToken, ::Json::Value const& authentication);
+    MCNAPI void* $constructor(::std::optional<::WebToken> rawToken, ::Json::Value const& authentication);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

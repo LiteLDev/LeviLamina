@@ -2,6 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/ArrayView.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class FrameInstrumentationData; }
@@ -16,54 +21,37 @@ public:
     class Builder;
     // clang-format on
 
-    // CorruptionDetectionMessage inner types define
-    class Builder {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 136> mUnk9d14ed;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Builder& operator=(Builder const&);
-        Builder(Builder const&);
-        Builder();
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI ~Builder();
-        // NOLINTEND
-
-    public:
-        // destructor thunk
-        // NOLINTBEGIN
-        MCNAPI void $dtor();
-        // NOLINTEND
-    };
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>   mUnk7abd57;
+    ::ll::UntypedStorage<4, 4>   mUnk6b4d2c;
     ::ll::UntypedStorage<1, 1>   mUnkd960f7;
-    ::ll::UntypedStorage<8, 8>   mUnka84f96;
-    ::ll::UntypedStorage<4, 4>   mUnkd24e22;
-    ::ll::UntypedStorage<4, 4>   mUnka89ebe;
-    ::ll::UntypedStorage<8, 112> mUnk84d9f4;
+    ::ll::UntypedStorage<8, 8>   mUnkd7ba7a;
+    ::ll::UntypedStorage<4, 4>   mUnkd115b8;
+    ::ll::UntypedStorage<4, 4>   mUnk459d60;
+    ::ll::UntypedStorage<8, 112> mUnkd44ede;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CorruptionDetectionMessage& operator=(CorruptionDetectionMessage const&);
-    CorruptionDetectionMessage(CorruptionDetectionMessage const&);
-    CorruptionDetectionMessage();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~CorruptionDetectionMessage();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CorruptionDetectionMessage() = default;
+
+    CorruptionDetectionMessage(::webrtc::CorruptionDetectionMessage const&) = default;
+
+#if defined(LL_PLAT_A)
+    ~CorruptionDetectionMessage() = default;
+#endif
+
+    ::webrtc::CorruptionDetectionMessage& operator=(::webrtc::CorruptionDetectionMessage const&) = default;
     // NOLINTEND
 
 public:
@@ -76,7 +64,66 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+};
+
+class CorruptionDetectionMessage::Builder {
+public:
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 136> mUnk901fa5;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~Builder();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::webrtc::CorruptionDetectionMessage> Build();
+
+    MCNAPI ::webrtc::CorruptionDetectionMessage::Builder& WithChromaErrorThreshold(int chroma_error_threshold);
+
+    MCNAPI ::webrtc::CorruptionDetectionMessage::Builder&
+    WithInterpretSequenceIndexAsMostSignificantBits(bool interpret_sequence_index_as_most_significant_bits);
+
+    MCNAPI ::webrtc::CorruptionDetectionMessage::Builder& WithLumaErrorThreshold(int luma_error_threshold);
+
+    MCNAPI ::webrtc::CorruptionDetectionMessage::Builder&
+    WithSampleValues(::webrtc::ArrayView<double const> const& sample_values);
+
+    MCNAPI ::webrtc::CorruptionDetectionMessage::Builder& WithSequenceIndex(int sequence_index);
+
+    MCNAPI ::webrtc::CorruptionDetectionMessage::Builder& WithStdDev(double std_dev);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Builder() = default;
+
+    Builder(::webrtc::CorruptionDetectionMessage::Builder const&) = default;
+
+#if defined(LL_PLAT_A)
+    ~Builder() = default;
+#endif
+
+    ::webrtc::CorruptionDetectionMessage::Builder&
+    operator=(::webrtc::CorruptionDetectionMessage::Builder const&) = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

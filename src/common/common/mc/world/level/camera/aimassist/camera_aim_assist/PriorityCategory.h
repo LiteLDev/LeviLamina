@@ -5,7 +5,9 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if !defined(LL_PLAT_S)
 class BlockType;
+#endif
 class HashedString;
 // clang-format on
 
@@ -13,21 +15,20 @@ namespace CameraAimAssist {
 
 class PriorityCategory {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnkd667eb;
-    ::ll::UntypedStorage<4, 4>  mUnka75f28;
-    ::ll::UntypedStorage<4, 4>  mUnkdc7df4;
-    ::ll::UntypedStorage<8, 64> mUnk744b9a;
-    ::ll::UntypedStorage<8, 64> mUnkc8f11d;
-    ::ll::UntypedStorage<8, 64> mUnkfc0133;
-    ::ll::UntypedStorage<8, 64> mUnk8ec1d7;
-    // NOLINTEND
+    // PriorityCategory inner types define
+    using TargetPriorityTable = ::std::unordered_map<::HashedString, int>;
 
 public:
-    // prevent constructor by default
-    PriorityCategory& operator=(PriorityCategory const&);
-    PriorityCategory();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnke4cc51;
+    ::ll::UntypedStorage<4, 4>                     mUnk9dddf6;
+    ::ll::UntypedStorage<4, 4>                     mUnkd722d0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk2644b2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk61d254;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnke79ff3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk7ca831;
+    // NOLINTEND
 
 public:
     // member functions
@@ -44,17 +45,29 @@ public:
         ::std::unordered_map<::HashedString, int> const& entityTypeFamilyPriority
     );
 
-#ifdef LL_PLAT_C
+    MCNAPI ~PriorityCategory();
+
+#if !defined(LL_PLAT_S)
     MCNAPI int getBlockPriority(::BlockType const& block) const;
 #endif
 
     MCNAPI int getEntityPriority(::Actor const& entity) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ::CameraAimAssist::PriorityCategory& operator=(::CameraAimAssist::PriorityCategory&&);
 #endif
+    // NOLINTEND
 
-    MCNAPI ~PriorityCategory();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PriorityCategory() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PriorityCategory& operator=(PriorityCategory const&);
     // NOLINTEND
 
 public:
@@ -66,9 +79,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::CameraAimAssist::PriorityCategory const&);
+    MCNAPI void* $constructor(::CameraAimAssist::PriorityCategory const&);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::HashedString const&                            id,
         int                                              defaultBlockPriority,
         ::std::unordered_map<::HashedString, int> const& blockPriority,
@@ -82,7 +95,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -13,18 +13,18 @@ struct BaseGoalDefinition {
 public:
     // BaseGoalDefinition inner types define
     enum class Flag : int {
-        None              = 0,
-        Move              = 1,
-        Look              = 2,
-        Jump              = 4,
-        EnttEnumAsBitmask = 5,
+        none                  = 0,
+        move                  = 1,
+        look                  = 2,
+        jump                  = 4,
+        _entt_enum_as_bitmask = 5,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                     mPriority;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::BaseGoalDefinition::Flag> mControlFlags;
+    int                                     mPriority;
+    ::SharedTypes::BaseGoalDefinition::Flag mControlFlags;
     // NOLINTEND
 
 public:

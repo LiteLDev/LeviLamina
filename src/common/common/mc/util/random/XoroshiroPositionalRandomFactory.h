@@ -9,15 +9,17 @@
 // clang-format off
 class BlockPos;
 class IRandom;
+#if !defined(LL_PLAT_A)
 namespace Crypto::Hash { class md5; }
+#endif
 // clang-format on
 
 class XoroshiroPositionalRandomFactory : public ::IPositionalRandomFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mSeedLo;
-    ::ll::TypedStorage<8, 8, uint64> mSeedHi;
+    uint64 mSeedLo;
+    uint64 mSeedHi;
     // NOLINTEND
 
 public:
@@ -26,12 +28,28 @@ public:
     virtual ::std::unique_ptr<::IRandom> forBlockPos(::BlockPos const& blockPos) const /*override*/;
 
     virtual ::std::unique_ptr<::IRandom> forString(::std::string const& s) const /*override*/;
+
+    virtual ~XoroshiroPositionalRandomFactory() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    XoroshiroPositionalRandomFactory(uint64, uint64);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    XoroshiroPositionalRandomFactory();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Crypto::Hash::md5& mThreadLocalDigest();
+#endif
     // NOLINTEND
 
 public:
@@ -40,8 +58,6 @@ public:
     MCNAPI ::std::unique_ptr<::IRandom> $forBlockPos(::BlockPos const& blockPos) const;
 
     MCNAPI ::std::unique_ptr<::IRandom> $forString(::std::string const& s) const;
-
-
     // NOLINTEND
 
 public:

@@ -17,15 +17,18 @@ struct WorldSystemModulePlatformDependencies {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Bedrock::NonOwnerPointer<::IAppPlatform> const&> mAppPlatform;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::World::IWorldCloudSyncer>&&>   mWorldSync;
+    ::Bedrock::NonOwnerPointer<::IAppPlatform> const& mAppPlatform;
+    ::std::unique_ptr<::World::IWorldCloudSyncer>&&   mWorldSync;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     WorldSystemModulePlatformDependencies& operator=(WorldSystemModulePlatformDependencies const&);
-    WorldSystemModulePlatformDependencies(WorldSystemModulePlatformDependencies const&);
     WorldSystemModulePlatformDependencies();
+#endif
+    // NOLINTEND
 };
 
 } // namespace World

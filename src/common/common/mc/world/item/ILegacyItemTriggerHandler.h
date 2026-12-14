@@ -23,4 +23,21 @@ public:
         ::RenderParams&                                               params
     ) const = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ILegacyItemTriggerHandler() = default;
+
+    ILegacyItemTriggerHandler(::ILegacyItemTriggerHandler&);
+
+    ILegacyItemTriggerHandler(::ILegacyItemTriggerHandler&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ILegacyItemTriggerHandler& operator=(ILegacyItemTriggerHandler const&);
+    ILegacyItemTriggerHandler(ILegacyItemTriggerHandler const&);
+    // NOLINTEND
 };

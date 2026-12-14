@@ -22,12 +22,6 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    StunUInt64Attribute& operator=(StunUInt64Attribute const&);
-    StunUInt64Attribute(StunUInt64Attribute const&);
-    StunUInt64Attribute();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::webrtc::StunAttributeValueType value_type() const /*override*/;
@@ -42,13 +36,37 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit StunUInt64Attribute(ushort type);
+#endif
+
     MCNAPI StunUInt64Attribute(ushort type, uint64 value);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit StunUInt64Attribute(ushort type);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StunUInt64Attribute& operator=(StunUInt64Attribute const&);
+    StunUInt64Attribute();
+    StunUInt64Attribute(StunUInt64Attribute const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(ushort type, uint64 value);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(ushort type);
+#endif
+
+    MCNAPI void* $constructor(ushort type, uint64 value);
     // NOLINTEND
 
 public:
@@ -59,8 +77,6 @@ public:
     MCNAPI bool $Read(::webrtc::ByteBufferReader* buf);
 
     MCNAPI bool $Write(::webrtc::ByteBufferWriter* buf) const;
-
-
     // NOLINTEND
 
 public:

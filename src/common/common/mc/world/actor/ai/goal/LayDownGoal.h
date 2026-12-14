@@ -8,22 +8,17 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class LayDownGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&> mMob;
-    ::ll::TypedStorage<4, 4, int>    mLayDownStartChance;
-    ::ll::TypedStorage<4, 4, int>    mLayDownStopChance;
+    ::Mob& mMob;
+    int    mLayDownStartChance;
+    int    mLayDownStopChance;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LayDownGoal& operator=(LayDownGoal const&);
-    LayDownGoal(LayDownGoal const&);
-    LayDownGoal();
 
 public:
     // virtual functions
@@ -39,6 +34,42 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~LayDownGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LayDownGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LayDownGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    LayDownGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LayDownGoal& operator=(LayDownGoal const&);
+    LayDownGoal();
+    LayDownGoal(LayDownGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -55,8 +86,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

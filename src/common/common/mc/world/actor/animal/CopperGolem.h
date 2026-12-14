@@ -14,8 +14,10 @@ struct ActorDefinitionIdentifier;
 
 class CopperGolem : public ::Mob {
 public:
-    // prevent constructor by default
-    CopperGolem();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CopperGolem() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -28,9 +30,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CopperGolem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext

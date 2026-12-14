@@ -6,30 +6,33 @@ struct ResourcePackChunkRequestPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mResourceName;
-    ::ll::TypedStorage<4, 4, int>            mChunk;
+    ::std::string mResourceName;
+    int           mChunk;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ResourcePackChunkRequestPacketPayload();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ResourcePackChunkRequestPacketPayload(::std::string const& name, int chunk);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResourcePackChunkRequestPacketPayload() = default;
+
+#if defined(LL_PLAT_S)
+    ResourcePackChunkRequestPacketPayload(::std::string const& name, int chunk);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::string const& name, int chunk);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::string const& name, int chunk);
 #endif
     // NOLINTEND
 };

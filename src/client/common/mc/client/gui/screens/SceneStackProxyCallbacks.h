@@ -12,17 +12,32 @@ struct SceneStackProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::function<bool(::AbstractScene const&)>)>> mForEachScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::function<void(::AbstractScene&)>)>>
-        mForEachAlwaysAcceptInputScreenWithTop;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::weak_ptr<::AbstractSceneProxy>()>>        mGetScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::string()>>                                mGetScreenName;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                                         mHasScheduledScreens;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::shared_ptr<::AbstractScene>, bool)>> mPushScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                                         mSchedulePopScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::std::string)>>                            mScreenOnStack;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                                         mGetScreenTicking;
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool)>>                                     mSetScreenTicking;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                                         mUpdate;
+    ::std::function<void(::std::function<bool(::AbstractScene const&)>)> mForEachScreen;
+    ::std::function<void(::std::function<void(::AbstractScene&)>)>       mForEachAlwaysAcceptInputScreenWithTop;
+    ::std::function<::std::weak_ptr<::AbstractSceneProxy>()>             mGetScreen;
+    ::std::function<::std::string()>                                     mGetScreenName;
+    ::std::function<bool()>                                              mHasScheduledScreens;
+    ::std::function<void(::std::shared_ptr<::AbstractScene>, bool)>      mPushScreen;
+    ::std::function<void()>                                              mSchedulePopScreen;
+    ::std::function<bool(::std::string)>                                 mScreenOnStack;
+    ::std::function<bool()>                                              mGetScreenTicking;
+    ::std::function<void(bool)>                                          mSetScreenTicking;
+    ::std::function<bool()>                                              mUpdate;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~SceneStackProxyCallbacks();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

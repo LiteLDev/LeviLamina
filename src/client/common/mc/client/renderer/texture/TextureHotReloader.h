@@ -3,37 +3,36 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/renderer/texture/IResourceWatcher.h"
 #include "mc/client/renderer/texture/TextureAtlasStatus.h"
 #include "mc/client/renderer/texture/TextureHotReloaderMode.h"
 #include "mc/deps/core/resource/ResourceLocation.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core_graphics/MipMapSupport.h"
-#include "mc/deps/core_graphics/ResourceLoader.h"
 
 // auto generated forward declare list
 // clang-format off
 class IResourceLocationExpander;
 class TextureAtlas;
+namespace cg { class ImageBuffer; }
+namespace cg { class TextureSetImageContainer; }
+namespace cg { template <typename T0, typename T1, typename T2, typename T3, typename T4> class ResourceLoader; }
+namespace mce { class FileWatcherHandle; }
+namespace mce { class TextureGroup; }
+namespace mce { struct Image; }
+namespace mce { template <typename T0, typename T1> class IResourceWatcher; }
 struct ImageResourceManager;
 struct StbImageLoadPolicy;
 struct StdIoStreamPolicy;
 struct TextureAtlasResourceCallbacks;
-namespace cg { class ImageBuffer; }
-namespace cg { class TextureSetImageContainer; }
-namespace mce { class FileWatcherHandle; }
-namespace mce { class TextureGroup; }
-namespace mce { struct Image; }
 // clang-format on
 
 struct TextureHotReloader : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // TextureHotReloader inner types define
-    using StatusCallbackType = void(::TextureAtlasStatus const&);
-
+#if defined(LL_PLAT_C)
     using ReloadCallbackType = void(::ResourceLocation const&);
 
-    using TextureAtlasTaskEnqueueType = void(::TextureAtlasResourceCallbacks);
+    using StatusCallbackType = void(::TextureAtlasStatus const&);
 
     using TextureAtlasReloadCallbackType = void(
         ::ResourceLocation const&,
@@ -41,30 +40,32 @@ public:
         ::std::shared_ptr<::std::unordered_map<::ResourceLocation, ::cg::TextureSetImageContainer>>
     );
 
+    using TextureAtlasTaskEnqueueType = void(::TextureAtlasResourceCallbacks);
+#endif
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::std::map<::ResourceLocation, ::cg::ImageBuffer>>> mCachedTextures;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<::mce::IResourceWatcher<
-            ::cg::ResourceLoader<
-                ::std::shared_ptr<::mce::Image>,
-                ::ResourceLocation,
-                ::StdIoStreamPolicy,
-                ::StbImageLoadPolicy,
-                ::std::vector<uchar>>,
-            ::ImageResourceManager>>>
-                                                                                                  mImageWatcher;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ImageResourceManager>>                           mImageResourceManager;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ResourceLocation, ::mce::FileWatcherHandle>> mFileWatcherHandles;
-    ::ll::TypedStorage<4, 4, ::TextureHotReloaderMode const>                                      mMode;
+    ::std::shared_ptr<::std::map<::ResourceLocation, ::cg::ImageBuffer>> mCachedTextures;
+    ::std::unique_ptr<::mce::IResourceWatcher<
+        ::cg::ResourceLoader<
+            ::std::shared_ptr<::mce::Image>,
+            ::ResourceLocation,
+            ::StdIoStreamPolicy,
+            ::StbImageLoadPolicy,
+            ::std::vector<uchar>>,
+        ::ImageResourceManager>>
+                                                                       mImageWatcher;
+    ::std::unique_ptr<::ImageResourceManager>                          mImageResourceManager;
+    ::std::unordered_map<::ResourceLocation, ::mce::FileWatcherHandle> mFileWatcherHandles;
+    ::TextureHotReloaderMode const                                     mMode;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    TextureHotReloader();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~TextureHotReloader() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -111,9 +112,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextureHotReloader();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::mce::IResourceWatcher<
             ::cg::ResourceLoader<
                 ::std::shared_ptr<::mce::Image>,
@@ -124,5 +131,21 @@ public:
             ::ImageResourceManager>> imageWatcher,
         ::TextureHotReloaderMode     mode
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -5,13 +5,22 @@
 // auto generated inclusion list
 #include "mc/network/packet/ShowStoreOfferRedirectType.h"
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/commands/CommandSelector.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandSelectorBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class CommandOrigin;
 class CommandOutput;
+#if defined(LL_PLAT_S)
 class CommandRegistry;
+#endif
 class Player;
 // clang-format on
 
@@ -19,21 +28,31 @@ class SendShowStoreOfferCommand : public ::Command {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Player>> mTargets;
-    ::ll::TypedStorage<8, 32, ::std::string>                mOffer;
-    ::ll::TypedStorage<1, 1, ::ShowStoreOfferRedirectType>  mRedirectType;
+    ::CommandSelector<::Player>  mTargets;
+    ::std::string                mOffer;
+    ::ShowStoreOfferRedirectType mRedirectType;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+#if defined(LL_PLAT_S)
+    virtual ~SendShowStoreOfferCommand() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SendShowStoreOfferCommand() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCAPI static void setup(::CommandRegistry& registry);
 #endif
     // NOLINTEND
@@ -41,10 +60,8 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
 #endif
-
-
     // NOLINTEND
 };

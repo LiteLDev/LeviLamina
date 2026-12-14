@@ -9,8 +9,8 @@ struct IsSolidMobComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mDepenetrationMagnitude;
-    ::ll::TypedStorage<1, 1, bool>    mIsCollidable;
-    ::ll::TypedStorage<1, 1, bool>    mIsStackable;
+    ::Vec3 mDepenetrationMagnitude;
+    bool   mIsCollidable;
+    bool   mIsStackable;
     // NOLINTEND
 };

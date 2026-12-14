@@ -13,8 +13,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ActorInWallDetectionComponent::DetectionType> mDetectionType;
-    ::ll::TypedStorage<1, 1, bool>                                           mWasInWallLastTick;
-    ::ll::TypedStorage<4, 4, int>                                            mTicksInWall;
+    ::ActorInWallDetectionComponent::DetectionType mDetectionType;
+    bool                                           mWasInWallLastTick;
+    int                                            mTicksInWall;
     // NOLINTEND
 };

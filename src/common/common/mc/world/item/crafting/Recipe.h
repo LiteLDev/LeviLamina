@@ -6,14 +6,20 @@
 #include "mc/deps/core/sem_ver/SemVersion.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/platform/UUID.h"
+#if defined(LL_PLAT_A)
 #include "mc/world/inventory/network/TypedServerNetId.h"
+#endif
 #include "mc/world/item/crafting/RecipeUnlockingRequirement.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class BlockPalette;
+#endif
 class CompoundTag;
+#if !defined(LL_PLAT_S)
 class ContainerModel;
+#endif
 class CraftingContainer;
 class CraftingContext;
 class ItemDescriptor;
@@ -21,8 +27,12 @@ class ItemInstance;
 class ItemStack;
 class NetworkItemInstanceDescriptor;
 class RecipeIngredient;
+#if !defined(LL_PLAT_S)
 struct IngredientSearchResults;
+#endif
+#if defined(LL_PLAT_A)
 struct RecipeNetIdTag;
+#endif
 // clang-format on
 
 class Recipe {
@@ -39,41 +49,65 @@ public:
         FirstPermutation = 1,
     };
 
+    using Ingredients = ::std::vector<::RecipeIngredient>;
+
+    using ResultList = ::std::vector<::ItemInstance>;
+
+    using UnloadedItemInstanceResultList = ::std::vector<::NetworkItemInstanceDescriptor>;
+
     class Results {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                                            mResultsAreLoaded;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ItemInstance>>                  mResults;
-        ::ll::TypedStorage<8, 24, ::std::vector<::NetworkItemInstanceDescriptor>> mUnloadedResults;
+        bool                                           mResultsAreLoaded;
+        ::std::vector<::ItemInstance>                  mResults;
+        ::std::vector<::NetworkItemInstanceDescriptor> mUnloadedResults;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Results();
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI explicit Results(::std::vector<::ItemInstance> const& results);
 
-#ifdef LL_PLAT_C
-        MCAPI void load(::BlockPalette const& blockPalette) const;
+#if defined(LL_PLAT_A)
+        MCNAPI explicit Results(::std::vector<::NetworkItemInstanceDescriptor> const& results);
 #endif
 
-        MCAPI ~Results();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~Results();
+
+#if !defined(LL_PLAT_S)
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void load(::BlockPalette const& blockPalette) const;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        explicit Results(::std::vector<::NetworkItemInstanceDescriptor> const& results);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Results();
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::std::vector<::ItemInstance> const& results);
+        MCNAPI void* $constructor(::std::vector<::ItemInstance> const& results);
+
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::std::vector<::NetworkItemInstanceDescriptor> const& results);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCAPI void $dtor();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
         // NOLINTEND
     };
 
@@ -81,67 +115,52 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                     recipeId;
-        ::ll::TypedStorage<8, 24, ::std::vector<::RecipeIngredient>> ingredients;
-        ::ll::TypedStorage<8, 56, ::Recipe::Results>                 results;
-        ::ll::TypedStorage<8, 48, ::HashedString>                    tag;
-        ::ll::TypedStorage<4, 4, int>                                priority;
-        ::ll::TypedStorage<8, 8, ::mce::UUID const*>                 uuid;
-        ::ll::TypedStorage<8, 32, ::RecipeUnlockingRequirement>      unlockingRequirement;
-        ::ll::TypedStorage<8, 24, ::SemVersion>                      formatVersion;
+        ::std::string                     recipeId;
+        ::std::vector<::RecipeIngredient> ingredients;
+        ::Recipe::Results                 results;
+        ::HashedString                    tag;
+        int                               priority;
+        ::mce::UUID const*                uuid;
+        ::RecipeUnlockingRequirement      unlockingRequirement;
+        ::SemVersion                      formatVersion;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCAPI ~ConstructionContext();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~ConstructionContext();
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCAPI void $dtor();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
         // NOLINTEND
     };
-
-    using Ingredients = ::std::vector<::RecipeIngredient>;
-
-    using ResultList = ::std::vector<::ItemInstance>;
-
-    using UnloadedItemInstanceResultList = ::std::vector<::NetworkItemInstanceDescriptor>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                     mRecipeId;
-    ::ll::TypedStorage<8, 16, ::mce::UUID>                       mMyId;
-    ::ll::TypedStorage<4, 4, int>                                mWidth;
-    ::ll::TypedStorage<4, 4, int>                                mHeight;
-    ::ll::TypedStorage<4, 4, int>                                mPriority;
-    ::ll::TypedStorage<4, 4, ::RecipeNetId>                      mRecipeNetId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RecipeIngredient>> mMyIngredients;
-    ::ll::TypedStorage<8, 56, ::Recipe::Results>                 mResults;
-    ::ll::TypedStorage<8, 32, ::RecipeUnlockingRequirement>      mUnlockingRequirement;
-    ::ll::TypedStorage<8, 24, ::SemVersion>                      mRecipeDataVersion;
-    ::ll::TypedStorage<8, 48, ::HashedString>                    mTag;
+    ::std::string                     mRecipeId;
+    ::mce::UUID                       mMyId;
+    int                               mWidth;
+    int                               mHeight;
+    int                               mPriority;
+    ::ll::UntypedStorage<4, 4>        mRecipeNetId;
+    ::std::vector<::RecipeIngredient> mMyIngredients;
+    ::Recipe::Results                 mResults;
+    ::RecipeUnlockingRequirement      mUnlockingRequirement;
+    ::SemVersion                      mRecipeDataVersion;
+    ::HashedString                    mTag;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Recipe();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~Recipe();
 
-#ifdef LL_PLAT_S
     virtual ::std::vector<::ItemInstance> const&
     assemble(::CraftingContainer& craftingContainer, ::CraftingContext& craftingContext) const = 0;
-#else // LL_PLAT_C
-    virtual ::std::vector<::ItemInstance> const&
-    assemble(::CraftingContainer& craftSlots, ::CraftingContext& craftingContext) const = 0;
-#endif
 
     virtual int getCraftingSize() const = 0;
 
@@ -149,12 +168,8 @@ public:
 
     virtual bool isShapeless() const = 0;
 
-#ifdef LL_PLAT_S
     virtual bool
     matches(::CraftingContainer const& craftingContainer, ::CraftingContext const& craftingContext) const = 0;
-#else // LL_PLAT_C
-    virtual bool matches(::CraftingContainer const& craftSlots, ::CraftingContext const& craftingContext) const = 0;
-#endif
 
     virtual int size() const = 0;
 
@@ -180,9 +195,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit Recipe(::Recipe::ConstructionContext&& context);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit Recipe(::Recipe::ConstructionContext&& context);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::IngredientSearchResults checkContainerItemsForUsability(
         ::std::vector<::ContainerModel*> const& containers,
         ::CraftingContext const*                craftingContext,
@@ -191,6 +206,42 @@ public:
 #endif
 
     MCNAPI int countQuantityOfIngredient(::ItemInstance const& ingredient) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getHeight() const;
+
+    MCNAPI ::std::vector<::RecipeIngredient> const& getIngredients() const;
+
+    MCNAPI ::RecipeNetId const& getNetId() const;
+
+    MCNAPI int getPriority() const;
+
+    MCNAPI ::std::string const& getRecipeId() const;
+
+    MCNAPI ::HashedString const& getTag() const;
+
+    MCNAPI ::RecipeUnlockingRequirement const& getUnlockingRequirement() const;
+
+    MCNAPI int getWidth() const;
+
+    MCNAPI void loadResultList(::BlockPalette const& palette) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Recipe() = default;
+
+    Recipe(::Recipe const&) = default;
+
+    Recipe(::Recipe&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Recipe& operator=(Recipe const&);
     // NOLINTEND
 
 public:
@@ -202,36 +253,39 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Recipe::ConstructionContext&& context);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Recipe::ConstructionContext&& context);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::mce::UUID const& $getId() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::mce::UUID const& $getId() const;
 
-    MCFOLD ::std::vector<::ItemInstance> const& $getResultItems() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::vector<::ItemInstance> const& $getResultItems() const;
 
-    MCFOLD bool $isMultiRecipe() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isMultiRecipe() const;
 
-    MCFOLD bool $hasDataDrivenResult() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $hasDataDrivenResult() const;
 
-    MCAPI bool
-    $itemValidForRecipe(::ItemDescriptor const& recipeItem, ::ItemStack const& item, ::CraftingContext const*) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $itemValidForRecipe(
+        ::ItemDescriptor const& recipeItem,
+        ::ItemStack const&      item,
+        ::CraftingContext const*
+    ) const;
 
-    MCAPI bool $itemsMatch(::ItemDescriptor const& lhs, ::ItemDescriptor const& rhs) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $itemsMatch(::ItemDescriptor const& lhs, ::ItemDescriptor const& rhs) const;
 
-    MCAPI bool $itemsMatch(::ItemDescriptor const& lhs, ::ItemDescriptor const& rhs, ::CompoundTag const* rhsTag) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $itemsMatch(::ItemDescriptor const& lhs, ::ItemDescriptor const& rhs, ::CompoundTag const* rhsTag) const;
 
-    MCAPI uint64 $getIngredientsHash() const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) uint64 $getIngredientsHash() const;
     // NOLINTEND
 
 public:

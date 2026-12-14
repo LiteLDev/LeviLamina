@@ -80,8 +80,8 @@ public:
 
     MCNAPI ::EventResult $onStartLeaveGame(::ServerInstance& instance);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::EventResult $onEvent(::ServerInstanceNotificationEvent const& event);
-
-
+#endif
     // NOLINTEND
 };

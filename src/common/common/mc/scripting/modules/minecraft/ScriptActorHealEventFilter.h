@@ -22,23 +22,40 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 432, ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter>> mActorFilter;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::ActorHealCause>>>             mAllowedHealCauses;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorFilter> mActorFilter;
+    ::std::optional<::std::vector<::ActorHealCause>>            mAllowedHealCauses;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorHealEventFilter();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptActorHealEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilter const&);
-
-    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilter&
-    operator=(::ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilter const&);
+#endif
 
     MCNAPI ~ScriptActorHealEventFilter();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilter&
+    operator=(::ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilter const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilterData const& data) const;
+
+    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilter&
+    operator=(::ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilter&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptActorHealEventFilter& operator=(ScriptActorHealEventFilter const&);
+    ScriptActorHealEventFilter();
+    ScriptActorHealEventFilter(ScriptActorHealEventFilter const&);
+#endif
     // NOLINTEND
 
 public:
@@ -50,13 +67,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilter const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptActorHealEventFilter const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

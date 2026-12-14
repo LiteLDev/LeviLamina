@@ -3,15 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/settings/IDataProvider.h"
 #include "mc/client/settings/IOptionsDataProvider.h"
 #include "mc/client/settings/LocStringData.h"
+#include "mc/client/settings/OptionData.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/options/option_types/OptionID.h"
 
 // auto generated forward declare list
 // clang-format off
 class IOptionRegistry;
-namespace Settings { struct OptionData; }
 namespace Settings::RegistryBuilder { class IBuilderContext; }
 // clang-format on
 
@@ -21,25 +22,15 @@ class GraphicsModeDataProvider : public ::Settings::IOptionsDataProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::OptionID>                                    mOptionId;
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&>                            mOptions;
-    ::ll::TypedStorage<8, 8, ::Settings::RegistryBuilder::IBuilderContext&> mContext;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Settings::OptionData>>        mDropdownOptions;
-    ::ll::TypedStorage<
-        8,
-        80,
-        ::std::optional<::std::variant<::std::string, ::std::function<::std::string()>, ::Settings::LocStringData>>>
-                                                               mInfo;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mResetSubscription;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>             mPendingValue;
+    ::OptionID                                    mOptionId;
+    ::IOptionRegistry&                            mOptions;
+    ::Settings::RegistryBuilder::IBuilderContext& mContext;
+    ::std::vector<::Settings::OptionData>         mDropdownOptions;
+    ::std::optional<::std::variant<::std::string, ::std::function<::std::string()>, ::Settings::LocStringData>> mInfo;
+    ::Bedrock::PubSub::Subscription mSubscription;
+    ::Bedrock::PubSub::Subscription mResetSubscription;
+    ::std::optional<int>            mPendingValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GraphicsModeDataProvider& operator=(GraphicsModeDataProvider const&);
-    GraphicsModeDataProvider(GraphicsModeDataProvider const&);
-    GraphicsModeDataProvider();
 
 public:
     // virtual functions
@@ -57,6 +48,8 @@ public:
     getInfo() const /*override*/;
 
     virtual bool flush() /*override*/;
+
+    virtual ~GraphicsModeDataProvider() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -66,9 +59,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GraphicsModeDataProvider& operator=(GraphicsModeDataProvider const&);
+    GraphicsModeDataProvider();
+    GraphicsModeDataProvider(GraphicsModeDataProvider const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OptionID optionId, ::Settings::RegistryBuilder::IBuilderContext& context);
+    MCNAPI void* $constructor(::OptionID optionId, ::Settings::RegistryBuilder::IBuilderContext& context);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -87,6 +96,14 @@ public:
     $getInfo() const;
 
     MCNAPI bool $flush();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

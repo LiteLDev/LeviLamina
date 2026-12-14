@@ -10,25 +10,52 @@ struct ExpandoModelElement {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ItemInstance const>  item;
-    ::ll::TypedStorage<4, 4, ::ContainerExpandStatus> status;
-    ::ll::TypedStorage<8, 32, ::std::string>          groupName;
+    ::ItemInstance const    item;
+    ::ContainerExpandStatus status;
+    ::std::string           groupName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExpandoModelElement();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI
     ExpandoModelElement(::ItemInstance const& _item, ::ContainerExpandStatus _status, ::std::string const& _groupName);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ExpandoModelElement();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ExpandoModelElement(::ItemInstance const& _item, ::ContainerExpandStatus _status, ::std::string const& _groupName);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExpandoModelElement();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ItemInstance const& _item, ::ContainerExpandStatus _status, ::std::string const& _groupName);
+#if !defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::ItemInstance const& _item, ::ContainerExpandStatus _status, ::std::string const& _groupName);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

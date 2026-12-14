@@ -14,14 +14,8 @@ class CerealSchemaDeprecate : public ::CerealSchemaUpgrade {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk8bda53;
+    ::ll::UntypedStorage<8, 24> mUnk6b50b8;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CerealSchemaDeprecate& operator=(CerealSchemaDeprecate const&);
-    CerealSchemaDeprecate(CerealSchemaDeprecate const&);
-    CerealSchemaDeprecate();
 
 public:
     // virtual functions
@@ -38,6 +32,8 @@ public:
             ::rapidjson::CrtAllocator>& document,
         ::SemVersion const&             documentOriginalVersion
     ) const /*override*/;
+
+    virtual ~CerealSchemaDeprecate() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -51,10 +47,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CerealSchemaDeprecate& operator=(CerealSchemaDeprecate const&);
+    CerealSchemaDeprecate();
+    CerealSchemaDeprecate(CerealSchemaDeprecate const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::SemVersion deprecateVersion, ::std::string const& schemaKey, ::std::string const& jsonMemberName);
+    $constructor(::SemVersion deprecateVersion, ::std::string const& schemaKey, ::std::string const& jsonMemberName);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -72,8 +84,6 @@ public:
             ::rapidjson::CrtAllocator>& document,
         ::SemVersion const&             documentOriginalVersion
     ) const;
-
-
     // NOLINTEND
 
 public:

@@ -24,30 +24,30 @@ class MinecraftUIFrameUpdateContext;
 class RectangleArea;
 class ScreenContext;
 class TaskGroup;
+namespace OreUI::Debug { class ISceneDataProvider; }
 struct FrameRenderObject;
 struct PointerLocationEventData;
 struct ScreenSizeData;
 struct TextCharEventData;
 struct TouchPadTouchEventData;
-namespace OreUI::Debug { class ISceneDataProvider; }
 // clang-format on
 
 class BaseScreen : public ::AbstractScene {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                     mWidth;
-    ::ll::TypedStorage<4, 4, int>                                                     mHeight;
-    ::ll::TypedStorage<1, 1, bool>                                                    mShouldSendEvents;
-    ::ll::TypedStorage<1, 1, bool>                                                    mWantsTextOnly;
-    ::ll::TypedStorage<1, 1, bool>                                                    mIsPopped;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::AbstractScreenSetupCleanupStrategy>> mScreenSetupCleanup;
+    int                                                     mWidth;
+    int                                                     mHeight;
+    bool                                                    mShouldSendEvents;
+    bool                                                    mWantsTextOnly;
+    bool                                                    mIsPopped;
+    ::std::unique_ptr<::AbstractScreenSetupCleanupStrategy> mScreenSetupCleanup;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BaseScreen() /*override*/ = default;
+    virtual ~BaseScreen() /*override*/;
 
     virtual void setupForRendering(::ScreenContext& screenContext);
 
@@ -237,6 +237,22 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BaseScreen();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    BaseScreen() = default;
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void drawRectangleArea(
@@ -254,183 +270,209 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $setupForRendering(::ScreenContext& screenContext);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $setupForRendering(::ScreenContext& screenContext);
 
-    MCAPI void $cleanupForRendering(::ScreenContext& screenContext);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $cleanupForRendering(::ScreenContext& screenContext);
 
-    MCAPI void $setScreenSetupCleanup(::std::unique_ptr<::AbstractScreenSetupCleanupStrategy> screenSetupCleanup);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $setScreenSetupCleanup(::std::unique_ptr<::AbstractScreenSetupCleanupStrategy> screenSetupCleanup);
 
-    MCFOLD void $init(::ScreenSizeData const& screenSizeData);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $init(::ScreenSizeData const& screenSizeData);
 
-    MCAPI void $setSize(::ScreenSizeData const& screenSizeData);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $setSize(::ScreenSizeData const& screenSizeData);
 
-    MCFOLD void $onSetKeyboardHeight(float keyboardHeight);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onSetKeyboardHeight(float keyboardHeight);
 
-    MCFOLD void $onInternetUpdate();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onInternetUpdate();
 
-    MCFOLD void $onFocusGained();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onFocusGained();
 
-    MCFOLD void $onFocusLost();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onFocusLost();
 
-    MCFOLD void $terminate();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $terminate();
 
-    MCFOLD void $onCreation();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onCreation();
 
-    MCFOLD void $onLeave();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onLeave();
 
-    MCFOLD void $onGameEventNotification(::ui::GameEventNotification notification);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onGameEventNotification(::ui::GameEventNotification notification);
 
-    MCFOLD void $leaveScreen();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $leaveScreen();
 
-    MCFOLD void $preFrameTick();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $preFrameTick();
 
-    MCFOLD void $tick(int nTick, int maxTick);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $tick(int nTick, int maxTick);
 
-    MCFOLD void $frameUpdate(::MinecraftUIFrameUpdateContext& frameUpdateContext);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $frameUpdate(::MinecraftUIFrameUpdateContext& frameUpdateContext);
 
-    MCFOLD void $applyInput(float a);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $applyInput(float a);
 
-    MCFOLD void $preRenderUpdate(::ScreenContext& screenContext);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $preRenderUpdate(::ScreenContext& screenContext);
 
-    MCFOLD void $prepareFrame(::ScreenContext& screenContext);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $prepareFrame(::ScreenContext& screenContext);
 
-    MCFOLD void $postRenderUpdate(::ScreenContext& screenContext);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $postRenderUpdate(::ScreenContext& screenContext);
 
-    MCFOLD void $handleInputModeChanged(::InputMode inputMode);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $handleInputModeChanged(::InputMode inputMode);
 
-    MCFOLD void $handleButtonPress(uint buttonId, ::FocusImpact focusImpact);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $handleButtonPress(uint buttonId, ::FocusImpact focusImpact);
 
-    MCFOLD void $handleButtonRelease(uint buttonId, ::FocusImpact focusImpact);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $handleButtonRelease(uint buttonId, ::FocusImpact focusImpact);
 
-    MCFOLD void $handleRawInputEvent(int id, ::RawInputType keyType, ::ButtonState state, bool allowRemapping);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $handleRawInputEvent(int id, ::RawInputType keyType, ::ButtonState state, bool allowRemapping);
 
-    MCFOLD bool
-    $handlePointerLocation(::PointerLocationEventData const& pointerLocationData, ::FocusImpact focusImpact);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    bool $handlePointerLocation(::PointerLocationEventData const& pointerLocationData, ::FocusImpact focusImpact);
 
-    MCFOLD void $handlePointerPressed(bool pressed);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $handlePointerPressed(bool pressed);
 
-    MCFOLD void $handleDirection(::DirectionId directionId, float x, float y, ::FocusImpact focusImpact);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $handleDirection(::DirectionId directionId, float x, float y, ::FocusImpact focusImpact);
 
-    MCFOLD void $handleTextChar(::std::string const& inputUtf8, ::FocusImpact focusImpact);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $handleTextChar(::std::string const& inputUtf8, ::FocusImpact focusImpact);
 
-    MCFOLD void $handleTouchPadTouch(::TouchPadTouchEventData const& touchEventData, ::FocusImpact focusImpact);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $handleTouchPadTouch(::TouchPadTouchEventData const& touchEventData, ::FocusImpact focusImpact);
 
-    MCFOLD void $setTextboxText(::std::string const& text, ::TextboxTextUpdateReason reason);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $setTextboxText(::std::string const& text, ::TextboxTextUpdateReason reason);
 
-    MCFOLD void $onKeyboardDismissed();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onKeyboardDismissed();
 
-    MCFOLD void $handleLicenseChanged();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $handleLicenseChanged();
 
-    MCFOLD bool $renderGameBehind() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $renderGameBehind() const;
 
-    MCFOLD bool $absorbsInput() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $absorbsInput() const;
 
-    MCFOLD bool $closeOnPlayerHurt() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $closeOnPlayerHurt() const;
 
-    MCFOLD bool $useCustomPocketToast() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $useCustomPocketToast() const;
 
-    MCFOLD bool $isModal() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $isModal() const;
 
-    MCFOLD bool $isEditorMode() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $isEditorMode() const;
 
-    MCFOLD bool $isShowingMenu() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $isShowingMenu() const;
 
-    MCFOLD bool $shouldStealMouse() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $shouldStealMouse() const;
 
-    MCFOLD bool $screenIsNotFlushable() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $screenIsNotFlushable() const;
 
-    MCFOLD bool $alwaysAcceptsInput() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $alwaysAcceptsInput() const;
 
-    MCFOLD bool $screenDrawsLast() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $screenDrawsLast() const;
 
-    MCFOLD bool $isPlayScreen() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $isPlayScreen() const;
 
-    MCFOLD bool $renderOnlyWhenTopMost() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $renderOnlyWhenTopMost() const;
 
-    MCFOLD bool $lowFreqRendering() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $lowFreqRendering() const;
 
-    MCFOLD bool $ignoreAsTop() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $ignoreAsTop() const;
 
-    MCFOLD bool $shouldBeSkippedInAutomation() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $shouldBeSkippedInAutomation() const;
 
-    MCFOLD ::std::vector<::RectangleArea> $getInputAreas() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)::std::vector<::RectangleArea> $getInputAreas() const;
 
-    MCFOLD int $getWidth();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) int $getWidth();
 
-    MCAPI int $getHeight();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) int $getHeight();
 
-    MCFOLD void $reload();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $reload();
 
-    MCAPI ::EyeRenderingModeBit $getEyeRenderingMode() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::EyeRenderingModeBit $getEyeRenderingMode() const;
 
-    MCFOLD ::ui::SceneType $getSceneType() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)::ui::SceneType $getSceneType() const;
 
-    MCFOLD ::std::string $getRawScreenName() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)::std::string $getRawScreenName() const;
 
     MCNAPI bool $equalsRawScreenName(::std::string_view comparison) const;
 
-    MCAPI ::std::string $getRoute() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::string $getRoute() const;
 
-    MCFOLD ::std::string $getScreenTelemetryName() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)::std::string $getScreenTelemetryName() const;
 
-    MCFOLD void $addEventProperties(::std::unordered_map<::std::string, ::std::string>& eventProperties) const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $addEventProperties(::std::unordered_map<::std::string, ::std::string>& eventProperties) const;
 
-    MCFOLD int $getScreenVersion() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) int $getScreenVersion() const;
 
-    MCFOLD void $processBufferedTextCharEvents(::std::vector<::TextCharEventData> const& bufferedEvents);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $processBufferedTextCharEvents(::std::vector<::TextCharEventData> const& bufferedEvents);
 
-    MCFOLD bool $getShouldSendEvents();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $getShouldSendEvents();
 
-    MCAPI void $setShouldSendEvents(bool sendEvents);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $setShouldSendEvents(bool sendEvents);
 
-    MCFOLD bool $getWantsTextOnly();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $getWantsTextOnly();
 
-    MCAPI void $setWantsTextOnly(bool textOnly);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $setWantsTextOnly(bool textOnly);
 
-    MCFOLD void $onDelete(::CachedScenes& cache, ::TaskGroup& taskGroup);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onDelete(::CachedScenes& cache, ::TaskGroup& taskGroup);
 
-    MCFOLD bool $isGamepadCursorEnabled() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $isGamepadCursorEnabled() const;
 
-    MCFOLD bool $isGamepadDeflectionModeEnabled() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $isGamepadDeflectionModeEnabled() const;
 
-    MCAPI ::glm::vec2 const& $getGamepadCursorPosition() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::glm::vec2 const& $getGamepadCursorPosition() const;
 
-    MCFOLD void $cleanInputComponents();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $cleanInputComponents();
 
-    MCFOLD ::std::weak_ptr<::AbstractSceneProxy> $getProxy();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)::std::weak_ptr<::AbstractSceneProxy> $getProxy();
 
-    MCFOLD bool $canBePushed() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $canBePushed() const;
 
-    MCFOLD bool $canBePopped() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $canBePopped() const;
 
-    MCFOLD bool $canBeTransitioned() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $canBeTransitioned() const;
 
-    MCAPI void $onScreenExit(bool isPopping, bool doScreenTransitions, ::std::shared_ptr<::AbstractScene> pushedScene);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $onScreenExit(bool isPopping, bool doScreenTransitions, ::std::shared_ptr<::AbstractScene> pushedScene);
 
-    MCFOLD void $onScreenEntrance(bool isRevisiting, bool doScreenTransitions);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $onScreenEntrance(bool isRevisiting, bool doScreenTransitions);
 
-    MCFOLD bool $isEntering() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $isEntering() const;
 
-    MCFOLD bool $isExiting() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $isExiting() const;
 
-    MCAPI void $schedulePop();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $schedulePop();
 
-    MCAPI bool $isTerminating() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $isTerminating() const;
 
-    MCFOLD bool $loadScreenImmediately() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $loadScreenImmediately() const;
 
-    MCFOLD bool $forceUpdateActiveSceneStackWhenPushed() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $forceUpdateActiveSceneStackWhenPushed() const;
 
-    MCFOLD bool $hasFinishedLoading() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) bool $hasFinishedLoading() const;
 
-    MCFOLD void $sendScreenEvent(::std::string const&, ::std::string const&);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $sendScreenEvent(::std::string const&, ::std::string const&);
 
-    MCFOLD void
-    $setScreenState(::std::vector<::std::pair<::std::string_view, ::std::string_view>> const& routeQueryParameters);
+    LL_PLATVAL_SC(MCNAPI, MCFOLD)
+    void $setScreenState(
+        ::std::vector<::std::pair<::std::string_view, ::std::string_view>> const& routeQueryParameters
+    );
 
-    MCFOLD ::Bedrock::NonOwnerPointer<::OreUI::Debug::ISceneDataProvider const> $getDebugDataProvider() const;
+    LL_PLATVAL_SC(
+        MCNAPI,
+        MCFOLD
+    )::Bedrock::NonOwnerPointer<::OreUI::Debug::ISceneDataProvider const> $getDebugDataProvider() const;
     // NOLINTEND
 
 public:

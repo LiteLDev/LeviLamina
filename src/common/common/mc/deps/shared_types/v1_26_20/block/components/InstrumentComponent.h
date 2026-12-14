@@ -21,8 +21,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 4, ::std::array<::std::optional<::SharedTypes::v1_26_20::NoteBlockInstrument>, 2>>
-        mInstruments;
+    ::std::array<::std::optional<::SharedTypes::v1_26_20::NoteBlockInstrument>, 2> mInstruments;
     // NOLINTEND
 
 public:

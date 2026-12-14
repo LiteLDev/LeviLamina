@@ -8,19 +8,22 @@ struct ProbeClusterConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkd94d4e;
-    ::ll::UntypedStorage<8, 8> mUnk96ecee;
-    ::ll::UntypedStorage<8, 8> mUnke50780;
-    ::ll::UntypedStorage<8, 8> mUnk191e97;
-    ::ll::UntypedStorage<4, 4> mUnk245ffc;
-    ::ll::UntypedStorage<4, 4> mUnk5861a2;
+    ::ll::UntypedStorage<8, 8> mUnk8d380b;
+    ::ll::UntypedStorage<8, 8> mUnkc17fdf;
+    ::ll::UntypedStorage<8, 8> mUnk6cde07;
+    ::ll::UntypedStorage<8, 8> mUnkd31066;
+    ::ll::UntypedStorage<4, 4> mUnk3bb219;
+    ::ll::UntypedStorage<4, 4> mUnk3d18e0;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ProbeClusterConfig& operator=(ProbeClusterConfig const&);
-    ProbeClusterConfig(ProbeClusterConfig const&);
     ProbeClusterConfig();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

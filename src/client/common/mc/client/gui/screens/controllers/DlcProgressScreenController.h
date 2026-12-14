@@ -19,28 +19,22 @@ class DlcProgressScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IDlcBatchModel&>                  mDlcBatch;
-    ::ll::TypedStorage<4, 4, uint>                               mLastActiveImportIndex;
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool, bool)>> mOnCompleteCallback;
-    ::ll::TypedStorage<1, 1, bool>                               mLeaveScreen;
-    ::ll::TypedStorage<1, 1, bool>                               mShowCloseButton;
-    ::ll::TypedStorage<1, 1, bool>                               mProcessingUpdates;
-    ::ll::TypedStorage<1, 1, bool>                               mDisableExitWhileInProgress;
-    ::ll::TypedStorage<8, 8, int64>                              mLastAudioProgressNotificationUpdate;
-    ::ll::TypedStorage<8, 8, int64 const>                        mProgressMessageInterval;
-    ::ll::TypedStorage<4, 4, ::DlcProgressState>                 mProgressState;
+    ::IDlcBatchModel&                 mDlcBatch;
+    uint                              mLastActiveImportIndex;
+    ::std::function<void(bool, bool)> mOnCompleteCallback;
+    bool                              mLeaveScreen;
+    bool                              mShowCloseButton;
+    bool                              mProcessingUpdates;
+    bool                              mDisableExitWhileInProgress;
+    int64                             mLastAudioProgressNotificationUpdate;
+    int64 const                       mProgressMessageInterval;
+    ::DlcProgressState                mProgressState;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DlcProgressScreenController& operator=(DlcProgressScreenController const&);
-    DlcProgressScreenController(DlcProgressScreenController const&);
-    DlcProgressScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DlcProgressScreenController() /*override*/ = default;
+    virtual ~DlcProgressScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -61,13 +55,23 @@ public:
         bool                                     disableExitWhileInProgress
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI ::std::string const _getImportProgress() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DlcProgressScreenController& operator=(DlcProgressScreenController const&);
+    DlcProgressScreenController();
+    DlcProgressScreenController(DlcProgressScreenController const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::std::vector<::DlcId> const&            dlcIds,
         ::std::function<void(bool, bool)>        callback,
@@ -78,6 +82,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ui::DirtyFlag $tick();
@@ -85,5 +95,15 @@ public:
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI bool $canExit();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

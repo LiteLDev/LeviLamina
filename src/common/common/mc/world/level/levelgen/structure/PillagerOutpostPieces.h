@@ -3,15 +3,30 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#if defined(LL_PLAT_A)
+#include "mc/util/Mirror.h"
+#endif
 #include "mc/util/Rotation.h"
 #include "mc/world/level/BlockPos.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/ChunkPos.h"
+#include "mc/world/level/levelgen/structure/BoundingBox.h"
+#include "mc/world/level/levelgen/structure/LegacyStructureSettings.h"
+#include "mc/world/level/levelgen/structure/Projection.h"
+#include "mc/world/level/levelgen/structure/StructurePiece.h"
+#endif
 #include "mc/world/level/levelgen/structure/TemplateStructurePiece.h"
 
 // auto generated forward declare list
 // clang-format off
 class BlockSource;
+#if !defined(LL_PLAT_A)
 class BoundingBox;
+#endif
 class Dimension;
 class LevelChunk;
 class Random;
@@ -31,23 +46,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>                         mPillagerPositions;
-        ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>                         mAllayGroupPositions;
-        ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>                         mCaptainPositions;
-        ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>                         mIronGolemPositions;
-        ::ll::TypedStorage<8, 32, ::std::string>                                     mTemplateName;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::StructureManager>> mStructureManager;
-        ::ll::TypedStorage<4, 12, ::BlockPos>                                        mPosition;
-        ::ll::TypedStorage<4, 4, float>                                              mIntegrity;
-        ::ll::TypedStorage<1, 1, ::Rotation>                                         mRotation;
-        ::ll::TypedStorage<1, 1, bool>                                               mIsSatellite;
-        ::ll::TypedStorage<1, 1, bool>                                               mHeightSet;
-        ::ll::TypedStorage<4, 4, int>                                                mMaxNumberOfAllays;
+        ::std::vector<::BlockPos>                         mPillagerPositions;
+        ::std::vector<::BlockPos>                         mAllayGroupPositions;
+        ::std::vector<::BlockPos>                         mCaptainPositions;
+        ::std::vector<::BlockPos>                         mIronGolemPositions;
+        ::std::string                                     mTemplateName;
+        ::Bedrock::NotNullNonOwnerPtr<::StructureManager> mStructureManager;
+        ::BlockPos                                        mPosition;
+        float                                             mIntegrity;
+        ::Rotation                                        mRotation;
+        bool                                              mIsSatellite;
+        bool                                              mHeightSet;
+        int                                               mMaxNumberOfAllays;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        PillagerOutpostPiece();
 
     public:
         // virtual functions
@@ -66,11 +77,14 @@ public:
             ::Random&            random,
             ::BoundingBox const& chunkBB
         ) /*override*/;
+
+        virtual ~PillagerOutpostPiece() /*override*/ = default;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI PillagerOutpostPiece(
             ::Bedrock::NotNullNonOwnerPtr<::StructureManager> structureManager,
             ::std::string                                     templateName,
@@ -80,6 +94,31 @@ public:
             bool                                              isSatellite,
             ::Dimension&                                      dimension
         );
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit PillagerOutpostPiece(::Bedrock::NotNullNonOwnerPtr<::StructureManager>);
+
+#if defined(LL_PLAT_A)
+        PillagerOutpostPiece(
+            ::Bedrock::NotNullNonOwnerPtr<::StructureManager> structureManager,
+            ::std::string                                     templateName,
+            ::BlockPos const&                                 origin,
+            ::Rotation                                        rotation,
+            float                                             integrity,
+            bool                                              isSatellite,
+            ::Dimension&                                      dimension
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        PillagerOutpostPiece();
         // NOLINTEND
 
     public:
@@ -96,7 +135,8 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(
             ::Bedrock::NotNullNonOwnerPtr<::StructureManager> structureManager,
             ::std::string                                     templateName,
             ::BlockPos const&                                 origin,
@@ -105,6 +145,15 @@ public:
             bool                                              isSatellite,
             ::Dimension&                                      dimension
         );
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
@@ -123,8 +172,14 @@ public:
             ::Random&            random,
             ::BoundingBox const& chunkBB
         );
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 

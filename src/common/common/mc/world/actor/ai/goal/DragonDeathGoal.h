@@ -8,21 +8,17 @@
 // auto generated forward declare list
 // clang-format off
 class EnderDragon;
+class Mob;
+struct GoalId;
 // clang-format on
 
 class DragonDeathGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::EnderDragon&> mDragon;
-    ::ll::TypedStorage<4, 4, int>            mTime;
+    ::EnderDragon& mDragon;
+    int            mTime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DragonDeathGoal& operator=(DragonDeathGoal const&);
-    DragonDeathGoal(DragonDeathGoal const&);
-    DragonDeathGoal();
 
 public:
     // virtual functions
@@ -38,6 +34,42 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~DragonDeathGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DragonDeathGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DragonDeathGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    DragonDeathGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DragonDeathGoal& operator=(DragonDeathGoal const&);
+    DragonDeathGoal();
+    DragonDeathGoal(DragonDeathGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -54,8 +86,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

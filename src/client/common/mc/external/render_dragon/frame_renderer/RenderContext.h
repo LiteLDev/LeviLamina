@@ -8,7 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 namespace bgfx { struct Encoder; }
+#endif
 namespace dragon { struct ResolvedMissingTextures; }
 namespace dragon::framerenderer { class BgfxEncoderPool; }
 namespace dragon::framerenderer { class CommandContext; }
@@ -20,15 +22,18 @@ namespace dragon::framerenderer {
 class RenderContext {
 public:
     // RenderContext inner types define
+#if defined(LL_PLAT_C)
     using CommandContext = ::dragon::framerenderer::CommandContext;
 
-    using SharedCommandContext = ::std::shared_ptr<::dragon::framerenderer::CommandContext>;
-
     using RenderEncoder = ::bgfx::Encoder;
+#endif
+
+    using SharedCommandContext = ::std::shared_ptr<::dragon::framerenderer::CommandContext>;
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::dragon::framerenderer::CommandContext> getContextForWork(
         ::Core::CpuRingBufferAllocator<uchar, 2, 0, ::Core::CheckedRingBuffer<2, 0>>& allocator,
         ushort                                                                        viewId,
@@ -37,6 +42,26 @@ public:
         ::dragon::ResolvedMissingTextures const&                                      missingTextures,
         ::std::optional<uint>                                                         bindingSignature
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::dragon::framerenderer::CommandContext> getContextForWork(
+        ::Core::CpuRingBufferAllocator<uchar, 2, 0, ::Core::CheckedRingBuffer<2, 0>>& allocator,
+        ushort const                                                                  viewId,
+        ::dragon::framerenderer::BgfxEncoderPool&                                     encodersPool,
+        ::dragon::platform::ResourcesManager&                                         resourcesManager,
+        ::dragon::ResolvedMissingTextures const&                                      missingTextures,
+        ::std::optional<uint>                                                         bindingSignature
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RenderContext() = default;
+
+    ~RenderContext() = default;
     // NOLINTEND
 };
 

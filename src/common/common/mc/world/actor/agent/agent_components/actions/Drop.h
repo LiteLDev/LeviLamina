@@ -11,9 +11,9 @@ struct Drop {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::AgentComponents::Direction> dir;
-    ::ll::TypedStorage<4, 4, int>                          slot;
-    ::ll::TypedStorage<4, 4, int>                          quantity;
+    ::AgentComponents::Direction dir;
+    int                          slot;
+    int                          quantity;
     // NOLINTEND
 };
 

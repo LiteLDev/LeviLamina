@@ -14,7 +14,19 @@ struct ActorAnimationControllerGroupParseMetaData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorAnimationControllerGroup*> mActorAnimationControllerGroup;
-    ::ll::TypedStorage<4, 4, ::CurrentCmdVersion>              mCurrentCommandVersion;
+    ::ActorAnimationControllerGroup* mActorAnimationControllerGroup;
+    ::CurrentCmdVersion              mCurrentCommandVersion;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorAnimationControllerGroupParseMetaData(::ActorAnimationControllerGroup*, ::CurrentCmdVersion const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorAnimationControllerGroupParseMetaData();
     // NOLINTEND
 };

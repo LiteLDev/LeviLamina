@@ -4,7 +4,7 @@
 
 namespace Core {
 
-template <typename T0, int T1>
+template <typename T0, uint64 T1>
 class BasicStackString {};
 
 } // namespace Core

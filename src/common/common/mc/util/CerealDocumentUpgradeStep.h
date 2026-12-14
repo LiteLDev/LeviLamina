@@ -11,20 +11,14 @@ class CerealDocumentUpgradeStep {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkdb1730;
-    ::ll::UntypedStorage<8, 24> mUnkd390b2;
+    ::ll::UntypedStorage<8, 24> mUnkd8addd;
+    ::ll::UntypedStorage<8, 24> mUnkbc4951;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CerealDocumentUpgradeStep& operator=(CerealDocumentUpgradeStep const&);
-    CerealDocumentUpgradeStep(CerealDocumentUpgradeStep const&);
-    CerealDocumentUpgradeStep();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CerealDocumentUpgradeStep() = default;
+    virtual ~CerealDocumentUpgradeStep();
     // NOLINTEND
 
 public:
@@ -37,5 +31,54 @@ public:
             ::rapidjson::CrtAllocator>& document,
         ::SemVersion const&             documentVersion
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI CerealDocumentUpgradeStep(::CerealDocumentUpgradeStep const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit CerealDocumentUpgradeStep(::SemVersion const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CerealDocumentUpgradeStep& operator=(CerealDocumentUpgradeStep const&);
+    CerealDocumentUpgradeStep();
+    CerealDocumentUpgradeStep(CerealDocumentUpgradeStep const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    CerealDocumentUpgradeStep& operator=(CerealDocumentUpgradeStep const&);
+    CerealDocumentUpgradeStep();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::CerealDocumentUpgradeStep const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

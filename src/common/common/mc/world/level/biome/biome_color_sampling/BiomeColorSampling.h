@@ -11,32 +11,35 @@
 class Biome;
 class BlockPos;
 namespace BiomeColorSampling { class MapPolicy; }
+#if !defined(LL_PLAT_S)
 namespace BiomeColorSampling { class TessellationPolicy; }
+#endif
 // clang-format on
 
 namespace BiomeColorSampling {
+
 // functions
 // NOLINTBEGIN
-MCAPI int getMapBirchFoliageColor(::Biome const& biome, ::BlockPos const&);
+LL_PLATVAL_CA(MCAPI, MCNAPI) int getMapBirchFoliageColor(::Biome const& biome, ::BlockPos const&);
 
-MCAPI int getMapDefaultFoliageColor(::Biome const& biome, ::BlockPos const&);
+LL_PLATVAL_CA(MCAPI, MCNAPI) int getMapDefaultFoliageColor(::Biome const& biome, ::BlockPos const&);
 
-MCAPI int getMapDryFoliageColor(::Biome const& biome, ::BlockPos const&);
+LL_PLATVAL_CA(MCAPI, MCNAPI) int getMapDryFoliageColor(::Biome const& biome, ::BlockPos const&);
 
-MCAPI int getMapEvergreenFoliageColor(::Biome const& biome, ::BlockPos const&);
+LL_PLATVAL_CA(MCAPI, MCNAPI) int getMapEvergreenFoliageColor(::Biome const& biome, ::BlockPos const&);
 
-MCAPI int getMapGrassColor(::Biome const& biome, ::BlockPos const& pos);
+LL_PLATVAL_CA(MCAPI, MCNAPI) int getMapGrassColor(::Biome const& biome, ::BlockPos const& pos);
 
-MCAPI ::BiomeColorSampling::MapPolicy const& getMapPolicy(::TintMethod tint);
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BiomeColorSampling::MapPolicy const& getMapPolicy(::TintMethod tint);
 
 MCNAPI int getMapWaterColor(::Biome const& biome, ::BlockPos const&);
 
-MCAPI ::std::vector<::BlockPos> const& getPattern(::BiomeColorSampling::Pattern pattern);
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::BlockPos> const& getPattern(::BiomeColorSampling::Pattern pattern);
 
-#ifdef LL_PLAT_C
-MCAPI ::BiomeColorSampling::TessellationPolicy const& getTessellationPolicy(::TintMethod tint);
+#if !defined(LL_PLAT_S)
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BiomeColorSampling::TessellationPolicy const& getTessellationPolicy(::TintMethod tint);
 
-MCAPI int getWaterColor(::Biome const& biome, ::BlockPos const&);
+LL_PLATVAL_CA(MCAPI, MCNAPI) int getWaterColor(::Biome const& biome, ::BlockPos const&);
 
 MCNAPI int getWhite(::Biome const&, ::BlockPos const&);
 #endif

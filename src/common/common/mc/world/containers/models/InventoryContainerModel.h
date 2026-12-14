@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/containers/ContainerEnumName.h"
 #include "mc/world/containers/models/ContainerModel.h"
 
 // auto generated forward declare list
@@ -17,19 +18,13 @@ class InventoryContainerModel : public ::ContainerModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player&> mPlayer;
+    ::Player& mPlayer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InventoryContainerModel& operator=(InventoryContainerModel const&);
-    InventoryContainerModel(InventoryContainerModel const&);
-    InventoryContainerModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InventoryContainerModel() /*override*/ = default;
+    virtual ~InventoryContainerModel() /*override*/;
 
     virtual void postInit() /*override*/;
 
@@ -49,15 +44,53 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI InventoryContainerModel(::ContainerEnumName containerName, int size, ::Player& player);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    InventoryContainerModel(::ContainerEnumName containerName, int size, ::Player& player);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InventoryContainerModel& operator=(InventoryContainerModel const&);
+    InventoryContainerModel();
+    InventoryContainerModel(InventoryContainerModel const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ContainerEnumName containerName, int size, ::Player& player);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $postInit();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $postInit();
 
     MCNAPI void $releaseResources();
 
     MCNAPI void $containerContentChanged(int slot);
 
-    MCFOLD bool $isValid();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isValid();
 
     MCNAPI ::ContainerWeakRef $getContainerWeakRef() const;
 
@@ -66,8 +99,6 @@ public:
     MCNAPI void $_onItemChanged(int modelSlot, ::ItemStack const& oldItem, ::ItemStack const& newItem);
 
     MCNAPI ::Container* $_getContainer() const;
-
-
     // NOLINTEND
 
 public:

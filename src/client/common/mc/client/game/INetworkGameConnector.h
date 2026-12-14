@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/events/OnlineSafetyDialogVisibility.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/events/IMinecraftEventing.h"
 #include "mc/events/NetworkType.h"
@@ -14,13 +13,14 @@
 class ClientNetworkSystem;
 class IClientInstance;
 class RealmsAPI;
-struct ExperienceJoinRequestInfo;
-struct GameConnectionInfoEx;
-struct PlayerJoinWorldContext;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Realms { struct RealmId; }
 namespace Realms { struct World; }
 namespace Social { class GameConnectionInfo; }
 namespace Social { class MultiplayerGameInfo; }
+struct ExperienceJoinRequestInfo;
+struct GameConnectionInfoEx;
+struct PlayerJoinWorldContext;
 // clang-format on
 
 class INetworkGameConnector {

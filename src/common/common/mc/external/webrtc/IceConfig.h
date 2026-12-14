@@ -17,39 +17,32 @@ struct IceConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnkec217c;
-    ::ll::UntypedStorage<4, 8> mUnk8c29ce;
-    ::ll::UntypedStorage<4, 4> mUnk321000;
+    ::ll::UntypedStorage<4, 8> mUnkdf00c9;
+    ::ll::UntypedStorage<4, 8> mUnk48fd69;
+    ::ll::UntypedStorage<4, 4> mUnke090a4;
     ::ll::UntypedStorage<1, 1> mUnk2f034e;
-    ::ll::UntypedStorage<4, 8> mUnkd41cc5;
+    ::ll::UntypedStorage<4, 8> mUnka05ab9;
     ::ll::UntypedStorage<1, 1> mUnkd9be63;
     ::ll::UntypedStorage<1, 1> mUnk5fd657;
-    ::ll::UntypedStorage<4, 8> mUnk617603;
-    ::ll::UntypedStorage<4, 8> mUnk5c97c5;
-    ::ll::UntypedStorage<4, 4> mUnk903037;
-    ::ll::UntypedStorage<4, 8> mUnk16a8a0;
-    ::ll::UntypedStorage<4, 8> mUnkfcd130;
-    ::ll::UntypedStorage<4, 8> mUnk4ce428;
-    ::ll::UntypedStorage<4, 8> mUnk20d8b0;
-    ::ll::UntypedStorage<4, 8> mUnk25f069;
-    ::ll::UntypedStorage<4, 8> mUnk2d62a3;
-    ::ll::UntypedStorage<4, 8> mUnk1e2771;
-    ::ll::UntypedStorage<4, 8> mUnkab8689;
-    ::ll::UntypedStorage<4, 4> mUnk92d115;
+    ::ll::UntypedStorage<4, 8> mUnke19a92;
+    ::ll::UntypedStorage<4, 8> mUnk792971;
+    ::ll::UntypedStorage<4, 4> mUnkc183a3;
+    ::ll::UntypedStorage<4, 8> mUnk47b696;
+    ::ll::UntypedStorage<4, 8> mUnk390263;
+    ::ll::UntypedStorage<4, 8> mUnke01750;
+    ::ll::UntypedStorage<4, 8> mUnk727fb9;
+    ::ll::UntypedStorage<4, 8> mUnk3cde27;
+    ::ll::UntypedStorage<4, 8> mUnk60da0e;
+    ::ll::UntypedStorage<4, 8> mUnkb4d975;
+    ::ll::UntypedStorage<4, 8> mUnk1a826a;
+    ::ll::UntypedStorage<4, 4> mUnkd4f123;
     ::ll::UntypedStorage<1, 1> mUnk15af62;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IceConfig& operator=(IceConfig const&);
-    IceConfig(IceConfig const&);
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI IceConfig();
-
-    MCNAPI explicit IceConfig(::webrtc::PeerConnectionInterface::RTCConfiguration const& config);
 
     MCNAPI IceConfig(
         int                                receiving_timeout_ms,
@@ -61,6 +54,10 @@ public:
         int                                regather_on_failed_networks_interval_ms,
         int                                receiving_switching_delay_ms
     );
+
+    MCNAPI explicit IceConfig(::webrtc::PeerConnectionInterface::RTCConfiguration const& config);
+
+    MCNAPI ~IceConfig();
 
     MCNAPI ::webrtc::RTCError IsValid() const;
 
@@ -87,18 +84,21 @@ public:
     MCNAPI int stable_writable_connection_ping_interval_or_default() const;
 
     MCNAPI int stun_keepalive_interval_or_default() const;
+    // NOLINTEND
 
-    MCNAPI ~IceConfig();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IceConfig& operator=(IceConfig const&);
+    IceConfig(IceConfig const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::PeerConnectionInterface::RTCConfiguration const& config);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         int                                receiving_timeout_ms,
         int                                backup_connection_ping_interval,
         ::webrtc::ContinualGatheringPolicy gathering_policy,
@@ -108,12 +108,14 @@ public:
         int                                regather_on_failed_networks_interval_ms,
         int                                receiving_switching_delay_ms
     );
+
+    MCNAPI void* $constructor(::webrtc::PeerConnectionInterface::RTCConfiguration const& config);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

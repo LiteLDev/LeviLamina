@@ -2,5 +2,5 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-template <int T0>
+template <auto T0>
 class AggregateFeature {};

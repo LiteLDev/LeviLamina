@@ -9,6 +9,7 @@ namespace LeanDynamicProperty { struct String; }
 // clang-format on
 
 namespace LeanDynamicProperty {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::variant<double, float, bool, ::std::string, ::Vec3>

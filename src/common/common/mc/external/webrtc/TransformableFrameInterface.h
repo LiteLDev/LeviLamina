@@ -22,17 +22,33 @@ public:
 
     // TransformableFrameInterface inner types define
     enum class Direction : int {
-        KUnknown  = 0,
-        KReceiver = 1,
-        KSender   = 2,
+        kUnknown  = 0,
+        kReceiver = 1,
+        kSender   = 2,
     };
 
-    class Passkey {};
+    class Passkey {
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        Passkey() = default;
+
+        ~Passkey() = default;
+#endif
+        // NOLINTEND
+    };
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~TransformableFrameInterface() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~TransformableFrameInterface();
+#endif
 
     virtual ::webrtc::ArrayView<uchar const> GetData() const = 0;
 
@@ -70,6 +86,50 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit TransformableFrameInterface(::webrtc::TransformableFrameInterface::Passkey passkey);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TransformableFrameInterface(::webrtc::TransformableFrameInterface&&) = default;
+
+#if !defined(LL_PLAT_A)
+    explicit TransformableFrameInterface(::webrtc::TransformableFrameInterface::Passkey passkey);
+#endif
+
+    ::webrtc::TransformableFrameInterface& operator=(::webrtc::TransformableFrameInterface&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransformableFrameInterface& operator=(TransformableFrameInterface const&);
+    TransformableFrameInterface();
+    TransformableFrameInterface(TransformableFrameInterface const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::TransformableFrameInterface::Passkey passkey);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $CanSetPayloadType() const;
@@ -85,8 +145,14 @@ public:
     MCNAPI bool $CanSetCaptureTime() const;
 
     MCNAPI void $SetCaptureTime(::std::optional<::webrtc::Timestamp> capture_time);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

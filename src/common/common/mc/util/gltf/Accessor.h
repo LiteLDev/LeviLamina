@@ -8,49 +8,90 @@ struct Accessor {
 public:
     // Accessor inner types define
     enum class Type : int {
-        Scalar = 0,
-        Vec2   = 1,
-        Vec3   = 2,
-        Vec4   = 3,
-        Mat2   = 4,
-        Mat3   = 5,
-        Mat4   = 6,
+        SCALAR = 0,
+        VEC2   = 1,
+        VEC3   = 2,
+        VEC4   = 3,
+        MAT2   = 4,
+        MAT3   = 5,
+        MAT4   = 6,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8>  mUnk14b49d;
-    ::ll::UntypedStorage<4, 4>  mUnkd83c28;
-    ::ll::UntypedStorage<4, 8>  mUnkdda367;
-    ::ll::UntypedStorage<4, 4>  mUnkb58a01;
-    ::ll::UntypedStorage<4, 4>  mUnka528a2;
-    ::ll::UntypedStorage<4, 4>  mUnk372894;
-    ::ll::UntypedStorage<8, 24> mUnk2880ed;
-    ::ll::UntypedStorage<8, 24> mUnk7bfbcc;
-    ::ll::UntypedStorage<8, 32> mUnkb9cca9;
-    ::ll::UntypedStorage<4, 4>  mUnkafde70;
+    ::ll::UntypedStorage<4, 8>                     mUnkcc954e;
+    ::ll::UntypedStorage<4, 4>                     mUnk92cee3;
+    ::ll::UntypedStorage<4, 8>                     mUnk4df99a;
+    ::ll::UntypedStorage<4, 4>                     mUnked57e5;
+    ::ll::UntypedStorage<4, 4>                     mUnk6fe04a;
+    ::ll::UntypedStorage<4, 4>                     mUnk33ded6;
+    ::ll::UntypedStorage<8, 24>                    mUnk194023;
+    ::ll::UntypedStorage<8, 24>                    mUnk90ac40;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk415ae8;
+    ::ll::UntypedStorage<4, 4>                     mUnkcb63c3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Accessor& operator=(Accessor const&);
-    Accessor(Accessor const&);
-    Accessor();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI Accessor();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ~Accessor();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI Accessor(::glTF::Accessor const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Accessor() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    Accessor& operator=(Accessor const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    Accessor& operator=(Accessor const&);
+    Accessor(Accessor const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static int getAccessorTypeSize(::glTF::Accessor::Type accessorType);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::glTF::Accessor const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

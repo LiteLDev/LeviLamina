@@ -17,10 +17,18 @@ struct HoldGroundGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                              mHostileRadius;
-    ::ll::TypedStorage<1, 1, bool>                                               mBroadcast;
-    ::ll::TypedStorage<4, 4, float>                                              mBroadcastRange;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mWithinRadiusEvent;
+    float                                            mHostileRadius;
+    bool                                             mBroadcast;
+    float                                            mBroadcastRange;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mWithinRadiusEvent;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~HoldGroundGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -32,7 +40,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

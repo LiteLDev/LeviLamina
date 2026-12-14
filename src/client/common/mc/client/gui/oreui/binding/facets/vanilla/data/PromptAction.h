@@ -11,21 +11,25 @@ struct PromptAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                          mId;
-    ::ll::TypedStorage<8, 32, ::std::string>               mLabel;
-    ::ll::TypedStorage<4, 4, ::OreUI::PromptActionVariant> mVariant;
+    int                          mId;
+    ::std::string                mLabel;
+    ::OreUI::PromptActionVariant mVariant;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ~PromptAction();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

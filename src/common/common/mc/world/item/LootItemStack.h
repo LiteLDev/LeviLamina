@@ -14,21 +14,19 @@ class Item;
 
 class LootItemStack : public ::ItemStackBase {
 public:
-    // prevent constructor by default
-    LootItemStack();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void reinit(::Block const& block, int count) /*override*/;
 
     virtual void reinit(::Item const& item, int count, int auxValue) /*override*/;
 
-    virtual void reinit(::std::string_view item, int count, int auxValue) /*override*/;
+    virtual void reinit(::std::string_view item, int count, int auxValue);
 
     virtual void setNull(::std::optional<::std::string> reason) /*override*/;
 
-    virtual explicit operator bool() const /*override*/;
+    virtual operator bool() const /*override*/;
+
+    virtual ~LootItemStack() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -38,9 +36,27 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LootItemStack() = default;
+
+    LootItemStack(::Block const& block, int count, ::CompoundTag const* _userData);
+
+    LootItemStack(::std::string_view name, int count, int auxValue, ::CompoundTag const* _userData);
+
+    ::LootItemStack& operator=(::LootItemStack const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootItemStack(LootItemStack const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Item const& item, int count, int auxValue, ::CompoundTag const* _userData);
+    MCNAPI void* $constructor(::Item const& item, int count, int auxValue, ::CompoundTag const* _userData);
     // NOLINTEND
 
 public:
@@ -53,8 +69,6 @@ public:
     MCNAPI void $reinit(::std::string_view item, int count, int auxValue);
 
     MCNAPI void $setNull(::std::optional<::std::string> reason);
-
-
     // NOLINTEND
 
 public:

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace dcsctp::tlv_trait_impl {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void ReportInvalidFixedLengthField(uint64 value, uint64 expected);

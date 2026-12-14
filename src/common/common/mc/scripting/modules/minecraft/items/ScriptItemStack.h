@@ -3,11 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/WeakTypedObjectHandle.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 #include "mc/world/item/ItemInstance.h"
 
 // auto generated forward declare list
@@ -23,6 +19,9 @@ namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct ContextConfig; }
 namespace Scripting { struct UnsupportedAPIError; }
 namespace Scripting { struct Version; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -31,39 +30,18 @@ class ScriptItemStack {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                mItemInstance;
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 32, ::Scripting::WeakTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>>
-        mScriptStack;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>> mItemType;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::string,
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemComponent>>>
-        mAttachedComponents;
+    ::ItemInstance                 mItemInstance;
+    ::Scripting::WeakLifetimeScope mScope;
+    ::ll::UntypedStorage<8, 32>    mScriptStack;
+    ::ll::UntypedStorage<8, 32>    mItemType;
+    ::std::
+        unordered_map<::std::string, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemComponent>>
+            mAttachedComponents;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    ScriptItemStack(ScriptItemStack const&);
-    ScriptItemStack();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ScriptItemStack();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI ScriptItemStack(::ScriptModuleMinecraft::ScriptItemStack const&);
-#endif
-
     MCNAPI ScriptItemStack(
         ::Scripting::WeakLifetimeScope&                                                      scope,
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType> const& itemTypeHandle,
@@ -71,11 +49,17 @@ public:
         int                                                                                  data
     );
 
+    MCNAPI ~ScriptItemStack();
+
     MCNAPI ::Scripting::Result<void, ::Scripting::ArgumentOutOfBoundsError, ::Scripting::UnsupportedAPIError>
     _validateDynamicProperty(
         ::std::string const&                                              key,
         ::std::variant<double, float, bool, ::std::string, ::Vec3> const& value
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getAmount() const;
+#endif
 
     MCNAPI ::std::vector<::std::string> getCanDestroy() const;
 
@@ -91,11 +75,31 @@ public:
     MCNAPI ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemComponent>>
     getComponents(::std::shared_ptr<::ScriptModuleMinecraft::ScriptItemComponents> components, bool includeCustom);
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getData() const;
+
+    MCNAPI bool getKeepOnDeath() const;
+#endif
+
     MCNAPI ::std::vector<::std::string> getLore() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getMaxAmount() const;
+#endif
 
     MCNAPI ::std::vector<::std::string> getTags() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType> getType() const;
+
+    MCNAPI int getWeight() const;
+
+    MCNAPI bool isStackable() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleMinecraft::ScriptItemStack& operator=(::ScriptModuleMinecraft::ScriptItemStack const&);
+#endif
 
     MCNAPI void setAmountV010(int amount);
 
@@ -114,7 +118,32 @@ public:
         ::std::optional<::std::variant<double, float, bool, ::std::string, ::Vec3>> const& optionalValue
     );
 
-    MCNAPI ~ScriptItemStack();
+#if defined(LL_PLAT_C)
+    MCNAPI ScriptItemStack(::ScriptModuleMinecraft::ScriptItemStack const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptItemStack(
+        ::Scripting::WeakLifetimeScope&,
+        ::ItemStackBase const&,
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType> const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    ScriptItemStack();
+    ScriptItemStack(ScriptItemStack const&);
+#endif
+
+#if !defined(LL_PLAT_S)
+    ScriptItemStack();
+#endif
     // NOLINTEND
 
 public:
@@ -147,22 +176,22 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptItemStack const&);
-#endif
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Scripting::WeakLifetimeScope&                                                      scope,
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType> const& itemTypeHandle,
         int                                                                                  amount,
         int                                                                                  data
     );
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptItemStack const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

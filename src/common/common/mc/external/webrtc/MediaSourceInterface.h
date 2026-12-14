@@ -11,11 +11,11 @@ namespace webrtc {
 class MediaSourceInterface : public ::webrtc::RefCountInterface, public ::webrtc::NotifierInterface {
 public:
     // MediaSourceInterface inner types define
-    enum class SourceState : int {
-        KInitializing = 0,
-        KLive         = 1,
-        KEnded        = 2,
-        KMuted        = 3,
+    enum class SourceState : LL_PLATVAL_CA(int, uint){
+        kInitializing = 0,
+        kLive         = 1,
+        kEnded        = 2,
+        kMuted        = 3,
     };
 
 public:
@@ -25,7 +25,21 @@ public:
 
     virtual bool remote() const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~MediaSourceInterface() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~MediaSourceInterface() /*override*/;
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

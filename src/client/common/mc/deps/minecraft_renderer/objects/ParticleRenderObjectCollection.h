@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/minecraft_renderer/objects/ParticleLayerRenderObject.h"
-#include "mc/platform/NonCopyableField.h"
 
 struct ParticleRenderObjectCollection {
 public:
@@ -12,11 +11,27 @@ public:
     // NOLINTBEGIN
     union {
         struct {
-            ::ll::TypedStorage<8, 48, ::ParticleLayerRenderObject> mAlphaTested;
-            ::ll::TypedStorage<8, 48, ::ParticleLayerRenderObject> mBlended;
-            ::ll::TypedStorage<8, 48, ::ParticleLayerRenderObject> mOpaque;
+            ::ParticleLayerRenderObject mAlphaTested;
+            ::ParticleLayerRenderObject mBlended;
+            ::ParticleLayerRenderObject mOpaque;
         };
-        ::ll::TypedStorage<1, 1, ::Bedrock::Detail::NonCopyableField> _;
+        ::ll::UntypedStorage<1, 1> _;
     };
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ParticleRenderObjectCollection();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

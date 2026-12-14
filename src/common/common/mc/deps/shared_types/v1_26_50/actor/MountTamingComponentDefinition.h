@@ -26,8 +26,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::SharedTypes::Legacy::ItemDescriptor> mItemDescriptor;
-        ::ll::TypedStorage<4, 4, int>                                    mTemperMod;
+        ::SharedTypes::Legacy::ItemDescriptor mItemDescriptor;
+        int                                   mTemperMod;
         // NOLINTEND
     };
 
@@ -35,45 +35,39 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::SharedTypes::Legacy::ItemDescriptor> mItem;
+        ::SharedTypes::Legacy::ItemDescriptor mItem;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                mMinTemper;
-    ::ll::TypedStorage<4, 4, int>                                                mMaxTemper;
-    ::ll::TypedStorage<4, 4, int>                                                mAttemptTemperMod;
-    ::ll::TypedStorage<8, 32, ::std::string>                                     mFeedText;
-    ::ll::TypedStorage<8, 32, ::std::string>                                     mVehicleText;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnTame;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_50::MountTamingComponentDefinition::FeedItem>>
-        mFeedItems;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_50::MountTamingComponentDefinition::RejectItem>>
-        mAutoRejectItems;
+    int                                                                                mMinTemper;
+    int                                                                                mMaxTemper;
+    int                                                                                mAttemptTemperMod;
+    ::std::string                                                                      mFeedText;
+    ::std::string                                                                      mVehicleText;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger                                   mOnTame;
+    ::std::vector<::SharedTypes::v1_26_50::MountTamingComponentDefinition::FeedItem>   mFeedItems;
+    ::std::vector<::SharedTypes::v1_26_50::MountTamingComponentDefinition::RejectItem> mAutoRejectItems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MountTamingComponentDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI MountTamingComponentDefinition(::SharedTypes::v1_26_50::MountTamingComponentDefinition&&);
-
     MCNAPI MountTamingComponentDefinition(::SharedTypes::v1_26_50::MountTamingComponentDefinition const&);
 
-    MCNAPI ::SharedTypes::v1_26_50::MountTamingComponentDefinition&
-    operator=(::SharedTypes::v1_26_50::MountTamingComponentDefinition&&);
+    MCNAPI MountTamingComponentDefinition(::SharedTypes::v1_26_50::MountTamingComponentDefinition&&);
+
+    MCNAPI ~MountTamingComponentDefinition();
 
     MCNAPI ::SharedTypes::v1_26_50::MountTamingComponentDefinition&
     operator=(::SharedTypes::v1_26_50::MountTamingComponentDefinition const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_50::MountTamingComponentDefinition const&) const;
+    MCNAPI ::SharedTypes::v1_26_50::MountTamingComponentDefinition&
+    operator=(::SharedTypes::v1_26_50::MountTamingComponentDefinition&&);
 
-    MCNAPI ~MountTamingComponentDefinition();
+    MCNAPI bool operator==(::SharedTypes::v1_26_50::MountTamingComponentDefinition const&) const;
     // NOLINTEND
 
 public:
@@ -85,21 +79,31 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static int const& DEFAULT_ATTEMPT_TEMPER_MOD();
+
+    MCNAPI static int const& DEFAULT_MAX_TEMPER();
+
+    MCNAPI static int const& DEFAULT_MIN_TEMPER();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_50::MountTamingComponentDefinition&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_50::MountTamingComponentDefinition const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_50::MountTamingComponentDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_50::MountTamingComponentDefinition&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

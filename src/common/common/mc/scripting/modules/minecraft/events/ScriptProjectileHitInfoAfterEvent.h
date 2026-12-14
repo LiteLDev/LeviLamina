@@ -4,12 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace ScriptModuleMinecraft { class ScriptActor; }
-namespace ScriptModuleMinecraft { class ScriptDimension; }
 namespace ScriptModuleMinecraft { struct ScriptProjectileHitIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 // clang-format on
@@ -19,25 +16,20 @@ namespace ScriptModuleMinecraft {
 struct ScriptProjectileHitInfoAfterEvent {
 public:
     // ScriptProjectileHitInfoAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptProjectileHitIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>>
-                                      mDimension;
-    ::ll::TypedStorage<4, 12, ::Vec3> mLocation;
-    ::ll::TypedStorage<4, 12, ::Vec3> mHitVector;
-    ::ll::TypedStorage<4, 12, ::Vec3> mSurfaceHitNormal;
-    ::ll::
-        TypedStorage<8, 40, ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
-                                                                                                          mSource;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mProjectile;
+    ::ll::UntypedStorage<8, 32> mDimension;
+    ::Vec3                      mLocation;
+    ::Vec3                      mHitVector;
+    ::Vec3                      mSurfaceHitNormal;
+    ::ll::UntypedStorage<8, 40> mSource;
+    ::ll::UntypedStorage<8, 32> mProjectile;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptProjectileHitInfoAfterEvent();
 
 public:
     // member functions
@@ -51,9 +43,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptProjectileHitInfoAfterEvent();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptProjectileHitIntermediateData> const& projectileHitEvent,
         ::Scripting::WeakLifetimeScope const&                                                  scope
     );
@@ -62,7 +60,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

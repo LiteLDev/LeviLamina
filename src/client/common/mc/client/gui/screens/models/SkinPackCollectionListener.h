@@ -9,7 +9,7 @@ struct SkinPackCollectionListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID>                               mPackId;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::mce::UUID const&)>> mOnSkinPackCollectedCallback;
+    ::mce::UUID                               mPackId;
+    ::std::function<void(::mce::UUID const&)> mOnSkinPackCollectedCallback;
     // NOLINTEND
 };

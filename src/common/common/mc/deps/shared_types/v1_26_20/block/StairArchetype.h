@@ -8,7 +8,7 @@ struct StairArchetype {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mBaseBlock;
+    ::std::string mBaseBlock;
     // NOLINTEND
 };
 

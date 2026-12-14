@@ -8,6 +8,7 @@ class BlockType;
 // clang-format on
 
 namespace BlockTypeIdMappingUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void addBlockTypeIdMappings();
@@ -17,7 +18,7 @@ MCNAPI void clearMappings();
 
 // static variables
 // NOLINTBEGIN
-MCAPI ::std::unordered_map<uint, ::BlockType const*>& mBlockIdToVanillaBlockTypesMap();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unordered_map<uint, ::BlockType const*>& mBlockIdToVanillaBlockTypesMap();
 
 MCNAPI ::std::unordered_map<::std::string, int>& mBlockNameToBlockIdMap();
 // NOLINTEND

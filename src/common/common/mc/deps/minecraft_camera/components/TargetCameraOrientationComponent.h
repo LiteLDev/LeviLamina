@@ -8,7 +8,7 @@ struct TargetCameraOrientationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::glm::qua<float>> mTargetCameraOrientation;
+    ::glm::qua<float> mTargetCameraOrientation;
     // NOLINTEND
 };
 

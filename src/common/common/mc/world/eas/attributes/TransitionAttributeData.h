@@ -8,21 +8,24 @@ struct TransitionAttributeData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 28> mUnk95ccf6;
-    ::ll::UntypedStorage<4, 28> mUnkaa55e2;
-    ::ll::UntypedStorage<8, 48> mUnk6b9c3d;
+    ::ll::UntypedStorage<4, 28>                    mUnkea9405;
+    ::ll::UntypedStorage<4, 28>                    mUnkf279b7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnk41d3fd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TransitionAttributeData& operator=(TransitionAttributeData const&);
-    TransitionAttributeData(TransitionAttributeData const&);
-    TransitionAttributeData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI bool operator==(::EAS::TransitionAttributeData const& other) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TransitionAttributeData& operator=(TransitionAttributeData const&);
+    TransitionAttributeData();
+#endif
     // NOLINTEND
 };
 

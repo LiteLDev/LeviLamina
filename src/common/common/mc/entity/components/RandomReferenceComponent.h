@@ -9,6 +9,6 @@ struct RandomReferenceComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::StrictEntityContext> mRandomOwner;
+    ::StrictEntityContext mRandomOwner;
     // NOLINTEND
 };

@@ -9,8 +9,16 @@ struct BlockPickRequestPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mPos;
-    ::ll::TypedStorage<1, 1, bool>        mWithData;
-    ::ll::TypedStorage<1, 1, uchar>       mMaxSlots;
+    ::BlockPos mPos;
+    bool       mWithData;
+    uchar      mMaxSlots;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockPickRequestPacketPayload() = default;
+
+    BlockPickRequestPacketPayload(::BlockPos const&, bool const&, uchar const&);
     // NOLINTEND
 };

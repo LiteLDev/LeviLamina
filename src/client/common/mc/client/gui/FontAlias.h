@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/gui/Font.h"
 #include "mc/client/gui/FontHandle.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/minecraft_renderer/renderer/Type.h"
 
@@ -14,8 +13,10 @@
 class ResourceLocation;
 class ScreenContext;
 namespace Core { class Path; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace mce { class Color; }
 namespace mce { class MaterialPtr; }
+namespace mce { class TextureGroup; }
 namespace mce::Font { struct RenderingParameters; }
 // clang-format on
 
@@ -31,29 +32,57 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 80, ::FontHandle>                         mFontHandle;
-        ::ll::TypedStorage<8, 32, ::std::string>                        mLanguageCode;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<int, int>>> mIncludedUnicodeRanges;
-        ::ll::TypedStorage<4, 4, float>                                 mFontScale;
+        ::FontHandle                         mFontHandle;
+        ::std::string                        mLanguageCode;
+        ::std::vector<::std::pair<int, int>> mIncludedUnicodeRanges;
+        float                                mFontScale;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ReferenceData();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ReferenceData(::FontHandle, ::std::string&, ::std::vector<::std::pair<int, int>>&, float);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ReferenceData();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::FontAlias::ReferenceData>> mFontReferences;
-    ::ll::TypedStorage<8, 32, ::std::string>                             mCurrentLanguageCode;
-    ::ll::TypedStorage<1, 1, bool>                                       mAllReferencesMaterialsCanBeOverridden;
-    ::ll::TypedStorage<1, 1, bool>                                       mAllReferencesScreenPixelAligned;
-    ::ll::TypedStorage<1, 1, bool>                                       mAllReferencesSupportShadowInSingleDraw;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxWrapHeight;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxScalar;
+    ::std::vector<::FontAlias::ReferenceData> mFontReferences;
+    ::std::string                             mCurrentLanguageCode;
+    bool                                      mAllReferencesMaterialsCanBeOverridden;
+    bool                                      mAllReferencesScreenPixelAligned;
+    bool                                      mAllReferencesSupportShadowInSingleDraw;
+    float                                     mMaxWrapHeight;
+    float                                     mMaxScalar;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FontAlias() /*override*/ = default;
+    virtual ~FontAlias() /*override*/;
 
     virtual float _getCharWidth(int uniChar, bool forceUnicode) /*override*/;
 
@@ -131,6 +160,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FontAlias(::std::shared_ptr<::mce::TextureGroup>, ::std::vector<::FontAlias::ReferenceData>&&, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FontAlias();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI float $_getCharWidth(int uniChar, bool forceUnicode);
@@ -198,5 +245,13 @@ public:
 
     MCNAPI ::std::pair<::Core::PathBuffer<::std::string> const&, ::Core::PathBuffer<::std::string> const&>
     $getFontSources() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

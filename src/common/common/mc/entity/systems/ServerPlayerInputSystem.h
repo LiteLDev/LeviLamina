@@ -2,22 +2,27 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/strict/EntityModifier.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
 class InteractPacket;
 class InventoryPacketHandler;
+#if defined(LL_PLAT_A)
+class PlayerAuthInputPacket;
+#endif
 class StrictEntityContext;
 struct ServerPlayerCurrentMovementComponent;
 struct ServerPlayerInteractComponent;
 struct ServerPlayerInventoryTransactionComponent;
 struct ServerPlayerMovementComponent;
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 namespace ServerPlayerInputSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void _tickPlayerMovement(
@@ -33,7 +38,14 @@ MCNAPI bool onInteractPacket(::ServerPlayerMovementComponent& component, ::Inter
 
 MCNAPI bool onInventoryTransactionPacket(::ServerPlayerMovementComponent& component, ::InventoryPacketHandler packet);
 
-MCAPI void transferInteractPackets(::ServerPlayerMovementComponent& movementComponent, ::EntityContext& entity);
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void transferInteractPackets(::ServerPlayerMovementComponent& movementComponent, ::EntityContext& entity);
+
+#if defined(LL_PLAT_A)
+MCNAPI ::TickingSystemWithInfo create();
+
+MCNAPI bool onPlayerAuthInputPacket(::ServerPlayerMovementComponent& component, ::PlayerAuthInputPacket const& packet);
+#endif
 // NOLINTEND
 
 } // namespace ServerPlayerInputSystem

@@ -8,7 +8,7 @@ struct Clouds {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, short> mHeight;
+    short mHeight;
     // NOLINTEND
 };
 

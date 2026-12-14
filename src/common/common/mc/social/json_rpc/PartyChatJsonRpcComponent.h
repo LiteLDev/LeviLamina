@@ -3,12 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/network/services/signaling/IJsonRpcComponent.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
+#endif
+#if !defined(LL_PLAT_S)
+namespace Bedrock::Threading { template <typename T0> class Async; }
+#endif
 namespace JsonRpc { class JsonRpcProvider; }
+#if defined(LL_PLAT_A)
+namespace JsonRpc { struct ReceiveChatResult; }
+#endif
 // clang-format on
 
 namespace JsonRpc {
@@ -17,31 +25,23 @@ class PartyChatJsonRpcComponent : public ::IJsonRpcComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16>  mUnk49d86e;
-    ::ll::UntypedStorage<8, 16>  mUnk4c5691;
-    ::ll::UntypedStorage<8, 128> mUnkfff689;
-    ::ll::UntypedStorage<8, 72>  mUnke78730;
-    ::ll::UntypedStorage<8, 8>   mUnk9d8ab8;
+    ::ll::UntypedStorage<8, 16>                                       mUnk9ba8aa;
+    ::ll::UntypedStorage<8, 16>                                       mUnka67eb1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                   mUnk353164;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(72, 64)> mUnk7cf0d8;
+    ::ll::UntypedStorage<8, 8>                                        mUnk3279c5;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    PartyChatJsonRpcComponent& operator=(PartyChatJsonRpcComponent const&);
-    PartyChatJsonRpcComponent(PartyChatJsonRpcComponent const&);
-    PartyChatJsonRpcComponent();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    PartyChatJsonRpcComponent& operator=(PartyChatJsonRpcComponent const&);
-    PartyChatJsonRpcComponent(PartyChatJsonRpcComponent const&);
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~PartyChatJsonRpcComponent() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~PartyChatJsonRpcComponent() /*override*/;
+#endif
 
     virtual void initialize(::std::shared_ptr<::JsonRpc::JsonRpcProvider> provider) /*override*/;
     // NOLINTEND
@@ -49,9 +49,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI PartyChatJsonRpcComponent();
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::PubSub::Connector<void(::JsonRpc::ReceiveChatResult const&)>& getReceiveChatConnector();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::Bedrock::Threading::Async<::std::error_code> joinChannel(::std::string const& partyId);
 
     MCNAPI ::Bedrock::Threading::Async<::std::error_code>
@@ -62,27 +68,50 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    PartyChatJsonRpcComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PartyChatJsonRpcComponent& operator=(PartyChatJsonRpcComponent const&);
+    PartyChatJsonRpcComponent(PartyChatJsonRpcComponent const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $initialize(::std::shared_ptr<::JsonRpc::JsonRpcProvider> provider);
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -7,6 +7,12 @@
 
 namespace ScriptModuleParties {
 
-class ScriptPlayerNotPartyLeaderError : public ::Scripting::BaseError {};
+class ScriptPlayerNotPartyLeaderError : public ::Scripting::BaseError {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerNotPartyLeaderError() = default;
+    // NOLINTEND
+};
 
 } // namespace ScriptModuleParties

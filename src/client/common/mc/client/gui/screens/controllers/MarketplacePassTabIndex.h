@@ -3,10 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class MarketplacePassTabIndex : int {
-    Default         = 0,
-    MarketplacePlus = 1,
-    Content         = 2,
-    Faq             = 3,
-    BuyNow          = 4,
-    Count           = 5,
+    DEFAULT          = 0,
+    MARKETPLACE_PLUS = 1,
+    CONTENT          = 2,
+    FAQ              = 3,
+    BUY_NOW          = 4,
+    COUNT            = 5,
 };

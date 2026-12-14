@@ -17,22 +17,16 @@ class CombatRegenerationListener : public ::ActorEventListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorEventCoordinator&> mActorEventCoordinator;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>          mTargetActorId;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>          mMobId;
-    ::ll::TypedStorage<1, 1, bool>                     mTargetKilledByMob;
+    ::ActorEventCoordinator& mActorEventCoordinator;
+    ::ActorUniqueID          mTargetActorId;
+    ::ActorUniqueID          mMobId;
+    bool                     mTargetKilledByMob;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CombatRegenerationListener& operator=(CombatRegenerationListener const&);
-    CombatRegenerationListener(CombatRegenerationListener const&);
-    CombatRegenerationListener();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CombatRegenerationListener() /*override*/ = default;
+    virtual ~CombatRegenerationListener() /*override*/;
 
     virtual ::EventResult onEvent(::ActorNotificationEvent const& event) /*override*/;
     // NOLINTEND
@@ -40,20 +34,52 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit CombatRegenerationListener(::ActorEventCoordinator& coordinator);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit CombatRegenerationListener(::ActorEventCoordinator& coordinator);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CombatRegenerationListener& operator=(CombatRegenerationListener const&);
+    CombatRegenerationListener();
+    CombatRegenerationListener(CombatRegenerationListener const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ActorEventCoordinator& coordinator);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ActorEventCoordinator& coordinator);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::EventResult $onEvent(::ActorNotificationEvent const& event);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

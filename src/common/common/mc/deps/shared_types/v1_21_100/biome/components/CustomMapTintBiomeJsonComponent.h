@@ -3,8 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Color.h"
+#endif
 #include "mc/deps/shared_types/shared_types/Color255RGB.h"
 #include "mc/deps/shared_types/v1_20_60/biome/components/IBiomeJsonComponent.h"
+#if !defined(LL_PLAT_A)
+#include "mc/detail/ColorBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -27,31 +33,34 @@ public:
         Noise = 1,
     };
 
+    using Grass = ::std::variant<
+        ::SharedTypes::v1_21_100::CustomMapTintBiomeJsonComponent::GrassTint,
+        ::SharedTypes::v1_21_100::CustomMapTintBiomeJsonComponent::GrassNoise>;
+
     struct GrassNoise {};
 
     struct GrassTint {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 16, ::SharedTypes::Color255RGB> mTint;
+        ::SharedTypes::Color255RGB mTint;
         // NOLINTEND
     };
-
-    using Grass = ::std::variant<
-        ::SharedTypes::v1_21_100::CustomMapTintBiomeJsonComponent::GrassTint,
-        ::SharedTypes::v1_21_100::CustomMapTintBiomeJsonComponent::GrassNoise>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        4,
-        24,
-        ::std::optional<::std::variant<
-            ::SharedTypes::v1_21_100::CustomMapTintBiomeJsonComponent::GrassTint,
-            ::SharedTypes::v1_21_100::CustomMapTintBiomeJsonComponent::GrassNoise>>>
-                                                                           mGrass;
-    ::ll::TypedStorage<4, 20, ::std::optional<::SharedTypes::Color255RGB>> mFoliage;
+    ::std::optional<::std::variant<
+        ::SharedTypes::v1_21_100::CustomMapTintBiomeJsonComponent::GrassTint,
+        ::SharedTypes::v1_21_100::CustomMapTintBiomeJsonComponent::GrassNoise>>
+                                                mGrass;
+    ::std::optional<::SharedTypes::Color255RGB> mFoliage;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CustomMapTintBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:

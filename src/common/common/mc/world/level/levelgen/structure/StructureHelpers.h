@@ -15,7 +15,8 @@ class StructureHelpers {
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static bool createChest(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool createChest(
         ::StructurePiece&    piece,
         ::BlockSource&       region,
         ::BoundingBox const& chunkBB,

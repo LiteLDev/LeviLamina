@@ -19,16 +19,12 @@
 #include "mc/deps/raknet/SimpleMutex.h"
 #include "mc/deps/raknet/StartupResult.h"
 #include "mc/deps/raknet/SystemAddress.h"
-#include "mc/deps/raknet/data_structures/List.h"
-#include "mc/deps/raknet/data_structures/MemoryPool.h"
-#include "mc/deps/raknet/data_structures/Queue.h"
-#include "mc/deps/raknet/data_structures/ThreadsafeAllocatingQueue.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace DataStructures { template <typename T0> class List; }
 namespace RakNet { class PluginInterface2; }
 namespace RakNet { class RakNetSocket2; }
-namespace RakNet { class RakString; }
 namespace RakNet { class ShadowBanList; }
 namespace RakNet { struct Packet; }
 namespace RakNet { struct PublicKey; }
@@ -53,18 +49,12 @@ public:
     // clang-format on
 
     // RakPeer inner types define
-    enum : int {
-        RequestedConnectionListMutex = 0,
-        OfflinePingResponseMutex     = 1,
-        NumberOfRakpeerMutexes       = 2,
-    };
-
     struct BanStruct {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, char*> IP;
-        ::ll::TypedStorage<4, 4, uint>  timeout;
+        char* IP;
+        uint  timeout;
         // NOLINTEND
     };
 
@@ -72,47 +62,47 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, ushort> pingTime;
-        ::ll::TypedStorage<8, 8, uint64> clockDifferential;
+        ushort pingTime;
+        uint64 clockDifferential;
         // NOLINTEND
     };
 
     struct RemoteSystemStruct {
     public:
         // RemoteSystemStruct inner types define
-        enum class ConnectMode : int {
-            NoAction                  = 0,
-            DisconnectAsap            = 1,
-            DisconnectAsapSilently    = 2,
-            DisconnectOnNoAck         = 3,
-            RequestedConnection       = 4,
-            HandlingConnectionRequest = 5,
-            UnverifiedSender          = 6,
-            Connected                 = 7,
+        enum class ConnectMode : LL_PLATVAL_CA(int, uint){
+            NO_ACTION                   = 0,
+            DISCONNECT_ASAP             = 1,
+            DISCONNECT_ASAP_SILENTLY    = 2,
+            DISCONNECT_ON_NO_ACK        = 3,
+            REQUESTED_CONNECTION        = 4,
+            HANDLING_CONNECTION_REQUEST = 5,
+            UNVERIFIED_SENDER           = 6,
+            CONNECTED                   = 7,
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                                               isActive;
-        ::ll::TypedStorage<8, 136, ::RakNet::SystemAddress>                          systemAddress;
-        ::ll::TypedStorage<8, 136, ::RakNet::SystemAddress>                          myExternalSystemAddress;
-        ::ll::TypedStorage<8, 2720, ::RakNet::SystemAddress[20]>                     theirInternalSystemAddress;
-        ::ll::TypedStorage<8, 6704, ::RakNet::ReliabilityLayer>                      reliabilityLayer;
-        ::ll::TypedStorage<1, 1, bool>                                               weInitiatedTheConnection;
-        ::ll::TypedStorage<8, 80, ::RakNet::RakPeer::PingAndClockDifferential[5]>    pingAndClockDifferential;
-        ::ll::TypedStorage<8, 8, uint64>                                             pingAndClockDifferentialWriteIndex;
-        ::ll::TypedStorage<2, 2, ushort>                                             lowestPing;
-        ::ll::TypedStorage<8, 8, uint64>                                             nextPingTime;
-        ::ll::TypedStorage<8, 8, uint64>                                             lastReliableSend;
-        ::ll::TypedStorage<8, 8, uint64>                                             connectionTime;
-        ::ll::TypedStorage<8, 16, ::RakNet::RakNetGUID>                              guid;
-        ::ll::TypedStorage<4, 4, int>                                                MTUSize;
-        ::ll::TypedStorage<8, 8, ::RakNet::RakNetSocket2*>                           rakNetSocket;
-        ::ll::TypedStorage<2, 2, ushort>                                             remoteSystemIndex;
-        ::ll::TypedStorage<4, 4, ::RakNet::RakPeer::RemoteSystemStruct::ConnectMode> connectMode;
-        ::ll::TypedStorage<1, 1, bool>                                               applicationHandshakeCompleted;
-        ::ll::TypedStorage<1, 1, bool>                                               addressVerified;
+        bool                                               isActive;
+        ::RakNet::SystemAddress                            systemAddress;
+        ::RakNet::SystemAddress                            myExternalSystemAddress;
+        ::RakNet::SystemAddress                            theirInternalSystemAddress[20];
+        ::RakNet::ReliabilityLayer                         reliabilityLayer;
+        bool                                               weInitiatedTheConnection;
+        ::RakNet::RakPeer::PingAndClockDifferential        pingAndClockDifferential[5];
+        uint64                                             pingAndClockDifferentialWriteIndex;
+        ushort                                             lowestPing;
+        uint64                                             nextPingTime;
+        uint64                                             lastReliableSend;
+        uint64                                             connectionTime;
+        ::RakNet::RakNetGUID                               guid;
+        int                                                MTUSize;
+        ::RakNet::RakNetSocket2*                           rakNetSocket;
+        ushort                                             remoteSystemIndex;
+        ::RakNet::RakPeer::RemoteSystemStruct::ConnectMode connectMode;
+        bool                                               applicationHandshakeCompleted;
+        bool                                               addressVerified;
         // NOLINTEND
     };
 
@@ -120,29 +110,29 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>                                               numberOfBitsToSend;
-        ::ll::TypedStorage<4, 4, ::PacketPriority>                                   priority;
-        ::ll::TypedStorage<4, 4, ::PacketReliability>                                reliability;
-        ::ll::TypedStorage<1, 1, char>                                               orderingChannel;
-        ::ll::TypedStorage<8, 152, ::RakNet::AddressOrGUID>                          systemIdentifier;
-        ::ll::TypedStorage<1, 1, bool>                                               broadcast;
-        ::ll::TypedStorage<4, 4, ::RakNet::RakPeer::RemoteSystemStruct::ConnectMode> connectionMode;
-        ::ll::TypedStorage<8, 8, uint64>                                             networkID;
-        ::ll::TypedStorage<1, 1, bool>                                               blockingCommand;
-        ::ll::TypedStorage<8, 8, char*>                                              data;
-        ::ll::TypedStorage<1, 1, bool>                                               haveRakNetCloseSocket;
-        ::ll::TypedStorage<4, 4, uint>                                               connectionSocketIndex;
-        ::ll::TypedStorage<2, 2, ushort>                                             remotePortRakNetWasStartedOn_PS3;
-        ::ll::TypedStorage<4, 4, uint>                                               extraSocketOptions;
-        ::ll::TypedStorage<8, 8, ::RakNet::RakNetSocket2*>                           socket;
-        ::ll::TypedStorage<2, 2, ushort>                                             port;
-        ::ll::TypedStorage<4, 4, uint>                                               receipt;
-        enum : int {
-            Send                = 0,
-            CloseConnection     = 1,
-            GetSocket           = 2,
-            ChangeSystemAddress = 3,
-            DoNothing           = 4,
+        uint                                               numberOfBitsToSend;
+        ::PacketPriority                                   priority;
+        ::PacketReliability                                reliability;
+        char                                               orderingChannel;
+        ::RakNet::AddressOrGUID                            systemIdentifier;
+        bool                                               broadcast;
+        ::RakNet::RakPeer::RemoteSystemStruct::ConnectMode connectionMode;
+        uint64                                             networkID;
+        bool                                               blockingCommand;
+        char*                                              data;
+        bool                                               haveRakNetCloseSocket;
+        uint                                               connectionSocketIndex;
+        ushort                                             remotePortRakNetWasStartedOn_PS3;
+        uint                                               extraSocketOptions;
+        ::RakNet::RakNetSocket2*                           socket;
+        ushort                                             port;
+        uint                                               receipt;
+        enum : LL_PLATVAL_CA(int, uint){
+            BCS_SEND                  = 0,
+            BCS_CLOSE_CONNECTION      = 1,
+            BCS_GET_SOCKET            = 2,
+            BCS_CHANGE_SYSTEM_ADDRESS = 3,
+            BCS_DO_NOTHING            = 4,
         } command;
         // NOLINTEND
     };
@@ -151,22 +141,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 136, ::RakNet::SystemAddress> systemAddress;
-        ::ll::TypedStorage<8, 8, uint64>                    nextRequestTime;
-        ::ll::TypedStorage<1, 1, uchar>                     requestsMade;
-        ::ll::TypedStorage<8, 8, char*>                     data;
-        ::ll::TypedStorage<2, 2, ushort>                    dataLength;
-        ::ll::TypedStorage<1, 256, char[256]>               outgoingPassword;
-        ::ll::TypedStorage<1, 1, uchar>                     outgoingPasswordLength;
-        ::ll::TypedStorage<4, 4, uint>                      socketIndex;
-        ::ll::TypedStorage<4, 4, uint>                      extraData;
-        ::ll::TypedStorage<4, 4, uint>                      sendConnectionAttemptCount;
-        ::ll::TypedStorage<4, 4, uint>                      timeBetweenSendConnectionAttemptsMS;
-        ::ll::TypedStorage<4, 4, uint>                      timeoutTime;
-        ::ll::TypedStorage<4, 4, ::RakNet::PublicKeyMode>   publicKeyMode;
-        ::ll::TypedStorage<8, 8, ::RakNet::RakNetSocket2*>  socket;
-        enum : int {
-            Connect = 1,
+        ::RakNet::SystemAddress  systemAddress;
+        uint64                   nextRequestTime;
+        uchar                    requestsMade;
+        char*                    data;
+        ushort                   dataLength;
+        char                     outgoingPassword[256];
+        uchar                    outgoingPasswordLength;
+        uint                     socketIndex;
+        uint                     extraData;
+        uint                     sendConnectionAttemptCount;
+        uint                     timeBetweenSendConnectionAttemptsMS;
+        uint                     timeoutTime;
+        ::RakNet::PublicKeyMode  publicKeyMode;
+        ::RakNet::RakNetSocket2* socket;
+        enum : LL_PLATVAL_CA(int, uint){
+            CONNECT = 1,
         } actionToTake;
         // NOLINTEND
     };
@@ -175,84 +165,89 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::DataStructures::List<::RakNet::RakNetSocket2*>> sockets;
+        ::ll::UntypedStorage<8, 16> sockets;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        SocketQueryOutput() = default;
+
+        ~SocketQueryOutput() = default;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool volatile>                                              endThreads;
-    ::ll::TypedStorage<1, 1, bool volatile>                                              isMainLoopThreadActive;
-    ::ll::TypedStorage<1, 1, bool>                                                       occasionalPing;
-    ::ll::TypedStorage<4, 4, uint>                                                       maximumNumberOfPeers;
-    ::ll::TypedStorage<4, 4, uint>                                                       maximumIncomingConnections;
-    ::ll::TypedStorage<8, 288, ::RakNet::BitStream>                                      offlinePingResponse;
-    ::ll::TypedStorage<1, 256, char[256]>                                                incomingPassword;
-    ::ll::TypedStorage<1, 1, uchar>                                                      incomingPasswordLength;
-    ::ll::TypedStorage<8, 8, ::RakNet::RakPeer::RemoteSystemStruct*>                     remoteSystemList;
-    ::ll::TypedStorage<8, 8, ::RakNet::RakPeer::RemoteSystemStruct**>                    activeSystemList;
-    ::ll::TypedStorage<4, 4, uint>                                                       activeSystemListSize;
-    ::ll::TypedStorage<8, 8, ::RakNet::RemoteSystemIndex**>                              remoteSystemLookup;
-    ::ll::TypedStorage<8, 32, ::DataStructures::MemoryPool<::RakNet::RemoteSystemIndex>> remoteSystemIndexPool;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RakNet::ShadowBanList>>                 shadowBanList;
-    ::ll::TypedStorage<8, 80, ::RakNet::SimpleMutex[2]>                                  rakPeerMutexes;
-    ::ll::TypedStorage<1, 1, bool>                                                       updateCycleIsRunning;
-    ::ll::TypedStorage<4, 4, uint>                                                       bytesSentPerSecond;
-    ::ll::TypedStorage<4, 4, uint>                                                       bytesReceivedPerSecond;
-    ::ll::TypedStorage<4, 4, uint>                                                       validationInteger;
-    ::ll::TypedStorage<8, 40, ::RakNet::SimpleMutex>                                     incomingQueueMutex;
-    ::ll::TypedStorage<8, 40, ::RakNet::SimpleMutex>                                     banListMutex;
-    ::ll::TypedStorage<8, 16, ::DataStructures::List<::RakNet::RakPeer::BanStruct*>>     banList;
-    ::ll::TypedStorage<8, 16, ::DataStructures::List<::RakNet::PluginInterface2*>>       pluginListTS;
-    ::ll::TypedStorage<8, 16, ::DataStructures::List<::RakNet::PluginInterface2*>>       pluginListNTS;
-    ::ll::TypedStorage<8, 24, ::DataStructures::Queue<::RakNet::RakPeer::RequestedConnectionStruct*>>
-                                                     requestedConnectionQueue;
-    ::ll::TypedStorage<8, 40, ::RakNet::SimpleMutex> requestedConnectionQueueMutex;
-    ::ll::TypedStorage<8, 136, ::DataStructures::ThreadsafeAllocatingQueue<::RakNet::RakPeer::BufferedCommandStruct>>
-                                                                                  bufferedCommands;
-    ::ll::TypedStorage<8, 24, ::DataStructures::Queue<::RakNet::RNS2RecvStruct*>> bufferedPacketsFreePool;
-    ::ll::TypedStorage<8, 40, ::RakNet::SimpleMutex>                              bufferedPacketsFreePoolMutex;
-    ::ll::TypedStorage<8, 24, ::DataStructures::Queue<::RakNet::RNS2RecvStruct*>> bufferedPacketsQueue;
-    ::ll::TypedStorage<8, 40, ::RakNet::SimpleMutex>                              bufferedPacketsQueueMutex;
-    ::ll::TypedStorage<8, 136, ::DataStructures::ThreadsafeAllocatingQueue<::RakNet::RakPeer::SocketQueryOutput>>
-                                                     socketQueryOutput;
-    ::ll::TypedStorage<8, 40, ::RakNet::SimpleMutex> securityExceptionMutex;
-    ::ll::TypedStorage<4, 4, int>                    defaultMTUSize;
-    ::ll::TypedStorage<1, 1, bool>                   trackFrequencyTable;
-    ::ll::TypedStorage<8, 16, ::DataStructures::List<::std::shared_ptr<::RakNet::RakNetSocket2>>> socketList;
-    ::ll::TypedStorage<8, 8, ::RakNet::BitStream*>                                                replyFromTargetBS;
-    ::ll::TypedStorage<8, 136, ::RakNet::SystemAddress>                                           replyFromTargetPlayer;
-    ::ll::TypedStorage<1, 1, bool>                                            replyFromTargetBroadcast;
-    ::ll::TypedStorage<4, 4, uint>                                            defaultTimeoutTime;
-    ::ll::TypedStorage<8, 16, ::RakNet::RakNetGUID>                           myGuid;
-    ::ll::TypedStorage<4, 4, uint>                                            maxOutgoingBPS;
-    ::ll::TypedStorage<1, 1, bool>                                            allowConnectionResponseIPMigration;
-    ::ll::TypedStorage<8, 136, ::RakNet::SystemAddress>                       firstExternalID;
-    ::ll::TypedStorage<4, 4, int>                                             splitMessageProgressInterval;
-    ::ll::TypedStorage<4, 4, uint>                                            unreliableTimeout;
-    ::ll::TypedStorage<8, 8, bool (*)(::RakNet::RNS2RecvStruct*)>             incomingDatagramEventHandler;
-    ::ll::TypedStorage<8, 16, ::DataStructures::List<::RakNet::RakString>>    securityExceptionList;
-    ::ll::TypedStorage<8, 2856, ::RakNet::SystemAddress[21]>                  ipList;
-    ::ll::TypedStorage<8, 31592, ::RakNet::NetworkAdapter[11]>                adapterList;
-    ::ll::TypedStorage<1, 1, bool>                                            allowInternalRouting;
-    ::ll::TypedStorage<1, 1, bool>                                            allowUnconnectedPings;
-    ::ll::TypedStorage<8, 8, void (*)(::RakNet::RakPeerInterface*, void*)>    userUpdateThreadPtr;
-    ::ll::TypedStorage<8, 8, void*>                                           userUpdateThreadData;
-    ::ll::TypedStorage<8, 8, ::RakNet::SignaledEvent>                         quitAndDataEvents;
-    ::ll::TypedStorage<1, 1, bool>                                            limitConnectionFrequencyFromTheSameIP;
-    ::ll::TypedStorage<8, 40, ::RakNet::SimpleMutex>                          packetAllocationPoolMutex;
-    ::ll::TypedStorage<8, 32, ::DataStructures::MemoryPool<::RakNet::Packet>> packetAllocationPool;
-    ::ll::TypedStorage<8, 40, ::RakNet::SimpleMutex>                          packetReturnMutex;
-    ::ll::TypedStorage<8, 24, ::DataStructures::Queue<::RakNet::Packet*>>     packetReturnQueue;
-    ::ll::TypedStorage<8, 40, ::RakNet::SimpleMutex>                          sendReceiptSerialMutex;
-    ::ll::TypedStorage<4, 4, uint>                                            sendReceiptSerial;
+    bool volatile endThreads;
+    bool volatile isMainLoopThreadActive;
+    bool                                       occasionalPing;
+    uint                                       maximumNumberOfPeers;
+    uint                                       maximumIncomingConnections;
+    ::RakNet::BitStream                        offlinePingResponse;
+    char                                       incomingPassword[256];
+    uchar                                      incomingPasswordLength;
+    ::RakNet::RakPeer::RemoteSystemStruct*     remoteSystemList;
+    ::RakNet::RakPeer::RemoteSystemStruct**    activeSystemList;
+    uint                                       activeSystemListSize;
+    ::RakNet::RemoteSystemIndex**              remoteSystemLookup;
+    ::ll::UntypedStorage<8, 32>                remoteSystemIndexPool;
+    ::std::unique_ptr<::RakNet::ShadowBanList> shadowBanList;
+    ::RakNet::SimpleMutex                      rakPeerMutexes[2];
+    bool                                       updateCycleIsRunning;
+    uint                                       bytesSentPerSecond;
+    uint                                       bytesReceivedPerSecond;
+    uint                                       validationInteger;
+    ::RakNet::SimpleMutex                      incomingQueueMutex;
+    ::RakNet::SimpleMutex                      banListMutex;
+    ::ll::UntypedStorage<8, 16>                banList;
+    ::ll::UntypedStorage<8, 16>                pluginListTS;
+    ::ll::UntypedStorage<8, 16>                pluginListNTS;
+    ::ll::UntypedStorage<8, 24>                requestedConnectionQueue;
+    ::RakNet::SimpleMutex                      requestedConnectionQueueMutex;
+    ::ll::UntypedStorage<8, 136>               bufferedCommands;
+    ::ll::UntypedStorage<8, 24>                bufferedPacketsFreePool;
+    ::RakNet::SimpleMutex                      bufferedPacketsFreePoolMutex;
+    ::ll::UntypedStorage<8, 24>                bufferedPacketsQueue;
+    ::RakNet::SimpleMutex                      bufferedPacketsQueueMutex;
+    ::ll::UntypedStorage<8, 136>               socketQueryOutput;
+    ::RakNet::SimpleMutex                      securityExceptionMutex;
+    int                                        defaultMTUSize;
+    bool                                       trackFrequencyTable;
+    ::ll::UntypedStorage<8, 16>                socketList;
+    ::RakNet::BitStream*                       replyFromTargetBS;
+    ::RakNet::SystemAddress                    replyFromTargetPlayer;
+    bool                                       replyFromTargetBroadcast;
+    uint                                       defaultTimeoutTime;
+    ::RakNet::RakNetGUID                       myGuid;
+    uint                                       maxOutgoingBPS;
+    bool                                       allowConnectionResponseIPMigration;
+    ::RakNet::SystemAddress                    firstExternalID;
+    int                                        splitMessageProgressInterval;
+    uint                                       unreliableTimeout;
+    bool (*incomingDatagramEventHandler)(::RakNet::RNS2RecvStruct*);
+    ::ll::UntypedStorage<8, 16> securityExceptionList;
+    ::RakNet::SystemAddress     ipList[21];
+    ::RakNet::NetworkAdapter    adapterList[11];
+    bool                        allowInternalRouting;
+    bool                        allowUnconnectedPings;
+    void (*userUpdateThreadPtr)(::RakNet::RakPeerInterface*, void*);
+    void*                       userUpdateThreadData;
+    ::RakNet::SignaledEvent     quitAndDataEvents;
+    bool                        limitConnectionFrequencyFromTheSameIP;
+    ::RakNet::SimpleMutex       packetAllocationPoolMutex;
+    ::ll::UntypedStorage<8, 32> packetAllocationPool;
+    ::RakNet::SimpleMutex       packetReturnMutex;
+    ::ll::UntypedStorage<8, 24> packetReturnQueue;
+    ::RakNet::SimpleMutex       sendReceiptSerialMutex;
+    uint                        sendReceiptSerial;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RakPeer() /*override*/ = default;
+    virtual ~RakPeer() /*override*/;
 
     virtual void InitializeConfiguration(::std::unique_ptr<::RakNet::ShadowBanList> banList) /*override*/;
 
@@ -335,6 +330,10 @@ public:
         uint                          forceReceiptNumber
     ) /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual void SendLoopback(char const* data, int const length) /*override*/;
+#endif
+
     virtual uint Send(
         ::RakNet::BitStream const*    bitStream,
         ::PacketPriority              priority,
@@ -345,7 +344,9 @@ public:
         uint                          forceReceiptNumber
     ) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual void SendLoopback(char const* data, int const length) /*override*/;
+#endif
 
     virtual uint SendList(
         char const**                  data,
@@ -532,6 +533,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    LL_PLATVAL_CA(MCAPI, MCNAPI) RakPeer();
+
     MCNAPI void AddPacketToProducer(::RakNet::Packet* p);
 
     MCNAPI ::RakNet::Packet* AllocPacket(uint dataSize, char const* file, uint line);
@@ -597,7 +600,9 @@ public:
     MCNAPI void
     PingInternal(::RakNet::SystemAddress const target, bool performImmediate, ::PacketReliability reliability);
 
-    MCAPI RakPeer();
+#if defined(LL_PLAT_A)
+    MCNAPI void PushBufferedPacket(::RakNet::RNS2RecvStruct* p);
+#endif
 
     MCNAPI void ReferenceRemoteSystem(::RakNet::SystemAddress const& sa, uint remoteSystemListIndex);
 
@@ -637,7 +642,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -696,7 +707,8 @@ public:
         uint                     timeoutTime
     );
 
-    MCAPI void $Shutdown(uint blockDuration, uchar orderingChannel, ::PacketPriority disconnectionNotificationPriority);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $Shutdown(uint blockDuration, uchar orderingChannel, ::PacketPriority disconnectionNotificationPriority);
 
     MCNAPI bool $SetApplicationHandshakeCompleted(::RakNet::AddressOrGUID systemIdentifier);
 
@@ -719,6 +731,10 @@ public:
         uint                          forceReceiptNumber
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $SendLoopback(char const* data, int const length);
+#endif
+
     MCNAPI uint $Send(
         ::RakNet::BitStream const*    bitStream,
         ::PacketPriority              priority,
@@ -729,7 +745,9 @@ public:
         uint                          forceReceiptNumber
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $SendLoopback(char const* data, int const length);
+#endif
 
     MCNAPI uint $SendList(
         char const**                  data,
@@ -790,7 +808,7 @@ public:
 
     MCNAPI uint64 $GetClockDifferential(::RakNet::AddressOrGUID const systemIdentifier);
 
-    MCAPI void $SetOfflinePingResponse(char const* data, uint const length);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $SetOfflinePingResponse(char const* data, uint const length);
 
     MCNAPI ::RakNet::SystemAddress $GetInternalID(::RakNet::SystemAddress const systemAddress, int const index) const;
 
@@ -891,8 +909,16 @@ public:
     MCNAPI ::RakNet::RNS2RecvStruct* $AllocRNS2RecvStruct(char const* file, uint line);
 
     MCNAPI void $OnRNS2Recv(::RakNet::RNS2RecvStruct* recvStruct);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForRNS2EventHandler();
+#endif
     // NOLINTEND
 };
 

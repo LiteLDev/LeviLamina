@@ -11,15 +11,15 @@
 // clang-format off
 class IAppConfigData;
 class IContentAccessibilityProvider;
+class ISceneStack;
 class IScreenCapabilities;
 class LevelData;
+class SceneFactory;
 struct AppConfigsDependencies;
 struct ConnectionDefinition;
 struct LevelSummary;
 struct PackIdVersion;
 struct ScreenCapabilitiesRepo;
-class ISceneStack;
-class SceneFactory;
 // clang-format on
 
 class AppConfigs : public ::Bedrock::EnableNonOwnerReferences {
@@ -37,22 +37,16 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::LevelSummary const&)>> mCanAccessWorldCallback;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScreenCapabilitiesRepo>>   mScreenCapabilities;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::AppConfigsDependencies const>> const> mDependencies;
-    ::ll::
-        TypedStorage<8, 64, ::std::function<void(::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const&, ::SceneFactory&)>>
-            mLeaveGameCallback;
+    ::std::function<bool(::LevelSummary const&)>                                                mCanAccessWorldCallback;
+    ::std::unique_ptr<::ScreenCapabilitiesRepo>                                                 mScreenCapabilities;
+    ::gsl::not_null<::std::unique_ptr<::AppConfigsDependencies const>> const                    mDependencies;
+    ::std::function<void(::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const&, ::SceneFactory&)> mLeaveGameCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AppConfigs();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AppConfigs() /*override*/ = default;
+    virtual ~AppConfigs() /*override*/;
 
     virtual void loadFromData(::IAppConfigData const&);
 
@@ -145,12 +139,37 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit AppConfigs(::AppConfigsDependencies&& dependencies);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool canAccessWorld(::LevelSummary const& levelSummary) const;
+
+    MCNAPI void setLeaveGameOverride(
+        ::std::function<void(::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const&, ::SceneFactory&)> leaveGameCallback
+    );
+
+    MCNAPI bool
+    tryLeaveGameOverride(::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack, ::SceneFactory& sceneFactory);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AppConfigs();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::AppConfigsDependencies&& dependencies);
+    MCNAPI void* $constructor(::AppConfigsDependencies&& dependencies);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -241,7 +260,13 @@ public:
     MCNAPI ::std::string $getPrivacyAndOnlineSafetyURL() const;
 
     MCNAPI void $applyLevelDataOverride(::LevelData&) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -4,20 +4,11 @@
 
 struct ct_data_s {
 public:
-// member variables
-// NOLINTBEGIN
-#ifdef LL_PLAT_S
-    ::ll::UntypedStorage<2, 2> mUnk74a2ee;
-    ::ll::UntypedStorage<2, 2> mUnk812c9e;
-#else // LL_PLAT_C
-    ::ll::UntypedStorage<2, 2> mUnkeecca7;
-    ::ll::UntypedStorage<2, 2> mUnkd3dbd8;
-#endif
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<LL_PLATVAL_CA(LL_PLATVAL_SC(8, 8), 2), LL_PLATVAL_CA(LL_PLATVAL_SC(560, 4896), 2)>
+        LL_PLATVAL_CA(LL_PLATVAL_SC(mUnk8f4031, mUnk8f4031), mUnk53f4fc);
+    ::ll::UntypedStorage<2, LL_PLATVAL_CA(LL_PLATVAL_SC(560, 4896), 2)>
+        LL_PLATVAL_CA(LL_PLATVAL_SC(mUnk205c0d, mUnk205c0d), mUnk98c567);
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ct_data_s& operator=(ct_data_s const&);
-    ct_data_s(ct_data_s const&);
-    ct_data_s();
 };

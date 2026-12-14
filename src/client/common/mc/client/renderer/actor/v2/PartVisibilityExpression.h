@@ -12,7 +12,7 @@ struct PartVisibilityExpression {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ExpressionNode const*> mExpression;
-    ::ll::TypedStorage<8, 8, ::RenderParams*>         mParams;
+    ::ExpressionNode const* mExpression;
+    ::RenderParams*         mParams;
     // NOLINTEND
 };

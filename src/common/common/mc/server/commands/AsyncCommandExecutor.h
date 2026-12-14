@@ -4,12 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
-#include "mc/platform/ErrorInfo.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
+class Scheduler;
 class TaskGroup;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+namespace Bedrock { template <typename T0> struct ErrorInfo; }
 // clang-format on
 
 class AsyncCommandExecutor : public ::Bedrock::EnableNonOwnerReferences {
@@ -25,35 +26,48 @@ public:
         InProgress = 1,
     };
 
-    struct OperationData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 80, ::std::optional<::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>>>
-            mResult;
-        // NOLINTEND
-    };
-
     using ExternalOperationCallback = ::std::function<void(::std::shared_ptr<::AsyncCommandExecutor::OperationData>)>;
 
     using Operation = ::std::function<::Bedrock::Result<void>()>;
 
+#if !defined(LL_PLAT_A)
     using Result = ::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>;
+#endif
 
     using ResultOperationCallback =
         ::std::function<void(::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>&)>;
 
+    struct OperationData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<8, 80> mResult;
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::std::mutex>                  mStateLock;
-    ::ll::TypedStorage<4, 4, ::AsyncCommandExecutor::State>  mCurrentState;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>> mAsyncTaskGroup;
+    ::std::mutex                   mStateLock;
+    ::AsyncCommandExecutor::State  mCurrentState;
+    ::std::unique_ptr<::TaskGroup> mAsyncTaskGroup;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~AsyncCommandExecutor() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit AsyncCommandExecutor(::Scheduler&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncCommandExecutor();
     // NOLINTEND
 };

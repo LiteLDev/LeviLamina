@@ -14,16 +14,19 @@ struct VisitedTexture {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::dragon::TextureDescription const&>             mDescription;
-    ::ll::TypedStorage<8, 8, ::mce::framebuilder::GamefaceMeshTexture const&> mTexture;
-    ::ll::TypedStorage<4, 4, int>                                             mTextureIndex;
+    ::dragon::TextureDescription const&             mDescription;
+    ::mce::framebuilder::GamefaceMeshTexture const& mTexture;
+    int                                             mTextureIndex;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     VisitedTexture& operator=(VisitedTexture const&);
-    VisitedTexture(VisitedTexture const&);
     VisitedTexture();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Gameface

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,33 +16,30 @@ namespace OreUI {
 class StorageManagerCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::StorageManagerCommandGroup> {
 public:
     // StorageManagerCommandGroup inner types define
-    using ListType = ::std::string;
-
+#if defined(LL_PLAT_C)
     using ContentId = ::std::string;
 
+    using ListType = ::std::string;
+
     using SelectValue = bool;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::StorageManager::ContentItemProvider>()>>
-                                                                    mStorageContentItemProviderFunc;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>> mRefreshPacks;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, bool>> mSetSelected;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, bool>>                mSetAllSelected;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>>                mDeleteSelectedItems;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string>> mConvertWorld;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                               mToPlayScreen;
+    ::std::function<::std::shared_ptr<::StorageManager::ContentItemProvider>()> mStorageContentItemProviderFunc;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>         mRefreshPacks;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>         mSetSelected;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>         mSetAllSelected;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>         mDeleteSelectedItems;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>         mConvertWorld;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>         mToPlayScreen;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StorageManagerCommandGroup();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StorageManagerCommandGroup() /*override*/ = default;
+    virtual ~StorageManagerCommandGroup() /*override*/;
     // NOLINTEND
 
 public:
@@ -53,9 +49,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StorageManagerCommandGroup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

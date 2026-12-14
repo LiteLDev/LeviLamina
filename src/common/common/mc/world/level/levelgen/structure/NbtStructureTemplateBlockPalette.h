@@ -17,8 +17,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::vector<::LegacyStructureBlockInfo> const*> mNbt;
-    ::ll::TypedStorage<8, 8, uint64>                                           mIndex;
+    ::std::vector<::LegacyStructureBlockInfo> const* mNbt;
+    uint64                                           mIndex;
     // NOLINTEND
 };
 

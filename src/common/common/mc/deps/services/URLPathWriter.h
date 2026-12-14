@@ -5,6 +5,10 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/schema/SchemaRWType.h"
 #include "mc/deps/cereal/schema/SchemaWriter.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -17,14 +21,8 @@ class URLPathWriter : public ::cereal::SchemaWriter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnke73794;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk27a208;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    URLPathWriter& operator=(URLPathWriter const&);
-    URLPathWriter(URLPathWriter const&);
-    URLPathWriter();
 
 public:
     // virtual functions
@@ -55,7 +53,13 @@ public:
 
     virtual bool write(::std::string_view const value) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual bool write(::gsl::span<uchar const>) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool write(::gsl::span<uchar const>) /*override*/;
+#endif
 
     virtual void writeAdditionalData(bool) /*override*/;
 
@@ -72,6 +76,24 @@ public:
     virtual ::cereal::SchemaRWType openArray(bool, uint64) /*override*/;
 
     virtual void close() /*override*/;
+
+    virtual ~URLPathWriter() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    URLPathWriter& operator=(URLPathWriter const&);
+    URLPathWriter();
+    URLPathWriter(URLPathWriter const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -103,7 +125,13 @@ public:
 
     MCNAPI bool $write(::std::string_view const value);
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool $write(::gsl::span<uchar const>);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $write(::gsl::span<uchar const>);
+#endif
 
     MCNAPI void $writeAdditionalData(bool);
 
@@ -120,14 +148,14 @@ public:
     MCNAPI ::cereal::SchemaRWType $openArray(bool, uint64);
 
     MCNAPI void $close();
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

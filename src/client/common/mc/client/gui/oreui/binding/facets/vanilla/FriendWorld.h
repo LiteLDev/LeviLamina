@@ -11,18 +11,34 @@ struct FriendWorld {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                  mJoinId;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mOwnerName;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mOwnerId;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mWorldName;
-    ::ll::TypedStorage<4, 4, ::GameType>                      mGameType;
-    ::ll::TypedStorage<1, 1, bool>                            mIsHardcore;
-    ::ll::TypedStorage<4, 4, int>                             mPlayerCount;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>            mCapacity;
-    ::ll::TypedStorage<1, 1, bool>                            mFriendOfFriendWorld;
-    ::ll::TypedStorage<1, 1, bool>                            mIsSupportedForPartyTravel;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mRealmId;
-    ::ll::TypedStorage<1, 1, bool>                            mIsEditorWorld;
+    ::std::string                  mJoinId;
+    ::std::string                  mOwnerName;
+    ::std::string                  mOwnerId;
+    ::std::string                  mWorldName;
+    ::GameType                     mGameType;
+    bool                           mIsHardcore;
+    int                            mPlayerCount;
+    ::std::optional<int>           mCapacity;
+    bool                           mFriendOfFriendWorld;
+    bool                           mIsSupportedForPartyTravel;
+    ::std::optional<::std::string> mRealmId;
+    bool                           mIsEditorWorld;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~FriendWorld();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

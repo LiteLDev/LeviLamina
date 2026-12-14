@@ -9,7 +9,15 @@ struct ItemUsedOnEventContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::NotifyItemUsedOnEvent> mNotify;
-    ::ll::TypedStorage<1, 1, bool>                    mIsFirstEvent;
+    ::NotifyItemUsedOnEvent mNotify;
+    bool                    mIsFirstEvent;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemUsedOnEventContext() = default;
+
+    ItemUsedOnEventContext(::NotifyItemUsedOnEvent, bool);
     // NOLINTEND
 };

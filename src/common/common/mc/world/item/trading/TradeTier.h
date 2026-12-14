@@ -14,8 +14,8 @@ struct TradeTier {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                         mExpToUnlock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::TradeGroup>> mGroups;
-    ::ll::TypedStorage<8, 24, ::SemVersion>                mJsonVersion;
+    uint                        mExpToUnlock;
+    ::std::vector<::TradeGroup> mGroups;
+    ::SemVersion                mJsonVersion;
     // NOLINTEND
 };

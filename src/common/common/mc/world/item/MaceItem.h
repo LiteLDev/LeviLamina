@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/item/Item.h"
 #include "mc/world/item/WeaponItem.h"
 
 // auto generated forward declare list
@@ -17,10 +18,6 @@ struct ItemTier;
 // clang-format on
 
 class MaceItem : public ::WeaponItem {
-public:
-    // prevent constructor by default
-    MaceItem();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -37,6 +34,8 @@ public:
     virtual float getDestroySpeed(::ItemStackBase const& item, ::Block const& block) const /*override*/;
 
     virtual bool canDestroySpecial(::Block const& block) const /*override*/;
+
+    virtual ~MaceItem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -46,9 +45,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MaceItem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, int id, ::ItemTier const& tier);
+    MCNAPI void* $constructor(::std::string const& name, int id, ::ItemTier const& tier);
     // NOLINTEND
 
 public:
@@ -56,8 +61,8 @@ public:
     // NOLINTBEGIN
     MCNAPI int $getEnchantSlot() const;
 
-    MCAPI bool
-    $isValidRepairItem(::ItemStackBase const&, ::ItemStackBase const& repairItem, ::BaseGameVersion const&) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isValidRepairItem(::ItemStackBase const&, ::ItemStackBase const& repairItem, ::BaseGameVersion const&) const;
 
     MCNAPI void $hurtActor(::ItemStack& item, ::Actor& actor, ::Mob& attacker) const;
 
@@ -66,8 +71,6 @@ public:
     MCNAPI float $getDestroySpeed(::ItemStackBase const& item, ::Block const& block) const;
 
     MCNAPI bool $canDestroySpecial(::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

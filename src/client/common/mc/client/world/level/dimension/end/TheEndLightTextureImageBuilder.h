@@ -15,14 +15,8 @@ class TheEndLightTextureImageBuilder : public ::BaseLightTextureImageBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 16> mUnk7c13b0;
+    ::ll::UntypedStorage<4, 16> mUnk215295;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TheEndLightTextureImageBuilder& operator=(TheEndLightTextureImageBuilder const&);
-    TheEndLightTextureImageBuilder(TheEndLightTextureImageBuilder const&);
-    TheEndLightTextureImageBuilder();
 
 public:
     // virtual functions
@@ -35,6 +29,16 @@ public:
         float                  ambientBoost,
         bool                   clampToMinimum
     ) /*override*/;
+
+    virtual ~TheEndLightTextureImageBuilder() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TheEndLightTextureImageBuilder& operator=(TheEndLightTextureImageBuilder const&);
+    TheEndLightTextureImageBuilder();
+    TheEndLightTextureImageBuilder(TheEndLightTextureImageBuilder const&);
     // NOLINTEND
 
 public:
@@ -48,5 +52,13 @@ public:
         float                  ambientBoost,
         bool                   clampToMinimum
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

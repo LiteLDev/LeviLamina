@@ -14,19 +14,13 @@ class IJsonDefinitionSerializer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkff0ac1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk4fe8f5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IJsonDefinitionSerializer& operator=(IJsonDefinitionSerializer const&);
-    IJsonDefinitionSerializer(IJsonDefinitionSerializer const&);
-    IJsonDefinitionSerializer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IJsonDefinitionSerializer() = default;
+    virtual ~IJsonDefinitionSerializer();
 
     virtual ::std::shared_ptr<::IDefinitionInstance>
     serializeDefinitionInstance(::Json::Value const&, ::MinEngineVersion const&) = 0;
@@ -36,6 +30,20 @@ public:
 
     virtual ::std::shared_ptr<::IDefinitionInstance>
     _serializeDefinitionInstance(::Json::Value const&, ::MinEngineVersion const&, bool, bool const) const = 0;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IJsonDefinitionSerializer& operator=(IJsonDefinitionSerializer const&);
+    IJsonDefinitionSerializer();
+    IJsonDefinitionSerializer(IJsonDefinitionSerializer const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

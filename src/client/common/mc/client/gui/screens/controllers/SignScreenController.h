@@ -19,22 +19,18 @@ class SignScreenController : public ::BlockScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>      mSignPosition;
-    ::ll::TypedStorage<8, 32, ::std::string>   mMessage;
-    ::ll::TypedStorage<1, 1, bool>             mKeyboardOpened;
-    ::ll::TypedStorage<1, 1, bool>             mMessageDirty;
-    ::ll::TypedStorage<1, 1, ::BlockActorType> mBlockActorType;
-    ::ll::TypedStorage<4, 4, ::SignTextSide>   mSignSide;
+    ::BlockPos       mSignPosition;
+    ::std::string    mMessage;
+    bool             mKeyboardOpened;
+    bool             mMessageDirty;
+    ::BlockActorType mBlockActorType;
+    ::SignTextSide   mSignSide;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SignScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SignScreenController() /*override*/ = default;
+    virtual ~SignScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -59,13 +55,23 @@ public:
         ::SignTextSide                                 signSide
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+#endif
+
     MCNAPI void _setMessageToSign(::std::string message);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SignScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::BlockPos                                     signPosition,
         ::BlockActorType                               blockActorType,
@@ -74,11 +80,17 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ui::DirtyFlag $tick();
 
-    MCAPI void $addStaticScreenVars(::Json::Value& globalVars);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI void $onOpen();
 
@@ -87,5 +99,15 @@ public:
     MCNAPI void $onTerminate();
 
     MCNAPI bool $_isStillValid() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

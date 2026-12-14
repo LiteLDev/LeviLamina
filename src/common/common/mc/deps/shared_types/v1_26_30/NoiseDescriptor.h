@@ -13,22 +13,31 @@ struct NoiseDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>        mName;
-    ::ll::TypedStorage<4, 4, int>                   mFirstOctave;
-    ::ll::TypedStorage<8, 24, ::std::vector<float>> mAmplitudes;
+    ::std::string        mName;
+    int                  mFirstOctave;
+    ::std::vector<float> mAmplitudes;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NoiseDescriptor& operator=(NoiseDescriptor const&);
-    NoiseDescriptor();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI NoiseDescriptor(::SharedTypes::v1_26_30::NoiseDescriptor const&);
 
     MCNAPI ::SharedTypes::v1_26_30::NoiseDescriptor& operator=(::SharedTypes::v1_26_30::NoiseDescriptor&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_26_30::NoiseDescriptor const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NoiseDescriptor& operator=(NoiseDescriptor const&);
+#endif
     // NOLINTEND
 
 public:
@@ -40,13 +49,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::NoiseDescriptor const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::NoiseDescriptor const&);
+#endif
     // NOLINTEND
 };
 

@@ -13,32 +13,103 @@ class ControlConfiguration {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                               mConfigId;
-    ::ll::TypedStorage<4, 4, uint>                                               mConfigCategory;
-    ::ll::TypedStorage<4, 4, uint>                                               mConfigGroup;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PointControlOption>>            mPosition;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::FloatControlOption>>            mScale;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ControlOption>>> mSubOptions;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                           mEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                               mOverlapping;
-    ::ll::TypedStorage<1, 1, bool>                                               mActive;
-    ::ll::TypedStorage<4, 4, float>                                              mBaseWidth;
-    ::ll::TypedStorage<4, 4, float>                                              mBaseHeight;
-    ::ll::TypedStorage<4, 4, float>                                              mAspectRatio;
-    ::ll::TypedStorage<1, 1, bool>                                               mKeepAspectRatio;
-    ::ll::TypedStorage<4, 4, float>                                              mInitialDx;
-    ::ll::TypedStorage<4, 4, float>                                              mInitialDy;
+    uint                                              mConfigId;
+    uint                                              mConfigCategory;
+    uint                                              mConfigGroup;
+    ::std::unique_ptr<::PointControlOption>           mPosition;
+    ::std::unique_ptr<::FloatControlOption>           mScale;
+    ::std::vector<::std::unique_ptr<::ControlOption>> mSubOptions;
+    ::std::function<bool()>                           mEnabled;
+    bool                                              mOverlapping;
+    bool                                              mActive;
+    float                                             mBaseWidth;
+    float                                             mBaseHeight;
+    float                                             mAspectRatio;
+    bool                                              mKeepAspectRatio;
+    float                                             mInitialDx;
+    float                                             mInitialDy;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ControlConfiguration(
+        uint                                    id,
+        uint                                    configCategory,
+        uint                                    configGroup,
+        ::std::function<bool()>                 enabled,
+        ::std::unique_ptr<::PointControlOption> position,
+        ::std::unique_ptr<::FloatControlOption> scale,
+        float                                   baseWidth,
+        float                                   baseHeight,
+        float                                   aspectRatio,
+        bool                                    keepAspectRatio
+    );
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ~ControlConfiguration();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addSubOption(::std::unique_ptr<::ControlOption> subOption);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ControlConfiguration(::ControlConfiguration const&) = default;
+
+#if defined(LL_PLAT_C)
+    ControlConfiguration(
+        uint                                    id,
+        uint                                    configCategory,
+        uint                                    configGroup,
+        ::std::function<bool()>                 enabled,
+        ::std::unique_ptr<::PointControlOption> position,
+        ::std::unique_ptr<::FloatControlOption> scale,
+        float                                   baseWidth,
+        float                                   baseHeight,
+        float                                   aspectRatio,
+        bool                                    keepAspectRatio
+    );
+#endif
+
+    ::ControlConfiguration& operator=(::ControlConfiguration const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ControlConfiguration();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        uint                                    id,
+        uint                                    configCategory,
+        uint                                    configGroup,
+        ::std::function<bool()>                 enabled,
+        ::std::unique_ptr<::PointControlOption> position,
+        ::std::unique_ptr<::FloatControlOption> scale,
+        float                                   baseWidth,
+        float                                   baseHeight,
+        float                                   aspectRatio,
+        bool                                    keepAspectRatio
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

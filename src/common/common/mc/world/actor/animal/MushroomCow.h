@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/animal/Animal.h"
 
 // auto generated forward declare list
@@ -15,15 +16,13 @@ struct ActorDefinitionIdentifier;
 
 class MushroomCow : public ::Animal {
 public:
-    // prevent constructor by default
-    MushroomCow();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool checkSpawnRules(bool fromSpawner) /*override*/;
 
     virtual float _getWalkTargetValue(::BlockPos const& pos) /*override*/;
+
+    virtual ~MushroomCow() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -37,9 +36,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MushroomCow();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -52,8 +57,6 @@ public:
     MCNAPI bool $checkSpawnRules(bool fromSpawner);
 
     MCNAPI float $_getWalkTargetValue(::BlockPos const& pos);
-
-
     // NOLINTEND
 
 public:

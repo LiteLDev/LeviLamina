@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace webrtc { class AudioFrame; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -16,17 +18,20 @@ class AudioMixer : public ::webrtc::RefCountInterface {
 public:
     // AudioMixer inner types declare
     // clang-format off
+#if !defined(LL_PLAT_A)
     class Source;
+#endif
     // clang-format on
 
     // AudioMixer inner types define
+#if !defined(LL_PLAT_A)
     class Source {
     public:
         // Source inner types define
         enum class AudioFrameInfo : int {
-            KNormal = 0,
-            KMuted  = 1,
-            KError  = 2,
+            kNormal = 0,
+            kMuted  = 1,
+            kError  = 2,
         };
 
     public:
@@ -41,10 +46,12 @@ public:
         virtual ~Source() = default;
         // NOLINTEND
     };
+#endif
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual bool AddSource(::webrtc::AudioMixer::Source*) = 0;
 
     virtual void RemoveSource(::webrtc::AudioMixer::Source*) = 0;
@@ -52,6 +59,7 @@ public:
     virtual void Mix(uint64, ::webrtc::AudioFrame*) = 0;
 
     virtual ~AudioMixer() /*override*/ = default;
+#endif
     // NOLINTEND
 };
 

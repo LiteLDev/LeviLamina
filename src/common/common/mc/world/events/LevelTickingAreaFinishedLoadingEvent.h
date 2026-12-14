@@ -9,6 +9,6 @@ struct LevelTickingAreaFinishedLoadingEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID> mId;
+    ::mce::UUID mId;
     // NOLINTEND
 };

@@ -15,8 +15,37 @@ struct CameraAimAssistPresetsPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition>>  mPresets;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition>> mCategories;
-    ::ll::TypedStorage<1, 1, ::CameraAimAssistPresetsPacketOperation>                                    mOperation;
+    ::std::vector<::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition>  mPresets;
+    ::std::vector<::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition> mCategories;
+    ::CameraAimAssistPresetsPacketOperation                                   mOperation;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::CameraAimAssistPresetsPacketPayload& operator=(::CameraAimAssistPresetsPacketPayload&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CameraAimAssistPresetsPacketPayload() = default;
+
+    CameraAimAssistPresetsPacketPayload(
+        ::CameraAimAssistPresetsPacketOperation,
+        ::std::vector<::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition>,
+        ::std::vector<::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    CameraAimAssistPresetsPacketPayload& operator=(CameraAimAssistPresetsPacketPayload const&);
+    CameraAimAssistPresetsPacketPayload(CameraAimAssistPresetsPacketPayload const&);
+#endif
     // NOLINTEND
 };

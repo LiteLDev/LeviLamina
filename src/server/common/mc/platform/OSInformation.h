@@ -6,14 +6,15 @@ struct OSInformation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk4530db;
-    ::ll::UntypedStorage<4, 4>  mUnkf2b206;
-    ::ll::UntypedStorage<8, 32> mUnk5e8eb9;
+    ::ll::UntypedStorage<4, 4>  mUnkf0207a;
+    ::ll::UntypedStorage<4, 4>  mUnk59d693;
+    ::ll::UntypedStorage<8, 32> mUnk69adda;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     OSInformation& operator=(OSInformation const&);
-    OSInformation(OSInformation const&);
     OSInformation();
+    // NOLINTEND
 };

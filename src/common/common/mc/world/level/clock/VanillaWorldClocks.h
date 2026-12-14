@@ -11,6 +11,7 @@ namespace Bedrock::PubSub { class Subscription; }
 // clang-format on
 
 namespace VanillaWorldClocks {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerWorldClockEvents(
@@ -20,6 +21,10 @@ MCNAPI void registerWorldClockEvents(
 );
 
 MCNAPI void registerWorldClocks(::WorldClockRegistry& registry);
+
+#if defined(LL_PLAT_A)
+MCNAPI bool isOverworldClock(uint64 id);
+#endif
 // NOLINTEND
 
 // static variables

@@ -6,21 +6,24 @@ struct FilterContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk990630;
-    ::ll::UntypedStorage<8, 8>  mUnk6781de;
-    ::ll::UntypedStorage<8, 8>  mUnkdf1412;
-    ::ll::UntypedStorage<8, 8>  mUnk78f21a;
-    ::ll::UntypedStorage<8, 8>  mUnkcdc418;
-    ::ll::UntypedStorage<8, 8>  mUnkc189d1;
-    ::ll::UntypedStorage<8, 8>  mUnka83bfd;
-    ::ll::UntypedStorage<4, 12> mUnk7d28f6;
-    ::ll::UntypedStorage<8, 8>  mUnka3d03c;
-    ::ll::UntypedStorage<8, 8>  mUnk8c8c41;
+    ::ll::UntypedStorage<8, 8>  mUnkcec982;
+    ::ll::UntypedStorage<8, 8>  mUnka70717;
+    ::ll::UntypedStorage<8, 8>  mUnkb5c6ac;
+    ::ll::UntypedStorage<8, 8>  mUnk15167f;
+    ::ll::UntypedStorage<8, 8>  mUnk80b70f;
+    ::ll::UntypedStorage<8, 8>  mUnk381005;
+    ::ll::UntypedStorage<8, 8>  mUnk938b56;
+    ::ll::UntypedStorage<4, 12> mUnk6648b6;
+    ::ll::UntypedStorage<8, 8>  mUnk194a5d;
+    ::ll::UntypedStorage<8, 8>  mUnkce47c1;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     FilterContext& operator=(FilterContext const&);
-    FilterContext(FilterContext const&);
     FilterContext();
+#endif
+    // NOLINTEND
 };

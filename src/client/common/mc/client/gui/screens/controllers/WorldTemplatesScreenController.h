@@ -6,7 +6,6 @@
 #include "mc/client/gui/DirtyFlag.h"
 #include "mc/client/gui/screens/controllers/CreateWorldOrRealm.h"
 #include "mc/client/gui/screens/controllers/MainMenuScreenController.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/resources/InvalidPacksFilterGroup.h"
 
 // auto generated forward declare list
@@ -15,43 +14,40 @@ class DlcUIWrapper;
 class PlatformMultiplayerRestrictions;
 class PlayScreenModel;
 class ResourceLocation;
+#if defined(LL_PLAT_C)
+namespace Core { template <typename T0> class PathBuffer; }
+#endif
+namespace Json { class Value; }
+namespace ui { class ScreenTechStackSelector; }
 struct InvalidPack;
 struct PackIdVersion;
 struct WorldTemplateInfo;
-namespace Json { class Value; }
-namespace ui { class ScreenTechStackSelector; }
 // clang-format on
 
 class WorldTemplatesScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayScreenModel>>                mPlayScreenModel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DlcUIWrapper>>                    mDlcUIWrapper;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mFilter;
-    ::ll::TypedStorage<8, 24, ::InvalidPacksFilterGroup>                           mInvalidPacksFilter;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InvalidPack>>                        mInvalidPacks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ResourceLocation>>                   mLoadingPacks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::WorldTemplateInfo>>                  mPremiumTemplates;
-    ::ll::TypedStorage<8, 24, ::std::vector<::WorldTemplateInfo>>                  mCustomTemplates;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>              mLocalTemplateUpdateTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>              mUpdateTime;
-    ::ll::TypedStorage<4, 4, ::CreateWorldOrRealm>                                 mType;
-    ::ll::TypedStorage<1, 1, bool>                                                 mHideTopBar;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlatformMultiplayerRestrictions>> mPlatformMultiplayerRestrictions;
-    ::ll::TypedStorage<8, 8, ::ui::ScreenTechStackSelector const&>                 mScreenTechStackSelector;
+    ::std::shared_ptr<::PlayScreenModel>                 mPlayScreenModel;
+    ::std::unique_ptr<::DlcUIWrapper>                    mDlcUIWrapper;
+    ::std::string                                        mFilter;
+    ::InvalidPacksFilterGroup                            mInvalidPacksFilter;
+    ::std::vector<::InvalidPack>                         mInvalidPacks;
+    ::std::vector<::ResourceLocation>                    mLoadingPacks;
+    ::std::vector<::WorldTemplateInfo>                   mPremiumTemplates;
+    ::std::vector<::WorldTemplateInfo>                   mCustomTemplates;
+    ::std::chrono::steady_clock::time_point              mLocalTemplateUpdateTime;
+    ::std::chrono::steady_clock::time_point              mUpdateTime;
+    ::CreateWorldOrRealm                                 mType;
+    bool                                                 mHideTopBar;
+    ::std::unique_ptr<::PlatformMultiplayerRestrictions> mPlatformMultiplayerRestrictions;
+    ::ui::ScreenTechStackSelector const&                 mScreenTechStackSelector;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldTemplatesScreenController& operator=(WorldTemplatesScreenController const&);
-    WorldTemplatesScreenController(WorldTemplatesScreenController const&);
-    WorldTemplatesScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldTemplatesScreenController() /*override*/ = default;
+    virtual ~WorldTemplatesScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -79,21 +75,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldTemplatesScreenController& operator=(WorldTemplatesScreenController const&);
+    WorldTemplatesScreenController();
+    WorldTemplatesScreenController(WorldTemplatesScreenController const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::Core::PathBuffer<::std::string> const& DEFAULT_WORLD_SCREENSHOT();
 
     MCNAPI static ::std::string const& INVALID_WORLD_SCREENSHOT();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::PlayScreenModel> model,
         ::ui::ScreenTechStackSelector const& screenTechStackSelector,
         bool                                 hideTopBar
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -106,5 +118,15 @@ public:
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI int $getScreenVersion() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

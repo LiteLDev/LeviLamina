@@ -18,8 +18,8 @@ struct VoxelShapeDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_110::Description> mDescription;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_21_110::Shape>       mShape;
+    ::SharedTypes::v1_21_110::Description mDescription;
+    ::SharedTypes::v1_21_110::Shape       mShape;
     // NOLINTEND
 
 public:
@@ -43,7 +43,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

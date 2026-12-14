@@ -17,17 +17,13 @@ class GroundedConstraint : public ::IStructureConstraint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>> mFoundationOffsets;
+    ::std::vector<::BlockPos> mFoundationOffsets;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GroundedConstraint();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GroundedConstraint() /*override*/ = default;
+    virtual ~GroundedConstraint() /*override*/;
 
     virtual bool isSatisfied(
         ::IBlockWorldGenAPI const& target,
@@ -40,25 +36,44 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI GroundedConstraint(::StructureTemplate& structure, int groundLevel);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) GroundedConstraint(::StructureTemplate& structure, int groundLevel);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GroundedConstraint();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::StructureTemplate& structure, int groundLevel);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::StructureTemplate& structure, int groundLevel);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $isSatisfied(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isSatisfied(
         ::IBlockWorldGenAPI const& target,
         ::BlockPos const&          structurePos,
         ::Rotation const&          structureRot,
         ::BlockPos const&          centeringOffset
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

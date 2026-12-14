@@ -16,17 +16,11 @@ class RenderStageWithFrameBufferObject : public ::mce::RenderStage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 96>  mUnkafeb0d;
-    ::ll::UntypedStorage<8, 104> mUnk50d734;
-    ::ll::UntypedStorage<8, 104> mUnk81383b;
-    ::ll::UntypedStorage<8, 8>   mUnkc3ec04;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 96)>  mUnke1d6b3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(128, 104)> mUnk6ddd8b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(128, 104)> mUnka770b5;
+    ::ll::UntypedStorage<8, 8>                       mUnk54474a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RenderStageWithFrameBufferObject& operator=(RenderStageWithFrameBufferObject const&);
-    RenderStageWithFrameBufferObject(RenderStageWithFrameBufferObject const&);
-    RenderStageWithFrameBufferObject();
 
 public:
     // virtual functions
@@ -37,13 +31,44 @@ public:
 
     virtual void setupStage(::ScreenContext& screenContext, bool const clearBuffer);
 
-    virtual ~RenderStageWithFrameBufferObject() /*override*/;
+    virtual ~RenderStageWithFrameBufferObject() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RenderStageWithFrameBufferObject();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RenderStageWithFrameBufferObject() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderStageWithFrameBufferObject& operator=(RenderStageWithFrameBufferObject const&);
+    RenderStageWithFrameBufferObject(RenderStageWithFrameBufferObject const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

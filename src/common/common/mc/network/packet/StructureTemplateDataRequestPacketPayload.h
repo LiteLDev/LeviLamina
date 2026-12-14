@@ -11,24 +11,36 @@ struct StructureTemplateDataRequestPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                      mStructureName;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                         mStructureBlockPos;
-    ::ll::TypedStorage<8, 104, ::StructureSettings>               mStructureSettings;
-    ::ll::TypedStorage<1, 1, ::StructureTemplateRequestOperation> mRequestOperation;
+    ::std::string                       mStructureName;
+    ::BlockPos                          mStructureBlockPos;
+    ::StructureSettings                 mStructureSettings;
+    ::StructureTemplateRequestOperation mRequestOperation;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    StructureTemplateDataRequestPacketPayload();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI StructureTemplateDataRequestPacketPayload(
+        ::std::string const&                structureName,
+        ::BlockPos const&                   blockPos,
+        ::StructureSettings const&          structureSettings,
+        ::StructureTemplateRequestOperation requestOperation
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~StructureTemplateDataRequestPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StructureTemplateDataRequestPacketPayload() = default;
+
+#if defined(LL_PLAT_S)
+    StructureTemplateDataRequestPacketPayload(
         ::std::string const&                structureName,
         ::BlockPos const&                   blockPos,
         ::StructureSettings const&          structureSettings,
@@ -40,13 +52,21 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::std::string const&                structureName,
         ::BlockPos const&                   blockPos,
         ::StructureSettings const&          structureSettings,
         ::StructureTemplateRequestOperation requestOperation
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

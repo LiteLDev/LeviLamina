@@ -5,33 +5,34 @@
 // auto generated inclusion list
 #include "mc/client/gui/ChildInsertPosition.h"
 #include "mc/client/gui/controls/UIComponent.h"
+#if defined(LL_PLAT_C)
+#include "mc/deps/json/Value.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class UIControl;
 class UIControlFactory;
 class UIPropertyBag;
+#if defined(LL_PLAT_A)
 namespace Json { class Value; }
+#endif
 // clang-format on
 
 class FactoryComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControlFactory>>                mControlFactory;
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mFactoryName;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::string>> mControlIdToTemplateLookup;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::std::string const, ::Json::Value const>>> mVariables;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::UIControl>>                                       mControlTemplate;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::weak_ptr<::UIControl>>>                          mProgeny;
-    ::ll::TypedStorage<1, 1, bool>                                                                  mFactoryIsChild;
-    ::ll::TypedStorage<4, 4, int>                                                                   mMaxSize;
-    ::ll::TypedStorage<4, 4, ::ui::ChildInsertPosition>                                             mInsertPosition;
+    ::std::weak_ptr<::UIControlFactory>                                  mControlFactory;
+    ::std::string                                                        mFactoryName;
+    ::std::unordered_map<::std::string, ::std::string>                   mControlIdToTemplateLookup;
+    ::std::vector<::std::pair<::std::string const, ::Json::Value const>> mVariables;
+    ::std::shared_ptr<::UIControl>                                       mControlTemplate;
+    ::std::vector<::std::weak_ptr<::UIControl>>                          mProgeny;
+    bool                                                                 mFactoryIsChild;
+    int                                                                  mMaxSize;
+    ::ui::ChildInsertPosition                                            mInsertPosition;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FactoryComponent();
 
 public:
     // virtual functions
@@ -39,6 +40,8 @@ public:
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
     virtual void reset() /*override*/;
+
+    virtual ~FactoryComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -47,6 +50,10 @@ public:
     MCNAPI FactoryComponent(::UIControl& owner, ::std::weak_ptr<::UIControlFactory> factoryPtr);
 
     MCNAPI void _prepareControlForDestruction(::std::shared_ptr<::UIControl> control);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addControlIdToTemplateName(::std::string const& controlId, ::std::string const& templateName);
+#endif
 
     MCNAPI void addVariable(::std::string const& varName, ::Json::Value const& var);
 
@@ -57,12 +64,42 @@ public:
     MCNAPI void destroyAll();
 
     MCNAPI void destroyAllStartingAtIndex(uint const index);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::UIControl> getControlTemplate() const;
+
+    MCNAPI ::std::string const& getFactoryName() const;
+
+    MCNAPI void setControlTemplate(::std::shared_ptr<::UIControl> const controlTemplate);
+
+    MCNAPI void setFactoryIsChild(bool isChild);
+
+    MCNAPI void setFactoryName(::std::string const& name);
+
+    MCNAPI void setInsertPosition(::ui::ChildInsertPosition insertPosition);
+
+    MCNAPI void setMaxSize(int maxSize);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FactoryComponent();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIControl& owner, ::std::weak_ptr<::UIControlFactory> factoryPtr);
+    MCNAPI void* $constructor(::UIControl& owner, ::std::weak_ptr<::UIControlFactory> factoryPtr);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

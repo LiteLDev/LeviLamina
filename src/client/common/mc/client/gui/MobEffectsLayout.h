@@ -16,27 +16,21 @@ class MobEffectsLayout {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>                  mClient;
-    ::ll::TypedStorage<4, 16, ::RectangleArea>                    mTouchArea;
-    ::ll::TypedStorage<8, 24, ::std::vector<::EffectDisplayInfo>> mEffectDisplays;
-    ::ll::TypedStorage<4, 4, int>                                 mLastEffectCount;
-    ::ll::TypedStorage<4, 4, int>                                 mIconStartY;
-    ::ll::TypedStorage<4, 4, int>                                 mIconStartX;
-    ::ll::TypedStorage<4, 4, int>                                 mIconSize;
-    ::ll::TypedStorage<4, 4, int>                                 mOffsetToStartingPositionY;
-    ::ll::TypedStorage<4, 4, int>                                 mOffsetToStartingPositionX;
-    ::ll::TypedStorage<4, 4, int>                                 mWidth;
-    ::ll::TypedStorage<4, 4, int>                                 mHeight;
-    ::ll::TypedStorage<4, 4, float>                               mSafeZoneStartY;
-    ::ll::TypedStorage<4, 4, float>                               mSafeZoneStartX;
-    ::ll::TypedStorage<4, 4, float>                               mScreenHeight;
+    ::IClientInstance&                 mClient;
+    ::RectangleArea                    mTouchArea;
+    ::std::vector<::EffectDisplayInfo> mEffectDisplays;
+    int                                mLastEffectCount;
+    int                                mIconStartY;
+    int                                mIconStartX;
+    int                                mIconSize;
+    int                                mOffsetToStartingPositionY;
+    int                                mOffsetToStartingPositionX;
+    int                                mWidth;
+    int                                mHeight;
+    float                              mSafeZoneStartY;
+    float                              mSafeZoneStartX;
+    float                              mScreenHeight;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MobEffectsLayout& operator=(MobEffectsLayout const&);
-    MobEffectsLayout(MobEffectsLayout const&);
-    MobEffectsLayout();
 
 public:
     // member functions
@@ -47,16 +41,39 @@ public:
 
     MCNAPI void _updatePositions();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::EffectDisplayInfo>& getEffectsDisplayInfo();
+
+    MCNAPI ::RectangleArea const& getTouchArea() const;
+#endif
+
     MCNAPI void onConfigChanged(::Config const& c);
 
     MCNAPI void setHeight(int val);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setOffsetToStartingPositionX(int val);
+
+    MCNAPI void setOffsetToStartingPositionY(int val);
+#endif
+
     MCNAPI void setWidth(int val);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tick();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MobEffectsLayout& operator=(MobEffectsLayout const&);
+    MobEffectsLayout();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IClientInstance& client);
+    MCNAPI void* $constructor(::IClientInstance& client);
     // NOLINTEND
 };

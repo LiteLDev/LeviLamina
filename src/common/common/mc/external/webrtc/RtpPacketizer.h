@@ -26,17 +26,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkfd4fba;
-        ::ll::UntypedStorage<4, 4> mUnkee9980;
-        ::ll::UntypedStorage<4, 4> mUnk632476;
-        ::ll::UntypedStorage<4, 4> mUnk97dacf;
+        ::ll::UntypedStorage<4, 4> mUnk2fe3e4;
+        ::ll::UntypedStorage<4, 4> mUnk50bf40;
+        ::ll::UntypedStorage<4, 4> mUnk1e6e1c;
+        ::ll::UntypedStorage<4, 4> mUnkf47389;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         PayloadSizeLimits& operator=(PayloadSizeLimits const&);
-        PayloadSizeLimits(PayloadSizeLimits const&);
         PayloadSizeLimits();
+#endif
+        // NOLINTEND
     };
 
 public:

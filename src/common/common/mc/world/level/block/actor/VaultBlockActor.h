@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/WeakEntityRef.h"
+#if !defined(LL_PLAT_A)
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
+#endif
 #include "mc/world/item/HandSlot.h"
 #include "mc/world/item/ItemStack.h"
 #include "mc/world/level/Tick.h"
@@ -13,8 +15,13 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class Actor;
+#endif
 class ActorRuntimeID;
+#if defined(LL_PLAT_A)
+class Block;
+#endif
 class BlockActorDataPacket;
 class BlockPos;
 class BlockSource;
@@ -30,67 +37,20 @@ class VaultBlockActor : public ::VanillaBlockActor {
 public:
     // VaultBlockActor inner types declare
     // clang-format off
+    class Client;
+    class Server;
     struct VaultClientData;
     struct VaultConfig;
     struct VaultServerData;
     struct VaultSharedData;
-    class Client;
-    class Server;
     // clang-format on
 
     // VaultBlockActor inner types define
-    struct VaultClientData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float>            currentSpin;
-        ::ll::TypedStorage<4, 4, float>            previousSpin;
-        ::ll::TypedStorage<8, 24, ::WeakEntityRef> displayEntity;
-        // NOLINTEND
-    };
-
-    struct VaultConfig {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> lootTable;
-        ::ll::TypedStorage<4, 4, float>          activationRange;
-        ::ll::TypedStorage<4, 4, float>          deactivationRange;
-        ::ll::TypedStorage<8, 152, ::ItemStack>  keyItem;
-        ::ll::TypedStorage<8, 32, ::std::string> overrideLootTableToDisplay;
-        // NOLINTEND
-    };
-
-    struct VaultServerData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Tick>                          stateUpdateResumesAt;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>>     itemsToEject;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ActorUniqueID>> rewardedPlayers;
-        ::ll::TypedStorage<1, 1, bool>                            doesBlockNeedToBeSaved;
-        ::ll::TypedStorage<8, 8, ::Tick>                          serverTick;
-        ::ll::TypedStorage<8, 8, ::Tick>                          lastInsertFailTimestamp;
-        ::ll::TypedStorage<4, 4, int>                             totalEjectionsNeeded;
-        // NOLINTEND
-    };
-
-    struct VaultSharedData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 152, ::ItemStack>                    displayItem;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ActorRuntimeID>> connectedPlayers;
-        ::ll::TypedStorage<4, 4, float>                            connectedParticlesRange;
-        ::ll::TypedStorage<1, 1, bool>                             isSharedDataDirty;
-        // NOLINTEND
-    };
-
     class Client {
     public:
         // static functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
         MCNAPI static void emitActivationParticles(::BlockSource& region, ::BlockPos pos);
 
         MCNAPI static void emitConnectedParticles(
@@ -110,6 +70,7 @@ public:
     public:
         // static functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI static void cycleDisplayItemFromLootTable(
             ::BlockSource&                        region,
             ::VaultBlockActor::VaultConfig const& config,
@@ -131,6 +92,19 @@ public:
             ::VaultBlockActor::VaultServerData&    serverData,
             ::SharedTypes::Legacy::LevelSoundEvent sound
         );
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI static void setVaultState(
+            ::BlockSource&                        region,
+            ::BlockPos                            pos,
+            ::Block const&                        oldBlock,
+            ::VaultBlockState                     newState,
+            ::VaultBlockState                     currentState,
+            ::VaultBlockActor::VaultConfig const& config,
+            ::VaultBlockActor::VaultSharedData&   sharedData
+        );
+#endif
 
         MCNAPI static void tryInsertKey(
             ::BlockSource&                        region,
@@ -149,21 +123,121 @@ public:
             ::VaultBlockActor::VaultSharedData&       sharedData,
             float                                     range
         );
+
+#if defined(LL_PLAT_A)
+        MCNAPI static void cycleDisplayItemFromLootTable(
+            ::BlockSource&                        region,
+            ::VaultBlockState                     blockState,
+            ::VaultBlockActor::VaultConfig const& config,
+            ::VaultBlockActor::VaultSharedData&   sharedData
+        );
+#endif
+        // NOLINTEND
+    };
+
+    struct VaultClientData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        float           currentSpin;
+        float           previousSpin;
+        ::WeakEntityRef displayEntity;
+        // NOLINTEND
+    };
+
+    struct VaultConfig {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string lootTable;
+        float         activationRange;
+        float         deactivationRange;
+        ::ItemStack   keyItem;
+        ::std::string overrideLootTableToDisplay;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~VaultConfig();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct VaultServerData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::Tick                         stateUpdateResumesAt;
+        ::std::vector<::ItemStack>     itemsToEject;
+        ::std::vector<::ActorUniqueID> rewardedPlayers;
+        bool                           doesBlockNeedToBeSaved;
+        ::Tick                         serverTick;
+        ::Tick                         lastInsertFailTimestamp;
+        int                            totalEjectionsNeeded;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~VaultServerData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct VaultSharedData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ItemStack                     displayItem;
+        ::std::vector<::ActorRuntimeID> connectedPlayers;
+        float                           connectedParticlesRange;
+        bool                            isSharedDataDirty;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~VaultSharedData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 224, ::VaultBlockActor::VaultConfig>     mConfig;
-    ::ll::TypedStorage<8, 32, ::VaultBlockActor::VaultClientData>  mClientData;
-    ::ll::TypedStorage<8, 184, ::VaultBlockActor::VaultSharedData> mSharedData;
-    ::ll::TypedStorage<8, 88, ::VaultBlockActor::VaultServerData>  mServerData;
+    ::VaultBlockActor::VaultConfig     mConfig;
+    ::VaultBlockActor::VaultClientData mClientData;
+    ::VaultBlockActor::VaultSharedData mSharedData;
+    ::VaultBlockActor::VaultServerData mServerData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VaultBlockActor();
 
 public:
     // virtual functions
@@ -186,21 +260,55 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit VaultBlockActor(::BlockPos const& pos);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void clientEmitActivationParticles(::BlockSource& region) const;
+
+    MCNAPI void clientEmitConnectedParticles(::BlockSource& region) const;
+
+    MCNAPI void clientEmitDeactivationParticles(::BlockSource& region) const;
+
+    MCNAPI ::VaultBlockActor::VaultClientData const& getClientData() const;
+
+    MCNAPI ::ItemStack const& getDisplayedItem() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::Actor* tryGetOrCreateDisplayEntity(::BlockSource& region);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tryInsertKey(::BlockSource& region, ::Player& player, ::HandSlot handSlot);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VaultBlockActor(::VaultBlockActor const&) = default;
+
+    VaultBlockActor(::VaultBlockActor&&) = default;
+
+    ::VaultBlockActor& operator=(::VaultBlockActor const&) = default;
+
+    ::VaultBlockActor& operator=(::VaultBlockActor&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VaultBlockActor();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos);
+    MCNAPI void* $constructor(::BlockPos const& pos);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -215,7 +323,19 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& tag, ::BlockSource& region);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+#endif
     // NOLINTEND
 };

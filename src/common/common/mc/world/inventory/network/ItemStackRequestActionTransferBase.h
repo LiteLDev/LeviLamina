@@ -3,25 +3,26 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/Result.h"
 #include "mc/world/inventory/network/ItemStackRequestAction.h"
+#include "mc/world/inventory/network/ItemStackRequestActionType.h"
 #include "mc/world/inventory/network/ItemStackRequestSlotInfo.h"
 
 // auto generated forward declare list
 // clang-format off
 class BinaryStream;
 class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 // clang-format on
 
 class ItemStackRequestActionTransferBase : public ::ItemStackRequestAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                        mIsDstSerialized;
-    ::ll::TypedStorage<1, 1, bool>                        mIsAmountSerialized;
-    ::ll::TypedStorage<1, 1, uchar>                       mAmount;
-    ::ll::TypedStorage<8, 40, ::ItemStackRequestSlotInfo> mSrc;
-    ::ll::TypedStorage<8, 40, ::ItemStackRequestSlotInfo> mDst;
+    bool                       mIsDstSerialized;
+    bool                       mIsAmountSerialized;
+    uchar                      mAmount;
+    ::ItemStackRequestSlotInfo mSrc;
+    ::ItemStackRequestSlotInfo mDst;
     // NOLINTEND
 
 public:
@@ -30,6 +31,49 @@ public:
     virtual void _write(::BinaryStream& stream) const /*override*/;
 
     virtual ::Bedrock::Result<void> _read(::ReadOnlyBinaryStream& stream) /*override*/;
+
+    virtual ~ItemStackRequestActionTransferBase() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI uchar getAmount() const;
+
+    MCNAPI ::ItemStackRequestSlotInfo const& getDst() const;
+
+    MCNAPI ::ItemStackRequestSlotInfo const& getSrc() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemStackRequestActionTransferBase(::ItemStackRequestActionType const, bool const, bool const);
+
+    ItemStackRequestActionTransferBase(
+        ::ItemStackRequestActionType const,
+        uchar,
+        ::ItemStackRequestSlotInfo const&,
+        ::ItemStackRequestSlotInfo const&,
+        bool const,
+        bool const
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemStackRequestActionTransferBase();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -38,8 +82,6 @@ public:
     MCNAPI void $_write(::BinaryStream& stream) const;
 
     MCNAPI ::Bedrock::Result<void> $_read(::ReadOnlyBinaryStream& stream);
-
-
     // NOLINTEND
 
 public:

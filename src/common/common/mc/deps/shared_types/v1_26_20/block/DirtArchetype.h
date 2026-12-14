@@ -11,7 +11,23 @@ struct DirtArchetype {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::SharedTypes::Legacy::BlockDescriptor> mBlockToTillInto;
+    ::SharedTypes::Legacy::BlockDescriptor mBlockToTillInto;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~DirtArchetype();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

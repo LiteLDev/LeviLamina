@@ -5,20 +5,21 @@
 // auto generated inclusion list
 #include "mc/deps/audio/SoundPauseSource.h"
 #include "mc/deps/audio/SoundPlayerInterface.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
 class ServerSoundHandle;
+class SoundItem;
 class Vec3;
+namespace Core { class Path; }
+namespace Core { class PathView; }
 struct LoopingSoundAttributes;
 struct LoopingSoundState;
 struct PlayMusicOptions;
 struct PlaySoundOptions;
 struct PlayingSoundAttributes;
 struct SoundInstanceProperties;
-namespace Core { class Path; }
-namespace Core { class PathView; }
-class SoundItem;
 // clang-format on
 
 class NullSoundPlayer : public ::SoundPlayerInterface {
@@ -103,6 +104,8 @@ public:
         /*override*/;
 
     virtual ::std::optional<::LoopingSoundAttributes> tryGetLoopingSoundAttributes(uint64) const /*override*/;
+
+    virtual ~NullSoundPlayer() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -183,7 +186,13 @@ public:
     MCNAPI ::std::optional<::PlayingSoundAttributes> $tryGetPlayingSoundAttributes(::ServerSoundHandle) const;
 
     MCNAPI ::std::optional<::LoopingSoundAttributes> $tryGetLoopingSoundAttributes(uint64) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

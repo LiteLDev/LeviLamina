@@ -13,20 +13,13 @@ class InputModeFloatOption : public ::Option {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float const>                               VALUE_MIN;
-    ::ll::TypedStorage<4, 4, float const>                               VALUE_MAX;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::InputMode, float>> mValues;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::InputMode, float>> mDefaultValues;
-    ::ll::TypedStorage<4, 4, float const>                               DELTA;
+    float const                              VALUE_MIN;
+    float const                              VALUE_MAX;
+    ::std::unordered_map<::InputMode, float> mValues;
+    ::std::unordered_map<::InputMode, float> mDefaultValues;
+    float const                              DELTA;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    InputModeFloatOption();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -35,12 +28,16 @@ public:
     virtual void load(::std::string const& valueString) /*override*/;
 
     virtual void load(::std::map<::std::string, ::std::string>& propertyMap) /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~InputModeFloatOption() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI InputModeFloatOption(
         ::OptionID           id,
         ::OptionOwnerType    ownerType,
@@ -60,10 +57,10 @@ public:
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    InputModeFloatOption(
         ::OptionID           id,
         ::OptionOwnerType    ownerType,
         ::OptionResetFlags   resetFlags,
@@ -77,16 +74,53 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InputModeFloatOption();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::OptionID           id,
+        ::OptionOwnerType    ownerType,
+        ::OptionResetFlags   resetFlags,
+        ::std::string const& captionId,
+        ::std::string const& saveTag,
+        float                value,
+        float                valueMin,
+        float                rangeMax
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $save(::std::vector<::std::pair<::std::string, ::std::string>>& propertyVector);
 
     MCNAPI void $load(::std::string const& valueString);
 
     MCNAPI void $load(::std::map<::std::string, ::std::string>& propertyMap);
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

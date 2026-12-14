@@ -19,27 +19,21 @@ class MinecartCommandBlockManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player&>                            mPlayer;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                          mBlockPos;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                      mActorUniqueId;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mCommand;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mLastOutput;
-    ::ll::TypedStorage<8, 72, ::Bedrock::Safety::RedactableString> mHoverName;
-    ::ll::TypedStorage<4, 4, uint>                                 mTickDelay;
-    ::ll::TypedStorage<1, 1, bool>                                 mExecuteOnFirstTick;
-    ::ll::TypedStorage<1, 1, bool>                                 mTrackOutput;
+    ::Player&                           mPlayer;
+    ::BlockPos                          mBlockPos;
+    ::ActorUniqueID                     mActorUniqueId;
+    ::std::string                       mCommand;
+    ::std::string                       mLastOutput;
+    ::Bedrock::Safety::RedactableString mHoverName;
+    uint                                mTickDelay;
+    bool                                mExecuteOnFirstTick;
+    bool                                mTrackOutput;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecartCommandBlockManager& operator=(MinecartCommandBlockManager const&);
-    MinecartCommandBlockManager(MinecartCommandBlockManager const&);
-    MinecartCommandBlockManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecartCommandBlockManager() = default;
+    virtual ~MinecartCommandBlockManager();
 
     virtual void init();
 
@@ -100,6 +94,36 @@ public:
     MCNAPI void _loadFromBaseCommandBlock();
 
     MCNAPI void _saveToBaseCommandBlock(::BaseCommandBlock& baseCommandBlock);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string getLastPerformedCommandBlockConditionalModeString();
+
+    MCNAPI ::std::string getLastPerformedCommandBlockRedstoneModeString();
+
+    MCNAPI ::std::string getLastPerformedCommandBlockTypeModeString();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MinecartCommandBlockManager(::Player& player, ::BlockPos pos, ::ActorUniqueID entityUniqueID);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecartCommandBlockManager& operator=(MinecartCommandBlockManager const&);
+    MinecartCommandBlockManager();
+    MinecartCommandBlockManager(MinecartCommandBlockManager const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

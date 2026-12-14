@@ -3,17 +3,24 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 #include "mc/scripting/modules/minecraft/block/components/BaseScriptBlockComponent.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace ScriptModuleMinecraft { class ScriptDimension; }
+class BlockPos;
+class BlockSource;
 namespace ScriptModuleMinecraft { struct ScriptLocationInUnloadedChunkError; }
 namespace ScriptModuleMinecraft { struct ScriptLocationOutOfWorldBoundsError; }
+namespace Scripting { class WeakLifetimeScope; }
+#if defined(LL_PLAT_A)
+namespace Scripting { struct ClassBinding; }
+#endif
 namespace Scripting { struct InvalidArgumentError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+#if defined(LL_PLAT_A)
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -22,15 +29,22 @@ class ScriptBlockInstrumentComponent : public ::ScriptModuleMinecraft::BaseScrip
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>>
-        mDimension;
+    ::ll::UntypedStorage<8, 32> mDimension;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScriptBlockInstrumentComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<::Scripting::InvalidArgumentError>
     _validateFaceOrError(::ScriptModuleMinecraft::ScriptFacing face) const;
+#endif
 
     MCNAPI ::Scripting::Result<
         ::std::string,
@@ -38,6 +52,59 @@ public:
         ::ScriptModuleMinecraft::ScriptLocationInUnloadedChunkError,
         ::ScriptModuleMinecraft::ScriptLocationOutOfWorldBoundsError>
     getInstrumentName(::ScriptModuleMinecraft::ScriptFacing face) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBlockInstrumentComponent(
+        ::BlockSource&,
+        ::BlockPos,
+        ::Scripting::WeakLifetimeScope const&,
+        ::std::string const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockInstrumentComponent();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::ClassBinding bind();
+
+    MCNAPI static ::std::optional<
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockInstrumentComponent>>
+    tryCreate(::BlockSource& region, ::BlockPos position, ::Scripting::WeakLifetimeScope const& scope);
+#endif
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static char const*& ComponentId();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

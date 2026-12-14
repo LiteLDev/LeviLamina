@@ -9,6 +9,7 @@
 // auto generated forward declare list
 // clang-format off
 class BoneOrientation;
+class ExpressionNode;
 class KeyFrameTransformData;
 class RenderParams;
 // clang-format on
@@ -17,9 +18,9 @@ class KeyFrameTransform {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::KeyFrameTransformData>> mPrePost;
-    ::ll::TypedStorage<8, 16, ::KeyFrameLerpMode>                     mLerpMode;
-    ::ll::TypedStorage<4, 4, float>                                   mKeyFrameTimeStamp;
+    ::std::vector<::KeyFrameTransformData> mPrePost;
+    ::KeyFrameLerpMode                     mLerpMode;
+    float                                  mKeyFrameTimeStamp;
     // NOLINTEND
 
 public:
@@ -31,6 +32,26 @@ public:
         float               scale,
         ::BoneTransformType boneTransformType
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~KeyFrameTransform();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    KeyFrameTransform(::ExpressionNode const&, float);
+
+    explicit KeyFrameTransform(float);
+
+    KeyFrameTransform(float, ::ExpressionNode const&, ::ExpressionNode const&, ::ExpressionNode const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    KeyFrameTransform();
     // NOLINTEND
 
 public:
@@ -42,5 +63,13 @@ public:
         ::KeyFrameTransform& p2,
         ::KeyFrameTransform* p3
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

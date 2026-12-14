@@ -22,49 +22,52 @@ public:
 
     // BitrateProber inner types define
     enum class ProbingState : int {
-        KDisabled = 0,
-        KInactive = 1,
-        KActive   = 2,
+        kDisabled = 0,
+        kInactive = 1,
+        kActive   = 2,
     };
 
     struct ProbeCluster {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24> mUnk3b2d0c;
-        ::ll::UntypedStorage<4, 4>  mUnk56aafd;
-        ::ll::UntypedStorage<4, 4>  mUnk401b67;
-        ::ll::UntypedStorage<8, 8>  mUnkf0bd02;
-        ::ll::UntypedStorage<8, 8>  mUnk910fab;
-        ::ll::UntypedStorage<8, 8>  mUnkae7620;
+        ::ll::UntypedStorage<8, 24> mUnkd2229b;
+        ::ll::UntypedStorage<4, 4>  mUnk8f8c35;
+        ::ll::UntypedStorage<4, 4>  mUnk80747d;
+        ::ll::UntypedStorage<8, 8>  mUnkcbb969;
+        ::ll::UntypedStorage<8, 8>  mUnk89e210;
+        ::ll::UntypedStorage<8, 8>  mUnkb32cad;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         ProbeCluster& operator=(ProbeCluster const&);
-        ProbeCluster(ProbeCluster const&);
         ProbeCluster();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>   mUnk7c484e;
-    ::ll::UntypedStorage<8, 40>  mUnk42a314;
-    ::ll::UntypedStorage<8, 8>   mUnk85d646;
-    ::ll::UntypedStorage<8, 168> mUnkfed707;
+    ::ll::UntypedStorage<4, 4>                       mUnk8bc150;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 48)>   mUnkbff350;
+    ::ll::UntypedStorage<8, 8>                       mUnkd1c8b5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(168, 152)> mUnka24b5c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BitrateProber& operator=(BitrateProber const&);
-    BitrateProber(BitrateProber const&);
-    BitrateProber();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit BitrateProber(::webrtc::FieldTrialsView const& field_trials);
+
+    MCNAPI ~BitrateProber();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::Timestamp CalculateNextProbeTime(::webrtc::BitrateProber::ProbeCluster const& cluster) const;
+#endif
 
     MCNAPI void CreateProbeCluster(::webrtc::ProbeClusterConfig const& cluster_config);
 
@@ -78,23 +81,37 @@ public:
 
     MCNAPI void ProbeSent(::webrtc::Timestamp now, ::webrtc::DataSize size);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool ReadyToSetActiveState(::webrtc::DataSize packet_size) const;
+#endif
+
     MCNAPI ::webrtc::DataSize RecommendedMinProbeSize() const;
 
     MCNAPI void SetAllowProbeWithoutMediaPacket(bool allow);
 
-    MCNAPI ~BitrateProber();
+#if defined(LL_PLAT_A)
+    MCNAPI void SetEnabled(bool enable);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BitrateProber& operator=(BitrateProber const&);
+    BitrateProber();
+    BitrateProber(BitrateProber const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::FieldTrialsView const& field_trials);
+    MCNAPI void* $constructor(::webrtc::FieldTrialsView const& field_trials);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

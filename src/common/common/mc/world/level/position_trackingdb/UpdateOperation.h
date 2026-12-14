@@ -19,8 +19,8 @@ class UpdateOperation : public ::PositionTrackingDB::OperationBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>     mUpdatedPosition;
-    ::ll::TypedStorage<4, 4, ::DimensionType> mDimensionType;
+    ::BlockPos      mUpdatedPosition;
+    ::DimensionType mDimensionType;
     // NOLINTEND
 
 public:
@@ -34,6 +34,18 @@ public:
     ) /*override*/;
 
     virtual char const* getDescription() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UpdateOperation(::BlockPos const&, ::DimensionType const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UpdateOperation();
     // NOLINTEND
 };
 

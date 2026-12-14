@@ -2,19 +2,20 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/platform/Result.h"
-
 // auto generated forward declare list
 // clang-format off
 class IJsonRpcComponent;
 class Scheduler;
 class WorkerPool;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Json { class Value; }
 namespace JsonRpc { class IObserver; }
 namespace JsonRpc { class IResultHandler; }
 namespace JsonRpc { class ITransport; }
 namespace JsonRpc { class JsonRpcError; }
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace JsonRpc {
@@ -31,15 +32,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnka3b5b8;
-        ::ll::UntypedStorage<8, 16> mUnk16e763;
+        ::ll::UntypedStorage<8, 8>  mUnk4d6058;
+        ::ll::UntypedStorage<8, 16> mUnk50e489;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        JsonRpcPendingResult& operator=(JsonRpcPendingResult const&);
-        JsonRpcPendingResult(JsonRpcPendingResult const&);
-        JsonRpcPendingResult();
 
     public:
         // member functions
@@ -48,33 +43,35 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        JsonRpcPendingResult& operator=(JsonRpcPendingResult const&);
+        JsonRpcPendingResult();
+        JsonRpcPendingResult(JsonRpcPendingResult const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnk5861b3;
-    ::ll::UntypedStorage<8, 64>  mUnk19d3ca;
-    ::ll::UntypedStorage<8, 64>  mUnkc85114;
-    ::ll::UntypedStorage<8, 80>  mUnk882165;
-    ::ll::UntypedStorage<8, 64>  mUnk29ed83;
-    ::ll::UntypedStorage<8, 128> mUnk4502ec;
-    ::ll::UntypedStorage<8, 8>   mUnkcb9720;
-    ::ll::UntypedStorage<8, 24>  mUnkecd6dc;
-    ::ll::UntypedStorage<8, 8>   mUnkaeebe0;
-    ::ll::UntypedStorage<8, 16>  mUnk60480d;
-    ::ll::UntypedStorage<8, 16>  mUnk6f4f7b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(8, 144)>                   LL_PLATVAL_CA(mUnk590c3d, mUnkb1b6d9);
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                   mUnk6e6645;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                   mUnkcd6f7e;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnkcfdc98;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                   mUnk4d6eda;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 112)>                 mUnk5cef34;
+    ::ll::UntypedStorage<8, 8>                                       mUnk90f837;
+    ::ll::UntypedStorage<8, 24>                                      mUnk74acc5;
+    ::ll::UntypedStorage<8, 8>                                       mUnk31e9d2;
+    ::ll::UntypedStorage<8, 16>                                      mUnkc68294;
+    ::ll::UntypedStorage<8, 16>                                      mUnk579e44;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JsonRpcProvider& operator=(JsonRpcProvider const&);
-    JsonRpcProvider(JsonRpcProvider const&);
-    JsonRpcProvider();
 
 public:
     // member functions
@@ -93,29 +90,45 @@ public:
         ::Scheduler&                                          scheduler
     );
 
+    MCNAPI ~JsonRpcProvider();
+
     MCNAPI void _expirePendingResult(::std::string const& id);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::cereal::ReflectionCtx& getReflectionContext();
+#endif
 
     MCNAPI void
     handleJsonRpcResult(::std::string const& id, ::Bedrock::Result<::Json::Value, ::JsonRpc::JsonRpcError>&& result);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void initialize();
+#endif
 
     MCNAPI void onMessage(::std::string_view incomingMessage);
 
     MCNAPI ::std::unique_ptr<::std::string, ::std::function<void(::std::string*)>>
     registerJsonRpcMethod(::std::string method, ::std::unique_ptr<::JsonRpc::IResultHandler> handler);
+    // NOLINTEND
 
-    MCNAPI ~JsonRpcProvider();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JsonRpcProvider& operator=(JsonRpcProvider const&);
+    JsonRpcProvider();
+    JsonRpcProvider(JsonRpcProvider const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::JsonRpc::ITransport>              transport,
         ::std::shared_ptr<::JsonRpc::IObserver>               observer,
         ::std::vector<::std::shared_ptr<::IJsonRpcComponent>> components
     );
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::JsonRpc::ITransport>              transport,
         ::std::shared_ptr<::JsonRpc::IObserver>               observer,
         ::std::vector<::std::shared_ptr<::IJsonRpcComponent>> components,
@@ -127,7 +140,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

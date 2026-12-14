@@ -13,15 +13,9 @@ struct ErrorMessage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk83c360;
-    ::ll::UntypedStorage<8, 16> mUnk5ccd40;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk853364;
+    ::ll::UntypedStorage<8, 16>                    mUnk26e593;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ErrorMessage& operator=(ErrorMessage const&);
-    ErrorMessage(ErrorMessage const&);
-    ErrorMessage();
 
 public:
     // member functions
@@ -34,17 +28,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ErrorMessage& operator=(ErrorMessage const&);
+    ErrorMessage();
+    ErrorMessage(ErrorMessage const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& requestId, ::MCRESULT result);
+    MCNAPI void* $constructor(::std::string const& requestId, ::MCRESULT result);
 
-    MCNAPI void* $ctor(::std::string const& requestId, ::MCRESULT result, ::std::string const& message);
+    MCNAPI void* $constructor(::std::string const& requestId, ::MCRESULT result, ::std::string const& message);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

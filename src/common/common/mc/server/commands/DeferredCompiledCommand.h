@@ -16,24 +16,40 @@ class DeferredCompiledCommand : public ::DeferredCommandBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Command*>>        mCompiledCommand;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandOrigin>> mOrigin;
+    ::gsl::not_null<::Command*>        mCompiledCommand;
+    ::std::unique_ptr<::CommandOrigin> mOrigin;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DeferredCompiledCommand() /*override*/ = default;
+    virtual ~DeferredCompiledCommand() /*override*/;
 
     virtual void execute(::MinecraftCommands&) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DeferredCompiledCommand(::gsl::not_null<::Command*>, ::std::unique_ptr<::CommandOrigin>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeferredCompiledCommand();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::MinecraftCommands&);
-
-
     // NOLINTEND
 
 public:

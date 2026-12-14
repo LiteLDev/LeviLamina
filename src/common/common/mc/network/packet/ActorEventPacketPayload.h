@@ -11,9 +11,17 @@ struct ActorEventPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>         mRuntimeId;
-    ::ll::TypedStorage<1, 1, ::ActorEvent>             mEventId;
-    ::ll::TypedStorage<4, 4, int>                      mData;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mFireAtPosition;
+    ::ActorRuntimeID        mRuntimeId;
+    ::ActorEvent            mEventId;
+    int                     mData;
+    ::std::optional<::Vec3> mFireAtPosition;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorEventPacketPayload() = default;
+
+    ActorEventPacketPayload(::ActorRuntimeID, ::ActorEvent, int, ::std::optional<::Vec3> const&);
     // NOLINTEND
 };

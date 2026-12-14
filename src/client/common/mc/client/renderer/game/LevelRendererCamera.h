@@ -6,8 +6,6 @@
 #include "mc/client/model/models/SortedMeshDrawList.h"
 #include "mc/client/particlesystem/particle/ParticleRenderData.h"
 #include "mc/client/renderer/HistoricalFrameTimes.h"
-#include "mc/client/renderer/culling/FrustumCuller.h"
-#include "mc/client/renderer/game/ActorRenderCandidates.h"
 #include "mc/client/renderer/game/LevelRendererCameraType.h"
 #include "mc/client/renderer/game/LevelRendererLockbox.h"
 #include "mc/client/renderer/game/TerrainMaterialVariationManager.h"
@@ -15,11 +13,8 @@
 #include "mc/client/world/level/fog/ResolvedFogVolumetricCoefficientSetting.h"
 #include "mc/client/world/level/fog/ResolvedFogVolumetricDensitySetting.h"
 #include "mc/client/world/level/fog/ResolvedFogVolumetricHenyeyGreensteinGSetting.h"
-#include "mc/deps/core/math/FrustumEdges.h"
 #include "mc/deps/core/math/Vec3.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/SharedLockbox.h"
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/deps/core_graphics/ImageBuffer.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/deps/minecraft_renderer/game/FrustumCullerType.h"
@@ -43,11 +38,16 @@ class AABB;
 class Actor;
 class BaseActorRenderContext;
 class BiomeBlendingMapRenderer;
+#if defined(LL_PLAT_C)
 class BlockActor;
+#endif
 class BlockSource;
 class CameraAimAssistRenderer;
 class ClientFrameUpdateContext;
 class Dimension;
+#if defined(LL_PLAT_A)
+class DimensionHeightRange;
+#endif
 class Font;
 class IClientInstance;
 class IConstBlockSource;
@@ -64,120 +64,42 @@ class RenderChunkShared;
 class ResourcePackManager;
 class ScreenContext;
 class WeatherRenderer;
+#if defined(LL_PLAT_A)
+namespace mce { class Color; }
+#endif
+namespace mce { class TextureGroup; }
+namespace mce { class TexturePtr; }
 struct BaseSceneDirectionalLightRenderData;
+struct Bounds;
 struct ChunkRenderObjectCollection;
 struct CrackRenderObjectCollection;
+#if defined(LL_PLAT_A)
+struct DimensionType;
+#endif
+struct FrustumEdges;
 struct LevelRenderPreRenderUpdateParameters;
 struct NameTagRenderObjectCollection;
 struct OccluderFace;
 struct TerrainLayer;
 struct ViewRenderObject;
-namespace mce { class TextureGroup; }
-namespace mce { class TexturePtr; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class LevelRendererCamera {
 public:
     // LevelRendererCamera inner types declare
     // clang-format off
-    struct LevelRendererDebugInformation;
-    struct RainState;
     struct FogBrightnessPair;
     struct FogBrightnessParams;
-    struct PlayerStateParams;
+    struct LevelRendererDebugInformation;
     struct LimitedActorRenderParams;
+    struct PlayerStateParams;
+    struct RainState;
     struct RenderChunkPosBounds;
     // clang-format on
 
     // LevelRendererCamera inner types define
-    struct LevelRendererDebugInformation {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::FrustumEdges>> lastFrusumEdges;
-        ::ll::TypedStorage<8, 24, ::std::vector<::mce::Camera>>  lastCascadeCameras;
-        ::ll::TypedStorage<8, 512, ::mce::Camera>                lastDebugCamera;
-        ::ll::TypedStorage<4, 12, ::glm::vec3>                   mReferenceForwardVector;
-        ::ll::TypedStorage<8, 24, ::std::vector<::FrustumEdges>> frusumEdges;
-        ::ll::TypedStorage<8, 24, ::std::vector<::mce::Camera>>  cascadeCameras;
-        ::ll::TypedStorage<4, 4, int>                            renderDebugCamera;
-        // NOLINTEND
-    };
-
-    struct RainState {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float>                  mRainPosX;
-        ::ll::TypedStorage<4, 4, float>                  mRainPosY;
-        ::ll::TypedStorage<4, 4, float>                  mRainPosZ;
-        ::ll::TypedStorage<4, 4, int>                    mRainPosSamples;
-        ::ll::TypedStorage<4, 4, int>                    mRainCount;
-        ::ll::TypedStorage<8, 24, ::std::vector<::Vec3>> mSmokeParticles;
-        ::ll::TypedStorage<8, 24, ::std::vector<::Vec3>> mRainSplashParticles;
-        // NOLINTEND
-    };
-
-    struct FogBrightnessPair {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mCurrentValue;
-        ::ll::TypedStorage<4, 4, float> mOriginalValue;
-        // NOLINTEND
-    };
-
-    struct FogBrightnessParams {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                                     mIsInEnd;
-        ::ll::TypedStorage<1, 1, bool>                                     mCameraUnderLiquid;
-        ::ll::TypedStorage<4, 8, ::LevelRendererCamera::FogBrightnessPair> mFogBrightnessPair;
-        ::ll::TypedStorage<4, 12, ::BlockPos>                              mCameraPos;
-        ::ll::TypedStorage<8, 8, ::IConstBlockSource*>                     mBlockSource;
-        // NOLINTEND
-    };
-
-    struct PlayerStateParams {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::LocalPlayer*> mLocalPlayer;
-        ::ll::TypedStorage<8, 8, ::Actor const*> mLocalPlayerVehicle;
-        ::ll::TypedStorage<1, 1, bool>           mPlayerHasPassengers;
-        ::ll::TypedStorage<1, 1, bool>           mShouldRenderPlayerModel;
-        ::ll::TypedStorage<1, 1, bool>           mIsSpectator;
-        // NOLINTEND
-    };
-
-    struct LimitedActorRenderParams {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::ActorType const> mActorType;
-        ::ll::TypedStorage<4, 4, int const>         mMaxCount;
-        ::ll::TypedStorage<4, 4, int>               mCurrentCount;
-        // NOLINTEND
-    };
-
-    struct RenderChunkPosBounds {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::SubChunkPos> min;
-        ::ll::TypedStorage<4, 12, ::SubChunkPos> max;
-        // NOLINTEND
-    };
-
-    using BlockActorList = ::std::vector<::gsl::not_null<::BlockActor*>>;
-
     using ActorList = ::std::vector<::Actor*>;
-
-    using LevelRendererArea = ::GridArea<::std::shared_ptr<::RenderChunkInstanced>, ::LevelRendererLockbox>;
-
-    using ThreadSafeLevelRendererArea =
-        ::GridArea<::std::shared_ptr<::RenderChunkInstanced>, ::Bedrock::Threading::SharedLockbox>;
 
     using ActorRenderQueue = ::brstd::flat_map<
         ::gsl::not_null<::Actor*>,
@@ -186,144 +108,243 @@ public:
         ::std::vector<::gsl::not_null<::Actor*>>,
         ::std::vector<::ShadowContext>>;
 
+#if defined(LL_PLAT_C)
+    using BlockActorList = ::std::vector<::gsl::not_null<::BlockActor*>>;
+#endif
+
+    using LevelRendererArea = ::GridArea<::std::shared_ptr<::RenderChunkInstanced>, ::LevelRendererLockbox>;
+
+    using ThreadSafeLevelRendererArea =
+        ::GridArea<::std::shared_ptr<::RenderChunkInstanced>, ::Bedrock::Threading::SharedLockbox>;
+
+    struct FogBrightnessPair {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        float mCurrentValue;
+        float mOriginalValue;
+        // NOLINTEND
+    };
+
+    struct FogBrightnessParams {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        bool                                     mIsInEnd;
+        bool                                     mCameraUnderLiquid;
+        ::LevelRendererCamera::FogBrightnessPair mFogBrightnessPair;
+        ::BlockPos                               mCameraPos;
+        ::IConstBlockSource*                     mBlockSource;
+        // NOLINTEND
+    };
+
+    struct LevelRendererDebugInformation {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::vector<::FrustumEdges> lastFrusumEdges;
+        ::std::vector<::mce::Camera>  lastCascadeCameras;
+        ::mce::Camera                 lastDebugCamera;
+        ::glm::vec3                   mReferenceForwardVector;
+        ::std::vector<::FrustumEdges> frusumEdges;
+        ::std::vector<::mce::Camera>  cascadeCameras;
+        int                           renderDebugCamera;
+        // NOLINTEND
+    };
+
+    struct LimitedActorRenderParams {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ActorType const mActorType;
+        int const         mMaxCount;
+        int               mCurrentCount;
+        // NOLINTEND
+    };
+
+    struct PlayerStateParams {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::LocalPlayer* mLocalPlayer;
+        ::Actor const* mLocalPlayerVehicle;
+        bool           mPlayerHasPassengers;
+        bool           mShouldRenderPlayerModel;
+        bool           mIsSpectator;
+        // NOLINTEND
+    };
+
+    struct RainState {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        float                 mRainPosX;
+        float                 mRainPosY;
+        float                 mRainPosZ;
+        int                   mRainPosSamples;
+        int                   mRainCount;
+        ::std::vector<::Vec3> mSmokeParticles;
+        ::std::vector<::Vec3> mRainSplashParticles;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~RainState();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct RenderChunkPosBounds {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::SubChunkPos min;
+        ::SubChunkPos max;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        RenderChunkPosBounds() = default;
+
+        RenderChunkPosBounds(::SubChunkPos const&, ::SubChunkPos const&);
+
+        explicit RenderChunkPosBounds(::Bounds const&);
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                         mChunkQueueSize;
-    ::ll::TypedStorage<8, 408, uint64[3][17]>                mTerrainChunkQueueSize;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OccluderFace>> mChunkOccluders;
-    ::ll::TypedStorage<8, 24, ::ActorRenderCandidates>       mActorRenderCandidates;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::gsl::not_null<::Actor*>,
-            ::ShadowContext,
-            ::std::less<::gsl::not_null<::Actor*>>,
-            ::std::vector<::gsl::not_null<::Actor*>>,
-            ::std::vector<::ShadowContext>>>
-                                                    mActorRenderQueue;
-    ::ll::TypedStorage<8, 24, ::SortedMeshDrawList> mSortedMeshDrawList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::IVanillaRenderBlockActorComponent*>>>
-        mRenderComponentRenderQueue;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::IVanillaRenderBlockActorComponent*>>>
-        mRenderComponentRenderAlphaQueue;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::IVanillaRenderBlockActorComponent*>>>
-                                                                              mRenderComponentShadowQueue;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                             shadowVolumeBack;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                             shadowVolumeFront;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                             shadowOverlayMat;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                             starsMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                             skyPlaneMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                             sunMoonMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                             endSkyMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                             cloudMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                             wireframeMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                             mCubemapMaterial;
-    ::ll::TypedStorage<8, 24, ::std::vector<::mce::TexturePtr>>               mCubemapTextures;
-    ::ll::TypedStorage<8, 16, ::mce::ClientTexture>                           mCubemapTexture;
-    ::ll::TypedStorage<8, 8, uint64 const>                                    mAmbientSamplesDefaultSize;
-    ::ll::TypedStorage<8, 56, ::std::optional<::cg::ImageBuffer>>             mSkyAmbientSamplesBuffer;
-    ::ll::TypedStorage<8, 136, ::TerrainMaterialVariationManager>             mTerrainMaterialVariationManager;
-    ::ll::TypedStorage<4, 4, float>                                           mDeltaTime;
-    ::ll::TypedStorage<4, 4, float>                                           mLastTime;
-    ::ll::TypedStorage<4, 4, float>                                           mWaterLevel;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                     mFogControl;
-    ::ll::TypedStorage<4, 4, float>                                           mBaseFogEnd;
-    ::ll::TypedStorage<4, 4, float>                                           mBaseFogStart;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                                     mCameraLightIntensity;
-    ::ll::TypedStorage<4, 8, ::LevelRendererCamera::FogBrightnessPair>        mFogBrightnessPair;
-    ::ll::TypedStorage<4, 28, ::FogDistanceSetting>                           mCurrentDistanceFog;
-    ::ll::TypedStorage<4, 28, ::FogDistanceSetting>                           mLastTargetDistanceFog;
-    ::ll::TypedStorage<4, 12, ::ResolvedFogVolumetricDensitySetting>          mCurrentFogDensity;
-    ::ll::TypedStorage<4, 32, ::ResolvedFogVolumetricCoefficientSetting>      mAirFogCoefficient;
-    ::ll::TypedStorage<4, 32, ::ResolvedFogVolumetricCoefficientSetting>      mWaterFogCoefficient;
-    ::ll::TypedStorage<4, 32, ::ResolvedFogVolumetricCoefficientSetting>      mCloudFogCoefficient;
-    ::ll::TypedStorage<4, 4, ::ResolvedFogVolumetricHenyeyGreensteinGSetting> mAirHenyeyGreensteinG;
-    ::ll::TypedStorage<4, 4, ::ResolvedFogVolumetricHenyeyGreensteinGSetting> mWaterHenyeyGreensteinG;
-    ::ll::TypedStorage<1, 1, bool>                                            mFogWasUnderwaterLastCheck;
-    ::ll::TypedStorage<1, 1, bool>                                            mFogWasUnderLavaLastCheck;
-    ::ll::TypedStorage<1, 1, bool>                                            mFogWasUnderPowderSnowLastCheck;
-    ::ll::TypedStorage<1, 1, bool>                                            mBlendFogThisFrame;
-    ::ll::TypedStorage<4, 4, float>                                           mMobEffectFogLevel;
-    ::ll::TypedStorage<8, 224, ::ParticleRenderData>                          mParticleRenderData;
-    ::ll::TypedStorage<4, 4, float>                                           mTransitionFogTime;
-    ::ll::TypedStorage<1, 1, bool>                                            mInTransitionFog;
-    ::ll::TypedStorage<4, 4, float const>                                     mRenderDistanceCloudFadeOutMultiplier;
-    ::ll::TypedStorage<4, 4, float>                                           mFakeHDR;
-    ::ll::TypedStorage<4, 4, float>                                           mAverageBrightness;
-    ::ll::TypedStorage<4, 4, uint>                                            mFrameID;
-    ::ll::TypedStorage<4, 4, int>                                             mViewAreaDistance;
-    ::ll::TypedStorage<4, 4, float>                                           mFarChunksDistance;
-    ::ll::TypedStorage<4, 4, float>                                           mRenderDistance;
-    ::ll::TypedStorage<4, 4, float>                                           mCullEndDistance;
-    ::ll::TypedStorage<4, 4, int const>                                       mMaxInflightChunks;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::shared_ptr<::GridArea<::std::shared_ptr<::RenderChunkInstanced>, ::LevelRendererLockbox>>>
-                                                                               mViewArea;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                      mLastFaceSortPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                          mLastFaceSortDir;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                          mLastDirtySortPos;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                      mLastNearbyFaceSortPos;
-    ::ll::TypedStorage<4, 24, ::LevelRendererCamera::RenderChunkPosBounds>     mLastFaceSortBounds;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                          mLastChunkResortPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                          mCameraPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                          mCameraTargetPos;
-    ::ll::TypedStorage<4, 204, ::FrustumCuller>                                mFrustumCuller;
-    ::ll::TypedStorage<1, 1, ::FrustumCullerType>                              mFrustumCullerType;
-    ::ll::TypedStorage<8, 512, ::mce::Camera>                                  mWorldSpaceCamera;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Actor*>>                         mWaterHoleActorQueue;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::WeatherRenderer>>             mWeatherRenderer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BiomeBlendingMapRenderer>>    mBiomeBlendingMapRenderer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ChunkRenderObjectCollection>> mChunkRenderObjects;
-    ::ll::TypedStorage<1, 1, bool>                                             mCameraUnderWater;
-    ::ll::TypedStorage<1, 1, bool>                                             mCameraUnderLiquid;
-    ::ll::TypedStorage<1, 1, bool>                                             mCameraUnderPowderSnow;
-    ::ll::TypedStorage<1, 1, bool>                                             mCameraUnderLava;
-    ::ll::TypedStorage<1, 1, bool>                                             mCameraInRain;
-    ::ll::TypedStorage<1, 1, bool>                                             mShowSky;
-    ::ll::TypedStorage<1, 1, bool>                                             mIsCameraInCaptureMode;
-    ::ll::TypedStorage<8, 8, ::Level&>                                         mLevel;
-    ::ll::TypedStorage<8, 16, ::OwnerPtr<::BlockSource>>                       mViewRegion;
-    ::ll::TypedStorage<8, 8, ::Dimension*>                                     mDimension;
-    ::ll::TypedStorage<2, 2, short>                                            mCloudHeight;
-    ::ll::TypedStorage<8, 8, ::LevelRenderer&>                                 mLevelRenderer;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LevelCullerBase>>            mLevelCuller;
-    ::ll::TypedStorage<1, 1, ::LevelCullerType>                                mLastCullerType;
-    ::ll::TypedStorage<1, 1, bool>                                             mForceCulling;
-    ::ll::TypedStorage<1, 1, bool>                                             mRecullWhenNotBusy;
-    ::ll::TypedStorage<4, 4, int>                                              mViewAreaSide;
-    ::ll::TypedStorage<2, 2, short>                                            mViewAreaHeight;
-    ::ll::TypedStorage<1, 1, bool>                                             mViewAreaChanged;
-    ::ll::TypedStorage<4, 4, float>                                            mLastFogEnd;
-    ::ll::TypedStorage<4, 4, float>                                            mLastSunAngle;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                          mLastCameraPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                          mLastCameraDir;
-    ::ll::TypedStorage<4, 16, ::std::optional<::glm::vec3>>                    mPrevCloudCenterPos;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&>                           mResourcePackManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::TextureGroup>>          mTextureGroup;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::IVanillaRenderBlockActorComponent*>>> mTempBlockActorList;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ChunkPos>> mPendingPermanentlyRenderedBlockActorRequests;
-    ::ll::TypedStorage<8, 16, ::std::map<::ChunkPos, ::std::unordered_set<::BlockPos>>> mPermanentlyRenderedBlockActors;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LevelRendererCameraProxy>>             mProxy;
-    ::ll::TypedStorage<8, 8, double>                                                    mLastFrameTimeStart;
-    ::ll::TypedStorage<8, 488, ::HistoricalFrameTimes>                                  mHistoricalFrameTimes;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<void>>                        mChunkFaceSortTaskHandle;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CameraAimAssistRenderer>>              mCameraAimAssistRenderer;
+    uint64                        mChunkQueueSize;
+    uint64                        mTerrainChunkQueueSize[3][17];
+    ::std::vector<::OccluderFace> mChunkOccluders;
+    ::ll::UntypedStorage<8, 24>   mActorRenderCandidates;
+    ::brstd::flat_map<
+        ::gsl::not_null<::Actor*>,
+        ::ShadowContext,
+        ::std::less<::gsl::not_null<::Actor*>>,
+        ::std::vector<::gsl::not_null<::Actor*>>,
+        ::std::vector<::ShadowContext>>
+                                                                         mActorRenderQueue;
+    ::SortedMeshDrawList                                                 mSortedMeshDrawList;
+    ::std::vector<::gsl::not_null<::IVanillaRenderBlockActorComponent*>> mRenderComponentRenderQueue;
+    ::std::vector<::gsl::not_null<::IVanillaRenderBlockActorComponent*>> mRenderComponentRenderAlphaQueue;
+    ::std::vector<::gsl::not_null<::IVanillaRenderBlockActorComponent*>> mRenderComponentShadowQueue;
+    ::mce::MaterialPtr                                                   shadowVolumeBack;
+    ::mce::MaterialPtr                                                   shadowVolumeFront;
+    ::mce::MaterialPtr                                                   shadowOverlayMat;
+    ::mce::MaterialPtr                                                   starsMaterial;
+    ::mce::MaterialPtr                                                   skyPlaneMaterial;
+    ::mce::MaterialPtr                                                   sunMoonMaterial;
+    ::mce::MaterialPtr                                                   endSkyMaterial;
+    ::mce::MaterialPtr                                                   cloudMaterial;
+    ::mce::MaterialPtr                                                   wireframeMaterial;
+    ::mce::MaterialPtr                                                   mCubemapMaterial;
+    ::std::vector<::mce::TexturePtr>                                     mCubemapTextures;
+    ::mce::ClientTexture                                                 mCubemapTexture;
+    uint64 const                                                         mAmbientSamplesDefaultSize;
+    ::std::optional<::cg::ImageBuffer>                                   mSkyAmbientSamplesBuffer;
+    ::TerrainMaterialVariationManager                                    mTerrainMaterialVariationManager;
+    float                                                                mDeltaTime;
+    float                                                                mLastTime;
+    float                                                                mWaterLevel;
+    ::glm::vec2                                                          mFogControl;
+    float                                                                mBaseFogEnd;
+    float                                                                mBaseFogStart;
+    ::glm::vec2                                                          mCameraLightIntensity;
+    ::LevelRendererCamera::FogBrightnessPair                             mFogBrightnessPair;
+    ::FogDistanceSetting                                                 mCurrentDistanceFog;
+    ::FogDistanceSetting                                                 mLastTargetDistanceFog;
+    ::ResolvedFogVolumetricDensitySetting                                mCurrentFogDensity;
+    ::ResolvedFogVolumetricCoefficientSetting                            mAirFogCoefficient;
+    ::ResolvedFogVolumetricCoefficientSetting                            mWaterFogCoefficient;
+    ::ResolvedFogVolumetricCoefficientSetting                            mCloudFogCoefficient;
+    ::ResolvedFogVolumetricHenyeyGreensteinGSetting                      mAirHenyeyGreensteinG;
+    ::ResolvedFogVolumetricHenyeyGreensteinGSetting                      mWaterHenyeyGreensteinG;
+    bool                                                                 mFogWasUnderwaterLastCheck;
+    bool                                                                 mFogWasUnderLavaLastCheck;
+    bool                                                                 mFogWasUnderPowderSnowLastCheck;
+    bool                                                                 mBlendFogThisFrame;
+    float                                                                mMobEffectFogLevel;
+    ::ParticleRenderData                                                 mParticleRenderData;
+    float                                                                mTransitionFogTime;
+    bool                                                                 mInTransitionFog;
+    float const                                                          mRenderDistanceCloudFadeOutMultiplier;
+    float                                                                mFakeHDR;
+    float                                                                mAverageBrightness;
+    uint                                                                 mFrameID;
+    int                                                                  mViewAreaDistance;
+    float                                                                mFarChunksDistance;
+    float                                                                mRenderDistance;
+    float                                                                mCullEndDistance;
+    int const                                                            mMaxInflightChunks;
+    ::std::shared_ptr<::GridArea<::std::shared_ptr<::RenderChunkInstanced>, ::LevelRendererLockbox>> mViewArea;
+    ::BlockPos                                                                                       mLastFaceSortPos;
+    ::Vec3                                                                                           mLastFaceSortDir;
+    ::Vec3                                                                                           mLastDirtySortPos;
+    ::BlockPos                                                           mLastNearbyFaceSortPos;
+    ::LevelRendererCamera::RenderChunkPosBounds                          mLastFaceSortBounds;
+    ::Vec3                                                               mLastChunkResortPos;
+    ::Vec3                                                               mCameraPos;
+    ::Vec3                                                               mCameraTargetPos;
+    ::ll::UntypedStorage<4, 204>                                         mFrustumCuller;
+    ::FrustumCullerType                                                  mFrustumCullerType;
+    ::mce::Camera                                                        mWorldSpaceCamera;
+    ::std::vector<::Actor*>                                              mWaterHoleActorQueue;
+    ::std::unique_ptr<::WeatherRenderer>                                 mWeatherRenderer;
+    ::std::unique_ptr<::BiomeBlendingMapRenderer>                        mBiomeBlendingMapRenderer;
+    ::std::unique_ptr<::ChunkRenderObjectCollection>                     mChunkRenderObjects;
+    bool                                                                 mCameraUnderWater;
+    bool                                                                 mCameraUnderLiquid;
+    bool                                                                 mCameraUnderPowderSnow;
+    bool                                                                 mCameraUnderLava;
+    bool                                                                 mCameraInRain;
+    bool                                                                 mShowSky;
+    bool                                                                 mIsCameraInCaptureMode;
+    ::Level&                                                             mLevel;
+    ::OwnerPtr<::BlockSource>                                            mViewRegion;
+    ::Dimension*                                                         mDimension;
+    short                                                                mCloudHeight;
+    ::LevelRenderer&                                                     mLevelRenderer;
+    ::std::shared_ptr<::LevelCullerBase>                                 mLevelCuller;
+    ::LevelCullerType                                                    mLastCullerType;
+    bool                                                                 mForceCulling;
+    bool                                                                 mRecullWhenNotBusy;
+    int                                                                  mViewAreaSide;
+    short                                                                mViewAreaHeight;
+    bool                                                                 mViewAreaChanged;
+    float                                                                mLastFogEnd;
+    float                                                                mLastSunAngle;
+    ::Vec3                                                               mLastCameraPos;
+    ::Vec3                                                               mLastCameraDir;
+    ::std::optional<::glm::vec3>                                         mPrevCloudCenterPos;
+    ::ResourcePackManager&                                               mResourcePackManager;
+    ::std::shared_ptr<::mce::TextureGroup>                               mTextureGroup;
+    ::std::vector<::gsl::not_null<::IVanillaRenderBlockActorComponent*>> mTempBlockActorList;
+    ::std::unordered_set<::ChunkPos>                                     mPendingPermanentlyRenderedBlockActorRequests;
+    ::std::map<::ChunkPos, ::std::unordered_set<::BlockPos>>             mPermanentlyRenderedBlockActors;
+    ::std::unique_ptr<::LevelRendererCameraProxy>                        mProxy;
+    double                                                               mLastFrameTimeStart;
+    ::HistoricalFrameTimes                                               mHistoricalFrameTimes;
+    ::ll::UntypedStorage<8, 16>                                          mChunkFaceSortTaskHandle;
+    ::std::unique_ptr<::CameraAimAssistRenderer>                         mCameraAimAssistRenderer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelRendererCamera& operator=(LevelRendererCamera const&);
-    LevelRendererCamera(LevelRendererCamera const&);
-    LevelRendererCamera();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LevelRendererCamera() = default;
+    virtual ~LevelRendererCamera();
 
     virtual ::LevelRendererCameraType getCameraType() const;
 
@@ -422,6 +443,13 @@ public:
 
     MCNAPI void _initCubemapTextures(::Dimension const& dimension);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _insertBlockEntityIntoRenderQueue(
+        ::IVanillaRenderBlockActorComponent& renderComponent,
+        bool const                           renderAlphaLayer
+    );
+#endif
+
     MCNAPI void _resortNearbyChunks(
         ::Vec3 const&                                                                        viewPos,
         ::GridArea<::std::shared_ptr<::RenderChunkInstanced>, ::LevelRendererLockbox> const& viewArea
@@ -436,23 +464,95 @@ public:
 
     MCNAPI ::GridArea<::std::shared_ptr<::RenderChunkInstanced>, ::LevelRendererLockbox>& _viewAreaMutable();
 
-    MCAPI bool cullerIsVisible(::Vec3 const& point, float radius) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void addAverageBrightnessSample(float newAverageBrightness);
 
-    MCAPI ::LevelRendererCamera::RainState doRainUpdate();
+    MCNAPI void clearChunkOccluders();
+
+    MCNAPI bool cullerIsVisible(::AABB const& aabb) const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool cullerIsVisible(::Vec3 const& point, float radius) const;
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::LevelRendererCamera::RainState doRainUpdate();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void doneQueuingChunks();
+
+    MCNAPI ::BiomeBlendingMapRenderer& getBiomeBlendingMapRenderer() const;
+
+    MCNAPI ::Vec3 const& getCameraPos() const;
+
+    MCNAPI ::Vec3 const& getCameraTargetPos() const;
+
+    MCNAPI ::optional_ref<::TerrainMaterialVariationManager const> getCurrentVariationManager() const;
+
+    MCNAPI ::std::optional<::DimensionHeightRange> getDimensionHeightRange() const;
+
+    MCNAPI ::DimensionType getDimensionID() const;
+
+    MCNAPI ::mce::Color getFogClearColor();
+
+    MCNAPI ::mce::Color const& getFogColor() const;
+
+    MCNAPI float getFogEndDistanceForRendering() const;
+
+    MCNAPI ::Vec3 const& getLastCameraPos() const;
+
+    MCNAPI ::std::shared_ptr<::LevelCullerBase> getLevelCuller();
+
+    MCNAPI ::LevelRenderer const& getLevelRenderer() const;
+#endif
 
     MCNAPI ::RenderChunkInstanced* getOrCreateRenderChunkInstancedAt(::SubChunkPos const& rcp);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::LevelRendererCameraProxy* getProxy();
+
+    MCNAPI ::RenderChunkInstanced* getRenderChunkInstancedAt(::SubChunkPos const& rcp) const;
+#endif
+
     MCNAPI ::std::shared_ptr<::RenderChunkInstanced> getRenderChunkInstancedAtShared(::SubChunkPos const& rcp) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 getRenderChunkInstancedBaseMemoryUsed();
+
+    MCNAPI uint64 getRenderChunkInstancedCount();
+#endif
 
     MCNAPI uint64 getRenderChunkInstancedDifferentGeoCount();
 
     MCNAPI uint64 getRenderChunkInstancedEstimatedIndexMemoryUsed();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::GridArea<::std::shared_ptr<::RenderChunkInstanced>, ::LevelRendererLockbox> const& getViewArea() const;
+
+    MCNAPI ::BlockSource* getViewRegion() const;
+
+    MCNAPI ::mce::Camera const& getWorldSpaceCamera() const;
+#endif
+
     MCNAPI bool isAABBVisible(::AABB const& bb, bool useFastCulling) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isUnderLava() const;
+
+    MCNAPI bool isUnderWater() const;
+#endif
 
     MCNAPI void onViewRadiusChanged(bool resetAll);
 
     MCNAPI void preDimensionChanged(::Player& player);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void queueChunk(
+        ::RenderChunkInstanced const&                           renderChunkInstanced,
+        float                                                   farDistance2,
+        float                                                   currentTime,
+        ::TerrainMaterialVariationManager const&                terrainVariationMgr,
+        ::optional_ref<::TerrainMaterialVariationManager const> fadeVariationMgr
+    );
+#endif
 
     MCNAPI void queueChunk(
         ::ChunkRenderObjectCollection&                          collection,
@@ -465,9 +565,14 @@ public:
 
     MCNAPI void recaptureViewAreaDimensions();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void renderChunkImmediateChanged(::SubChunkPos const& rcp);
+#endif
+
     MCNAPI void renderChunkVisibilityChanged(::RenderChunkShared& renderChunkShared, bool visibilityMatrixChanged);
 
-    MCAPI void renderSky(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void renderSky(
         ::ScreenContext&                             screenContext,
         ::ViewRenderObject const&                    renderObj,
         ::BaseSceneDirectionalLightRenderData const& sceneDirectionalLightRenderData
@@ -475,9 +580,49 @@ public:
 
     MCNAPI void resetChunkCullingData(::ChunkPos const& cp);
 
-    MCAPI void updateFarChunksDistance();
+#if defined(LL_PLAT_A)
+    MCNAPI void resetTriggerRecullDueToViewAreaChange();
+
+    MCNAPI void setDirLightShadowRenderChunksPerfCounter(int const chunkCount);
+
+    MCNAPI bool shouldCullThisFrame(uint64 const lastNumRenderChunksVisibleFromCullingPoint);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void updateFarChunksDistance();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updateFrustumCullerType(::FrustumCullerType const newFrustumCullerType);
+#endif
 
     MCNAPI void updatePerChunkFaceSortState(::Vec3 const& viewPos, ::Vec3 const& viewDir, bool isOrthoCamera);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updatePermanentBlockActorsAt(::ChunkPos const& pos);
+
+    MCNAPI void addChunkOccluders(::gsl::span<::OccluderFace const> occluderFaces);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LevelRendererCamera(::IClientInstance& clientInstance, ::Level& level, ::LevelRenderer& levelRenderer);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelRendererCamera& operator=(LevelRendererCamera const&);
+    LevelRendererCamera();
+    LevelRendererCamera(LevelRendererCamera const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -513,7 +658,8 @@ public:
 
     MCNAPI void $renderEntityEffects(::BaseActorRenderContext& renderContext);
 
-    MCAPI void $renderBlockEntities(::BaseActorRenderContext& renderContext, bool renderAlphaLayer);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $renderBlockEntities(::BaseActorRenderContext& renderContext, bool renderAlphaLayer);
 
     MCNAPI void $setViewArea(::LevelRenderPreRenderUpdateParameters const& levelRenderPreRenderUpdateParameters);
 
@@ -525,12 +671,14 @@ public:
 
     MCNAPI void $recalculateRenderDistance(float const renderDistanceScalar);
 
-    MCAPI void $preRenderUpdate(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $preRenderUpdate(
         ::ScreenContext&                        screenContext,
         ::LevelRenderPreRenderUpdateParameters& levelRenderPreRenderUpdateParameters
     );
 
-    MCAPI void $render(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(
         ::BaseActorRenderContext& baseEntityRenderContext,
         ::ViewRenderObject const& renderObj,
         ::IClientInstance&        ci
@@ -540,7 +688,8 @@ public:
 
     MCNAPI void $notifyGeoChangedForAffectedEntities(::RenderChunkShared& renderChunkShared, uchar version);
 
-    MCAPI void $queueRenderEntities(::LevelRenderPreRenderUpdateParameters const& preRenderUpdateParameters);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $queueRenderEntities(::LevelRenderPreRenderUpdateParameters const& preRenderUpdateParameters);
 
     MCNAPI void $_releaseRespectiveResources();
 
@@ -549,5 +698,13 @@ public:
     MCNAPI ::FogDefinition::DistanceSettingType $_getFogDistanceSettingType() const;
 
     MCNAPI ::FogDefinition::DensitySettingType $_getFogDensitySettingType() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -17,30 +17,33 @@ struct SpawnOnDeathComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilters;
-    ::ll::TypedStorage<8, 32, ::std::string>                             mEntityToSpawn;
-    ::ll::TypedStorage<8, 32, ::std::string>                             mSpawnMethod;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::IntRange>                    mAdditionalSpawnRange;
-    ::ll::TypedStorage<4, 4, int>                                        mAmount;
-    ::ll::TypedStorage<1, 1, bool>                                       mInheritName;
+    ::SharedTypes::v1_21_20::FilterGroupData mFilters;
+    ::std::string                            mEntityToSpawn;
+    ::std::string                            mSpawnMethod;
+    ::SharedTypes::IntRange                  mAdditionalSpawnRange;
+    int                                      mAmount;
+    bool                                     mInheritName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SpawnOnDeathComponentDefinition& operator=(SpawnOnDeathComponentDefinition const&);
-    SpawnOnDeathComponentDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI SpawnOnDeathComponentDefinition(::SharedTypes::v1_26_20::SpawnOnDeathComponentDefinition const&);
 
+    MCNAPI ~SpawnOnDeathComponentDefinition();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_26_20::SpawnOnDeathComponentDefinition&
     operator=(::SharedTypes::v1_26_20::SpawnOnDeathComponentDefinition&&);
+#endif
 
     MCNAPI bool operator==(::SharedTypes::v1_26_20::SpawnOnDeathComponentDefinition const&) const;
+    // NOLINTEND
 
-    MCNAPI ~SpawnOnDeathComponentDefinition();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SpawnOnDeathComponentDefinition& operator=(SpawnOnDeathComponentDefinition const&);
     // NOLINTEND
 
 public:
@@ -52,19 +55,21 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::SpawnOnDeathComponentDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::SpawnOnDeathComponentDefinition const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

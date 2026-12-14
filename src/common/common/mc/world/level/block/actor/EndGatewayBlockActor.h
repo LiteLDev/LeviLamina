@@ -3,8 +3,18 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/EnumSet.h"
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/safety/RedactableString.h"
+#include "mc/world/actor/ActorTerrainInterlockData.h"
 #include "mc/world/level/BlockPos.h"
+#include "mc/world/level/block/actor/BlockActor.h"
+#include "mc/world/level/block/actor/BlockActorRendererId.h"
 #include "mc/world/level/block/actor/VanillaBlockActor.h"
+#include "mc/world/level/block/actor/component/IVanillaMainBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaRenderBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaTickBlockActorComponent.h"
+#include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -22,14 +32,14 @@ class EndGatewayBlockActor : public ::VanillaBlockActor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>         mAge;
-    ::ll::TypedStorage<4, 4, int>         mTeleportCooldown;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mExitPortal;
-    ::ll::TypedStorage<1, 1, bool>        mNeedsExitGeneration;
-    ::ll::TypedStorage<1, 1, bool>        mTeleportTriggered;
-    ::ll::TypedStorage<1, 1, bool>        mNeedsExitPositionVerification;
-    ::ll::TypedStorage<1, 1, bool>        mExitPositionVerified;
-    ::ll::TypedStorage<1, 1, bool>        mEndGatewayBadPosResetRequired;
+    int        mAge;
+    int        mTeleportCooldown;
+    ::BlockPos mExitPortal;
+    bool       mNeedsExitGeneration;
+    bool       mTeleportTriggered;
+    bool       mNeedsExitPositionVerification;
+    bool       mExitPositionVerified;
+    bool       mEndGatewayBadPosResetRequired;
     // NOLINTEND
 
 public:
@@ -48,6 +58,36 @@ public:
     virtual void triggerEvent(int b0, int b1) /*override*/;
 
     virtual ::std::unique_ptr<::BlockActorDataPacket> _getUpdatePacket(::BlockSource& region) /*override*/;
+
+    virtual ~EndGatewayBlockActor() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI float getCooldownPercentage() const;
+
+    MCNAPI float getSpawnPercentage() const;
+
+    MCNAPI bool isCoolingDown() const;
+
+    MCNAPI bool isSpawning() const;
+
+    MCNAPI void setExitPosition(::BlockPos const& exitPosition);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit EndGatewayBlockActor(::BlockPos const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EndGatewayBlockActor();
     // NOLINTEND
 
 public:
@@ -73,7 +113,7 @@ public:
 
     MCNAPI bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
 
-    MCAPI void $tick(::BlockSource& region);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick(::BlockSource& region);
 
     MCNAPI void $onChanged(::BlockSource& region);
 
@@ -82,7 +122,19 @@ public:
     MCNAPI void $triggerEvent(int b0, int b1);
 
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource& region);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+#endif
     // NOLINTEND
 };

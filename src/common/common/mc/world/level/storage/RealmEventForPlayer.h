@@ -9,19 +9,35 @@ struct RealmEventForPlayer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::RealmEventId>       mRealmEventId;
-    ::ll::TypedStorage<8, 32, ::std::string const> mPlayerXuid;
+    ::RealmEventId      mRealmEventId;
+    ::std::string const mPlayerXuid;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~RealmEventForPlayer();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RealmEventForPlayer(::RealmEventId, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmEventForPlayer();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

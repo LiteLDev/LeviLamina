@@ -30,24 +30,17 @@ class ViewBindings : public ::OreUI::Detail::IBindable, public ::OreUI::Debug::I
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::cohtml::View&>                            mView;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::FacetBinder>>    mFacetBinder;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Detail::Binder>> mBinder;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Experimental::Detail::GameplayModelBinder>>
-                                                                                  mGameplayModelBinder;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::IFacetRegistry>>          mFacetRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Detail::QueryRegistry>>   mQueries;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Detail::CommandRegistry>> mCommands;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Experimental::Detail::GameplayModelRegistry>> mGameplayModels;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::RouterBinding>>                               mRouterBinding;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                                           mUpdatedFacets;
+    ::cohtml::View&                                                         mView;
+    ::std::unique_ptr<::OreUI::FacetBinder>                                 mFacetBinder;
+    ::std::unique_ptr<::OreUI::Detail::Binder>                              mBinder;
+    ::std::unique_ptr<::OreUI::Experimental::Detail::GameplayModelBinder>   mGameplayModelBinder;
+    ::std::unique_ptr<::OreUI::IFacetRegistry>                              mFacetRegistry;
+    ::std::unique_ptr<::OreUI::Detail::QueryRegistry>                       mQueries;
+    ::std::unique_ptr<::OreUI::Detail::CommandRegistry>                     mCommands;
+    ::std::unique_ptr<::OreUI::Experimental::Detail::GameplayModelRegistry> mGameplayModels;
+    ::std::unique_ptr<::OreUI::RouterBinding>                               mRouterBinding;
+    ::std::vector<::std::string>                                            mUpdatedFacets;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ViewBindings& operator=(ViewBindings const&);
-    ViewBindings(ViewBindings const&);
-    ViewBindings();
 
 public:
     // virtual functions
@@ -60,7 +53,7 @@ public:
 
     virtual void onBindingsReleased() /*override*/;
 
-    virtual void update(double time) /*override*/;
+    virtual void update(double time);
 
     virtual ::std::vector<::std::string> const& getUpdatedFacets() const /*override*/;
 
@@ -79,12 +72,34 @@ public:
         ::OreUI::Router&                           router,
         ::OreUI::FocusShortcutRegistry&            focusShortcuts
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void prepareForViewDestruction();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ViewBindings(::OreUI::Detail::ViewBindings const&) = default;
+
+    ViewBindings(::OreUI::Detail::ViewBindings&&) = default;
+
+    ::OreUI::Detail::ViewBindings& operator=(::OreUI::Detail::ViewBindings const&) = default;
+
+    ::OreUI::Detail::ViewBindings& operator=(::OreUI::Detail::ViewBindings&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ViewBindings();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::cohtml::View&                            view,
         ::OreUI::Detail::BindingRegistryFactory&   bindingRegistryFactory,
         ::std::unique_ptr<::OreUI::IFacetRegistry> facets,
@@ -96,7 +111,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -115,6 +130,16 @@ public:
     MCNAPI ::std::vector<::OreUI::Debug::QueryInformation> $getQueryInformation() const;
 
     MCNAPI ::std::vector<::OreUI::Detail::ICommandGroup*> $getCommands() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForIBindingsDataProvider();
+#endif
     // NOLINTEND
 };
 

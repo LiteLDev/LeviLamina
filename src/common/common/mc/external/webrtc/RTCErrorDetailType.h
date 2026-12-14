@@ -5,14 +5,14 @@
 namespace webrtc {
 
 enum class RTCErrorDetailType : int {
-    None                        = 0,
-    DataChannelFailure          = 1,
-    DtlsFailure                 = 2,
-    FingerprintFailure          = 3,
-    SctpFailure                 = 4,
-    SdpSyntaxError              = 5,
-    HardwareEncoderNotAvailable = 6,
-    HardwareEncoderError        = 7,
+    NONE                           = 0,
+    DATA_CHANNEL_FAILURE           = 1,
+    DTLS_FAILURE                   = 2,
+    FINGERPRINT_FAILURE            = 3,
+    SCTP_FAILURE                   = 4,
+    SDP_SYNTAX_ERROR               = 5,
+    HARDWARE_ENCODER_NOT_AVAILABLE = 6,
+    HARDWARE_ENCODER_ERROR         = 7,
 };
 
 }

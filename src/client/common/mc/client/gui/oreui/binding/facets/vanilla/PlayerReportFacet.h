@@ -20,8 +20,8 @@ public:
     // PlayerReportFacet inner types declare
     // clang-format off
     struct ChatMessageData;
-    struct DropdownOption;
     struct ChatSelection;
+    struct DropdownOption;
     // clang-format on
 
     // PlayerReportFacet inner types define
@@ -29,17 +29,12 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mMessage;
-        ::ll::TypedStorage<8, 32, ::std::string> mFilteredMessage;
-        ::ll::TypedStorage<8, 32, ::std::string> mAuthor;
-        ::ll::TypedStorage<1, 1, bool>           mIsAuthorBeingReported;
-        ::ll::TypedStorage<1, 1, bool>           mIsProfanityFilterOn;
+        ::std::string mMessage;
+        ::std::string mFilteredMessage;
+        ::std::string mAuthor;
+        bool          mIsAuthorBeingReported;
+        bool          mIsProfanityFilterOn;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ChatMessageData& operator=(ChatMessageData const&);
-        ChatMessageData();
 
     public:
         // member functions
@@ -50,40 +45,21 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ChatMessageData& operator=(ChatMessageData const&);
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::OreUI::PlayerReportFacet::ChatMessageData const&);
+        MCNAPI void* $constructor(::OreUI::PlayerReportFacet::ChatMessageData const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
-        // NOLINTEND
-    };
-
-    struct DropdownOption {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mLabel;
-        ::ll::TypedStorage<4, 4, int>            mValue;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        DropdownOption();
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI DropdownOption(::std::string label, int value);
-        // NOLINTEND
-
-    public:
-        // constructor thunks
-        // NOLINTBEGIN
-        MCNAPI void* $ctor(::std::string label, int value);
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -91,54 +67,89 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<int>> mSelectedMessages;
-        ::ll::TypedStorage<1, 1, bool>                mIsPartyChatReport;
+        ::std::vector<int> mSelectedMessages;
+        bool               mIsPartyChatReport;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         MCNAPI ~ChatSelection();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct DropdownOption {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string mLabel;
+        int           mValue;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI DropdownOption(::std::string label, int value);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        DropdownOption() = default;
+
+#if defined(LL_PLAT_A)
+        DropdownOption(::std::string label, int value);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::std::string label, int value);
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                         mReportArea;
-    ::ll::TypedStorage<4, 4, int>                                                         mReportReason;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mReportMessage;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mXuid;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mPlatformId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mGalleryScreenshotId;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                                         mSelectedChatMessages;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsPartyChatReport;
-    ::ll::TypedStorage<1, 1, bool>                                                        mShouldMutePlayer;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mPartyId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::PlayerReportFacet::ChatMessageData>> mReportableChatMessages;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::PlayerReportFacet::ChatMessageData>> mReportablePartyChatMessages;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::PlayerReportFacet::DropdownOption>>  mReportAreaOptions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::PlayerReportFacet::DropdownOption>>  mReportReasonOptions;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>                                     mScreenshotPath;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<1, 1, bool>                                                        mDirty;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>>           mClientInstance;
+    int                                                        mReportArea;
+    int                                                        mReportReason;
+    ::std::string                                              mReportMessage;
+    ::std::string                                              mXuid;
+    ::std::string                                              mPlatformId;
+    ::std::string                                              mGalleryScreenshotId;
+    ::std::vector<int>                                         mSelectedChatMessages;
+    bool                                                       mIsPartyChatReport;
+    bool                                                       mShouldMutePlayer;
+    ::std::string                                              mPartyId;
+    ::std::vector<::OreUI::PlayerReportFacet::ChatMessageData> mReportableChatMessages;
+    ::std::vector<::OreUI::PlayerReportFacet::ChatMessageData> mReportablePartyChatMessages;
+    ::std::vector<::OreUI::PlayerReportFacet::DropdownOption>  mReportAreaOptions;
+    ::std::vector<::OreUI::PlayerReportFacet::DropdownOption>  mReportReasonOptions;
+    ::OreUI::AllowListPath                                     mScreenshotPath;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    bool                                                       mDirty;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>           mClientInstance;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerReportFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerReportFacet() /*override*/ = default;
+    virtual ~PlayerReportFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -166,24 +177,50 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerReportFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[21]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&    clientInstance,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

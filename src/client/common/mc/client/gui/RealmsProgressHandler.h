@@ -15,20 +15,16 @@ class RealmsProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mOnStart;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mOnTick;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mOnCancel;
-    ::ll::TypedStorage<8, 32, ::std::string>           mTitleText;
+    ::std::function<void()> mOnStart;
+    ::std::function<void()> mOnTick;
+    ::std::function<void()> mOnCancel;
+    ::std::string           mTitleText;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsProgressHandler() /*override*/ = default;
+    virtual ~RealmsProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -58,10 +54,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::std::string const& title, ::std::function<void()> tickCallback, ::std::function<void()> cancelCallback);
+    MCNAPI void* $constructor(
+        ::std::string const&    title,
+        ::std::function<void()> tickCallback,
+        ::std::function<void()> cancelCallback
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -82,5 +93,13 @@ public:
     MCNAPI ::std::string $getName() const;
 
     MCNAPI ::std::string $getTitleText() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

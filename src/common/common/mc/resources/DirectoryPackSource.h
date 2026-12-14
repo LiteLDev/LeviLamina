@@ -7,41 +7,41 @@
 #include "mc/deps/core/resource/PackOrigin.h"
 #include "mc/deps/core/resource/PackType.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/platform/brstd/function_ref.h"
 #include "mc/resources/PackSource.h"
 
 // auto generated forward declare list
 // clang-format off
 class IPackIOProvider;
-struct DirectoryPackSourceOptions;
-struct PackSourceLoadOptions;
-struct PackSourceLoadResult;
+#if defined(LL_PLAT_A)
+class Pack;
+namespace Bedrock::Threading { template <typename T0> class Async; }
+#endif
 namespace Core { class Path; }
 namespace PackCommand { class IPackCommandPipeline; }
 namespace PackDeletionTelemetry { struct EventData; }
+namespace brstd { template <typename T0, typename T1> class function_ref; }
+struct DirectoryPackSourceOptions;
+struct PackSourceLoadOptions;
+struct PackSourceLoadResult;
 // clang-format on
 
 class DirectoryPackSource : public ::PackSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                               mPath;
-    ::ll::TypedStorage<1, 1, ::PackType const>                                                 mPackType;
-    ::ll::TypedStorage<1, 1, ::PackOrigin const>                                               mPackOrigin;
-    ::ll::TypedStorage<1, 1, bool>                                                             mDiscovered;
-    ::ll::TypedStorage<1, 1, bool const>                                                       mIsRediscoverable;
-    ::ll::TypedStorage<1, 1, bool const>                                                       mIsDevDirectory;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PackCommand::IPackCommandPipeline>> mCommands;
+    ::Core::PathBuffer<::std::string>                               mPath;
+    ::PackType const                                                mPackType;
+    ::PackOrigin const                                              mPackOrigin;
+    bool                                                            mDiscovered;
+    bool const                                                      mIsRediscoverable;
+    bool const                                                      mIsDevDirectory;
+    ::Bedrock::NonOwnerPointer<::PackCommand::IPackCommandPipeline> mCommands;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DirectoryPackSource();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DirectoryPackSource() /*override*/ = default;
+    virtual ~DirectoryPackSource() /*override*/;
 
     virtual ::PackOrigin getPackOrigin() const /*override*/;
 
@@ -55,7 +55,26 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit DirectoryPackSource(::DirectoryPackSourceOptions options);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void addPack(::std::shared_ptr<::Pack>&& pack);
+
+    MCNAPI ::Bedrock::Threading::Async<void>
+    addPacks(::std::vector<::gsl::not_null<::std::shared_ptr<::Pack>>>&& packs);
+#endif
+
     MCNAPI void deleteAllPacksAndReset();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isCopyable() const;
+
+    MCNAPI bool removePack(::Core::Path const& fullPath);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DirectoryPackSource();
     // NOLINTEND
 
 public:
@@ -80,7 +99,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::DirectoryPackSourceOptions options);
+    MCNAPI void* $constructor(::DirectoryPackSourceOptions options);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -91,8 +118,6 @@ public:
     MCNAPI ::PackType $getPackType() const;
 
     MCNAPI ::PackSourceLoadResult $_loadImpl(::PackSourceLoadOptions&& options);
-
-
     // NOLINTEND
 
 public:

@@ -7,9 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Json { class Value; }
 struct FilterContext;
 struct FilterInputs;
-namespace Json { class Value; }
 // clang-format on
 
 class FilterTestDimensionWeather : public ::FilterTest {
@@ -25,7 +25,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::FilterTestDimensionWeather::WeatherType> mWeather;
+    ::FilterTestDimensionWeather::WeatherType mWeather;
     // NOLINTEND
 
 public:
@@ -40,6 +40,8 @@ public:
     virtual ::std::optional<::std::variant<bool, int, float, ::std::string>> getValue() const /*override*/;
 
     virtual ::Json::Value _serializeValue() const /*override*/;
+
+    virtual ~FilterTestDimensionWeather() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -54,7 +56,13 @@ public:
     MCNAPI ::std::optional<::std::variant<bool, int, float, ::std::string>> $getValue() const;
 
     MCNAPI ::Json::Value $_serializeValue() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

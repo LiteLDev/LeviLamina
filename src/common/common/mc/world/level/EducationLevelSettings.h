@@ -20,42 +20,40 @@ public:
     using CommandOverrideFunctor =
         ::std::function<void(::std::string const&, ::CommandFlag&, ::CommandPermissionLevel&)>;
 
+#if !defined(LL_PLAT_A)
     using HiddenCommands = ::std::string;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                             codeBuilderDefaultUri;
-    ::ll::TypedStorage<8, 32, ::std::string>                             codeBuilderTitle;
-    ::ll::TypedStorage<1, 1, bool>                                       canResizeCodeBuilder;
-    ::ll::TypedStorage<1, 1, bool>                                       disableLegacyTitleBar;
-    ::ll::TypedStorage<8, 32, ::std::string>                             postProcessFilter;
-    ::ll::TypedStorage<8, 32, ::std::string>                             screenshotBorderResourcePath;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, uint>> hiddenCommands;
-    ::ll::TypedStorage<8, 40, ::EducationLocalLevelSettings>             localSettings;
-    ::ll::TypedStorage<1, 3, ::std::optional<::AgentCapabilities>>       agentCapabilities;
-    ::ll::TypedStorage<8, 72, ::std::optional<::ExternalLinkSettings>>   externalLinkSettings;
+    ::std::string                             codeBuilderDefaultUri;
+    ::std::string                             codeBuilderTitle;
+    bool                                      canResizeCodeBuilder;
+    bool                                      disableLegacyTitleBar;
+    ::std::string                             postProcessFilter;
+    ::std::string                             screenshotBorderResourcePath;
+    ::std::unordered_map<::std::string, uint> hiddenCommands;
+    ::EducationLocalLevelSettings             localSettings;
+    ::std::optional<::AgentCapabilities>      agentCapabilities;
+    ::std::optional<::ExternalLinkSettings>   externalLinkSettings;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EducationLevelSettings();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI EducationLevelSettings(::EducationLevelSettings const&);
 
+    MCNAPI ~EducationLevelSettings();
+
     MCNAPI ::std::function<void(::std::string const&, ::CommandFlag&, ::CommandPermissionLevel&)>
     getCommandOverrideFunctor() const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string getScreenShotBorderPath() const;
 #endif
 
     MCNAPI ::EducationLevelSettings& operator=(::EducationLevelSettings const&);
-
-    MCNAPI ~EducationLevelSettings();
     // NOLINTEND
 
 public:
@@ -73,12 +71,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::EducationLevelSettings const&);
+    MCNAPI void* $constructor(::EducationLevelSettings const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

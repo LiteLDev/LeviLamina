@@ -4,7 +4,7 @@
 
 namespace Scripting::Reflection {
 
-template <typename T0, int T1>
+template <typename T0, auto T1>
 class MemberPropertySetter {};
 
 } // namespace Scripting::Reflection

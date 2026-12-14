@@ -7,6 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace webrtc { class Call; }
 namespace webrtc { class Environment; }
 namespace webrtc { class VideoBitrateAllocatorFactory; }
@@ -16,6 +17,7 @@ namespace webrtc { struct Codec; }
 namespace webrtc { struct CryptoOptions; }
 namespace webrtc { struct MediaConfig; }
 namespace webrtc { struct VideoOptions; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -24,6 +26,7 @@ class VideoEngineInterface : public ::webrtc::RtpHeaderExtensionQueryInterface {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~VideoEngineInterface() /*override*/ = default;
 
     virtual ::std::unique_ptr<::webrtc::VideoMediaSendChannelInterface> CreateSendChannel(
@@ -50,6 +53,19 @@ public:
     virtual ::std::vector<::webrtc::Codec> LegacyRecvCodecs() const = 0;
 
     virtual ::std::vector<::webrtc::Codec> LegacyRecvCodecs(bool) const = 0;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    VideoEngineInterface() = default;
+
+    VideoEngineInterface(::webrtc::VideoEngineInterface const&) = default;
+
+    ::webrtc::VideoEngineInterface& operator=(::webrtc::VideoEngineInterface const&) = default;
+#endif
     // NOLINTEND
 };
 

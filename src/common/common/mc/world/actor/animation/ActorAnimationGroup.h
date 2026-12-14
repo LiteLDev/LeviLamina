@@ -6,34 +6,39 @@
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#if !defined(LL_PLAT_S)
 #include "mc/server/commands/CurrentCmdVersion.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class ActorAnimationInfo;
 class ActorSkeletalAnimationPtr;
+#if !defined(LL_PLAT_S)
 class MinEngineVersion;
 class PackStats;
+#endif
 class ResourceLoadManager;
 class ResourcePackManager;
+#if !defined(LL_PLAT_S)
 namespace Core { class Path; }
+#endif
 // clang-format on
 
 class ActorAnimationGroup : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, int64 const> mResourceLoadTimeStamp;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::std::shared_ptr<::ActorAnimationInfo>>>
-                                                                                 mAnimations;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                      mActorAnimationMutex;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ResourceLoadManager>> mResourceLoadManager;
+    int64 const                                                                   mResourceLoadTimeStamp;
+    ::std::unordered_map<::HashedString, ::std::shared_ptr<::ActorAnimationInfo>> mAnimations;
+    ::std::mutex                                                                  mActorAnimationMutex;
+    ::Bedrock::NonOwnerPointer<::ResourceLoadManager>                             mResourceLoadManager;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ActorAnimationGroup() /*override*/ = default;
+    virtual ~ActorAnimationGroup() /*override*/;
     // NOLINTEND
 
 public:
@@ -45,7 +50,11 @@ public:
 
     MCNAPI ::std::shared_ptr<::ActorAnimationInfo> getActorAnimationInfo(::HashedString const& name);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unordered_map<::HashedString, ::std::shared_ptr<::ActorAnimationInfo>> const& getAnimations() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void loadActorAnimation(
         ::std::string const&      fileData,
         ::Core::Path const&       filenameWithExtension,
@@ -55,7 +64,21 @@ public:
         bool                      isPersonaPack,
         ::std::string const&      personaPieceId
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void loadActorAnimation(
+        ::std::string const&      fileData,
+        ::Core::Path const&       filenameWithExtension,
+        ::PackStats&              stats,
+        ::MinEngineVersion const& minEngineVersion,
+        ::CurrentCmdVersion const packCommandVersion,
+        bool                      isPersonaPack,
+        ::std::string const&      personaPieceId
+    );
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void loadActorAnimationsAsync(
         ::ResourcePackManager&                               resourcePackManager,
         ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager> resourceLoadManager
@@ -68,7 +91,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

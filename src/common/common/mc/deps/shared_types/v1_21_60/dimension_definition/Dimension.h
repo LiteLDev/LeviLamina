@@ -12,28 +12,35 @@ struct Dimension {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::v1_21_60::DimensionDefinition::Description> mDescription;
-    ::ll::TypedStorage<8, 40, ::SharedTypes::v1_21_60::DimensionDefinition::Components>  mComponents;
+    ::SharedTypes::v1_21_60::DimensionDefinition::Description mDescription;
+    ::SharedTypes::v1_21_60::DimensionDefinition::Components  mComponents;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Dimension& operator=(Dimension const&);
-    Dimension();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI Dimension(::SharedTypes::v1_21_60::DimensionDefinition::Dimension const&);
 
     MCNAPI ::SharedTypes::v1_21_60::DimensionDefinition::Dimension&
     operator=(::SharedTypes::v1_21_60::DimensionDefinition::Dimension&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Dimension& operator=(Dimension const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_60::DimensionDefinition::Dimension const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_60::DimensionDefinition::Dimension const&);
+#endif
     // NOLINTEND
 };
 

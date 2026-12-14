@@ -14,31 +14,67 @@ class InventoryTransactionManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player&>                                 mPlayer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::InventoryTransaction>> mCurrentTransaction;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InventoryAction>>         mExpectedActions;
-    ::ll::TypedStorage<1, 1, bool>                                      mEnableLogs;
+    ::Player&                                 mPlayer;
+    ::std::unique_ptr<::InventoryTransaction> mCurrentTransaction;
+    ::std::vector<::InventoryAction>          mExpectedActions;
+    bool                                      mEnableLogs;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InventoryTransactionManager& operator=(InventoryTransactionManager const&);
-    InventoryTransactionManager(InventoryTransactionManager const&);
-    InventoryTransactionManager();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void _createServerSideAction(::ItemStack const& oldItem, ::ItemStack const& newItem);
-
-    MCAPI void addAction(::InventoryAction const& action, bool forceBalanced);
+#if defined(LL_PLAT_A)
+    MCNAPI explicit InventoryTransactionManager(::Player& player);
+#endif
 
     MCNAPI ~InventoryTransactionManager();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _createServerSideAction(::ItemStack const& oldItem, ::ItemStack const& newItem);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void addAction(::InventoryAction const& action, bool forceBalanced);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addExpectedAction(::InventoryAction const& action);
+
+    MCNAPI bool checkActionExpected(::InventoryAction const& action);
+
+    MCNAPI void forceBalanceTransaction();
+
+    MCNAPI ::std::unique_ptr<::InventoryTransaction> const& getCurrentTransaction() const;
+
+    MCNAPI void reset();
+
+    MCNAPI void resetExpectedActions();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit InventoryTransactionManager(::Player& player);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InventoryTransactionManager& operator=(InventoryTransactionManager const&);
+    InventoryTransactionManager();
+    InventoryTransactionManager(InventoryTransactionManager const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Player& player);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

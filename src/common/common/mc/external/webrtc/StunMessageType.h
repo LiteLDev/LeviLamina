@@ -5,14 +5,14 @@
 namespace webrtc {
 
 enum class StunMessageType : ushort {
-    StunInvalidMessageType   = 0,
-    StunBindingRequest       = 1,
-    StunBindingIndication    = 17,
-    StunBindingResponse      = 257,
-    StunBindingErrorResponse = 273,
-    GoogPingRequest          = 512,
-    GoogPingResponse         = 768,
-    GoogPingErrorResponse    = 784,
+    STUN_INVALID_MESSAGE_TYPE   = 0,
+    STUN_BINDING_REQUEST        = 1,
+    STUN_BINDING_INDICATION     = 17,
+    STUN_BINDING_RESPONSE       = 257,
+    STUN_BINDING_ERROR_RESPONSE = 273,
+    GOOG_PING_REQUEST           = 512,
+    GOOG_PING_RESPONSE          = 768,
+    GOOG_PING_ERROR_RESPONSE    = 784,
 };
 
 }

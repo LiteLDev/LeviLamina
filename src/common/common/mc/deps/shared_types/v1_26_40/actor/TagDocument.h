@@ -17,24 +17,39 @@ struct TagDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::v1_26_40::Poi::TagDescription> mDescription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                 mParents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                 mChildren;
+    ::SharedTypes::v1_26_40::Poi::TagDescription mDescription;
+    ::std::vector<::std::string>                 mParents;
+    ::std::vector<::std::string>                 mChildren;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TagDocument& operator=(TagDocument const&);
-    TagDocument();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI TagDocument(::SharedTypes::v1_26_40::Poi::TagDocument const&);
+#endif
+
+    MCNAPI ~TagDocument();
 
     MCNAPI bool operator==(::SharedTypes::v1_26_40::Poi::TagDocument const& rhs) const;
 
-    MCNAPI ~TagDocument();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_26_40::Poi::TagDocument& operator=(::SharedTypes::v1_26_40::Poi::TagDocument&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TagDocument& operator=(TagDocument const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    TagDocument& operator=(TagDocument const&);
+    TagDocument();
+    TagDocument(TagDocument const&);
+#endif
     // NOLINTEND
 
 public:
@@ -52,13 +67,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_40::Poi::TagDocument const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_40::Poi::TagDocument const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

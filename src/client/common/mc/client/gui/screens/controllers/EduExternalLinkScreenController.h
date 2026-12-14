@@ -25,25 +25,23 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mExternalLinkEnabled;
+        bool mExternalLinkEnabled;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::EduExternalLinkScreenController::Capabilities> mCapabilities;
-    ::ll::TypedStorage<1, 1, ::EduExternalLinkResourceUriState>               mResourceUriState;
+    ::EduExternalLinkScreenController::Capabilities mCapabilities;
+    ::EduExternalLinkResourceUriState               mResourceUriState;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduExternalLinkScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ui::DirtyFlag handleGameEventNotification(::ui::GameEventNotification notification) /*override*/;
+
+    virtual ~EduExternalLinkScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -57,9 +55,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduExternalLinkScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model);
     // NOLINTEND
 
 public:
@@ -71,8 +75,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

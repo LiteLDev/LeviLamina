@@ -17,12 +17,12 @@ class HoverRenderer : public ::MinecraftUICustomRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                      mContent;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mFormattedContent;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                         mCursorPosition;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                         mOffset;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                         mBoxDimensions;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::NinePatchLayer>> mLayer;
+    ::std::string                       mContent;
+    ::std::string                       mFormattedContent;
+    ::glm::vec2                         mCursorPosition;
+    ::glm::vec2                         mOffset;
+    ::glm::vec2                         mBoxDimensions;
+    ::std::unique_ptr<::NinePatchLayer> mLayer;
     // NOLINTEND
 
 public:
@@ -30,20 +30,46 @@ public:
     // NOLINTBEGIN
     virtual bool update(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene) = 0;
 
+#if defined(LL_PLAT_C)
     virtual ~HoverRenderer() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~HoverRenderer() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI HoverRenderer();
+#endif
+
     MCNAPI ::glm::vec2
     _getNewCursorPosition(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene) const;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    HoverRenderer() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

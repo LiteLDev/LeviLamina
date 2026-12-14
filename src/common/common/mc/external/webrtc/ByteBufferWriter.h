@@ -16,21 +16,33 @@ public:
 
     MCNAPI ByteBufferWriter(uchar const* bytes, uint64 len);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ~ByteBufferWriter();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ByteBufferWriter(::webrtc::ByteBufferWriter const&) = default;
+
+    ::webrtc::ByteBufferWriter& operator=(::webrtc::ByteBufferWriter const&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(uchar const* bytes, uint64 len);
+    MCNAPI void* $constructor(uchar const* bytes, uint64 len);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -13,7 +13,7 @@ struct PartialOpaqueFullBlockIds {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ClientBlockPipeline::BlockLookupId>> mVector;
+    ::std::vector<::ClientBlockPipeline::BlockLookupId> mVector;
     // NOLINTEND
 };
 

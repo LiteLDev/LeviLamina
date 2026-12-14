@@ -23,22 +23,34 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::BaseCircuitComponent*> mComponent;
-        ::ll::TypedStorage<4, 12, ::BlockPos>             mPos;
-        ::ll::TypedStorage<1, 1, uchar>                   mDirection;
-        ::ll::TypedStorage<8, 8, ::CircuitComponentType>  mTypeID;
+        ::BaseCircuitComponent* mComponent;
+        ::BlockPos              mPos;
+        uchar                   mDirection;
+        ::CircuitComponentType  mTypeID;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::CircuitTrackingInfo::Entry> mCurrent;
-    ::ll::TypedStorage<8, 32, ::CircuitTrackingInfo::Entry> mPower;
-    ::ll::TypedStorage<8, 32, ::CircuitTrackingInfo::Entry> mNearest;
-    ::ll::TypedStorage<8, 32, ::CircuitTrackingInfo::Entry> m2ndNearest;
-    ::ll::TypedStorage<4, 4, int>                           mDampening;
-    ::ll::TypedStorage<1, 1, bool>                          mDirectlyPowered;
-    ::ll::TypedStorage<4, 4, int>                           mData;
+    ::CircuitTrackingInfo::Entry mCurrent;
+    ::CircuitTrackingInfo::Entry mPower;
+    ::CircuitTrackingInfo::Entry mNearest;
+    ::CircuitTrackingInfo::Entry m2ndNearest;
+    int                          mDampening;
+    bool                         mDirectlyPowered;
+    int                          mData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CircuitTrackingInfo(::gsl::not_null<::BaseCircuitComponent*>, ::BlockPos const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CircuitTrackingInfo();
     // NOLINTEND
 };

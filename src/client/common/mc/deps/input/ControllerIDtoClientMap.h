@@ -14,12 +14,48 @@ struct ControllerIDtoClientMap : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                 useGameControllerId;
-    ::ll::TypedStorage<1, 1, bool>                                                 onScreenAcceptingAllControllerInput;
-    ::ll::TypedStorage<1, 1, bool>                                                 acceptInputFromAllControllers;
-    ::ll::TypedStorage<1, 1, bool>                                                 inGame;
-    ::ll::TypedStorage<4, 4, int>                                                  primaryUserControllerId;
-    ::ll::TypedStorage<4, 4, int>                                                  lastInputUserControllerId;
-    ::ll::TypedStorage<8, 16, ::std::map<int, ::std::weak_ptr<::IClientInstance>>> controllerIDtoClientMap;
+    bool                                                useGameControllerId;
+    bool                                                onScreenAcceptingAllControllerInput;
+    bool                                                acceptInputFromAllControllers;
+    bool                                                inGame;
+    int                                                 primaryUserControllerId;
+    int                                                 lastInputUserControllerId;
+    ::std::map<int, ::std::weak_ptr<::IClientInstance>> controllerIDtoClientMap;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ControllerIDtoClientMap() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ControllerIDtoClientMap() = default;
+
+    ControllerIDtoClientMap(::ControllerIDtoClientMap const&) = default;
+
+    ControllerIDtoClientMap(::ControllerIDtoClientMap&&) = default;
+
+    ::ControllerIDtoClientMap& operator=(::ControllerIDtoClientMap const&) = default;
+
+    ::ControllerIDtoClientMap& operator=(::ControllerIDtoClientMap&&) = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

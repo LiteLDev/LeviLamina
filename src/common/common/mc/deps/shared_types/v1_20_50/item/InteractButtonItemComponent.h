@@ -13,8 +13,8 @@ struct InteractButtonItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>           mRequiresInteract;
-    ::ll::TypedStorage<8, 32, ::std::string> mInteractText;
+    bool          mRequiresInteract;
+    ::std::string mInteractText;
     // NOLINTEND
 
 public:
@@ -26,7 +26,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

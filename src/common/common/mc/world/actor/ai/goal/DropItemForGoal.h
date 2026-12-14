@@ -4,44 +4,53 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
+#endif
 #include "mc/deps/shared_types/shared_types/FloatRange.h"
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
+#include "mc/world/actor/ActorFilterGroup.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/BaseMoveToBlockGoal.h"
+#include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
+#include "mc/world/actor/ai/goal/MobDescriptor.h"
+#include "mc/world/filters/FilterGroup.h"
+#include "mc/world/level/BlockPos.h"
 
 // auto generated forward declare list
 // clang-format off
-class BlockPos;
+#if defined(LL_PLAT_A)
+class Actor;
+#endif
 class BlockSource;
+#if defined(LL_PLAT_A)
+class LootTable;
+#endif
 class Mob;
 struct GoalId;
-struct MobDescriptor;
 // clang-format on
 
 class DropItemForGoal : public ::BaseMoveToBlockGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                            mHasDroppedItem;
-    ::ll::TypedStorage<4, 4, int>                             mCooldownRemaining;
-    ::ll::TypedStorage<4, 4, int>                             mTicksBeforePickup;
-    ::ll::TypedStorage<4, 4, int>                             mTotalCooldownTicks;
-    ::ll::TypedStorage<4, 4, float>                           mDropItemChance;
-    ::ll::TypedStorage<4, 4, float>                           mPreferredSquareDistance;
-    ::ll::TypedStorage<4, 4, float>                           mMinimumTeleportDistance;
-    ::ll::TypedStorage<4, 4, float>                           mLookAtTargetMaxHeadHeight;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mLootTable;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                 mDropForID;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>      mOnDropAttempt;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>       mTimeOfDayRange;
-    ::ll::TypedStorage<4, 12, ::Vec3>                         mTargetRange;
-    ::ll::TypedStorage<4, 12, ::Vec3>                         mTeleportDistanceFromTarget;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobDescriptor>> mTargetFilter;
+    bool                           mHasDroppedItem;
+    int                            mCooldownRemaining;
+    int                            mTicksBeforePickup;
+    int                            mTotalCooldownTicks;
+    float                          mDropItemChance;
+    float                          mPreferredSquareDistance;
+    float                          mMinimumTeleportDistance;
+    float                          mLookAtTargetMaxHeadHeight;
+    ::std::string                  mLootTable;
+    ::ActorUniqueID                mDropForID;
+    ::ActorDefinitionTrigger       mOnDropAttempt;
+    ::SharedTypes::FloatRange      mTimeOfDayRange;
+    ::Vec3                         mTargetRange;
+    ::Vec3                         mTeleportDistanceFromTarget;
+    ::std::vector<::MobDescriptor> mTargetFilter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DropItemForGoal();
 
 public:
     // virtual functions
@@ -61,18 +70,46 @@ public:
     virtual bool isValidTarget(::BlockSource& region, ::BlockPos const& pos) /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~DropItemForGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI DropItemForGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _checkWhereHaveYouBeenAchievement(::Actor* dropForTarget);
+
+    MCNAPI ::LootTable* _getLootTable();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DropItemForGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DropItemForGoal();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -93,8 +130,6 @@ public:
     MCNAPI bool $isValidTarget(::BlockSource& region, ::BlockPos const& pos);
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

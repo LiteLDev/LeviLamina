@@ -15,7 +15,7 @@ struct DeserializationChanges {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockPos, ::BlockDifference>> blockChangesMap;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HeightDifference>>                   heightChanges;
+    ::std::unordered_map<::BlockPos, ::BlockDifference> blockChangesMap;
+    ::std::vector<::HeightDifference>                   heightChanges;
     // NOLINTEND
 };

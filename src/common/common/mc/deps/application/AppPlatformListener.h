@@ -17,8 +17,8 @@ class AppPlatformListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mLowMemorySubscription;
-    ::ll::TypedStorage<1, 1, bool>                             mListenerRegistered;
+    ::Bedrock::PubSub::Subscription mLowMemorySubscription;
+    bool                            mListenerRegistered;
     // NOLINTEND
 
 public:
@@ -60,17 +60,9 @@ public:
 
     virtual void onAppSurfaceDestroyed();
 
-#ifdef LL_PLAT_S
-    virtual void onClipboardCopy(::std::string const&);
-#else // LL_PLAT_C
     virtual void onClipboardCopy(::std::string const& clipString);
-#endif
 
-#ifdef LL_PLAT_S
-    virtual void onClipboardPaste(::std::string const&);
-#else // LL_PLAT_C
     virtual void onClipboardPaste(::std::string const& clipString);
-#endif
 
     virtual void onLowMemory(::LowMemorySeverity);
     // NOLINTEND
@@ -78,17 +70,43 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit AppPlatformListener(bool isOnLectern);
+#endif
+
     MCNAPI void initListener(float priority);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void terminate();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit AppPlatformListener(bool isOnLectern);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AppPlatformListener();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool isOnLectern);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -128,21 +146,11 @@ public:
 
     MCNAPI void $onAppSurfaceDestroyed();
 
-#ifdef LL_PLAT_S
-    MCNAPI void $onClipboardCopy(::std::string const&);
-#else // LL_PLAT_C
     MCNAPI void $onClipboardCopy(::std::string const& clipString);
-#endif
 
-#ifdef LL_PLAT_S
-    MCNAPI void $onClipboardPaste(::std::string const&);
-#else // LL_PLAT_C
     MCNAPI void $onClipboardPaste(::std::string const& clipString);
-#endif
 
     MCNAPI void $onLowMemory(::LowMemorySeverity);
-
-
     // NOLINTEND
 
 public:

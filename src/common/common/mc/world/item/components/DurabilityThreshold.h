@@ -10,9 +10,9 @@ struct DurabilityThreshold {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                     mDurability;
-    ::ll::TypedStorage<4, 4, ::ParticleType>          mParticleType;
-    ::ll::TypedStorage<8, 40, ::SoundEventIdentifier> mSoundEvent;
+    int                    mDurability;
+    ::ParticleType         mParticleType;
+    ::SoundEventIdentifier mSoundEvent;
     // NOLINTEND
 
 public:
@@ -24,6 +24,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

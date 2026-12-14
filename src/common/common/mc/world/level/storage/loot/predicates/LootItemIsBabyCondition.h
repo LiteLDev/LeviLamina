@@ -19,6 +19,8 @@ public:
     virtual ::LootItemCondition::ConditionType getConditionType() const /*override*/;
 
     virtual bool _applies(::Random&, ::LootTableContext& context) /*override*/;
+
+    virtual ~LootItemIsBabyCondition() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -33,7 +35,13 @@ public:
     MCNAPI ::LootItemCondition::ConditionType $getConditionType() const;
 
     MCNAPI bool $_applies(::Random&, ::LootTableContext& context);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

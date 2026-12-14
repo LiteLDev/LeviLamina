@@ -19,21 +19,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 8> mUnk140c93;
-        ::ll::UntypedStorage<4, 8> mUnk2073b7;
+        ::ll::UntypedStorage<4, 8> mUnk453dd4;
+        ::ll::UntypedStorage<4, 8> mUnk53b276;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Data& operator=(Data const&);
-        Data(Data const&);
         Data();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::PassengersToPositionComponent::Data>> mData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::StrictEntityContext>>                 mStack;
+    ::std::vector<::PassengersToPositionComponent::Data> mData;
+    ::std::vector<::StrictEntityContext>                 mStack;
     // NOLINTEND
 };

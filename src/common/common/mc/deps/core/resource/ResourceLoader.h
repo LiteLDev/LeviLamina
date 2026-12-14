@@ -3,14 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
 class ResourceLocation;
 class ResourceLocationPair;
+namespace Core { template <typename T0> class PathBuffer; }
+#if !defined(LL_PLAT_S)
 namespace mce { struct Image; }
+#endif
 // clang-format on
 
 class ResourceLoader : public ::Bedrock::EnableNonOwnerReferences {
@@ -21,87 +23,104 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::Core::PathBuffer<::std::string>()>> mGetPath;
+    ::std::function<::Core::PathBuffer<::std::string>()> mGetPath;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourceLoader();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ResourceLoader() /*override*/ = default;
+    virtual ~ResourceLoader() /*override*/;
 
     virtual bool load(::ResourceLocation const& resourceLocation, ::std::string& resourceStream) const = 0;
 
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_A)
     virtual bool load(
         ::ResourceLocation const&        resourceLocation,
         ::std::string&                   resourceStream,
         ::gsl::span<::std::string const> extensionList
     ) const = 0;
-#else // LL_PLAT_C
-    virtual bool load(
-        ::ResourceLocation const&        resourceLocation,
-        ::std::string&                   resourceStream,
-        ::gsl::span<::std::string const> extensions
-    ) const = 0;
-#endif
 
-#ifdef LL_PLAT_S
     virtual bool load(
         ::ResourceLocationPair const&    resourceLocationPair,
         ::std::string&                   resourceStream,
         ::gsl::span<::std::string const> extensionList
     ) const = 0;
-#else // LL_PLAT_C
-    virtual bool load(
-        ::ResourceLocationPair const&    resourceLocation,
-        ::std::string&                   resourceStream,
-        ::gsl::span<::std::string const> extensions
-    ) const = 0;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual bool load(::ResourceLocation const&, ::std::string&, ::gsl::span<::std::string const>) const = 0;
+
+    virtual bool load(::ResourceLocationPair const&, ::std::string&, ::gsl::span<::std::string const>) const = 0;
+#endif
+
+#if !defined(LL_PLAT_S)
     virtual ::mce::Image loadTexture(::ResourceLocation const& resourceLocation) const = 0;
 #endif
 
     virtual ::Core::PathBuffer<::std::string> getPath(::ResourceLocation const& resourceLocation) const = 0;
 
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_A)
     virtual ::Core::PathBuffer<::std::string>
     getPath(::ResourceLocation const& resourceLocation, ::gsl::span<::std::string const> extensionList) const = 0;
-#else // LL_PLAT_C
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Core::PathBuffer<::std::string>
-    getPath(::ResourceLocation const& resourceLocation, ::gsl::span<::std::string const> extensions) const = 0;
+    getPath(::ResourceLocation const&, ::gsl::span<::std::string const>) const = 0;
 #endif
 
     virtual ::Core::PathBuffer<::std::string>
     getPathContainingResource(::ResourceLocation const& resourceLocation) const = 0;
 
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_A)
     virtual ::std::pair<int, ::std::string_view> getPackStackIndexOfResource(
         ::ResourceLocation const&        resourceLocation,
         ::gsl::span<::std::string const> extensionList
     ) const = 0;
-#else // LL_PLAT_C
-    virtual ::std::pair<int, ::std::string_view> getPackStackIndexOfResource(
-        ::ResourceLocation const&        resourceLocation,
-        ::gsl::span<::std::string const> extensions
-    ) const = 0;
 #endif
 
+#if defined(LL_PLAT_A)
+    virtual ::std::pair<int, ::std::string_view>
+    getPackStackIndexOfResource(::ResourceLocation const&, ::gsl::span<::std::string const>) const = 0;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit ResourceLoader(::std::function<::Core::PathBuffer<::std::string>()> getPath);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit ResourceLoader(::std::function<::Core::PathBuffer<::std::string>()> getPath);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourceLoader();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::function<::Core::PathBuffer<::std::string>()> getPath);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::function<::Core::PathBuffer<::std::string>()> getPath);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

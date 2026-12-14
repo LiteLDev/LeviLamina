@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
@@ -18,6 +17,7 @@ class IConstBlockSource;
 class Vec3;
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRandomTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class VineBlock : public ::BlockType {
@@ -57,11 +57,17 @@ public:
     virtual bool canSurvive(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
 
     virtual ::Block const& sanitizeFillBlock(::Block const& block) const /*override*/;
+
+    virtual ~VineBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI VineBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void growDown(::BlockSource& region, ::BlockPos const& pos, int spawnFacings) const;
 
     MCNAPI void growSideways(::BlockSource& region, ::BlockPos const& pos, int testDirection) const;
@@ -71,12 +77,36 @@ public:
     MCNAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int _nextVineDirections(::BlockSource& region, ::BlockPos const& pos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    VineBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VineBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static int _nextVineDirections(::BlockSource& region, ::BlockPos const& pos);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool directionsContainFace(int vineDirections, uchar face);
+#endif
 
     MCNAPI static ::Block const& getBlockForFace(uchar face);
 
@@ -95,6 +125,14 @@ public:
     MCNAPI static int const& VINE_SOUTH();
 
     MCNAPI static int const& VINE_WEST();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -136,8 +174,6 @@ public:
     MCNAPI bool $canSurvive(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI ::Block const& $sanitizeFillBlock(::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

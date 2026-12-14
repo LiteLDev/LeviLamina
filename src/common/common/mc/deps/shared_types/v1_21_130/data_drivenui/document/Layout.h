@@ -17,14 +17,11 @@ struct Layout {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::variant<
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::ContainerLayout>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::Context>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormPanel>,
-            ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::Panel>>>>
+    ::std::vector<::std::variant<
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::ContainerLayout>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::Context>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::FormPanel>,
+        ::std::shared_ptr<::SharedTypes::v1_21_130::DataDrivenUI::Panel>>>
         mMarkup;
     // NOLINTEND
 
@@ -43,13 +40,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

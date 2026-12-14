@@ -28,6 +28,8 @@ public:
         ::Block const&                 block,
         ::BlockPos const&              blockPos
     ) const /*override*/;
+
+    virtual ~NeighborAwareChunkUpgrader() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -42,8 +44,6 @@ public:
         ::Block const&                 block,
         ::BlockPos const&              blockPos
     ) const;
-
-
     // NOLINTEND
 
 public:

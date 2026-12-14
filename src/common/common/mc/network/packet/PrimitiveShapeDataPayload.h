@@ -21,45 +21,60 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 namespace ScriptModuleMinecraft { class ScriptPrimitiveShape; }
+#endif
 // clang-format on
 
 struct PrimitiveShapeDataPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                                                             mNetworkId;
-    ::ll::TypedStorage<1, 2, ::std::optional<::ScriptModuleMinecraft::ScriptPrimitiveShapeType>> mShapeType;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>                                           mLocation;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>                                           mRotation;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                                             mScale;
-    ::ll::TypedStorage<4, 20, ::std::optional<::mce::Color>>                                     mColor;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                                             mTimeLeftTotalSec;
-    ::ll::TypedStorage<4, 8, ::std::optional<::DimensionType>>                                   mDimensionId;
-    ::ll::TypedStorage<8, 16, ::std::optional<::ActorUniqueID>>                                  mAttachedToId;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                                             mMaxRenderDistance;
-    ::ll::TypedStorage<
-        8,
-        72,
-        ::std::variant<
-            ::cereal::NullType,
-            ::ArrowDataPayload,
-            ::TextDataPayload,
-            ::BoxDataPayload,
-            ::LineDataPayload,
-            ::SphereDataPayload,
-            ::CylinderDataPayload,
-            ::PyramidDataPayload,
-            ::EllipsoidDataPayload,
-            ::ConeDataPayload>>
+    uint64                                                             mNetworkId;
+    ::std::optional<::ScriptModuleMinecraft::ScriptPrimitiveShapeType> mShapeType;
+    ::std::optional<::Vec3>                                            mLocation;
+    ::std::optional<::Vec3>                                            mRotation;
+    ::std::optional<float>                                             mScale;
+    ::std::optional<::mce::Color>                                      mColor;
+    ::std::optional<float>                                             mTimeLeftTotalSec;
+    ::std::optional<::DimensionType>                                   mDimensionId;
+    ::std::optional<::ActorUniqueID>                                   mAttachedToId;
+    ::std::optional<float>                                             mMaxRenderDistance;
+    ::std::variant<
+        ::cereal::NullType,
+        ::ArrowDataPayload,
+        ::TextDataPayload,
+        ::BoxDataPayload,
+        ::LineDataPayload,
+        ::SphereDataPayload,
+        ::CylinderDataPayload,
+        ::PyramidDataPayload,
+        ::EllipsoidDataPayload,
+        ::ConeDataPayload>
         mExtraDataPayload;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void applyUpdatedData(::ScriptModuleMinecraft::ScriptPrimitiveShape& existing) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::ScriptPrimitiveShape> constructShape() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~PrimitiveShapeDataPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -9,15 +9,9 @@ struct ActiveDirectoryScreenCapabilities : public ::TypedScreenCapabilities<::Ac
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk9281b0;
-    ::ll::UntypedStorage<8, 32> mUnkdfc555;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd0251e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk613328;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActiveDirectoryScreenCapabilities& operator=(ActiveDirectoryScreenCapabilities const&);
-    ActiveDirectoryScreenCapabilities(ActiveDirectoryScreenCapabilities const&);
-    ActiveDirectoryScreenCapabilities();
 
 public:
     // virtual functions
@@ -26,9 +20,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActiveDirectoryScreenCapabilities& operator=(ActiveDirectoryScreenCapabilities const&);
+    ActiveDirectoryScreenCapabilities();
+    ActiveDirectoryScreenCapabilities(ActiveDirectoryScreenCapabilities const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

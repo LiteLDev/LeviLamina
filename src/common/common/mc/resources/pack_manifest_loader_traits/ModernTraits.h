@@ -12,6 +12,12 @@ namespace PackManifestLoaderTraits {
 
 struct ModernTraits {
 public:
+    // ModernTraits inner types define
+#if !defined(LL_PLAT_A)
+    using Slices = ::std::tuple<::SharedTypes::v3_0_0::PackManifestDefinition::PackManifestDocument>;
+#endif
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void validateFunction(

@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class IceCandidatePairState : int {
-    Waiting    = 0,
-    InProgress = 1,
-    Succeeded  = 2,
-    Failed     = 3,
+    WAITING     = 0,
+    IN_PROGRESS = 1,
+    SUCCEEDED   = 2,
+    FAILED      = 3,
 };
 
 }

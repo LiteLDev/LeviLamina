@@ -9,8 +9,16 @@ struct StateVectorComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPos;
-    ::ll::TypedStorage<4, 12, ::Vec3> mPosPrev;
-    ::ll::TypedStorage<4, 12, ::Vec3> mPosDelta;
+    ::Vec3 mPos;
+    ::Vec3 mPosPrev;
+    ::Vec3 mPosDelta;
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Vec3 const& ABS_LIMIT();
+#endif
     // NOLINTEND
 };

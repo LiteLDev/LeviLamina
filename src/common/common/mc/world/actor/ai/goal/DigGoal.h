@@ -30,23 +30,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                     mMob;
-    ::ll::TypedStorage<8, 8, ::Tick>                     mGoalInitializationTick;
-    ::ll::TypedStorage<4, 4, uint>                       mIdleTimeTicks;
-    ::ll::TypedStorage<2, 2, ushort>                     mDurationTicks;
-    ::ll::TypedStorage<8, 8, ::Tick>                     mEndTick;
-    ::ll::TypedStorage<1, 1, bool>                       mAllowDigWhenNamed;
-    ::ll::TypedStorage<1, 1, bool>                       mVibrationIsDisturbance;
-    ::ll::TypedStorage<1, 1, bool>                       mSuspicionIsDisturbance;
-    ::ll::TypedStorage<1, 1, bool>                       mDigsInDaylight;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger> mOnStartEvent;
+    ::Mob&                   mMob;
+    ::Tick                   mGoalInitializationTick;
+    uint                     mIdleTimeTicks;
+    ushort                   mDurationTicks;
+    ::Tick                   mEndTick;
+    bool                     mAllowDigWhenNamed;
+    bool                     mVibrationIsDisturbance;
+    bool                     mSuspicionIsDisturbance;
+    bool                     mDigsInDaylight;
+    ::ActorDefinitionTrigger mOnStartEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DigGoal& operator=(DigGoal const&);
-    DigGoal(DigGoal const&);
-    DigGoal();
 
 public:
     // virtual functions
@@ -62,6 +56,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~DigGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -71,9 +67,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DigGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DigGoal& operator=(DigGoal const&);
+    DigGoal();
+    DigGoal(DigGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -90,8 +108,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

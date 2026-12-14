@@ -16,17 +16,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mLeftValue;
-        ::ll::TypedStorage<4, 4, float> mRightValue;
-        ::ll::TypedStorage<4, 4, float> mLeftSlope;
-        ::ll::TypedStorage<4, 4, float> mRightSlope;
+        float mLeftValue;
+        float mRightValue;
+        float mLeftSlope;
+        float mRightSlope;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<float, ::ParticleSystem::NodeParseData::Node>>> mNodeList;
+    ::std::vector<::std::pair<float, ::ParticleSystem::NodeParseData::Node>> mNodeList;
     // NOLINTEND
 };
 

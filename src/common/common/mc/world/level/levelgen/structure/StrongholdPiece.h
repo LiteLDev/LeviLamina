@@ -16,17 +16,17 @@ class SHStartPiece;
 class StrongholdPiece : public ::StructurePiece {
 public:
     // StrongholdPiece inner types define
-    enum class SmallDoorType : int {
-        Opening  = 0,
-        WoodDoor = 1,
-        Grates   = 2,
-        IronDoor = 3,
+    enum class SmallDoorType : LL_PLATVAL_CA(int, uint){
+        OPENING   = 0,
+        WOOD_DOOR = 1,
+        GRATES    = 2,
+        IRON_DOOR = 3,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::StrongholdPiece::SmallDoorType> entryDoor;
+    ::StrongholdPiece::SmallDoorType entryDoor;
     // NOLINTEND
 
 public:
@@ -68,6 +68,20 @@ public:
         int                                                 yOff,
         int                                                 zOff
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StrongholdPiece() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    StrongholdPiece();
+#endif
+
+    explicit StrongholdPiece(int);
     // NOLINTEND
 
 public:

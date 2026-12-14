@@ -4,8 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/common/CompactionStatus.h"
-#include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/world/level/storage/StorageVersion.h"
 #include "mc/world/level/storage/db_helpers/Category.h"
 
@@ -18,20 +16,25 @@ class LevelData;
 class LevelStorageObserver;
 class LevelStorageWriteBatch;
 class Player;
+namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace Core { struct LevelStorageResult; }
+namespace Core { template <typename T0> class PathBuffer; }
+#if defined(LL_PLAT_A)
+struct PlayerStorageIds;
+#endif
 struct SnapshotFilenameAndLength;
 struct WorldSaveAndExitPackTelemetryData;
-namespace Core { struct LevelStorageResult; }
 // clang-format on
 
 class LevelStorage {
 public:
     // LevelStorage inner types define
     enum class StatsType : uint {
-        Level0  = 0,
-        Level1  = 1,
-        Level2  = 2,
-        Memory  = 3,
-        Default = 0,
+        LEVEL0  = 0,
+        LEVEL1  = 1,
+        LEVEL2  = 2,
+        MEMORY  = 3,
+        DEFAULT = 0,
     };
 
 public:
@@ -116,30 +119,48 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::unique_ptr<::LevelStorageWriteBatch> createWriteBatch();
 #endif
 
-    MCAPI ::std::string getServerId(::Player const& client, bool isXboxLive);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getServerId(::Player const& client, bool isXboxLive);
 
-    MCAPI ::std::vector<::std::string> loadAllPlayerIDs(bool includeLocalPlayer) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string getServerId(::PlayerStorageIds const& playerId, bool isEditorPlayer);
+#endif
 
-    MCAPI ::std::unique_ptr<::CompoundTag> loadServerPlayerData(::Player const& client, bool isXboxLive);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::string> loadAllPlayerIDs(bool includeLocalPlayer) const;
 
-    MCAPI void save(::Player& player);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::CompoundTag> loadLocalPlayerData(bool isEditorPlayer);
 
-    MCAPI ::Bedrock::Threading::Async<void>
-    saveData(::std::string const& key, ::CompoundTag const& tag, ::DBHelpers::Category category);
+    MCNAPI ::std::unique_ptr<::CompoundTag> loadPlayerDataFromTag(::std::string_view saveTag, bool isEditorPlayer);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CompoundTag> loadServerPlayerData(
+        ::Player const& client,
+        bool            isXboxLive
+    );
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void save(::Player& player);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Threading::Async<void> saveData(
+        ::std::string const&  key,
+        ::CompoundTag const&  tag,
+        ::DBHelpers::Category category
+    );
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::std::string const& LEGACY_CONSOLE_PLAYER_PREFIX();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string const& LEGACY_CONSOLE_PLAYER_PREFIX();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& LOCAL_PLAYER_EDITOR_TAG();
+#endif
 
-    MCAPI static ::std::string const& LOCAL_PLAYER_TAG();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string const& LOCAL_PLAYER_TAG();
     // NOLINTEND
 
 public:
@@ -148,7 +169,5 @@ public:
     MCNAPI bool $clonePlayerData(::std::string_view fromKey, ::std::string_view toKey, bool isEditorPlayer);
 
     MCNAPI void $corruptLevel();
-
-
     // NOLINTEND
 };

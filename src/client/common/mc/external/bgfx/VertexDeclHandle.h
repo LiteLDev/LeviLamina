@@ -8,7 +8,7 @@ struct VertexDeclHandle {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ushort> idx;
+    ushort idx;
     // NOLINTEND
 };
 

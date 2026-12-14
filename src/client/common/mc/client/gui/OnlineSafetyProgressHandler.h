@@ -3,7 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/ProgressAnimation.h"
+#endif
 #include "mc/client/gui/ProgressHandler.h"
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/ProgressHandlerType.h"
+#endif
 #include "mc/world/actor/player/LoadingState.h"
 
 // auto generated forward declare list
@@ -24,8 +30,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::OnlineSafetyProgressHandler::State> mState;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>             mOnCancelledCallback;
+    ::OnlineSafetyProgressHandler::State mState;
+    ::std::function<void()>              mOnCancelledCallback;
     // NOLINTEND
 
 public:
@@ -46,6 +52,50 @@ public:
     virtual ::std::string getTitleText() const /*override*/;
 
     virtual ::std::string getName() const /*override*/;
+
+    virtual ~OnlineSafetyProgressHandler() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit OnlineSafetyProgressHandler(::std::function<void()> cancelledCallback);
+
+    MCNAPI void setCancelled();
+
+    MCNAPI void setDone();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit OnlineSafetyProgressHandler(::std::function<void()> cancelledCallback);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OnlineSafetyProgressHandler();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::function<void()> cancelledCallback);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

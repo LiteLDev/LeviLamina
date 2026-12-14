@@ -4,6 +4,9 @@
 
 namespace Connection {
 
-enum class UIReturnTarget : int {};
+enum class UIReturnTarget : int {
+    Default             = 0,
+    ThirdPartyServerTab = 1,
+};
 
 }

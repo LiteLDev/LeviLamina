@@ -4,11 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
+#include "mc/scripting/modules/minecraft/actor/ScriptActor.h"
 #include "mc/scripting/modules/minecraft/player/ScriptPlayer.h"
+#if defined(LL_PLAT_A)
 #include "mc/server/sim/LookDuration.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -21,14 +22,16 @@ class Vec3;
 namespace ScriptModuleGameTest { struct ScriptMoveToOptions; }
 namespace ScriptModuleGameTest { struct ScriptNavigationResult; }
 namespace ScriptModuleGameTest { struct ScriptPlayerSkinData; }
-namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace ScriptModuleMinecraft { class ScriptItemStack; }
+namespace ScriptModuleMinecraft { struct ScriptActorData; }
 namespace ScriptModuleMinecraft { struct ScriptInvalidActorError; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct Error; }
 namespace Scripting { struct InvalidArgumentError; }
 namespace Scripting { struct UnsupportedAPIError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
 namespace gametest { struct GameTestError; }
 // clang-format on
 
@@ -43,11 +46,22 @@ public:
         remove(::Actor& self) /*override*/;
 
     virtual bool isValid() const /*override*/;
+
+    virtual ~ScriptSimulatedPlayer() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptSimulatedPlayer(::Player const& player, ::Scripting::WeakLifetimeScope const& scope);
+
+    MCNAPI ScriptSimulatedPlayer(
+        ::ScriptModuleMinecraft::ScriptActorData const& playerData,
+        ::Scripting::WeakLifetimeScope const&           scope
+    );
+#endif
+
     MCNAPI ::Scripting::Result_deprecated<bool> attack(::SimulatedPlayer& self);
 
     MCNAPI ::Scripting::Result_deprecated<bool>
@@ -84,6 +98,7 @@ public:
 
     MCNAPI ::Scripting::Result_deprecated<bool> jump(::SimulatedPlayer& self);
 
+#if defined(LL_PLAT_A)
     MCNAPI ::Scripting::Result<void, ::ScriptModuleMinecraft::ScriptInvalidActorError, ::gametest::GameTestError>
     lookAtBlock(::SimulatedPlayer& self, ::Vec3 const& blockPos, ::sim::LookDuration duration);
 
@@ -95,6 +110,7 @@ public:
 
     MCNAPI ::Scripting::Result_deprecated<void>
     lookAtLocation(::SimulatedPlayer& self, ::Vec3 const& pos, ::sim::LookDuration duration);
+#endif
 
     MCNAPI ::Scripting::Result_deprecated<void>
     move(::SimulatedPlayer& self, float directionX, float directionZ, float speed);
@@ -202,8 +218,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptSimulatedPlayer(::Player const& player, ::Scripting::WeakLifetimeScope const& scope);
+
+    ScriptSimulatedPlayer(
+        ::ScriptModuleMinecraft::ScriptActorData const& playerData,
+        ::Scripting::WeakLifetimeScope const&           scope
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSimulatedPlayer();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static float _getTestRotationAngle(::SimulatedPlayer const& player);
+#endif
+
     MCNAPI static ::std::optional<::gametest::GameTestError>
     _toWorld(::SimulatedPlayer& player, ::BlockPos* blockPos, uchar* face, ::Vec3* pos);
 
@@ -212,10 +251,23 @@ public:
         ::ScriptModuleGameTest::ScriptNavigationResult navigationResult
     );
 
-    MCAPI static ::Scripting::ClassBinding bind();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Scripting::ClassBinding bind();
 
     MCNAPI static ::Scripting::StrongTypedObjectHandle<::ScriptModuleGameTest::ScriptSimulatedPlayer>
     getHandle(::Player const& player, ::Scripting::WeakLifetimeScope const& scope);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Player const& player, ::Scripting::WeakLifetimeScope const& scope);
+
+    MCNAPI void* $constructor(
+        ::ScriptModuleMinecraft::ScriptActorData const& playerData,
+        ::Scripting::WeakLifetimeScope const&           scope
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -225,8 +277,6 @@ public:
     $remove(::Actor& self);
 
     MCNAPI bool $isValid() const;
-
-
     // NOLINTEND
 
 public:

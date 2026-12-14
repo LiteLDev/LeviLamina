@@ -8,10 +8,10 @@ struct FlingGestureParameters {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                        minTouches;
-    ::ll::TypedStorage<4, 4, uint>                        maxTouches;
-    ::ll::TypedStorage<8, 8, ::std::chrono::milliseconds> maxIntervalBetweenMoves;
-    ::ll::TypedStorage<4, 4, float>                       minDistanceCm;
+    uint                        minTouches;
+    uint                        maxTouches;
+    ::std::chrono::milliseconds maxIntervalBetweenMoves;
+    float                       minDistanceCm;
     // NOLINTEND
 };
 

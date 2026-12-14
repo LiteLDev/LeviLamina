@@ -14,7 +14,7 @@ class BiomeFilterGroup : public ::FilterGroup {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BiomeFilterGroup() /*override*/ = default;
+    virtual ~BiomeFilterGroup() /*override*/;
 
     virtual ::std::shared_ptr<::FilterGroup> _createSubgroup(::FilterGroup::CollectionType type) const /*override*/;
     // NOLINTEND
@@ -26,11 +26,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BiomeFilterGroup(::FilterGroup::CollectionType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BiomeFilterGroup();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::FilterGroup> $_createSubgroup(::FilterGroup::CollectionType type) const;
-
-
     // NOLINTEND
 
 public:

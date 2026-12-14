@@ -9,6 +9,7 @@ class EntitySystems;
 // clang-format on
 
 namespace ScaleByAgeSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerSystems(::EntitySystems& systemRegistry, ::BaseGameVersion const& baseGameVersion);

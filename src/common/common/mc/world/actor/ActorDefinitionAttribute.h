@@ -9,9 +9,15 @@ struct ActorDefinitionAttribute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> name;
-    ::ll::TypedStorage<4, 4, float>          min;
-    ::ll::TypedStorage<4, 4, float>          max;
-    ::ll::TypedStorage<4, 8, ::FloatRange>   value;
+    ::std::string name;
+    float         min;
+    float         max;
+    ::FloatRange  value;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorDefinitionAttribute() = default;
     // NOLINTEND
 };

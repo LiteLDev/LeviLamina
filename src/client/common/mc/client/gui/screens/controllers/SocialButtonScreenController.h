@@ -17,22 +17,18 @@ class SocialButtonScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                    mCurrentPartyUpdateSubscription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                       mPartyProfileOptions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string> const>                 mButtonFactoryControlVector;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Parties::PartySystem>> mPartySystem;
-    ::ll::TypedStorage<1, 1, bool>                                                mIsPlayersInWorldEnabled;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                       mCurrentSocialIcon;
+    ::Bedrock::PubSub::Subscription                    mCurrentPartyUpdateSubscription;
+    ::std::vector<::std::string>                       mPartyProfileOptions;
+    ::std::vector<::std::string> const                 mButtonFactoryControlVector;
+    ::Bedrock::NonOwnerPointer<::Parties::PartySystem> mPartySystem;
+    bool                                               mIsPlayersInWorldEnabled;
+    ::std::vector<::std::string>                       mCurrentSocialIcon;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SocialButtonScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SocialButtonScreenController() /*override*/ = default;
+    virtual ~SocialButtonScreenController() /*override*/;
     // NOLINTEND
 
 public:
@@ -49,11 +45,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SocialButtonScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>          model,
         ::Bedrock::NonOwnerPointer<::Parties::PartySystem> partySystem
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

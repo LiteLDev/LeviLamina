@@ -9,6 +9,6 @@ struct TriggerJumpRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::JumpPreventionResult> mJumpPreventionResult;
+    ::JumpPreventionResult mJumpPreventionResult;
     // NOLINTEND
 };

@@ -2,28 +2,17 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/render_dragon/frame_renderer/ViewDescription.h"
-#include "mc/external/render_dragon/frame_renderer/ViewSet.h"
-#include "mc/external/render_dragon/materials/MaterialUniformOverrides.h"
-#include "mc/external/render_dragon/rendering/Camera.h"
-
 namespace dragon::framerenderer::drawutils {
 
 struct GenericPassSet {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 280, ::dragon::rendering::Camera const>                  mCamera;
-    ::ll::TypedStorage<4, 292, ::dragon::framerenderer::ViewDescription const>     mViewDesc;
-    ::ll::TypedStorage<8, 24, ::dragon::framerenderer::ViewSet const>              mViewSets;
-    ::ll::TypedStorage<8, 56, ::dragon::materials::MaterialUniformOverrides const> mGlobalOverrides;
+    ::ll::UntypedStorage<8, 280> mCamera;
+    ::ll::UntypedStorage<4, 292> mViewDesc;
+    ::ll::UntypedStorage<8, 24>  mViewSets;
+    ::ll::UntypedStorage<8, 56>  mGlobalOverrides;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GenericPassSet& operator=(GenericPassSet const&);
-    GenericPassSet();
 
 public:
     // member functions
@@ -31,18 +20,32 @@ public:
     MCNAPI GenericPassSet(::dragon::framerenderer::drawutils::GenericPassSet const&);
 
     MCNAPI ~GenericPassSet();
+
+#if defined(LL_PLAT_A)
+    MCNAPI GenericPassSet(::dragon::framerenderer::drawutils::GenericPassSet&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GenericPassSet& operator=(GenericPassSet const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::dragon::framerenderer::drawutils::GenericPassSet const&);
+    MCNAPI void* $constructor(::dragon::framerenderer::drawutils::GenericPassSet const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::dragon::framerenderer::drawutils::GenericPassSet&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

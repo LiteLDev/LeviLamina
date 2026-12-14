@@ -14,8 +14,8 @@ struct BounceComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mBounceStartPos;
-    ::ll::TypedStorage<8, 8, ::Block const*> mBounceBlock;
-    ::ll::TypedStorage<4, 4, int>            mBounceHeight;
+    ::BlockPos     mBounceStartPos;
+    ::Block const* mBounceBlock;
+    int            mBounceHeight;
     // NOLINTEND
 };

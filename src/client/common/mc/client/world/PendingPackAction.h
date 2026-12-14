@@ -13,11 +13,27 @@ struct PendingPackAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                            mPackIdVersion;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mPackName;
-    ::ll::TypedStorage<8, 8, ::ContentType>                             mPackType;
-    ::ll::TypedStorage<1, 1, ::World::PackAction>                       mPackActionType;
-    ::ll::TypedStorage<1, 2, ::std::optional<::World::PackActionError>> mPackActionError;
+    ::std::string                             mPackIdVersion;
+    ::std::string                             mPackName;
+    ::ContentType                             mPackType;
+    ::World::PackAction                       mPackActionType;
+    ::std::optional<::World::PackActionError> mPackActionError;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PendingPackAction();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

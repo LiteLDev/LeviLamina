@@ -21,24 +21,29 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::ScriptModuleMinecraft::EventFilters::ScriptHotbarEventFilterProcessedData>
-                                                                   mProcessedData;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<int>>> mAllowedSlots;
+    ::ScriptModuleMinecraft::EventFilters::ScriptHotbarEventFilterProcessedData mProcessedData;
+    ::std::optional<::std::vector<int>>                                         mAllowedSlots;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptHotbarEventFilter();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptHotbarEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptHotbarEventFilter const&);
-
-    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptHotbarEventFilter&
-    operator=(::ScriptModuleMinecraft::EventFilters::ScriptHotbarEventFilter const&);
+#endif
 
     MCNAPI ~ScriptHotbarEventFilter();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptHotbarEventFilter&
+    operator=(::ScriptModuleMinecraft::EventFilters::ScriptHotbarEventFilter const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void process();
+
+    MCNAPI bool shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptHotbarEventFilterData const& data) const;
+#endif
     // NOLINTEND
 
 public:
@@ -50,13 +55,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::EventFilters::ScriptHotbarEventFilter const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptHotbarEventFilter const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

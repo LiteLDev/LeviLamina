@@ -4,9 +4,9 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace RideableComponentHelpers { class IRideableActor; }
 struct RideableComponentData;
 struct StrictActorIDEntityContextPair;
-namespace RideableComponentHelpers { class IRideableActor; }
 // clang-format on
 
 namespace RideableComponentHelpers {

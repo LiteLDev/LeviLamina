@@ -23,6 +23,9 @@ class LevelStorage;
 class TickingAreaList;
 struct ActorUniqueID;
 struct PendingArea;
+#if defined(LL_PLAT_A)
+struct Tick;
+#endif
 struct TickingAreaDescription;
 // clang-format on
 
@@ -40,49 +43,49 @@ public:
         ActiveAndPendingStandalone = 2,
     };
 
+    using ActivePerDimension = ::std::map<::DimensionType, ::std::shared_ptr<::TickingAreaList>>;
+
+    using PendingPerDimension = ::std::unordered_map<::DimensionType, ::std::vector<::PendingArea>>;
+
     struct ScopedContext {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::mce::UUID>   mUuid;
-        ::ll::TypedStorage<8, 32, ::std::string> mName;
-        ::ll::TypedStorage<4, 48, ::Bounds>      mBounds;
-        ::ll::TypedStorage<1, 1, bool>           mFinishedLoading;
-        ::ll::TypedStorage<1, 1, bool>           mIsActive;
+        ::mce::UUID   mUuid;
+        ::std::string mName;
+        ::Bounds      mBounds;
+        bool          mFinishedLoading;
+        bool          mIsActive;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCAPI ~ScopedContext();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCFOLD void $dtor();
+#if !defined(LL_PLAT_A)
+        MCFOLD void $destructor();
+#endif
         // NOLINTEND
     };
-
-    using ActivePerDimension = ::std::map<::DimensionType, ::std::shared_ptr<::TickingAreaList>>;
-
-    using PendingPerDimension = ::std::unordered_map<::DimensionType, ::std::vector<::PendingArea>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<::DimensionType, ::std::shared_ptr<::TickingAreaList>>>   mActiveAreas;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::DimensionType, ::std::vector<::PendingArea>>> mPendingAreas;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mIsPreloadDone;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::LevelStorage> const>                    mLevelStorage;
-    ::ll::TypedStorage<4, 24, ::TickingAreaLimitPolicy const>                                      mLimitPolicy;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mPostReloadActorAdded;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnCanStartGameSaveTimerCheckSubscription;
+    ::std::map<::DimensionType, ::std::shared_ptr<::TickingAreaList>>   mActiveAreas;
+    ::std::unordered_map<::DimensionType, ::std::vector<::PendingArea>> mPendingAreas;
+    bool                                                                mIsPreloadDone;
+    ::Bedrock::NonOwnerPointer<::LevelStorage> const                    mLevelStorage;
+    ::TickingAreaLimitPolicy const                                      mLimitPolicy;
+    ::Bedrock::PubSub::Subscription                                     mPostReloadActorAdded;
+    ::Bedrock::PubSub::Subscription                                     mOnCanStartGameSaveTimerCheckSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TickingAreasManager();
 
 public:
     // member functions
@@ -108,6 +111,30 @@ public:
 
     MCNAPI void _postReloadActorAdded(::Actor& actor);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::AddTickingAreaStatus addArea(
+        ::DimensionType                       dimensionId,
+        ::std::string const&                  name,
+        ::BlockPos const&                     min,
+        ::BlockPos const&                     max,
+        ::TickingAreasManager::AreaLimitCheck limitCheck,
+        bool                                  isPersistent,
+        ::TickingAreaLoadMode                 loadMode,
+        ::LevelStorage&                       levelStorage
+    );
+
+    MCNAPI ::AddTickingAreaStatus addArea(
+        ::DimensionType                       dimensionId,
+        ::std::string const&                  name,
+        ::BlockPos const&                     center,
+        int                                   radius,
+        ::TickingAreasManager::AreaLimitCheck limitCheck,
+        bool                                  isPersistent,
+        ::TickingAreaLoadMode                 loadMode,
+        ::LevelStorage&                       levelStorage
+    );
+#endif
+
     MCNAPI void addEntityArea(::DimensionType dimensionId, ::Actor const& actor, ::LevelStorage& levelStorage);
 
     MCNAPI void addEntityArea(
@@ -124,7 +151,7 @@ public:
         ::std::shared_ptr<::TickingAreaList> const& tickingAreaList
     );
 
-    MCAPI ::TickingAreasManager::ScopedContext addTransientScopedArea(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::TickingAreasManager::ScopedContext addTransientScopedArea(
         ::DimensionType      dimensionId,
         ::std::string const& name,
         uint64               scopeKey,
@@ -133,6 +160,23 @@ public:
     );
 
     MCNAPI uint countStandaloneTickingAreas() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::TickingAreaLimitPolicy const& getLimitPolicy() const;
+
+    MCNAPI ::std::vector<::TickingAreaDescription>
+    getPendingStandaloneAreaDescriptions(::DimensionType dimensionId) const;
+
+    MCNAPI ::std::vector<::TickingAreaDescription>
+    getPendingStandaloneAreaDescriptionsByName(::DimensionType dimensionId, ::std::string const& name) const;
+
+    MCNAPI ::std::vector<::TickingAreaDescription>
+    getPendingStandaloneAreaDescriptionsByPosition(::DimensionType dimensionId, ::BlockPos const& position) const;
+
+    MCNAPI bool isPreloadDone() const;
+
+    MCNAPI void loadAreasFromSaveData(::LevelStorage& levelStorage);
+#endif
 
     MCNAPI void registerForActorManagerEvents(::IActorManagerConnector& actorManagerConnector);
 
@@ -144,7 +188,7 @@ public:
     MCNAPI ::std::vector<::TickingAreaDescription>
     removePendingAreaByPosition(::DimensionType dimensionId, ::BlockPos const& position, ::LevelStorage& levelStorage);
 
-    MCAPI void removeScopedAreas(::std::vector<::mce::UUID> const& uuids);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void removeScopedAreas(::std::vector<::mce::UUID> const& uuids);
 
     MCNAPI ::std::vector<::TickingAreaDescription> setPendingAreaLoadModeByName(
         ::DimensionType       dimensionId,
@@ -160,7 +204,21 @@ public:
         ::LevelStorage&       levelStorage
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void tick(::Tick const& currentTick);
+#endif
+
     MCNAPI void update(::Level& level, ::LevelStorage& levelStorage);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~TickingAreasManager();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TickingAreasManager();
     // NOLINTEND
 
 public:
@@ -177,6 +235,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NonOwnerPointer<::LevelStorage> levelStorage, ::TickingAreaLimitPolicy limitPolicy);
+    MCNAPI void*
+    $constructor(::Bedrock::NonOwnerPointer<::LevelStorage> levelStorage, ::TickingAreaLimitPolicy limitPolicy);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -7,10 +7,35 @@
 class IRandom;
 // clang-format on
 
-struct RandomOwnerComponent {
+struct RandomOwnerComponent : public ::ll::IndirectReturn<RandomOwnerComponent> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IRandom>> mRandom;
+    ::std::unique_ptr<::IRandom> mRandom;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RandomOwnerComponent(::std::unique_ptr<::IRandom>);
+
+    RandomOwnerComponent(::RandomOwnerComponent&&) = default;
+
+    ::RandomOwnerComponent& operator=(::RandomOwnerComponent&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RandomOwnerComponent& operator=(RandomOwnerComponent const&);
+    RandomOwnerComponent();
+    RandomOwnerComponent(RandomOwnerComponent const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    RandomOwnerComponent& operator=(RandomOwnerComponent const&);
+    RandomOwnerComponent();
+#endif
     // NOLINTEND
 };

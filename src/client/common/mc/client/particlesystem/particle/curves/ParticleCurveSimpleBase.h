@@ -19,15 +19,15 @@ class ParticleCurveSimpleBase : public ::ParticleSystem::ParticleCurveBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpressionNode>> mCurveNodes;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                mInputExpr;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                mHorizontalRange;
+    ::std::vector<::ExpressionNode> mCurveNodes;
+    ::ExpressionNode                mInputExpr;
+    ::ExpressionNode                mHorizontalRange;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ParticleCurveSimpleBase() /*override*/ = default;
+    virtual ~ParticleCurveSimpleBase() /*override*/;
 
     virtual void parseJson(
         ::ConstDeserializeDataParams const& deserializeDataParams,
@@ -44,12 +44,28 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void
     $parseJson(::ConstDeserializeDataParams const& deserializeDataParams, ::HashedString const& molangVariableName);
 
     MCNAPI void $evaluateCurve(::RenderParams& renderParams);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

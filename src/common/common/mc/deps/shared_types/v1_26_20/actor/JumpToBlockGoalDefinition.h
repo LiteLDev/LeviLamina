@@ -18,22 +18,26 @@ struct JumpToBlockGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                   mSearchWidth;
-    ::ll::TypedStorage<4, 4, int>                                                   mSearchHeight;
-    ::ll::TypedStorage<4, 4, int>                                                   mMinPathLength;
-    ::ll::TypedStorage<4, 4, int>                                                   mMinDistance;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                             mCooldownTime;
-    ::ll::TypedStorage<4, 4, float>                                                 mScaleFactor;
-    ::ll::TypedStorage<4, 4, float>                                                 mMaxVelocity;
-    ::ll::TypedStorage<4, 4, float>                                                 mPreferredBlocksChance;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ItemDescriptor>> mPreferredBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ItemDescriptor>> mForbiddenBlocks;
+    int                                                  mSearchWidth;
+    int                                                  mSearchHeight;
+    int                                                  mMinPathLength;
+    int                                                  mMinDistance;
+    ::SharedTypes::FloatRange                            mCooldownTime;
+    float                                                mScaleFactor;
+    float                                                mMaxVelocity;
+    float                                                mPreferredBlocksChance;
+    ::std::vector<::SharedTypes::Legacy::ItemDescriptor> mPreferredBlocks;
+    ::std::vector<::SharedTypes::Legacy::ItemDescriptor> mForbiddenBlocks;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI bool operator==(::SharedTypes::v1_26_20::JumpToBlockGoalDefinition const&) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~JumpToBlockGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -45,7 +49,33 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static float const& DEFAULT_MAX_VELOCITY();
+
+    MCNAPI static int const& DEFAULT_MIN_DISTANCE();
+
+    MCNAPI static int const& DEFAULT_MIN_PATH_LENGTH();
+
+    MCNAPI static float const& DEFAULT_PREFERRED_BLOCKS_CHANCE();
+
+    MCNAPI static float const& DEFAULT_SCALE_FACTOR();
+
+    MCNAPI static int const& DEFAULT_SEARCH_HEIGHT();
+
+    MCNAPI static int const& DEFAULT_SEARCH_WIDTH();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

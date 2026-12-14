@@ -9,7 +9,9 @@
 // clang-format off
 class IStructureTemplateManager;
 class StructurePoolElement;
+#if defined(LL_PLAT_C)
 namespace JigsawStructureUtils { class StructureElementId; }
+#endif
 // clang-format on
 
 class JigsawStructureElementRegistry {
@@ -20,25 +22,48 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::StructurePoolElement>>>
-        mElementLookupMap;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::StructurePoolElement>> mElementLookupMap;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+    MCNAPI ~JigsawStructureElementRegistry();
+
+#if defined(LL_PLAT_C)
     MCNAPI ::StructurePoolElement const* _lookupById(::JigsawStructureUtils::StructureElementId const& id) const;
 #endif
 
-    MCAPI ::StructurePoolElement const* lookupByName(::std::string name) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePoolElement const* lookupByName(::std::string name) const;
 
     MCNAPI ::StructurePoolElement const* lookupEmptyElement() const;
 
-    MCAPI ::StructurePoolElement const&
-    registerElement(::std::string name, ::std::unique_ptr<::StructurePoolElement>&& element);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePoolElement const& registerElement(
+        ::std::string                               name,
+        ::std::unique_ptr<::StructurePoolElement>&& element
+    );
 
     MCNAPI ::StructurePoolElement const&
     registerEmptyElement(::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    JigsawStructureElementRegistry() = default;
+
+    JigsawStructureElementRegistry(::JigsawStructureElementRegistry const&) = default;
+
+    JigsawStructureElementRegistry(::JigsawStructureElementRegistry&&) = default;
+
+    ::JigsawStructureElementRegistry& operator=(::JigsawStructureElementRegistry const&) = default;
+
+    ::JigsawStructureElementRegistry& operator=(::JigsawStructureElementRegistry&&) = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

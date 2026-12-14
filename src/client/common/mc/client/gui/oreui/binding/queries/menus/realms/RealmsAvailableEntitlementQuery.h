@@ -4,10 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#include "mc/server/commands/edu/SubscriptionType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -21,18 +19,19 @@ class RealmsAvailableEntitlementQuery : public ::OreUI::QueryBase<::OreUI::Realm
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsEntitlementManager>>
-                                                              mRealmsEntitlementManager;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mHasAvailableRealmsCoreEntitlement;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mHasAvailableRealmsPlusEntitlement;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mHasAvailableRealmsProEntitlement;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::SubscriptionType, ::SubscriptionType>> mNextUnusedRealmsEntitlement;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mEntitlementsChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsEntitlementManager> mRealmsEntitlementManager;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                  mHasAvailableRealmsCoreEntitlement;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                  mHasAvailableRealmsPlusEntitlement;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                  mHasAvailableRealmsProEntitlement;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                  mNextUnusedRealmsEntitlement;
+    ::Bedrock::PubSub::Subscription                                   mEntitlementsChangedSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RealmsAvailableEntitlementQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RealmsAvailableEntitlementQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -43,15 +42,45 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsAvailableEntitlementQuery();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[53]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

@@ -8,15 +8,9 @@ struct SupportedBindingModule {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 96> mUnkd2fac2;
-    ::ll::UntypedStorage<8, 24> mUnke4d2f8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 80)> mUnka32aca;
+    ::ll::UntypedStorage<8, 24>                    mUnkcdcff5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SupportedBindingModule& operator=(SupportedBindingModule const&);
-    SupportedBindingModule(SupportedBindingModule const&);
-    SupportedBindingModule();
 
 public:
     // member functions
@@ -25,9 +19,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SupportedBindingModule& operator=(SupportedBindingModule const&);
+    SupportedBindingModule();
+    SupportedBindingModule(SupportedBindingModule const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

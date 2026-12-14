@@ -3,14 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
+#if !defined(LL_PLAT_A)
+#include "mc/external/webrtc/FrameTransformerHost.h"
+#endif
 #include "mc/external/webrtc/ObserverInterface.h"
+#if !defined(LL_PLAT_A)
+#include "mc/external/webrtc/RefCountInterface.h"
+#endif
+#include "mc/external/webrtc/RtpSenderInterface.h"
 #include "mc/external/webrtc/RtpSenderInternal.h"
 #include "mc/external/webrtc/VideoEncoderFactory.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class DtlsTransportInterface; }
 namespace webrtc { class Environment; }
 namespace webrtc { class FrameEncryptorInterface; }
@@ -23,6 +29,7 @@ namespace webrtc { class Thread; }
 namespace webrtc { struct Codec; }
 namespace webrtc { struct RtpEncodingParameters; }
 namespace webrtc { struct RtpParameters; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -48,35 +55,29 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>  mUnk6aae6a;
-    ::ll::UntypedStorage<8, 8>   mUnkfc2f92;
-    ::ll::UntypedStorage<8, 8>   mUnkf356b9;
-    ::ll::UntypedStorage<4, 4>   mUnka71bc1;
-    ::ll::UntypedStorage<1, 1>   mUnk3a48da;
-    ::ll::UntypedStorage<1, 1>   mUnk6b9467;
-    ::ll::UntypedStorage<4, 4>   mUnkec7d87;
-    ::ll::UntypedStorage<8, 32>  mUnkef6f22;
-    ::ll::UntypedStorage<8, 24>  mUnkf68939;
-    ::ll::UntypedStorage<8, 192> mUnkd68b10;
-    ::ll::UntypedStorage<8, 24>  mUnk57c40c;
-    ::ll::UntypedStorage<8, 8>   mUnkb7db18;
-    ::ll::UntypedStorage<8, 8>   mUnkffabe7;
-    ::ll::UntypedStorage<8, 8>   mUnk92bc60;
-    ::ll::UntypedStorage<8, 8>   mUnke1b367;
-    ::ll::UntypedStorage<8, 40>  mUnkb914f5;
-    ::ll::UntypedStorage<8, 24>  mUnk37c703;
-    ::ll::UntypedStorage<8, 8>   mUnk7d6a99;
-    ::ll::UntypedStorage<8, 8>   mUnkfe7880;
-    ::ll::UntypedStorage<1, 1>   mUnk36b929;
-    ::ll::UntypedStorage<8, 8>   mUnk3e58b8;
-    ::ll::UntypedStorage<8, 8>   mUnk662028;
+    ::ll::UntypedStorage<8, 40>                      mUnk4a83fa;
+    ::ll::UntypedStorage<8, 8>                       mUnk5af43d;
+    ::ll::UntypedStorage<8, 8>                       mUnk4b51ee;
+    ::ll::UntypedStorage<4, 4>                       mUnkbc0959;
+    ::ll::UntypedStorage<1, 1>                       mUnk3a48da;
+    ::ll::UntypedStorage<1, 1>                       mUnk6b9467;
+    ::ll::UntypedStorage<4, 4>                       mUnkd6beaa;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>   mUnkcdcc58;
+    ::ll::UntypedStorage<8, 24>                      mUnkbc758f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(192, 168)> mUnk27eb55;
+    ::ll::UntypedStorage<8, 24>                      mUnk8b824a;
+    ::ll::UntypedStorage<8, 8>                       mUnk68f4c5;
+    ::ll::UntypedStorage<8, 8>                       mUnk804b36;
+    ::ll::UntypedStorage<8, 8>                       mUnkffba3e;
+    ::ll::UntypedStorage<8, 8>                       mUnk6bc130;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)>   mUnk91fff3;
+    ::ll::UntypedStorage<8, 24>                      mUnkd87d22;
+    ::ll::UntypedStorage<8, 8>                       mUnk7cb588;
+    ::ll::UntypedStorage<8, 8>                       mUnkeeed55;
+    ::ll::UntypedStorage<1, 1>                       mUnk36b929;
+    ::ll::UntypedStorage<8, 8>                       mUnk454273;
+    ::ll::UntypedStorage<8, 8>                       mUnk3e508c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpSenderBase& operator=(RtpSenderBase const&);
-    RtpSenderBase(RtpSenderBase const&);
-    RtpSenderBase();
 
 public:
     // virtual functions
@@ -182,8 +183,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::webrtc::RTCError CheckSetParameters(::webrtc::RtpParameters const& parameters);
-
     MCNAPI RtpSenderBase(
         ::webrtc::Environment const&                 env,
         ::webrtc::Thread*                            worker_thread,
@@ -191,13 +190,23 @@ public:
         ::webrtc::RtpSenderBase::SetStreamsObserver* set_streams_observer
     );
 
+    MCNAPI ::webrtc::RTCError CheckSetParameters(::webrtc::RtpParameters const& parameters);
+
     MCNAPI void SetEncoderSelectorOnChannel();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpSenderBase& operator=(RtpSenderBase const&);
+    RtpSenderBase();
+    RtpSenderBase(RtpSenderBase const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&                 env,
         ::webrtc::Thread*                            worker_thread,
         ::std::string const&                         id,
@@ -208,7 +217,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -295,8 +304,6 @@ public:
     MCNAPI void $AddTrackToStats();
 
     MCNAPI void $RemoveTrackFromStats();
-
-
     // NOLINTEND
 
 public:
@@ -304,9 +311,15 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftable();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForFrameTransformerHost();
 
     MCNAPI static void** $vftableForRefCountInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForObserverInterface();
+#endif
     // NOLINTEND
 };
 

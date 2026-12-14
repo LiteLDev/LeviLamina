@@ -17,42 +17,52 @@ struct BiomeConditions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                         mWeight;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_60::Spawn::Herd>>        mHerds;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_60::Spawn::PermuteType>> mPermuteType;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData>                  mBiomeFilter;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mMobEvent;
+    int                                                        mWeight;
+    ::std::vector<::SharedTypes::v1_21_60::Spawn::Herd>        mHerds;
+    ::std::vector<::SharedTypes::v1_21_60::Spawn::PermuteType> mPermuteType;
+    ::SharedTypes::v1_21_20::FilterGroupData                   mBiomeFilter;
+    ::std::string                                              mMobEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BiomeConditions& operator=(BiomeConditions const&);
-    BiomeConditions();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI BiomeConditions(::SharedTypes::v1_21_60::Spawn::BiomeConditions&&);
-
     MCNAPI BiomeConditions(::SharedTypes::v1_21_60::Spawn::BiomeConditions const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI BiomeConditions(::SharedTypes::v1_21_60::Spawn::BiomeConditions&&);
+#endif
+
+    MCNAPI ~BiomeConditions();
 
     MCNAPI bool operator==(::SharedTypes::v1_21_60::Spawn::BiomeConditions const&) const;
 
-    MCNAPI ~BiomeConditions();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_60::Spawn::BiomeConditions&
+    operator=(::SharedTypes::v1_21_60::Spawn::BiomeConditions&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BiomeConditions& operator=(BiomeConditions const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_60::Spawn::BiomeConditions&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_60::Spawn::BiomeConditions const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_21_60::Spawn::BiomeConditions const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_60::Spawn::BiomeConditions&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

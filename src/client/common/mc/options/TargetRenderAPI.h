@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class TargetRenderAPI : uchar {};
+enum class TargetRenderAPI : uchar {
+    Default      = 0,
+    Experimental = 1,
+};

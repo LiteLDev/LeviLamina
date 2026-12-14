@@ -16,9 +16,9 @@ struct ScriptProgressKeyFrame {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                         mAlpha;
-    ::ll::TypedStorage<4, 4, float>                         mTime;
-    ::ll::TypedStorage<4, 8, ::std::optional<::EasingType>> mEasingFunc;
+    float                         mAlpha;
+    float                         mTime;
+    ::std::optional<::EasingType> mEasingFunc;
     // NOLINTEND
 
 public:

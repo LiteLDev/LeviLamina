@@ -12,13 +12,13 @@ struct VanillaBlockData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                       mBlockID;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::MaterialType>                     mMaterial;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_26_20::BlockDefinition::BlockArchetype> mBlockArchetype;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                                    mTranslucency;
-    ::ll::TypedStorage<1, 1, bool>                                                      mCanDampenVibrations;
-    ::ll::TypedStorage<1, 1, bool>                                                      mCanOccludeVibrations;
-    ::ll::TypedStorage<1, 1, bool>                                                      mRequiresCorrectToolForDrops;
+    int                                                      mBlockID;
+    ::SharedTypes::v1_26_20::MaterialType                    mMaterial;
+    ::SharedTypes::v1_26_20::BlockDefinition::BlockArchetype mBlockArchetype;
+    ::std::optional<float>                                   mTranslucency;
+    bool                                                     mCanDampenVibrations;
+    bool                                                     mCanOccludeVibrations;
+    bool                                                     mRequiresCorrectToolForDrops;
     // NOLINTEND
 
 public:
@@ -30,13 +30,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& VanillaBlockArchetypeId();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

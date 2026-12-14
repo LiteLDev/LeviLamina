@@ -16,27 +16,15 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 1> mUnkf551f8;
+        ::ll::UntypedStorage<1, 1> mUnkcdf3dc;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Definition& operator=(Definition const&);
-        Definition(Definition const&);
-        Definition();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnkccae47;
+    ::ll::UntypedStorage<1, 1> mUnk32d835;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DetectObstacle& operator=(DetectObstacle const&);
-    DetectObstacle(DetectObstacle const&);
-    DetectObstacle();
 };
 
 } // namespace AgentComponents

@@ -4,6 +4,10 @@
 
 namespace Realms {
 
-enum class OptInState : int {};
+enum class OptInState : int {
+    Opt_In  = 0,
+    Opt_Out = 1,
+    None    = 2,
+};
 
 }

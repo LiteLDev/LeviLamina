@@ -4,21 +4,34 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/EasingType.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#endif
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#include "mc/server/commands/CommandPosition.h"
+#endif
 #include "mc/server/commands/CommandPositionFloat.h"
 #include "mc/server/commands/CommandSelector.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandSelectorBase.h"
+#endif
 #include "mc/server/commands/RelativeFloat.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if !defined(LL_PLAT_A)
 class BaseGameVersion;
+#endif
 class CommandOrigin;
 class CommandOutput;
 class CommandRegistry;
 class Player;
-struct ServerCameraStatesComponent;
 namespace SharedTypes::v1_26_50 { struct CameraPreset; }
+struct ServerCameraStatesComponent;
 // clang-format on
 
 class CameraCommand : public ::Command {
@@ -51,57 +64,59 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Player>>        mPlayerTargets;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mCommandMode;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mCameraPresetName;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mEasingOption;
-    ::ll::TypedStorage<4, 4, ::EasingType>                         mEasingType;
-    ::ll::TypedStorage<4, 4, float>                                mEasingTime;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mPosOption;
-    ::ll::TypedStorage<4, 16, ::CommandPositionFloat>              mPos;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mRotOption;
-    ::ll::TypedStorage<4, 8, ::RelativeFloat>                      mRotX;
-    ::ll::TypedStorage<4, 8, ::RelativeFloat>                      mRotY;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mFacingOption;
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Actor>>         mFacingEntity;
-    ::ll::TypedStorage<4, 16, ::CommandPositionFloat>              mFacingPos;
-    ::ll::TypedStorage<1, 1, bool>                                 mFacingIsPosition;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mDefaultOption;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mViewOffsetOption;
-    ::ll::TypedStorage<4, 4, float>                                mViewOffsetX;
-    ::ll::TypedStorage<4, 4, float>                                mViewOffsetY;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mEntityOffsetOption;
-    ::ll::TypedStorage<4, 4, float>                                mEntityOffsetX;
-    ::ll::TypedStorage<4, 4, float>                                mEntityOffsetY;
-    ::ll::TypedStorage<4, 4, float>                                mEntityOffsetZ;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mAttachOption;
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Actor>>         mAttachToEntity;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mTargetEntityOption;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mTargetOffsetOption;
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Actor>>         mTargetEntity;
-    ::ll::TypedStorage<4, 4, float>                                mTargetCenterOffsetX;
-    ::ll::TypedStorage<4, 4, float>                                mTargetCenterOffsetY;
-    ::ll::TypedStorage<4, 4, float>                                mTargetCenterOffsetZ;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mTimeOption;
-    ::ll::TypedStorage<4, 4, float>                                mFadeInSeconds;
-    ::ll::TypedStorage<4, 4, float>                                mHoldSeconds;
-    ::ll::TypedStorage<4, 4, float>                                mFadeOutSeconds;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mColorOption;
-    ::ll::TypedStorage<4, 4, int>                                  mFadeColorR;
-    ::ll::TypedStorage<4, 4, int>                                  mFadeColorG;
-    ::ll::TypedStorage<4, 4, int>                                  mFadeColorB;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mFovOption;
-    ::ll::TypedStorage<4, 4, ::EasingType>                         mFovEasingType;
-    ::ll::TypedStorage<4, 4, float>                                mFieldOfView;
-    ::ll::TypedStorage<4, 4, float>                                mFovEasingTime;
-    ::ll::TypedStorage<1, 1, ::CameraCommand::CameraCommandOption> mSplineOption;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mSplineName;
+    ::CommandSelector<::Player>          mPlayerTargets;
+    ::CameraCommand::CameraCommandOption mCommandMode;
+    ::std::string                        mCameraPresetName;
+    ::CameraCommand::CameraCommandOption mEasingOption;
+    ::EasingType                         mEasingType;
+    float                                mEasingTime;
+    ::CameraCommand::CameraCommandOption mPosOption;
+    ::CommandPositionFloat               mPos;
+    ::CameraCommand::CameraCommandOption mRotOption;
+    ::RelativeFloat                      mRotX;
+    ::RelativeFloat                      mRotY;
+    ::CameraCommand::CameraCommandOption mFacingOption;
+    ::CommandSelector<::Actor>           mFacingEntity;
+    ::CommandPositionFloat               mFacingPos;
+    bool                                 mFacingIsPosition;
+    ::CameraCommand::CameraCommandOption mDefaultOption;
+    ::CameraCommand::CameraCommandOption mViewOffsetOption;
+    float                                mViewOffsetX;
+    float                                mViewOffsetY;
+    ::CameraCommand::CameraCommandOption mEntityOffsetOption;
+    float                                mEntityOffsetX;
+    float                                mEntityOffsetY;
+    float                                mEntityOffsetZ;
+    ::CameraCommand::CameraCommandOption mAttachOption;
+    ::CommandSelector<::Actor>           mAttachToEntity;
+    ::CameraCommand::CameraCommandOption mTargetEntityOption;
+    ::CameraCommand::CameraCommandOption mTargetOffsetOption;
+    ::CommandSelector<::Actor>           mTargetEntity;
+    float                                mTargetCenterOffsetX;
+    float                                mTargetCenterOffsetY;
+    float                                mTargetCenterOffsetZ;
+    ::CameraCommand::CameraCommandOption mTimeOption;
+    float                                mFadeInSeconds;
+    float                                mHoldSeconds;
+    float                                mFadeOutSeconds;
+    ::CameraCommand::CameraCommandOption mColorOption;
+    int                                  mFadeColorR;
+    int                                  mFadeColorG;
+    int                                  mFadeColorB;
+    ::CameraCommand::CameraCommandOption mFovOption;
+    ::EasingType                         mFovEasingType;
+    float                                mFieldOfView;
+    float                                mFovEasingTime;
+    ::CameraCommand::CameraCommandOption mSplineOption;
+    ::std::string                        mSplineName;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~CameraCommand() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -111,6 +126,12 @@ public:
         ::CommandOrigin const&                                origin,
         ::std::function<void(::ServerCameraStatesComponent&)> callback
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CameraCommand() = default;
     // NOLINTEND
 
 public:
@@ -128,14 +149,30 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::BaseGameVersion const& REMOVE_IGNORE_STARTING_VALUE_COMPONENT_VERSION();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -3,16 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
 #include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/PacingController.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class DataSize; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class RtcpFeedbackSenderInterface; }
+#endif
 namespace webrtc { class RtpPacketToSend; }
 namespace webrtc { class RtpRtcpInterface; }
 namespace webrtc { struct PacedPacketInfo; }
+#if defined(LL_PLAT_A)
+namespace webrtc::rtcp { class RtcpPacket; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -21,26 +27,21 @@ class PacketRouter : public ::webrtc::PacingController::PacketSender {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnk3e3400;
-    ::ll::UntypedStorage<8, 64> mUnk621066;
-    ::ll::UntypedStorage<8, 16> mUnk9cd181;
-    ::ll::UntypedStorage<8, 8>  mUnkd321a7;
-    ::ll::UntypedStorage<8, 24> mUnk13d7c6;
-    ::ll::UntypedStorage<8, 24> mUnk7ca385;
-    ::ll::UntypedStorage<8, 24> mUnk15bfe9;
-    ::ll::UntypedStorage<8, 8>  mUnk7b2465;
-    ::ll::UntypedStorage<8, 8>  mUnk678034;
-    ::ll::UntypedStorage<1, 1>  mUnk3e85c7;
-    ::ll::UntypedStorage<1, 1>  mUnkba24d4;
-    ::ll::UntypedStorage<8, 32> mUnkd39471;
-    ::ll::UntypedStorage<8, 24> mUnkae9644;
-    ::ll::UntypedStorage<8, 16> mUnk199a69;
+    ::ll::UntypedStorage<1, 1>                     mUnk4fae5c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk80466d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnka32acd;
+    ::ll::UntypedStorage<8, 8>                     mUnk334532;
+    ::ll::UntypedStorage<8, 24>                    mUnk4ff003;
+    ::ll::UntypedStorage<8, 24>                    mUnk1a9278;
+    ::ll::UntypedStorage<8, 24>                    mUnke4a3d3;
+    ::ll::UntypedStorage<8, 8>                     mUnkb2358f;
+    ::ll::UntypedStorage<8, 8>                     mUnk678034;
+    ::ll::UntypedStorage<1, 1>                     mUnk3e85c7;
+    ::ll::UntypedStorage<1, 1>                     mUnkba24d4;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 32> mUnkdfab00;
+    ::ll::UntypedStorage<8, 24>                    mUnk307d58;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk881dc5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PacketRouter& operator=(PacketRouter const&);
-    PacketRouter(PacketRouter const&);
 
 public:
     // virtual functions
@@ -67,6 +68,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI PacketRouter();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void AddReceiveRtpModule(::webrtc::RtcpFeedbackSenderInterface* rtcp_sender, bool remb_candidate);
+
+    MCNAPI void AddRembModuleCandidate(::webrtc::RtcpFeedbackSenderInterface* candidate_module, bool media_sender);
+#endif
+
     MCNAPI void AddSendRtpModule(::webrtc::RtpRtcpInterface* rtp_module, bool remb_candidate);
 
     MCNAPI void AddSendRtpModuleToMap(::webrtc::RtpRtcpInterface* rtp_module, uint ssrc);
@@ -75,15 +84,28 @@ public:
 
     MCNAPI void DetermineActiveRembModule();
 
-    MCNAPI PacketRouter();
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    MaybeRemoveRembModuleCandidate(::webrtc::RtcpFeedbackSenderInterface* candidate_module, bool media_sender);
+#endif
 
     MCNAPI void RegisterNotifyBweCallback(
         ::absl::AnyInvocable<void(::webrtc::RtpPacketToSend const&, ::webrtc::PacedPacketInfo const&)> callback
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void RemoveReceiveRtpModule(::webrtc::RtcpFeedbackSenderInterface* rtcp_sender);
+#endif
+
     MCNAPI void RemoveSendRtpModule(::webrtc::RtpRtcpInterface* rtp_module);
 
     MCNAPI void RemoveSendRtpModuleFromMap(uint ssrc);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void SendCombinedRtcpPacket(::std::vector<::std::unique_ptr<::webrtc::rtcp::RtcpPacket>> packets);
+
+    MCNAPI void SendRemb(int64 bitrate_bps, ::std::vector<uint> ssrcs);
+#endif
 
     MCNAPI bool SupportsRtxPayloadPadding() const;
 
@@ -91,15 +113,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PacketRouter(::webrtc::PacketRouter const&) = default;
+
+    ::webrtc::PacketRouter& operator=(::webrtc::PacketRouter const&) = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -117,8 +147,6 @@ public:
     MCNAPI ::std::optional<uint> $GetRtxSsrcForMedia(uint ssrc) const;
 
     MCNAPI void $OnBatchComplete();
-
-
     // NOLINTEND
 
 public:

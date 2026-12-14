@@ -13,14 +13,17 @@ struct PresenceConfiguration {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnkff5807;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk479907;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PresenceConfiguration& operator=(PresenceConfiguration const&);
-    PresenceConfiguration(PresenceConfiguration const&);
     PresenceConfiguration();
+#endif
+    // NOLINTEND
 
 public:
     // static functions

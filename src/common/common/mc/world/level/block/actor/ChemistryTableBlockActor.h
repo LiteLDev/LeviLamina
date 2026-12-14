@@ -28,23 +28,19 @@ class ChemistryTableBlockActor : public ::VanillaBlockActor, public ::Container 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorUniqueID>>      mOpenedPlayer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LabTableReaction>>   mCurReaction;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CraftableCompounds>> mCraftableCompounds;
-    ::ll::TypedStorage<8, 1368, ::ItemStack[9]>                       mItems;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                           mPendingReactionOutput;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsTableTypeCached;
-    ::ll::TypedStorage<8, 48, ::HashedString>                         mCachedTableType;
+    ::std::unique_ptr<::ActorUniqueID>      mOpenedPlayer;
+    ::std::unique_ptr<::LabTableReaction>   mCurReaction;
+    ::std::unique_ptr<::CraftableCompounds> mCraftableCompounds;
+    ::ItemStack                             mItems[9];
+    ::ItemStack                             mPendingReactionOutput;
+    bool                                    mIsTableTypeCached;
+    ::HashedString                          mCachedTableType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChemistryTableBlockActor();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ChemistryTableBlockActor() /*override*/ = default;
+    virtual ~ChemistryTableBlockActor() /*override*/;
 
     virtual ::Container* getContainer() /*override*/;
 
@@ -82,16 +78,16 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit ChemistryTableBlockActor(::BlockPos const& pos);
 
-#ifdef LL_PLAT_C
     MCNAPI ::HashedString const& _getType(::BlockSource& region);
-#endif
 
-#ifdef LL_PLAT_S
-    MCNAPI ::HashedString const& _getType(::BlockSource& region);
-#endif
-
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void clientLabTablePacket(::LabTablePacket const& packet, ::BlockSource& region);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isReactionInProgress();
+
+    MCNAPI bool isSameType(::HashedString const& type) const;
 #endif
 
     MCNAPI void playerOpenLabTable(::Player& player);
@@ -104,9 +100,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChemistryTableBlockActor();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos);
+    MCNAPI void* $constructor(::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -141,7 +149,21 @@ public:
         int                                            count,
         ::std::function<void(int, ::ItemStack const&)> onNetIdChanged
     );
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForContainer();
+
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+#endif
     // NOLINTEND
 };

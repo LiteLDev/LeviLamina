@@ -14,6 +14,18 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptWorldClockReloadNewWorldClockError : public ::Scripting::BaseError {
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptWorldClockReloadNewWorldClockError(::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldClockReloadNewWorldClockError();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ErrorBinding bind();

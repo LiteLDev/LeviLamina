@@ -6,8 +6,8 @@ struct ItemIconInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
-    ::ll::TypedStorage<4, 4, int>            mFrame;
-    ::ll::TypedStorage<4, 4, int>            mAtlasTotalFrames;
+    ::std::string mName;
+    int           mFrame;
+    int           mAtlasTotalFrames;
     // NOLINTEND
 };

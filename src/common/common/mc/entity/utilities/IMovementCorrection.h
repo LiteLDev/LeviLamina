@@ -16,34 +16,38 @@ struct IMovementCorrection {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IMovementCorrection() = default;
+#endif
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_A)
+    virtual ~IMovementCorrection();
+#endif
+
     virtual ::AdvanceFrameResult
     getAdvanceFrameResult(::MovementDataExtractionUtility::SnapshotAccessor const& snapshot);
-#else // LL_PLAT_C
-    virtual ::AdvanceFrameResult getAdvanceFrameResult(::MovementDataExtractionUtility::SnapshotAccessor const& entity);
-#endif
 
     virtual void advanceLiveFrame(::Actor&, ::std::optional<uint64>) = 0;
 
     virtual ::std::bitset<2> getCorrectionTypeBitset() const = 0;
 
-#ifdef LL_PLAT_S
     virtual void advanceFrame(::EntityContext& rewindEntity) const = 0;
-#else // LL_PLAT_C
-    virtual void advanceFrame(::EntityContext& entity) const = 0;
-#endif
+    // NOLINTEND
 
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI ::AdvanceFrameResult $getAdvanceFrameResult(::MovementDataExtractionUtility::SnapshotAccessor const& entity);
+#if !defined(LL_PLAT_S)
+    MCNAPI ::AdvanceFrameResult
+    $getAdvanceFrameResult(::MovementDataExtractionUtility::SnapshotAccessor const& snapshot);
 #endif
-
-
     // NOLINTEND
 };

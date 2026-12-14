@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/scoped_refptr.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class FecController; }
@@ -32,6 +29,7 @@ namespace webrtc { struct RtpSenderFrameEncryptionConfig; }
 namespace webrtc { struct RtpSenderObservers; }
 namespace webrtc { struct RtpState; }
 namespace webrtc { struct SentPacketInfo; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -40,7 +38,13 @@ class RtpTransportControllerSendInterface {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~RtpTransportControllerSendInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~RtpTransportControllerSendInterface() = default;
+#endif
 
     virtual ::webrtc::PacketRouter* packet_router() = 0;
 
@@ -119,13 +123,17 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

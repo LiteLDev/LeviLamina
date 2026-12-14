@@ -3,19 +3,27 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakFromThisBase.h"
+#endif
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakHandleFromThis.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakTypedObjectHandle.h"
+#endif
 #include "mc/scripting/modules/minecraft_net/events/IScriptNetworkBeforeEvents.h"
 
 // auto generated forward declare list
 // clang-format off
 class ServerLevel;
-struct IncomingPacketEvent;
-struct OutgoingPacketEvent;
 namespace ScriptModuleMinecraftNet { struct ScriptPacketReceiveBeforeEvent; }
 namespace ScriptModuleMinecraftNet { struct ScriptPacketSendBeforeEvent; }
+#if !defined(LL_PLAT_A)
 namespace Scripting { class ModuleBindingBuilder; }
+#endif
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+struct IncomingPacketEvent;
+struct OutgoingPacketEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraftNet {
@@ -26,23 +34,23 @@ class ScriptNetworkBeforeEvents
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnka62ae6;
-    ::ll::UntypedStorage<8, 8>  mUnk3f8513;
-    ::ll::UntypedStorage<8, 16> mUnk6a86ea;
-    ::ll::UntypedStorage<8, 32> mUnk6ff13e;
-    ::ll::UntypedStorage<8, 32> mUnka9ad96;
+    ::ll::UntypedStorage<8, 16> mUnkb72781;
+    ::ll::UntypedStorage<8, 8>  mUnka704a0;
+    ::ll::UntypedStorage<8, 16> mUnke2f6c6;
+    ::ll::UntypedStorage<8, 32> mUnk35e4f9;
+    ::ll::UntypedStorage<8, 32> mUnk297e50;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptNetworkBeforeEvents& operator=(ScriptNetworkBeforeEvents const&);
-    ScriptNetworkBeforeEvents(ScriptNetworkBeforeEvents const&);
-    ScriptNetworkBeforeEvents();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ScriptNetworkBeforeEvents() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ScriptNetworkBeforeEvents() /*override*/ = default;
+#endif
 
     virtual ::std::optional<
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftNet::ScriptPacketReceiveBeforeEvent>>
@@ -56,30 +64,60 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptNetworkBeforeEvents(::Scripting::WeakLifetimeScope scope, ::gsl::not_null<::ServerLevel*> level);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptNetworkBeforeEvents(::ScriptModuleMinecraftNet::ScriptNetworkBeforeEvents&&) = default;
+
+#if defined(LL_PLAT_A)
+    ScriptNetworkBeforeEvents(::Scripting::WeakLifetimeScope scope, ::gsl::not_null<::ServerLevel*> level);
+#endif
+
+    ::ScriptModuleMinecraftNet::ScriptNetworkBeforeEvents&
+    operator=(::ScriptModuleMinecraftNet::ScriptNetworkBeforeEvents&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptNetworkBeforeEvents& operator=(ScriptNetworkBeforeEvents const&);
+    ScriptNetworkBeforeEvents();
+    ScriptNetworkBeforeEvents(ScriptNetworkBeforeEvents const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void bind(::Scripting::ModuleBindingBuilder& moduleBuilder);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Scripting::WeakLifetimeScope scope, ::gsl::not_null<::ServerLevel*> level);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Scripting::WeakLifetimeScope scope, ::gsl::not_null<::ServerLevel*> level);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftNet::ScriptPacketReceiveBeforeEvent>>
     $onBeforePacketReceive(::IncomingPacketEvent const& packetEvent);
@@ -87,14 +125,15 @@ public:
     MCNAPI ::std::optional<
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftNet::ScriptPacketSendBeforeEvent>>
     $onBeforePacketSend(::OutgoingPacketEvent const& packetEvent);
-
-
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

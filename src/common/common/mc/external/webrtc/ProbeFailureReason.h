@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class ProbeFailureReason : int {
-    KInvalidSendReceiveInterval = 0,
-    KInvalidSendReceiveRatio    = 1,
-    KTimeout                    = 2,
-    KLast                       = 3,
+    kInvalidSendReceiveInterval = 0,
+    kInvalidSendReceiveRatio    = 1,
+    kTimeout                    = 2,
+    kLast                       = 3,
 };
 
 }

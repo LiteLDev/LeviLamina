@@ -26,22 +26,56 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompoundTag>> mTag;
+        ::std::unique_ptr<::CompoundTag> mTag;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
         MCNAPI Tag();
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI Tag(::LevelDataValue::Tag&& tag);
+
+        MCNAPI ::LevelDataValue::Tag& operator=(::LevelDataValue::Tag&& tag);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+        Tag() = default;
+#endif
+
+        explicit Tag(::CompoundTag&&);
+
+        explicit Tag(::std::unique_ptr<::CompoundTag>&&);
+
+        Tag(::LevelDataValue::Tag const&) = default;
+
+#if !defined(LL_PLAT_A)
+        Tag(::LevelDataValue::Tag&& tag) = default;
+#endif
+
+        ::LevelDataValue::Tag& operator=(::LevelDataValue::Tag const&) = default;
+
+#if !defined(LL_PLAT_A)
+        ::LevelDataValue::Tag& operator=(::LevelDataValue::Tag&& tag) = default;
 #endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-#ifdef LL_PLAT_S
-        MCNAPI void* $ctor();
+#if defined(LL_PLAT_S)
+        MCNAPI void* $constructor();
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::LevelDataValue::Tag&& tag);
 #endif
         // NOLINTEND
     };
@@ -49,20 +83,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::variant<
-            int,
-            bool,
-            float,
-            ::std::string,
-            ::GeneratorType,
-            ::GameType,
-            ::BlockPos,
-            ::LevelSeed64,
-            ::LevelDataValue::Tag,
-            ::DaylightCycle>>
+    ::std::variant<
+        int,
+        bool,
+        float,
+        ::std::string,
+        ::GeneratorType,
+        ::GameType,
+        ::BlockPos,
+        ::LevelSeed64,
+        ::LevelDataValue::Tag,
+        ::DaylightCycle>
         mValue;
     // NOLINTEND
 
@@ -75,6 +106,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

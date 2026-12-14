@@ -5,14 +5,13 @@
 // auto generated inclusion list
 #include "mc/client/gui/screens/controllers/MinecraftScreenController.h"
 #include "mc/client/social/edu_discovery/Availability.h"
-#include "mc/client/social/edu_discovery/Error.h"
-#include "mc/client/social/edu_discovery/JoinCode.h"
-#include "mc/client/social/edu_discovery/QueryContext.h"
 
 // auto generated forward declare list
 // clang-format off
 class MinecraftScreenModel;
+namespace EduDiscovery { struct Error; }
 namespace EduDiscovery { struct JoinServerQueryState; }
+namespace EduDiscovery { template <typename T0> class QueryContext; }
 // clang-format on
 
 class JoincodeEntryScreenController : public ::MinecraftScreenController {
@@ -30,24 +29,24 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::EduDiscovery::QueryContext<::EduDiscovery::JoinServerQueryState>>>
-        mJoinContext;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::EduDiscovery::QueryContext<::EduDiscovery::Availability>>>
-                                                                            mAvailabilityContext;
-    ::ll::TypedStorage<8, 40, ::EduDiscovery::Error>                        mJoinError;
-    ::ll::TypedStorage<8, 32, ::std::string>                                mHostUsername;
-    ::ll::TypedStorage<8, 32, ::std::string>                                mWorldName;
-    ::ll::TypedStorage<4, 4, ::JoincodeEntryScreenController::ActiveScreen> mActiveScreen;
-    ::ll::TypedStorage<8, 32, ::EduDiscovery::JoinCode>                     mEnteredJoincode;
-    ::ll::TypedStorage<4, 4, int>                                           mHoveredEntry;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string)>>         mUpdateIdHeaderText;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                      mCheckForServiceDialog;
-    ::ll::TypedStorage<1, 1, bool>                                          mServiceRedirectedToIP;
+    ::std::shared_ptr<::EduDiscovery::QueryContext<::EduDiscovery::JoinServerQueryState>> mJoinContext;
+    ::std::shared_ptr<::EduDiscovery::QueryContext<::EduDiscovery::Availability>>         mAvailabilityContext;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(32, 40)>                                        mJoinError;
+    ::std::string                                                                         mHostUsername;
+    ::std::string                                                                         mWorldName;
+    ::JoincodeEntryScreenController::ActiveScreen                                         mActiveScreen;
+    ::ll::UntypedStorage<8, 32>                                                           mEnteredJoincode;
+    int                                                                                   mHoveredEntry;
+    ::std::function<void(::std::string)>                                                  mUpdateIdHeaderText;
+    ::std::function<bool()>                                                               mCheckForServiceDialog;
+    bool                                                                                  mServiceRedirectedToIP;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    JoincodeEntryScreenController();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~JoincodeEntryScreenController() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -76,12 +75,40 @@ public:
             joinCallback
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool canQuery() const;
+#endif
+
     MCNAPI void queryJoincode(::std::string const& encodedJoincode);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JoincodeEntryScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model, ::std::string const& popupButtonName);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model, ::std::string const& popupButtonName);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

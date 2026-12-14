@@ -22,18 +22,14 @@ class CubemapBackgroundScreen : public ::BaseScreen {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                          mCubeMaterial;
-    ::ll::TypedStorage<1, 1, bool>                                                         mFlushable;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>>            mClient;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::CubemapBackgroundResources>> mCubemapResources;
-    ::ll::TypedStorage<8, 56, ::Stopwatch>                                                 mFadeTimer;
-    ::ll::TypedStorage<4, 4, float>                                                        mAccumulatedTime;
-    ::ll::TypedStorage<1, 1, bool>                                                         mIsFading;
+    ::mce::MaterialPtr                                          mCubeMaterial;
+    bool                                                        mFlushable;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>            mClient;
+    ::Bedrock::NotNullNonOwnerPtr<::CubemapBackgroundResources> mCubemapResources;
+    ::Stopwatch                                                 mFadeTimer;
+    float                                                       mAccumulatedTime;
+    bool                                                        mIsFading;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CubemapBackgroundScreen();
 
 public:
     // virtual functions
@@ -78,9 +74,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CubemapBackgroundScreen();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&            client,
         ::Bedrock::NotNullNonOwnerPtr<::CubemapBackgroundResources> const& cubemapResources,
         bool                                                               flushable
@@ -90,7 +92,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -100,7 +102,7 @@ public:
 
     MCNAPI void $terminate();
 
-    MCAPI void $render(::ScreenContext& screenContext, ::FrameRenderObject const& renderObj);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $render(::ScreenContext& screenContext, ::FrameRenderObject const& renderObj);
 
     MCNAPI bool $screenIsNotFlushable() const;
 
@@ -121,5 +123,13 @@ public:
     MCNAPI bool $getShouldSendEvents();
 
     MCNAPI ::RectangleArea $getAreaOfControlByName(::std::string const&) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

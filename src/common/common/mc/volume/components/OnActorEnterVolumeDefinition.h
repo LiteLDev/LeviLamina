@@ -6,12 +6,15 @@ struct OnActorEnterVolumeDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk62c333;
+    ::ll::UntypedStorage<8, 24> mUnkf0112a;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     OnActorEnterVolumeDefinition& operator=(OnActorEnterVolumeDefinition const&);
-    OnActorEnterVolumeDefinition(OnActorEnterVolumeDefinition const&);
     OnActorEnterVolumeDefinition();
+#endif
+    // NOLINTEND
 };

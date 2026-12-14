@@ -8,6 +8,7 @@ namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 namespace SharedTypes::v1_21_20::JigsawStructure::Processors {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void bindTypes(::cereal::ReflectionCtx& ctx);

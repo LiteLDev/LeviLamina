@@ -2,9 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/shared_types/util/AssetType.h"
+
 namespace SharedTypes {
 
-template <int T0>
+template <::SharedTypes::AssetType T0>
 struct Reference {};
 
 } // namespace SharedTypes

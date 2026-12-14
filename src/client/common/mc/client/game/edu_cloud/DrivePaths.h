@@ -4,6 +4,8 @@
 
 namespace EduCloud {
 
-enum class DrivePaths : int {};
+enum class DrivePaths : int {
+    MinecraftEducation = 0,
+};
 
 }

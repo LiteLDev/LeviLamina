@@ -8,21 +8,21 @@ struct StunRelayServer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mUri;
-    ::ll::TypedStorage<8, 32, ::std::string> mUsername;
-    ::ll::TypedStorage<8, 32, ::std::string> mPassword;
+    ::std::string mUri;
+    ::std::string mUsername;
+    ::std::string mPassword;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~StunRelayServer();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~StunRelayServer();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

@@ -6,17 +6,38 @@
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/ecs/WeakEntityRef.h"
 
+// auto generated forward declare list
+// clang-format off
+class Player;
+// clang-format on
+
 class SubscribedObjectives {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>            mPlayer;
-    ::ll::TypedStorage<8, 16, ::std::set<::HashedString>> mObjectives;
+    ::WeakEntityRef            mPlayer;
+    ::std::set<::HashedString> mObjectives;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void addObjective(::std::string const& objective);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void removeObjective(::std::string const& objective);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SubscribedObjectives(::Player const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SubscribedObjectives();
     // NOLINTEND
 };

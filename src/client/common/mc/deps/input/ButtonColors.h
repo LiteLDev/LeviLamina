@@ -9,7 +9,19 @@ struct ButtonColors {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color> pressed;
-    ::ll::TypedStorage<4, 16, ::mce::Color> released;
+    ::mce::Color pressed;
+    ::mce::Color released;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ButtonColors(int, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ButtonColors();
     // NOLINTEND
 };

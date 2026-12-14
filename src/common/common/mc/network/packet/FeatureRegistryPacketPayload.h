@@ -9,6 +9,30 @@ struct FeatureRegistryPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::FeatureRegistry::FeatureBinaryJsonFormat>> mFeaturesData;
+    ::std::vector<::FeatureRegistry::FeatureBinaryJsonFormat> mFeaturesData;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~FeatureRegistryPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FeatureRegistryPacketPayload() = default;
+
+    explicit FeatureRegistryPacketPayload(::std::vector<::FeatureRegistry::FeatureBinaryJsonFormat> const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

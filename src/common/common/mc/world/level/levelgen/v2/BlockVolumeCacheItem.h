@@ -16,8 +16,24 @@ struct BlockVolumeCacheItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::std::vector<::Block const*>>> mBuffer;
-    ::ll::TypedStorage<8, 40, ::BlockVolume>                                   mVolume;
+    ::std::unique_ptr<::std::vector<::Block const*>> mBuffer;
+    ::BlockVolume                                    mVolume;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~BlockVolumeCacheItem();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

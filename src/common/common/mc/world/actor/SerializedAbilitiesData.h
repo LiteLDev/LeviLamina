@@ -33,38 +33,58 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, ::SerializedAbilitiesData::SerializedAbilitiesLayer> mSerializedLayer;
-        ::ll::TypedStorage<4, 4, uint>                                                mAbilitiesSet;
-        ::ll::TypedStorage<4, 4, uint>                                                mAbilityValues;
-        ::ll::TypedStorage<4, 4, float>                                               mFlySpeed;
-        ::ll::TypedStorage<4, 4, float>                                               mVerticalFlySpeed;
-        ::ll::TypedStorage<4, 4, float>                                               mWalkSpeed;
+        ::SerializedAbilitiesData::SerializedAbilitiesLayer mSerializedLayer;
+        uint                                                mAbilitiesSet;
+        uint                                                mAbilityValues;
+        float                                               mFlySpeed;
+        float                                               mVerticalFlySpeed;
+        float                                               mWalkSpeed;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                                            mTargetPlayer;
-    ::ll::TypedStorage<1, 1, ::CommandPermissionLevel>                                   mCommandPermissions;
-    ::ll::TypedStorage<1, 1, ::PlayerPermissionLevel>                                    mPlayerPermissions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SerializedAbilitiesData::SerializedLayer>> mLayers;
+    ::ActorUniqueID                                           mTargetPlayer;
+    ::CommandPermissionLevel                                  mCommandPermissions;
+    ::PlayerPermissionLevel                                   mPlayerPermissions;
+    ::std::vector<::SerializedAbilitiesData::SerializedLayer> mLayers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SerializedAbilitiesData();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI SerializedAbilitiesData(::ActorUniqueID targetPlayer, ::LayeredAbilities const& layeredAbilities);
-
-#ifdef LL_PLAT_C
-    MCAPI void fillIn(::LayeredAbilities& layeredAbilities) const;
+#if defined(LL_PLAT_A)
+    MCNAPI SerializedAbilitiesData();
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCAPI SerializedAbilitiesData(::ActorUniqueID targetPlayer, ::LayeredAbilities const& layeredAbilities);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI SerializedAbilitiesData(::ActorUniqueID const targetPlayer, ::LayeredAbilities const& layeredAbilities);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI ~SerializedAbilitiesData();
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void fillIn(::LayeredAbilities& layeredAbilities) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorUniqueID getTargetPlayer() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SerializedAbilitiesData() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -76,12 +96,24 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::ActorUniqueID targetPlayer, ::LayeredAbilities const& layeredAbilities);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::ActorUniqueID targetPlayer, ::LayeredAbilities const& layeredAbilities);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ActorUniqueID const targetPlayer, ::LayeredAbilities const& layeredAbilities);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+#if !defined(LL_PLAT_A)
+    MCFOLD void $destructor();
+#endif
     // NOLINTEND
 };

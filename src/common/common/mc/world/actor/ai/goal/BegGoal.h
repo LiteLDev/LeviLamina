@@ -3,34 +3,27 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
 // clang-format off
 class ItemDescriptor;
 class Mob;
-class Player;
+struct GoalId;
 // clang-format on
 
 class BegGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                           mMob;
-    ::ll::TypedStorage<4, 4, float>                            mLookDistance;
-    ::ll::TypedStorage<4, 4, int>                              mLookTime;
-    ::ll::TypedStorage<4, 4, int>                              mMinLookTime;
-    ::ll::TypedStorage<4, 4, int>                              mMaxLookTime;
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Player>>            mPlayer;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>> mItems;
+    ::Mob&                          mMob;
+    float                           mLookDistance;
+    int                             mLookTime;
+    int                             mMinLookTime;
+    int                             mMaxLookTime;
+    ::ll::UntypedStorage<8, 40>     mPlayer;
+    ::std::vector<::ItemDescriptor> mItems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BegGoal& operator=(BegGoal const&);
-    BegGoal(BegGoal const&);
-    BegGoal();
 
 public:
     // virtual functions
@@ -46,6 +39,50 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~BegGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BegGoal(::Mob& tamableAnimal, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BegGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    BegGoal(::Mob& tamableAnimal, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BegGoal& operator=(BegGoal const&);
+    BegGoal();
+    BegGoal(BegGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& tamableAnimal, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -62,8 +99,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

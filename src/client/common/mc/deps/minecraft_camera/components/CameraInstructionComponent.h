@@ -12,8 +12,8 @@ struct CameraInstructionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mPos;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>> mRot;
+    ::std::optional<::Vec3> mPos;
+    ::std::optional<::Vec2> mRot;
     // NOLINTEND
 };
 

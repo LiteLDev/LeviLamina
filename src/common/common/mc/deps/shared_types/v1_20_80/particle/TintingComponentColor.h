@@ -7,38 +7,71 @@
 #include "mc/deps/shared_types/v1_20_80/particle/ColorExpr.h"
 #include "mc/deps/shared_types/v1_20_80/particle/ColorGradient.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_20_80 {
 
 struct TintingComponentColor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::optional<::SharedTypes::v1_20_80::ColorGradient>> mInterpolatedColor;
-    ::ll::TypedStorage<8, 56, ::std::optional<::SharedTypes::Legacy::ExpressionNode>>  mInterpolantExpr;
-    ::ll::TypedStorage<8, 200, ::std::optional<::SharedTypes::v1_20_80::ColorExpr>>    mColor;
+    ::std::optional<::SharedTypes::v1_20_80::ColorGradient> mInterpolatedColor;
+    ::std::optional<::SharedTypes::Legacy::ExpressionNode>  mInterpolantExpr;
+    ::std::optional<::SharedTypes::v1_20_80::ColorExpr>     mColor;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    TintingComponentColor& operator=(TintingComponentColor const&);
-    TintingComponentColor();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI TintingComponentColor(::SharedTypes::v1_20_80::TintingComponentColor const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI TintingComponentColor(::SharedTypes::v1_20_80::TintingComponentColor&&);
+
+    MCNAPI ~TintingComponentColor();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    TintingComponentColor& operator=(TintingComponentColor const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::TintingComponentColor const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::TintingComponentColor const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::TintingComponentColor&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

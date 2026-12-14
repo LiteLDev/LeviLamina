@@ -9,8 +9,8 @@ struct RepairItemResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 152, ::ItemStack> mResultItem;
-    ::ll::TypedStorage<4, 4, int>           mMaterialUsed;
+    ::ItemStack mResultItem;
+    int         mMaterialUsed;
     // NOLINTEND
 
 public:
@@ -22,6 +22,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

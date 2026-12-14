@@ -8,26 +8,59 @@ struct Event {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk69bce5;
-    ::ll::UntypedStorage<8, 16> mUnkd987ee;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk9af6cd;
+    ::ll::UntypedStorage<8, 16>                    mUnkb038b4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Event& operator=(Event const&);
-    Event(Event const&);
-    Event();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit Event(::std::string const& name);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~Event();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit Event(::std::string const& name);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Event& operator=(Event const&);
+    Event();
+#endif
+
+#if defined(LL_PLAT_A)
+    Event& operator=(Event const&);
+    Event();
+    Event(Event const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -8,7 +8,10 @@
 
 // auto generated forward declare list
 // clang-format off
+class ScriptDeferredEventCoordinator;
 class ScriptDeferredFlushTracker;
+namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 // clang-format on
 
 namespace ScriptLiveEventsUtilities {
@@ -29,23 +32,60 @@ public:
         // NOLINTBEGIN
         virtual void onFlushWorldAfterEvents(::ScriptDeferredFlushTracker&) /*override*/;
         // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        DeferredEventListener(
+            ::Scripting::WeakLifetimeScope const&,
+            ::Scripting::TypedObjectHandle<::ScriptLiveEventsUtilities::ScriptLiveEventsUtilitiesAfterEvents>
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        DeferredEventListener();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk1f769a;
-    ::ll::UntypedStorage<8, 8>  mUnk21b029;
-    ::ll::UntypedStorage<8, 8>  mUnkedad13;
-    ::ll::UntypedStorage<8, 8>  mUnkb55619;
-    ::ll::UntypedStorage<8, 8>  mUnkd417d0;
+    ::ll::UntypedStorage<8, 16> mUnk78d9b5;
+    ::ll::UntypedStorage<8, 8>  mUnk406956;
+    ::ll::UntypedStorage<8, 8>  mUnke4fb39;
+    ::ll::UntypedStorage<8, 8>  mUnkaf9d98;
+    ::ll::UntypedStorage<8, 8>  mUnke8f512;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptLiveEventsUtilitiesAfterEvents(::ScriptLiveEventsUtilities::ScriptLiveEventsUtilitiesAfterEvents&&) = default;
+
+    ScriptLiveEventsUtilitiesAfterEvents(::Scripting::WeakLifetimeScope const&, ::ScriptDeferredEventCoordinator&);
+
+    ~ScriptLiveEventsUtilitiesAfterEvents() = default;
+
+    ::ScriptLiveEventsUtilities::ScriptLiveEventsUtilitiesAfterEvents&
+    operator=(::ScriptLiveEventsUtilities::ScriptLiveEventsUtilitiesAfterEvents&&) = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptLiveEventsUtilitiesAfterEvents& operator=(ScriptLiveEventsUtilitiesAfterEvents const&);
-    ScriptLiveEventsUtilitiesAfterEvents(ScriptLiveEventsUtilitiesAfterEvents const&);
     ScriptLiveEventsUtilitiesAfterEvents();
+    ScriptLiveEventsUtilitiesAfterEvents(ScriptLiveEventsUtilitiesAfterEvents const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptLiveEventsUtilitiesAfterEvents& operator=(ScriptLiveEventsUtilitiesAfterEvents const&);
+    ScriptLiveEventsUtilitiesAfterEvents();
+#endif
+    // NOLINTEND
 };
 
 } // namespace ScriptLiveEventsUtilities

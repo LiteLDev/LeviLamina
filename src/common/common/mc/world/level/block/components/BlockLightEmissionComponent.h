@@ -9,6 +9,6 @@ struct BlockLightEmissionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Brightness> mLightEmission;
+    ::Brightness mLightEmission;
     // NOLINTEND
 };

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/common/WeakPtr.h"
 #include "mc/world/level/storage/loot/RandomValueBounds.h"
 #include "mc/world/level/storage/loot/functions/LootItemFunction.h"
 
@@ -15,6 +14,7 @@ class LootItemCondition;
 class LootTableContext;
 class Random;
 namespace Json { class Value; }
+template <typename T0> class WeakPtr;
 // clang-format on
 
 class SetItemDataFunction : public ::LootItemFunction {
@@ -34,8 +34,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::RandomValueBounds>              mValue;
-    ::ll::TypedStorage<4, 4, ::LootItemFunction::FunctionType> mType;
+    ::RandomValueBounds              mValue;
+    ::LootItemFunction::FunctionType mType;
     // NOLINTEND
 
 public:
@@ -46,6 +46,8 @@ public:
     virtual void applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext& context) /*override*/;
 
     virtual void apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context) /*override*/;
+
+    virtual ~SetItemDataFunction() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -65,6 +67,26 @@ public:
         int&                 outAux,
         ::WeakPtr<::Item>&   outItem
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::RandomValueBounds getValue() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetItemDataFunction(
+        ::std::vector<::std::unique_ptr<::LootItemCondition>>&,
+        ::RandomValueBounds&,
+        ::LootItemFunction::FunctionType
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SetItemDataFunction();
     // NOLINTEND
 
 public:
@@ -82,8 +104,6 @@ public:
     MCNAPI void $applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext& context);
 
     MCNAPI void $apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context);
-
-
     // NOLINTEND
 
 public:

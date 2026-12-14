@@ -15,42 +15,67 @@
 class Block;
 class BlockPos;
 class HashedString;
+struct SpeleothemClusterConfiguration;
 // clang-format on
 
 class SpeleothemClusterFeature : public ::IFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::HashedString const&>                                                mBaseBlock;
-    ::ll::TypedStorage<8, 8, ::HashedString const&>                                                mSpeleothemBlock;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::IntRange const>                                        mHeightRange;
-    ::ll::TypedStorage<8, 8, ::std::vector<::std::reference_wrapper<::HashedString const>> const&> mReplaceableBlocks;
-    ::ll::TypedStorage<4, 16, ::ValueProviders::ClampedNormalFloat const>                          mWetness;
-    ::ll::TypedStorage<4, 8, ::ValueProviders::UniformInt const>                                   mRadius;
-    ::ll::TypedStorage<4, 8, ::ValueProviders::UniformFloat const>                                 mDensity;
-    ::ll::TypedStorage<4, 4, int const>                                                            mVerticalSearchRange;
-    ::ll::TypedStorage<4, 4, ::SpeleothemClusterPlacementMode const>                               mPlacementMode;
-    ::ll::TypedStorage<1, 1, bool const>                                                           mAllowWaterPlacement;
-    ::ll::TypedStorage<8, 64, ::std::function<::Block const&(::Block const&)> const> mBaseBlockTransformer;
+    ::HashedString const&                                                mBaseBlock;
+    ::HashedString const&                                                mSpeleothemBlock;
+    ::SharedTypes::IntRange const                                        mHeightRange;
+    ::std::vector<::std::reference_wrapper<::HashedString const>> const& mReplaceableBlocks;
+    ::ValueProviders::ClampedNormalFloat const                           mWetness;
+    ::ValueProviders::UniformInt const                                   mRadius;
+    ::ValueProviders::UniformFloat const                                 mDensity;
+    int const                                                            mVerticalSearchRange;
+    ::SpeleothemClusterPlacementMode const                               mPlacementMode;
+    bool const                                                           mAllowWaterPlacement;
+    ::std::function<::Block const&(::Block const&)> const                mBaseBlockTransformer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SpeleothemClusterFeature& operator=(SpeleothemClusterFeature const&);
-    SpeleothemClusterFeature(SpeleothemClusterFeature const&);
-    SpeleothemClusterFeature();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
+
+    virtual ~SpeleothemClusterFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SpeleothemClusterFeature(::SpeleothemClusterConfiguration const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SpeleothemClusterFeature& operator=(SpeleothemClusterFeature const&);
+    SpeleothemClusterFeature();
+    SpeleothemClusterFeature(SpeleothemClusterFeature const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

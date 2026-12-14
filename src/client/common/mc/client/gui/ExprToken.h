@@ -20,19 +20,53 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::OperatorType>                                 mOperatorType;
-    ::ll::TypedStorage<1, 1, ::LiteralType>                                  mLiteralType;
-    ::ll::TypedStorage<1, 1, ::ExprTokenType>                                mTokenType;
-    ::ll::TypedStorage<8, 40, ::std::variant<::Json::Value, ::UiExpression>> mValue;
+    ::OperatorType                                mOperatorType;
+    ::LiteralType                                 mLiteralType;
+    ::ExprTokenType                               mTokenType;
+    ::std::variant<::Json::Value, ::UiExpression> mValue;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void _parseToken(::std::string_view str);
+
+    MCNAPI ::std::string_view asString() const;
+
+    MCNAPI ~ExprToken();
+
+    MCNAPI ::ExprToken& operator=(::ExprToken&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ExprToken& operator=(ExprToken const&);
+    ExprToken();
+    ExprToken(ExprToken const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::ExprToken createExpressionToken(::UiExpression expression);
+#endif
 
     MCNAPI static ::ExprToken createIntToken(int fromInt);
 
     MCNAPI static ::ExprToken createStringToken(::std::string_view fromStr, ::ExprToken::StringOption evalString);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

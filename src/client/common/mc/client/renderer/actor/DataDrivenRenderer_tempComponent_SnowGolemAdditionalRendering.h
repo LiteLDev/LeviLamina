@@ -21,10 +21,10 @@ class DataDrivenRenderer_tempComponent_SnowGolemAdditionalRendering : public ::D
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::DataDrivenRenderer>> mRenderer;
-    ::ll::TypedStorage<8, 608, ::mce::Mesh>                          mHead;
-    ::ll::TypedStorage<8, 8, ::BlockTessellator*>                    mTessellator;
-    ::ll::TypedStorage<4, 64, ::Matrix>                              mobTransform;
+    ::std::weak_ptr<::DataDrivenRenderer> mRenderer;
+    ::mce::Mesh                           mHead;
+    ::BlockTessellator*                   mTessellator;
+    ::Matrix                              mobTransform;
     // NOLINTEND
 
 public:
@@ -37,6 +37,28 @@ public:
         ::ActorRenderData&        actorRenderData,
         ::RenderParams&           renderParams
     ) /*override*/;
+
+    virtual ~DataDrivenRenderer_tempComponent_SnowGolemAdditionalRendering() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DataDrivenRenderer_tempComponent_SnowGolemAdditionalRendering(::std::shared_ptr<::DataDrivenRenderer>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_SnowGolemAdditionalRendering();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -46,5 +68,13 @@ public:
 
     MCNAPI void
     $render(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData, ::RenderParams& renderParams);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

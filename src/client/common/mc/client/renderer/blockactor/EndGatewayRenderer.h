@@ -10,6 +10,7 @@
 // auto generated forward declare list
 // clang-format off
 class BaseActorRenderContext;
+namespace mce { class TextureGroup; }
 struct BlockActorRenderData;
 // clang-format on
 
@@ -17,10 +18,10 @@ class EndGatewayRenderer : public ::BlockActorRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, short>               mWorldHeight;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>  mBeaconTexture;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mBeaconMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mBeaconTransparentMaterial;
+    short              mWorldHeight;
+    ::mce::TexturePtr  mBeaconTexture;
+    ::mce::MaterialPtr mBeaconMaterial;
+    ::mce::MaterialPtr mBeaconTransparentMaterial;
     // NOLINTEND
 
 public:
@@ -31,6 +32,28 @@ public:
 
     virtual void
     renderAlpha(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData) /*override*/;
+
+    virtual ~EndGatewayRenderer() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit EndGatewayRenderer(::std::shared_ptr<::mce::TextureGroup>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EndGatewayRenderer();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -39,5 +62,13 @@ public:
     MCNAPI void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
 
     MCNAPI void $renderAlpha(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

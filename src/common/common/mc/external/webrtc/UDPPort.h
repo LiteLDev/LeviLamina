@@ -17,6 +17,7 @@ namespace webrtc { class AsyncPacketSocket; }
 namespace webrtc { class Candidate; }
 namespace webrtc { class Connection; }
 namespace webrtc { class FieldTrialsView; }
+namespace webrtc { class PacketSocketFactory; }
 namespace webrtc { class ReceivedIpPacket; }
 namespace webrtc { class SocketAddress; }
 namespace webrtc { class StunRequest; }
@@ -38,52 +39,83 @@ public:
     // UDPPort inner types define
     class AddressResolver {
     public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnkb42915;
-        ::ll::UntypedStorage<8, 64> mUnk42b0f0;
-        ::ll::UntypedStorage<8, 16> mUnk7bf41c;
-        // NOLINTEND
+        // AddressResolver inner types define
+        using ResolverMap = ::std::map<::webrtc::SocketAddress, ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface>>;
 
     public:
-        // prevent constructor by default
-        AddressResolver& operator=(AddressResolver const&);
-        AddressResolver(AddressResolver const&);
-        AddressResolver();
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<8, 8>                                        mUnk6d6c5f;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkb2cb95;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnk3823ce;
+        // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI AddressResolver(
+            ::webrtc::PacketSocketFactory*                             factory,
+            ::std::function<void(::webrtc::SocketAddress const&, int)> done_callback
+        );
+
+        MCNAPI bool
+        GetResolvedAddress(::webrtc::SocketAddress const& input, int family, ::webrtc::SocketAddress* output) const;
+#endif
+
         MCNAPI void Resolve(::webrtc::SocketAddress const& address, int family, ::webrtc::FieldTrialsView const&);
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        AddressResolver(
+            ::webrtc::PacketSocketFactory*                             factory,
+            ::std::function<void(::webrtc::SocketAddress const&, int)> done_callback
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        AddressResolver& operator=(AddressResolver const&);
+        AddressResolver();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(
+            ::webrtc::PacketSocketFactory*                             factory,
+            ::std::function<void(::webrtc::SocketAddress const&, int)> done_callback
+        );
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk95b28a;
-    ::ll::UntypedStorage<8, 16> mUnk32be8d;
-    ::ll::UntypedStorage<8, 16> mUnkf1233d;
-    ::ll::UntypedStorage<8, 88> mUnk99c3e8;
-    ::ll::UntypedStorage<8, 24> mUnkd3ffc3;
-    ::ll::UntypedStorage<8, 16> mUnkda2674;
-    ::ll::UntypedStorage<4, 4>  mUnk8fcf12;
-    ::ll::UntypedStorage<4, 4>  mUnkd31f0e;
-    ::ll::UntypedStorage<8, 8>  mUnkb53f98;
-    ::ll::UntypedStorage<1, 1>  mUnkce4e55;
-    ::ll::UntypedStorage<4, 4>  mUnk4bb120;
-    ::ll::UntypedStorage<8, 8>  mUnkadc63b;
-    ::ll::UntypedStorage<4, 4>  mUnk88f3c8;
-    ::ll::UntypedStorage<8, 24> mUnk3caa77;
-    ::ll::UntypedStorage<1, 1>  mUnk865d69;
-    ::ll::UntypedStorage<1, 1>  mUnk9b90d7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnkd785e1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnk8850c5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnkab8085;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(88, 80)> mUnkb5bc80;
+    ::ll::UntypedStorage<8, 24>                                       mUnk1f7b4a;
+    ::ll::UntypedStorage<8, 16>                                       mUnk3bbae2;
+    ::ll::UntypedStorage<4, 4>                                        mUnkc9dd20;
+    ::ll::UntypedStorage<4, 4>                                        mUnke53d64;
+    ::ll::UntypedStorage<8, 8>                                        mUnk9b561c;
+    ::ll::UntypedStorage<1, 1>                                        mUnkce4e55;
+    ::ll::UntypedStorage<4, 4>                                        mUnk151523;
+    ::ll::UntypedStorage<8, 8>                                        mUnk305c5d;
+    ::ll::UntypedStorage<4, 4>                                        mUnk2d60a0;
+    ::ll::UntypedStorage<8, 24>                                       mUnkbb3e95;
+    ::ll::UntypedStorage<1, 1>                                        mUnk865d69;
+    ::ll::UntypedStorage<1, 1>                                        mUnk9b90d7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UDPPort& operator=(UDPPort const&);
-    UDPPort(UDPPort const&);
-    UDPPort();
 
 public:
     // virtual functions
@@ -130,7 +162,30 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI UDPPort(
+        ::webrtc::Port::PortParametersRef const&       args,
+        ::webrtc::IceCandidateType                     type,
+        ::std::shared_ptr<::webrtc::AsyncPacketSocket> socket,
+        bool                                           emit_local_for_anyaddress
+    );
+
+    MCNAPI UDPPort(
+        ::webrtc::Port::PortParametersRef const& args,
+        ::webrtc::IceCandidateType               type,
+        ushort                                   min_port,
+        ushort                                   max_port,
+        bool                                     emit_local_for_anyaddress
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool HasStunCandidateWithAddress(::webrtc::SocketAddress const& addr) const;
+#endif
+
     MCNAPI bool Init();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void MaybePrepareStunCandidate();
+#endif
 
     MCNAPI bool MaybeSetDefaultLocalAddress(::webrtc::SocketAddress* addr) const;
 
@@ -164,35 +219,41 @@ public:
 
     MCNAPI void SendStunBindingRequests();
 
-    MCNAPI UDPPort(
-        ::webrtc::Port::PortParametersRef const&       args,
-        ::webrtc::IceCandidateType                     type,
-        ::std::shared_ptr<::webrtc::AsyncPacketSocket> socket,
-        bool                                           emit_local_for_anyaddress
-    );
-
-    MCNAPI UDPPort(
-        ::webrtc::Port::PortParametersRef const& args,
-        ::webrtc::IceCandidateType               type,
-        ushort                                   min_port,
-        ushort                                   max_port,
-        bool                                     emit_local_for_anyaddress
-    );
-
     MCNAPI void set_stun_keepalive_delay(::std::optional<int> const& delay);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UDPPort& operator=(UDPPort const&);
+    UDPPort();
+    UDPPort(UDPPort const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::webrtc::UDPPort> Create(
+        ::webrtc::Port::PortParametersRef const&       args,
+        ::std::shared_ptr<::webrtc::AsyncPacketSocket> socket,
+        bool                                           emit_local_for_anyaddress,
+        ::std::optional<int>                           stun_keepalive_interval
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Port::PortParametersRef const&       args,
         ::webrtc::IceCandidateType                     type,
         ::std::shared_ptr<::webrtc::AsyncPacketSocket> socket,
         bool                                           emit_local_for_anyaddress
     );
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Port::PortParametersRef const& args,
         ::webrtc::IceCandidateType               type,
         ushort                                   min_port,
@@ -204,7 +265,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -244,16 +305,20 @@ public:
     MCNAPI void $PostAddAddress(bool is_final);
 
     MCNAPI void $OnSentPacket(::webrtc::AsyncPacketSocket*, ::webrtc::SentPacketInfo const& sent_packet);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForPortInterface();
+    MCNAPI static void** $vftableForhas_slots();
 
-    MCNAPI static void** $vftableForHasSlots();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForPortInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

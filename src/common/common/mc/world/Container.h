@@ -3,18 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Connector.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/shared_types/legacy/ContainerType.h"
 #include "mc/platform/brstd/copyable_function.h"
-#include "mc/platform/brstd/function_ref.h"
 #include "mc/safety/RedactableString.h"
-#include "mc/util/BidirectionalUnorderedMap.h"
 #include "mc/world/ContainerCloseListener.h"
 #include "mc/world/ContainerContentChangeListener.h"
 #include "mc/world/ContainerOwner.h"
 #include "mc/world/ContainerSizeChangeListener.h"
+#if defined(LL_PLAT_A)
 #include "mc/world/TypedRuntimeId.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -26,8 +24,12 @@ class ItemDescriptor;
 class ItemStack;
 class Random;
 class Vec3;
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace brstd { template <typename T0, typename T1> class function_ref; }
+#if defined(LL_PLAT_A)
 struct ContainerRuntimeIdTag;
-namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
+#endif
+template <typename T0, typename T1> class BidirectionalUnorderedMap;
 // clang-format on
 
 class Container {
@@ -38,41 +40,42 @@ public:
     // clang-format on
 
     // Container inner types define
+    using ItemStackNetIdChangedCallback = ::std::function<void(int, ::ItemStack const&)>;
+
     struct PublisherWrapper {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::
-            TypedStorage<8, 48, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
-                mPublisher;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mPublisher;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        PublisherWrapper() = default;
+
+        PublisherWrapper(::Container::PublisherWrapper const&) = default;
+
+        ::Container::PublisherWrapper& operator=(::Container::PublisherWrapper const&) = default;
         // NOLINTEND
     };
-
-    using ItemStackNetIdChangedCallback = ::std::function<void(int, ::ItemStack const&)>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::Legacy::ContainerType>                     mContainerType;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::Legacy::ContainerType>                     mGameplayContainerType;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ContainerContentChangeListener*>> mContentChangeListeners;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ContainerSizeChangeListener*>>    mSizeChangeListeners;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ContainerCloseListener*>>         mCloseListeners;
-    ::ll::TypedStorage<8, 48, ::Container::PublisherWrapper>                           mRemovedPublisher;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::deque<::brstd::copyable_function<void(::Container&, int, ::ItemStack const&, ::ItemStack const&)>>>
-                                                                   mTransactionContextStack;
-    ::ll::TypedStorage<8, 72, ::Bedrock::Safety::RedactableString> mName;
-    ::ll::TypedStorage<1, 1, bool>                                 mCustomName;
-    ::ll::TypedStorage<8, 24, ::ContainerOwner>                    mContainerOwner;
-    ::ll::TypedStorage<4, 4, ::ContainerRuntimeId>                 mContainerRuntimeId;
+    ::SharedTypes::Legacy::ContainerType                    mContainerType;
+    ::SharedTypes::Legacy::ContainerType                    mGameplayContainerType;
+    ::std::unordered_set<::ContainerContentChangeListener*> mContentChangeListeners;
+    ::std::unordered_set<::ContainerSizeChangeListener*>    mSizeChangeListeners;
+    ::std::unordered_set<::ContainerCloseListener*>         mCloseListeners;
+    ::Container::PublisherWrapper                           mRemovedPublisher;
+    ::std::deque<::brstd::copyable_function<void(::Container&, int, ::ItemStack const&, ::ItemStack const&)>>
+                                        mTransactionContextStack;
+    ::Bedrock::Safety::RedactableString mName;
+    bool                                mCustomName;
+    ::ContainerOwner                    mContainerOwner;
+    ::ll::UntypedStorage<4, 4>          mContainerRuntimeId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Container();
 
 public:
     // virtual functions
@@ -175,11 +178,9 @@ public:
     // NOLINTBEGIN
     MCNAPI Container(::Container const&);
 
-    MCAPI explicit Container(::SharedTypes::Legacy::ContainerType type);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit Container(::SharedTypes::Legacy::ContainerType type);
 
-    MCAPI Container(::SharedTypes::Legacy::ContainerType type, ::std::string const& name, bool customName);
-
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI Container(
         ::SharedTypes::Legacy::ContainerType       type,
         ::Bedrock::Safety::RedactableString const& name,
@@ -187,142 +188,203 @@ public:
     );
 #endif
 
-    MCNAPI void
-    _dropSlotContent(::BlockSource& region, ::Random& random, ::Vec3 const& pos, bool randomizeDrop, int slot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) Container(::SharedTypes::Legacy::ContainerType type, ::std::string const& name, bool customName);
 
-    MCNAPI void
-    _serverInitId(int slot, ::ItemStack& item, ::std::function<void(int, ::ItemStack const&)> onNetIdChanged);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _dropSlotContent(::BlockSource& region, ::Random& random, ::Vec3 const& pos, bool randomizeDrop, int slot);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int _getEmptySlotsCount(int start, int end) const;
+
+    MCNAPI void _initRuntimeId(::ContainerRuntimeId const& containerIdToCopy);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _serverInitId(int slot, ::ItemStack& item, ::std::function<void(int, ::ItemStack const&)> onNetIdChanged);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addCloseListener(::ContainerCloseListener* listener);
+#endif
 
     MCNAPI void createTransactionContext(
         ::brstd::copyable_function<void(::Container&, int, ::ItemStack const&, ::ItemStack const&)> callback,
         ::brstd::function_ref<void()>                                                               execute
     );
 
-    MCAPI int getItemCount(::ItemDescriptor const& descriptor) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::Legacy::ContainerType getContainerType() const;
 
-    MCAPI int getRedstoneSignalFromContainer(::BlockSource& region);
+    MCNAPI ::SharedTypes::Legacy::ContainerType getGameplayContainerType() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getItemCount(::ItemDescriptor const& descriptor) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getItemCount(::std::function<bool(::ItemStack const&)> const comparator) const;
+
+    MCNAPI ::Bedrock::Safety::RedactableString const& getName() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getRedstoneSignalFromContainer(::BlockSource& region);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ContainerRuntimeId const& getRuntimeId() const;
+
+    MCNAPI void initRuntimeId();
+#endif
 
     MCNAPI ::Container& operator=(::Container const&);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void removeCloseListener(::ContainerCloseListener* listener);
+#endif
+
     MCNAPI void serverInitItemStackIdsAll(::std::function<void(int, ::ItemStack const&)> onNetIdChanged);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setGameplayContainerType(::SharedTypes::Legacy::ContainerType type);
+
+    MCNAPI void triggerTransactionChange(int slot, ::ItemStack const& oldItem, ::ItemStack const& newItem);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    Container(
+        ::SharedTypes::Legacy::ContainerType       type,
+        ::Bedrock::Safety::RedactableString const& name,
+        bool                                       customName
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Container();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::SharedTypes::Legacy::ContainerType getContainerTypeId(::std::string const& name);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string const& getContainerTypeName(::SharedTypes::Legacy::ContainerType type);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::BidirectionalUnorderedMap<::SharedTypes::Legacy::ContainerType, ::std::string> const&
-    containerTypeMap();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::BidirectionalUnorderedMap<::SharedTypes::Legacy::ContainerType, ::std::string> const& containerTypeMap();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Container const&);
+    MCNAPI void* $constructor(::Container const&);
 
-    MCAPI void* $ctor(::SharedTypes::Legacy::ContainerType type);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::SharedTypes::Legacy::ContainerType type);
 
-    MCAPI void* $ctor(::SharedTypes::Legacy::ContainerType type, ::std::string const& name, bool customName);
-
-#ifdef LL_PLAT_C
-    MCNAPI void*
-    $ctor(::SharedTypes::Legacy::ContainerType type, ::Bedrock::Safety::RedactableString const& name, bool customName);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::SharedTypes::Legacy::ContainerType       type,
+        ::Bedrock::Safety::RedactableString const& name,
+        bool                                       customName
+    );
 #endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::SharedTypes::Legacy::ContainerType type, ::std::string const& name, bool customName);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD void $init();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $init();
 
-    MCAPI void $addContentChangeListener(::ContainerContentChangeListener* listener);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $addContentChangeListener(::ContainerContentChangeListener* listener);
 
-    MCAPI void $removeContentChangeListener(::ContainerContentChangeListener* listener);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $removeContentChangeListener(::ContainerContentChangeListener* listener);
 
-    MCAPI ::Bedrock::PubSub::Connector<void()>* $getContainerRemovedConnector();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Bedrock::PubSub::Connector<void()>* $getContainerRemovedConnector();
 
-    MCAPI bool $hasRemovedSubscribers() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $hasRemovedSubscribers() const;
 
-    MCAPI bool $hasRoomForItem(::ItemStack const& item) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $hasRoomForItem(::ItemStack const& item) const;
 
-    MCAPI bool $addItem(::ItemStack& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $addItem(::ItemStack& item);
 
-    MCAPI bool $addItemWithForceBalance(::ItemStack& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $addItemWithForceBalance(::ItemStack& item);
 
-    MCAPI bool $addItemToFirstEmptySlot(::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $addItemToFirstEmptySlot(::ItemStack const& item);
 
-    MCFOLD void $setItemWithForceBalance(int slot, ::ItemStack const& item, bool forceBalanced);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $setItemWithForceBalance(int slot, ::ItemStack const& item, bool forceBalanced);
 
-    MCAPI void $removeItem(int slot, int count);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $removeItem(int slot, int count);
 
-    MCAPI void $removeAllItems();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $removeAllItems();
 
-    MCAPI void $removeAllItemsWithForceBalance();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $removeAllItemsWithForceBalance();
 
-    MCAPI void $containerRemoved();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $containerRemoved();
 
-    MCAPI void $dropSlotContent(::BlockSource& region, ::Vec3 const& pos, bool randomizeDrop, int slot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $dropSlotContent(::BlockSource& region, ::Vec3 const& pos, bool randomizeDrop, int slot);
 
-    MCAPI void $dropContents(::BlockSource& region, ::Vec3 const& pos, bool randomizeDrop);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $dropContents(::BlockSource& region, ::Vec3 const& pos, bool randomizeDrop);
 
-    MCAPI void $stopOpen(::Actor& actor);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $stopOpen(::Actor& actor);
 
-    MCAPI ::std::vector<::ItemStack> $getSlotCopies() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::ItemStack> $getSlotCopies() const;
 
-    MCAPI ::std::vector<::ItemStack const*> const $getSlots() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::ItemStack const*> const $getSlots() const;
 
-    MCAPI int $getEmptySlotsCount() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getEmptySlotsCount() const;
 
-    MCAPI int $getItemCount(::ItemStack const& compare) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getItemCount(::ItemStack const& compare) const;
 
-    MCAPI int $firstEmptySlot() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $firstEmptySlot() const;
 
-    MCAPI int $firstItem() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $firstItem() const;
 
-    MCAPI int $findFirstSlotForItem(::ItemStack const& item) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $findFirstSlotForItem(::ItemStack const& item) const;
 
-    MCAPI int $reverseFindFirstSlotForItem(::ItemStack const& item) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $reverseFindFirstSlotForItem(::ItemStack const& item) const;
 
-    MCFOLD bool $canPushInItem(int slot, int face, ::ItemStack const& item) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canPushInItem(int slot, int face, ::ItemStack const& item) const;
 
-    MCFOLD bool $canPullOutItem(int slot, int face, ::ItemStack const& item) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canPullOutItem(int slot, int face, ::ItemStack const& item) const;
 
-    MCAPI void $setContainerChanged(int slot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setContainerChanged(int slot);
 
-    MCAPI void $setContainerMoved();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setContainerMoved();
 
-    MCAPI void $setCustomName(::Bedrock::Safety::RedactableString const& name);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setCustomName(::Bedrock::Safety::RedactableString const& name);
 
-#ifdef LL_PLAT_S
-    MCAPI bool $hasCustomName() const;
-#else // LL_PLAT_C
-    MCFOLD bool $hasCustomName() const;
-#endif
+    LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI) bool $hasCustomName() const;
 
-    MCAPI void $readAdditionalSaveData(::CompoundTag const& tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $readAdditionalSaveData(::CompoundTag const& tag);
 
-    MCAPI void $addAdditionalSaveData(::CompoundTag& tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $addAdditionalSaveData(::CompoundTag& tag);
 
-    MCFOLD void $initializeContainerContents(::BlockSource& region);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $initializeContainerContents(::BlockSource& region);
 
-    MCAPI bool $isEmpty() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isEmpty() const;
 
-    MCFOLD bool $isSlotDisabled(int slot) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isSlotDisabled(int slot) const;
 
-    MCAPI void $receiveContainerLifetimes(::DynamicContainerTracker const& tracker);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $receiveContainerLifetimes(::DynamicContainerTracker const& tracker);
     // NOLINTEND
 
 public:

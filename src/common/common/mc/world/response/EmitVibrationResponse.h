@@ -3,29 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/response/ActorEventResponse.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ActorEventResponseCollection;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct ActorEventResponseCollection;
+template <typename T0, typename... T1> class Factory;
 // clang-format on
 
 class EmitVibrationResponse : public ::ActorEventResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk122e0b;
+    ::ll::UntypedStorage<8, 8> mUnk3a2808;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EmitVibrationResponse& operator=(EmitVibrationResponse const&);
-    EmitVibrationResponse(EmitVibrationResponse const&);
-    EmitVibrationResponse();
 
 public:
     // virtual functions
@@ -39,6 +33,16 @@ public:
                                                root,
         ::Factory<::ActorEventResponse> const& factory
     ) const /*override*/;
+
+    virtual ~EmitVibrationResponse() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EmitVibrationResponse& operator=(EmitVibrationResponse const&);
+    EmitVibrationResponse();
+    EmitVibrationResponse(EmitVibrationResponse const&);
     // NOLINTEND
 
 public:
@@ -59,7 +63,13 @@ public:
                                                root,
         ::Factory<::ActorEventResponse> const& factory
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

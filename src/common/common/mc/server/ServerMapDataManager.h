@@ -3,37 +3,34 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Connector.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/server/IServerMapDataManagerConnector.h"
 #include "mc/world/level/MapDataManager.h"
 
 // auto generated forward declare list
 // clang-format off
+class DimensionManager;
 class EntityContext;
 class IGameplayUserManagerConnector;
+class IMapDataManagerOptions;
+class LevelStorage;
 class MapItemSavedData;
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
 struct ActorUniqueID;
-namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class ServerMapDataManager : public ::MapDataManager, public ::IServerMapDataManagerConnector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::MapItemSavedData&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-                                                               mOnCreateMapSavedData;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnGameplayUserAdded;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnCreateMapSavedData;
+    ::Bedrock::PubSub::Subscription                 mOnGameplayUserAdded;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ServerMapDataManager() /*override*/ = default;
+    virtual ~ServerMapDataManager() /*override*/;
 
     virtual void
     registerOnGameplayUserAddedSubscription(::IGameplayUserManagerConnector& gameplayUserManagerConnector) /*override*/;
@@ -54,6 +51,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerMapDataManager(
+        ::DimensionManager&                         dimensionManager,
+        ::LevelStorage*                             levelStorage,
+        ::std::unique_ptr<::IMapDataManagerOptions> mapDataManagerOptions,
+        ::std::function<::ActorUniqueID()>          getNewUniqueID
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerMapDataManager();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $registerOnGameplayUserAddedSubscription(::IGameplayUserManagerConnector& gameplayUserManagerConnector);
@@ -65,7 +85,15 @@ public:
     MCNAPI void $requestMapInfo(::ActorUniqueID const uuid, bool forceUpdate);
 
     MCNAPI void $_copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIServerMapDataManagerConnector();
+#endif
     // NOLINTEND
 };

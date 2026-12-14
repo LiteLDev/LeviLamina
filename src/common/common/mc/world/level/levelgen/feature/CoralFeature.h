@@ -18,6 +18,8 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const /*override*/;
+
+    virtual ~CoralFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -34,6 +36,7 @@ public:
         bool                                           notTall
     ) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _placeCoral(
         ::BlockSource&                                 region,
         ::BlockPos const&                              pos,
@@ -42,6 +45,19 @@ public:
         ::std::vector<::std::pair<::BlockPos, uchar>>& sideDec,
         int                                            color
     ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    _setBlock(::BlockSource& region, ::BlockPos const& pos, ::gsl::not_null<::Block const*> block, int color) const;
+
+    MCNAPI bool _setBlockOnSolid(
+        ::BlockSource&                  region,
+        ::BlockPos const&               pos,
+        ::gsl::not_null<::Block const*> block,
+        int                             color
+    ) const;
+#endif
 
     MCNAPI void _starFormation(
         ::BlockSource&                  region,
@@ -52,21 +68,33 @@ public:
         int                             iteration,
         bool                            negateChance
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int _getColor(::Block const& block) const;
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _canOverwrite(::BlockSource const& region, ::BlockPos const& pos, int color);
 
     MCNAPI static int _getColor(::Block const& block);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

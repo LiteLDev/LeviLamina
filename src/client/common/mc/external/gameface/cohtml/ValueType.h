@@ -4,15 +4,15 @@
 
 namespace cohtml {
 
-enum class ValueType : int {
-    Null      = 0,
-    Undefined = 1,
-    Boolean   = 2,
-    Number    = 3,
-    String    = 4,
-    Object    = 5,
-    Array     = 6,
-    Count     = 7,
+enum class ValueType : LL_PLATVAL_SC(uint, int){
+    VT_Null      = 0,
+    VT_Undefined = 1,
+    VT_Boolean   = 2,
+    VT_Number    = 3,
+    VT_String    = 4,
+    VT_Object    = 5,
+    VT_Array     = 6,
+    VT_Count     = 7,
 };
 
 }

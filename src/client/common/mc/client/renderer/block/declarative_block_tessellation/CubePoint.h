@@ -12,8 +12,22 @@ struct CubePoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mPosTxCenterBlock;
-    ::ll::TypedStorage<4, 12, ::Vec3>     mPosMetersNorthWestCorner;
+    ::BlockPos mPosTxCenterBlock;
+    ::Vec3     mPosMetersNorthWestCorner;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit CubePoint(::BlockPos);
+
+    CubePoint(int, int, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CubePoint();
     // NOLINTEND
 };
 

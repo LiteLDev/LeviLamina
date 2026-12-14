@@ -12,24 +12,24 @@ class BufferedResponseBody : public ::Bedrock::Http::Internal::IResponseBody {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkdaa3b5;
+    ::ll::UntypedStorage<8, 24> mUnk211348;
     ::ll::UntypedStorage<1, 1>  mUnkea5b17;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    BufferedResponseBody& operator=(BufferedResponseBody const&);
-    BufferedResponseBody(BufferedResponseBody const&);
-    BufferedResponseBody();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BufferedResponseBody() /*override*/ = default;
+    virtual ~BufferedResponseBody() /*override*/;
 
     virtual ::std::error_code start(::std::optional<uint64> size) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::std::error_code write(::gsl::span<uchar const> source) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::std::error_code write(::gsl::span<uchar const> source) /*override*/;
+#endif
 
     virtual void complete() /*override*/;
 
@@ -43,11 +43,52 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::gsl::span<uchar const> get() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BufferedResponseBody() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BufferedResponseBody& operator=(BufferedResponseBody const&);
+    BufferedResponseBody(BufferedResponseBody const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::shared_ptr<::Bedrock::Http::BufferedResponseBody> create();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::error_code $start(::std::optional<uint64> size);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::error_code $write(::gsl::span<uchar const> source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::error_code $write(::gsl::span<uchar const> source);
+#endif
 
     MCNAPI void $complete();
 
@@ -58,8 +99,14 @@ public:
     MCNAPI ::gsl::span<uchar const> $getLoggableData() const;
 
     MCNAPI ::Bedrock::Http::ResponseBodyType $getType() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

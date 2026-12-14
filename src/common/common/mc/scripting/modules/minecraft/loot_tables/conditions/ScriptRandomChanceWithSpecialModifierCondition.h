@@ -17,14 +17,21 @@ class ScriptRandomChanceWithSpecialModifierCondition : public ::ScriptModuleMine
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LootItemRandomChanceWithSpecialModifierCondition const&> mCondition;
+    ::LootItemRandomChanceWithSpecialModifierCondition const& mCondition;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptRandomChanceWithSpecialModifierCondition(::LootItemRandomChanceWithSpecialModifierCondition&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptRandomChanceWithSpecialModifierCondition& operator=(ScriptRandomChanceWithSpecialModifierCondition const&);
-    ScriptRandomChanceWithSpecialModifierCondition(ScriptRandomChanceWithSpecialModifierCondition const&);
     ScriptRandomChanceWithSpecialModifierCondition();
+    // NOLINTEND
 
 public:
     // static functions

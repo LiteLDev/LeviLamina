@@ -27,6 +27,8 @@ public:
     virtual bool isTreasureOnly() const /*override*/;
 
     virtual bool isDiscoverable() const /*override*/;
+
+    virtual ~LungeEnchant() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -36,7 +38,7 @@ public:
 
     MCNAPI int $getMaxCost(int level) const;
 
-    MCFOLD int $getMaxLevel() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getMaxLevel() const;
 
     MCNAPI float $getDamageBonus(int, ::Actor const&, ::Actor const&) const;
 
@@ -45,7 +47,13 @@ public:
     MCNAPI bool $isTreasureOnly() const;
 
     MCNAPI bool $isDiscoverable() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

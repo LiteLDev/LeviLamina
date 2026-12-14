@@ -10,16 +10,60 @@ class PathfinderNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>               heapIdx;
-    ::ll::TypedStorage<4, 4, float>             g;
-    ::ll::TypedStorage<4, 4, float>             h;
-    ::ll::TypedStorage<4, 4, float>             f;
-    ::ll::TypedStorage<4, 4, float>             mCostMalus;
-    ::ll::TypedStorage<4, 4, float>             mMoveMalus;
-    ::ll::TypedStorage<4, 4, float>             mTargetDist;
-    ::ll::TypedStorage<4, 4, ::NodeType>        mType;
-    ::ll::TypedStorage<8, 8, ::PathfinderNode*> cameFrom;
-    ::ll::TypedStorage<4, 12, ::BlockPos>       pos;
-    ::ll::TypedStorage<1, 1, bool>              closed;
+    int               heapIdx;
+    float             g;
+    float             h;
+    float             f;
+    float             mCostMalus;
+    float             mMoveMalus;
+    float             mTargetDist;
+    ::NodeType        mType;
+    ::PathfinderNode* cameFrom;
+    ::BlockPos        pos;
+    bool              closed;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PathfinderNode(::BlockPos const& pos, ::NodeType type);
+
+    MCNAPI PathfinderNode(::PathfinderNode const& node);
+
+    MCNAPI float distanceTo(::PathfinderNode* to) const;
+
+    MCNAPI float distanceToSqr(::PathfinderNode* to) const;
+
+    MCNAPI bool equals(::PathfinderNode* o);
+
+    MCNAPI ::NodeType getType() const;
+
+    MCNAPI bool inOpenSet();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PathfinderNode() = default;
+
+#if !defined(LL_PLAT_A)
+    PathfinderNode(::BlockPos const& pos, ::NodeType type);
+
+    PathfinderNode(::PathfinderNode const& node) = default;
+#endif
+
+    ::PathfinderNode& operator=(::PathfinderNode const&) = default;
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPos const& pos, ::NodeType type);
+
+    MCNAPI void* $constructor(::PathfinderNode const& node);
+#endif
     // NOLINTEND
 };

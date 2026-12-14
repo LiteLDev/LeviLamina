@@ -7,5 +7,5 @@ enum class VaultBlockState : uchar {
     Active    = 1,
     Unlocking = 2,
     Ejecting  = 3,
-    Count     = 4,
+    _count    = 4,
 };

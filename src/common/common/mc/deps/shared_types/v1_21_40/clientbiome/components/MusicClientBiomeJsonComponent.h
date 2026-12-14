@@ -17,13 +17,15 @@ struct MusicClientBiomeJsonComponent : public ::SharedTypes::v1_21_40::IClientBi
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mVolumeMultiplier;
+    ::std::optional<float> mVolumeMultiplier;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBiomeComponentVersion getType() const /*override*/;
+
+    virtual ~MusicClientBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -42,8 +44,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBiomeComponentVersion $getType() const;
-
-
     // NOLINTEND
 
 public:

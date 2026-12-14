@@ -7,6 +7,9 @@
 #include "mc/client/gui/SettingsTabIndex.h"
 #include "mc/client/gui/oreui/interface/RouteType.h"
 #include "mc/client/gui/oreui/routing/IEntryPoint.h"
+#if defined(LL_PLAT_C)
+#include "mc/deps/core/threading/TaskGroup.h"
+#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -16,7 +19,9 @@ class ISceneStack;
 class RealmsAPI;
 class SceneFactory;
 class ServerInstance;
+#if defined(LL_PLAT_A)
 class TaskGroup;
+#endif
 namespace OreUI { class RouteMatcher; }
 namespace OreUI { struct RouteAction; }
 namespace ui { class ScreenTechStackSelector; }
@@ -28,21 +33,15 @@ class Settings : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::ILevelListCache&()>> mGetLevelListCache;
-    ::ll::TypedStorage<8, 64, ::std::function<::ServerInstance*()>>  mGetServerInstance;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>               mIsInGame;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>               mIsInServer;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>               mIsInRealms;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>         mAsyncTaskGroup;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::RealmsAPI>>          mRealms;
-    ::ll::TypedStorage<8, 8, ::ui::ScreenTechStackSelector&>         mScreenTechStackSelector;
+    ::std::function<::ILevelListCache&()> mGetLevelListCache;
+    ::std::function<::ServerInstance*()>  mGetServerInstance;
+    ::std::function<bool()>               mIsInGame;
+    ::std::function<bool()>               mIsInServer;
+    ::std::function<bool()>               mIsInRealms;
+    ::std::unique_ptr<::TaskGroup>        mAsyncTaskGroup;
+    ::std::weak_ptr<::RealmsAPI>          mRealms;
+    ::ui::ScreenTechStackSelector&        mScreenTechStackSelector;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Settings& operator=(Settings const&);
-    Settings(Settings const&);
-    Settings();
 
 public:
     // virtual functions
@@ -54,6 +53,8 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const /*override*/;
+
+    virtual ~Settings() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -82,6 +83,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Settings& operator=(Settings const&);
+    Settings();
+    Settings(Settings const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::std::string>
@@ -98,17 +107,39 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[9]> BASE_SCREEN_ID();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> OREUI_ROUTE();
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[16]> OREUI_ROUTE();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[10]> ROUTE();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> STORAGE_LEGACY_ROUTE();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[25]> STORAGE_LEGACY_ROUTE();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<::ILevelListCache&()> getLevelListCache,
         ::std::function<::ServerInstance*()>  getServerInstance,
         ::std::function<bool()>               isInGame,
@@ -117,6 +148,14 @@ public:
         ::std::weak_ptr<::RealmsAPI>          realms,
         ::ui::ScreenTechStackSelector&        screenTechStackSelector
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -129,6 +168,14 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

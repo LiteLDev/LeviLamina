@@ -2,6 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace Core { class PathView; }
+// clang-format on
+
 namespace Bedrock::Resources {
 
 class PackOptimizer {
@@ -16,8 +21,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk8224b5;
-        ::ll::UntypedStorage<8, 32> mUnkac734a;
+        ::ll::UntypedStorage<8, 32> mUnk562f60;
+        ::ll::UntypedStorage<8, 32> mUnkf3bc67;
         ::ll::UntypedStorage<1, 1>  mUnk3222c6;
         ::ll::UntypedStorage<1, 1>  mUnkecf4d4;
         ::ll::UntypedStorage<1, 1>  mUnk857e9d;
@@ -25,23 +30,33 @@ public:
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         Config& operator=(Config const&);
-        Config(Config const&);
         Config();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 72> mUnk2e96b6;
-    ::ll::UntypedStorage<8, 72> mUnk2ad7c7;
+    ::ll::UntypedStorage<8, 72> mUnk6a3de8;
+    ::ll::UntypedStorage<8, 72> mUnkd05522;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PackOptimizer(::Core::PathView);
+
+    explicit PackOptimizer(::Bedrock::Resources::PackOptimizer::Config);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     PackOptimizer& operator=(PackOptimizer const&);
-    PackOptimizer(PackOptimizer const&);
     PackOptimizer();
+    // NOLINTEND
 };
 
 } // namespace Bedrock::Resources

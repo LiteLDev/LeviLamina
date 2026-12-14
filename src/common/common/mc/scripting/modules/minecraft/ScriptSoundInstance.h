@@ -2,16 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-
 // auto generated forward declare list
 // clang-format off
 class ServerSoundInstance;
 namespace ScriptModuleMinecraft { class ScriptPlayer; }
-namespace ScriptModuleMinecraft { class ScriptSoundDurationInfo; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -20,27 +17,17 @@ class ScriptSoundInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ServerSoundInstance>> mSoundInstance;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>>
-        mRecipient;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSoundDurationInfo>>>
-        mDurationInfo;
+    ::std::shared_ptr<::ServerSoundInstance> mSoundInstance;
+    ::ll::UntypedStorage<8, 40>              mRecipient;
+    ::ll::UntypedStorage<8, 40>              mDurationInfo;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSoundInstance();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptSoundInstance(::ScriptModuleMinecraft::ScriptSoundInstance const&);
+#endif
 
     MCNAPI ScriptSoundInstance(
         ::ServerSoundInstance                                                                        soundInstance,
@@ -48,13 +35,36 @@ public:
         ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> recipient
     );
 
+    MCNAPI ::ScriptModuleMinecraft::ScriptSoundInstance& operator=(::ScriptModuleMinecraft::ScriptSoundInstance const&);
+
     MCNAPI ::ScriptModuleMinecraft::ScriptSoundInstance& operator=(::ScriptModuleMinecraft::ScriptSoundInstance&&);
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptSoundInstance& operator=(::ScriptModuleMinecraft::ScriptSoundInstance const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void pause();
+
+    MCNAPI void resume();
+#endif
 
     MCNAPI void setPitch(float pitch);
 
     MCNAPI void setVolume(float volume);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void stop();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptSoundInstance();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptSoundInstance();
+    ScriptSoundInstance(ScriptSoundInstance const&);
+#endif
     // NOLINTEND
 
 public:
@@ -66,9 +76,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptSoundInstance const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSoundInstance const&);
+#endif
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ServerSoundInstance                                                                        soundInstance,
         ::Scripting::WeakLifetimeScope                                                               scope,
         ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> recipient

@@ -4,16 +4,16 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #include "mc/deps/script_core/scripting/JSON.h"
 
 // auto generated forward declare list
 // clang-format off
-struct ServerScriptManagerEvents;
 namespace ScriptModuleMinecraft { struct ScriptCustomComponentParameterCacheHandle; }
 namespace ScriptModuleMinecraft { struct ScriptCustomComponentParameters; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 namespace cereal { class DynamicValue; }
+struct ServerScriptManagerEvents;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -31,12 +31,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-        ::ll::TypedStorage<
-            8,
-            32,
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptCustomComponentParameters>>
-            mCachedParameters;
+        ::Scripting::WeakLifetimeScope mScope;
+        ::ll::UntypedStorage<8, 32>    mCachedParameters;
         // NOLINTEND
     };
 
@@ -44,12 +40,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            24,
-            ::std::vector<::ScriptModuleMinecraft::ScriptCustomComponentParameterCache::CachedHandle>>
-                                                     mCachedScriptHandles;
-        ::ll::TypedStorage<8, 32, ::Scripting::JSON> mPayload;
+        ::std::vector<::ScriptModuleMinecraft::ScriptCustomComponentParameterCache::CachedHandle> mCachedScriptHandles;
+        ::Scripting::JSON                                                                         mPayload;
         // NOLINTEND
 
     public:
@@ -61,25 +53,17 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<uint64, ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache::ParameterCache>>
-                                                               mCache;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnReloadSubscription;
-    ::ll::TypedStorage<8, 56, ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache::ParameterCache> mEmptyCache;
+    ::std::unordered_map<uint64, ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache::ParameterCache> mCache;
+    ::Bedrock::PubSub::Subscription                                              mOnReloadSubscription;
+    ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache::ParameterCache mEmptyCache;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptCustomComponentParameterCache();
 
 public:
     // member functions
@@ -103,9 +87,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCustomComponentParameterCache();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ServerScriptManagerEvents& events);
+    MCNAPI void* $constructor(::ServerScriptManagerEvents& events);
     // NOLINTEND
 };
 

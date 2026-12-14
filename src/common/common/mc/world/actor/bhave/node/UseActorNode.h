@@ -15,23 +15,47 @@ class UseActorNode : public ::BehaviorNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mDelayCounter;
-    ::ll::TypedStorage<1, 1, bool> mRightMouseDown;
-    ::ll::TypedStorage<1, 1, bool> mPreActionDone;
+    int  mDelayCounter;
+    bool mRightMouseDown;
+    bool mPreActionDone;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::BehaviorStatus tick(::Actor& owner) /*override*/;
+
+    virtual ~UseActorNode() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI UseActorNode();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    UseActorNode() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::BehaviorStatus $tick(::Actor& owner);
-
-
     // NOLINTEND
 
 public:

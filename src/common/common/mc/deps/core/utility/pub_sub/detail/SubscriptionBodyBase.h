@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
+#endif
 namespace Bedrock::PubSub { class SubscriptionContext; }
 namespace Bedrock::PubSub::Detail { class PublisherDisconnector; }
 // clang-format on
@@ -23,25 +25,63 @@ public:
     // clang-format on
 
     // SubscriptionBodyBase inner types define
-    struct CompareEntries {};
-
+#if !defined(LL_PLAT_A)
     using ListHookType = ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>;
 
     using SubscriptionType = ::Bedrock::PubSub::Subscription;
+#endif
+
+    struct CompareEntries {};
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase>> mStrongSelf;
-    ::ll::TypedStorage<8, 8, ::Bedrock::PubSub::Detail::PublisherDisconnector*>                   mDisconnector;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>>           mContext;
-    ::ll::TypedStorage<4, 4, int>                                                                 mGroup;
+    ::std::shared_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase> mStrongSelf;
+    ::Bedrock::PubSub::Detail::PublisherDisconnector*                  mDisconnector;
+    ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>          mContext;
+    int                                                                mGroup;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SubscriptionBodyBase() = default;
+    virtual ~SubscriptionBodyBase();
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SubscriptionBodyBase(::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&& context);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit SubscriptionBodyBase(::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&& context);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SubscriptionBodyBase();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&& context);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

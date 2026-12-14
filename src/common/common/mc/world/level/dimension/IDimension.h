@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/platform/brstd/function_ref.h"
-
 // auto generated forward declare list
 // clang-format off
 class Actor;
@@ -16,6 +13,7 @@ class ILevelStorageManagerConnector;
 class Packet;
 class Player;
 class Vec3;
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct ActorUniqueID;
 struct DimensionType;
 struct NetworkIdentifierWithSubId;
@@ -25,7 +23,7 @@ class IDimension {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IDimension() = default;
+    virtual ~IDimension();
 
     virtual bool isNaturalDimension() const = 0;
 
@@ -64,10 +62,22 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $updatePoiBlockStateChange(::BlockPos pos, ::Block const& removed, ::Block const& placed) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

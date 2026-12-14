@@ -19,11 +19,11 @@ struct AxisAlignedLinear : public ::br::worldgen::processors::PosRules::TestType
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>          mMinChance;
-    ::ll::TypedStorage<4, 4, float>          mMaxChance;
-    ::ll::TypedStorage<4, 4, int>            mMinDist;
-    ::ll::TypedStorage<4, 4, int>            mMaxDist;
-    ::ll::TypedStorage<4, 4, ::Facing::Axis> mAxis;
+    float          mMinChance;
+    float          mMaxChance;
+    int            mMinDist;
+    int            mMaxDist;
+    ::Facing::Axis mAxis;
     // NOLINTEND
 
 public:
@@ -32,6 +32,8 @@ public:
     virtual bool test(::BlockPos, ::BlockPos worldPos, ::BlockPos worldReference, ::IRandom& random) const /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~AxisAlignedLinear() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -40,8 +42,6 @@ public:
     MCNAPI bool $test(::BlockPos, ::BlockPos worldPos, ::BlockPos worldReference, ::IRandom& random) const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

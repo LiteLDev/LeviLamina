@@ -8,19 +8,22 @@ struct ScriptBuildInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk386cdd;
-    ::ll::UntypedStorage<8, 32> mUnkd347f4;
-    ::ll::UntypedStorage<8, 32> mUnk803279;
-    ::ll::UntypedStorage<8, 32> mUnk9cc6d3;
-    ::ll::UntypedStorage<8, 32> mUnk4decb1;
-    ::ll::UntypedStorage<8, 32> mUnk89d4eb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk18e972;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk756c86;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkfc8899;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1836bf;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk9b758d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkfba664;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptBuildInfo& operator=(ScriptBuildInfo const&);
-    ScriptBuildInfo(ScriptBuildInfo const&);
     ScriptBuildInfo();
+#endif
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraftRealmsAdmin

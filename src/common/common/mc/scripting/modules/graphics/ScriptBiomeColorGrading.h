@@ -3,38 +3,44 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/network/packet/GraphicsOverrideParameterType.h"
 
 // auto generated forward declare list
 // clang-format off
+class ServerLevel;
 class Vec3;
+namespace ScriptModuleMinecraft { class ScriptBiomeType; }
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleServerGraphics { struct BiomeKey; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct EngineError; }
 namespace Scripting { struct InvalidArgumentError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleServerGraphics {
 
 class ScriptBiomeColorGrading {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk255e2d;
-    ::ll::UntypedStorage<8, 32> mUnkb3ab0b;
-    ::ll::UntypedStorage<8, 8>  mUnk5c890c;
-    ::ll::UntypedStorage<8, 40> mUnk81b971;
-    // NOLINTEND
+    // ScriptBiomeColorGrading inner types define
+    using Key = ::ScriptModuleServerGraphics::BiomeKey;
 
 public:
-    // prevent constructor by default
-    ScriptBiomeColorGrading(ScriptBiomeColorGrading const&);
-    ScriptBiomeColorGrading();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 8>                     mUnk5266e5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6f1fdb;
+    ::ll::UntypedStorage<8, 8>                     mUnk24bbb0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkf6056a;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptBiomeColorGrading();
+#endif
+
     MCNAPI ::Scripting::Result<void, ::Scripting::EngineError>
     _sendResetPacket(::GraphicsOverrideParameterType parameterType);
 
@@ -48,6 +54,7 @@ public:
     MCNAPI ::Scripting::Result<void, ::Scripting::InvalidArgumentError>
     _sendSetPacket(::GraphicsOverrideParameterType parameterType, float inValue, float minValue, float maxValue);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleServerGraphics::ScriptBiomeColorGrading&
     operator=(::ScriptModuleServerGraphics::ScriptBiomeColorGrading const&);
 
@@ -86,6 +93,7 @@ public:
     MCNAPI ::Scripting::Result<void, ::Scripting::EngineError> resetShadowsSaturation();
 
     MCNAPI ::Scripting::Result<void, ::Scripting::EngineError> resetTemperature();
+#endif
 
     MCNAPI ::Scripting::Result<void, ::Scripting::InvalidArgumentError>
     setHighlightsContrast(::Vec3 const& highlightsContrast);
@@ -127,8 +135,30 @@ public:
     MCNAPI ::Scripting::Result<void, ::Scripting::InvalidArgumentError> setShadowsSaturation(::Vec3 shadowsSaturation);
 
     MCNAPI ::Scripting::Result<void, ::Scripting::InvalidArgumentError> setTemperature(float temperature);
+    // NOLINTEND
 
-    MCNAPI ~ScriptBiomeColorGrading();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBiomeColorGrading() = default;
+
+    ScriptBiomeColorGrading(
+        ::ServerLevel*,
+        ::ScriptModuleMinecraft::ScriptBiomeType,
+        ::ScriptModuleMinecraft::ScriptPlayer*
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBiomeColorGrading(ScriptBiomeColorGrading const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptBiomeColorGrading& operator=(ScriptBiomeColorGrading const&);
+#endif
     // NOLINTEND
 
 public:
@@ -140,7 +170,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

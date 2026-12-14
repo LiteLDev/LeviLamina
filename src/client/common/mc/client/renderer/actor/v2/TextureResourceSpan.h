@@ -6,7 +6,7 @@ struct TextureResourceSpan {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mTextureOffset;
-    ::ll::TypedStorage<4, 4, uint> mTextureCount;
+    uint mTextureOffset;
+    uint mTextureCount;
     // NOLINTEND
 };

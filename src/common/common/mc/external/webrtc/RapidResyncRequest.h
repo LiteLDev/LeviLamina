@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/FunctionView.h"
 #include "mc/external/webrtc/Rtpfb.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace webrtc { template <typename T0> class FunctionView; }
 namespace webrtc::rtcp { class CommonHeader; }
 // clang-format on
 
@@ -37,9 +37,17 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RapidResyncRequest() = default;
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -53,8 +61,6 @@ public:
         uint64                                                         max_length,
         ::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)> callback
     ) const;
-
-
     // NOLINTEND
 
 public:

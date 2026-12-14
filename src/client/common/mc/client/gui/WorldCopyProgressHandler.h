@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/ProgressHandler.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/world/actor/player/LoadingState.h"
 
 // auto generated forward declare list
@@ -26,29 +25,25 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   mLevelID;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   mNewWorldId;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<::WorldCopyProgressHandler::Result>> mCopyTaskHandle;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::LevelData&)>>                             mSetDataCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::WorldCopyProgressHandler::Result)>>       mOnCompleteCallback;
-    ::ll::TypedStorage<4, 4, ::std::atomic<float>>                                             mProgress;
-    ::ll::TypedStorage<4, 4, float>                                                            mShownProgress;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                          mStartTimestamp;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                          mLastTickTimestamp;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                                   mIOTaskGroup;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   mBaseProgressMessage;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   mTTSProgressMessage;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   mTitleText;
+    ::std::string                                             mLevelID;
+    ::std::string                                             mNewWorldId;
+    ::ll::UntypedStorage<8, 16>                               mCopyTaskHandle;
+    ::std::function<void(::LevelData&)>                       mSetDataCallback;
+    ::std::function<void(::WorldCopyProgressHandler::Result)> mOnCompleteCallback;
+    ::std::atomic<float>                                      mProgress;
+    float                                                     mShownProgress;
+    ::std::chrono::steady_clock::time_point                   mStartTimestamp;
+    ::std::chrono::steady_clock::time_point                   mLastTickTimestamp;
+    ::std::unique_ptr<::TaskGroup>                            mIOTaskGroup;
+    ::std::string                                             mBaseProgressMessage;
+    ::std::string                                             mTTSProgressMessage;
+    ::std::string                                             mTitleText;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldCopyProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldCopyProgressHandler() /*override*/ = default;
+    virtual ~WorldCopyProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -83,14 +78,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldCopyProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                                      levelID,
         bool                                                      isEditorModeEnabled,
         ::std::function<void(::LevelData&)>                       setDataCallback,
         ::std::function<void(::WorldCopyProgressHandler::Result)> onCompleteCallback
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -115,5 +122,13 @@ public:
     MCNAPI ::std::string $getTitleText() const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

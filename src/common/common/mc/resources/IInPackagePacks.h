@@ -25,34 +25,62 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mPath;
-        ::ll::TypedStorage<1, 1, bool>                               mIsHidden;
-        ::ll::TypedStorage<4, 4, ::PackCategory>                     mPackCategory;
-        ::ll::TypedStorage<4, 4, ::ResourceFileSystem>               mFileSystem;
+        ::Core::PathBuffer<::std::string> mPath;
+        bool                              mIsHidden;
+        ::PackCategory                    mPackCategory;
+        ::ResourceFileSystem              mFileSystem;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        MetaData();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI MetaData(::Core::Path const& path, bool isHidden, ::PackCategory packCategory);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI MetaData(::Core::Path const& path, bool const isHidden, ::PackCategory packCategory);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        MetaData();
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::Core::Path const& path, bool isHidden, ::PackCategory packCategory);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::Core::Path const& path, bool isHidden, ::PackCategory packCategory);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::Core::Path const& path, bool const isHidden, ::PackCategory packCategory);
+#endif
         // NOLINTEND
     };
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IInPackagePacks() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IInPackagePacks();
+#endif
 
     virtual ::std::vector<::IInPackagePacks::MetaData> getPacks(::PackType packType) const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

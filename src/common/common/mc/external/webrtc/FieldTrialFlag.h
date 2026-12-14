@@ -15,12 +15,6 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    FieldTrialFlag& operator=(FieldTrialFlag const&);
-    FieldTrialFlag(FieldTrialFlag const&);
-    FieldTrialFlag();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool Parse(::std::optional<::std::string> str_value) /*override*/;
@@ -33,27 +27,53 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit FieldTrialFlag(::std::string_view key);
 
-    MCNAPI explicit operator bool() const;
+#if defined(LL_PLAT_A)
+    MCNAPI FieldTrialFlag(::std::string_view key, bool default_value);
+
+    MCNAPI bool Get() const;
+#endif
+
+    MCNAPI operator bool() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FieldTrialFlag(::std::string_view key, bool default_value);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FieldTrialFlag& operator=(FieldTrialFlag const&);
+    FieldTrialFlag();
+    FieldTrialFlag(FieldTrialFlag const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view key);
+    MCNAPI void* $constructor(::std::string_view key);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string_view key, bool default_value);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $Parse(::std::optional<::std::string> str_value);
-
-
     // NOLINTEND
 
 public:

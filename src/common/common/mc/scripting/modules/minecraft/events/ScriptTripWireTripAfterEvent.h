@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/events/ScriptBlockEvent.h"
 
 // auto generated forward declare list
@@ -12,6 +11,7 @@ namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace ScriptModuleMinecraft { struct ScriptTripWireTripAfterEventIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,21 +19,16 @@ namespace ScriptModuleMinecraft {
 struct ScriptTripWireTripAfterEvent : public ::ScriptModuleMinecraft::ScriptBlockEvent {
 public:
     // ScriptTripWireTripAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptTripWireTripAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsPowered;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>>
-        mSources;
+    bool                                                                                      mIsPowered;
+    ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mSources;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptTripWireTripAfterEvent& operator=(ScriptTripWireTripAfterEvent const&);
-    ScriptTripWireTripAfterEvent(ScriptTripWireTripAfterEvent const&);
-    ScriptTripWireTripAfterEvent();
 
 public:
     // member functions
@@ -43,8 +38,24 @@ public:
         ::Scripting::WeakLifetimeScope const&                                                           scope
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleMinecraft::ScriptTripWireTripAfterEvent&
     operator=(::ScriptModuleMinecraft::ScriptTripWireTripAfterEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptTripWireTripAfterEvent& operator=(ScriptTripWireTripAfterEvent const&);
+    ScriptTripWireTripAfterEvent();
+    ScriptTripWireTripAfterEvent(ScriptTripWireTripAfterEvent const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptTripWireTripAfterEvent();
+#endif
     // NOLINTEND
 
 public:
@@ -56,7 +67,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptTripWireTripAfterEventIntermediateData> const& eventData,
         ::Scripting::WeakLifetimeScope const&                                                           scope
     );

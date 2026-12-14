@@ -25,6 +25,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void eduImportModifyManifest(::std::string const& newManifest);
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Core::Path getPath(::PackWriteStrategy::FileName path);

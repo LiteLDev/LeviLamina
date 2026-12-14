@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/world/Direction.h"
 #include "mc/world/level/block/ActorBlockBase.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -14,6 +13,7 @@ class Block;
 class BlockActor;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class ItemInstance;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
@@ -26,12 +26,8 @@ class ComparatorBlock : public ::ActorBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mOn;
+    bool mOn;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ComparatorBlock();
 
 public:
     // virtual functions
@@ -66,6 +62,8 @@ public:
         /*override*/;
 
     virtual bool isPreservingMediumWhenPlaced(::BlockType const* medium) const /*override*/;
+
+    virtual ~ComparatorBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -75,7 +73,7 @@ public:
 
     MCNAPI void _installCircuit(::BlockSource& region, ::BlockPos const& pos, bool loading) const;
 
-    MCAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
     MCNAPI void _onStateChange(::BlockEvents::BlockStateChangeEvent const& eventData) const;
 
@@ -84,18 +82,30 @@ public:
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _refreshOutputState(::BlockSource& region, ::BlockPos const& pos, int strength) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ComparatorBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void _refreshOutputState(::BlockSource& region, ::BlockPos const& pos, int strength);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, bool on);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool on);
     // NOLINTEND
 
 public:
@@ -129,8 +139,6 @@ public:
     $shouldConnectToRedstone(::BlockSource& region, ::BlockPos const& pos, ::Direction::Type direction) const;
 
     MCNAPI bool $isPreservingMediumWhenPlaced(::BlockType const* medium) const;
-
-
     // NOLINTEND
 
 public:

@@ -4,7 +4,7 @@
 
 namespace ui {
 
-enum class RouteOperation : uchar {
+enum class RouteOperation : bool {
     Push    = 0,
     Replace = 1,
 };

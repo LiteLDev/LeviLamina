@@ -27,24 +27,37 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64 const> mMainHash;
-        ::ll::TypedStorage<8, 8, uint64 const> mNameHash;
-        ::ll::TypedStorage<4, 4, uint const>   mVersion;
+        uint64 const mMainHash;
+        uint64 const mNameHash;
+        uint const   mVersion;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::map<
-            ::BlockSerializationUtils::NbtToBlockCache::Key,
-            ::std::pair<::BlockSerializationUtils::NBTState, ::Block const*>,
-            ::BlockSerializationUtils::NbtToBlockCache::Comparator>>
-                                            mCache;
-    ::ll::TypedStorage<8, 80, ::std::mutex> mMutex;
+    ::std::map<
+        ::BlockSerializationUtils::NbtToBlockCache::Key,
+        ::std::pair<::BlockSerializationUtils::NBTState, ::Block const*>,
+        ::BlockSerializationUtils::NbtToBlockCache::Comparator>
+                 mCache;
+    ::std::mutex mMutex;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~NbtToBlockCache();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

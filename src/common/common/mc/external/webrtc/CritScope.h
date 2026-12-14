@@ -9,18 +9,12 @@ namespace webrtc { class RecursiveCriticalSection; }
 
 namespace webrtc {
 
-class CritScope {
+class CritScope : public ::ll::IndirectReturn<CritScope> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk22c23f;
+    ::ll::UntypedStorage<8, 8> mUnk9aa76d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CritScope& operator=(CritScope const&);
-    CritScope(CritScope const&);
-    CritScope();
 
 public:
     // member functions
@@ -31,15 +25,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CritScope(::webrtc::CritScope const&) = default;
+
+    ::webrtc::CritScope& operator=(::webrtc::CritScope const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CritScope();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RecursiveCriticalSection const* cs);
+    MCNAPI void* $constructor(::webrtc::RecursiveCriticalSection const* cs);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

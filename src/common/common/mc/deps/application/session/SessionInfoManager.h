@@ -5,18 +5,26 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Connector.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock { class SessionInfo; }
-namespace Bedrock { class SessionInfoManagerImpl; }
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
 // clang-format on
 
 namespace Bedrock {
 
 class SessionInfoManager : public ::Bedrock::EnableNonOwnerReferences,
                            public ::Bedrock::ImplBase<::Bedrock::SessionInfoManager> {
+public:
+    // SessionInfoManager inner types define
+#if !defined(LL_PLAT_A)
+    using UpdateSignature = void(
+        ::Bedrock::NonOwnerPointer<::Bedrock::SessionInfoManager> const&,
+        ::std::shared_ptr<::Bedrock::SessionInfo const> const&
+    );
+#endif
+
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -26,12 +34,7 @@ public:
 
     virtual ::std::shared_ptr<::Bedrock::SessionInfo const> getCurrentSession() const = 0;
 
-    virtual ::Bedrock::AccessUpdateEditor<
-        ::std::shared_ptr<::Bedrock::SessionInfo>,
-        ::Bedrock::SessionInfoManagerImpl,
-        ::Bedrock::Detail::AccessUpdateEditorAccessor<::std::shared_ptr<::Bedrock::SessionInfo>, void>,
-        ::std::mutex>
-    editCurrentSession() = 0;
+    virtual void __unk_vfn_3();
 
     virtual ::Bedrock::PubSub::Connector<void(
         ::Bedrock::NonOwnerPointer<::Bedrock::SessionInfoManager> const&,
@@ -42,6 +45,10 @@ public:
     virtual ::std::string serializeSession(::Bedrock::SessionInfo const& session) const = 0;
 
     virtual ::std::shared_ptr<::Bedrock::SessionInfo> deserializeSession(::std::string_view contents) const = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~SessionInfoManager() /*override*/ = default;
+#endif
     // NOLINTEND
 };
 

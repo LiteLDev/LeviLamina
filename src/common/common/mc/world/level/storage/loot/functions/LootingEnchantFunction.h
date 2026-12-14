@@ -12,14 +12,16 @@ class ItemStackBase;
 class LootItemCondition;
 class LootTableContext;
 class Random;
+#if defined(LL_PLAT_C)
 namespace Json { class Value; }
+#endif
 // clang-format on
 
 class LootingEnchantFunction : public ::LootItemFunction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::RandomValueBounds> mValue;
+    ::RandomValueBounds mValue;
     // NOLINTEND
 
 public:
@@ -30,14 +32,40 @@ public:
     virtual void applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext& context) /*override*/;
 
     virtual void apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context) /*override*/;
+
+    virtual ~LootingEnchantFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::RandomValueBounds getDamage() const;
+
+    MCNAPI int _getLootingEnchantLevel(::LootTableContext& context) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LootingEnchantFunction(::std::vector<::std::unique_ptr<::LootItemCondition>>&, ::RandomValueBounds&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootingEnchantFunction();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static int _getLootingEnchantLevel(::LootTableContext& context);
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::unique_ptr<::LootItemFunction>
     deserialize(::Json::Value object, ::std::vector<::std::unique_ptr<::LootItemCondition>>& predicates);
 #endif
@@ -51,13 +79,13 @@ public:
     MCNAPI void $applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext& context);
 
     MCNAPI void $apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

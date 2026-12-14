@@ -8,7 +8,15 @@ struct BitsetCache {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 1000, ::std::bitset<8000>> mBitSet;
+    ::std::bitset<8000> mBitSet;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void reset();
+#endif
     // NOLINTEND
 };
 

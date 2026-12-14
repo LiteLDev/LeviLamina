@@ -14,13 +14,9 @@ namespace webrtc {
 
 class TransformableVideoFrameInterface : public ::webrtc::TransformableFrameInterface {
 public:
-    // prevent constructor by default
-    TransformableVideoFrameInterface();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TransformableVideoFrameInterface() /*override*/ = default;
+    virtual ~TransformableVideoFrameInterface() /*override*/;
 
     virtual bool IsKeyFrame() const = 0;
 
@@ -36,9 +32,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransformableVideoFrameInterface();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::TransformableFrameInterface::Passkey passkey);
+    MCNAPI void* $constructor(::webrtc::TransformableFrameInterface::Passkey passkey);
     // NOLINTEND
 
 public:

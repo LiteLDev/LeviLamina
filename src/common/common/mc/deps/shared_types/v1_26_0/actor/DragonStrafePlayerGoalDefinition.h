@@ -16,10 +16,26 @@ struct DragonStrafePlayerGoalDefinition : public ::SharedTypes::v1_26_0::DragonB
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSwitchDirectionProbability;
-    ::ll::TypedStorage<4, 4, float> mRangeAndViewTime;
-    ::ll::TypedStorage<4, 4, float> mFireballRange;
-    ::ll::TypedStorage<4, 4, float> mViewAngle;
+    float mSwitchDirectionProbability;
+    float mRangeAndViewTime;
+    float mFireballRange;
+    float mViewAngle;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DragonStrafePlayerGoalDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DragonStrafePlayerGoalDefinition() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -31,7 +47,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };
 

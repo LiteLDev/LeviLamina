@@ -9,11 +9,11 @@ struct SkinnedMeshRemappingData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::gsl::span<uint64 const>> mParentIndices;
-    ::ll::TypedStorage<8, 16, ::gsl::span<uint64 const>> mBoneIndicesToWrite;
-    ::ll::TypedStorage<4, 4, ::SkeletalHierarchyIndex>   mSkeletalHierarchyIndex;
-    ::ll::TypedStorage<8, 16, ::gsl::span<uint const>>   mBoneOrientationIndices;
-    ::ll::TypedStorage<4, 4, uint>                       mBoneMatrixOffset;
-    ::ll::TypedStorage<4, 4, uint>                       mAssociatedGeoReferenceOffset;
+    ::gsl::span<uint64 const> mParentIndices;
+    ::gsl::span<uint64 const> mBoneIndicesToWrite;
+    ::SkeletalHierarchyIndex  mSkeletalHierarchyIndex;
+    ::gsl::span<uint const>   mBoneOrientationIndices;
+    uint                      mBoneMatrixOffset;
+    uint                      mAssociatedGeoReferenceOffset;
     // NOLINTEND
 };

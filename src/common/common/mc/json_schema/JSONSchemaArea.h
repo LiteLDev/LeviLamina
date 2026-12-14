@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class JSONSchemaArea : uchar {
-    Both   = 0,
-    Client = 1,
-    Server = 2,
+    BOTH   = 0,
+    CLIENT = 1,
+    SERVER = 2,
 };

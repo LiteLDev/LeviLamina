@@ -22,23 +22,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                    mDirty;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Invites::Invite>>       mPendingInvitesList;
-    ::ll::TypedStorage<1, 1, bool>                                    mPendingAsyncOperation;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastUpdate;
-    ::ll::TypedStorage<1, 1, bool>                                    mHasPendingInvites;
-    ::ll::TypedStorage<1, 1, bool>                                    mShowOnlyFriendInvites;
-    ::ll::TypedStorage<4, 4, int>                                     mFriendInvites;
+    bool                                    mDirty;
+    ::std::vector<::Invites::Invite>        mPendingInvitesList;
+    bool                                    mPendingAsyncOperation;
+    ::std::chrono::steady_clock::time_point mLastUpdate;
+    bool                                    mHasPendingInvites;
+    bool                                    mShowOnlyFriendInvites;
+    int                                     mFriendInvites;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsPendingInvitationsScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsPendingInvitationsScreenController() /*override*/ = default;
+    virtual ~RealmsPendingInvitationsScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
     // NOLINTEND
@@ -49,17 +45,37 @@ public:
     MCNAPI
     RealmsPendingInvitationsScreenController(::std::shared_ptr<::MainMenuScreenModel> model, bool hasPendingInvites);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _checkAllInvitesHandled(int triggeringInvite);
+#endif
+
     MCNAPI void _fetchPendingInvites();
 
     MCNAPI ::ui::ViewRequest _handleInvitationDecline(::UIPropertyBag* bag);
 
     MCNAPI void _registerBindings();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerEventHandlers();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPendingInvitationsScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model, bool hasPendingInvites);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model, bool hasPendingInvites);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -73,6 +89,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

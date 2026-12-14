@@ -4,8 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
-#include "mc/client/network/realms/RealmsServerMode.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -21,25 +19,19 @@ class RealmsServerSettingsCommandGroup : public ::OreUI::CommandGroupBase<::OreU
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsServerSettingsManager>>
-                                                                           mRealmsServerSettingsManager;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                mTaskGroup;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64>> mFetchRealmsServerMode;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, ::Realms::RealmsServerMode>>
-                                                                                mSetRealmsServerMode;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, int>> mSetRealmsServerMaxPlayerCount;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, int>> mSetRealmsServerRenderDist;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int64, int>> mSetRealmsServerSimDist;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsServerSettingsManager> mRealmsServerSettingsManager;
+    ::TaskGroup                                                          mTaskGroup;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>  mFetchRealmsServerMode;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>  mSetRealmsServerMode;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>  mSetRealmsServerMaxPlayerCount;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>  mSetRealmsServerRenderDist;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>  mSetRealmsServerSimDist;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsServerSettingsCommandGroup();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsServerSettingsCommandGroup() /*override*/ = default;
+    virtual ~RealmsServerSettingsCommandGroup() /*override*/;
     // NOLINTEND
 
 public:
@@ -49,15 +41,41 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsServerSettingsCommandGroup();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[33]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

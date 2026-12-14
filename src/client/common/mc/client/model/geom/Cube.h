@@ -26,30 +26,26 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 8, ::Vec2>           mUV;
-        ::ll::TypedStorage<4, 8, ::Vec2>           mUVSize;
-        ::ll::TypedStorage<4, 4, int>              mMaterialInstanceListIndex;
-        ::ll::TypedStorage<1, 1, bool>             mFaceValid;
-        ::ll::TypedStorage<1, 1, ::QuadUVRotation> mUvRotation;
+        ::Vec2           mUV;
+        ::Vec2           mUVSize;
+        int              mMaterialInstanceListIndex;
+        bool             mFaceValid;
+        ::QuadUVRotation mUvRotation;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                               mOrigin;
-    ::ll::TypedStorage<4, 12, ::Vec3>                               mSize;
-    ::ll::TypedStorage<4, 12, ::Vec3>                               mRotation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                               mCubePivot;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PolygonQuad>>         mPolygons;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                         mColor;
-    ::ll::TypedStorage<1, 1, bool>                                  mMirrored;
-    ::ll::TypedStorage<4, 144, ::std::array<::Cube::FaceUVData, 6>> mFaceData;
+    ::Vec3                              mOrigin;
+    ::Vec3                              mSize;
+    ::Vec3                              mRotation;
+    ::Vec3                              mCubePivot;
+    ::std::vector<::PolygonQuad>        mPolygons;
+    ::mce::Color                        mColor;
+    bool                                mMirrored;
+    ::std::array<::Cube::FaceUVData, 6> mFaceData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Cube();
 
 public:
     // member functions
@@ -64,13 +60,43 @@ public:
         ::mce::Color const&    color
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI ~Cube();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Cube() = default;
+
+    Cube(::Cube const&) = default;
+
+    Cube(::Cube&&) = default;
+
+    Cube(
+        ::Vec3 const&,
+        ::Vec3 const&,
+        float,
+        bool,
+        ::std::array<::Cube::FaceUVData, 6> const&,
+        ::Vec2 const&,
+        ::mce::Color const&
+    );
+
+#if defined(LL_PLAT_A)
+    ~Cube() = default;
+#endif
+
+    ::Cube operator=(::Cube const&);
+
+    ::Cube& operator=(::Cube&&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Vec3 const&          point,
         ::Vec3 const&          extents,
         float                  growAmount,
@@ -84,6 +110,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

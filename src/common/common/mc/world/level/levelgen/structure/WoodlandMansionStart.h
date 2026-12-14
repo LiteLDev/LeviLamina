@@ -12,6 +12,7 @@
 class Block;
 class BlockSource;
 class BoundingBox;
+class Dimension;
 class Random;
 // clang-format on
 
@@ -19,8 +20,8 @@ class WoodlandMansionStart : public ::StructureStart {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Rotation>  mRotationGenerated;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mPositionGenerated;
+    ::Rotation mRotationGenerated;
+    ::BlockPos mPositionGenerated;
     // NOLINTEND
 
 public:
@@ -29,6 +30,16 @@ public:
     virtual bool postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB) /*override*/;
 
     virtual ::std::string_view getStructureName() const /*override*/;
+
+    virtual ~WoodlandMansionStart() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WoodlandMansionStart() = default;
+
+    WoodlandMansionStart(::Dimension&, ::Random&, int, int);
     // NOLINTEND
 
 public:
@@ -50,7 +61,13 @@ public:
     MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
 
     MCNAPI ::std::string_view $getStructureName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

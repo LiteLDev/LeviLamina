@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,22 +17,18 @@ class IsPaperDollSkinReadyQuery : public ::OreUI::QueryBase<::OreUI::IsPaperDoll
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PersonaClient const&>          mPersonaClient;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mSkinName;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mIsReady;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mAreAnimationsReady;
+    ::PersonaClient const&                           mPersonaClient;
+    ::std::optional<::std::string>                   mSkinName;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsReady;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mAreAnimationsReady;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IsPaperDollSkinReadyQuery& operator=(IsPaperDollSkinReadyQuery const&);
-    IsPaperDollSkinReadyQuery(IsPaperDollSkinReadyQuery const&);
-    IsPaperDollSkinReadyQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double) /*override*/;
+
+    virtual ~IsPaperDollSkinReadyQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -44,15 +39,41 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IsPaperDollSkinReadyQuery& operator=(IsPaperDollSkinReadyQuery const&);
+    IsPaperDollSkinReadyQuery();
+    IsPaperDollSkinReadyQuery(IsPaperDollSkinReadyQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::std::optional<::std::string> skinName);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::std::optional<::std::string> skinName);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update(double);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

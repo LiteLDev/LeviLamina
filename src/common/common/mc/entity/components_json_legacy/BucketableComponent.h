@@ -18,4 +18,10 @@ public:
     // NOLINTBEGIN
     MCNAPI ::Interaction getInteraction(::Actor& owner, ::Player& player, ::HandSlot handSlot);
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BucketableComponent() = default;
+    // NOLINTEND
 };

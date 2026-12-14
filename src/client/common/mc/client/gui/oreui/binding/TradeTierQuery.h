@@ -4,12 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace GameplayUI { struct GameplayUIContext; }
+namespace OreUI { class ClientDependencies; }
+namespace OreUI { class GameDependencies; }
 // clang-format on
 
 namespace OreUI {
@@ -18,18 +19,32 @@ class TradeTierQuery : public ::OreUI::QueryBase<::OreUI::TradeTierQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>               mTierName;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mIsTierVisible;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                 mIsTierUnlocked;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>                                   mTradeOffers;
-    ::ll::TypedStorage<4, 4, int>                                                             mTradeTier;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext>> mContext;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mTierName;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mIsTierVisible;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mIsTierUnlocked;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mTradeOffers;
+    int                                                            mTradeTier;
+    ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double) /*override*/;
+
+    virtual ~TradeTierQuery() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TradeTierQuery(::OreUI::GameDependencies const&, ::OreUI::ClientDependencies const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TradeTierQuery();
     // NOLINTEND
 
 public:
@@ -39,9 +54,27 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update(double);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

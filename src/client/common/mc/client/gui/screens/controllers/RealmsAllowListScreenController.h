@@ -7,7 +7,6 @@
 #include "mc/client/gui/screens/controllers/MainMenuScreenController.h"
 #include "mc/client/gui/screens/controllers/RealmPlayer.h"
 #include "mc/client/network/realms/RealmsAPI.h"
-#include "mc/client/network/realms/World.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/server/commands/PlayerPermissionLevel.h"
 
@@ -20,18 +19,13 @@ class ProgressHandler;
 class UIPropertyBag;
 namespace Json { class Value; }
 namespace Realms { struct Player; }
+namespace Realms { struct World; }
 namespace Social { struct PlatformUserProfileData; }
 // clang-format on
 
 class RealmsAllowListScreenController : public ::MainMenuScreenController {
 public:
     // RealmsAllowListScreenController inner types define
-    enum class SearchState : int {
-        NotInitialized = -1,
-        NotFound       = 0,
-        Found          = 1,
-    };
-
     enum class RealmPlayerList : int {
         InvalidMemberList    = -1,
         MembersList          = 0,
@@ -40,75 +34,78 @@ public:
         BlockedPlayersList   = 3,
     };
 
+#if defined(LL_PLAT_C)
+    enum class SearchState : int {
+        NotInitialized = -1,
+        NotFound       = 0,
+        Found          = 1,
+    };
+#endif
+
     using InviteList = ::std::map<::std::string, ::RealmsAPI::InviteAction>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 240, ::RealmPlayer>                                      EMPTY_PLAYER;
-    ::ll::TypedStorage<1, 1, bool>                                                 mLoading;
-    ::ll::TypedStorage<1, 1, bool>                                                 mListsLoaded;
-    ::ll::TypedStorage<1, 1, bool>                                                 mFromExistingWorld;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                             mFollowUpActionAfterCreation;
-    ::ll::TypedStorage<1, 1, bool>                                                 mRefreshUI;
-    ::ll::TypedStorage<1, 1, bool>                                                 mClickedRefresh;
-    ::ll::TypedStorage<8, 720, ::Realms::World>                                    mWorld;
-    ::ll::TypedStorage<1, 1, bool>                                                 mInvitesSent;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>              mLastRefreshUpdate;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>              mLastFriendListUpdate;
-    ::ll::TypedStorage<1, 1, bool>                                                 mNewWorld;
-    ::ll::TypedStorage<1, 1, bool>                                                 mPermissionsDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                 mMembersListDirty;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>              mLastTryJoin;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ProgressHandler>>                 mProgressHandler;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlatformMultiplayerRestrictions>> mPlatformMultiplayerRestrictions;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::DropdownScreenController>>       mMembersDropdownController;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::DropdownScreenController>>       mInvitedFriendsDropdownController;
-    ::ll::TypedStorage<4, 4, int>                                                  mUninvitedFriendsPageIndex;
-    ::ll::TypedStorage<4, 4, int>                                                  mInvitedFriendsPageIndex;
-    ::ll::TypedStorage<4, 4, int>                                                  mMembersPageIndex;
-    ::ll::TypedStorage<4, 4, int>                                                  mBlockedPlayersPageIndex;
-    ::ll::TypedStorage<1, 1, ::PlayerPermissionLevel>                              mDefaultPermission;
-    ::ll::TypedStorage<1, 1, ::PlayerPermissionLevel>                              mDefaultPermissionOld;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mUninvitedFriendsLastFilter;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mInvitedFriendsLastFilter;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mMembersLastFilter;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mBlockedPlayersLastFilter;
-    ::ll::TypedStorage<4, 4, int>                                                  mPreviousMembersPageIndex;
-    ::ll::TypedStorage<4, 4, int>                                                  mPreviousInvitedFriendsPageIndex;
-    ::ll::TypedStorage<4, 4, int>                                                  mPreviousUninvitedFriendsPageIndex;
-    ::ll::TypedStorage<4, 4, int>                                                  mPreviousBlockedPlayersPageIndex;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::RealmPlayer>>  mCompleteWorldPlayerList;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::Social::PlatformUserProfileData>>
-                                                                   mLinkedPlatformAccounts;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mCurrentMembersList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mFullMembersList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mFilteredMembersList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mCurrentInvitedFriendsList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mFullInvitedFriendsList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mFilteredInvitedFriendsList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mCurrentUninvitedFriendsList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mFullUninvitedFriendsList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mFilteredUninvitedFriendsList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mCurrentBlockedPlayersList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mFullBlockedPlayersList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mFilteredBlockedPlayersList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>        mPendingXuidsForLinkedAccounts;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::std::string>> mPreviouslyObservedXboxLiveFriends;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mSharePopupBButtonDescription;
-    ::ll::TypedStorage<4, 4, uint>                                 mCurrentUpdatedPlayers;
-    ::ll::TypedStorage<1, 1, bool>                                 mShowLinkedAccounts;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                        mTaskGroup;
+    ::RealmPlayer                                                          EMPTY_PLAYER;
+    bool                                                                   mLoading;
+    bool                                                                   mListsLoaded;
+    bool                                                                   mFromExistingWorld;
+    ::std::function<void()>                                                mFollowUpActionAfterCreation;
+    bool                                                                   mRefreshUI;
+    bool                                                                   mClickedRefresh;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(608, 720)>                       mWorld;
+    bool                                                                   mInvitesSent;
+    ::std::chrono::steady_clock::time_point                                mLastRefreshUpdate;
+    ::std::chrono::steady_clock::time_point                                mLastFriendListUpdate;
+    bool                                                                   mNewWorld;
+    bool                                                                   mPermissionsDirty;
+    bool                                                                   mMembersListDirty;
+    ::std::chrono::steady_clock::time_point                                mLastTryJoin;
+    ::std::unique_ptr<::ProgressHandler>                                   mProgressHandler;
+    ::std::unique_ptr<::PlatformMultiplayerRestrictions>                   mPlatformMultiplayerRestrictions;
+    ::std::shared_ptr<::DropdownScreenController>                          mMembersDropdownController;
+    ::std::shared_ptr<::DropdownScreenController>                          mInvitedFriendsDropdownController;
+    int                                                                    mUninvitedFriendsPageIndex;
+    int                                                                    mInvitedFriendsPageIndex;
+    int                                                                    mMembersPageIndex;
+    int                                                                    mBlockedPlayersPageIndex;
+    ::PlayerPermissionLevel                                                mDefaultPermission;
+    ::PlayerPermissionLevel                                                mDefaultPermissionOld;
+    ::std::string                                                          mUninvitedFriendsLastFilter;
+    ::std::string                                                          mInvitedFriendsLastFilter;
+    ::std::string                                                          mMembersLastFilter;
+    ::std::string                                                          mBlockedPlayersLastFilter;
+    int                                                                    mPreviousMembersPageIndex;
+    int                                                                    mPreviousInvitedFriendsPageIndex;
+    int                                                                    mPreviousUninvitedFriendsPageIndex;
+    int                                                                    mPreviousBlockedPlayersPageIndex;
+    ::std::unordered_map<::std::string, ::RealmPlayer>                     mCompleteWorldPlayerList;
+    ::std::unordered_map<::std::string, ::Social::PlatformUserProfileData> mLinkedPlatformAccounts;
+    ::std::vector<::std::string>                                           mCurrentMembersList;
+    ::std::vector<::std::string>                                           mFullMembersList;
+    ::std::vector<::std::string>                                           mFilteredMembersList;
+    ::std::vector<::std::string>                                           mCurrentInvitedFriendsList;
+    ::std::vector<::std::string>                                           mFullInvitedFriendsList;
+    ::std::vector<::std::string>                                           mFilteredInvitedFriendsList;
+    ::std::vector<::std::string>                                           mCurrentUninvitedFriendsList;
+    ::std::vector<::std::string>                                           mFullUninvitedFriendsList;
+    ::std::vector<::std::string>                                           mFilteredUninvitedFriendsList;
+    ::std::vector<::std::string>                                           mCurrentBlockedPlayersList;
+    ::std::vector<::std::string>                                           mFullBlockedPlayersList;
+    ::std::vector<::std::string>                                           mFilteredBlockedPlayersList;
+    ::std::vector<::std::string>                                           mPendingXuidsForLinkedAccounts;
+    ::std::unordered_set<::std::string>                                    mPreviouslyObservedXboxLiveFriends;
+    ::std::string                                                          mSharePopupBButtonDescription;
+    uint                                                                   mCurrentUpdatedPlayers;
+    bool                                                                   mShowLinkedAccounts;
+    ::TaskGroup                                                            mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsAllowListScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsAllowListScreenController() /*override*/ = default;
+    virtual ~RealmsAllowListScreenController() /*override*/;
 
     virtual void onLeave() /*override*/;
 
@@ -151,9 +148,15 @@ public:
 
     MCNAPI void _joinRealm();
 
+#if defined(LL_PLAT_C)
     MCNAPI void _markStatusNoLongerChanged(::std::map<::std::string, ::RealmsAPI::InviteAction> const& changed);
 
     MCNAPI void _refreshPlayerList();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+#endif
 
     MCNAPI void _requestPlatformGamerpic(::Social::PlatformUserProfileData const& platformEntry);
 
@@ -181,25 +184,46 @@ public:
         ::PlayerPermissionLevel const permission,
         ::PlayerPermissionLevel const oldPermission
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updateWorld(::Realms::World const& world, ::std::function<void()> callback);
+
+    MCNAPI ::RealmsAllowListScreenController::RealmPlayerList const
+    _getRealmPlayerListFromCollection(::UIPropertyBag const* bag) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsAllowListScreenController();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::RealmsAllowListScreenController::RealmPlayerList const
     _getRealmPlayerListFromCollection(::UIPropertyBag const* bag);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::Realms::World const&                   world,
         bool const&                              fromExistingWorld,
         ::std::function<void()>                  followUpCallbackAfterCreation,
         bool                                     fromSettingsOrAllowListEntryPoint
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -214,5 +238,15 @@ public:
     MCNAPI ::std::string $_getButtonBDescription();
 
     MCNAPI bool $_getGamepadHelperVisible() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

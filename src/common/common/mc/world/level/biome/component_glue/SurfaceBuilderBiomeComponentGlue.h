@@ -3,15 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/shared_types/FloatRange.h"
+#endif
 #include "mc/deps/shared_types/v1_26_30/NoiseDescriptor.h"
 #include "mc/world/level/biome/glue/IBiomeComponentGlue.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/block/NoiseBlockSpecifier.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class Biome;
 class BiomeRegistry;
 class Block;
+#if defined(LL_PLAT_A)
 struct NoiseBlockSpecifier;
+#endif
 // clang-format on
 
 struct SurfaceBuilderBiomeComponentGlue : public ::IBiomeComponentGlue {
@@ -25,24 +33,24 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                             mSeaFloorDepth;
-    ::ll::TypedStorage<8, 8, ::Block const*>                                  mSeaFloorMaterialBlock;
-    ::ll::TypedStorage<8, 8, ::Block const*>                                  mFoundationMaterialBlock;
-    ::ll::TypedStorage<8, 8, ::Block const*>                                  mMidMaterialBlock;
-    ::ll::TypedStorage<8, 8, ::Block const*>                                  mTopMaterialBlock;
-    ::ll::TypedStorage<8, 8, ::Block const*>                                  mSeaMaterialBlock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Block const*>>                  mFloorMaterialBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Block const*>>                  mCeilingMaterialBlocks;
-    ::ll::TypedStorage<8, 8, ::Block const*>                                  mBeachMaterialBlock;
-    ::ll::TypedStorage<4, 4, int>                                             mMaxPuddleDepthBelowSeaLevel;
-    ::ll::TypedStorage<8, 8, ::Block const*>                                  mClayMaterialBlock;
-    ::ll::TypedStorage<8, 8, ::Block const*>                                  mHardClayMaterialBlock;
-    ::ll::TypedStorage<1, 1, bool>                                            mBrycePillars;
-    ::ll::TypedStorage<1, 1, bool>                                            mHasForest;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Block const*>>                  mNonReplaceableBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::NoiseBlockSpecifier>>           mGradientBlockRanges;
-    ::ll::TypedStorage<8, 64, ::SharedTypes::v1_26_30::NoiseDescriptor>       mNoiseDescriptor;
-    ::ll::TypedStorage<1, 1, ::SurfaceBuilderBiomeComponentGlue::BuilderType> mBuilderType;
+    int                                             mSeaFloorDepth;
+    ::Block const*                                  mSeaFloorMaterialBlock;
+    ::Block const*                                  mFoundationMaterialBlock;
+    ::Block const*                                  mMidMaterialBlock;
+    ::Block const*                                  mTopMaterialBlock;
+    ::Block const*                                  mSeaMaterialBlock;
+    ::std::vector<::Block const*>                   mFloorMaterialBlocks;
+    ::std::vector<::Block const*>                   mCeilingMaterialBlocks;
+    ::Block const*                                  mBeachMaterialBlock;
+    int                                             mMaxPuddleDepthBelowSeaLevel;
+    ::Block const*                                  mClayMaterialBlock;
+    ::Block const*                                  mHardClayMaterialBlock;
+    bool                                            mBrycePillars;
+    bool                                            mHasForest;
+    ::std::vector<::Block const*>                   mNonReplaceableBlocks;
+    ::std::vector<::NoiseBlockSpecifier>            mGradientBlockRanges;
+    ::SharedTypes::v1_26_30::NoiseDescriptor        mNoiseDescriptor;
+    ::SurfaceBuilderBiomeComponentGlue::BuilderType mBuilderType;
     // NOLINTEND
 
 public:
@@ -51,6 +59,24 @@ public:
     virtual bool resolveAndValidate(::entt::meta_any const& component, ::BiomeRegistry const&) /*override*/;
 
     virtual void applyToBiome(::Biome& biome, ::entt::meta_any const& component) const /*override*/;
+
+    virtual ~SurfaceBuilderBiomeComponentGlue() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SurfaceBuilderBiomeComponentGlue() = default;
+
+    explicit SurfaceBuilderBiomeComponentGlue(::SurfaceBuilderBiomeComponentGlue::BuilderType);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -59,7 +85,13 @@ public:
     MCNAPI bool $resolveAndValidate(::entt::meta_any const& component, ::BiomeRegistry const&);
 
     MCNAPI void $applyToBiome(::Biome& biome, ::entt::meta_any const& component) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -11,27 +11,23 @@ class CompoundTag;
 class Item;
 class ItemDescriptor;
 class ItemStackBase;
-struct ResolvedItemIconInfo;
 namespace cereal { struct ReflectionCtx; }
+struct ResolvedItemIconInfo;
 // clang-format on
 
 class CoalItem : public ::ComponentItem {
 public:
     // CoalItem inner types define
     enum class Type : int {
-        StoneCoal = 0,
-        CharCoal  = 1,
+        STONE_COAL = 0,
+        CHAR_COAL  = 1,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::CoalItem::Type> mType;
+    ::CoalItem::Type mType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CoalItem();
 
 public:
     // virtual functions
@@ -45,6 +41,8 @@ public:
     buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const /*override*/;
 
     virtual float getFurnaceXPmultiplier(::ItemStackBase const& instance) const /*override*/;
+
+    virtual ~CoalItem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -54,9 +52,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CoalItem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, int id, ::cereal::ReflectionCtx& ctx, ::CoalItem::Type type);
+    MCNAPI void* $constructor(::std::string const& name, int id, ::cereal::ReflectionCtx& ctx, ::CoalItem::Type type);
     // NOLINTEND
 
 public:
@@ -71,8 +75,6 @@ public:
     $buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const;
 
     MCNAPI float $getFurnaceXPmultiplier(::ItemStackBase const& instance) const;
-
-
     // NOLINTEND
 
 public:

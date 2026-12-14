@@ -8,7 +8,7 @@ struct ScriptCustomComponentParameterCacheHandle {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>> mHash;
+    ::std::optional<uint64> mHash;
     // NOLINTEND
 };
 

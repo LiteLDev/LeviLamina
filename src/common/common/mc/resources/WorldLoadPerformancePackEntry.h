@@ -8,37 +8,58 @@ struct WorldLoadPerformancePackEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk16f3f7;
-    ::ll::UntypedStorage<8, 32> mUnka987f1;
-    ::ll::UntypedStorage<8, 32> mUnk4ad2cc;
-    ::ll::UntypedStorage<8, 32> mUnk37a203;
-    ::ll::UntypedStorage<8, 32> mUnkf44b04;
-    ::ll::UntypedStorage<4, 4>  mUnk922401;
-    ::ll::UntypedStorage<8, 8>  mUnk87358d;
-    ::ll::UntypedStorage<4, 4>  mUnkf71f5d;
-    ::ll::UntypedStorage<8, 8>  mUnk48eb78;
-    ::ll::UntypedStorage<8, 64> mUnkf8ab43;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkaecba2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkbd315a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1dae08;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk39c3af;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc22b70;
+    ::ll::UntypedStorage<4, 4>                     mUnk85470d;
+    ::ll::UntypedStorage<8, 8>                     mUnk87358d;
+    ::ll::UntypedStorage<4, 4>                     mUnkccb2d4;
+    ::ll::UntypedStorage<8, 8>                     mUnk48eb78;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk94d286;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldLoadPerformancePackEntry& operator=(WorldLoadPerformancePackEntry const&);
-    WorldLoadPerformancePackEntry(WorldLoadPerformancePackEntry const&);
-    WorldLoadPerformancePackEntry();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~WorldLoadPerformancePackEntry();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI WorldLoadPerformancePackEntry(::Bedrock::Resources::WorldLoadPerformancePackEntry const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    WorldLoadPerformancePackEntry& operator=(WorldLoadPerformancePackEntry const&);
+    WorldLoadPerformancePackEntry();
+#endif
+
+#if defined(LL_PLAT_C)
+    WorldLoadPerformancePackEntry& operator=(WorldLoadPerformancePackEntry const&);
+    WorldLoadPerformancePackEntry();
+    WorldLoadPerformancePackEntry(WorldLoadPerformancePackEntry const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::Resources::WorldLoadPerformancePackEntry const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

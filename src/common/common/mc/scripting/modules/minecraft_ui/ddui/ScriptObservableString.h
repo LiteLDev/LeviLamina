@@ -5,8 +5,23 @@
 // auto generated inclusion list
 #include "mc/scripting/modules/minecraft_ui/ddui/ScriptObservable.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace Scripting { struct ClassBinding; }
+#endif
+// clang-format on
+
 namespace ScriptModuleMinecraftServerUI {
 
-class ScriptObservableString : public ::ScriptModuleMinecraftServerUI::ScriptObservable<::std::string> {};
+class ScriptObservableString : public ::ScriptModuleMinecraftServerUI::ScriptObservable<::std::string> {
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::ClassBinding bind();
+#endif
+    // NOLINTEND
+};
 
 } // namespace ScriptModuleMinecraftServerUI

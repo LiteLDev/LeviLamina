@@ -11,13 +11,16 @@ class RenderParams;
 // clang-format on
 
 namespace LegacyMolangVariableUpdate {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::array<::HashedString, 24> getEnderDragonHistoricalFrameVariables();
 
 MCNAPI void initializeAgent(::EntityContext& entityContext);
 
+#if !defined(LL_PLAT_A)
 MCNAPI void initializeArmorStand(::EntityContext& entityContext);
+#endif
 
 MCNAPI void initializeCat(::EntityContext& entityContext);
 

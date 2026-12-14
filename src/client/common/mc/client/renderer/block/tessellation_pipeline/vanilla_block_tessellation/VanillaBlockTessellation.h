@@ -16,16 +16,17 @@ class BlockPos;
 class BlockSource;
 class Tessellator;
 class Vec3;
-struct DimensionType;
 namespace ClientBlockPipeline { class Description; }
 namespace ClientBlockPipeline { class Material; }
 namespace ClientBlockPipeline { class MaterialRepository; }
 namespace ClientBlockPipeline { class TessellatorContext; }
 namespace VanillaBlockTessellation { struct Config; }
 namespace mce::framebuilder { struct FrameLightingModelCapabilities; }
+struct DimensionType;
 // clang-format on
 
 namespace VanillaBlockTessellation {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::unique_ptr<::ClientBlockPipeline::Description> _createMaterialOverridePipelineDescription(
@@ -79,6 +80,19 @@ MCNAPI void tessellateBlockInWorld(
     ::mce::framebuilder::FrameLightingModelCapabilities const& lightingModelCaps,
     ::Vec3 const&                                              postTransformOffset
 );
+
+#if defined(LL_PLAT_A)
+MCNAPI ::VanillaBlockTessellation::Config createGuiPipelineConfig(
+    ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> materialRepository,
+    ::std::array<float, 6> const&                                dimensionDimmingScalars
+);
+
+MCNAPI ::VanillaBlockTessellation::Config
+createHighlightPipelineConfig(::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> materialRepository);
+
+MCNAPI ::std::unique_ptr<::ClientBlockPipeline::Description>
+createPipelineFromConfig(::VanillaBlockTessellation::Config&& config);
+#endif
 // NOLINTEND
 
 // static variables

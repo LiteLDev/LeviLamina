@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/Monster.h"
 
 // auto generated forward declare list
@@ -15,16 +17,14 @@ struct ActorDefinitionIdentifier;
 class Spider : public ::Monster {
 public:
     // Spider inner types define
+#if !defined(LL_PLAT_A)
     enum class Type : int {
         Normal = 0,
         Cave   = 1,
     };
 
     using DataFlagIdType = schar;
-
-public:
-    // prevent constructor by default
-    Spider();
+#endif
 
 public:
     // virtual functions
@@ -34,6 +34,8 @@ public:
     virtual float getModelScale() const;
 
     virtual float getShadowRadius() const /*override*/;
+
+    virtual ~Spider() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -47,9 +49,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Spider();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -64,8 +72,6 @@ public:
     MCNAPI float $getModelScale() const;
 
     MCNAPI float $getShadowRadius() const;
-
-
     // NOLINTEND
 
 public:

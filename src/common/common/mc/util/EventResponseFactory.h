@@ -4,25 +4,24 @@
 
 // auto generated inclusion list
 #include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 
 // auto generated forward declare list
 // clang-format off
 class EventResponse;
+#if defined(LL_PLAT_A)
+class SemVersion;
+#endif
+namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 struct EventResponseCollection;
 struct PackLoadInfo;
-namespace JsonUtil { class EmptyClass; }
 // clang-format on
 
 class EventResponseFactory : public ::Factory<::EventResponse> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::EventResponseCollection>>>
-        mSchema;
+    ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::EventResponseCollection>> mSchema;
     // NOLINTEND
 
 public:
@@ -36,9 +35,17 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void initSchema(::std::string const& schemaName, ::SemVersion const& version);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

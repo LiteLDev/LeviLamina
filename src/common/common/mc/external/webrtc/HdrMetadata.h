@@ -8,16 +8,42 @@ struct HdrMetadata {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 40> mUnke354d4;
-    ::ll::UntypedStorage<4, 4>  mUnkea5bd6;
-    ::ll::UntypedStorage<4, 4>  mUnkc41e8c;
+    ::ll::UntypedStorage<4, 40> mUnk96bc81;
+    ::ll::UntypedStorage<4, 4>  mUnkceecb2;
+    ::ll::UntypedStorage<4, 4>  mUnkb38a4c;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI HdrMetadata();
+
+    MCNAPI bool Validate() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HdrMetadata() = default;
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     HdrMetadata& operator=(HdrMetadata const&);
-    HdrMetadata(HdrMetadata const&);
-    HdrMetadata();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

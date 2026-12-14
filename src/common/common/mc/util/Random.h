@@ -5,47 +5,34 @@
 // auto generated inclusion list
 #include "mc/deps/core/math/IRandom.h"
 #include "mc/deps/core/math/Random.h"
-#include "mc/util/ThreadOwner.h"
 
 class Random : public ::IRandom {
 public:
     // Random inner types declare
     // clang-format off
-    struct ISystemInterface;
+#if !defined(LL_PLAT_A)
     class getThreadLocal;
+#endif
     // clang-format on
 
     // Random inner types define
-    struct ISystemInterface {
-    public:
-        // ISystemInterface inner types declare
-        // clang-format off
-        class OpenSSLRandomInterface;
-        // clang-format on
-
-        // ISystemInterface inner types define
-        class OpenSSLRandomInterface {};
-    };
-
-    class getThreadLocal {};
-
     using result_type = uint;
+
+#if !defined(LL_PLAT_A)
+    class getThreadLocal {};
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 2544, ::std::optional<::Core::Random>>                      mOwnedRandom;
-    ::ll::TypedStorage<8, 8, ::Bedrock::Application::ThreadOwner<::Core::Random&, 0>> mRandom;
+    ::std::optional<::Core::Random> mOwnedRandom;
+    ::ll::UntypedStorage<8, 8>      mRandom;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Random();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Random() /*override*/ = default;
+    virtual ~Random() /*override*/;
 
     virtual bool nextBoolean() /*override*/;
 
@@ -55,9 +42,15 @@ public:
 
     virtual int nextInt() /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual int64 nextLong() /*override*/;
+#endif
+
     virtual int nextInt(int n) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual int64 nextLong() /*override*/;
+#endif
 
     virtual double nextGaussianDouble() /*override*/;
 
@@ -67,43 +60,77 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI Random(uint seed, bool onlyUsedDeterministically);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) Random(uint seed, bool onlyUsedDeterministically);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Random clone() const;
+
+    MCNAPI uint getSeed() const;
+
+    MCNAPI void reset();
+
+    MCNAPI void setSeed(uint seed);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Random() = default;
+
+    Random(::Random const&) = default;
+
+    Random(::Random&&) = default;
+
+    ::Random& operator=(::Random const&) = default;
+
+    ::Random& operator=(::Random&&) = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::Random createSeedable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Random createSeedable();
 
-    MCAPI static ::Random& getThreadLocal();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Random& getThreadLocal();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(uint seed, bool onlyUsedDeterministically);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(uint seed, bool onlyUsedDeterministically);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $nextBoolean();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $nextBoolean();
 
-    MCAPI float $nextFloat();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float $nextFloat();
 
-    MCAPI double $nextDouble();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) double $nextDouble();
 
-    MCAPI int $nextInt();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $nextInt();
 
-    MCAPI int $nextInt(int n);
+#if defined(LL_PLAT_A)
+    MCNAPI int64 $nextLong();
+#endif
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $nextInt(int n);
+
+#if !defined(LL_PLAT_A)
     MCAPI int64 $nextLong();
+#endif
 
-    MCAPI double $nextGaussianDouble();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) double $nextGaussianDouble();
 
-    MCAPI void $consumeCount(uint count);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $consumeCount(uint count);
     // NOLINTEND
 
 public:

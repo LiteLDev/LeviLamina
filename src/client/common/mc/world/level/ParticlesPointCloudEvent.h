@@ -14,7 +14,15 @@ class ParticlesPointCloudEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ParticleType>                              mParticleType;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::Vec3, ::Vec3>>> mParticles;
+    ::ParticleType                             mParticleType;
+    ::std::vector<::std::pair<::Vec3, ::Vec3>> mParticles;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ParticlesPointCloudEvent() = default;
+
+    explicit ParticlesPointCloudEvent(::ParticleType);
     // NOLINTEND
 };

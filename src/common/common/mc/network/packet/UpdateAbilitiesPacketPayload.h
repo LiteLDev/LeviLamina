@@ -5,10 +5,24 @@
 // auto generated inclusion list
 #include "mc/world/actor/SerializedAbilitiesData.h"
 
+// auto generated forward declare list
+// clang-format off
+class LayeredAbilities;
+struct ActorUniqueID;
+// clang-format on
+
 struct UpdateAbilitiesPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::SerializedAbilitiesData> mData;
+    ::SerializedAbilitiesData mData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UpdateAbilitiesPacketPayload() = default;
+
+    UpdateAbilitiesPacketPayload(::ActorUniqueID const, ::LayeredAbilities const&);
     // NOLINTEND
 };

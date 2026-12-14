@@ -6,21 +6,46 @@ struct PersonaAnimationDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk580557;
-    ::ll::UntypedStorage<8, 32> mUnkb767c6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkff7c24;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk2edc95;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PersonaAnimationDefinition();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PersonaAnimationDefinition& operator=(PersonaAnimationDefinition const&);
-    PersonaAnimationDefinition(PersonaAnimationDefinition const&);
     PersonaAnimationDefinition();
+#endif
+
+#if defined(LL_PLAT_A)
+    PersonaAnimationDefinition& operator=(PersonaAnimationDefinition const&);
+    PersonaAnimationDefinition();
+    PersonaAnimationDefinition(PersonaAnimationDefinition const&);
+#endif
+    // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::PersonaAnimationDefinition const& INVALID_ANIMATION_DEFINITION();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace DryingOutTimerSerialization {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::string const& STATE_KEY();

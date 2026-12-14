@@ -10,8 +10,18 @@ struct ModalFormResponsePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                     mFormId;
-    ::ll::TypedStorage<8, 24, ::std::optional<::Json::Value>>          mJSONResponse;
-    ::ll::TypedStorage<1, 2, ::std::optional<::ModalFormCancelReason>> mFormCancelReason;
+    uint                                     mFormId;
+    ::std::optional<::Json::Value>           mJSONResponse;
+    ::std::optional<::ModalFormCancelReason> mFormCancelReason;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ModalFormResponsePacketPayload() = default;
+
+    ModalFormResponsePacketPayload(uint const, ::Json::Value);
+
+    ModalFormResponsePacketPayload(uint const, ::ModalFormCancelReason const);
     // NOLINTEND
 };

@@ -14,9 +14,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     View& operator=(View const&);
-    View(View const&);
     View();
+#endif
+    // NOLINTEND
 };
 
 } // namespace NetherNet

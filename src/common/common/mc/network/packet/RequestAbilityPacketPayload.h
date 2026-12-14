@@ -17,8 +17,38 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::AbilitiesIndex>                    mAbility;
-    ::ll::TypedStorage<1, 1, ::RequestAbilityPacketPayload::Type> mValueType;
-    ::ll::TypedStorage<4, 8, ::std::variant<bool, float>>         mValue;
+    ::AbilitiesIndex                    mAbility;
+    ::RequestAbilityPacketPayload::Type mValueType;
+    ::std::variant<bool, float>         mValue;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RequestAbilityPacketPayload(::AbilitiesIndex ability, bool value);
+
+    MCNAPI bool tryGetBool(bool& outValue) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RequestAbilityPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    RequestAbilityPacketPayload(::AbilitiesIndex ability, bool value);
+#endif
+
+    RequestAbilityPacketPayload(::AbilitiesIndex, float);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::AbilitiesIndex ability, bool value);
+#endif
     // NOLINTEND
 };

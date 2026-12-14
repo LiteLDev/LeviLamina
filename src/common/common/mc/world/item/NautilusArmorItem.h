@@ -16,19 +16,19 @@ class NautilusArmorItem : public ::Item {
 public:
     // NautilusArmorItem inner types define
     enum class Tier : int {
-        None      = 0,
-        Copper    = 1,
-        Iron      = 2,
-        Gold      = 3,
-        Diamond   = 4,
-        Netherite = 5,
-        Count     = 6,
+        NONE      = 0,
+        COPPER    = 1,
+        IRON      = 2,
+        GOLD      = 3,
+        DIAMOND   = 4,
+        NETHERITE = 5,
+        COUNT     = 6,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::NautilusArmorItem::Tier> mTier;
+    ::NautilusArmorItem::Tier mTier;
     // NOLINTEND
 
 public:
@@ -44,6 +44,40 @@ public:
 
     virtual bool dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar) const
         /*override*/;
+
+    virtual ~NautilusArmorItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI NautilusArmorItem(::std::string const& name, int id, ::NautilusArmorItem::Tier tier);
+
+    MCNAPI ::NautilusArmorItem::Tier getTier() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NautilusArmorItem(::std::string const& name, int id, ::NautilusArmorItem::Tier tier);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NautilusArmorItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, ::NautilusArmorItem::Tier tier);
+#endif
     // NOLINTEND
 
 public:
@@ -58,8 +92,6 @@ public:
     MCNAPI float $getKnockbackResistanceValue() const;
 
     MCNAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar) const;
-
-
     // NOLINTEND
 
 public:

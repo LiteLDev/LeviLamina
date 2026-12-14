@@ -14,22 +14,35 @@ class IdentityAssertion {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkcc8e6a;
-    ::ll::UntypedStorage<8, 32> mUnkeda113;
-    ::ll::UntypedStorage<8, 32> mUnkb28683;
-    ::ll::UntypedStorage<8, 32> mUnk84cde6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk35affb;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk75e67f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka926ec;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6cff40;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IdentityAssertion& operator=(IdentityAssertion const&);
-    IdentityAssertion(IdentityAssertion const&);
-    IdentityAssertion();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::std::string injectIntoSdp(::std::string const& sdp) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~IdentityAssertion();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    IdentityAssertion& operator=(IdentityAssertion const&);
+    IdentityAssertion();
+#endif
+
+#if defined(LL_PLAT_A)
+    IdentityAssertion& operator=(IdentityAssertion const&);
+    IdentityAssertion();
+    IdentityAssertion(IdentityAssertion const&);
+#endif
     // NOLINTEND
 
 public:
@@ -41,6 +54,14 @@ public:
     );
 
     MCNAPI static ::std::optional<::NetherNet::IdentityAssertion> extractFromSdp(::std::string const& sdp);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

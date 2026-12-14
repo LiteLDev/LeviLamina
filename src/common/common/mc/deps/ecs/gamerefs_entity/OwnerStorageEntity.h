@@ -14,34 +14,66 @@ class OwnerStorageEntity {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::optional<::EntityContext>> mContext;
+    ::std::optional<::EntityContext> mContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OwnerStorageEntity& operator=(OwnerStorageEntity const&);
-    OwnerStorageEntity(OwnerStorageEntity const&);
-    OwnerStorageEntity();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCAPI OwnerStorageEntity();
+#endif
+
     MCNAPI explicit OwnerStorageEntity(::EntityRegistry& registry);
 
-    MCNAPI ::OwnerStorageEntity& operator=(::OwnerStorageEntity&& other);
+#if defined(LL_PLAT_A)
+    MCAPI OwnerStorageEntity(::OwnerStorageEntity&& other);
+#endif
 
-    MCNAPI ~OwnerStorageEntity();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) ~OwnerStorageEntity();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _hasValue() const;
+
+    MCNAPI void _reset();
+#endif
+
+    MCNAPI ::OwnerStorageEntity& operator=(::OwnerStorageEntity&& other);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    OwnerStorageEntity() = default;
+#endif
+
+    OwnerStorageEntity(::OwnerStorageEntity const&) = default;
+
+#if !defined(LL_PLAT_A)
+    OwnerStorageEntity(::OwnerStorageEntity&& other) = default;
+#endif
+
+    ::OwnerStorageEntity& operator=(::OwnerStorageEntity const&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::EntityRegistry& registry);
+#if defined(LL_PLAT_A)
+    MCAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::EntityRegistry& registry);
+
+#if defined(LL_PLAT_A)
+    MCAPI void* $constructor(::OwnerStorageEntity&& other);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

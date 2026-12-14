@@ -5,17 +5,27 @@
 // auto generated inclusion list
 #include "mc/deps/core/sem_ver/SemVersion.h"
 #include "mc/deps/core/string/HashedString.h"
-#include "mc/deps/core/utility/Owner.h"
-#include "mc/platform/brstd/function_ref.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/utility/NonOwnerPointer.h"
+#endif
 #include "mc/util/BaseGameVersion.h"
 
 // auto generated forward declare list
 // clang-format off
 class Block;
 class BlockType;
+#if defined(LL_PLAT_A)
+class Experiments;
+#endif
+#if !defined(LL_PLAT_S)
 class LinkedAssetValidator;
+#endif
 class ServerScriptManager;
+namespace Bedrock { template <typename T0> class Owner; }
 namespace VoxelShapes { class VoxelShapeRegistry; }
+#if !defined(LL_PLAT_S)
+namespace brstd { template <typename T0, typename T1> class function_ref; }
+#endif
 // clang-format on
 
 class BlockTypeRegistry {
@@ -32,61 +42,6 @@ public:
     enum class LookupByNameImplResolve : int {
         BlockType = 0,
         Block     = 1,
-    };
-
-    struct BlockComplexAliasBlockState {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 48, ::HashedString> stateName;
-        ::ll::TypedStorage<4, 4, int>             value;
-        // NOLINTEND
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI ~BlockComplexAliasBlockState();
-        // NOLINTEND
-
-    public:
-        // destructor thunk
-        // NOLINTBEGIN
-        MCNAPI void $dtor();
-        // NOLINTEND
-    };
-
-    class BlockComplexAliasContent {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::std::function<::Block const*(int)>> mCallback;
-        ::ll::TypedStorage<8, 32, ::BaseGameVersion>                    mMinRequiredVersion;
-        ::ll::TypedStorage<8, 24, ::SemVersion>                         mFlattenedInBlocksJsonVersion;
-        ::ll::TypedStorage<4, 4, int>                                   mStartVariant;
-        // NOLINTEND
-    };
-
-    struct DirectAccessBlocks {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::BlockType const&> mAirBlock;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        DirectAccessBlocks& operator=(DirectAccessBlocks const&);
-        DirectAccessBlocks(DirectAccessBlocks const&);
-        DirectAccessBlocks();
-    };
-
-    struct LookupByNameImplReturnType {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::BlockType const*> mBlockType;
-        ::ll::TypedStorage<8, 8, ::Block const*>     mBlock;
-        // NOLINTEND
     };
 
     using BlockAliasLookupMap = ::std::unordered_map<::HashedString, ::HashedString>;
@@ -106,21 +61,120 @@ public:
 
     using BlockNameHashToHashedStringMap = ::entt::dense_map<uint64, ::HashedString>;
 
+    struct BlockComplexAliasBlockState {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::HashedString stateName;
+        int            value;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~BlockComplexAliasBlockState();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    class BlockComplexAliasContent {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::function<::Block const*(int)> mCallback;
+        ::BaseGameVersion                    mMinRequiredVersion;
+        ::SemVersion                         mFlattenedInBlocksJsonVersion;
+        int                                  mStartVariant;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ::BaseGameVersion const& getRequiredBaseGameVersion() const;
+
+        MCNAPI ~BlockComplexAliasContent();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        BlockComplexAliasContent() = default;
+
+        BlockComplexAliasContent(
+            ::std::function<::Block const*(int)>,
+            ::BaseGameVersion const&,
+            ::SemVersion const&,
+            int
+        );
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct DirectAccessBlocks {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::BlockType const& mAirBlock;
+        // NOLINTEND
+    };
+
+    struct LookupByNameImplReturnType {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::BlockType const* mBlockType;
+        ::Block const*     mBlock;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        LookupByNameImplReturnType(::Block const*, bool);
+
+        LookupByNameImplReturnType(::BlockType const*, ::Block const*);
+
+        LookupByNameImplReturnType(::BlockType const*, int, bool);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        LookupByNameImplReturnType();
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<::HashedString, ::std::unique_ptr<::BlockType>>> mBlockLookupMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::HashedString>>       mBlockAliasLookupMap;
-    ::ll::TypedStorage<8, 72, ::entt::dense_map<::HashedString, ::BlockTypeRegistry::BlockComplexAliasContent>>
-        mBlockComplexAliasLookupMap;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::vector<::std::reference_wrapper<::HashedString const>>>>
-                                                                 mBlockComplexAliasPostSplitBlockNamesList;
-    ::ll::TypedStorage<8, 72, ::entt::dense_map<uint64, uint64>> mBlockComplexAliasPostSplitBlockNamesLookupMap;
-    ::ll::TypedStorage<8, 16, ::std::map<::HashedString, ::HashedString>> mBlockComplexAliasPreSplitBlockNamesLookupMap;
-    ::ll::TypedStorage<8, 16, ::std::set<::std::string>>                  mKnownNamespaces;
-    ::ll::TypedStorage<8, 72, ::entt::dense_map<uint64, ::HashedString>>  mBlockNameHashToStringMap;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockTypeRegistry::DirectAccessBlocks>> mDirectAccessBlocks;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::VoxelShapes::VoxelShapeRegistry>>      mShapeRegistry;
+    ::std::map<::HashedString, ::std::unique_ptr<::BlockType>>                       mBlockLookupMap;
+    ::std::unordered_map<::HashedString, ::HashedString>                             mBlockAliasLookupMap;
+    ::entt::dense_map<::HashedString, ::BlockTypeRegistry::BlockComplexAliasContent> mBlockComplexAliasLookupMap;
+    ::std::vector<::std::vector<::std::reference_wrapper<::HashedString const>>>
+                                                               mBlockComplexAliasPostSplitBlockNamesList;
+    ::entt::dense_map<uint64, uint64>                          mBlockComplexAliasPostSplitBlockNamesLookupMap;
+    ::std::map<::HashedString, ::HashedString>                 mBlockComplexAliasPreSplitBlockNamesLookupMap;
+    ::std::set<::std::string>                                  mKnownNamespaces;
+    ::entt::dense_map<uint64, ::HashedString>                  mBlockNameHashToStringMap;
+    ::std::unique_ptr<::BlockTypeRegistry::DirectAccessBlocks> mDirectAccessBlocks;
+    ::std::shared_ptr<::VoxelShapes::VoxelShapeRegistry>       mShapeRegistry;
     // NOLINTEND
 
 public:
@@ -128,7 +182,9 @@ public:
     // NOLINTBEGIN
     MCNAPI BlockTypeRegistry();
 
-    MCAPI ::BlockTypeRegistry::LookupByNameImplReturnType _lookupByNameImpl(
+    MCNAPI ~BlockTypeRegistry();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockTypeRegistry::LookupByNameImplReturnType _lookupByNameImpl(
         ::HashedString const&                        name,
         int                                          data,
         ::BlockTypeRegistry::LookupByNameImplResolve resolve,
@@ -140,7 +196,7 @@ public:
         ::std::vector<::BlockTypeRegistry::BlockComplexAliasBlockState> const& states
     ) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void addBlocksToValidator(::LinkedAssetValidator& validator, ::BaseGameVersion const& baseGameVersion) const;
 #endif
 
@@ -148,42 +204,78 @@ public:
 
     MCNAPI uint64 computeBlockTypeRegistryChecksum(::BaseGameVersion const& worldBaseGameVersion) const;
 
-#ifdef LL_PLAT_C
-    MCAPI void finalizeBlockComponentStorageForRendering(::brstd::function_ref<void(::BlockType&)> finalizer);
+#if defined(LL_PLAT_A)
+    MCNAPI void finalizeBlockComponentStorage();
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void finalizeBlockComponentStorageForRendering(::brstd::function_ref<void(::BlockType&)> finalizer);
 #endif
 
     MCNAPI void finalizeBlockCustomComponentEvents(::ServerScriptManager const& scriptManager);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void forEachBlockDEPRECATED(::brstd::function_ref<bool(::BlockType&)> callback);
 #endif
 
-    MCAPI ::HashedString const& getBlockNameFromNameHash(uint64 hash) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void forEachBlockMutable(::brstd::function_ref<bool(::Block&)> callback);
+
+    MCNAPI void forEachBlockType(::brstd::function_ref<bool(::BlockType const&)> callback) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& getBlockNameFromNameHash(uint64 hash) const;
 
     MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const&
     getComplexAliasPostSplitBlockNames(::HashedString const& oldName) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::HashedString const* getComplexAliasPreSplitBlockName(::HashedString const& postSplitName) const;
 #endif
 
-    MCAPI ::Block const& getDefaultBlockState(::HashedString const& name, bool logNotFound) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const& getDefaultBlockState(::HashedString const& name, bool logNotFound) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockTypeRegistry::DirectAccessBlocks const& getDirectAccessBlocks() const;
+
+    MCNAPI ::std::shared_ptr<::VoxelShapes::VoxelShapeRegistry> getShapeRegistry() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI int getStartVariantForComplexAliasBlock(::HashedString const& blockName) const;
 #endif
 
-    MCAPI bool isComplexAliasBlock(::HashedString const& blockName) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void initHardCodedBlockComponents(::Experiments const& experiments);
+#endif
 
-#ifdef LL_PLAT_C
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isComplexAliasBlock(::HashedString const& blockName) const;
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool
     isExpectFlattenedInBlocksJson(::HashedString const& blockName, ::SemVersion const& currentVersion) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockType* lookupByName(::HashedString const& name, bool logNotFound);
+
+    MCNAPI ::BlockType const* lookupByName(::HashedString const& name, bool logNotFound) const;
+
+    MCNAPI ::Block const* lookupByName(
+        ::HashedString const&                                                  name,
+        ::std::vector<::BlockTypeRegistry::BlockComplexAliasBlockState> const& states,
+        bool                                                                   logNotFound
+    ) const;
+
+    MCNAPI ::Block const* lookupByName(::HashedString const& name, int data, bool logNotFound) const;
 #endif
 
     MCNAPI void prepareBlocks(uint latestUpdaterVersion);
 
     MCNAPI void registerAlias(::HashedString const& alias, ::HashedString const& name);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void registerComplexAlias(
         ::HashedString const&                                                alias,
         ::std::function<::Block const*(int)>                                 callback,
@@ -193,27 +285,54 @@ public:
         ::HashedString                                                       defaultNewBlockName,
         int                                                                  startVariant
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void registerComplexAlias(
+        ::HashedString const&                                                alias,
+        ::std::function<::Block const*(int)>                                 callback,
+        ::std::vector<::std::reference_wrapper<::HashedString const>> const& postSplitBlockNames,
+        ::BaseGameVersion const&                                             minRequiredVersion,
+        ::SemVersion const&                                                  blocksJsonFormatVersion,
+        ::HashedString const                                                 defaultNewBlockName,
+        int                                                                  startVariant
+    );
+
+    MCNAPI void setShapeRegistry(::std::shared_ptr<::VoxelShapes::VoxelShapeRegistry> shapeRegistry);
+
+    MCNAPI void setupDirectAccessBlocks();
+#endif
 
     MCNAPI void unregisterBlocks();
+    // NOLINTEND
 
-    MCNAPI ~BlockTypeRegistry();
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::BlockTypeRegistry const& get();
+
+    MCNAPI static ::BlockTypeRegistry& getMutable();
+
+    MCNAPI static ::Bedrock::NotNullNonOwnerPtr<::BlockTypeRegistry> getNonOwner();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::Bedrock::Owner<::BlockTypeRegistry>& mBlockTypeRegistry();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Bedrock::Owner<::BlockTypeRegistry>& mBlockTypeRegistry();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

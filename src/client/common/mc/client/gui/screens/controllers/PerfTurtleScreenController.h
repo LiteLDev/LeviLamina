@@ -16,14 +16,10 @@ class PerfTurtleScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                          mCurrentText;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mNextText;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mNextUpdate;
+    ::std::string                           mCurrentText;
+    ::std::string                           mNextText;
+    ::std::chrono::steady_clock::time_point mNextUpdate;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PerfTurtleScreenController();
 
 public:
     // virtual functions
@@ -31,18 +27,38 @@ public:
     virtual ::ui::DirtyFlag handleGameEventNotification(::ui::GameEventNotification notification) /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
+
+    virtual ~PerfTurtleScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit PerfTurtleScreenController(::std::shared_ptr<::MinecraftScreenModel> model);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PerfTurtleScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,8 +72,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

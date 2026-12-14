@@ -16,7 +16,7 @@ struct BlockSupportDescription : public ::NetworkedBlockComponentDescription<::B
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SupportShape> mShape;
+    ::SupportShape mShape;
     // NOLINTEND
 
 public:
@@ -27,6 +27,26 @@ public:
     virtual void initializeComponent(::BlockComponentStorage& blockComponentStorage) const /*override*/;
 
     virtual void initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const /*override*/;
+
+    virtual ~BlockSupportDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BlockSupportDescription(::SupportShape shapeType);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockSupportDescription() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit BlockSupportDescription(::SupportShape shapeType);
+#endif
     // NOLINTEND
 
 public:
@@ -42,6 +62,14 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SupportShape shapeType);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string const& $getName() const;
@@ -49,8 +77,6 @@ public:
     MCNAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
 
     MCNAPI void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
-
-
     // NOLINTEND
 
 public:

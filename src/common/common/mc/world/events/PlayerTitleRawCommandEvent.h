@@ -15,21 +15,41 @@ struct PlayerTitleRawCommandEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                             mSender;
-    ::ll::TypedStorage<8, 24, ::std::vector<::WeakRef<::EntityContext>>> mTargets;
-    ::ll::TypedStorage<8, 32, ::std::string>                             mMessage;
-    ::ll::TypedStorage<4, 4, ::SetTitlePacketPayload::TitleType>         mTitleType;
+    ::std::string                             mSender;
+    ::std::vector<::WeakRef<::EntityContext>> mTargets;
+    ::std::string                             mMessage;
+    ::SetTitlePacketPayload::TitleType        mTitleType;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~PlayerTitleRawCommandEvent();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PlayerTitleRawCommandEvent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI PlayerTitleRawCommandEvent(::PlayerTitleRawCommandEvent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    PlayerTitleRawCommandEvent& operator=(PlayerTitleRawCommandEvent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::PlayerTitleRawCommandEvent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

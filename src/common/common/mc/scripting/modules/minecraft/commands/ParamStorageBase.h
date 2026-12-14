@@ -11,7 +11,13 @@ class ParamStorageBase {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ParamStorageBase() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ParamStorageBase();
+#endif
 
     virtual void* getParamStorageValue() = 0;
 
@@ -22,6 +28,20 @@ public:
     virtual ::entt::meta_any paramAsAny() = 0;
 
     virtual bool paramIsSet() const = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ParamStorageBase() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

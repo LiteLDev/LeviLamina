@@ -3,6 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
+#include "mc/util/molang/ExpressionNode.h"
+#if !defined(LL_PLAT_A)
+#include "mc/util/molang/IComplexExpression.h"
+#endif
+#include "mc/world/level/block/components/BlockComponentDescription.h"
 #include "mc/world/level/block/components/triggers/BlockTriggerDescription.h"
 
 // auto generated forward declare list
@@ -15,6 +21,8 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::string const& getName() const /*override*/;
+
+    virtual ~OnStepOffTriggerDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -27,8 +35,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string const& $getName() const;
-
-
     // NOLINTEND
 
 public:

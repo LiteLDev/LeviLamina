@@ -8,30 +8,39 @@ struct TelemetryCommonProperties {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkaee8a1;
-    ::ll::UntypedStorage<8, 32> mUnk1fc2a6;
-    ::ll::UntypedStorage<8, 40> mUnk80d437;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1c2e9d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf26af3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk811b03;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TelemetryCommonProperties& operator=(TelemetryCommonProperties const&);
-    TelemetryCommonProperties(TelemetryCommonProperties const&);
-    TelemetryCommonProperties();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~TelemetryCommonProperties();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    TelemetryCommonProperties& operator=(TelemetryCommonProperties const&);
+    TelemetryCommonProperties();
+#endif
+
+#if !defined(LL_PLAT_S)
+    TelemetryCommonProperties& operator=(TelemetryCommonProperties const&);
+    TelemetryCommonProperties();
+    TelemetryCommonProperties(TelemetryCommonProperties const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

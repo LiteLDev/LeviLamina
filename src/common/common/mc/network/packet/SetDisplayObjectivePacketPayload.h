@@ -9,16 +9,12 @@ struct SetDisplayObjectivePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>       mDisplaySlotName;
-    ::ll::TypedStorage<8, 32, ::std::string>       mObjectiveName;
-    ::ll::TypedStorage<8, 32, ::std::string>       mObjectiveDisplayName;
-    ::ll::TypedStorage<8, 32, ::std::string>       mCriteriaName;
-    ::ll::TypedStorage<1, 1, ::ObjectiveSortOrder> mSortOrder;
+    ::std::string        mDisplaySlotName;
+    ::std::string        mObjectiveName;
+    ::std::string        mObjectiveDisplayName;
+    ::std::string        mCriteriaName;
+    ::ObjectiveSortOrder mSortOrder;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetDisplayObjectivePacketPayload();
 
 public:
     // member functions
@@ -31,24 +27,46 @@ public:
         ::ObjectiveSortOrder order
     );
 
-    MCAPI ~SetDisplayObjectivePacketPayload();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~SetDisplayObjectivePacketPayload();
+
+#if defined(LL_PLAT_A)
+    MCNAPI SetDisplayObjectivePacketPayload(::SetDisplayObjectivePacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetDisplayObjectivePacketPayload() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    SetDisplayObjectivePacketPayload& operator=(SetDisplayObjectivePacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const& displaySlotName,
         ::std::string const& objectiveName,
         ::std::string const& displayName,
         ::std::string const& criteriaName,
         ::ObjectiveSortOrder order
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SetDisplayObjectivePacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

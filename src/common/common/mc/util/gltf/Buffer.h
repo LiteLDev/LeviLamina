@@ -8,17 +8,58 @@ struct Buffer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkecc731;
-    ::ll::UntypedStorage<4, 4>  mUnkf25ebd;
-    ::ll::UntypedStorage<8, 32> mUnk7f9932;
-    ::ll::UntypedStorage<4, 4>  mUnk916439;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk90c0cd;
+    ::ll::UntypedStorage<4, 4>                     mUnk76d447;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6066f5;
+    ::ll::UntypedStorage<4, 4>                     mUnkee4734;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI Buffer();
+
+    MCNAPI ~Buffer();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Buffer() = default;
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Buffer& operator=(Buffer const&);
+#endif
+
+#if defined(LL_PLAT_A)
     Buffer& operator=(Buffer const&);
     Buffer(Buffer const&);
-    Buffer();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace glTF

@@ -21,15 +21,9 @@ class PluginInterface2 {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkd5879f;
-    ::ll::UntypedStorage<8, 8> mUnk57d580;
+    ::ll::UntypedStorage<8, 8> mUnk5bee6b;
+    ::ll::UntypedStorage<8, 8> mUnk968de3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PluginInterface2& operator=(PluginInterface2 const&);
-    PluginInterface2(PluginInterface2 const&);
-    PluginInterface2();
 
 public:
     // virtual functions
@@ -68,6 +62,19 @@ public:
     virtual void OnAck(uint, ::RakNet::SystemAddress, uint);
 
     virtual void OnPushBackPacket(char const*, uint const, ::RakNet::SystemAddress);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PluginInterface2() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PluginInterface2& operator=(PluginInterface2 const&);
+    PluginInterface2(PluginInterface2 const&);
     // NOLINTEND
 };
 

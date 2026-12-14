@@ -20,12 +20,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> childValues_;
-    ::ll::TypedStorage<8, 32, ::std::string>                document_;
-    ::ll::TypedStorage<8, 32, ::std::string>                indentString_;
-    ::ll::TypedStorage<4, 4, int>                           rightMargin_;
-    ::ll::TypedStorage<4, 4, int>                           indentSize_;
-    ::ll::TypedStorage<1, 1, bool>                          addChildValues_;
+    ::std::vector<::std::string> childValues_;
+    ::std::string                document_;
+    ::std::string                indentString_;
+    int                          rightMargin_;
+    int                          indentSize_;
+    bool                         addChildValues_;
     // NOLINTEND
 
 public:
@@ -41,35 +41,61 @@ public:
     // NOLINTBEGIN
     MCNAPI StyledWriter();
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasCommentForValue(::Json::Value const& value);
+#endif
+
     MCNAPI void indent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isMultineArray(::Json::Value const& value);
+
+    MCNAPI void pushValue(::std::string const& value);
+#endif
 
     MCNAPI void unindent();
 
     MCNAPI void writeArrayValue(::Json::Value const& value);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void writeCommentAfterValueOnSameLine(::Json::Value const& root);
+
+    MCNAPI void writeCommentBeforeValue(::Json::Value const& root);
+#endif
+
     MCNAPI void writeIndent();
 
     MCNAPI void writeValue(::Json::Value const& value);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void writeWithIndent(::std::string const& value);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string normalizeEOL(::std::string const& text);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string $write(::Json::Value const& root);
-
-
     // NOLINTEND
 
 public:

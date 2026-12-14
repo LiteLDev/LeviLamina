@@ -15,16 +15,16 @@ class MakeWriteThrottleProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>             mStartTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::duration<double, ::std::ratio<1, 1>>> mTotalWait;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                            mDialogStillAlive;
-    ::ll::TypedStorage<8, 8, double>                                              mTimeProgress;
+    ::std::chrono::steady_clock::time_point             mStartTime;
+    ::std::chrono::duration<double, ::std::ratio<1, 1>> mTotalWait;
+    ::std::shared_ptr<bool>                             mDialogStillAlive;
+    double                                              mTimeProgress;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MakeWriteThrottleProgressHandler() /*override*/ = default;
+    virtual ~MakeWriteThrottleProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel&) /*override*/;
 
@@ -45,6 +45,51 @@ public:
     virtual ::std::string getTitleText() const /*override*/;
 
     virtual ::std::string getName() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MakeWriteThrottleProgressHandler(
+        ::std::chrono::duration<double, ::std::ratio<1, 1>> totalWait,
+        ::std::shared_ptr<bool>                             dialogStillAlive
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MakeWriteThrottleProgressHandler(
+        ::std::chrono::duration<double, ::std::ratio<1, 1>> totalWait,
+        ::std::shared_ptr<bool>                             dialogStillAlive
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MakeWriteThrottleProgressHandler();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::chrono::duration<double, ::std::ratio<1, 1>> totalWait,
+        ::std::shared_ptr<bool>                             dialogStillAlive
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

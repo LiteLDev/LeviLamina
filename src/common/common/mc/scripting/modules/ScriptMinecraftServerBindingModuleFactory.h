@@ -24,21 +24,15 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1>  mUnkb4ef81;
-    ::ll::UntypedStorage<8, 8>  mUnk52d2a7;
-    ::ll::UntypedStorage<8, 16> mUnk6c2f68;
-    ::ll::UntypedStorage<8, 16> mUnk7524c9;
+    ::ll::UntypedStorage<8, 8>  mUnkfdc57f;
+    ::ll::UntypedStorage<8, 16> mUnk69ae8c;
+    ::ll::UntypedStorage<8, 16> mUnk2d8b92;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptMinecraftServerBindingModuleFactory& operator=(ScriptMinecraftServerBindingModuleFactory const&);
-    ScriptMinecraftServerBindingModuleFactory(ScriptMinecraftServerBindingModuleFactory const&);
-    ScriptMinecraftServerBindingModuleFactory();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptMinecraftServerBindingModuleFactory() /*override*/ = default;
+    virtual ~ScriptMinecraftServerBindingModuleFactory() /*override*/;
     // NOLINTEND
 
 public:
@@ -51,12 +45,24 @@ public:
         bool                                                                          importRestricted
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _addVersions();
+#endif
+
     MCNAPI ::Scripting::ModuleBinding _generateBindings(
         ::Scripting::ModuleBindingBuilder&                 moduleBuilder,
         ::std::optional<::Scripting::ContextConfig> const& contextConfig,
         bool                                               allowUntagged,
         ::std::vector<::std::string> const&                additionalTags
     );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptMinecraftServerBindingModuleFactory& operator=(ScriptMinecraftServerBindingModuleFactory const&);
+    ScriptMinecraftServerBindingModuleFactory();
+    ScriptMinecraftServerBindingModuleFactory(ScriptMinecraftServerBindingModuleFactory const&);
     // NOLINTEND
 
 public:
@@ -74,11 +80,25 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ServerLevel*                                                                level,
         ::WeakRef<::ScriptModuleMinecraft::IScriptItemCustomComponentRegistry const>  itemCustomComponentRegistry,
         ::WeakRef<::ScriptModuleMinecraft::ScriptBlockCustomComponentsRegistry const> blockCustomComponentRegistry,
         bool                                                                          importRestricted
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

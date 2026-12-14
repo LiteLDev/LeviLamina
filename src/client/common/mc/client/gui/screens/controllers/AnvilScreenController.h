@@ -29,22 +29,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                  mRenameTextSelected;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::AnvilContainerManagerController>> mAnvilContainerManagerController;
-    ::ll::TypedStorage<4, 4, ::AnvilScreenController::SlotIndex>                    mHoveredSlot;
-    ::ll::TypedStorage<1, 1, bool>                                                  mTextBoxEditing;
-    ::ll::TypedStorage<1, 1, bool>                                                  mShouldUseFilteredMessage;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                      mProfanityToggleSubscription;
+    bool                                                 mRenameTextSelected;
+    ::std::shared_ptr<::AnvilContainerManagerController> mAnvilContainerManagerController;
+    ::AnvilScreenController::SlotIndex                   mHoveredSlot;
+    bool                                                 mTextBoxEditing;
+    bool                                                 mShouldUseFilteredMessage;
+    ::Bedrock::PubSub::Subscription                      mProfanityToggleSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AnvilScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AnvilScreenController() /*override*/ = default;
+    virtual ~AnvilScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -64,19 +60,57 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI AnvilScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&,
         ::BlockPos const& pos,
         ::ActorUniqueID
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI AnvilScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const& pos,
+        ::ActorUniqueID const
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AnvilScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::Player&, ::BlockPos const& pos, ::ActorUniqueID);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const& pos,
+        ::ActorUniqueID
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const& pos,
+        ::ActorUniqueID const
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -95,5 +129,15 @@ public:
     MCNAPI ::std::string $_getButtonXDescription();
 
     MCNAPI ::ui::ViewRequest $_onContainerSlotHovered(::std::string const& collectionName, int index);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

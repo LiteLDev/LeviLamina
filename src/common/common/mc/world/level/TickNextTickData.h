@@ -15,9 +15,43 @@ class TickNextTickData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>    pos;
-    ::ll::TypedStorage<4, 4, int>            priorityOffset;
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlock;
-    ::ll::TypedStorage<8, 8, ::Tick>         tick;
+    ::BlockPos     pos;
+    int            priorityOffset;
+    ::Block const* mBlock;
+    ::Tick         tick;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI TickNextTickData(::BlockPos const& pos, ::Block const& block, ::Tick const& tick, int pOffset);
+
+    MCNAPI bool operator==(::TickNextTickData const& t) const;
+
+    MCNAPI bool operator>(::TickNextTickData const& tnd) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TickNextTickData(::BlockPos const& pos, ::Block const& block, ::Tick const& tick, int pOffset);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TickNextTickData();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPos const& pos, ::Block const& block, ::Tick const& tick, int pOffset);
+#endif
     // NOLINTEND
 };

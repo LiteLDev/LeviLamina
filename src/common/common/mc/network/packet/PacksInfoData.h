@@ -7,6 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class ContentIdentity;
+#endif
 struct PackInfoData;
 // clang-format on
 
@@ -14,27 +17,35 @@ struct PacksInfoData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                           mResourcePackRequired;
-    ::ll::TypedStorage<1, 1, bool>                           mHasAddonPacks;
-    ::ll::TypedStorage<1, 1, bool>                           mHasScripts;
-    ::ll::TypedStorage<1, 1, bool>                           mForceDisableVibrantVisuals;
-    ::ll::TypedStorage<8, 48, ::PackIdVersion>               mWorldTemplateIdAndVersion;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PackInfoData>> mResourcePacks;
+    bool                          mResourcePackRequired;
+    bool                          mHasAddonPacks;
+    bool                          mHasScripts;
+    bool                          mForceDisableVibrantVisuals;
+    ::PackIdVersion               mWorldTemplateIdAndVersion;
+    ::std::vector<::PackInfoData> mResourcePacks;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCAPI ~PacksInfoData();
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unordered_map<::ContentIdentity, ::std::string> collectKeys() const;
+
+    MCNAPI uint64 getRequiredResourcePackSize() const;
+
+    MCNAPI uint64 getResourcePackSize() const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PacksInfoData();
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
 #endif
     // NOLINTEND
 };

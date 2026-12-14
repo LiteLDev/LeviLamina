@@ -17,31 +17,64 @@ class WorldSeedModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                     mProductId;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mTitle;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mSeed;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>            mOreUIImagePath;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mImagePath;
+    ::std::string                     mProductId;
+    ::std::string                     mTitle;
+    ::std::string                     mSeed;
+    ::OreUI::AllowListPath            mOreUIImagePath;
+    ::Core::PathBuffer<::std::string> mImagePath;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldSeedModel();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI WorldSeedModel(::std::string const& productId, ::std::string const& title, ::std::string const& seed);
 
+    MCNAPI ~WorldSeedModel();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Core::PathBuffer<::std::string> const& getImagePath() const;
+
+    MCNAPI ::std::string const& getSeed() const;
+
+    MCNAPI ::std::string const& getTitle() const;
+#endif
+
     MCNAPI void setImagePath(
         ::Core::Path const&                                               fullpath,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI WorldSeedModel(::WorldSeedModel const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    WorldSeedModel();
+#endif
+
+#if defined(LL_PLAT_A)
+    WorldSeedModel& operator=(WorldSeedModel const&);
+    WorldSeedModel();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& productId, ::std::string const& title, ::std::string const& seed);
+    MCNAPI void* $constructor(::std::string const& productId, ::std::string const& title, ::std::string const& seed);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::WorldSeedModel const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

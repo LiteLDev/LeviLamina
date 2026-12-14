@@ -7,52 +7,71 @@
 #include "mc/deps/shared_types/v1_20_50/item/ItemDeprecatedComponentData.h"
 #include "mc/deps/shared_types/v1_21_60/item/CustomComponentsItemComponent.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_26_30 {
 
 struct ItemDeprecatedComponentData : public ::SharedTypes::v1_20_50::ItemDeprecatedComponentData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 136, ::std::optional<::SharedTypes::v1_20_50::DiggerItemComponent>>
-        legacyOnDigTriggerItemComponent;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::v1_21_60::CustomComponentsItemComponent>>
-        customComponentsItemComponent;
+    ::std::optional<::SharedTypes::v1_20_50::DiggerItemComponent>           legacyOnDigTriggerItemComponent;
+    ::std::optional<::SharedTypes::v1_21_60::CustomComponentsItemComponent> customComponentsItemComponent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemDeprecatedComponentData();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ItemDeprecatedComponentData(::SharedTypes::v1_26_30::ItemDeprecatedComponentData&&);
-
     MCNAPI ItemDeprecatedComponentData(::SharedTypes::v1_26_30::ItemDeprecatedComponentData const&);
 
-    MCNAPI ::SharedTypes::v1_26_30::ItemDeprecatedComponentData&
-    operator=(::SharedTypes::v1_26_30::ItemDeprecatedComponentData&&);
+    MCNAPI ItemDeprecatedComponentData(::SharedTypes::v1_26_30::ItemDeprecatedComponentData&&);
 
+    MCNAPI ~ItemDeprecatedComponentData();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_26_30::ItemDeprecatedComponentData&
     operator=(::SharedTypes::v1_26_30::ItemDeprecatedComponentData const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_30::ItemDeprecatedComponentData const&) const;
+    MCNAPI ::SharedTypes::v1_26_30::ItemDeprecatedComponentData&
+    operator=(::SharedTypes::v1_26_30::ItemDeprecatedComponentData&&);
+#endif
 
-    MCNAPI ~ItemDeprecatedComponentData();
+    MCNAPI bool operator==(::SharedTypes::v1_26_30::ItemDeprecatedComponentData const&) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ItemDeprecatedComponentData& operator=(ItemDeprecatedComponentData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::ItemDeprecatedComponentData&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::ItemDeprecatedComponentData const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::ItemDeprecatedComponentData const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::ItemDeprecatedComponentData&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

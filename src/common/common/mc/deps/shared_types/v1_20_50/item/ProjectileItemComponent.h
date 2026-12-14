@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/shared_types/util/Reference.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace cereal { struct ReflectionCtx; }
@@ -16,14 +13,16 @@ struct ProjectileItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                        mMinimumCriticalPower;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<1>> mProjectileEntity;
+    float                                          mMinimumCriticalPower;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mProjectileEntity;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~ProjectileItemComponent();
+#endif
     // NOLINTEND
 
 public:
@@ -35,13 +34,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -16,27 +16,43 @@ class HMAC {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Crypto::Hash::IHash>> mHash;
-    ::ll::TypedStorage<8, 32, ::std::string>                           mKey;
-    ::ll::TypedStorage<4, 4, int>                                      mResultSize;
+    ::std::unique_ptr<::Crypto::Hash::IHash> mHash;
+    ::std::string                            mKey;
+    int                                      mResultSize;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HMAC();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI HMAC(::Crypto::Hash::HashType type, ::std::string const& key, int resultSize);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _final(::std::string& out);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 resultSize() const;
+
+    MCNAPI void signAndAppend(::std::string const& data, ::std::string& out, uint64 const counter);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ~HMAC() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HMAC();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Crypto::Hash::HashType type, ::std::string const& key, int resultSize);
+    MCNAPI void* $constructor(::Crypto::Hash::HashType type, ::std::string const& key, int resultSize);
     // NOLINTEND
 };
 

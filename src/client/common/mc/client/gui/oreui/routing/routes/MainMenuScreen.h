@@ -21,14 +21,8 @@ class MainMenuScreen : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ui::ScreenTechStackSelector const&> mScreenTechStackSelector;
+    ::ui::ScreenTechStackSelector const& mScreenTechStackSelector;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MainMenuScreen& operator=(MainMenuScreen const&);
-    MainMenuScreen(MainMenuScreen const&);
-    MainMenuScreen();
 
 public:
     // virtual functions
@@ -40,12 +34,42 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const /*override*/;
+
+    virtual ~MainMenuScreen() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MainMenuScreen(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit MainMenuScreen(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MainMenuScreen& operator=(MainMenuScreen const&);
+    MainMenuScreen();
+    MainMenuScreen(MainMenuScreen const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::string composeRoute(::ui::StackOperation stackOperation);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isMatchingRoute(::std::string_view route);
+#endif
     // NOLINTEND
 
 public:
@@ -55,7 +79,21 @@ public:
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[18]> LEGACY_ROUTE();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[11]> ROUTE();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ui::ScreenTechStackSelector const& screenTechStackSelector);
+#endif
     // NOLINTEND
 
 public:

@@ -20,20 +20,11 @@ class DataDrivenRenderer_tempComponent_MinecartAdditionalRendering : public ::Da
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::DataDrivenRenderer>> mRenderer;
-    ::ll::TypedStorage<8, 8, ::BlockTessellator&>                    mBlockTessellator;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                    mBeamMaterial;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                     mBeamTexture;
+    ::std::weak_ptr<::DataDrivenRenderer> mRenderer;
+    ::BlockTessellator&                   mBlockTessellator;
+    ::mce::MaterialPtr                    mBeamMaterial;
+    ::mce::TexturePtr                     mBeamTexture;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DataDrivenRenderer_tempComponent_MinecartAdditionalRendering&
-    operator=(DataDrivenRenderer_tempComponent_MinecartAdditionalRendering const&);
-    DataDrivenRenderer_tempComponent_MinecartAdditionalRendering(
-        DataDrivenRenderer_tempComponent_MinecartAdditionalRendering const&
-    );
-    DataDrivenRenderer_tempComponent_MinecartAdditionalRendering();
 
 public:
     // virtual functions
@@ -49,6 +40,36 @@ public:
         ::ActorRenderData&        actorRenderData,
         ::RenderParams&           renderParams
     ) /*override*/;
+
+    virtual ~DataDrivenRenderer_tempComponent_MinecartAdditionalRendering() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_MinecartAdditionalRendering(
+        ::std::shared_ptr<::DataDrivenRenderer>,
+        ::BlockTessellator&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_MinecartAdditionalRendering&
+    operator=(DataDrivenRenderer_tempComponent_MinecartAdditionalRendering const&);
+    DataDrivenRenderer_tempComponent_MinecartAdditionalRendering();
+    DataDrivenRenderer_tempComponent_MinecartAdditionalRendering(
+        DataDrivenRenderer_tempComponent_MinecartAdditionalRendering const&
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -62,5 +83,13 @@ public:
 
     MCNAPI void
     $render(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData, ::RenderParams& renderParams);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

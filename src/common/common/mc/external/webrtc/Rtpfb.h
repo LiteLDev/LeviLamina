@@ -11,14 +11,8 @@ class Rtpfb : public ::webrtc::rtcp::RtcpPacket {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkce9a35;
+    ::ll::UntypedStorage<4, 4> mUnk5b3d3d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Rtpfb& operator=(Rtpfb const&);
-    Rtpfb(Rtpfb const&);
-    Rtpfb();
 
 public:
     // virtual functions
@@ -32,6 +26,19 @@ public:
     MCNAPI void CreateCommonFeedback(uchar* payload) const;
 
     MCNAPI void ParseCommonFeedback(uchar const* payload);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Rtpfb() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Rtpfb& operator=(Rtpfb const&);
+    Rtpfb(Rtpfb const&);
     // NOLINTEND
 };
 

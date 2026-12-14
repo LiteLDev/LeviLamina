@@ -8,15 +8,18 @@ struct OnlineAudioSeekFetcherState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnkb7d917;
-    ::ll::UntypedStorage<8, 8>  mUnk1644a9;
+    ::ll::UntypedStorage<8, 40> mUnkd20a8d;
+    ::ll::UntypedStorage<8, 8>  mUnkcd7960;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     OnlineAudioSeekFetcherState& operator=(OnlineAudioSeekFetcherState const&);
-    OnlineAudioSeekFetcherState(OnlineAudioSeekFetcherState const&);
     OnlineAudioSeekFetcherState();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Audio

@@ -9,6 +9,7 @@ class BlockSource;
 // clang-format on
 
 namespace DecayingBlocksUtil {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void runDecay(::BlockSource& region, ::BlockPos const& pos, int range);

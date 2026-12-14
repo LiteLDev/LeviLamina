@@ -21,14 +21,10 @@ class TouchSystemWrapper : public ::OreUI::ITouchSystem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::vector<::cohtml::TouchEventData>&)>> mTouchEventsCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::cohtml::GestureEventData&)>>              mGestureEventCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::cohtml::MouseEventData const&)>>          mMouseEventCallback;
+    ::std::function<void(::std::vector<::cohtml::TouchEventData>&)> mTouchEventsCallback;
+    ::std::function<void(::cohtml::GestureEventData&)>              mGestureEventCallback;
+    ::std::function<void(::cohtml::MouseEventData const&)>          mMouseEventCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TouchSystemWrapper();
 
 public:
     // virtual functions
@@ -38,6 +34,8 @@ public:
     virtual void sendGestureEvent(::OreUI::GestureEventData const& event) /*override*/;
 
     virtual void sendMouseMoveEvent(::Vec2 const& pos) /*override*/;
+
+    virtual ~TouchSystemWrapper() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -51,13 +49,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TouchSystemWrapper();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::function<void(::std::vector<::cohtml::TouchEventData>&)> const& touchEventsCallback,
         ::std::function<void(::cohtml::GestureEventData&)> const&              gestureEventCallback,
         ::std::function<void(::cohtml::MouseEventData const&)> const&          mouseEventCallback
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

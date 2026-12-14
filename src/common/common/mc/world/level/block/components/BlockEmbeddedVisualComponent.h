@@ -19,8 +19,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockGeometryComponent>>          mGeometry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockMaterialInstancesComponent>> mMaterialInstances;
-    ::ll::TypedStorage<1, 1, ::BlockEmbeddedVisualComponent::Correction>           mCorrection;
+    ::std::unique_ptr<::BlockGeometryComponent>          mGeometry;
+    ::std::unique_ptr<::BlockMaterialInstancesComponent> mMaterialInstances;
+    ::BlockEmbeddedVisualComponent::Correction           mCorrection;
     // NOLINTEND
 };

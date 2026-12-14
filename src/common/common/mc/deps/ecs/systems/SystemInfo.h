@@ -19,27 +19,46 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                       mName;
-    ::ll::TypedStorage<1, 1, uchar>                                mDisplayCategoryIndex;
-    ::ll::TypedStorage<4, 8, ::SystemPerfHints>                    mPerfHints;
-    ::ll::TypedStorage<8, 152, ::Dependencies>                     mDependencies;
-    ::ll::TypedStorage<8, 8, ::std::vector<::ComponentInfo> (*)()> mGenerateDetailedInfo;
+    ::std::string     mName;
+    uchar             mDisplayCategoryIndex;
+    ::SystemPerfHints mPerfHints;
+    ::Dependencies    mDependencies;
+    ::std::vector<::ComponentInfo> (*mGenerateDetailedInfo)();
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SystemInfo& operator=(SystemInfo const&);
-    SystemInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI SystemInfo(::SystemInfo const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~SystemInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SystemInfo& operator=(SystemInfo const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::SystemInfo const&);
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::SystemInfo const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

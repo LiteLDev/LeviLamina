@@ -17,7 +17,7 @@ class MineshaftPiece : public ::StructurePiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::MineshaftData> mMetadata;
+    ::MineshaftData mMetadata;
     // NOLINTEND
 
 public:
@@ -50,13 +50,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MineshaftPiece(int, ::MineshaftData&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MineshaftPiece();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $isInInvalidLocation(::BlockSource& region, ::BoundingBox const& chunkBB);
 
     MCNAPI bool
     $canBeReplaced(::BlockSource& region, int const x, int const y, int const z, ::BoundingBox const& chunkBB);
-
-
     // NOLINTEND
 };

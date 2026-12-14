@@ -14,29 +14,29 @@ class TextToSpeechComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>            mTTSComponentNamePriority;
-    ::ll::TypedStorage<4, 4, int>            mTTSComponentValuePriority;
-    ::ll::TypedStorage<4, 4, int>            mTTSIndexValuePriority;
-    ::ll::TypedStorage<8, 32, ::std::string> mOverrideComponentValue;
-    ::ll::TypedStorage<8, 32, ::std::string> mComponentHeader;
-    ::ll::TypedStorage<8, 32, ::std::string> mSectionHeaderOverride;
-    ::ll::TypedStorage<8, 32, ::std::string> mTTSControlType;
-    ::ll::TypedStorage<1, 1, bool>           mInheritTTSSiblings;
-    ::ll::TypedStorage<1, 1, bool>           mMessageInterruptible;
-    ::ll::TypedStorage<8, 32, ::std::string> mMessageInterruptibleId;
-    ::ll::TypedStorage<4, 4, int>            mTTSIndexOrder;
-    ::ll::TypedStorage<1, 1, bool>           mIgnoreSubsections;
-    ::ll::TypedStorage<1, 1, bool>           mIgnoreForTTSIndexCount;
-    ::ll::TypedStorage<1, 1, bool>           mSkipNarration;
-    ::ll::TypedStorage<1, 1, bool>           mSkipChildren;
-    ::ll::TypedStorage<1, 1, bool>           mSkipEnumeration;
-    ::ll::TypedStorage<1, 1, bool>           mPlayOnUnchangedFocusControl;
+    int           mTTSComponentNamePriority;
+    int           mTTSComponentValuePriority;
+    int           mTTSIndexValuePriority;
+    ::std::string mOverrideComponentValue;
+    ::std::string mComponentHeader;
+    ::std::string mSectionHeaderOverride;
+    ::std::string mTTSControlType;
+    bool          mInheritTTSSiblings;
+    bool          mMessageInterruptible;
+    ::std::string mMessageInterruptibleId;
+    int           mTTSIndexOrder;
+    bool          mIgnoreSubsections;
+    bool          mIgnoreForTTSIndexCount;
+    bool          mSkipNarration;
+    bool          mSkipChildren;
+    bool          mSkipEnumeration;
+    bool          mPlayOnUnchangedFocusControl;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TextToSpeechComponent() /*override*/ = default;
+    virtual ~TextToSpeechComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -58,7 +58,17 @@ public:
 
     MCNAPI int getControlIndex();
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool getInheritTTSSiblings() const;
+#endif
+
     MCNAPI int getSectionCount();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool getSkipChildren() const;
+
+    MCNAPI bool getTTSMessageInterruptible() const;
+#endif
 
     MCNAPI ::std::string getTTSMessageInterruptibleId() const;
 
@@ -72,10 +82,36 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit TextToSpeechComponent(::UIControl&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextToSpeechComponent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::UIComponent> $clone(::UIControl& cloneOwner) const;
 
     MCNAPI void $reset();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

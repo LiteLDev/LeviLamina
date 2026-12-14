@@ -8,7 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace Scripting { struct ErrorBinding; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraftNet {
@@ -17,32 +19,47 @@ class ScriptWebSocketConnectionFailedError : public ::Scripting::BaseError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk1f4664;
-    ::ll::UntypedStorage<8, 32> mUnk9923cf;
+    ::ll::UntypedStorage<4, 4>                     mUnk1de85f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkdd820f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptWebSocketConnectionFailedError& operator=(ScriptWebSocketConnectionFailedError const&);
-    ScriptWebSocketConnectionFailedError(ScriptWebSocketConnectionFailedError const&);
-    ScriptWebSocketConnectionFailedError();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptWebSocketConnectionFailedError(::std::string uri, ::Bedrock::Http::StatusCode errorCode);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptWebSocketConnectionFailedError(::std::string uri, ::Bedrock::Http::StatusCode errorCode);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWebSocketConnectionFailedError& operator=(ScriptWebSocketConnectionFailedError const&);
+    ScriptWebSocketConnectionFailedError();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::ErrorBinding bind();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string uri, ::Bedrock::Http::StatusCode errorCode);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string uri, ::Bedrock::Http::StatusCode errorCode);
+#endif
     // NOLINTEND
 };
 

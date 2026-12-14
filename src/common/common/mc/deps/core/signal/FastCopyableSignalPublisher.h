@@ -17,17 +17,37 @@ namespace Bedrock::Detail {
 
 class FastCopyableSignalPublisher : public ::Bedrock::Detail::SignalPublisher {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 128> mUnk2e7d25;
-    ::ll::UntypedStorage<8, 8>   mUnk5566e5;
-    // NOLINTEND
+    // FastCopyableSignalPublisher inner types define
+#if !defined(LL_PLAT_A)
+    using PublisherType = ::Bedrock::PubSub::DeferredPublisher<
+        void(::std::_Align_type<double, 32> const&),
+        (::Bedrock::PubSub::DeferralType)0,
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0,
+        0>;
+#endif
+#if defined(LL_PLAT_A)
+    using PublisherType = ::Bedrock::PubSub::DeferredPublisher<
+        void(::std::aligned_storage<32, 16>::type const&),
+        (::Bedrock::PubSub::DeferralType)0,
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0,
+        0>;
+#endif
+
+#if !defined(LL_PLAT_A)
+    using StorageType = ::std::_Align_type<double, 32>;
+#endif
+#if defined(LL_PLAT_A)
+    using StorageType = ::std::aligned_storage<32, 16>::type;
+#endif
 
 public:
-    // prevent constructor by default
-    FastCopyableSignalPublisher& operator=(FastCopyableSignalPublisher const&);
-    FastCopyableSignalPublisher(FastCopyableSignalPublisher const&);
-    FastCopyableSignalPublisher();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> LL_PLATVAL_CA(mUnkd39ee8, mUnkef75f0);
+    ::ll::UntypedStorage<8, 8>                      mUnk5566e5;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -36,25 +56,51 @@ public:
 
     virtual ::std::function<::Bedrock::PubSub::RawSubscription(::Bedrock::PubSub::DeferredSubscriptionHub&, int)>
     getConnectOp(::std::function<void(void const*)>&& handler) /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~FastCopyableSignalPublisher() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FastCopyableSignalPublisher(uint64);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FastCopyableSignalPublisher& operator=(FastCopyableSignalPublisher const&);
+    FastCopyableSignalPublisher();
+    FastCopyableSignalPublisher(FastCopyableSignalPublisher const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $send(void const* data);
 
     MCNAPI ::std::function<::Bedrock::PubSub::RawSubscription(::Bedrock::PubSub::DeferredSubscriptionHub&, int)>
     $getConnectOp(::std::function<void(void const*)>&& handler);
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

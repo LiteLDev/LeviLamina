@@ -13,7 +13,7 @@ struct TickingLevelChunk {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LevelChunk*> mChunk;
+    ::LevelChunk* mChunk;
     // NOLINTEND
 };
 

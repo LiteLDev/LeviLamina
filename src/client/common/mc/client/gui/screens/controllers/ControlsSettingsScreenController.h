@@ -32,11 +32,45 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>      mAction;
-        ::ll::TypedStorage<8, 32, ::std::string>      mIcon;
-        ::ll::TypedStorage<8, 24, ::std::vector<int>> mKeys;
-        ::ll::TypedStorage<1, 1, bool>                mActive;
-        ::ll::TypedStorage<4, 4, int>                 mLayoutIndex;
+        ::std::string      mAction;
+        ::std::string      mIcon;
+        ::std::vector<int> mKeys;
+        bool               mActive;
+        int                mLayoutIndex;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI BindingInfo(::ControlsSettingsScreenController::BindingInfo const&);
+
+        MCNAPI ~BindingInfo();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        BindingInfo& operator=(BindingInfo const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::ControlsSettingsScreenController::BindingInfo const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -52,57 +86,94 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::TypedStorage<8, 24, ::std::vector<::ControlsSettingsScreenController::BindingInfo>> mBindings;
-            ::ll::TypedStorage<8, 32, ::std::string> mGridDimensionName;
-            ::ll::TypedStorage<8, 32, ::std::string> mCollectionName;
+            ::std::vector<::ControlsSettingsScreenController::BindingInfo> mBindings;
+            ::std::string                                                  mGridDimensionName;
+            ::std::string                                                  mCollectionName;
+            // NOLINTEND
+
+        public:
+            // member functions
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI ~BindingInfoCollection();
+#endif
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI void $destructor();
+#endif
             // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::KeyboardType const>       mType;
-        ::ll::TypedStorage<8, 8, ::KeyboardRemappingLayout&> mLayout;
-        ::ll::TypedStorage<8, 88, ::ControlsSettingsScreenController::KeyboardLayoutInfo::BindingInfoCollection>
-            mNormalBinds;
-        ::ll::TypedStorage<8, 88, ::ControlsSettingsScreenController::KeyboardLayoutInfo::BindingInfoCollection>
-            mChordBinds;
-        ::ll::TypedStorage<8, 88, ::ControlsSettingsScreenController::KeyboardLayoutInfo::BindingInfoCollection>
-            mCommandMacroBinds;
+        ::KeyboardType const                                                          mType;
+        ::KeyboardRemappingLayout&                                                    mLayout;
+        ::ControlsSettingsScreenController::KeyboardLayoutInfo::BindingInfoCollection mNormalBinds;
+        ::ControlsSettingsScreenController::KeyboardLayoutInfo::BindingInfoCollection mChordBinds;
+        ::ControlsSettingsScreenController::KeyboardLayoutInfo::BindingInfoCollection mCommandMacroBinds;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~KeyboardLayoutInfo();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        KeyboardLayoutInfo(::KeyboardType, ::KeyboardRemappingLayout&, ::std::string, ::std::string, ::std::string);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         KeyboardLayoutInfo& operator=(KeyboardLayoutInfo const&);
-        KeyboardLayoutInfo(KeyboardLayoutInfo const&);
         KeyboardLayoutInfo();
+#endif
+
+#if defined(LL_PLAT_A)
+        KeyboardLayoutInfo& operator=(KeyboardLayoutInfo const&);
+        KeyboardLayoutInfo();
+        KeyboardLayoutInfo(KeyboardLayoutInfo const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::GamePadRemappingLayout&>                                       mGamepadLayout;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ControlsSettingsScreenController::BindingInfo>> mGamepadBindings;
-    ::ll::TypedStorage<4, 4, ::KeyboardType>                                                  mCurrentKeyboardType;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ControlsSettingsScreenController::KeyboardLayoutInfo>>
-                                                                  mKeyboardLayoutInformation;
-    ::ll::TypedStorage<4, 4, int>                                 mSelectedIndex;
-    ::ll::TypedStorage<4, 4, ::InputBindingMode>                  mActiveBindingMode;
-    ::ll::TypedStorage<8, 8, ::std::vector<::std::string> const&> mDisabledInputMappings;
-    ::ll::TypedStorage<1, 1, bool>                                mCustomizeControlsDisableHover;
-    ::ll::TypedStorage<8, 320, ::std::array<::std::string, 10>>   mCommandMacroCommands;
+    ::GamePadRemappingLayout&                                             mGamepadLayout;
+    ::std::vector<::ControlsSettingsScreenController::BindingInfo>        mGamepadBindings;
+    ::KeyboardType                                                        mCurrentKeyboardType;
+    ::std::vector<::ControlsSettingsScreenController::KeyboardLayoutInfo> mKeyboardLayoutInformation;
+    int                                                                   mSelectedIndex;
+    ::InputBindingMode                                                    mActiveBindingMode;
+    ::std::vector<::std::string> const&                                   mDisabledInputMappings;
+    bool                                                                  mCustomizeControlsDisableHover;
+    ::std::array<::std::string, 10>                                       mCommandMacroCommands;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ControlsSettingsScreenController& operator=(ControlsSettingsScreenController const&);
-    ControlsSettingsScreenController(ControlsSettingsScreenController const&);
-    ControlsSettingsScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ControlsSettingsScreenController() /*override*/ = default;
+    virtual ~ControlsSettingsScreenController() /*override*/;
 
     virtual void _registerControllerCallbacks();
 
@@ -138,11 +209,13 @@ public:
         ::RemappingLayout&                                              layout
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI ::std::string _getIconSprite(
         ::std::vector<::ControlsSettingsScreenController::BindingInfo>& bindings,
         int                                                             collectionIndex,
         ::RemappingLayout&                                              layout
     );
+#endif
 
     MCNAPI int _getIndexAdjustmentOffsetFromCollectionGroup(::std::string const& collectionGroup, int gridIndex);
 
@@ -151,7 +224,9 @@ public:
 
     MCNAPI ::ui::ViewRequest _resetAllBindingsToDefault(::InputMode inputMode);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _setCommandMacroCommandAtIndex(int collectionIndex, ::std::string const command);
+#endif
 
     MCNAPI void
     setUpCallbacksForBooleanInputOption(::OptionID optionID, ::InputMode inputMode, ::std::string const& toggleName);
@@ -161,18 +236,30 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ControlsSettingsScreenController& operator=(ControlsSettingsScreenController const&);
+    ControlsSettingsScreenController();
+    ControlsSettingsScreenController(ControlsSettingsScreenController const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static bool _canSetCommandMacroCommandAtIndex(
         int                                                     collectionIndex,
         ::ControlsSettingsScreenController::KeyboardLayoutInfo& layout
     );
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::function<::std::string(::std::string const&, float, bool)>& floatSliderLabellerAsInt();
+#endif
 
     MCNAPI static ::std::function<::std::string(::std::string const&, float, bool)>& floatSliderLabellerAsPercentInt();
     // NOLINTEND
@@ -180,8 +267,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::std::shared_ptr<::MainMenuScreenModel> model, ::std::vector<::std::string> const& disabledInputMappings);
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::MainMenuScreenModel> model,
+        ::std::vector<::std::string> const&      disabledInputMappings
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -192,5 +287,15 @@ public:
     MCNAPI void $onTerminate();
 
     MCNAPI bool $canExit();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

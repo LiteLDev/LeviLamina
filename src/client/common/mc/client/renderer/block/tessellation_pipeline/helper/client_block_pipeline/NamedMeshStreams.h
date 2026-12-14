@@ -16,7 +16,7 @@ struct NamedMeshStreams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::BlockRenderLayer, ::ClientBlockPipeline::SimpleMesh>> mStreams;
+    ::std::unordered_map<::BlockRenderLayer, ::ClientBlockPipeline::SimpleMesh> mStreams;
     // NOLINTEND
 };
 

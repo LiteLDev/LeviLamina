@@ -17,16 +17,10 @@ class Messenger : public ::ServerInstanceMessenger::IMessenger,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80>  mUnk468482;
-    ::ll::UntypedStorage<1, 1>   mUnk3abda9;
-    ::ll::UntypedStorage<8, 616> mUnke430a3;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnk5d13ca;
+    ::ll::UntypedStorage<1, 1>                                       mUnk3abda9;
+    ::ll::UntypedStorage<8, 616>                                     mUnkda4a1f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Messenger& operator=(Messenger const&);
-    Messenger(Messenger const&);
-    Messenger();
 
 public:
     // virtual functions
@@ -36,10 +30,19 @@ public:
         ::ServerInstanceMessenger::MessageAction action
     ) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual void enqueueAndAwaitExecution(
         ::brstd::move_only_function<void(::brstd::move_only_function<void() const>)> message,
         ::ServerInstanceMessenger::MessageAction                                     action
     ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void enqueueAndAwaitExecution(
+        ::brstd::move_only_function<void(::brstd::move_only_function<void() const>)> message,
+        ::ServerInstanceMessenger::MessageAction                                     action
+    ) /*override*/;
+#endif
 
     virtual void processMessages() /*override*/;
 
@@ -50,13 +53,33 @@ public:
     virtual ::ServerInstanceMessenger::IMessageProducer& getProducer() /*override*/;
 
     virtual ::ServerInstanceMessenger::IMessageConsumer& getConsumer() /*override*/;
+
+    virtual ~Messenger() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void
     _enqueueMessage(::brstd::move_only_function<void()>&& message, ::ServerInstanceMessenger::MessageAction action);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Messenger& operator=(Messenger const&);
+    Messenger();
+    Messenger(Messenger const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -65,10 +88,19 @@ public:
     MCNAPI void
     $enqueueMessage(::brstd::move_only_function<void()> message, ::ServerInstanceMessenger::MessageAction action);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $enqueueAndAwaitExecution(
         ::brstd::move_only_function<void(::brstd::move_only_function<void() const>)> message,
         ::ServerInstanceMessenger::MessageAction                                     action
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $enqueueAndAwaitExecution(
+        ::brstd::move_only_function<void(::brstd::move_only_function<void() const>)> message,
+        ::ServerInstanceMessenger::MessageAction                                     action
+    );
+#endif
 
     MCNAPI void $processMessages();
 
@@ -79,8 +111,18 @@ public:
     MCNAPI ::ServerInstanceMessenger::IMessageProducer& $getProducer();
 
     MCNAPI ::ServerInstanceMessenger::IMessageConsumer& $getConsumer();
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIMessageConsumer();
+
+    MCNAPI static void** $vftableForIMessageProducer();
+#endif
     // NOLINTEND
 };
 

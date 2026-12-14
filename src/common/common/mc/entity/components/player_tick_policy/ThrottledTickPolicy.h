@@ -18,22 +18,33 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ThrottledTickPolicy& operator=(ThrottledTickPolicy const&);
-    ThrottledTickPolicy(ThrottledTickPolicy const&);
-    ThrottledTickPolicy();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual uint64 getMaxTickCount(uint64 const creditTicks, bool hasQueuedInput) const /*override*/;
+    virtual uint64 getMaxTickCount(uint64 const creditTicks, bool hasQueuedInput) const;
 
     virtual ::IPlayerTickPolicy::TickAction
-    shouldTickPlayer(uint64 const creditTicks, uint64 unprocessedTicksSize) const /*override*/;
+    shouldTickPlayer(uint64 const creditTicks, uint64 unprocessedTicksSize) const;
 
     virtual bool isStrictMovement() const /*override*/;
 
     virtual bool isStrictDismount() const /*override*/;
+
+    virtual ~ThrottledTickPolicy() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ThrottledTickPolicy() = default;
+
+    ThrottledTickPolicy(uint64, uint64, bool, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ThrottledTickPolicy& operator=(ThrottledTickPolicy const&);
+    ThrottledTickPolicy(ThrottledTickPolicy const&);
     // NOLINTEND
 
 public:
@@ -41,14 +52,14 @@ public:
     // NOLINTBEGIN
     MCNAPI uint64 $getMaxTickCount(uint64 const creditTicks, bool hasQueuedInput) const;
 
-    MCAPI ::IPlayerTickPolicy::TickAction
-    $shouldTickPlayer(uint64 const creditTicks, uint64 unprocessedTicksSize) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::IPlayerTickPolicy::TickAction $shouldTickPlayer(
+        uint64 const creditTicks,
+        uint64       unprocessedTicksSize
+    ) const;
 
     MCNAPI bool $isStrictMovement() const;
 
     MCNAPI bool $isStrictDismount() const;
-
-
     // NOLINTEND
 
 public:

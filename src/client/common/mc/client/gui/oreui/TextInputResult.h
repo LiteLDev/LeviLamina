@@ -8,11 +8,27 @@ struct TextInputResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> addedChars;
-    ::ll::TypedStorage<8, 32, ::std::string> removedChars;
-    ::ll::TypedStorage<8, 32, ::std::string> invalidChars;
-    ::ll::TypedStorage<8, 8, uint64>         index;
-    ::ll::TypedStorage<8, 32, ::std::string> text;
+    ::std::string addedChars;
+    ::std::string removedChars;
+    ::std::string invalidChars;
+    uint64        index;
+    ::std::string text;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~TextInputResult();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

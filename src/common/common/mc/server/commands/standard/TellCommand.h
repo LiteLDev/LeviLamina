@@ -3,9 +3,30 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#endif
+#include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#endif
 #include "mc/server/commands/CommandMessage.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandMessageParams.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
+#if defined(LL_PLAT_A)
+#include "mc/server/commands/CommandPosition.h"
+#include "mc/server/commands/CommandSelectionOrder.h"
+#include "mc/server/commands/CommandSelectionType.h"
+#endif
 #include "mc/server/commands/CommandSelector.h"
+#include "mc/server/commands/CommandSelectorBase.h"
+#include "mc/server/commands/ServerCommand.h"
 #include "mc/server/commands/standard/MessagingCommand.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/actor/selectors/InvertableFilter.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -22,14 +43,22 @@ class TellCommand : public ::MessagingCommand {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Player>> mTargets;
-    ::ll::TypedStorage<8, 32, ::CommandMessage>             mMessage;
+    ::CommandSelector<::Player> mTargets;
+    ::CommandMessage            mMessage;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~TellCommand() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TellCommand() = default;
     // NOLINTEND
 
 public:
@@ -52,14 +81,28 @@ public:
         ::Level&                             level
     );
 
-    MCAPI static void setup(::CommandRegistry& registry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

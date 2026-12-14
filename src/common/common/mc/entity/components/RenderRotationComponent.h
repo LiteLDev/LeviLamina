@@ -9,6 +9,14 @@ struct RenderRotationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::Vec2> mRot;
+    ::Vec2 mRot;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RenderRotationComponent() = default;
+
+    explicit RenderRotationComponent(::Vec2);
     // NOLINTEND
 };

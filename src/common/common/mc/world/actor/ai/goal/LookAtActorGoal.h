@@ -4,12 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/world/actor/ActorFilterGroup.h"
-#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
 // clang-format off
-class Actor;
 class Mob;
 struct GoalId;
 // clang-format on
@@ -18,28 +16,22 @@ class LookAtActorGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Actor>> mLookAt;
-    ::ll::TypedStorage<4, 4, float>                mLookDistance;
-    ::ll::TypedStorage<4, 4, int>                  mAngleOfViewX;
-    ::ll::TypedStorage<4, 4, int>                  mAngleOfViewY;
-    ::ll::TypedStorage<4, 4, int>                  mLookTime;
-    ::ll::TypedStorage<4, 4, int>                  mMinLookTime;
-    ::ll::TypedStorage<4, 4, int>                  mMaxLookTime;
-    ::ll::TypedStorage<4, 4, float>                mProbability;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>  mTargetFilter;
-    ::ll::TypedStorage<8, 8, ::Mob&>               mMob;
+    ::ll::UntypedStorage<8, 40> mLookAt;
+    float                       mLookDistance;
+    int                         mAngleOfViewX;
+    int                         mAngleOfViewY;
+    int                         mLookTime;
+    int                         mMinLookTime;
+    int                         mMaxLookTime;
+    float                       mProbability;
+    ::ActorFilterGroup          mTargetFilter;
+    ::Mob&                      mMob;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LookAtActorGoal& operator=(LookAtActorGoal const&);
-    LookAtActorGoal(LookAtActorGoal const&);
-    LookAtActorGoal();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LookAtActorGoal() /*override*/ = default;
+    virtual ~LookAtActorGoal() /*override*/;
 
     virtual bool canUse() /*override*/;
 
@@ -57,13 +49,41 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI LookAtActorGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit LookAtActorGoal(::Mob&);
+
+#if defined(LL_PLAT_A)
+    LookAtActorGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LookAtActorGoal& operator=(LookAtActorGoal const&);
+    LookAtActorGoal();
+    LookAtActorGoal(LookAtActorGoal const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -80,7 +100,13 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

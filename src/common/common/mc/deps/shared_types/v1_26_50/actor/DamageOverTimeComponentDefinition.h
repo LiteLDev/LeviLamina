@@ -8,14 +8,22 @@ struct DamageOverTimeComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   mDamagePerHurt;
-    ::ll::TypedStorage<4, 4, float> mTimeBetweenHurt;
+    int   mDamagePerHurt;
+    float mTimeBetweenHurt;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static int const& DEFAULT_DAMAGE_PER_HURT();
+
+    MCNAPI static float const& DEFAULT_TIME_BETWEEN_HURT();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

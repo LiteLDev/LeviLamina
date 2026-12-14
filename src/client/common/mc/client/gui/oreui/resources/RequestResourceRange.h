@@ -16,15 +16,27 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64>                   start;
-        ::ll::TypedStorage<8, 16, ::std::optional<uint64>> end;
+        uint64                  start;
+        ::std::optional<uint64> end;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Gameface::RequestResourceRange::RangeInBytes> mRangeInBytes;
+    ::Gameface::RequestResourceRange::RangeInBytes mRangeInBytes;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RequestResourceRange(::Gameface::RequestResourceRange::RangeInBytes);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RequestResourceRange();
     // NOLINTEND
 };
 

@@ -12,8 +12,23 @@ class IEntityInitializer {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IEntityInitializer() = default;
+#endif
 
-    virtual void entityInitializer(::std::unique_ptr<::Actor>, ::EntityContext&, ::EntityContext const&) = 0;
+#if defined(LL_PLAT_A)
+    virtual ~IEntityInitializer();
+#endif
+
+    virtual void
+    entityInitializer(::std::unique_ptr<::Actor> actor, ::EntityContext& entity, ::EntityContext const& level) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

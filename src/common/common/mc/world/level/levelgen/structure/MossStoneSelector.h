@@ -23,28 +23,48 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Block const*> mCobblestone;
-        ::ll::TypedStorage<8, 8, ::Block const*> mMossyCobblestone;
+        ::Block const* mCobblestone;
+        ::Block const* mMossyCobblestone;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::MossStoneSelector::LocalRegistry> mLocalRegistry;
+    ::MossStoneSelector::LocalRegistry mLocalRegistry;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::Block const& next(::Random& random, int, int, int, bool) const /*override*/;
+
+    virtual ~MossStoneSelector() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MossStoneSelector(::Block const*, ::Block const*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MossStoneSelector();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Block const& $next(::Random& random, int, int, int, bool) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

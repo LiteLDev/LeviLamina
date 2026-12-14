@@ -3,38 +3,81 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/shared_types/legacy/ContainerType.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/containers/ContainerEnumName.h"
+#include "mc/world/containers/FullContainerName.h"
+#include "mc/world/containers/IContainerTransfer.h"
+#endif
 #include "mc/world/containers/SlotData.h"
+#if !defined(LL_PLAT_S)
 #include "mc/world/containers/controllers/ItemCraftType.h"
+#endif
 #include "mc/world/containers/controllers/ItemTakeType.h"
 #include "mc/world/containers/managers/controllers/ContainerManagerController.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/containers/managers/controllers/ContainerSplitControl.h"
+#include "mc/world/containers/managers/controllers/CraftableCountingData.h"
+#endif
 #include "mc/world/containers/managers/controllers/CraftingSessionInfo.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/containers/managers/controllers/ItemStateData.h"
+#include "mc/world/inventory/network/ContainerScreenContext.h"
+#include "mc/world/inventory/simulation/AutoPlaceTarget.h"
+#include "mc/world/inventory/simulation/ContainerScreenSimulation.h"
+#include "mc/world/inventory/simulation/ContainerScreenValidation.h"
+#include "mc/world/inventory/simulation/ContainerSimulationSplitStack.h"
+#include "mc/world/inventory/simulation/ContainerValidationSlotData.h"
+#endif
 #include "mc/world/item/ItemInstance.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/item/ItemStack.h"
+#include "mc/world/item/ItemStackBase.h"
+#endif
 #include "mc/world/level/BlockChangedEventTarget.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/level/BlockPos.h"
+#endif
 #include "mc/world/level/BlockSourceListener.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
 class Block;
+#if !defined(LL_PLAT_S)
 class BlockPos;
+#endif
 class BlockSource;
+#if !defined(LL_PLAT_S)
 class ContainerController;
+#endif
 class CraftingContainerManagerModel;
+#if !defined(LL_PLAT_S)
 class ItemRegistryRef;
 class ItemStack;
 class ItemStackBase;
+#endif
 class Recipe;
 class Recipes;
 struct ActorBlockSyncMessage;
 struct AutoPlaceItem;
 struct AutoPlaceResult;
+#if !defined(LL_PLAT_S)
 struct CraftableCountingData;
 struct CreateContainerItemScope;
 struct ItemStateData;
+#endif
 struct ItemTransferAmount;
+#if !defined(LL_PLAT_S)
 struct RecipeSearchResult;
+#endif
 struct SelectedSlotInfo;
+#if !defined(LL_PLAT_S)
 struct ShapedRecipeTriggeredEvent;
+#endif
 // clang-format on
 
 class CraftingContainerManagerController : public ::ContainerManagerController {
@@ -49,21 +92,21 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::BlockSource*>           mUnsafeSourcePointer;
-        ::ll::TypedStorage<8, 8, ::BlockPos const&>        mPos;
-        ::ll::TypedStorage<8, 64, ::std::function<void()>> mCallback;
+        ::BlockSource*          mUnsafeSourcePointer;
+        ::BlockPos const&       mPos;
+        ::std::function<void()> mCallback;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        BlockChangeListener& operator=(BlockChangeListener const&);
-        BlockChangeListener(BlockChangeListener const&);
-        BlockChangeListener();
 
     public:
         // virtual functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_S)
         virtual ~BlockChangeListener() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+        virtual ~BlockChangeListener() /*override*/;
+#endif
 
         virtual void onBlockChanged(
             ::BlockSource&                 source,
@@ -81,9 +124,35 @@ public:
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        BlockChangeListener() = default;
+
+        BlockChangeListener(::BlockSource&, ::BlockPos const&, ::std::function<void()>&&);
+
+        BlockChangeListener(::CraftingContainerManagerController::BlockChangeListener const&) = default;
+
+        BlockChangeListener(::CraftingContainerManagerController::BlockChangeListener&&) = default;
+
+        ::CraftingContainerManagerController::BlockChangeListener&
+        operator=(::CraftingContainerManagerController::BlockChangeListener const&) = default;
+
+        ::CraftingContainerManagerController::BlockChangeListener&
+        operator=(::CraftingContainerManagerController::BlockChangeListener&&) = default;
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
         // virtual function thunks
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
         MCNAPI void $onBlockChanged(
             ::BlockSource&                 source,
             ::BlockPos const&              pos,
@@ -98,48 +167,52 @@ public:
 
         MCNAPI void $onSourceDestroyed(::BlockSource& source);
 #endif
+        // NOLINTEND
 
-
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::CraftingContainerManagerModel>>        mCraftingContainerManagerModel;
-    ::ll::TypedStorage<4, 4, int>                                                      mGridSize;
-    ::ll::TypedStorage<8, 8, ::Recipes*>                                               mLevelRecipes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::reference_wrapper<::Recipe const>>> mRecipes;
-    ::ll::TypedStorage<8, 8, ::Recipe const*>                                          mCraftingRecipe;
-    ::ll::TypedStorage<8, 8, ::Recipe const*>                                          mSelectedRecipe;
-    ::ll::TypedStorage<1, 1, bool>                                                     mDisplayingInvalidRecipe;
-    ::ll::TypedStorage<1, 1, bool>                                                     mClearInputGridOnChange;
-    ::ll::TypedStorage<8, 40, ::SlotData const>                                        mCreatedItemOutputSlot;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStateData>>                          mSavedInventoryState;
-    ::ll::TypedStorage<8, 48, ::CraftingSessionInfo>                                   mCraftingInformation;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>>                              mRemainingItems;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                                         mResultPreviewItem;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemInstance>>                           mAllResults;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                                 mListenerLifeIndicator;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CraftingContainerManagerController::BlockChangeListener>>
-                                                                                  mBlockChangeListener;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::CraftableCountingData>> mCraftableCountCache;
-    ::ll::TypedStorage<1, 1, bool>                                                mCraftableCountCacheDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                mCloseCraftingContainer;
-    ::ll::TypedStorage<1, 1, bool>                                                mIsCrafting;
+    ::std::weak_ptr<::CraftingContainerManagerModel>                             mCraftingContainerManagerModel;
+    int                                                                          mGridSize;
+    ::Recipes*                                                                   mLevelRecipes;
+    ::std::vector<::std::reference_wrapper<::Recipe const>>                      mRecipes;
+    ::Recipe const*                                                              mCraftingRecipe;
+    ::Recipe const*                                                              mSelectedRecipe;
+    bool                                                                         mDisplayingInvalidRecipe;
+    bool                                                                         mClearInputGridOnChange;
+    ::SlotData const                                                             mCreatedItemOutputSlot;
+    ::std::vector<::ItemStateData>                                               mSavedInventoryState;
+    ::CraftingSessionInfo                                                        mCraftingInformation;
+    ::std::vector<::ItemStack>                                                   mRemainingItems;
+    ::ItemInstance                                                               mResultPreviewItem;
+    ::std::vector<::ItemInstance>                                                mAllResults;
+    ::std::shared_ptr<bool>                                                      mListenerLifeIndicator;
+    ::std::unique_ptr<::CraftingContainerManagerController::BlockChangeListener> mBlockChangeListener;
+    ::std::unordered_map<int, ::CraftableCountingData>                           mCraftableCountCache;
+    bool                                                                         mCraftableCountCacheDirty;
+    bool                                                                         mCloseCraftingContainer;
+    bool                                                                         mIsCrafting;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    CraftingContainerManagerController();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~CraftingContainerManagerController() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~CraftingContainerManagerController() /*override*/;
+#endif
 
     virtual bool isOutputSlot(::std::string const& collectionName) const /*override*/;
 
@@ -188,7 +261,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit CraftingContainerManagerController(
         ::std::weak_ptr<::CraftingContainerManagerModel> containerManagerModel
     );
@@ -211,9 +284,13 @@ public:
     MCNAPI bool _handleTransferCraft(::SlotData const& srcSlot, ::SlotData const& dstSlot);
 
     MCNAPI void _handleTransferCraftExtraResults(::std::vector<::ItemInstance>& allResults);
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI bool _inventoryContainsItemForRecipeInputSlot(::std::string const& containerName, int collectionIndex) const;
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ::CreateContainerItemScope _makeCreateItemScopeCrafting(
         ::SlotData const&              srcSlot,
         ::ItemTransferAmount const&    takeAmount,
@@ -238,15 +315,39 @@ public:
     MCNAPI int getBackgroundStyle(::std::string const& containerName, int collectionIndex) const;
 
     MCNAPI ::CraftableCountingData getCraftableCount(::ItemInstance const& item);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::CraftingSessionInfo& getCraftingInformation();
+
+    MCNAPI ::Recipe const* getCurrentRecipe() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string const& getExpandoItemGroupName(::std::string const& collectionName, int collectionIndex);
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI ::ItemInstance const& getGhostItem(::std::string const& collectionName, int collectionIndex) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemInstance const& getGhostItem(::std::string const& collectionName, int const collectionIndex) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI int getIndexForCreativeItem(::std::string const& collectionName, ::ItemStackBase const& item) const;
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI ::ItemInstance const& getRecipeItem(::std::string const& collectionName, int collectionIndex) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemInstance const& getRecipeItem(::std::string const& collectionName, int const collectionIndex) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string const& getSearchString() const;
 
     MCNAPI void handleRecipeSelect(
@@ -255,33 +356,81 @@ public:
         bool                                  displayOnly,
         ::std::vector<::AutoPlaceItem> const& autoPlace
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasIngredientSetChanged(::ItemStack const& inHand);
+
+    MCNAPI bool isCraftingTableValid(float pickRange);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool isCreativeContainer(::std::string const& containerName) const;
 
     MCNAPI bool isExpandableItemFiltered(::std::string const& collectionName, int collectionIndex) const;
 
     MCNAPI bool isTakeableContainer(::std::string const& containerName) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void resetCraftingInformation();
+
+    MCNAPI void setIsFiltering(bool filtering);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool setLastCraftedItem(::ItemInstance const& item);
 
     MCNAPI void setOnItemExpandedCallback(::std::function<void(::std::string const&, int, int)> callback);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setSearchString(::std::string const& searchString);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void switchExpandoItem(::std::string const& collectionName, int collectionIndex);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool tick();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit CraftingContainerManagerController(::std::weak_ptr<::CraftingContainerManagerModel> containerManagerModel);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CraftingContainerManagerController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::weak_ptr<::CraftingContainerManagerModel> containerManagerModel);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::weak_ptr<::CraftingContainerManagerModel> containerManagerModel);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool $isOutputSlot(::std::string const& collectionName) const;
 
     MCNAPI bool $handleTakeAmount(::SlotData const& dstSlot, int amount, ::SlotData const& srcSlot);
@@ -324,7 +473,13 @@ public:
 
     MCNAPI ::ItemStackBase const& $getTakeableItemStackBase(::SlotData const& slot) const;
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

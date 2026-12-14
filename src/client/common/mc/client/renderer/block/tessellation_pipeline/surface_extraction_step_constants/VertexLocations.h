@@ -4,7 +4,7 @@
 
 namespace ClientBlockPipeline::SurfaceExtractionStepConstants {
 
-enum class VertexLocations : int {
+enum class VertexLocations : LL_PLATVAL_SC(uint, int){
     RightUpFront   = 0,
     RightUpBack    = 1,
     RightDownFront = 2,

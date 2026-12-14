@@ -16,17 +16,13 @@ class RealmsSubscriptionsMethodsFacet : public ::OreUI::FacetBase_DEPRECATED<::O
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsSubscriptions>> mRealmsSubscriptions;
+    ::std::shared_ptr<::Realms::RealmsSubscriptions> mRealmsSubscriptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsSubscriptionsMethodsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsSubscriptionsMethodsFacet() /*override*/ = default;
+    virtual ~RealmsSubscriptionsMethodsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -44,15 +40,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsSubscriptionsMethodsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[35]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::RealmsSubscriptions> realmsSubscriptions);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::RealmsSubscriptions> realmsSubscriptions);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -12,6 +12,7 @@ namespace mce { struct TextureResourceService; }
 // clang-format on
 
 namespace OreUI::RenderUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::vector<::cg::ImageBuffer> createZeroedImageBuffers(::mce::TextureDescription const& textureDescription);
@@ -25,6 +26,10 @@ MCNAPI void* prepareRenderDragonTexture(
 );
 
 MCNAPI bool shouldFlipTextureOrigin();
+
+#if defined(LL_PLAT_A)
+MCNAPI bool isUsingRenderDragon();
+#endif
 // NOLINTEND
 
 } // namespace OreUI::RenderUtils

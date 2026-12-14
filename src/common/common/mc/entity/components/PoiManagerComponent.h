@@ -7,27 +7,32 @@
 
 // auto generated forward declare list
 // clang-format off
-struct DimensionType;
 namespace Poi { class Manager; }
 namespace Poi { class TagProvider; }
 namespace Poi { struct Registry; }
+struct DimensionType;
 // clang-format on
 
 struct PoiManagerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Poi::TagProvider>> mTagProvider;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Poi::Registry>>    mRegistry;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::DimensionType,
-            ::Poi::Manager*,
-            ::std::less<::DimensionType>,
-            ::std::vector<::DimensionType>,
-            ::std::vector<::Poi::Manager*>>>
+    ::std::unique_ptr<::Poi::TagProvider> mTagProvider;
+    ::std::unique_ptr<::Poi::Registry>    mRegistry;
+    ::brstd::flat_map<
+        ::DimensionType,
+        ::Poi::Manager*,
+        ::std::less<::DimensionType>,
+        ::std::vector<::DimensionType>,
+        ::std::vector<::Poi::Manager*>>
         mManagers;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void add(::PoiManagerComponent& self, ::DimensionType type, ::Poi::Manager& manager);
+#endif
     // NOLINTEND
 };

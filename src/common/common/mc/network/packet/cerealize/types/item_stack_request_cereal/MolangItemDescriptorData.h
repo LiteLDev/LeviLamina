@@ -11,8 +11,8 @@ struct MolangItemDescriptorData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>  mTagExpression;
-    ::ll::TypedStorage<2, 2, ::MolangVersion> mMolangVersion;
+    ::std::string   mTagExpression;
+    ::MolangVersion mMolangVersion;
     // NOLINTEND
 };
 

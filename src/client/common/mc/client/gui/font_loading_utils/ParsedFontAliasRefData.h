@@ -8,10 +8,26 @@ struct ParsedFontAliasRefData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                        fontReferenceName;
-    ::ll::TypedStorage<8, 32, ::std::string>                        languageCode;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<int, int>>> ranges;
-    ::ll::TypedStorage<4, 4, float>                                 fontScale;
+    ::std::string                        fontReferenceName;
+    ::std::string                        languageCode;
+    ::std::vector<::std::pair<int, int>> ranges;
+    float                                fontScale;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ParsedFontAliasRefData();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

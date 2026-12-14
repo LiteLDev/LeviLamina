@@ -9,6 +9,12 @@ struct GhastVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mIsCharging;
+    ::MolangVariableIndex mIsCharging;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GhastVariableIndexComponent() = default;
     // NOLINTEND
 };

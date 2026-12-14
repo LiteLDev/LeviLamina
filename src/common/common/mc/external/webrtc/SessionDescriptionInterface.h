@@ -60,7 +60,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -69,8 +69,6 @@ public:
     MCNAPI ::std::unique_ptr<::webrtc::SessionDescriptionInterface> $Clone() const;
 
     MCNAPI ::webrtc::SdpType $GetType() const;
-
-
     // NOLINTEND
 
 public:

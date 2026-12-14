@@ -5,9 +5,9 @@
 // auto generated inclusion list
 #include "mc/client/gui/screens/models/ContentFlags.h"
 #include "mc/client/gui/screens/models/ContentSource.h"
+#include "mc/client/gui/screens/models/ContentSourceType.h"
 #include "mc/client/gui/screens/models/ContentType.h"
 #include "mc/client/gui/screens/models/PackListType.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -17,8 +17,10 @@ class IPackManagerContentQueries;
 class IPackManifestFactory;
 class Pack;
 class PackSettingsFactory;
+namespace Core { template <typename T0> class PathBuffer; }
 struct ContentItem;
 struct PackContentItem;
+struct PackManagerContentSourceArgs;
 struct PackManagerContentSourceData;
 struct PackModel;
 // clang-format on
@@ -35,21 +37,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ContentType const>                                         mContentType;
-    ::ll::TypedStorage<8, 8, ::ContentFlags const>                                        mFlags;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PackManagerContentSourceData>>              mPackData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::PackContentItem>>>        mPackDataContent;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPackManagerContentQueries> const>       mQueries;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const>> mKeyProvider;
-    ::ll::TypedStorage<8, 8, ::IPackManifestFactory&>                                     mManifestFactory;
-    ::ll::TypedStorage<8, 8, ::PackSettingsFactory&>                                      mSettingsFactory;
+    ::ContentType const                                        mContentType;
+    ::ContentFlags const                                       mFlags;
+    ::std::vector<::PackManagerContentSourceData>              mPackData;
+    ::std::vector<::std::shared_ptr<::PackContentItem>>        mPackDataContent;
+    ::std::unique_ptr<::IPackManagerContentQueries> const      mQueries;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> mKeyProvider;
+    ::IPackManifestFactory&                                    mManifestFactory;
+    ::PackSettingsFactory&                                     mSettingsFactory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackManagerContentSource& operator=(PackManagerContentSource const&);
-    PackManagerContentSource(PackManagerContentSource const&);
-    PackManagerContentSource();
 
 public:
     // virtual functions
@@ -64,7 +60,13 @@ public:
     virtual void
     _createAvailablePackContentItems(::PackManagerContentSourceData& packData, ::std::vector<::PackModel>& available);
 
+#if defined(LL_PLAT_C)
     virtual ~PackManagerContentSource() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~PackManagerContentSource() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
@@ -83,22 +85,46 @@ public:
         ::std::optional<::std::string>                     worldId,
         ::std::optional<::Core::PathBuffer<::std::string>> worldPath
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _applySelectedPacksCache(
+        ::PackManagerContentSourceData& packData,
+        ::std::vector<::PackModel>&     selected,
+        ::std::vector<::PackModel>&     available
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PackManagerContentSource(::ContentSourceType, ::PackManagerContentSourceArgs&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackManagerContentSource& operator=(PackManagerContentSource const&);
+    PackManagerContentSource();
+    PackManagerContentSource(PackManagerContentSource const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static void _applySelectedPacksCache(
         ::PackManagerContentSourceData& packData,
         ::std::vector<::PackModel>&     selected,
         ::std::vector<::PackModel>&     available
     );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -113,5 +139,13 @@ public:
 
     MCNAPI void
     $_createAvailablePackContentItems(::PackManagerContentSourceData& packData, ::std::vector<::PackModel>& available);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

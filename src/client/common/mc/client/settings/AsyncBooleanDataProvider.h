@@ -11,19 +11,15 @@ class AsyncBooleanDataProvider : public ::Settings::IBooleanDataProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Settings::IBooleanDataProvider>> mDelegateProvider;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                             mChangeCallback;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                mPendingValue;
+    ::std::shared_ptr<::Settings::IBooleanDataProvider> mDelegateProvider;
+    ::std::function<void()>                             mChangeCallback;
+    ::std::optional<bool>                               mPendingValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AsyncBooleanDataProvider();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AsyncBooleanDataProvider() /*override*/ = default;
+    virtual ~AsyncBooleanDataProvider() /*override*/;
 
     virtual void setChangeListener(::std::function<void()> callback) /*override*/;
 
@@ -43,9 +39,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AsyncBooleanDataProvider();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::unique_ptr<::Settings::IBooleanDataProvider> delegateProvider);
+    MCNAPI void* $constructor(::std::unique_ptr<::Settings::IBooleanDataProvider> delegateProvider);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

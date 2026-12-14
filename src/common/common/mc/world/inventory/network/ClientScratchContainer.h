@@ -3,12 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/Container.h"
 #include "mc/world/SimpleContainer.h"
-
-// auto generated forward declare list
-// clang-format off
-class ItemStack;
-// clang-format on
+#if defined(LL_PLAT_A)
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
+#include "mc/world/inventory/network/TypedClientNetId.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
+#endif
+#include "mc/world/item/ItemStack.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/item/ItemStackBase.h"
+#endif
 
 class ClientScratchContainer : public ::SimpleContainer {
 public:
@@ -21,12 +26,28 @@ public:
         int                                            count,
         ::std::function<void(int, ::ItemStack const&)> onNetIdChanged
     ) /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~ClientScratchContainer() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ClientScratchContainer(::Container const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientScratchContainer();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $setItem(int slot, ::ItemStack const& item);
 
     MCNAPI void $serverInitItemStackIds(
@@ -35,7 +56,13 @@ public:
         ::std::function<void(int, ::ItemStack const&)> onNetIdChanged
     );
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

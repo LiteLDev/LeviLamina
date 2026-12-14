@@ -5,10 +5,11 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
-#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/world/template/DownloadWorldTemplateStatus.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/client/resources/ImportFailure.h"
 #include "mc/client/world/DownloadWorldTemplateError.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -24,32 +25,27 @@ class WorldTemplateOperationsFacet : public ::OreUI::FacetBase_DEPRECATED<::OreU
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::World::DownloadableTemplateManagerBase>>
-                                                                                    mActiveManagerForDownloads;
-    ::ll::TypedStorage<1, 1, bool>                                                  mIsDirty;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                              mExistenceTracker;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mActiveDownloadTemplateId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mDownloadProgressBytes;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mDownloadTotalBytes;
-    ::ll::TypedStorage<4, 4, float>                                                 mDownloadProgressPercent;
-    ::ll::TypedStorage<4, 8, ::std::optional<::OreUI::DownloadWorldTemplateStatus>> mDownloadStatus;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::DownloadWorldTemplateError>> mDownloadTask;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::ImportFailure>>                     mImportTask;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                  mImportedPackName;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::World::OwnedWorldTemplateManager>>
-        mOwnedWorldTemplateManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::World::MarketplacePassWorldTemplateManager>>
-        mMarketplacePassWorldTemplateManager;
+    ::Bedrock::NotNullNonOwnerPtr<::World::DownloadableTemplateManagerBase>     mActiveManagerForDownloads;
+    bool                                                                        mIsDirty;
+    ::std::shared_ptr<bool>                                                     mExistenceTracker;
+    ::std::string                                                               mActiveDownloadTemplateId;
+    ::std::string                                                               mDownloadProgressBytes;
+    ::std::string                                                               mDownloadTotalBytes;
+    float                                                                       mDownloadProgressPercent;
+    ::std::optional<::OreUI::DownloadWorldTemplateStatus>                       mDownloadStatus;
+    ::ll::UntypedStorage<4, 16>                                                 mDownloadTask;
+    ::ll::UntypedStorage<4, 16>                                                 mImportTask;
+    ::std::string                                                               mImportedPackName;
+    ::Bedrock::NotNullNonOwnerPtr<::World::OwnedWorldTemplateManager>           mOwnedWorldTemplateManager;
+    ::Bedrock::NotNullNonOwnerPtr<::World::MarketplacePassWorldTemplateManager> mMarketplacePassWorldTemplateManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldTemplateOperationsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~WorldTemplateOperationsFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -59,6 +55,10 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::World::OwnedWorldTemplateManager>           ownedWorldTemplateManager,
         ::Bedrock::NotNullNonOwnerPtr<::World::MarketplacePassWorldTemplateManager> marketplacePassWorldTemplateManager
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _beginTemplateDownload();
+#endif
 
     MCNAPI void _updateDownloadProgress();
 
@@ -96,24 +96,52 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldTemplateOperationsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[32]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::World::OwnedWorldTemplateManager>           ownedWorldTemplateManager,
         ::Bedrock::NotNullNonOwnerPtr<::World::MarketplacePassWorldTemplateManager> marketplacePassWorldTemplateManager
     );
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

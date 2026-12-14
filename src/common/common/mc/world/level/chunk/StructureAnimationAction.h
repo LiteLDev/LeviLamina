@@ -6,6 +6,9 @@
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/chunk/IRequestAction.h"
 #include "mc/world/level/dimension/DimensionType.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/levelgen/structure/StructureAnimationData.h"
+#endif
 #include "mc/world/level/levelgen/structure/StructureSettings.h"
 
 // auto generated forward declare list
@@ -13,23 +16,21 @@
 class CompoundTag;
 class Dimension;
 class ServerLevel;
+#if defined(LL_PLAT_A)
 class StructureAnimationData;
+#endif
 // clang-format on
 
 class StructureAnimationAction : public ::IRequestAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::StructureAnimationData>> mStructureAnimationData;
-    ::ll::TypedStorage<8, 104, ::StructureSettings>                       mStructureSettings;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                             mDimensionType;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                 mLoadPosition;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mFullName;
+    ::std::unique_ptr<::StructureAnimationData> mStructureAnimationData;
+    ::StructureSettings                         mStructureSettings;
+    ::DimensionType                             mDimensionType;
+    ::BlockPos                                  mLoadPosition;
+    ::std::string                               mFullName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StructureAnimationAction();
 
 public:
     // virtual functions
@@ -39,28 +40,96 @@ public:
     virtual bool operator==(::IRequestAction const& action) const /*override*/;
 
     virtual void serialize(::CompoundTag& tag) /*override*/;
+
+    virtual ~StructureAnimationAction() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI StructureAnimationAction(
         ::StructureSettings const& structureSettings,
         ::DimensionType            dimensionType,
         ::BlockPos const&          loadPosition,
         ::std::string const&       fullName
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI StructureAnimationAction(
+        ::StructureSettings const& structureSettings,
+        ::DimensionType const      dimensionType,
+        ::BlockPos const&          loadPosition,
+        ::std::string const&       fullName
+    );
+
+    MCNAPI StructureAnimationAction(
+        ::std::unique_ptr<::StructureAnimationData> structureAnimationData,
+        ::DimensionType const                       dimensionType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StructureAnimationAction(
+        ::std::unique_ptr<::StructureAnimationData> structureAnimationData,
+        ::DimensionType const                       dimensionType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructureAnimationAction();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::StructureAnimationAction>
+    load(::CompoundTag const& tag, ::std::string const& dimensionPrefix);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::StructureSettings const& structureSettings,
         ::DimensionType            dimensionType,
         ::BlockPos const&          loadPosition,
         ::std::string const&       fullName
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::StructureSettings const& structureSettings,
+        ::DimensionType const      dimensionType,
+        ::BlockPos const&          loadPosition,
+        ::std::string const&       fullName
+    );
+
+    MCNAPI void* $constructor(
+        ::std::unique_ptr<::StructureAnimationData> structureAnimationData,
+        ::DimensionType const                       dimensionType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -68,9 +137,9 @@ public:
     // NOLINTBEGIN
     MCNAPI void $execute(::ServerLevel& level, ::Dimension& dimension);
 
+    MCNAPI bool $operator_eq(::IRequestAction const& action) const;
+
     MCNAPI void $serialize(::CompoundTag& tag);
-
-
     // NOLINTEND
 
 public:

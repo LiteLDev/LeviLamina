@@ -2,10 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/ForwardErrorCorrection.h"
-
 namespace webrtc {
 
 class FecHeaderWriter {
@@ -20,16 +16,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4>  mUnkdd6f6f;
-        ::ll::UntypedStorage<2, 2>  mUnk34bdd4;
-        ::ll::UntypedStorage<8, 16> mUnke3b5b2;
+        ::ll::UntypedStorage<4, 4>  mUnkd45a81;
+        ::ll::UntypedStorage<2, 2>  mUnkdbcfa1;
+        ::ll::UntypedStorage<8, 16> mUnkce4366;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         ProtectedStream& operator=(ProtectedStream const&);
-        ProtectedStream(ProtectedStream const&);
         ProtectedStream();
+#endif
+        // NOLINTEND
     };
 
 public:
@@ -41,12 +40,6 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    FecHeaderWriter& operator=(FecHeaderWriter const&);
-    FecHeaderWriter(FecHeaderWriter const&);
-    FecHeaderWriter();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~FecHeaderWriter();
@@ -55,28 +48,41 @@ public:
 
     virtual uint64 FecHeaderSize(uint64 packet_mask_size) const = 0;
 
-    virtual void FinalizeFecHeader(
-        ::webrtc::ArrayView<::webrtc::FecHeaderWriter::ProtectedStream const> protected_streams,
-        ::webrtc::ForwardErrorCorrection::Packet&                             fec_packet
-    ) const = 0;
+    virtual void __unk_vfn_3();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI FecHeaderWriter(uint64 max_media_packets, uint64 max_fec_packets, uint64 max_packet_overhead);
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 MaxFecPackets() const;
+
+    MCNAPI uint64 MaxMediaPackets() const;
+
+    MCNAPI uint64 MaxPacketOverhead() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FecHeaderWriter& operator=(FecHeaderWriter const&);
+    FecHeaderWriter();
+    FecHeaderWriter(FecHeaderWriter const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(uint64 max_media_packets, uint64 max_fec_packets, uint64 max_packet_overhead);
+    MCNAPI void* $constructor(uint64 max_media_packets, uint64 max_fec_packets, uint64 max_packet_overhead);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

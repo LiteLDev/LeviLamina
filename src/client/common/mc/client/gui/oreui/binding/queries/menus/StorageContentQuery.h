@@ -25,35 +25,26 @@ class StorageContentQuery : public ::OreUI::QueryBase<::OreUI::StorageContentQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::StorageManager::ContentItemProvider>>   mStorageContentItemProvider;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 8, ::World::IWorldCloudSyncer&>                                 mWorldCloudSyncer;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mStorageCollectionReloadSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mContentItemSelectionSubscription;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            uint64,
-            ::std::reference_wrapper<::OreUI::StorageContentItem>,
-            ::std::less<uint64>,
-            ::std::vector<uint64>,
-            ::std::vector<::std::reference_wrapper<::OreUI::StorageContentItem>>>>
-                                                                        mContentItemMap;
-    ::ll::TypedStorage<1, 1, ::StorageManager::ContentType>             mType;
-    ::ll::TypedStorage<8, 296, ::OreUI::StorageContentCommonProperties> mCommon;
+    ::std::shared_ptr<::StorageManager::ContentItemProvider>   mStorageContentItemProvider;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::World::IWorldCloudSyncer&                                mWorldCloudSyncer;
+    ::Bedrock::PubSub::Subscription                            mStorageCollectionReloadSubscription;
+    ::Bedrock::PubSub::Subscription                            mContentItemSelectionSubscription;
+    ::brstd::flat_map<
+        uint64,
+        ::std::reference_wrapper<::OreUI::StorageContentItem>,
+        ::std::less<uint64>,
+        ::std::vector<uint64>,
+        ::std::vector<::std::reference_wrapper<::OreUI::StorageContentItem>>>
+                                            mContentItemMap;
+    ::StorageManager::ContentType           mType;
+    ::OreUI::StorageContentCommonProperties mCommon;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StorageContentQuery& operator=(StorageContentQuery const&);
-    StorageContentQuery(StorageContentQuery const&);
-    StorageContentQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StorageContentQuery() /*override*/ = default;
+    virtual ~StorageContentQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -63,9 +54,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StorageContentQuery& operator=(StorageContentQuery const&);
+    StorageContentQuery();
+    StorageContentQuery(StorageContentQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::std::string const& type);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::std::string const& type);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

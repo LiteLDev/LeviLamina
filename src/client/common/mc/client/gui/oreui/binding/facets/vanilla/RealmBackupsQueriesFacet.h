@@ -22,23 +22,19 @@ class RealmBackupsQueriesFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::R
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsDirty;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsBackups>>                 mRealmsBackups;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 160, ::OreUI::LevelSummaryBindings>                             mLevelSummaryBindings;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mRealmBackupsStateSubscriber;
-    ::ll::TypedStorage<1, 1, ::Realms::RealmsBackupsDownloadState>                        mRealmsBackupsDownloadState;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mRealmsBackupsDownloadStateSubscriber;
+    bool                                                       mIsDirty;
+    ::std::shared_ptr<::Realms::RealmsBackups>                 mRealmsBackups;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::OreUI::LevelSummaryBindings                              mLevelSummaryBindings;
+    ::Bedrock::PubSub::Subscription                            mRealmBackupsStateSubscriber;
+    ::Realms::RealmsBackupsDownloadState                       mRealmsBackupsDownloadState;
+    ::Bedrock::PubSub::Subscription                            mRealmsBackupsDownloadStateSubscriber;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmBackupsQueriesFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmBackupsQueriesFacet() /*override*/ = default;
+    virtual ~RealmBackupsQueriesFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -59,24 +55,50 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmBackupsQueriesFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[28]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::Realms::RealmsBackups>                 realmsBackups,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

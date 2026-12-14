@@ -6,6 +6,22 @@ class ChannelTransform_Float {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, float[3]> mXYZ;
+    float mXYZ[3];
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ChannelTransform_Float(float);
+
+    ChannelTransform_Float(float, float, float);
+
+    ChannelTransform_Float(float, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChannelTransform_Float();
     // NOLINTEND
 };

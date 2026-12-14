@@ -19,8 +19,6 @@ class RealmsAPI;
 class ResourcePackManager;
 class ServerInstance;
 class SunsettingManager;
-struct PackContentItem;
-struct PackSettingsInfo;
 namespace Core { class FileSystem; }
 namespace Core { class Path; }
 namespace OreUI { class RouterConfiguration; }
@@ -31,9 +29,12 @@ namespace Realms { class RealmsWorldPackContext; }
 namespace Social { class IUserManager; }
 namespace Social { class MultiplayerServiceManager; }
 namespace ui { class ScreenTechStackSelector; }
+struct PackContentItem;
+struct PackSettingsInfo;
 // clang-format on
 
 namespace OreUI::RouterConfigurationFactory {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::OreUI::RouterConfiguration createRouterConfiguration(

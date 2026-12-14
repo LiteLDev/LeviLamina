@@ -16,35 +16,66 @@ class CommandOriginLoader : public ::ICommandOriginLoader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ServerLevel&> mServerLevel;
+    ::ServerLevel& mServerLevel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommandOriginLoader& operator=(CommandOriginLoader const&);
-    CommandOriginLoader(CommandOriginLoader const&);
-    CommandOriginLoader();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CommandOriginLoader() /*override*/ = default;
+    virtual ~CommandOriginLoader() /*override*/;
 
     virtual ::std::unique_ptr<::CommandOrigin> load(::CompoundTag const& tag) /*override*/;
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit CommandOriginLoader(::ServerLevel& level);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit CommandOriginLoader(::ServerLevel& level);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommandOriginLoader& operator=(CommandOriginLoader const&);
+    CommandOriginLoader();
+    CommandOriginLoader(CommandOriginLoader const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::std::unique_ptr<::CommandOrigin> load(::CompoundTag const& tag, ::ServerLevel& level);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::unique_ptr<::CommandOrigin> load(::CompoundTag const& tag, ::ServerLevel& level);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ServerLevel& level);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::CommandOrigin> $load(::CompoundTag const& tag);
-
-
     // NOLINTEND
 
 public:

@@ -2,32 +2,67 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+struct FullContainerName;
+// clang-format on
+
 struct SlotData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mCollectionName;
-    ::ll::TypedStorage<4, 4, int>            mCollectionIndex;
+    ::std::string mCollectionName;
+    int           mCollectionIndex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SlotData();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI SlotData(::std::string const& collectionName, int collectionIndex);
+#if defined(LL_PLAT_A)
+    MCNAPI SlotData();
+#endif
 
-#ifdef LL_PLAT_C
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SlotData(::std::string const& collectionName, int collectionIndex);
+
+#if defined(LL_PLAT_A)
+    MCNAPI SlotData(::std::string&& collectionName, int collectionIndex);
+
+    MCNAPI SlotData(::FullContainerName const& collectionEnumName, int collectionIndex);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~SlotData();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void clear();
+
+    MCNAPI bool isActive() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool matches(::SlotData const& other) const;
 
     MCNAPI bool operator!=(::SlotData const& other) const;
-
-    MCNAPI void set(::std::string const& collectionName, int collectionIndex);
 #endif
 
-    MCAPI ~SlotData();
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SlotData const& other) const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void set(::std::string const& collectionName, int collectionIndex);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SlotData() = default;
+
+    SlotData(::std::string&& collectionName, int collectionIndex);
+
+    SlotData(::FullContainerName const& collectionEnumName, int collectionIndex);
+#endif
     // NOLINTEND
 
 public:
@@ -39,12 +74,23 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCFOLD void* $ctor(::std::string const& collectionName, int collectionIndex);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI)
+    void* $constructor(::std::string const& collectionName, int collectionIndex);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string&& collectionName, int collectionIndex);
+
+    MCNAPI void* $constructor(::FullContainerName const& collectionEnumName, int collectionIndex);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

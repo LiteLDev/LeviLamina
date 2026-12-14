@@ -15,12 +15,8 @@ class BetaFeedbackQrScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string const> mFeedbackUrl;
+    ::std::string const mFeedbackUrl;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BetaFeedbackQrScreenController();
 
 public:
     // virtual functions
@@ -28,6 +24,8 @@ public:
     virtual ::ui::SceneType getSceneType() const /*override*/;
 
     virtual void onOpen() /*override*/;
+
+    virtual ~BetaFeedbackQrScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -38,9 +36,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BetaFeedbackQrScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model, ::std::string const& feedbackUrl);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model, ::std::string const& feedbackUrl);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -49,5 +61,15 @@ public:
     MCNAPI ::ui::SceneType $getSceneType() const;
 
     MCNAPI void $onOpen();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

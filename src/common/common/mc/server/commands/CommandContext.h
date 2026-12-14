@@ -11,32 +11,39 @@ class CommandContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                     mCommand;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandOrigin>> mOrigin;
-    ::ll::TypedStorage<4, 4, int>                                mVersion;
+    ::std::string                      mCommand;
+    ::std::unique_ptr<::CommandOrigin> mOrigin;
+    int                                mVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommandContext();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI CommandContext(::std::string const& cmd, ::std::unique_ptr<::CommandOrigin> origin, int version);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) CommandContext(::std::string const& cmd, ::std::unique_ptr<::CommandOrigin> origin, int version);
 
-    MCAPI ~CommandContext();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CommandContext();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::CommandOrigin const& getCommandOrigin() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommandContext();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::string const& cmd, ::std::unique_ptr<::CommandOrigin> origin, int version);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::std::string const& cmd, ::std::unique_ptr<::CommandOrigin> origin, int version);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

@@ -18,7 +18,7 @@ class SidePoweredComponent : public ::CapacitorComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::CircuitComponentList> mSideComponents;
+    ::CircuitComponentList mSideComponents;
     // NOLINTEND
 
 public:
@@ -41,9 +41,15 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SidePoweredComponent() = default;
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -60,8 +66,6 @@ public:
     MCNAPI void $removeSource(::BlockPos const& posSource, ::BaseCircuitComponent const* pComponent);
 
     MCNAPI void $removeFromAnySourceList(::BaseCircuitComponent const* component);
-
-
     // NOLINTEND
 
 public:

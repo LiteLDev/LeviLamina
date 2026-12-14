@@ -8,16 +8,10 @@ struct ArgumentBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>  mUnk9a9c1d;
-    ::ll::UntypedStorage<8, 16>  mUnk3a8eaa;
-    ::ll::UntypedStorage<8, 280> mUnkb650d4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1523f5;
+    ::ll::UntypedStorage<8, 16>                    mUnkfbee42;
+    ::ll::UntypedStorage<8, 280>                   mUnk265f6f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ArgumentBinding& operator=(ArgumentBinding const&);
-    ArgumentBinding(ArgumentBinding const&);
-    ArgumentBinding();
 
 public:
     // member functions
@@ -26,9 +20,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ArgumentBinding& operator=(ArgumentBinding const&);
+    ArgumentBinding();
+    ArgumentBinding(ArgumentBinding const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

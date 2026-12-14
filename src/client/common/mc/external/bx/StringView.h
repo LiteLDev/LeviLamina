@@ -8,8 +8,22 @@ class StringView {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, char const*> m_ptr;
-    ::ll::TypedStorage<4, 4, int>         m_len;
+    char const* m_ptr;
+    int         m_len;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StringView() = default;
+
+    StringView(char const*, char const*);
+
+    StringView(char const*, int);
+
+    StringView(::bx::StringView const&) = default;
+
+    ::bx::StringView& operator=(::bx::StringView const&) = default;
     // NOLINTEND
 };
 

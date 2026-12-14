@@ -4,10 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
-#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
-#include "mc/client/gui/oreui/binding/queries/menus/layout/FetchStatus.h"
-#include "mc/deps/core/threading/SharedAsync.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
@@ -15,8 +11,9 @@
 // auto generated forward declare list
 // clang-format off
 class ILocalHydratingLayoutServiceCache;
-struct LayoutCacheSnapshot;
+namespace OreUI { class GameDependencies; }
 namespace OreUI { class LocalizedStringObject; }
+struct LayoutCacheSnapshot;
 // clang-format on
 
 namespace OreUI {
@@ -25,31 +22,29 @@ class LayoutQuery : public ::OreUI::QueryBase<::OreUI::LayoutQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::OreUI::FetchStatus, ::OreUI::FetchStatus>> mFetchStatus;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-                                                                                      mVariant;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::std::string, ::std::string>> mFabIds;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::LocalizedStringObject>>       mTitle;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ILocalHydratingLayoutServiceCache>>
-                                                                       mLocalHydratingLayoutServiceCache;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                            mTaskGroup;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::SharedAsync<void>> mFetchTask;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>         mRefreshSubscription;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mFetchStatus;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)>                   mVariant;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>                   mFabIds;
+    ::std::unique_ptr<::OreUI::LocalizedStringObject>                  mTitle;
+    ::Bedrock::NotNullNonOwnerPtr<::ILocalHydratingLayoutServiceCache> mLocalHydratingLayoutServiceCache;
+    ::TaskGroup                                                        mTaskGroup;
+    ::ll::UntypedStorage<8, 16>                                        mFetchTask;
+    ::Bedrock::PubSub::Subscription                                    mRefreshSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LayoutQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LayoutQuery() /*override*/ = default;
+    virtual ~LayoutQuery() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LayoutQuery(::OreUI::GameDependencies const& game, ::std::string const& layoutId);
+#endif
+
     MCNAPI LayoutQuery(
         ::Bedrock::NotNullNonOwnerPtr<::ILocalHydratingLayoutServiceCache> layoutServiceCache,
         ::std::string const&                                               layoutId
@@ -63,12 +58,46 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    LayoutQuery(::OreUI::GameDependencies const& game, ::std::string const& layoutId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LayoutQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::std::string const& layoutId);
+#endif
+
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::ILocalHydratingLayoutServiceCache> layoutServiceCache,
         ::std::string const&                                               layoutId
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

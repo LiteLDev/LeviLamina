@@ -21,8 +21,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::IBiomeComponentGlue>>> mComponentGlue;
-        ::ll::TypedStorage<8, 64, ::entt::meta_any>                                          mJsonComponent;
+        ::gsl::not_null<::std::shared_ptr<::IBiomeComponentGlue>> mComponentGlue;
+        ::entt::meta_any                                          mJsonComponent;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ResolvedComponent();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -30,18 +46,49 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                                                        mAttributeName;
-        ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::IBiomeEnvironmentAttributeGlue>>> mAttributeGlue;
-        ::ll::TypedStorage<8, 64, ::entt::meta_any>                                                     mJsonAttribute;
+        ::std::string                                                        mAttributeName;
+        ::gsl::not_null<::std::shared_ptr<::IBiomeEnvironmentAttributeGlue>> mAttributeGlue;
+        ::entt::meta_any                                                     mJsonAttribute;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ResolvedEnvironmentAttribute();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeJsonDocumentGlueResolvedBiomeData::ResolvedComponent>>
-        mResolvedComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeJsonDocumentGlueResolvedBiomeData::ResolvedEnvironmentAttribute>>
+    ::std::vector<::BiomeJsonDocumentGlueResolvedBiomeData::ResolvedComponent> mResolvedComponents;
+    ::std::vector<::BiomeJsonDocumentGlueResolvedBiomeData::ResolvedEnvironmentAttribute>
         mResolvedEnvironmentAttributes;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~BiomeJsonDocumentGlueResolvedBiomeData();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

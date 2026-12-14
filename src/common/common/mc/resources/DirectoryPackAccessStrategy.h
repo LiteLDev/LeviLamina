@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/Result.h"
 #include "mc/resources/PackAccessStrategy.h"
 #include "mc/resources/PackAccessStrategyType.h"
 
@@ -11,30 +10,29 @@
 // clang-format off
 class PackAssetSet;
 class ResourceLocation;
-struct StreamableAssetSource;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Bedrock::Resources { class PreloadedPathHandle; }
 namespace Bedrock::Resources::Archive { class Reader; }
 namespace Core { class FileHandlePool; }
 namespace Core { class Path; }
 namespace Core { class PathView; }
+struct StreamableAssetSource;
 // clang-format on
 
 class DirectoryPackAccessStrategy : public ::PackAccessStrategy {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mUnkee374a;
-    ::ll::UntypedStorage<8, 32> mUnk7f19e8;
-    ::ll::UntypedStorage<8, 32> mUnka60262;
-    ::ll::UntypedStorage<8, 64> mUnkb97d57;
-    ::ll::UntypedStorage<1, 1>  mUnk5799dd;
-    // NOLINTEND
+    // DirectoryPackAccessStrategy inner types define
+    using AssetReader = ::std::function<::Bedrock::Result<::std::string>(::Core::PathView const&, ::std::string&&)>;
 
 public:
-    // prevent constructor by default
-    DirectoryPackAccessStrategy& operator=(DirectoryPackAccessStrategy const&);
-    DirectoryPackAccessStrategy(DirectoryPackAccessStrategy const&);
-    DirectoryPackAccessStrategy();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>                    mUnk59f3cc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnkcd62f2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnke6cef7;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk767beb;
+    ::ll::UntypedStorage<1, 1>                                        mUnk5799dd;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -105,16 +103,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DirectoryPackAccessStrategy& operator=(DirectoryPackAccessStrategy const&);
+    DirectoryPackAccessStrategy();
+    DirectoryPackAccessStrategy(DirectoryPackAccessStrategy const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ResourceLocation const&                                                                   packLocation,
         bool                                                                                        recurse,
         ::std::function<::Bedrock::Result<::std::string>(::Core::PathView const&, ::std::string&&)> reader,
         ::gsl::not_null<::std::shared_ptr<::Core::FileHandlePool>>                                  handlePool
     );
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::PackAssetSet>&&                                                         assetSet,
         ::ResourceLocation const&                                                                   packLocation,
         bool                                                                                        recurse,
@@ -126,7 +132,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -171,7 +177,13 @@ public:
 
     MCNAPI ::std::vector<::Bedrock::Resources::PreloadedPathHandle>
     $_preloadSubFolders(::Core::Path const& packRelativePath) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

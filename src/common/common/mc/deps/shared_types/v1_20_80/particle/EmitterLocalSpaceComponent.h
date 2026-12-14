@@ -16,15 +16,17 @@ struct EmitterLocalSpaceComponent : public ::SharedTypes::v1_20_80::ParticleEffe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mUseActorPosition;
-    ::ll::TypedStorage<1, 1, bool> mUseActorRotation;
-    ::ll::TypedStorage<1, 1, bool> mUseEmitterVelocity;
+    bool mUseActorPosition;
+    bool mUseActorRotation;
+    bool mUseEmitterVelocity;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+    virtual ~EmitterLocalSpaceComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -37,14 +39,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

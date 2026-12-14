@@ -3,7 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/HumanoidMonster.h"
+#include "mc/world/actor/monster/Monster.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,13 +18,11 @@ struct ActorDefinitionIdentifier;
 
 class VindicationIllager : public ::HumanoidMonster {
 public:
-    // prevent constructor by default
-    VindicationIllager();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual float _getWalkTargetValue(::BlockPos const& pos) /*override*/;
+
+    virtual ~VindicationIllager() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -35,9 +36,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VindicationIllager();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -48,8 +55,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI float $_getWalkTargetValue(::BlockPos const& pos);
-
-
     // NOLINTEND
 
 public:

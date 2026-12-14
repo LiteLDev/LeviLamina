@@ -8,10 +8,18 @@ struct BezierChainNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mLeftValue;
-    ::ll::TypedStorage<4, 4, float> mRightValue;
-    ::ll::TypedStorage<4, 4, float> mLeftSlope;
-    ::ll::TypedStorage<4, 4, float> mRightSlope;
+    float mLeftValue;
+    float mRightValue;
+    float mLeftSlope;
+    float mRightSlope;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BezierChainNode() = default;
+
+    BezierChainNode(float, float, float, float);
     // NOLINTEND
 };
 

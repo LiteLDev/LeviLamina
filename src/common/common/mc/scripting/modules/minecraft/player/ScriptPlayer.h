@@ -3,9 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 #include "mc/scripting/modules/minecraft/actor/ScriptActor.h"
 
 // auto generated forward declare list
@@ -16,25 +13,20 @@ class Scoreboard;
 class ServerSoundInstance;
 class Vec3;
 class WeakEntityRef;
-struct ScoreboardId;
-namespace ScriptModuleMinecraft { class ScriptClientSystemInfo; }
-namespace ScriptModuleMinecraft { class ScriptFogSettings; }
-namespace ScriptModuleMinecraft { class ScriptInputInfo; }
-namespace ScriptModuleMinecraft { class ScriptLocatorBar; }
-namespace ScriptModuleMinecraft { class ScriptPlayerAimAssist; }
-namespace ScriptModuleMinecraft { class ScriptPlayerInputPermissions; }
 namespace ScriptModuleMinecraft { struct ScriptActorData; }
-namespace ScriptModuleMinecraft { struct ScriptCamera; }
 namespace ScriptModuleMinecraft { struct ScriptInvalidActorError; }
 namespace ScriptModuleMinecraft { struct ScriptMusicOptions; }
 namespace ScriptModuleMinecraft { struct ScriptPlayerSoundOptions; }
 namespace ScriptModuleMinecraft { struct ScriptRawMessageError; }
 namespace ScriptModuleMinecraft { struct ScriptRawMessageInterface; }
-namespace ScriptModuleMinecraft { struct ScriptScreenDisplay; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct ContextConfig; }
 namespace Scripting { struct UnsupportedAPIError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+struct ScoreboardId;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -43,39 +35,15 @@ class ScriptPlayer : public ::ScriptModuleMinecraft::ScriptActor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayerAimAssist>>
-        mAimAssist;
-    ::ll::
-        TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayerInputPermissions>>
-            mInputPermissions;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptScreenDisplay>>>
-        mScreenDisplay;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptCamera>>>
-        mCamera;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptClientSystemInfo>>>
-        mClientSystemInfo;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptInputInfo>>
-        mInputInfo;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptLocatorBar>>
-        mLocatorBar;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFogSettings>>
-        mFogSettings;
+    ::ll::UntypedStorage<8, 32> mAimAssist;
+    ::ll::UntypedStorage<8, 32> mInputPermissions;
+    ::ll::UntypedStorage<8, 40> mScreenDisplay;
+    ::ll::UntypedStorage<8, 40> mCamera;
+    ::ll::UntypedStorage<8, 40> mClientSystemInfo;
+    ::ll::UntypedStorage<8, 32> mInputInfo;
+    ::ll::UntypedStorage<8, 32> mLocatorBar;
+    ::ll::UntypedStorage<8, 32> mFogSettings;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayer& operator=(ScriptPlayer const&);
-    ScriptPlayer(ScriptPlayer const&);
-    ScriptPlayer();
 
 public:
     // virtual functions
@@ -95,6 +63,8 @@ public:
     virtual bool isValid() const /*override*/;
 
     virtual ::ScoreboardId const& _getScoreboardId(::Scoreboard const& scoreboard) const /*override*/;
+
+    virtual ~ScriptPlayer() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -174,6 +144,18 @@ public:
     setChatNameSuffix(::std::optional<::std::string> const& suffix);
 
     MCNAPI ::Player* tryGetPlayer() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptPlayer(::ScriptModuleMinecraft::ScriptPlayer&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayer& operator=(ScriptPlayer const&);
+    ScriptPlayer();
+    ScriptPlayer(ScriptPlayer const&);
     // NOLINTEND
 
 public:
@@ -191,10 +173,24 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Player const& player, ::Scripting::WeakLifetimeScope const& scope);
+    MCNAPI void* $constructor(::Player const& player, ::Scripting::WeakLifetimeScope const& scope);
 
-    MCNAPI void*
-    $ctor(::ScriptModuleMinecraft::ScriptActorData const& playerData, ::Scripting::WeakLifetimeScope const& scope);
+    MCNAPI void* $constructor(
+        ::ScriptModuleMinecraft::ScriptActorData const& playerData,
+        ::Scripting::WeakLifetimeScope const&           scope
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPlayer&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -213,8 +209,6 @@ public:
     MCNAPI bool $isValid() const;
 
     MCNAPI ::ScoreboardId const& $_getScoreboardId(::Scoreboard const& scoreboard) const;
-
-
     // NOLINTEND
 
 public:

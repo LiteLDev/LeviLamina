@@ -9,11 +9,11 @@
 // clang-format off
 class IClientInstance;
 class INetworkGameConnector;
+namespace Realms { struct RealmId; }
+namespace Social { class MultiplayerGameInfo; }
 struct ExperienceJoinRequestInfo;
 struct GameConnectionInfoEx;
 struct PlayerJoinWorldContext;
-namespace Realms { struct RealmId; }
-namespace Social { class MultiplayerGameInfo; }
 // clang-format on
 
 class UniversalGameJoiner {

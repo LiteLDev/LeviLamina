@@ -3,7 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/world/actor/AttributeDescription.h"
+#include "mc/world/actor/Description.h"
+#endif
 #include "mc/world/effect/MobEffectInstance.h"
 
 // auto generated forward declare list
@@ -11,12 +14,17 @@
 struct DeserializeDataParams;
 // clang-format on
 
-struct MobEffectChangeDescription : public ::AttributeDescription {
+#if !defined(LL_PLAT_A)
+struct MobEffectChangeDescription : public ::AttributeDescription
+#else
+struct MobEffectChangeDescription
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobEffectInstance>> mAddEffects;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>       mRemoveEffects;
+    ::std::vector<::MobEffectInstance> mAddEffects;
+    ::std::vector<::std::string>       mRemoveEffects;
     // NOLINTEND
 
 public:
@@ -25,6 +33,16 @@ public:
     virtual char const* getJsonName() const /*override*/;
 
     virtual void deserializeData(::DeserializeDataParams deserializeDataParams) /*override*/;
+
+    virtual ~MobEffectChangeDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -33,8 +51,6 @@ public:
     MCNAPI char const* $getJsonName() const;
 
     MCNAPI void $deserializeData(::DeserializeDataParams deserializeDataParams);
-
-
     // NOLINTEND
 
 public:

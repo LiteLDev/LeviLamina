@@ -18,12 +18,20 @@ struct GoAndGiveItemsToOwnerGoalDefinition : public ::SharedTypes::BaseGoalDefin
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                            mRunSpeed;
-    ::ll::TypedStorage<4, 4, float>                                                            mReachMobDistance;
-    ::ll::TypedStorage<4, 4, float>                                                            mThrowForce;
-    ::ll::TypedStorage<4, 4, float>                                                            mVerticalThrowMul;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>                           mThrowSound;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>> mOnItemThrowTriggers;
+    float                                                           mRunSpeed;
+    float                                                           mReachMobDistance;
+    float                                                           mThrowForce;
+    float                                                           mVerticalThrowMul;
+    ::SharedTypes::Legacy::LevelSoundEvent                          mThrowSound;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnItemThrowTriggers;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~GoAndGiveItemsToOwnerGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -35,7 +43,27 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static float const& DEFAULT_REACH_MOB_DISTANCE();
+
+    MCNAPI static float const& DEFAULT_RUN_SPEED();
+
+    MCNAPI static float const& DEFAULT_THROW_FORCE();
+
+    MCNAPI static float const& DEFAULT_VERTICAL_THROW_MUL();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

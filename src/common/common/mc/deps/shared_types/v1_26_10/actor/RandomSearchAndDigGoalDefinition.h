@@ -19,24 +19,24 @@ struct RandomSearchAndDigGoalDefinition : public ::SharedTypes::BaseGoalDefiniti
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                  mSpeedMod;
-    ::ll::TypedStorage<4, 4, float>                                                  mGoalRadius;
-    ::ll::TypedStorage<4, 4, float>                                                  mDigSpawnItemPosOffset;
-    ::ll::TypedStorage<4, 4, float>                                                  mDigSpawnItemAfterSeconds;
-    ::ll::TypedStorage<4, 4, float>                                                  mTargetDigPositionOffset;
-    ::ll::TypedStorage<4, 4, int>                                                    mFindWantedPosRetries;
-    ::ll::TypedStorage<4, 4, int>                                                    mSearchRangeXZ;
-    ::ll::TypedStorage<4, 4, int>                                                    mSearchRangeY;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                              mDiggingDurationRange;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                              mCooldownRangeSeconds;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>     mOnSearchingStartEvent;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>     mOnFailDuringSearchingEvent;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>     mOnDiggingStartEvent;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>     mOnItemFoundEvent;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>     mOnFailDuringDiggingEvent;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>     mOnSuccessEvent;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>> mTargetBlocks;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mItemTable;
+    float                                                 mSpeedMod;
+    float                                                 mGoalRadius;
+    float                                                 mDigSpawnItemPosOffset;
+    float                                                 mDigSpawnItemAfterSeconds;
+    float                                                 mTargetDigPositionOffset;
+    int                                                   mFindWantedPosRetries;
+    int                                                   mSearchRangeXZ;
+    int                                                   mSearchRangeY;
+    ::SharedTypes::FloatRange                             mDiggingDurationRange;
+    ::SharedTypes::FloatRange                             mCooldownRangeSeconds;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger      mOnSearchingStartEvent;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger      mOnFailDuringSearchingEvent;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger      mOnDiggingStartEvent;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger      mOnItemFoundEvent;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger      mOnFailDuringDiggingEvent;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger      mOnSuccessEvent;
+    ::std::vector<::SharedTypes::Legacy::BlockDescriptor> mTargetBlocks;
+    ::std::string                                         mItemTable;
     // NOLINTEND
 
 public:
@@ -44,19 +44,19 @@ public:
     // NOLINTBEGIN
     MCNAPI RandomSearchAndDigGoalDefinition();
 
-    MCNAPI RandomSearchAndDigGoalDefinition(::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition&&);
-
     MCNAPI RandomSearchAndDigGoalDefinition(::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition const&);
 
-    MCNAPI ::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition&
-    operator=(::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition&&);
+    MCNAPI RandomSearchAndDigGoalDefinition(::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition&&);
+
+    MCNAPI ~RandomSearchAndDigGoalDefinition();
 
     MCNAPI ::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition&
     operator=(::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition const&) const;
+    MCNAPI ::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition&
+    operator=(::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition&&);
 
-    MCNAPI ~RandomSearchAndDigGoalDefinition();
+    MCNAPI bool operator==(::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition const&) const;
     // NOLINTEND
 
 public:
@@ -68,23 +68,25 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_10::RandomSearchAndDigGoalDefinition&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

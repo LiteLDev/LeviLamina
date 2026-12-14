@@ -6,13 +6,7 @@ struct JSPropertyEnum {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd87e74;
-    ::ll::UntypedStorage<4, 4> mUnk82d481;
+    ::ll::UntypedStorage<4, 4> mUnkb29bee;
+    ::ll::UntypedStorage<4, 4> mUnk6bb1b5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JSPropertyEnum& operator=(JSPropertyEnum const&);
-    JSPropertyEnum(JSPropertyEnum const&);
-    JSPropertyEnum();
 };

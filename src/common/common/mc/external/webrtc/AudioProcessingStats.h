@@ -8,40 +8,57 @@ struct AudioProcessingStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 2>  mUnka3ad49;
-    ::ll::UntypedStorage<8, 16> mUnkd4fdad;
-    ::ll::UntypedStorage<8, 16> mUnk3fd408;
-    ::ll::UntypedStorage<8, 16> mUnk8e0fe6;
-    ::ll::UntypedStorage<4, 8>  mUnk45686f;
-    ::ll::UntypedStorage<4, 8>  mUnk78fc25;
-    ::ll::UntypedStorage<8, 16> mUnk7634c6;
-    ::ll::UntypedStorage<8, 16> mUnkcf1010;
-    ::ll::UntypedStorage<4, 8>  mUnk3c02b6;
+    ::ll::UntypedStorage<1, 2>  mUnk57e56b;
+    ::ll::UntypedStorage<8, 16> mUnk198555;
+    ::ll::UntypedStorage<8, 16> mUnk2a2a79;
+    ::ll::UntypedStorage<8, 16> mUnk13021f;
+    ::ll::UntypedStorage<4, 8>  mUnkf4a999;
+    ::ll::UntypedStorage<4, 8>  mUnka59a42;
+    ::ll::UntypedStorage<8, 16> mUnk832b46;
+    ::ll::UntypedStorage<8, 16> mUnk9fb3e8;
+    ::ll::UntypedStorage<4, 8>  mUnkeec39c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AudioProcessingStats& operator=(AudioProcessingStats const&);
-    AudioProcessingStats();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AudioProcessingStats();
+#endif
+
     MCNAPI AudioProcessingStats(::webrtc::AudioProcessingStats const&);
 
     MCNAPI ~AudioProcessingStats();
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AudioProcessingStats() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AudioProcessingStats& operator=(AudioProcessingStats const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::AudioProcessingStats const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::webrtc::AudioProcessingStats const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

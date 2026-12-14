@@ -2,27 +2,19 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 struct PushThroughDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk22d1ab;
+    ::ll::UntypedStorage<4, 4> mUnkd9e852;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PushThroughDefinition& operator=(PushThroughDefinition const&);
-    PushThroughDefinition(PushThroughDefinition const&);
-    PushThroughDefinition();
 
 public:
     // member functions

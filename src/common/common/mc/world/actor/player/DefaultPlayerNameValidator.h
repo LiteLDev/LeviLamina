@@ -8,6 +8,7 @@ class GameplayUserManager;
 // clang-format on
 
 namespace DefaultPlayerNameValidator {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::optional<::std::string>

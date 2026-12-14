@@ -19,7 +19,13 @@ class SctpTransportInternal {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~SctpTransportInternal();
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~SctpTransportInternal() = default;
+#endif
 
     virtual void SetOnConnectedCallback(::std::function<void()> callback) = 0;
 
@@ -58,21 +64,23 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $Start(int local_sctp_port, int remote_sctp_port, int max_message_size);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

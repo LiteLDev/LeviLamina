@@ -6,26 +6,23 @@
 #include "mc/deps/core/debug/log/ContentLogEndPoint.h"
 #include "mc/deps/core/debug/log/LogArea.h"
 #include "mc/deps/core/debug/log/LogLevel.h"
+#include "mc/deps/core/memory/MoodyCamelBedrockMemoryTraits.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
 // clang-format off
 class GuiData;
-namespace Bedrock::Memory { struct MoodyCamelBedrockMemoryTraits; }
 // clang-format on
 
 class GuiContentLogEndPoint : public ::ContentLogEndPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                        mEnabled;
-    ::ll::TypedStorage<4, 8, ::std::optional<::LogLevel>> mLogLevel;
-    ::ll::TypedStorage<
-        8,
-        616,
-        ::moodycamel::
-            ConcurrentQueue<::std::pair<::std::string, ::LogLevel>, ::Bedrock::Memory::MoodyCamelBedrockMemoryTraits>>
-        mMessages;
+    bool                        mEnabled;
+    ::std::optional<::LogLevel> mLogLevel;
+    ::moodycamel::
+        ConcurrentQueue<::std::pair<::std::string, ::LogLevel>, ::Bedrock::Memory::MoodyCamelBedrockMemoryTraits>
+            mMessages;
     // NOLINTEND
 
 public:
@@ -47,15 +44,47 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit GuiContentLogEndPoint(::std::optional<::LogLevel> logLevel);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI bool getLogMessage(::std::string& message, ::LogLevel& level);
+#endif
 
     MCNAPI bool pushMessagesToUI(::Bedrock::NotNullNonOwnerPtr<::GuiData> const& guiData);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setLogLevel(::LogLevel const level);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit GuiContentLogEndPoint(::std::optional<::LogLevel> logLevel);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GuiContentLogEndPoint();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::optional<::LogLevel> logLevel);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -75,8 +104,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
+
     MCNAPI static void** $vftableForLogEndPoint();
 
-    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

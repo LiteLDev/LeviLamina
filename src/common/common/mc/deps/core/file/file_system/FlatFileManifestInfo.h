@@ -2,6 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/file/FileType.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
 namespace Core { class PathView; }
@@ -20,30 +25,68 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk807445;
-    ::ll::UntypedStorage<8, 8>  mUnkb6e6bf;
-    ::ll::UntypedStorage<8, 8>  mUnka6c43a;
-    ::ll::UntypedStorage<1, 1>  mUnk3b7215;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk310c86;
+    ::ll::UntypedStorage<8, 8>                     mUnkb6e6bf;
+    ::ll::UntypedStorage<8, 8>                     mUnka6c43a;
+    ::ll::UntypedStorage<1, 1>                     mUnk7a6b31;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FlatFileManifestInfo& operator=(FlatFileManifestInfo const&);
-    FlatFileManifestInfo(FlatFileManifestInfo const&);
-    FlatFileManifestInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FlatFileManifestInfo();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~FlatFileManifestInfo();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isFile() const;
+
+    MCNAPI void setAttributes(::Core::FileType fileType, bool isDeleted);
+
+    MCNAPI void setFileSize(uint64 fileSize);
+#endif
+
     MCNAPI void setPath(::Core::PathView path);
 
-    MCNAPI ~FlatFileManifestInfo();
+#if defined(LL_PLAT_A)
+    MCNAPI void setSeekPos(uint64 seekPos);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FlatFileManifestInfo() = default;
+#endif
+
+    FlatFileManifestInfo(::Core::FlatFileManifestInfo const&) = default;
+
+    FlatFileManifestInfo(::Core::FlatFileManifestInfo&&) = default;
+
+    ::Core::FlatFileManifestInfo& operator=(::Core::FlatFileManifestInfo const&) = default;
+
+    ::Core::FlatFileManifestInfo& operator=(::Core::FlatFileManifestInfo&&) = default;
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

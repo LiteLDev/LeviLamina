@@ -2,10 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/IDType.h"
-#include "mc/util/TagRegistry.h"
-
 // auto generated forward declare list
 // clang-format off
 class Biome;
@@ -16,9 +12,12 @@ struct BiomeDefinitionData;
 struct BiomeStringList;
 struct BiomeTagIDType;
 struct BiomeTagSetIDType;
+template <typename T0, typename T1> class TagRegistry;
+template <typename T0> struct IDType;
 // clang-format on
 
 namespace VanillaBiomeSerialization {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void applySerializedDataToBiome(

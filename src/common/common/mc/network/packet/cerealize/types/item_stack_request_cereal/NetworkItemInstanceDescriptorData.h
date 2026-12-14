@@ -14,35 +14,53 @@ struct NetworkItemInstanceDescriptorData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::std::variant<
-            ::ItemStackRequestCereal::EmptyItemDescriptorData,
-            ::ItemStackRequestCereal::ItemNameDescriptorData,
-            ::ItemStackRequestCereal::MolangItemDescriptorData,
-            ::ItemStackRequestCereal::ItemTagDescriptorData>>
-                                             mItemDescriptor;
-    ::ll::TypedStorage<2, 2, ushort>         mStackSize;
-    ::ll::TypedStorage<4, 4, uint>           mBlockRuntimeId;
-    ::ll::TypedStorage<8, 32, ::std::string> mUserDataBuffer;
+    ::std::variant<
+        ::ItemStackRequestCereal::EmptyItemDescriptorData,
+        ::ItemStackRequestCereal::ItemNameDescriptorData,
+        ::ItemStackRequestCereal::MolangItemDescriptorData,
+        ::ItemStackRequestCereal::ItemTagDescriptorData>
+                  mItemDescriptor;
+    ushort        mStackSize;
+    uint          mBlockRuntimeId;
+    ::std::string mUserDataBuffer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkItemInstanceDescriptorData& operator=(NetworkItemInstanceDescriptorData const&);
-    NetworkItemInstanceDescriptorData();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI NetworkItemInstanceDescriptorData(::ItemStackRequestCereal::NetworkItemInstanceDescriptorData const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ItemStackRequestCereal::NetworkItemInstanceDescriptorData const&) const;
+
+    MCNAPI ~NetworkItemInstanceDescriptorData();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NetworkItemInstanceDescriptorData& operator=(NetworkItemInstanceDescriptorData const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ItemStackRequestCereal::NetworkItemInstanceDescriptorData const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ItemStackRequestCereal::NetworkItemInstanceDescriptorData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

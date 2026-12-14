@@ -10,34 +10,52 @@
 // clang-format off
 class CatalogInfo;
 class CharacterSelectorModel;
+class PersonaScreenModel;
 // clang-format on
 
 class CastModelPromptData : public ::IProfileEntryPromptData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::CatalogInfo&>                                        mCatalogInfo;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::CharacterSelectorModel>> mCharacterSelectorModel;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mPrimaryUserID;
-    ::ll::TypedStorage<1, 1, bool>                                                  mHasSeenLatestDefaultCharacterList;
+    ::CatalogInfo&                                       mCatalogInfo;
+    ::Bedrock::NonOwnerPointer<::CharacterSelectorModel> mCharacterSelectorModel;
+    ::std::string                                        mPrimaryUserID;
+    bool                                                 mHasSeenLatestDefaultCharacterList;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CastModelPromptData& operator=(CastModelPromptData const&);
-    CastModelPromptData(CastModelPromptData const&);
-    CastModelPromptData();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CastModelPromptData() /*override*/ = default;
+    virtual ~CastModelPromptData() /*override*/;
 
     virtual bool allowedToOpenCheck() const /*override*/;
 
     virtual void callOnOpen() /*override*/;
 
     virtual void callOnClose() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CastModelPromptData(
+        ::Bedrock::NotNullNonOwnerPtr<::PersonaScreenModel>,
+        ::Bedrock::NonOwnerPointer<::CharacterSelectorModel>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CastModelPromptData& operator=(CastModelPromptData const&);
+    CastModelPromptData();
+    CastModelPromptData(CastModelPromptData const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -48,5 +66,13 @@ public:
     MCNAPI void $callOnOpen();
 
     MCNAPI void $callOnClose();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

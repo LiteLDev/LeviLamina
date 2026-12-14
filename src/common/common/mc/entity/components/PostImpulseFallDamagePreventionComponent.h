@@ -10,10 +10,10 @@ struct PostImpulseFallDamagePreventionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::ImpulseOrigin> mImpulseOrigin;
-    ::ll::TypedStorage<4, 4, float>           mKnockbackStartYCoordinate;
-    ::ll::TypedStorage<4, 4, uint>            mTicksAfterAddition;
-    ::ll::TypedStorage<4, 12, ::Vec3>         mImpulseDirection;
-    ::ll::TypedStorage<4, 4, float>           mImpulseMagnitude;
+    ::ImpulseOrigin mImpulseOrigin;
+    float           mKnockbackStartYCoordinate;
+    uint            mTicksAfterAddition;
+    ::Vec3          mImpulseDirection;
+    float           mImpulseMagnitude;
     // NOLINTEND
 };

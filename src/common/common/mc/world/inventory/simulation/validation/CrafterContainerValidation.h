@@ -26,6 +26,8 @@ public:
 
     virtual int getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const
         /*override*/;
+
+    virtual ~CrafterContainerValidation() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -40,7 +42,13 @@ public:
     ) const;
 
     MCNAPI int $getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -8,7 +8,19 @@ class ScriptItemFilterError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mMessage;
+    ::std::string mMessage;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptItemFilterError(::std::string);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptItemFilterError();
     // NOLINTEND
 };
 

@@ -15,14 +15,14 @@ class CombatRegenerationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                                 mTargetID;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CombatRegenerationListener>> mCombatRegenerationListener;
+    ::ActorUniqueID                                 mTargetID;
+    ::std::unique_ptr<::CombatRegenerationListener> mCombatRegenerationListener;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void _applyCombatBuffsToMob(::Actor& owner, ::Actor& mob);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _applyCombatBuffsToMob(::Actor& owner, ::Actor& mob);
 
     MCNAPI bool _shouldApplyCombatBuffs(::Actor& owner, ::Actor& mob);
 

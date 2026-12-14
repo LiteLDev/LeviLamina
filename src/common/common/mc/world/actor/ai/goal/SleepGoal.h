@@ -4,10 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
+#include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
 #include "mc/world/actor/ai/goal/MoveToPOIGoal.h"
 #include "mc/world/actor/ai/util/BedHelper.h"
+#include "mc/world/actor/ai/village/POIType.h"
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/Tick.h"
+#include "mc/world/level/pathfinder/Path.h"
+#include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,30 +24,24 @@ class SleepGoal : public ::MoveToPOIGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>       mMob;
-    ::ll::TypedStorage<4, 40, ::BedHelper> mBedHelper;
-    ::ll::TypedStorage<4, 12, ::BlockPos>  mBedPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>      mSleepPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>      mBedOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3>      mEnterPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>      mExitPos;
-    ::ll::TypedStorage<4, 4, int>          mBedDir;
-    ::ll::TypedStorage<4, 4, float>        mBodyRot;
-    ::ll::TypedStorage<4, 4, float>        mSleepYOffset;
-    ::ll::TypedStorage<4, 4, float>        mSleepColliderHeight;
-    ::ll::TypedStorage<4, 4, float>        mSleepColliderWidth;
-    ::ll::TypedStorage<1, 1, bool>         mCanSleepWhileRiding;
-    ::ll::TypedStorage<8, 8, ::Tick>       mGoalCooldownMax;
-    ::ll::TypedStorage<8, 8, ::Tick>       mCooldownTick;
-    ::ll::TypedStorage<1, 1, bool>         mWoken;
-    ::ll::TypedStorage<1, 1, bool>         mGoalEndedEarly;
+    ::Mob&      mMob;
+    ::BedHelper mBedHelper;
+    ::BlockPos  mBedPos;
+    ::Vec3      mSleepPos;
+    ::Vec3      mBedOffset;
+    ::Vec3      mEnterPos;
+    ::Vec3      mExitPos;
+    int         mBedDir;
+    float       mBodyRot;
+    float       mSleepYOffset;
+    float       mSleepColliderHeight;
+    float       mSleepColliderWidth;
+    bool        mCanSleepWhileRiding;
+    ::Tick      mGoalCooldownMax;
+    ::Tick      mCooldownTick;
+    bool        mWoken;
+    bool        mGoalEndedEarly;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SleepGoal& operator=(SleepGoal const&);
-    SleepGoal(SleepGoal const&);
-    SleepGoal();
 
 public:
     // virtual functions
@@ -60,6 +59,8 @@ public:
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
 
     virtual uint64 _getRepathTime() const /*override*/;
+
+    virtual ~SleepGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -69,9 +70,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SleepGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SleepGoal& operator=(SleepGoal const&);
+    SleepGoal();
+    SleepGoal(SleepGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
@@ -90,8 +105,6 @@ public:
     MCNAPI void $appendDebugInfo(::std::string& str) const;
 
     MCNAPI uint64 $_getRepathTime() const;
-
-
     // NOLINTEND
 
 public:

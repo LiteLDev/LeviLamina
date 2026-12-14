@@ -4,6 +4,10 @@
 
 namespace mce {
 
-enum class MSAASupport : uint {};
+enum class MSAASupport : uint {
+    NonMSAA = 1,
+    MSAA    = 2,
+    Both    = 3,
+};
 
 }

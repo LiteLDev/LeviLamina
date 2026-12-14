@@ -11,6 +11,32 @@ struct ItemStackResponsePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStackResponseInfo>> mResponses;
+    ::std::vector<::ItemStackResponseInfo> mResponses;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ItemStackResponsePacketPayload(::std::vector<::ItemStackResponseInfo>&& responses);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemStackResponsePacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit ItemStackResponsePacketPayload(::std::vector<::ItemStackResponseInfo>&& responses);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::vector<::ItemStackResponseInfo>&& responses);
+#endif
     // NOLINTEND
 };

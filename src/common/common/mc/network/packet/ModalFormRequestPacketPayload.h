@@ -6,7 +6,15 @@ struct ModalFormRequestPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>           mFormId;
-    ::ll::TypedStorage<8, 32, ::std::string> mFormJSON;
+    uint          mFormId;
+    ::std::string mFormJSON;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ModalFormRequestPacketPayload() = default;
+
+    ModalFormRequestPacketPayload(uint, ::std::string const&);
     // NOLINTEND
 };

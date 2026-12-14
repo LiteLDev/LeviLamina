@@ -8,6 +8,7 @@ namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 namespace ScriptDebuggerMessages {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void bindMessageTypes(::cereal::ReflectionCtx& ctx);

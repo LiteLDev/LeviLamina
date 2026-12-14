@@ -11,8 +11,24 @@ struct EventProperty {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::variant<::std::string, bool, double>> value;
-    ::ll::TypedStorage<1, 1, ::Social::Events::PrivacyTagEnterprise>       privacyTag;
+    ::std::variant<::std::string, bool, double> value;
+    ::Social::Events::PrivacyTagEnterprise      privacyTag;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~EventProperty();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

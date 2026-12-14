@@ -21,35 +21,30 @@ class SurvivalMode : public ::GameMode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                         mIsTrialMode;
-    ::ll::TypedStorage<1, 1, bool>                         mHasDisplayedIntro;
-    ::ll::TypedStorage<4, 4, int>                          mTrialEndedReminder;
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool)>> mShowUpsellScreenCallback;
+    bool                        mIsTrialMode;
+    bool                        mHasDisplayedIntro;
+    int                         mTrialEndedReminder;
+    ::std::function<void(bool)> mShowUpsellScreenCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SurvivalMode();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool attack(::Actor& entity, ::Vec3 const& hitPosition) /*override*/;
 
-    virtual bool interact(::Actor& entity, ::Vec3 const& location, ::HandSlot const handSlot) /*override*/;
+    virtual bool interact(::Actor& entity, ::Vec3 const& location, ::HandSlot const handSlot);
 
     virtual bool destroyBlock(::BlockPos const& pos, uchar face) /*override*/;
 
     virtual bool startDestroyBlock(::BlockPos const& pos, uchar face, bool& hasDestroyedBlock) /*override*/;
 
-    virtual void startBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot const handSlot) /*override*/;
+    virtual void startBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot const handSlot);
 
-    virtual bool
-    buildBlock(::BlockPos const& pos, uchar face, ::HandSlot const handSlot, bool const isSimTick) /*override*/;
+    virtual bool buildBlock(::BlockPos const& pos, uchar face, ::HandSlot const handSlot, bool const isSimTick);
 
-    virtual bool useItem(::ItemStack& item, ::HandSlot const handSlot) /*override*/;
+    virtual bool useItem(::ItemStack& item, ::HandSlot const handSlot);
 
-    virtual bool useItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot const handSlot) /*override*/;
+    virtual bool useItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot const handSlot);
 
     virtual ::InteractionResult useItemOn(
         ::ItemStack&      item,
@@ -59,7 +54,7 @@ public:
         ::HandSlot const  handSlot,
         ::Block const*    targetBlock,
         bool              isFirstEvent
-    ) /*override*/;
+    );
 
     virtual void tick() /*override*/;
 
@@ -68,6 +63,8 @@ public:
     virtual bool isInTrialMode() /*override*/;
 
     virtual void registerUpsellScreenCallback(::std::function<void(bool)> callback) /*override*/;
+
+    virtual ~SurvivalMode() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -81,6 +78,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SurvivalMode();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static bool& mTrialHasEnded();
@@ -89,29 +92,39 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Player& player);
+    MCNAPI void* $constructor(::Player& player);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $attack(::Actor& entity, ::Vec3 const& hitPosition);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $attack(::Actor& entity, ::Vec3 const& hitPosition);
 
-    MCAPI bool $interact(::Actor& entity, ::Vec3 const& location, ::HandSlot const handSlot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $interact(::Actor& entity, ::Vec3 const& location, ::HandSlot const handSlot);
 
-    MCAPI bool $destroyBlock(::BlockPos const& pos, uchar face);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $destroyBlock(::BlockPos const& pos, uchar face);
 
-    MCAPI bool $startDestroyBlock(::BlockPos const& pos, uchar face, bool& hasDestroyedBlock);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $startDestroyBlock(::BlockPos const& pos, uchar face, bool& hasDestroyedBlock);
 
-    MCAPI void $startBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot const handSlot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $startBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot const handSlot);
 
-    MCAPI bool $buildBlock(::BlockPos const& pos, uchar face, ::HandSlot const handSlot, bool const isSimTick);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $buildBlock(::BlockPos const& pos, uchar face, ::HandSlot const handSlot, bool const isSimTick);
 
-    MCAPI bool $useItem(::ItemStack& item, ::HandSlot const handSlot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $useItem(::ItemStack& item, ::HandSlot const handSlot);
 
-    MCAPI bool $useItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot const handSlot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $useItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot const handSlot);
 
-    MCAPI ::InteractionResult $useItemOn(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InteractionResult $useItemOn(
         ::ItemStack&      item,
         ::BlockPos const& at,
         uchar             face,
@@ -128,8 +141,6 @@ public:
     MCNAPI bool $isInTrialMode();
 
     MCNAPI void $registerUpsellScreenCallback(::std::function<void(bool)> callback);
-
-
     // NOLINTEND
 
 public:

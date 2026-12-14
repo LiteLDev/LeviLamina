@@ -16,12 +16,20 @@ struct ScriptEntityVisibilityRules {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::EntityWaypointVisibilityRules> mEntityRules;
+    ::EntityWaypointVisibilityRules mEntityRules;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<bool> getShowDead() const;
+
+    MCNAPI ::std::optional<bool> getShowInvisible() const;
+
+    MCNAPI ::std::optional<bool> getShowSneaking() const;
+#endif
+
     MCNAPI void setShowDead(::std::optional<bool> showDead);
 
     MCNAPI void setShowInvisible(::std::optional<bool> showInvisible);

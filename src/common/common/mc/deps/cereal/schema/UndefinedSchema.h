@@ -35,6 +35,8 @@ public:
 
     virtual ::cereal::SchemaDescription
     makeDescription(::cereal::internal::ReflectionContext const&, ::cereal::DescriptionConfig) const /*override*/;
+
+    virtual ~UndefinedSchema() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -52,8 +54,6 @@ public:
 
     MCNAPI ::cereal::SchemaDescription
     $makeDescription(::cereal::internal::ReflectionContext const&, ::cereal::DescriptionConfig) const;
-
-
     // NOLINTEND
 
 public:

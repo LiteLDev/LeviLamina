@@ -37,22 +37,25 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, 32> mUnk1da984;
-            ::ll::UntypedStorage<8, 32> mUnk72a20a;
-            ::ll::UntypedStorage<8, 32> mUnk9e82e7;
-            ::ll::UntypedStorage<8, 32> mUnk26c7c4;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf3c856;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk67fc90;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk132881;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk2fc1a8;
             // NOLINTEND
-
-        public:
-            // prevent constructor by default
-            CandidateInfo& operator=(CandidateInfo const&);
-            CandidateInfo(CandidateInfo const&);
-            CandidateInfo();
 
         public:
             // member functions
             // NOLINTBEGIN
             MCNAPI ::Json::Value toJson() const;
+            // NOLINTEND
+
+        public:
+            // prevent constructor by default
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+            CandidateInfo& operator=(CandidateInfo const&);
+            CandidateInfo();
+#endif
             // NOLINTEND
         };
 
@@ -60,106 +63,132 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, 32> mUnkecd324;
-            ::ll::UntypedStorage<8, 32> mUnka0240a;
-            ::ll::UntypedStorage<8, 24> mUnkc65c79;
-            ::ll::UntypedStorage<8, 8>  mUnk9cf83a;
-            ::ll::UntypedStorage<8, 8>  mUnkf780a2;
-            ::ll::UntypedStorage<8, 8>  mUnk51d3ea;
-            ::ll::UntypedStorage<8, 8>  mUnkfe4c93;
-            ::ll::UntypedStorage<8, 8>  mUnk3df295;
-            ::ll::UntypedStorage<4, 4>  mUnkbfc03b;
-            ::ll::UntypedStorage<8, 8>  mUnk29fa9b;
-            ::ll::UntypedStorage<8, 8>  mUnk1c379a;
-            ::ll::UntypedStorage<4, 4>  mUnk5f1714;
-            ::ll::UntypedStorage<8, 8>  mUnkc27c2b;
-            ::ll::UntypedStorage<8, 8>  mUnkf48383;
-            ::ll::UntypedStorage<4, 4>  mUnkb3ec4f;
-            ::ll::UntypedStorage<8, 8>  mUnkf708bb;
-            ::ll::UntypedStorage<8, 8>  mUnkffaa5c;
-            ::ll::UntypedStorage<4, 4>  mUnk843055;
-            ::ll::UntypedStorage<8, 8>  mUnk24f73f;
-            ::ll::UntypedStorage<4, 4>  mUnkf1cbb8;
-            ::ll::UntypedStorage<4, 4>  mUnkdb74d9;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk69e98a;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkcbb3a0;
+            ::ll::UntypedStorage<8, 24>                    mUnkae47c6;
+            ::ll::UntypedStorage<8, 8>                     mUnk9cf83a;
+            ::ll::UntypedStorage<8, 8>                     mUnkf780a2;
+            ::ll::UntypedStorage<8, 8>                     mUnk51d3ea;
+            ::ll::UntypedStorage<8, 8>                     mUnkfe4c93;
+            ::ll::UntypedStorage<8, 8>                     mUnk3df295;
+            ::ll::UntypedStorage<4, 4>                     mUnk599a8c;
+            ::ll::UntypedStorage<8, 8>                     mUnk29fa9b;
+            ::ll::UntypedStorage<8, 8>                     mUnk1c379a;
+            ::ll::UntypedStorage<4, 4>                     mUnkad10d9;
+            ::ll::UntypedStorage<8, 8>                     mUnkc27c2b;
+            ::ll::UntypedStorage<8, 8>                     mUnkf48383;
+            ::ll::UntypedStorage<4, 4>                     mUnk8b480a;
+            ::ll::UntypedStorage<8, 8>                     mUnkf708bb;
+            ::ll::UntypedStorage<8, 8>                     mUnkffaa5c;
+            ::ll::UntypedStorage<4, 4>                     mUnk4b0102;
+            ::ll::UntypedStorage<8, 8>                     mUnk24f73f;
+            ::ll::UntypedStorage<4, 4>                     mUnk7adf90;
+            ::ll::UntypedStorage<4, 4>                     mUnke23593;
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
             CandidatePairInfo& operator=(CandidatePairInfo const&);
-            CandidatePairInfo(CandidatePairInfo const&);
             CandidatePairInfo();
+#endif
+            // NOLINTEND
         };
 
         struct Error {
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, 8>  mUnkecf3e0;
-            ::ll::UntypedStorage<8, 32> mUnk1a61f0;
-            ::ll::UntypedStorage<4, 4>  mUnk9f98c7;
-            ::ll::UntypedStorage<8, 32> mUnk73b258;
-            ::ll::UntypedStorage<4, 4>  mUnkbf3ab7;
-            ::ll::UntypedStorage<8, 32> mUnk863119;
+            ::ll::UntypedStorage<8, 8>                     LL_PLATVAL_CA(mUnkf14f1c, mUnk1cf681);
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk9c2dbb;
+            ::ll::UntypedStorage<4, 4>                     mUnk9c3391;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6adda4;
+            ::ll::UntypedStorage<4, 4>                     mUnk21b71c;
+            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkec45b3;
+            // NOLINTEND
+
+        public:
+            // member functions
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI ~Error();
+#endif
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
             Error& operator=(Error const&);
-            Error(Error const&);
             Error();
+#endif
+
+#if defined(LL_PLAT_A)
+            Error& operator=(Error const&);
+            Error();
+            Error(Error const&);
+#endif
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI void $destructor();
+#endif
+            // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnkf0a43b;
-        ::ll::UntypedStorage<8, 48> mUnk6455ae;
-        ::ll::UntypedStorage<8, 48> mUnkbd8162;
-        ::ll::UntypedStorage<8, 48> mUnkafd951;
-        ::ll::UntypedStorage<8, 32> mUnkc4514a;
-        ::ll::UntypedStorage<8, 8>  mUnk513830;
-        ::ll::UntypedStorage<8, 24> mUnk629ac1;
+        ::ll::UntypedStorage<8, 8>                     LL_PLATVAL_CA(mUnkc7aa9f, mUnk74e385);
+        ::ll::UntypedStorage<8, 48>                    mUnk7fa2be;
+        ::ll::UntypedStorage<8, 48>                    mUnk37e207;
+        ::ll::UntypedStorage<8, 48>                    mUnk78c442;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk30035f;
+        ::ll::UntypedStorage<8, 8>                     mUnk513830;
+        ::ll::UntypedStorage<8, 24>                    mUnk61d484;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Snapshot& operator=(Snapshot const&);
-        Snapshot(Snapshot const&);
-        Snapshot();
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI ::Json::Value summarize() const;
-
         MCNAPI ~Snapshot();
+
+        MCNAPI ::Json::Value summarize() const;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Snapshot& operator=(Snapshot const&);
+        Snapshot();
+        Snapshot(Snapshot const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 296> mUnkd813db;
-    ::ll::UntypedStorage<8, 88>  mUnk322501;
-    ::ll::UntypedStorage<8, 16>  mUnkb3c95c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(296, 248)> mUnk2ac4de;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 48)>   mUnk82a948;
+    ::ll::UntypedStorage<8, 16>                      mUnk7bc45c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Statistics& operator=(Statistics const&);
-    Statistics(Statistics const&);
-    Statistics();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit Statistics(::NetherNet::PeerConnectionObserver& peerObserver);
+
+    MCNAPI ~Statistics();
 
     MCNAPI void _onIceCandidateError(
         ::std::string const& address,
@@ -169,28 +198,49 @@ public:
         ::std::string const& errorMessage
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI void addSnapshot(
         ::gsl::span<::std::reference_wrapper<::webrtc::RTCTransportStats const>>          transportsStats,
         ::gsl::span<::std::reference_wrapper<::webrtc::RTCLocalIceCandidateStats const>>  localCandidatesStats,
         ::gsl::span<::std::reference_wrapper<::webrtc::RTCRemoteIceCandidateStats const>> remoteCandidatesStats,
         ::gsl::span<::std::reference_wrapper<::webrtc::RTCIceCandidatePairStats const>>   candidatePairsStats
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Json::Value createSummary() const;
+#endif
 
     MCNAPI bool getLastSnapshot(::NetherNet::SessionState& state) const;
 
-    MCNAPI ~Statistics();
+#if defined(LL_PLAT_A)
+    MCNAPI void addSnapshot(
+        ::gsl::span<::std::reference_wrapper<::webrtc::RTCTransportStats const>>          transportsStats,
+        ::gsl::span<::std::reference_wrapper<::webrtc::RTCLocalIceCandidateStats const>>  localCandidatesStats,
+        ::gsl::span<::std::reference_wrapper<::webrtc::RTCRemoteIceCandidateStats const>> remoteCandidatesStats,
+        ::gsl::span<::std::reference_wrapper<::webrtc::RTCIceCandidatePairStats const>>   candidatePairsStats
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Statistics& operator=(Statistics const&);
+    Statistics();
+    Statistics(Statistics const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::NetherNet::PeerConnectionObserver& peerObserver);
+    MCNAPI void* $constructor(::NetherNet::PeerConnectionObserver& peerObserver);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

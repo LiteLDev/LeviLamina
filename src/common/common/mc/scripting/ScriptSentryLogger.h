@@ -16,13 +16,13 @@ class ScriptSentryLogger : public ::Scripting::IPrinter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ScriptModuleDiagnostics::ScriptSentrySession>> mSentrySession;
+    ::std::shared_ptr<::ScriptModuleDiagnostics::ScriptSentrySession> mSentrySession;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptSentryLogger() /*override*/ = default;
+    virtual ~ScriptSentryLogger() /*override*/;
 
     virtual void onException(::Scripting::ContextId, ::Scripting::BaseError const& error, ::entt::meta_any const&) const
         /*override*/;
@@ -33,6 +33,42 @@ public:
         ::entt::meta_any const&,
         bool isHandled
     ) const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ScriptSentryLogger(::std::shared_ptr<::ScriptModuleDiagnostics::ScriptSentrySession> sentrySession);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ScriptSentryLogger(::std::shared_ptr<::ScriptModuleDiagnostics::ScriptSentrySession> sentrySession);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSentryLogger();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::shared_ptr<::ScriptModuleDiagnostics::ScriptSentrySession> sentrySession);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -47,8 +83,6 @@ public:
         ::entt::meta_any const&,
         bool isHandled
     ) const;
-
-
     // NOLINTEND
 
 public:

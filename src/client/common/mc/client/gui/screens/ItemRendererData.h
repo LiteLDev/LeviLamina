@@ -2,54 +2,78 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class ItemStackBase;
+#endif
+// clang-format on
+
 struct ItemRendererData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>            itemIdAux;
-    ::ll::TypedStorage<1, 1, bool>           isEmptyStack;
-    ::ll::TypedStorage<4, 4, int>            chargedItem;
-    ::ll::TypedStorage<4, 4, uint>           itemCustomColor;
-    ::ll::TypedStorage<4, 4, int>            itemPickupTime;
-    ::ll::TypedStorage<1, 1, bool>           showItemPickup;
-    ::ll::TypedStorage<8, 32, ::std::string> armorTrimMaterial;
-    ::ll::TypedStorage<8, 32, ::std::string> bannerPatterns;
-    ::ll::TypedStorage<8, 32, ::std::string> bannerColors;
-    ::ll::TypedStorage<4, 4, int>            bannerType;
-    ::ll::TypedStorage<8, 32, ::std::string> decoratedPotSherds;
-    ::ll::TypedStorage<4, 4, int>            serializedActorPose;
-    ::ll::TypedStorage<1, 1, bool>           shieldIsActive;
-    ::ll::TypedStorage<4, 4, int>            shieldBaseColor;
-    ::ll::TypedStorage<4, 4, int>            shieldBaseColorHovered;
-    ::ll::TypedStorage<4, 4, int>            itemLoadstoneTrackingHandle;
-    ::ll::TypedStorage<1, 1, bool>           showBundleOpenFront;
-    ::ll::TypedStorage<1, 1, bool>           showBundleOpenBack;
+    int           itemIdAux;
+    bool          isEmptyStack;
+    int           chargedItem;
+    uint          itemCustomColor;
+    int           itemPickupTime;
+    bool          showItemPickup;
+    ::std::string armorTrimMaterial;
+    ::std::string bannerPatterns;
+    ::std::string bannerColors;
+    int           bannerType;
+    ::std::string decoratedPotSherds;
+    int           serializedActorPose;
+    bool          shieldIsActive;
+    int           shieldBaseColor;
+    int           shieldBaseColorHovered;
+    int           itemLoadstoneTrackingHandle;
+    bool          showBundleOpenFront;
+    bool          showBundleOpenBack;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemRendererData& operator=(ItemRendererData const&);
-    ItemRendererData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ItemRendererData(::ItemRendererData const&);
 
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~ItemRendererData();
+
     MCNAPI bool operator==(::ItemRendererData const& rhs) const;
 
-    MCAPI ~ItemRendererData();
+#if defined(LL_PLAT_A)
+    MCNAPI ItemRendererData();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemRendererData& operator=(ItemRendererData const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ItemRendererData fromItemStackBase(::ItemStackBase const& item);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ItemRendererData const&);
+    MCNAPI void* $constructor(::ItemRendererData const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

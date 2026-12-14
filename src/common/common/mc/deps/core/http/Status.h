@@ -2,14 +2,29 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/core/http/StatusCode.h"
+
 namespace Bedrock::Http {
 
 class Status {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>               mValue;
-    ::ll::TypedStorage<8, 16, ::std::error_code> mError;
+    uint              mValue;
+    ::std::error_code mError;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Status() = default;
+
+    explicit Status(::std::error_code);
+
+    explicit Status(::Bedrock::Http::StatusCode);
+
+    explicit Status(int);
     // NOLINTEND
 };
 

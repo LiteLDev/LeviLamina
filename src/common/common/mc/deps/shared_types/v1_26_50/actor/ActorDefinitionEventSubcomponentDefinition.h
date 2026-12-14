@@ -12,18 +12,20 @@ struct ActorDefinitionEventSubcomponentDefinition : public ::SharedTypes::v1_26_
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                               mAffectShooter;
-    ::ll::TypedStorage<1, 1, bool>                                               mAffectProjectile;
-    ::ll::TypedStorage<1, 1, bool>                                               mAffectTarget;
-    ::ll::TypedStorage<1, 1, bool>                                               mAffectSplashArea;
-    ::ll::TypedStorage<4, 4, float>                                              mSplashArea;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mTrigger;
+    bool                                             mAffectShooter;
+    bool                                             mAffectProjectile;
+    bool                                             mAffectTarget;
+    bool                                             mAffectSplashArea;
+    float                                            mSplashArea;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mTrigger;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::string_view const getName() const /*override*/;
+
+    virtual ~ActorDefinitionEventSubcomponentDefinition() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -33,11 +35,17 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string_view const $getName() const;
-
-
     // NOLINTEND
 
 public:

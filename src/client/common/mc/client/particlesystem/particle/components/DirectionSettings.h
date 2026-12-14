@@ -18,9 +18,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ParticleSystem::DirectionSettings::Mode> mMode;
-    ::ll::TypedStorage<8, 48, ::ExpressionNode[3]>                      mCustomDirectionExpr;
-    ::ll::TypedStorage<4, 4, float>                                     mMinSpeedThresholdSqr;
+    ::ParticleSystem::DirectionSettings::Mode mMode;
+    ::ExpressionNode                          mCustomDirectionExpr[3];
+    float                                     mMinSpeedThresholdSqr;
     // NOLINTEND
 };
 

@@ -14,7 +14,7 @@ class FogCommandComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::FogCommandSettings>> mFogStack;
+    ::std::vector<::FogCommandSettings> mFogStack;
     // NOLINTEND
 
 public:

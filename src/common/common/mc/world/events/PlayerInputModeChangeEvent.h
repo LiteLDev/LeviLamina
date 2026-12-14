@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/deps/input/InputMode.h"
 
@@ -15,8 +16,8 @@ struct PlayerInputModeChangeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mPlayer;
-    ::ll::TypedStorage<4, 4, ::InputMode>                 mNewInputModeUsed;
-    ::ll::TypedStorage<4, 4, ::InputMode>                 mPreviousInputModeUsed;
+    ::WeakRef<::EntityContext> mPlayer;
+    ::InputMode                mNewInputModeUsed;
+    ::InputMode                mPreviousInputModeUsed;
     // NOLINTEND
 };

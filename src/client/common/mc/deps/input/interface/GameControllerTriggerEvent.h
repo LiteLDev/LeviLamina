@@ -6,7 +6,7 @@ struct GameControllerTriggerEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   id;
-    ::ll::TypedStorage<4, 4, float> magnitude;
+    int   id;
+    float magnitude;
     // NOLINTEND
 };

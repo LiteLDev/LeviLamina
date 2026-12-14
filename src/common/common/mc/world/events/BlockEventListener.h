@@ -78,7 +78,12 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::EventResult $onBlockDestroyedByPlayer(
+#if !defined(LL_PLAT_S)
+    MCNAPI ::EventResult
+    $onBlockPlacedByPlayer(::Player& player, ::Block const& placedBlock, ::BlockPos const& pos, bool isUnderwater);
+#endif
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onBlockDestroyedByPlayer(
         ::Player&              player,
         ::Block const&         destroyedBlock,
         ::BlockPos const&      pos,
@@ -86,14 +91,23 @@ public:
         ::ItemStackBase const& itemBeforeBlockBreak
     );
 
-    MCFOLD ::EventResult $onBlockInPosWillBeDestroyedByPlayer(::Player& player, ::BlockPos const& pos);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onBlockInPosWillBeDestroyedByPlayer(
+        ::Player&         player,
+        ::BlockPos const& pos
+    );
 
-    MCFOLD ::EventResult
-    $onBlockMovedByPiston(::BlockPos const& pistonPos, ::BlockPos const& blockPos, ::PistonState const action);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onBlockMovedByPiston(
+        ::BlockPos const&   pistonPos,
+        ::BlockPos const&   blockPos,
+        ::PistonState const action
+    );
 
-    MCFOLD ::EventResult $onBlockDestructionStopped(::Player& player, ::BlockPos const& blockPos, int progress);
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::EventResult $onBlockDestructionStopped(::Player& player, ::BlockPos const& blockPos, int progress);
 
-    MCFOLD ::EventResult $onBlockDestructionStarted(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onBlockDestructionStarted(
         ::Player&         player,
         ::BlockPos const& pos,
         ::Block const&    hitBlock,
@@ -101,7 +115,7 @@ public:
         int const         previousProgress
     );
 
-    MCFOLD ::EventResult $onBlockDestructionContinued(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onBlockDestructionContinued(
         ::Player&         player,
         ::BlockPos const& pos,
         ::Block const&    block,
@@ -109,26 +123,27 @@ public:
         int const         previousProgress
     );
 
-    MCFOLD ::EventResult $onBlockInteractedWith(::Player& player, ::BlockPos const& blockPos);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onBlockInteractedWith(::Player& player, ::BlockPos const& blockPos);
 
-    MCFOLD ::EventResult $onBlockExploded(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onBlockExploded(
         ::Dimension&      dimension,
         ::BlockPos const& blockPos,
         ::Block const&    destroyedBlock,
         ::Actor*          source
     );
 
-    MCFOLD ::EventResult $onBlockModified(::BlockPos const& pos, ::Block const& oldBlock, ::Block const& newBlock);
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::EventResult $onBlockModified(::BlockPos const& pos, ::Block const& oldBlock, ::Block const& newBlock);
 
-    MCFOLD ::EventResult $onUnknownBlockReceived(::Level& level, ::NewBlockID const& blockId, ushort data);
+    LL_PLATVAL_CA(
+        MCFOLD,
+        MCNAPI
+    )::EventResult $onUnknownBlockReceived(::Level& level, ::NewBlockID const& blockId, ushort data);
 
-#ifdef LL_PLAT_C
-    MCNAPI ::EventResult
-    $onBlockPlacedByPlayer(::Player& player, ::Block const& placedBlock, ::BlockPos const& pos, bool isUnderwater);
-
-    MCFOLD ::EventResult $onEvent(::BlockNotificationEvent const& event);
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onEvent(::BlockNotificationEvent const& event);
 #endif
-
-
     // NOLINTEND
 };

@@ -2,17 +2,29 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/platform/brstd/function_ref.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace Core::Profile { class ProfileCategory; }
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace Bedrock::Profile {
 
 class ProfileCategoryManager {
+public:
+    // ProfileCategoryManager inner types define
+    using OnCategoryFunc = ::brstd::function_ref<void(::Core::Profile::ProfileCategory const&)>;
+
+#if !defined(LL_PLAT_A)
+    using OnCategorySig = void(::Core::Profile::ProfileCategory const&);
+#endif
+
+    using OnMutableCategoryFunc = ::brstd::function_ref<void(::Core::Profile::ProfileCategory&)>;
+
+#if !defined(LL_PLAT_A)
+    using OnMutableCategorySig = void(::Core::Profile::ProfileCategory&);
+#endif
+
 public:
     // static functions
     // NOLINTBEGIN

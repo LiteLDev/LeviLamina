@@ -16,11 +16,25 @@ struct MultinoiseGenerationRulesBiomeJsonComponent : public ::SharedTypes::v1_20
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mTargetTemperature;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mTargetHumidity;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mTargetAltitude;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mTargetWeirdness;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mWeight;
+    ::std::optional<float> mTargetTemperature;
+    ::std::optional<float> mTargetHumidity;
+    ::std::optional<float> mTargetAltitude;
+    ::std::optional<float> mTargetWeirdness;
+    ::std::optional<float> mWeight;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~MultinoiseGenerationRulesBiomeJsonComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_20_60::MultinoiseGenerationRulesBiomeJsonComponent const&) const;
+#endif
     // NOLINTEND
 
 public:

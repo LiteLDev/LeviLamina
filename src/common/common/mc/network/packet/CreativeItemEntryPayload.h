@@ -15,8 +15,16 @@ struct CreativeItemEntryPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::CreativeItemNetId>              mCreativeItemNetId;
-    ::ll::TypedStorage<8, 64, ::NetworkItemInstanceDescriptor> mItemDescriptor;
-    ::ll::TypedStorage<4, 4, uint>                             mGroupIndex;
+    ::ll::UntypedStorage<4, 4>      mCreativeItemNetId;
+    ::NetworkItemInstanceDescriptor mItemDescriptor;
+    uint                            mGroupIndex;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CreativeItemEntryPayload() = default;
+
+    CreativeItemEntryPayload(::CreativeItemNetId, ::NetworkItemInstanceDescriptor, uint);
     // NOLINTEND
 };

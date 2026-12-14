@@ -10,7 +10,35 @@ struct DeserializedChunkLoadedRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ChunkLoadedRequest> mChunkLoadedRequest;
-    ::ll::TypedStorage<1, 1, ::ChunkRequestListType> mChunkRequestListType;
+    ::ChunkLoadedRequest   mChunkLoadedRequest;
+    ::ChunkRequestListType mChunkRequestListType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~DeserializedChunkLoadedRequest();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DeserializedChunkLoadedRequest(::ChunkLoadedRequest, ::ChunkRequestListType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeserializedChunkLoadedRequest();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

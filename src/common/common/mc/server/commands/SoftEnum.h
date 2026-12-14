@@ -8,7 +8,19 @@ struct SoftEnum {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, char const*> name;
+    char const* name;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SoftEnum(char const*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SoftEnum();
     // NOLINTEND
 };
 

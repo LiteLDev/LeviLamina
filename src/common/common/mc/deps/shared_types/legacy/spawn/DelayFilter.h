@@ -8,10 +8,10 @@ struct DelayFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>            mMin;
-    ::ll::TypedStorage<4, 4, int>            mMax;
-    ::ll::TypedStorage<4, 4, int>            mSpawnChance;
-    ::ll::TypedStorage<8, 32, ::std::string> mIdentifier;
+    int           mMin;
+    int           mMax;
+    int           mSpawnChance;
+    ::std::string mIdentifier;
     // NOLINTEND
 };
 

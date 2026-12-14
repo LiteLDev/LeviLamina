@@ -8,45 +8,44 @@
 // auto generated forward declare list
 // clang-format off
 struct PackInfoData;
+#if !defined(LL_PLAT_S)
 struct PacksInfoData;
+#endif
 // clang-format on
 
 struct ResourcePacksInfoPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                           mResourcePackRequired;
-    ::ll::TypedStorage<1, 1, bool>                           mHasAddonPacks;
-    ::ll::TypedStorage<1, 1, bool>                           mHasScripts;
-    ::ll::TypedStorage<1, 1, bool>                           mForceDisableVibrantVisuals;
-    ::ll::TypedStorage<8, 48, ::PackIdVersion>               mWorldTemplateIdAndVersion;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PackInfoData>> mResourcePacks;
+    bool                          mResourcePackRequired;
+    bool                          mHasAddonPacks;
+    bool                          mHasScripts;
+    bool                          mForceDisableVibrantVisuals;
+    ::PackIdVersion               mWorldTemplateIdAndVersion;
+    ::std::vector<::PackInfoData> mResourcePacks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourcePacksInfoPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ResourcePacksInfoPacketPayload(
-        bool                          resourcePackRequired,
-        ::std::vector<::PackInfoData> resourcePacks,
-        bool                          hasAddonPacks,
-        ::PackIdVersion const&        worldTemplateIdVersion,
-        bool                          forceDisableVibrantVisuals
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ResourcePacksInfoPacketPayload(bool resourcePackRequired, ::std::vector<::PackInfoData> resourcePacks, bool hasAddonPacks, ::PackIdVersion const& worldTemplateIdVersion, bool forceDisableVibrantVisuals);
 
-#ifdef LL_PLAT_C
-    MCAPI ::PacksInfoData toPacksInfoData() const;
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::PacksInfoData toPacksInfoData() const;
 #endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResourcePacksInfoPacketPayload() = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         bool                          resourcePackRequired,
         ::std::vector<::PackInfoData> resourcePacks,
         bool                          hasAddonPacks,

@@ -23,22 +23,16 @@ class RegisteredResourceHandler : public ::Gameface::IResourceHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IFileAccess>>                    mRawFileAccess;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IFileAccess>>                    mAppPackageFileAccess;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::OreUI::ResourceAllowList> const> mResourceAllowList;
-    ::ll::TypedStorage<8, 8, ::Gameface::TemporaryTextureHolder&>                           mTemporaryTextureHolder;
+    ::Bedrock::NonOwnerPointer<::IFileAccess>                    mRawFileAccess;
+    ::Bedrock::NonOwnerPointer<::IFileAccess>                    mAppPackageFileAccess;
+    ::Bedrock::NonOwnerPointer<::OreUI::ResourceAllowList> const mResourceAllowList;
+    ::Gameface::TemporaryTextureHolder&                          mTemporaryTextureHolder;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RegisteredResourceHandler& operator=(RegisteredResourceHandler const&);
-    RegisteredResourceHandler(RegisteredResourceHandler const&);
-    RegisteredResourceHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RegisteredResourceHandler() /*override*/ = default;
+    virtual ~RegisteredResourceHandler() /*override*/;
 
     virtual ::Gameface::ResourceHandlerStatus
     onResourceRequest(::Gameface::ResourceRequest const& request, ::Gameface::ResourceResponse& response) /*override*/;
@@ -49,6 +43,59 @@ public:
     ) /*override*/;
 
     virtual void update() /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RegisteredResourceHandler(
+        ::Bedrock::NotNullNonOwnerPtr<::IFileAccess> const&              rawFileAccess,
+        ::Bedrock::NotNullNonOwnerPtr<::IFileAccess> const&              appPackageFileAccess,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::ResourceAllowList> const& resourceAllowList,
+        ::Gameface::TemporaryTextureHolder&                              temporaryTextureHolder
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RegisteredResourceHandler(
+        ::Bedrock::NotNullNonOwnerPtr<::IFileAccess> const&              rawFileAccess,
+        ::Bedrock::NotNullNonOwnerPtr<::IFileAccess> const&              appPackageFileAccess,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::ResourceAllowList> const& resourceAllowList,
+        ::Gameface::TemporaryTextureHolder&                              temporaryTextureHolder
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RegisteredResourceHandler& operator=(RegisteredResourceHandler const&);
+    RegisteredResourceHandler();
+    RegisteredResourceHandler(RegisteredResourceHandler const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::IFileAccess> const&              rawFileAccess,
+        ::Bedrock::NotNullNonOwnerPtr<::IFileAccess> const&              appPackageFileAccess,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::ResourceAllowList> const& resourceAllowList,
+        ::Gameface::TemporaryTextureHolder&                              temporaryTextureHolder
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

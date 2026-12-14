@@ -16,7 +16,7 @@ struct OnHitActorTriggerItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::std::optional<::SharedTypes::Legacy::DefinitionTrigger>> mOnHitActor;
+    ::std::optional<::SharedTypes::Legacy::DefinitionTrigger> mOnHitActor;
     // NOLINTEND
 
 public:

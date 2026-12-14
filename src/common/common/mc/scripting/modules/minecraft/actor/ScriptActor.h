@@ -4,25 +4,25 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/WeakEntityRef.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/game_refs/WeakRef.h"
+#endif
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
-#include "mc/deps/script_core/script_engine/scripting/Promise.h"
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/scripting/modules/minecraft/actor/ScriptActorLifetimeState.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if defined(LL_PLAT_A)
+class EntityContext;
+#endif
 class MobEffect;
 class Scoreboard;
 class ServerLevel;
 class Vec2;
 class Vec3;
 class VecXZ;
-struct ScoreboardId;
 namespace ScriptModuleMinecraft { class ScriptAABB; }
 namespace ScriptModuleMinecraft { class ScriptActorComponent; }
 namespace ScriptModuleMinecraft { class ScriptActorComponents; }
@@ -57,6 +57,12 @@ namespace Scripting { struct Error; }
 namespace Scripting { struct InvalidArgumentError; }
 namespace Scripting { struct JSON; }
 namespace Scripting { struct UnsupportedAPIError; }
+namespace Scripting { template <typename T0, typename... T1> class Promise; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
+struct ScoreboardId;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -69,40 +75,31 @@ public:
     // clang-format on
 
     // ScriptActor inner types define
+    using ActorPropertyVariant = ::std::variant<float, bool, ::std::string>;
+
     struct Key {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ActorUniqueID> mId;
+        ::ActorUniqueID mId;
         // NOLINTEND
     };
-
-    using ActorPropertyVariant = ::std::variant<float, bool, ::std::string>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                mEntityRef;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                 mUniqueId;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::string,
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActorComponent>>>
-                                                                                mAttachedComponents;
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptActorLifetimeState> mLifetimeState;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::ServerLevel*>>                   mLevel;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mTypeId;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mUniqueIdString;
+    ::Scripting::WeakLifetimeScope mScope;
+    ::WeakEntityRef                mEntityRef;
+    ::ActorUniqueID                mUniqueId;
+    ::std::unordered_map<
+        ::std::string,
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActorComponent>>
+                                                      mAttachedComponents;
+    ::ScriptModuleMinecraft::ScriptActorLifetimeState mLifetimeState;
+    ::gsl::not_null<::ServerLevel*>                   mLevel;
+    ::std::string                                     mTypeId;
+    ::std::string                                     mUniqueIdString;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActor& operator=(ScriptActor const&);
-    ScriptActor(ScriptActor const&);
-    ScriptActor();
 
 public:
     // virtual functions
@@ -382,6 +379,10 @@ public:
 
     MCNAPI ::Scripting::Result_deprecated<::std::string> getId_010(::Actor const& self) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptActorLifetimeState getLifetimeState() const;
+#endif
+
     MCNAPI ::Scripting::Result<::std::string, ::ScriptModuleMinecraft::ScriptInvalidActorError>
     getLocalizationKey(::Actor const& self) const;
 
@@ -430,6 +431,10 @@ public:
 
     MCNAPI ::Scripting::Result_deprecated<::ScriptModuleMinecraft::ScriptVector>
     getViewVector_010(::Actor const& self) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::WeakRef<::EntityContext> getWeakEntity() const;
+#endif
 
     MCNAPI ::Scripting::Result<bool, ::ScriptModuleMinecraft::ScriptInvalidActorError>
     hasTag(::Actor const& self, ::std::string const& tag) const;
@@ -551,6 +556,10 @@ public:
         ::std::variant<double, float, bool, ::std::string, ::Vec3>& value
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setLoaded();
+#endif
+
     MCNAPI ::Scripting::Result<void, ::ScriptModuleMinecraft::ScriptInvalidActorError>
     setNameplateRenderDistance(::Actor& self, float renderDistanceMax);
 
@@ -567,6 +576,10 @@ public:
         ::std::string const&                              identifier,
         ::std::variant<float, bool, ::std::string> const& value
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setRemoved();
+#endif
 
     MCNAPI ::Scripting::Result<void, ::ScriptModuleMinecraft::ScriptInvalidActorError>
     setRotation(::Actor& self, ::Vec2 rotation);
@@ -625,19 +638,48 @@ public:
         ::Vec3 const&                                                          location,
         ::std::optional<::ScriptModuleMinecraft::ScriptTeleportOptions> const& options
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::MobEffect const* _getEffectHelper(
+        ::std::variant<
+            ::std::string,
+            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptEffectType>> const& effect
+    ) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptActor(::ScriptModuleMinecraft::ScriptActor&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActor& operator=(ScriptActor const&);
+    ScriptActor();
+    ScriptActor(ScriptActor const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::MobEffect const* _getEffectHelper(
         ::std::variant<
             ::std::string,
             ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptEffectType>> const& effect
     );
+#endif
 
     MCNAPI static ::Scripting::ClassBinding
     bind(::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorComponents> const& actorComponents);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>
+    getHandle(::Actor const& actor, ::Scripting::WeakLifetimeScope const& scope);
+#endif
 
     MCNAPI static ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>>
     getHandle(::WeakEntityRef entityRef, ::Scripting::WeakLifetimeScope const& scope);
@@ -651,16 +693,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Actor const& actor, ::Scripting::WeakLifetimeScope const& scope);
+    MCNAPI void* $constructor(::Actor const& actor, ::Scripting::WeakLifetimeScope const& scope);
 
-    MCNAPI void*
-    $ctor(::ScriptModuleMinecraft::ScriptActorData const& actorData, ::Scripting::WeakLifetimeScope const& scope);
+    MCNAPI void* $constructor(
+        ::ScriptModuleMinecraft::ScriptActorData const& actorData,
+        ::Scripting::WeakLifetimeScope const&           scope
+    );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -705,8 +749,14 @@ public:
     MCNAPI bool $isValid() const;
 
     MCNAPI ::ScoreboardId const& $_getScoreboardId(::Scoreboard const& scoreboard) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

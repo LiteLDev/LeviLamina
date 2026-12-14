@@ -11,17 +11,19 @@ struct SlimeAttackGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mMaxRotationX;
-    ::ll::TypedStorage<4, 4, float> mMaxRotationY;
-    ::ll::TypedStorage<4, 4, float> mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float> mGrowTiredCooldownTime;
-    ::ll::TypedStorage<1, 1, bool>  mSetPersistent;
+    float mMaxRotationX;
+    float mMaxRotationY;
+    float mSpeedMultiplier;
+    float mGrowTiredCooldownTime;
+    bool  mSetPersistent;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

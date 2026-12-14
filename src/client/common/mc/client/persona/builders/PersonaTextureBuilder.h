@@ -13,29 +13,22 @@ class IPersonaImageProvider;
 class Pack;
 class ResourceLoadManager;
 class ResourcePackManager;
-struct PersonaTextureResources;
-struct TextureHotReloader;
 namespace Json { class Value; }
 namespace mce { class TextureGroup; }
-namespace persona { struct TextureTint; }
+struct PersonaTextureResources;
+struct TextureHotReloader;
 // clang-format on
 
 class PersonaTextureBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IPersonaImageProvider&>                                   mImageProvider;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IAdvancedGraphicsOptions>> mAdvancedGraphicsOptions;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>>      mResourceLoadManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ResourcePackManager>>      mResourcePackManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::TextureHotReloader>>          mTextureHotReloader;
+    ::IPersonaImageProvider&                                  mImageProvider;
+    ::Bedrock::NotNullNonOwnerPtr<::IAdvancedGraphicsOptions> mAdvancedGraphicsOptions;
+    ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>      mResourceLoadManager;
+    ::Bedrock::NotNullNonOwnerPtr<::ResourcePackManager>      mResourcePackManager;
+    ::Bedrock::NonOwnerPointer<::TextureHotReloader>          mTextureHotReloader;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PersonaTextureBuilder& operator=(PersonaTextureBuilder const&);
-    PersonaTextureBuilder(PersonaTextureBuilder const&);
-    PersonaTextureBuilder();
 
 public:
     // member functions
@@ -49,6 +42,14 @@ public:
     );
 
     MCNAPI ~PersonaTextureBuilder();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PersonaTextureBuilder& operator=(PersonaTextureBuilder const&);
+    PersonaTextureBuilder();
+    PersonaTextureBuilder(PersonaTextureBuilder const&);
     // NOLINTEND
 
 public:
@@ -91,15 +92,23 @@ public:
 
     MCNAPI static ::std::string const& BASE_TEXTURE_ID();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::string const& PERSONA_ANIMATED_ATLAS_TEST_PATH();
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string const& PERSONA_ATLAS_NAME();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::string const& PERSONA_ATLAS_TEST_PATH();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::IPersonaImageProvider&                                  imageProvider,
         ::Bedrock::NotNullNonOwnerPtr<::IAdvancedGraphicsOptions> advancedGraphicsOptions,
         ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>      resourceLoadManager,
@@ -111,6 +120,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

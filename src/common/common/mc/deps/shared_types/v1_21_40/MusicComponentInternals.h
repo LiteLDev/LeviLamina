@@ -3,9 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace SharedTypes::v1_21_40::MusicComponentInternals {
+
 // static variables
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> VOLUME_MULTIPLIER();
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI ::std::add_lvalue_reference_t<char const[18]> VOLUME_MULTIPLIER();
+#endif
 // NOLINTEND
 
 } // namespace SharedTypes::v1_21_40::MusicComponentInternals

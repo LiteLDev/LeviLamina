@@ -4,7 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/util/Reference.h"
-#include "mc/deps/shared_types/v1_21_20/structure/WeightedRandomItem.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace SharedTypes::v1_21_20 { template <typename T0> struct WeightedRandomItem; }
+// clang-format on
 
 namespace SharedTypes::v1_21_20::PoolAliases {
 
@@ -12,8 +16,8 @@ struct Random {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mAlias;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_20::WeightedRandomItem<::SharedTypes::Reference<15>>>>
+    ::std::string mAlias;
+    ::std::vector<::SharedTypes::v1_21_20::WeightedRandomItem<::SharedTypes::Reference<(::SharedTypes::AssetType)15>>>
         mTargets;
     // NOLINTEND
 };

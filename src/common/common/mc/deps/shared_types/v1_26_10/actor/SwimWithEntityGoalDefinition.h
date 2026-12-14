@@ -17,16 +17,24 @@ struct SwimWithEntityGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                   mSuccessRate;
-    ::ll::TypedStorage<4, 4, float>                                                   mChanceToStop;
-    ::ll::TypedStorage<4, 4, float>                                                   mIntervalRefreshTime;
-    ::ll::TypedStorage<4, 4, float>                                                   mCatchUpThreshold;
-    ::ll::TypedStorage<4, 4, float>                                                   mMatchDirectionThreshold;
-    ::ll::TypedStorage<4, 4, float>                                                   mCatchUpMultiplier;
-    ::ll::TypedStorage<4, 4, float>                                                   mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float>                                                   mSearchRange;
-    ::ll::TypedStorage<4, 4, float>                                                   mStopDistance;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_120::MobDescriptor>> mTargetTypes;
+    float                                                  mSuccessRate;
+    float                                                  mChanceToStop;
+    float                                                  mIntervalRefreshTime;
+    float                                                  mCatchUpThreshold;
+    float                                                  mMatchDirectionThreshold;
+    float                                                  mCatchUpMultiplier;
+    float                                                  mSpeedMultiplier;
+    float                                                  mSearchRange;
+    float                                                  mStopDistance;
+    ::std::vector<::SharedTypes::v1_21_120::MobDescriptor> mTargetTypes;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~SwimWithEntityGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -38,7 +46,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

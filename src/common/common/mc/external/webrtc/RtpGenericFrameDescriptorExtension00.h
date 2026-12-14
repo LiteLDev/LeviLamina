@@ -14,8 +14,18 @@ namespace webrtc {
 
 class RtpGenericFrameDescriptorExtension00 {
 public:
+    // RtpGenericFrameDescriptorExtension00 inner types define
+#if !defined(LL_PLAT_A)
+    using value_type = ::webrtc::RtpGenericFrameDescriptor;
+#endif
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool Parse(::webrtc::ArrayView<uchar const> data, ::webrtc::RtpGenericFrameDescriptor* descriptor);
+#endif
+
     MCNAPI static uint64 ValueSize(::webrtc::RtpGenericFrameDescriptor const& descriptor);
 
     MCNAPI static bool Write(::webrtc::ArrayView<uchar> data, ::webrtc::RtpGenericFrameDescriptor const& descriptor);

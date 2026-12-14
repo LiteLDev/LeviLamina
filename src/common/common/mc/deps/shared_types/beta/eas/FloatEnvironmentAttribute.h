@@ -16,8 +16,8 @@ struct FloatEnvironmentAttribute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                        mValue;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Beta::FloatAttributeOperation> mOperation;
+    float                                        mValue;
+    ::SharedTypes::Beta::FloatAttributeOperation mOperation;
     // NOLINTEND
 
 public:

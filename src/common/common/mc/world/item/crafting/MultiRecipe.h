@@ -12,10 +12,6 @@ class HashedString;
 
 class MultiRecipe : public ::Recipe {
 public:
-    // prevent constructor by default
-    MultiRecipe();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool isMultiRecipe() const /*override*/;
@@ -23,6 +19,8 @@ public:
     virtual bool isShapeless() const /*override*/;
 
     virtual bool hasDataDrivenResult() const /*override*/;
+
+    virtual ~MultiRecipe() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -32,9 +30,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MultiRecipe();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& recipeId, ::HashedString tag);
+    MCNAPI void* $constructor(::std::string const& recipeId, ::HashedString tag);
     // NOLINTEND
 
 public:
@@ -45,8 +49,6 @@ public:
     MCNAPI bool $isShapeless() const;
 
     MCNAPI bool $hasDataDrivenResult() const;
-
-
     // NOLINTEND
 
 public:

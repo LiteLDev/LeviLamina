@@ -20,20 +20,14 @@ class PlayerMessagingToastSubController : public ::MinecraftScreenController, pu
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ToastManager&>                                         mToastManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::ToastAnnouncementSurface>> mToastSurface;
+    ::ToastManager&                                        mToastManager;
+    ::Bedrock::NonOwnerPointer<::ToastAnnouncementSurface> mToastSurface;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerMessagingToastSubController& operator=(PlayerMessagingToastSubController const&);
-    PlayerMessagingToastSubController(PlayerMessagingToastSubController const&);
-    PlayerMessagingToastSubController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerMessagingToastSubController() /*override*/ = default;
+    virtual ~PlayerMessagingToastSubController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -52,13 +46,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerMessagingToastSubController& operator=(PlayerMessagingToastSubController const&);
+    PlayerMessagingToastSubController();
+    PlayerMessagingToastSubController(PlayerMessagingToastSubController const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>              minecraftScreenModel,
         ::Bedrock::NonOwnerPointer<::ToastAnnouncementSurface> toastSurface,
         ::ToastManager&                                        toastManager
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -67,5 +75,17 @@ public:
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI void $handleToastEvent(::IToastEventListener::ToastEventType const eventType, ::ToastMessage const msg);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForIToastEventListener();
+#endif
     // NOLINTEND
 };

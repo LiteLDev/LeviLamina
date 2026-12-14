@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -20,21 +19,19 @@ class MatchmakingQuery : public ::OreUI::QueryBase<::OreUI::MatchmakingQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                         mIsQueued;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>       mQueueTitle;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>                           mElapsedSeconds;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::MatchmakingQueueState>> mMatchmakingQueueState;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mMatchmakingQueueStateChangedSubscription;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>       mIsQueued;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>       mQueueTitle;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>       mElapsedSeconds;
+    ::Bedrock::NotNullNonOwnerPtr<::MatchmakingQueueState> mMatchmakingQueueState;
+    ::Bedrock::PubSub::Subscription                        mMatchmakingQueueStateChangedSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MatchmakingQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double) /*override*/;
+
+    virtual ~MatchmakingQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -46,15 +43,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MatchmakingQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update(double);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

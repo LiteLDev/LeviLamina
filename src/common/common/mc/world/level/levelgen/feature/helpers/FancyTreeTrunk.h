@@ -28,29 +28,41 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mBranchBase;
+        int mBranchBase;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        FoliageCoords(::BlockPos, int);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        FoliageCoords();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                 mBaseHeight;
-    ::ll::TypedStorage<4, 4, int>                 mHeightVariance;
-    ::ll::TypedStorage<4, 4, int>                 mTrunkWidth;
-    ::ll::TypedStorage<4, 4, float>               mHeightScale;
-    ::ll::TypedStorage<4, 4, float>               mBranchSlope;
-    ::ll::TypedStorage<4, 4, float>               mBranchDensity;
-    ::ll::TypedStorage<4, 4, float>               mBranchAltitudeFactor;
-    ::ll::TypedStorage<4, 4, float>               mFoliageAltitudeFactor;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor> mTrunkBlockDescriptor;
-    ::ll::TypedStorage<4, 4, float>               mWidthScale;
+    int               mBaseHeight;
+    int               mHeightVariance;
+    int               mTrunkWidth;
+    float             mHeightScale;
+    float             mBranchSlope;
+    float             mBranchDensity;
+    float             mBranchAltitudeFactor;
+    float             mFoliageAltitudeFactor;
+    ::BlockDescriptor mTrunkBlockDescriptor;
+    float             mWidthScale;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FancyTreeTrunk() /*override*/ = default;
+    virtual ~FancyTreeTrunk() /*override*/;
 
     virtual int getTreeHeight(::Random& random) const /*override*/;
 
@@ -63,6 +75,12 @@ public:
         ::TreeHelper::TreeParams const& treeParams,
         ::ITreeCanopy const*            canopy
     ) const /*override*/;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -79,7 +97,13 @@ public:
         ::TreeHelper::TreeParams const& treeParams,
         ::ITreeCanopy const*            canopy
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

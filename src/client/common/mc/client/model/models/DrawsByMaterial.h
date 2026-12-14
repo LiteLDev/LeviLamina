@@ -14,7 +14,7 @@ class DrawsByMaterial {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>           mMaterial;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DrawsByMesh>> mDrawsByMesh;
+    ::mce::MaterialPtr           mMaterial;
+    ::std::vector<::DrawsByMesh> mDrawsByMesh;
     // NOLINTEND
 };

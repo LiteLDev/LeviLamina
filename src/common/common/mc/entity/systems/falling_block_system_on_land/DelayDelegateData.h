@@ -18,10 +18,10 @@ struct DelayDelegateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::FallingBlock const*> fallingBlock;
-    ::ll::TypedStorage<8, 8, ::IBlockSource*>       mRegion;
-    ::ll::TypedStorage<4, 12, ::BlockPos>           mPosition;
-    ::ll::TypedStorage<8, 8, ::FallingBlockActor*>  mFallingBlockActor;
+    ::FallingBlock const* fallingBlock;
+    ::IBlockSource*       mRegion;
+    ::BlockPos            mPosition;
+    ::FallingBlockActor*  mFallingBlockActor;
     // NOLINTEND
 };
 

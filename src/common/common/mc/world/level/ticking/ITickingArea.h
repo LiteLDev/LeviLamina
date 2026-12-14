@@ -14,11 +14,11 @@ class ITickingAreaView;
 class LevelStorage;
 class Random;
 class Vec3;
+namespace mce { class UUID; }
 struct ActorUniqueID;
 struct Bounds;
 struct Tick;
 struct TickingAreaDescription;
-namespace mce { class UUID; }
 // clang-format on
 
 class ITickingArea {

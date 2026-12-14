@@ -20,9 +20,9 @@ class ItemStack;
 class ItemStackBase;
 class Player;
 class UIPropertyBag;
+namespace Json { class Value; }
 struct ActorUniqueID;
 struct SlotData;
-namespace Json { class Value; }
 // clang-format on
 
 class FurnaceScreenController : public ::ContainerScreenController {
@@ -33,53 +33,50 @@ public:
     // clang-format on
 
     // FurnaceScreenController inner types define
+#if defined(LL_PLAT_C)
     enum class CategoryTabState : int {
         Visible = 0,
         Hidden  = 1,
     };
+#endif
 
     struct CategoryTabInfo {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::FurnaceItemCategory> category;
-        ::ll::TypedStorage<1, 1, ::ContainerEnumName>   containerEnum;
-        ::ll::TypedStorage<8, 32, ::std::string>        tabName;
+        ::FurnaceItemCategory category;
+        ::ContainerEnumName   containerEnum;
+        ::std::string         tabName;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::FurnaceContainerManagerController>>
-                                                              mFurnaceContainerManagerController;
-    ::ll::TypedStorage<1, 1, ::ContainerEnumName>             mHoveredContainer;
-    ::ll::TypedStorage<1, 1, ::ContainerEnumName const>       mIngredientEnumName;
-    ::ll::TypedStorage<4, 4, int>                             mStartHeldFurnaceResultTime;
-    ::ll::TypedStorage<1, 1, bool>                            mPocket;
-    ::ll::TypedStorage<1, 1, bool>                            mEntered;
-    ::ll::TypedStorage<1, 1, bool>                            mUseRecipeUnlocking;
-    ::ll::TypedStorage<4, 4, int>                             mLayout;
-    ::ll::TypedStorage<4, 4, int>                             mSavedLayout;
-    ::ll::TypedStorage<1, 1, bool>                            mSmeltableFilterOn;
-    ::ll::TypedStorage<1, 1, bool>                            mSearchBarSelected;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mDelayedSearchString;
-    ::ll::TypedStorage<1, 1, bool>                            mHasInitalCategoryTabsState;
-    ::ll::TypedStorage<4, 4, int>                             mTTSPreviousIngredientId;
-    ::ll::TypedStorage<4, 4, int>                             mTicksLeftUntilCategoryTabUpdate;
-    ::ll::TypedStorage<4, 4, int>                             mTabFiltersDirty;
-    ::ll::TypedStorage<8, 48, ::HashedString>                 mRecipeTag;
-    ::ll::TypedStorage<4, 4, int>                             mSelectedLeftTab;
+    ::std::shared_ptr<::FurnaceContainerManagerController> mFurnaceContainerManagerController;
+    ::ContainerEnumName                                    mHoveredContainer;
+    ::ContainerEnumName const                              mIngredientEnumName;
+    int                                                    mStartHeldFurnaceResultTime;
+    bool                                                   mPocket;
+    bool                                                   mEntered;
+    bool                                                   mUseRecipeUnlocking;
+    int                                                    mLayout;
+    int                                                    mSavedLayout;
+    bool                                                   mSmeltableFilterOn;
+    bool                                                   mSearchBarSelected;
+    ::std::optional<::std::string>                         mDelayedSearchString;
+    bool                                                   mHasInitalCategoryTabsState;
+    int                                                    mTTSPreviousIngredientId;
+    int                                                    mTicksLeftUntilCategoryTabUpdate;
+    int                                                    mTabFiltersDirty;
+    ::HashedString                                         mRecipeTag;
+    int                                                    mSelectedLeftTab;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FurnaceScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FurnaceScreenController() /*override*/ = default;
+    virtual ~FurnaceScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -140,6 +137,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI FurnaceScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
@@ -147,6 +145,17 @@ public:
         ::ActorUniqueID                                uniqueId,
         ::HashedString const&                          recipeTag
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI FurnaceScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId,
+        ::HashedString const&                          recipeTag
+    );
+#endif
 
     MCNAPI int _findNextLeftSideTab(int dir) const;
 
@@ -166,27 +175,53 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FurnaceScreenController();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::unordered_map<int, ::FurnaceScreenController::CategoryTabInfo> const& mCategoryTabs();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId,
         ::HashedString const&                          recipeTag
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId,
+        ::HashedString const&                          recipeTag
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::ui::DirtyFlag $tick();
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::DirtyFlag $tick();
 
     MCNAPI void $onOpen();
 
@@ -198,7 +233,7 @@ public:
 
     MCNAPI void $_handlePlaceAll(::std::string const& collectionName, int index);
 
-    MCAPI void $_handlePlaceOne(::std::string const& collectionName, int index);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $_handlePlaceOne(::std::string const& collectionName, int index);
 
     MCNAPI void $_registerCoalesceOrder();
 
@@ -240,5 +275,15 @@ public:
         int                    toIndex,
         ::FadeInIconBehavior   fadeInIconBehavior
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

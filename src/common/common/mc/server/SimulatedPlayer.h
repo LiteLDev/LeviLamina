@@ -33,36 +33,32 @@ class ServerNetworkHandler;
 class ServerNetworkSystem;
 class Vec2;
 class Vec3;
-struct ActorUniqueID;
-struct DimensionType;
-struct PlayerAuthenticationInfo;
-struct VariantParameterList;
 namespace ClientBlobCache::Server { class ActiveTransfersManager; }
 namespace ScriptModuleGameTest { struct ScriptNavigationResult; }
 namespace gametest { class BaseGameTestHelper; }
 namespace mce { class UUID; }
+struct ActorUniqueID;
+struct DimensionType;
+struct PlayerAuthenticationInfo;
+struct VariantParameterList;
 // clang-format on
 
 class SimulatedPlayer : public ::ServerPlayer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::sim::MovementIntent>                                      mSimulatedMovement;
-    ::ll::TypedStorage<1, 2, ::sim::BuildIntent>                                          mBuildIntention;
-    ::ll::TypedStorage<8, 40, ::sim::LookAtIntent>                                        mLookAtIntent;
-    ::ll::TypedStorage<4, 16, ::std::optional<::BlockPos>>                                mDestroyingBlockPos;
-    ::ll::TypedStorage<1, 2, ::std::optional<uchar>>                                      mDestroyingBlockFace;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper>> mGameTestHelper;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>                                    mInputCooldownTick;
-    ::ll::TypedStorage<8, 64, ::PlayerMovementSettings>                                   mMovementSettings;
-    ::ll::TypedStorage<4, 4, float>                                                       mBaseInputSpeed;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mXuid;
-    ::ll::TypedStorage<8, 40, ::PlayerSuspendLevelStorageSaveToken const> mPlayerSuspendLevelStorageSaveToken;
+    ::sim::MovementIntent                                      mSimulatedMovement;
+    ::sim::BuildIntent                                         mBuildIntention;
+    ::sim::LookAtIntent                                        mLookAtIntent;
+    ::std::optional<::BlockPos>                                mDestroyingBlockPos;
+    ::std::optional<uchar>                                     mDestroyingBlockFace;
+    ::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper> mGameTestHelper;
+    ::std::optional<uint64>                                    mInputCooldownTick;
+    ::PlayerMovementSettings                                   mMovementSettings;
+    float                                                      mBaseInputSpeed;
+    ::std::string                                              mXuid;
+    ::PlayerSuspendLevelStorageSaveToken const                 mPlayerSuspendLevelStorageSaveToken;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SimulatedPlayer();
 
 public:
     // virtual functions
@@ -91,11 +87,14 @@ public:
     virtual ::std::shared_ptr<::ChunkViewSource> _createChunkSource(::ChunkSource& mainChunkSource) /*override*/;
 
     virtual void _updateChunkPublisherView(::Vec3 const& position, float minDistance) /*override*/;
+
+    virtual ~SimulatedPlayer() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI SimulatedPlayer(
         ::Level&                                           level,
         ::PacketSender&                                    packetSender,
@@ -113,6 +112,27 @@ public:
         bool                                               enableItemStackNetManager,
         ::EntityContext&                                   entityContext
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI SimulatedPlayer(
+        ::Level&                                           level,
+        ::PacketSender&                                    packetSender,
+        ::ServerNetworkSystem&                             network,
+        ::ClientBlobCache::Server::ActiveTransfersManager& clientCacheMirror,
+        ::GameType                                         playerGameType,
+        ::NetworkIdentifier const&                         owner,
+        ::SubClientId const                                subid,
+        ::std::function<void(::ServerPlayer&)>             playerLoadedCallback,
+        ::mce::UUID                                        uuid,
+        ::std::string const&                               deviceId,
+        ::PlayerAuthenticationType                         authType,
+        ::PlayerAuthenticationInfo const&                  authInfo,
+        int                                                maxChunkRadius,
+        bool                                               enableItemStackNetManager,
+        ::EntityContext&                                   entityContext
+    );
+#endif
 
     MCNAPI void _addMoveComponent();
 
@@ -125,78 +145,131 @@ public:
 
     MCNAPI void _updateRidingComponents();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper> getGameTestHelper() const;
+#endif
+
     MCNAPI void postAiStep();
 
     MCNAPI void preAiStep();
 
-    MCAPI void setGameTestHelper(::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper> gameTestHelper);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void setGameTestHelper(::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper> gameTestHelper);
 
-    MCAPI bool simulateAttack();
+#if defined(LL_PLAT_A)
+    MCNAPI void setXuid(::std::string const& xuid);
+#endif
 
-    MCAPI bool simulateAttack(::Actor* actor);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateAttack();
 
-    MCAPI void simulateChat(::std::string const& message);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateAttack(::Actor* actor);
 
-    MCAPI bool simulateDestroyBlock(::BlockPos const& pos, ::ScriptModuleMinecraft::ScriptFacing face);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateChat(::std::string const& message);
 
-    MCAPI bool simulateGiveItem(::ItemStack& item, bool selectSlot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool simulateDestroyBlock(::BlockPos const& pos, ::ScriptModuleMinecraft::ScriptFacing face);
 
-    MCAPI bool simulateInteract();
+#if defined(LL_PLAT_A)
+    MCNAPI void simulateDisconnect();
 
-    MCAPI bool simulateJump();
+    MCNAPI bool simulateDropSelectedItem();
 
-    MCAPI void simulateLocalMove(::Vec3 const& localDirection, float);
+    MCNAPI void simulateFly();
+#endif
 
-    MCAPI void simulateLookAt(::Actor& actor, ::sim::LookDuration lookType);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateGiveItem(::ItemStack& item, bool selectSlot);
 
-    MCAPI void simulateLookAt(::BlockPos const& blockPos, ::sim::LookDuration lookType);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateInteract();
 
-    MCAPI void simulateLookAt(::Vec3 const& pos, ::sim::LookDuration lookType);
+#if defined(LL_PLAT_A)
+    MCNAPI bool simulateInteract(::Actor& actor);
 
-    MCAPI void simulateMoveToLocation(::Vec3 const& position, float speed, bool faceTarget);
+    MCNAPI bool simulateInteract(::BlockPos const& pos, ::ScriptModuleMinecraft::ScriptFacing face);
+#endif
 
-    MCAPI ::ScriptModuleGameTest::ScriptNavigationResult simulateNavigateToEntity(::Actor& actor, float speed);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateJump();
 
-    MCAPI ::ScriptModuleGameTest::ScriptNavigationResult
-    simulateNavigateToLocation(::Vec3 const& position, float speed);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateLocalMove(::Vec3 const& localDirection, float);
 
-    MCAPI void simulateNavigateToLocations(::std::vector<::Vec3>&& positions, float speed);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateLookAt(::Actor& actor, ::sim::LookDuration lookType);
 
-    MCAPI void simulateSetBodyRotation(float degY);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateLookAt(::BlockPos const& blockPos, ::sim::LookDuration lookType);
 
-    MCAPI void simulateStopMoving();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateLookAt(::Vec3 const& pos, ::sim::LookDuration lookType);
 
-    MCAPI bool simulateUseItemInSlot(int slot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateMoveToLocation(::Vec3 const& position, float speed, bool faceTarget);
 
-    MCAPI bool simulateUseItemInSlotOnBlock(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ScriptModuleGameTest::ScriptNavigationResult simulateNavigateToEntity(
+        ::Actor& actor,
+        float    speed
+    );
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ScriptModuleGameTest::ScriptNavigationResult simulateNavigateToLocation(
+        ::Vec3 const& position,
+        float         speed
+    );
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateNavigateToLocations(::std::vector<::Vec3>&& positions, float speed);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool simulateRespawn();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateSetBodyRotation(float degY);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool simulateSetItem(::ItemStack& item, bool selectSlot, int slot);
+
+    MCNAPI void simulateStartBuildInSlot(int slot);
+
+    MCNAPI void simulateStopBuild();
+
+    MCNAPI void simulateStopDestroyingBlock();
+
+    MCNAPI void simulateStopFlying();
+
+    MCNAPI void simulateStopInteracting();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateStopMoving();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void simulateStopUsingItem();
+
+    MCNAPI bool simulateUseItem(::ItemStack& item);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateUseItemInSlot(int slot);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool simulateUseItemInSlotOnBlock(
         int                                   slot,
         ::BlockPos const&                     pos,
         ::ScriptModuleMinecraft::ScriptFacing face,
         ::Vec3 const&                         facePos
     );
 
-    MCAPI bool simulateUseItemOnBlock(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool simulateUseItemOnBlock(
         ::ItemStack&                          item,
         ::BlockPos const&                     pos,
         ::ScriptModuleMinecraft::ScriptFacing face,
         ::Vec3 const&                         facePos
     );
 
-    MCAPI void simulateWorldMove(::Vec3 const& worldDirection, float);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateWorldMove(::Vec3 const& worldDirection, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SimulatedPlayer();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::SimulatedPlayer* create(
-        ::std::string const&                                  name,
-        ::Vec3 const&                                         spawnPos,
-        ::DimensionType                                       dimensionId,
-        ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler> serverNetworkHandler,
-        ::std::string const&                                  xuid,
-        ::std::optional<::ActorUniqueID>                      idOverride
-    );
-
+#if !defined(LL_PLAT_A)
     MCAPI static ::SimulatedPlayer* create(
         ::std::string const&                                  name,
         ::Vec3 const&                                         spawnPos,
@@ -208,14 +281,45 @@ public:
         ::std::string const&                                  xuid,
         ::std::optional<::ActorUniqueID>                      idOverride
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::SimulatedPlayer* create(
+        ::std::string const&                                  name,
+        ::Vec3 const&                                         spawnPos,
+        ::Vec3 const&                                         spawnPosDelta,
+        ::Vec2 const&                                         spawnRotation,
+        bool const                                            spawnLoadedFromSave,
+        ::DimensionType                                       dimensionId,
+        ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler> serverNetworkHandler,
+        ::std::string const&                                  xuid,
+        ::std::optional<::ActorUniqueID>                      idOverride
+    );
+#endif
+
+    MCNAPI static ::SimulatedPlayer* create(
+        ::std::string const&                                  name,
+        ::Vec3 const&                                         spawnPos,
+        ::DimensionType                                       dimensionId,
+        ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler> serverNetworkHandler,
+        ::std::string const&                                  xuid,
+        ::std::optional<::ActorUniqueID>                      idOverride
+    );
+
+#if !defined(LL_PLAT_A)
     MCAPI static ::SimulatedPlayer* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::SimulatedPlayer* tryGetFromEntity(::EntityContext& entity, bool const includeRemoved);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::Level&                                           level,
         ::PacketSender&                                    packetSender,
         ::ServerNetworkSystem&                             network,
@@ -232,6 +336,35 @@ public:
         bool                                               enableItemStackNetManager,
         ::EntityContext&                                   entityContext
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Level&                                           level,
+        ::PacketSender&                                    packetSender,
+        ::ServerNetworkSystem&                             network,
+        ::ClientBlobCache::Server::ActiveTransfersManager& clientCacheMirror,
+        ::GameType                                         playerGameType,
+        ::NetworkIdentifier const&                         owner,
+        ::SubClientId const                                subid,
+        ::std::function<void(::ServerPlayer&)>             playerLoadedCallback,
+        ::mce::UUID                                        uuid,
+        ::std::string const&                               deviceId,
+        ::PlayerAuthenticationType                         authType,
+        ::PlayerAuthenticationInfo const&                  authInfo,
+        int                                                maxChunkRadius,
+        bool                                               enableItemStackNetManager,
+        ::EntityContext&                                   entityContext
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -247,15 +380,23 @@ public:
 
     MCNAPI ::PlayerMovementSettings const& $getMovementSettings() const;
 
-    MCAPI void
-    $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
 
     MCNAPI int $_getSpawnChunkLimit() const;
 
-    MCAPI ::std::shared_ptr<::ChunkViewSource> $_createChunkSource(::ChunkSource& mainChunkSource);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::ChunkViewSource> $_createChunkSource(
+        ::ChunkSource& mainChunkSource
+    );
 
     MCNAPI void $_updateChunkPublisherView(::Vec3 const& position, float minDistance);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

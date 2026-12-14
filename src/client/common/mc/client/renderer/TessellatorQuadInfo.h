@@ -9,8 +9,8 @@ struct TessellatorQuadInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar>   facing;
-    ::ll::TypedStorage<1, 1, uchar>   twoFace;
-    ::ll::TypedStorage<4, 12, ::Vec3> centroid;
+    uchar  facing;
+    uchar  twoFace;
+    ::Vec3 centroid;
     // NOLINTEND
 };

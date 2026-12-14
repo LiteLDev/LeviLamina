@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct SkyboxIdentifierComponent {};
+// auto generated inclusion list
+#include "mc/world/level/biome/components/BiomeComponentBase.h"
+
+struct SkyboxIdentifierComponent : public ::BiomeComponentBase {};

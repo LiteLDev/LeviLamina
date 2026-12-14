@@ -8,15 +8,25 @@ struct GameEventMovementTrackingComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mEmitMove;
-    ::ll::TypedStorage<1, 1, bool> mEmitSwim;
-    ::ll::TypedStorage<1, 1, bool> mEmitFlap;
+    bool mEmitMove;
+    bool mEmitSwim;
+    bool mEmitFlap;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool const& DEFAULT_EMIT_FLAP();
+
+    MCNAPI static bool const& DEFAULT_EMIT_MOVE();
+
+    MCNAPI static bool const& DEFAULT_EMIT_SWIM();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

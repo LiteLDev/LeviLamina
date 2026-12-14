@@ -2,12 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BlockPos;
+#endif
 class IConstBlockSource;
 class StrictEntityContext;
 class TickWorldComponent;
@@ -21,9 +20,12 @@ struct MobWalkAnimationComponent;
 struct StateVectorComponent;
 struct TickingSystemWithInfo;
 struct VehicleInputIntentComponent;
+template <typename T0> class Optional;
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 namespace InitialTickFilterSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::TickingSystemWithInfo createTickingAreaFilterSystem();
@@ -49,6 +51,12 @@ MCNAPI void validChunkFilterTickEntity(
     bool                                      resetAnimation,
     ::IConstBlockSource const&                region
 );
+
+#if defined(LL_PLAT_A)
+MCNAPI ::TickingSystemWithInfo createValidChunkFilterSystem();
+
+MCNAPI bool hasInvalidBlock(::IConstBlockSource const& region, ::BlockPos const& blockPos);
+#endif
 // NOLINTEND
 
 } // namespace InitialTickFilterSystem

@@ -8,25 +8,23 @@ class EventBasedExponentialMovingAverage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk79fa8e;
-    ::ll::UntypedStorage<8, 8>  mUnkf76000;
-    ::ll::UntypedStorage<8, 8>  mUnk2f3283;
-    ::ll::UntypedStorage<8, 8>  mUnk102f8c;
-    ::ll::UntypedStorage<8, 16> mUnk2755a8;
+    ::ll::UntypedStorage<8, 8>  mUnk582a41;
+    ::ll::UntypedStorage<8, 8>  mUnk65f638;
+    ::ll::UntypedStorage<8, 8>  mUnk28aaa6;
+    ::ll::UntypedStorage<8, 8>  mUnk8fb2a2;
+    ::ll::UntypedStorage<8, 16> mUnk3e6be8;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EventBasedExponentialMovingAverage& operator=(EventBasedExponentialMovingAverage const&);
-    EventBasedExponentialMovingAverage(EventBasedExponentialMovingAverage const&);
-    EventBasedExponentialMovingAverage();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI explicit EventBasedExponentialMovingAverage(int half_time);
+
     MCNAPI void AddSample(int64 now, int sample);
 
-    MCNAPI explicit EventBasedExponentialMovingAverage(int half_time);
+#if defined(LL_PLAT_A)
+    MCNAPI double GetConfidenceInterval() const;
+#endif
 
     MCNAPI void Reset();
 
@@ -34,9 +32,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EventBasedExponentialMovingAverage& operator=(EventBasedExponentialMovingAverage const&);
+    EventBasedExponentialMovingAverage();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(int half_time);
+    MCNAPI void* $constructor(int half_time);
     // NOLINTEND
 };
 

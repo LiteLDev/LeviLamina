@@ -32,6 +32,8 @@ public:
 
     virtual bool
     moveTo(::NavigationComponent& parent, ::Mob& mob, ::std::unique_ptr<::Path> newPath, float speed) /*override*/;
+
+    virtual ~FloatNavigation() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -48,8 +50,6 @@ public:
     MCNAPI bool $moveTo(::NavigationComponent& parent, ::Mob& mob, ::Actor const& target, float speed);
 
     MCNAPI bool $moveTo(::NavigationComponent& parent, ::Mob& mob, ::std::unique_ptr<::Path> newPath, float speed);
-
-
     // NOLINTEND
 
 public:

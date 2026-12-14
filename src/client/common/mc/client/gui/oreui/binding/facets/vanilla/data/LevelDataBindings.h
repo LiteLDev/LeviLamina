@@ -19,80 +19,37 @@ struct LevelDataBindings {
 public:
     // LevelDataBindings inner types declare
     // clang-format off
-    struct General;
     struct Advanced;
-    struct Multiplayer;
     struct Cheats;
+    struct General;
+    struct Multiplayer;
     struct ResourcePacks;
     // clang-format on
 
     // LevelDataBindings inner types define
-    struct General {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                mIsDirty;
-        ::ll::TypedStorage<8, 8, ::LevelDataWrapper&> mLevelData;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        General(General const&);
-        General();
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI int getDifficulty() const;
-
-        MCNAPI int getGameMode() const;
-
-        MCNAPI bool getPlayerHasDied() const;
-
-        MCAPI ::std::string const& getWorldName() const;
-
-        MCNAPI bool isHardcore() const;
-
-        MCNAPI ::OreUI::LevelDataBindings::General& operator=(::OreUI::LevelDataBindings::General const& rhs);
-
-        MCNAPI bool operator==(::OreUI::LevelDataBindings::General const& rhs) const;
-
-        MCNAPI void setDifficulty(int intDifficulty);
-
-        MCNAPI void setGameMode(int mode);
-
-        MCNAPI void setIsHardcore(bool isHardcore);
-
-        MCNAPI void setWorldName(::std::string const& name);
-        // NOLINTEND
-    };
-
     struct Advanced {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                            mIsDirty;
-        ::ll::TypedStorage<8, 8, ::LevelDataWrapper&>             mLevelData;
-        ::ll::TypedStorage<4, 4, ::GeneratorType>                 mInitialGeneratorType;
-        ::ll::TypedStorage<8, 32, ::std::string>                  mRespawnRadiusString;
-        ::ll::TypedStorage<1, 1, bool>                            mSeedFeatureEnabled;
-        ::ll::TypedStorage<8, 32, ::std::string>                  mWorldSeed;
-        ::ll::TypedStorage<1, 1, bool>                            mSleepSkipNight;
-        ::ll::TypedStorage<4, 4, int>                             mSleepSkipNightPercent;
-        ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mFlatWorldPresetIdStr;
+        bool                           mIsDirty;
+        ::LevelDataWrapper&            mLevelData;
+        ::GeneratorType                mInitialGeneratorType;
+        ::std::string                  mRespawnRadiusString;
+        bool                           mSeedFeatureEnabled;
+        ::std::string                  mWorldSeed;
+        bool                           mSleepSkipNight;
+        int                            mSleepSkipNightPercent;
+        ::std::optional<::std::string> mFlatWorldPresetIdStr;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Advanced(Advanced const&);
-        Advanced();
 
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~Advanced();
+
         MCNAPI ::std::optional<::std::string> const& getFlatWorldPreset();
 
-        MCAPI ::GeneratorType getGeneratorType() const;
+        LL_PLATVAL_SC(MCNAPI, MCAPI)::GeneratorType getGeneratorType() const;
 
         MCNAPI bool getRecipesUnlock() const;
 
@@ -130,15 +87,15 @@ public:
 
         MCNAPI bool getUseTileDrops() const;
 
-        MCFOLD ::std::string const& getWorldSeed() const;
+        LL_PLATVAL_SC(MCNAPI, MCFOLD)::std::string const& getWorldSeed() const;
 
         MCNAPI ::OreUI::LevelDataBindings::Advanced& operator=(::OreUI::LevelDataBindings::Advanced const& rhs);
 
         MCNAPI bool operator==(::OreUI::LevelDataBindings::Advanced const& rhs) const;
 
-        MCAPI void setFlatWorldPreset(::std::string const& idStr);
+        LL_PLATVAL_SC(MCNAPI, MCAPI) void setFlatWorldPreset(::std::string const& idStr);
 
-        MCAPI void setGeneratorType(::GeneratorType generatorType);
+        LL_PLATVAL_SC(MCNAPI, MCAPI) void setGeneratorType(::GeneratorType generatorType);
 
         MCNAPI void setRecipesUnlock(bool recipesUnlock);
 
@@ -176,83 +133,26 @@ public:
 
         MCNAPI void setUseTileDrops(bool useTileDrops);
 
-        MCAPI void setWorldSeed(::std::string const& worldSeedString);
+        LL_PLATVAL_SC(MCNAPI, MCAPI) void setWorldSeed(::std::string const& worldSeedString);
+        // NOLINTEND
 
-        MCNAPI ~Advanced();
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Advanced(::LevelDataWrapper&, bool);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Advanced();
+        Advanced(Advanced const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
-        // NOLINTEND
-    };
-
-    struct Multiplayer {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                mIsDirty;
-        ::ll::TypedStorage<8, 8, ::LevelDataWrapper&> mLevelData;
-        ::ll::TypedStorage<1, 1, bool>                mMultiplayerSupported;
-        ::ll::TypedStorage<1, 1, bool>                mPlatformBroadcastingSupported;
-        ::ll::TypedStorage<1, 1, bool>                mPlatformBroadcastOptionModifiable;
-        ::ll::TypedStorage<1, 1, bool>                mPlatformBroadcastInviteOptionSupported;
-        ::ll::TypedStorage<1, 1, bool>                mPlatformBroadcastFriendsOfFriendsOptionSupported;
-        ::ll::TypedStorage<4, 4, ::WorldSettingsRules::GeneralMultiplayerWarningState> mGeneralMultiplayerWarningState;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Multiplayer(Multiplayer const&);
-        Multiplayer();
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI ::WorldSettingsRules::GeneralMultiplayerWarningState getGeneralMultiplayerWarningState() const;
-
-        MCNAPI int getMsPlayerAccess() const;
-
-        MCNAPI bool getMultiplayerGameEnabled() const;
-
-        MCNAPI bool getMultiplayerSupported() const;
-
-        MCNAPI int getPlatformPlayerAccess() const;
-
-        MCNAPI bool getPlatformPlayerAccessEnabled() const;
-
-        MCNAPI bool getPlatformPlayerAccessSupported() const;
-
-        MCNAPI bool getPlatformPlayerFriendsOfFriendsAccessSupported() const;
-
-        MCNAPI bool getPlatformPlayerInviteAccessSupported() const;
-
-        MCNAPI int getPlayerPermissions() const;
-
-        MCNAPI int getPlayerWaypointsMode() const;
-
-        MCNAPI bool getUseFriendlyFire() const;
-
-        MCNAPI bool getVisibleToLanPlayers() const;
-
-        MCNAPI ::OreUI::LevelDataBindings::Multiplayer& operator=(::OreUI::LevelDataBindings::Multiplayer const& rhs);
-
-        MCNAPI bool operator==(::OreUI::LevelDataBindings::Multiplayer const& rhs) const;
-
-        MCNAPI void setMsPlayerAccess(int intMsPlayerAccess);
-
-        MCNAPI void setMultiplayerGameEnabled(bool useMultiplayerGame);
-
-        MCNAPI void setPlatformPlayerAccess(int intPlatformPlayerAccess);
-
-        MCNAPI void setPlayerPermissions(int intPlayerPermissionLevel);
-
-        MCNAPI void setPlayerWaypointsMode(int playerWaypointsMode);
-
-        MCNAPI void setUseFriendlyFire(bool useFriendlyFire);
-
-        MCNAPI void setVisibleToLanPlayers(bool useVisibleToLanPlayers);
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -260,20 +160,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                mIsDirty;
-        ::ll::TypedStorage<8, 8, ::LevelDataWrapper&> mLevelData;
-        ::ll::TypedStorage<4, 4, int>                 mInitialTimeOfDay;
-        ::ll::TypedStorage<8, 32, ::std::string>      mRandomTickSpeedString;
+        bool                mIsDirty;
+        ::LevelDataWrapper& mLevelData;
+        int                 mInitialTimeOfDay;
+        ::std::string       mRandomTickSpeedString;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Cheats(Cheats const&);
-        Cheats();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~Cheats();
+#endif
+
         MCNAPI bool getCheatsEnabled() const;
 
         MCNAPI int getDaylightCycle() const;
@@ -317,14 +216,163 @@ public:
         MCNAPI void setUseCommandBlocks(bool useCommandBlocks);
 
         MCNAPI void setUseWeatherCycle(bool useCycles);
+        // NOLINTEND
 
-        MCNAPI ~Cheats();
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit Cheats(::LevelDataWrapper&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        Cheats();
+        Cheats(Cheats const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        Cheats();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct General {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        bool                mIsDirty;
+        ::LevelDataWrapper& mLevelData;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI int getDifficulty() const;
+
+        MCNAPI int getGameMode() const;
+
+        MCNAPI bool getPlayerHasDied() const;
+
+        LL_PLATVAL_SC(MCNAPI, MCAPI)::std::string const& getWorldName() const;
+
+        MCNAPI bool isHardcore() const;
+
+        MCNAPI ::OreUI::LevelDataBindings::General& operator=(::OreUI::LevelDataBindings::General const& rhs);
+
+        MCNAPI bool operator==(::OreUI::LevelDataBindings::General const& rhs) const;
+
+        MCNAPI void setDifficulty(int intDifficulty);
+
+        MCNAPI void setGameMode(int mode);
+
+        MCNAPI void setIsHardcore(bool isHardcore);
+
+        MCNAPI void setWorldName(::std::string const& name);
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit General(::LevelDataWrapper&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        General();
+        // NOLINTEND
+    };
+
+    struct Multiplayer {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        bool                                                 mIsDirty;
+        ::LevelDataWrapper&                                  mLevelData;
+        bool                                                 mMultiplayerSupported;
+        bool                                                 mPlatformBroadcastingSupported;
+        bool                                                 mPlatformBroadcastOptionModifiable;
+        bool                                                 mPlatformBroadcastInviteOptionSupported;
+        bool                                                 mPlatformBroadcastFriendsOfFriendsOptionSupported;
+        ::WorldSettingsRules::GeneralMultiplayerWarningState mGeneralMultiplayerWarningState;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ::WorldSettingsRules::GeneralMultiplayerWarningState getGeneralMultiplayerWarningState() const;
+
+        MCNAPI int getMsPlayerAccess() const;
+
+        MCNAPI bool getMultiplayerGameEnabled() const;
+
+        MCNAPI bool getMultiplayerSupported() const;
+
+        MCNAPI int getPlatformPlayerAccess() const;
+
+        MCNAPI bool getPlatformPlayerAccessEnabled() const;
+
+        MCNAPI bool getPlatformPlayerAccessSupported() const;
+
+        MCNAPI bool getPlatformPlayerFriendsOfFriendsAccessSupported() const;
+
+        MCNAPI bool getPlatformPlayerInviteAccessSupported() const;
+
+        MCNAPI int getPlayerPermissions() const;
+
+        MCNAPI int getPlayerWaypointsMode() const;
+
+        MCNAPI bool getUseFriendlyFire() const;
+
+        MCNAPI bool getVisibleToLanPlayers() const;
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool hasConfirmedPlatformLockedContent() const;
+#endif
+
+        MCNAPI ::OreUI::LevelDataBindings::Multiplayer& operator=(::OreUI::LevelDataBindings::Multiplayer const& rhs);
+
+        MCNAPI bool operator==(::OreUI::LevelDataBindings::Multiplayer const& rhs) const;
+
+#if defined(LL_PLAT_A)
+        MCNAPI void setConfirmedPlatformLockedContent(bool value);
+#endif
+
+        MCNAPI void setMsPlayerAccess(int intMsPlayerAccess);
+
+        MCNAPI void setMultiplayerGameEnabled(bool useMultiplayerGame);
+
+        MCNAPI void setPlatformPlayerAccess(int intPlatformPlayerAccess);
+
+        MCNAPI void setPlayerPermissions(int intPlayerPermissionLevel);
+
+        MCNAPI void setPlayerWaypointsMode(int playerWaypointsMode);
+
+        MCNAPI void setUseFriendlyFire(bool useFriendlyFire);
+
+        MCNAPI void setVisibleToLanPlayers(bool useVisibleToLanPlayers);
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Multiplayer(::LevelDataWrapper&, bool);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Multiplayer();
         // NOLINTEND
     };
 
@@ -332,15 +380,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                mIsDirty;
-        ::ll::TypedStorage<8, 8, ::LevelDataWrapper&> mLevelData;
+        bool                mIsDirty;
+        ::LevelDataWrapper& mLevelData;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ResourcePacks& operator=(ResourcePacks const&);
-        ResourcePacks(ResourcePacks const&);
-        ResourcePacks();
 
     public:
         // member functions
@@ -349,31 +391,47 @@ public:
 
         MCNAPI void setUseSharedPacks(bool value);
         // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit ResourcePacks(::LevelDataWrapper&);
+
+        ::OreUI::LevelDataBindings::ResourcePacks&
+        operator=(::OreUI::LevelDataBindings::ResourcePacks const&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ResourcePacks();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::OreUI::LevelDataBindings::General>               mGeneral;
-    ::ll::TypedStorage<8, 144, ::OreUI::LevelDataBindings::Advanced>             mAdvanced;
-    ::ll::TypedStorage<8, 32, ::OreUI::LevelDataBindings::Multiplayer>           mMultiplayer;
-    ::ll::TypedStorage<8, 56, ::OreUI::LevelDataBindings::Cheats>                mCheats;
-    ::ll::TypedStorage<8, 16, ::OreUI::LevelDataBindings::ResourcePacks>         mResourcePacks;
-    ::ll::TypedStorage<1, 1, bool>                                               mAchievementsPermanentlyDisabled;
-    ::ll::TypedStorage<1, 1, bool>                                               mHasBehaviourPack;
-    ::ll::TypedStorage<8, 32, ::std::string>                                     mInitialTemplateLoadID;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::ExperimentalFeatureToggle>> mExperimentalFeatureToggles;
+    ::OreUI::LevelDataBindings::General               mGeneral;
+    ::OreUI::LevelDataBindings::Advanced              mAdvanced;
+    ::OreUI::LevelDataBindings::Multiplayer           mMultiplayer;
+    ::OreUI::LevelDataBindings::Cheats                mCheats;
+    ::OreUI::LevelDataBindings::ResourcePacks         mResourcePacks;
+    bool                                              mAchievementsPermanentlyDisabled;
+    bool                                              mHasBehaviourPack;
+    ::std::string                                     mInitialTemplateLoadID;
+    ::std::vector<::OreUI::ExperimentalFeatureToggle> mExperimentalFeatureToggles;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelDataBindings(LevelDataBindings const&);
-    LevelDataBindings();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI LevelDataBindings(::LevelDataWrapper& levelData, ::TrialManager const& trialManager);
+
+    MCNAPI ~LevelDataBindings();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool getHasBehaviourPacksForAchievements() const;
+#endif
 
     MCNAPI ::std::string getInitialTemplateLoadID() const;
 
@@ -385,29 +443,44 @@ public:
 
     MCNAPI bool isUsingTemplate() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator!=(::OreUI::LevelDataBindings const& rhs) const;
+#endif
+
     MCNAPI ::OreUI::LevelDataBindings& operator=(::OreUI::LevelDataBindings const& rhs);
 
     MCNAPI bool operator==(::OreUI::LevelDataBindings const& rhs) const;
 
     MCNAPI void reset(::LevelDataWrapper& levelData, ::TrialManager const& trialManager);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool setHasBehaviourPacksForAchievements(bool hasBehaviourPacks);
+
+    MCNAPI void setInitialTemplateLoadID(::std::string const& templateId);
+#endif
+
     MCNAPI void setWorldTemplateOptionLocked(bool worldTemplateOptionLocked);
 
     MCNAPI void updateCheatsForLevelDataChange();
+    // NOLINTEND
 
-    MCNAPI ~LevelDataBindings();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelDataBindings();
+    LevelDataBindings(LevelDataBindings const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::LevelDataWrapper& levelData, ::TrialManager const& trialManager);
+    MCNAPI void* $constructor(::LevelDataWrapper& levelData, ::TrialManager const& trialManager);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

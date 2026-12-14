@@ -4,7 +4,7 @@
 
 namespace Bedrock::Detail {
 
-template <int T0>
+template <bool T0>
 class CheckSingleConsumer {};
 
 } // namespace Bedrock::Detail

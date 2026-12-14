@@ -6,17 +6,17 @@ struct FrameAllocationCount {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mActorCount;
-    ::ll::TypedStorage<4, 4, uint> mTotalRenderControllerCount;
-    ::ll::TypedStorage<4, 4, uint> mUniqueRenderControllerCount;
-    ::ll::TypedStorage<4, 4, uint> mMaximumDrawCount;
-    ::ll::TypedStorage<4, 4, uint> mPartVisibilityCount;
-    ::ll::TypedStorage<4, 4, uint> mTotalMaterials;
-    ::ll::TypedStorage<4, 4, uint> mTotalTextures;
-    ::ll::TypedStorage<4, 4, uint> mResourceExpressionCount;
-    ::ll::TypedStorage<4, 4, uint> mOverlayColorCount;
-    ::ll::TypedStorage<4, 4, uint> mChangeColorCount;
-    ::ll::TypedStorage<4, 4, uint> mMultiplicitiveTintColorCount;
-    ::ll::TypedStorage<4, 4, uint> mUvAnimCount;
+    uint mActorCount;
+    uint mTotalRenderControllerCount;
+    uint mUniqueRenderControllerCount;
+    uint mMaximumDrawCount;
+    uint mPartVisibilityCount;
+    uint mTotalMaterials;
+    uint mTotalTextures;
+    uint mResourceExpressionCount;
+    uint mOverlayColorCount;
+    uint mChangeColorCount;
+    uint mMultiplicitiveTintColorCount;
+    uint mUvAnimCount;
     // NOLINTEND
 };

@@ -7,8 +7,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct ConstDeserializeDataParams;
 namespace SharedTypes::v1_20_80 { struct ParticleEffectComponent; }
+struct ConstDeserializeDataParams;
 // clang-format on
 
 namespace ParticleSystem {
@@ -31,13 +31,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mName;
+    ::HashedString mName;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EffectComponentBase() = default;
+    virtual ~EffectComponentBase();
 
     virtual void initializeFromData(::SharedTypes::v1_20_80::ParticleEffectComponent& data) = 0;
 
@@ -48,6 +48,28 @@ public:
     virtual ::ParticleSystem::EffectComponentBase::EffectComponentType getParticleComponentType() const;
 
     virtual int getSortOrderNumber() const;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::HashedString const& getComponentName() const;
+
+    MCNAPI void setComponentName(::HashedString const& name);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EffectComponentBase() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

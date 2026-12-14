@@ -16,9 +16,25 @@ struct BaseMoveToBlockGoalDefinition : public ::SharedTypes::BaseMoveToGoalDefin
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mSearchCount;
-    ::ll::TypedStorage<4, 4, int> mSearchHeight;
-    ::ll::TypedStorage<4, 4, int> mSearchRange;
+    int mSearchCount;
+    int mSearchHeight;
+    int mSearchRange;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BaseMoveToBlockGoalDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BaseMoveToBlockGoalDefinition() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -30,7 +46,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };
 

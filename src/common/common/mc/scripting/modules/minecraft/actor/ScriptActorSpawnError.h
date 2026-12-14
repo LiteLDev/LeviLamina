@@ -15,13 +15,15 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptActorSpawnError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptActorSpawnError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptActorSpawnError(::ActorValidationError error);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorSpawnError();
     // NOLINTEND
 
 public:
@@ -33,7 +35,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ActorValidationError error);
+    MCNAPI void* $constructor(::ActorValidationError error);
     // NOLINTEND
 };
 

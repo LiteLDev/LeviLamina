@@ -20,39 +20,63 @@ public:
     // clang-format on
 
     // FocusShortcutRegistry inner types define
+    using FocusNodeId = uint;
+
     struct Shortcut {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::OreUI::GamepadButton> button;
-        ::ll::TypedStorage<8, 32, ::std::string>         locKey;
+        ::OreUI::GamepadButton button;
+        ::std::string          locKey;
         // NOLINTEND
     };
-
-    using FocusNodeId = uint;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OreUI::FocusNavigationController const&> mController;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::std::vector<::OreUI::FocusShortcutRegistry::Shortcut>>>
-        mShortcuts;
+    ::OreUI::FocusNavigationController const&                                           mController;
+    ::std::unordered_map<uint, ::std::vector<::OreUI::FocusShortcutRegistry::Shortcut>> mShortcuts;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FocusShortcutRegistry& operator=(FocusShortcutRegistry const&);
-    FocusShortcutRegistry(FocusShortcutRegistry const&);
-    FocusShortcutRegistry();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit FocusShortcutRegistry(::OreUI::FocusNavigationController const& controller);
+#endif
+
     MCNAPI void clear();
 
     MCNAPI uint findOwner(::OreUI::GamepadButton button) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void removeShortcuts(uint id);
+#endif
+
     MCNAPI void setShortcuts(uint id, ::std::vector<::OreUI::FocusShortcutRegistry::Shortcut> shortcuts);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit FocusShortcutRegistry(::OreUI::FocusNavigationController const& controller);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FocusShortcutRegistry& operator=(FocusShortcutRegistry const&);
+    FocusShortcutRegistry();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::OreUI::FocusNavigationController const& controller);
+#endif
     // NOLINTEND
 };
 

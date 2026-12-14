@@ -8,17 +8,20 @@ struct ReplacementResults {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkba8f31;
-    ::ll::UntypedStorage<4, 4> mUnk949692;
-    ::ll::UntypedStorage<4, 4> mUnk3dbdc9;
-    ::ll::UntypedStorage<4, 4> mUnkafc55d;
+    ::ll::UntypedStorage<4, 4> mUnkb630e6;
+    ::ll::UntypedStorage<4, 4> mUnk572316;
+    ::ll::UntypedStorage<4, 4> mUnk148442;
+    ::ll::UntypedStorage<4, 4> mUnke64933;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ReplacementResults& operator=(ReplacementResults const&);
-    ReplacementResults(ReplacementResults const&);
     ReplacementResults();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Util

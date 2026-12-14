@@ -11,20 +11,30 @@ class GameRulesChangedPacketData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::GameRule>> mRules;
+    ::std::vector<::GameRule> mRules;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void setRules(::std::vector<::GameRule> rules);
-
+#if !defined(LL_PLAT_A)
     MCAPI ~GameRulesChangedPacketData();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addRule(::GameRule const& rule);
+
+    MCNAPI ::std::vector<::GameRule> const& getRules() const;
+#endif
+
+    MCNAPI void setRules(::std::vector<::GameRule> rules);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+#if !defined(LL_PLAT_A)
+    MCFOLD void $destructor();
+#endif
     // NOLINTEND
 };

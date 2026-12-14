@@ -23,6 +23,8 @@ public:
         ::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs,
         uchar const                                         numCrafts
     ) /*override*/;
+
+    virtual ~ContainerScreenValidationCrafting() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -33,8 +35,6 @@ public:
 
     MCNAPI ::ContainerValidationCraftResult
     $getCraftResults(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar const numCrafts);
-
-
     // NOLINTEND
 
 public:

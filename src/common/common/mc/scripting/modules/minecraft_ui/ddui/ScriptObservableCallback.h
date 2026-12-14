@@ -2,12 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/script_engine/scripting/Closure.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0, typename... T1> class Closure; }
 // clang-format on
 
 namespace ScriptModuleMinecraftServerUI {
@@ -16,15 +14,9 @@ class ScriptObservableCallback {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk8e4645;
-    ::ll::UntypedStorage<8, 16> mUnk176906;
+    ::ll::UntypedStorage<8, 32> mUnkb366d2;
+    ::ll::UntypedStorage<8, 16> mUnkf1933f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptObservableCallback& operator=(ScriptObservableCallback const&);
-    ScriptObservableCallback(ScriptObservableCallback const&);
-    ScriptObservableCallback();
 
 public:
     // member functions
@@ -36,9 +28,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptObservableCallback(::ScriptModuleMinecraftServerUI::ScriptObservableCallback const&) = default;
+
+    ScriptObservableCallback(::ScriptModuleMinecraftServerUI::ScriptObservableCallback&&) = default;
+
+    ::ScriptModuleMinecraftServerUI::ScriptObservableCallback&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptObservableCallback const&) = default;
+
+    ::ScriptModuleMinecraftServerUI::ScriptObservableCallback&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptObservableCallback&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptObservableCallback();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::variant<::Scripting::Closure<void()>, ::std::function<void()>> callback,
         ::Scripting::WeakLifetimeScope&                                       scope
     );

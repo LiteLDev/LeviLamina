@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace Scripting { struct ErrorBinding; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraftNet {
@@ -28,19 +30,31 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkfe45a9;
+    ::ll::UntypedStorage<4, 4> mUnked6bc3;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSerializableParseError(
+        ::ScriptModuleMinecraftNet::ScriptSerializableParseError::Reason,
+        ::std::string const&
+    );
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptSerializableParseError& operator=(ScriptSerializableParseError const&);
-    ScriptSerializableParseError(ScriptSerializableParseError const&);
     ScriptSerializableParseError();
+    // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::ErrorBinding bind();
+#endif
     // NOLINTEND
 };
 

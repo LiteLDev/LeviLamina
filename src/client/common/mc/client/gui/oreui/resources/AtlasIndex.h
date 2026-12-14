@@ -12,35 +12,51 @@ public:
     // clang-format on
 
     // AtlasIndex inner types define
-    struct ItemEntry {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, ushort> mU;
-        ::ll::TypedStorage<2, 2, ushort> mV;
-        ::ll::TypedStorage<8, 8, uint64> mImageId;
-        // NOLINTEND
-    };
-
+#if defined(LL_PLAT_C)
     using AtlasIndexContainer = ::std::map<::std::string, ::OreUI::AtlasIndex::ItemEntry>;
 
     using AtlasIndexIterator = ::std::_Tree_iterator<
         ::std::_Tree_val<::std::_Tree_simple_types<::std::pair<::std::string const, ::OreUI::AtlasIndex::ItemEntry>>>>;
+#endif
+
+    struct ItemEntry {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ushort mU;
+        ushort mV;
+        uint64 mImageId;
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                                       mTextureWidth;
-    ::ll::TypedStorage<4, 4, uint>                                                       mTextureHeight;
-    ::ll::TypedStorage<4, 4, uint>                                                       mThumbnailWidth;
-    ::ll::TypedStorage<4, 4, uint>                                                       mThumbnailHeight;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::OreUI::AtlasIndex::ItemEntry>> mItems;
+#if defined(LL_PLAT_C)
+    uint                                                      mTextureWidth;
+    uint                                                      mTextureHeight;
+    uint                                                      mThumbnailWidth;
+    uint                                                      mThumbnailHeight;
+    ::std::map<::std::string, ::OreUI::AtlasIndex::ItemEntry> mItems;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void addItem(::std::string const& item, ::OreUI::AtlasIndex::ItemEntry const& entry);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    AtlasIndex() = default;
+
+    ~AtlasIndex() = default;
+#endif
     // NOLINTEND
 };
 

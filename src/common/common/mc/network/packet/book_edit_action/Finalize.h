@@ -8,36 +8,41 @@ struct Finalize {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mTitle;
-    ::ll::TypedStorage<8, 32, ::std::string> mAuthor;
-    ::ll::TypedStorage<8, 32, ::std::string> mXuid;
+    ::std::string mTitle;
+    ::std::string mAuthor;
+    ::std::string mXuid;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Finalize& operator=(Finalize const&);
-    Finalize();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI Finalize(::BookEditAction::Finalize const&);
 
-    MCNAPI bool operator==(::BookEditAction::Finalize const&) const;
-
+#if !defined(LL_PLAT_A)
     MCNAPI ~Finalize();
+#endif
+
+    MCNAPI bool operator==(::BookEditAction::Finalize const&) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Finalize& operator=(Finalize const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BookEditAction::Finalize const&);
+    MCNAPI void* $constructor(::BookEditAction::Finalize const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

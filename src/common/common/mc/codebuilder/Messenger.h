@@ -28,17 +28,13 @@ class Messenger : public ::CodeBuilder::IMessenger {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::CodeBuilder::IClient>> mCodeBuilderClient;
+    ::Bedrock::NonOwnerPointer<::CodeBuilder::IClient> mCodeBuilderClient;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Messenger();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Messenger() /*override*/ = default;
+    virtual ~Messenger() /*override*/;
 
     virtual void
     onAgentAction(::AgentActionType actionType, ::std::string const& requestId, ::Json::Value const& result) const
@@ -171,13 +167,37 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit Messenger(::Bedrock::NonOwnerPointer<::CodeBuilder::IClient> codeBuilderClient);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit Messenger(::Bedrock::NonOwnerPointer<::CodeBuilder::IClient> codeBuilderClient);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Messenger();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NonOwnerPointer<::CodeBuilder::IClient> codeBuilderClient);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::CodeBuilder::IClient> codeBuilderClient);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -300,8 +320,16 @@ public:
         ::ItemInstance const&   tradedFor,
         int                     traderEmeraldCount
     ) const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForCommandOutputObserver();
+#endif
     // NOLINTEND
 };
 

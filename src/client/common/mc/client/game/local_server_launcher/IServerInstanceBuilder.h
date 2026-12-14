@@ -16,13 +16,13 @@ class LevelStorage;
 class ResourcePackManager;
 class Scheduler;
 class ServerInstance;
-struct NetworkSettingOptions;
-struct PlayerMovementSettings;
-struct ScriptSettings;
 namespace Core { class FileStorageArea; }
 namespace Editor { struct EditorInitParams; }
 namespace ServerInitialization { class IServerInitializer; }
 namespace ServerInitialization { struct ServerInitResult; }
+struct NetworkSettingOptions;
+struct PlayerMovementSettings;
+struct ScriptSettings;
 // clang-format on
 
 namespace LocalServerLauncher {

@@ -4,10 +4,10 @@
 
 namespace cohtml::Fonts {
 
-enum class LastResortFontMode : int {
-    None            = 0,
-    Squares         = 1,
-    LatinAndSquares = 2,
+enum class LastResortFontMode : LL_PLATVAL_SC(uint, int){
+    FM_None            = 0,
+    FM_Squares         = 1,
+    FM_LatinAndSquares = 2,
 };
 
 }

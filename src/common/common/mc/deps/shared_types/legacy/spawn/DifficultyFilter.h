@@ -11,8 +11,8 @@ struct DifficultyFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::Spawn::Difficulty> mMin;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::Spawn::Difficulty> mMax;
+    ::SharedTypes::Legacy::Spawn::Difficulty mMin;
+    ::SharedTypes::Legacy::Spawn::Difficulty mMax;
     // NOLINTEND
 };
 

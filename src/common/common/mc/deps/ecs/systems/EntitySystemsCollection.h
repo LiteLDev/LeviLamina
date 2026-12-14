@@ -8,6 +8,7 @@ struct IEntitySystemsCollection;
 // clang-format on
 
 namespace EntitySystemsCollection {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::unique_ptr<::IEntitySystemsCollection> create();

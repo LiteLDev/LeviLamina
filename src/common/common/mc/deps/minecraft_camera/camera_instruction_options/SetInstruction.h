@@ -6,6 +6,13 @@
 #include "mc/deps/core/math/EasingType.h"
 #include "mc/deps/core/math/Vec3.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace CameraInstructionOptions {
 
 struct SetInstruction {
@@ -25,8 +32,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::EasingType> mEasingType;
-        ::ll::TypedStorage<4, 4, float>        mEasingTime;
+        ::EasingType mEasingType;
+        float        mEasingTime;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::CameraInstructionOptions::SetInstruction::EaseOption const& other) const;
+#endif
         // NOLINTEND
     };
 
@@ -34,9 +49,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mEntityOffsetX;
-        ::ll::TypedStorage<4, 4, float> mEntityOffsetY;
-        ::ll::TypedStorage<4, 4, float> mEntityOffsetZ;
+        float mEntityOffsetX;
+        float mEntityOffsetY;
+        float mEntityOffsetZ;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::CameraInstructionOptions::SetInstruction::EntityOffsetOption const& other) const;
+#endif
         // NOLINTEND
     };
 
@@ -44,7 +67,15 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3> mFacingPos;
+        ::Vec3 mFacingPos;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::CameraInstructionOptions::SetInstruction::FacingOption const& other) const;
+#endif
         // NOLINTEND
     };
 
@@ -52,7 +83,15 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3> mPos;
+        ::Vec3 mPos;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::CameraInstructionOptions::SetInstruction::PosOption const& other) const;
+#endif
         // NOLINTEND
     };
 
@@ -60,8 +99,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mRotX;
-        ::ll::TypedStorage<4, 4, float> mRotY;
+        float mRotX;
+        float mRotY;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::CameraInstructionOptions::SetInstruction::RotOption const& other) const;
+#endif
         // NOLINTEND
     };
 
@@ -69,31 +116,45 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mViewOffsetX;
-        ::ll::TypedStorage<4, 4, float> mViewOffsetY;
+        float mViewOffsetX;
+        float mViewOffsetY;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::CameraInstructionOptions::SetInstruction::ViewOffsetOption const& other) const;
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                                                       mPresetIndex;
-    ::ll::TypedStorage<4, 12, ::std::optional<::CameraInstructionOptions::SetInstruction::EaseOption>>   mEase;
-    ::ll::TypedStorage<4, 16, ::std::optional<::CameraInstructionOptions::SetInstruction::PosOption>>    mPos;
-    ::ll::TypedStorage<4, 12, ::std::optional<::CameraInstructionOptions::SetInstruction::RotOption>>    mRot;
-    ::ll::TypedStorage<4, 16, ::std::optional<::CameraInstructionOptions::SetInstruction::FacingOption>> mFacing;
-    ::ll::TypedStorage<4, 12, ::std::optional<::CameraInstructionOptions::SetInstruction::ViewOffsetOption>>
-        mViewOffset;
-    ::ll::TypedStorage<4, 16, ::std::optional<::CameraInstructionOptions::SetInstruction::EntityOffsetOption>>
-                                                    mEntityOffset;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>> mDefault;
-    ::ll::TypedStorage<1, 1, bool>                  mRemoveIgnoreStartingValuesComponent;
+    uint                                                                            mPresetIndex;
+    ::std::optional<::CameraInstructionOptions::SetInstruction::EaseOption>         mEase;
+    ::std::optional<::CameraInstructionOptions::SetInstruction::PosOption>          mPos;
+    ::std::optional<::CameraInstructionOptions::SetInstruction::RotOption>          mRot;
+    ::std::optional<::CameraInstructionOptions::SetInstruction::FacingOption>       mFacing;
+    ::std::optional<::CameraInstructionOptions::SetInstruction::ViewOffsetOption>   mViewOffset;
+    ::std::optional<::CameraInstructionOptions::SetInstruction::EntityOffsetOption> mEntityOffset;
+    ::std::optional<bool>                                                           mDefault;
+    bool mRemoveIgnoreStartingValuesComponent;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI bool operator==(::CameraInstructionOptions::SetInstruction const& other) const;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 };
 

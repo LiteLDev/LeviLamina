@@ -9,7 +9,7 @@ struct TextureState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr> mTexturePtr;
-    ::ll::TypedStorage<1, 1, bool>               mActive;
+    ::mce::TexturePtr mTexturePtr;
+    bool              mActive;
     // NOLINTEND
 };

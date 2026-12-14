@@ -10,8 +10,24 @@ struct ItemDefinitionEventTriggeredEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ItemInstance> mItemInstance;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mActor;
-    ::ll::TypedStorage<8, 32, ::std::string>   mEventName;
+    ::ItemInstance  mItemInstance;
+    ::WeakEntityRef mActor;
+    ::std::string   mEventName;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ItemDefinitionEventTriggeredEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -19,45 +19,71 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 12> mUnk47f807;
-        ::ll::UntypedStorage<4, 12> mUnkbf490f;
+        ::ll::UntypedStorage<4, 12> mUnkc524cb;
+        ::ll::UntypedStorage<4, 12> mUnk7767f6;
         ::ll::UntypedStorage<1, 1>  mUnka644d9;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         State& operator=(State const&);
-        State(State const&);
         State();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mActiveCameraPreset;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ServerCameraStatesComponent::State>> mStates;
+    ::std::string                                       mActiveCameraPreset;
+    ::std::vector<::ServerCameraStatesComponent::State> mStates;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerCameraStatesComponent& operator=(ServerCameraStatesComponent const&);
-    ServerCameraStatesComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ServerCameraStatesComponent(::ServerCameraStatesComponent const&);
+#if defined(LL_PLAT_A)
+    MCNAPI ServerCameraStatesComponent();
+#endif
 
     MCNAPI explicit ServerCameraStatesComponent(::CameraPresets const& presets);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ServerCameraStatesComponent(::ServerCameraStatesComponent const&);
+
     MCNAPI ::ServerCameraStatesComponent& operator=(::ServerCameraStatesComponent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ServerCameraStatesComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ServerCameraStatesComponent& operator=(ServerCameraStatesComponent const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ServerCameraStatesComponent const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::CameraPresets const& presets);
+    MCNAPI void* $constructor(::CameraPresets const& presets);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ServerCameraStatesComponent const&);
+#endif
     // NOLINTEND
 };

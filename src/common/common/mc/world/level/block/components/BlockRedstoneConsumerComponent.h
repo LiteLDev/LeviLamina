@@ -10,6 +10,9 @@
 class Block;
 class BlockPos;
 class BlockSource;
+#if defined(LL_PLAT_A)
+namespace BlockEvents { class BlockPlaceEvent; }
+#endif
 namespace BlockEvents { class BlockStateChangeEvent; }
 // clang-format on
 
@@ -21,24 +24,33 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, schar>                                       mMinPower;
-    ::ll::TypedStorage<1, 1, bool>                                        mPropagatePower;
-    ::ll::TypedStorage<1, 1, bool>                                        mConsumePowerAnyDirection;
-    ::ll::TypedStorage<1, 1, bool>                                        mAcceptSameDirection;
-    ::ll::TypedStorage<1, 1, bool>                                        mAcceptHalfPulse;
-    ::ll::TypedStorage<1, 1, bool>                                        mIgnoreFirstUpdate;
-    ::ll::TypedStorage<8, 8, void (*)(::BlockSource&, ::BlockPos const&)> mOnSetupRedstoneComponentCallback;
+    schar mMinPower;
+    bool  mPropagatePower;
+    bool  mConsumePowerAnyDirection;
+    bool  mAcceptSameDirection;
+    bool  mAcceptHalfPulse;
+    bool  mIgnoreFirstUpdate;
+    void (*mOnSetupRedstoneComponentCallback)(::BlockSource&, ::BlockPos const&);
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void onEvent(::BlockEvents::BlockPlaceEvent const& ev) const;
+#endif
+
     MCNAPI void onEvent(::BlockEvents::BlockStateChangeEvent const& ev) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setOnSetupRedstoneComponentCallback(void (*callback)(::BlockSource&, ::BlockPos const&));
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void setupRedstoneComponent(::Block const& block, ::BlockSource& region, ::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void setupRedstoneComponent(::Block const& block, ::BlockSource& region, ::BlockPos const& pos);
     // NOLINTEND
 };

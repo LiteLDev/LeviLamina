@@ -18,6 +18,8 @@ public:
     virtual bool resolveAndValidate(::entt::meta_any const&, ::BiomeRegistry const&) /*override*/;
 
     virtual void applyToBiome(::Biome& biome, ::entt::meta_any const&) const /*override*/;
+
+    virtual ~FrozenNoiseBasedBiomeComponentGlue() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -26,7 +28,13 @@ public:
     MCNAPI bool $resolveAndValidate(::entt::meta_any const&, ::BiomeRegistry const&);
 
     MCNAPI void $applyToBiome(::Biome& biome, ::entt::meta_any const&) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -22,6 +22,8 @@ public:
     ) /*override*/;
 
     virtual void tick(::MoveControlComponent& parent, ::Mob& mob) /*override*/;
+
+    virtual ~SwimMoveControl() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -31,7 +33,13 @@ public:
     $initializeInternal(::Mob& mob, ::SharedTypes::v1_26_60::MoveControlComponentDefinition const* description);
 
     MCNAPI void $tick(::MoveControlComponent& parent, ::Mob& mob);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

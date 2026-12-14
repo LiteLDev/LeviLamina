@@ -8,7 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class SemVersionConstant;
+#endif
 namespace SharedTypes::v1_26_20::BlockDefinition { struct BlockPermutation; }
 namespace SharedTypes::v1_26_20::BlockDefinition { struct DeprecatedDefinitionEvent; }
 namespace cereal { struct ReflectionCtx; }
@@ -20,37 +22,30 @@ struct BlockDefinitionDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 496, ::SharedTypes::v1_26_20::BlockDefinition::Description>                    mDescription;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_26_20::BlockDefinition::BlockComponents>                 mComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_20::BlockDefinition::BlockPermutation>> mPermutations;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::std::string, ::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent>>
-                                                            mDeprecatedEventHandlers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mOrderedV1CustomComponents;
+    ::SharedTypes::v1_26_20::BlockDefinition::Description                     mDescription;
+    ::SharedTypes::v1_26_20::BlockDefinition::BlockComponents                 mComponents;
+    ::std::vector<::SharedTypes::v1_26_20::BlockDefinition::BlockPermutation> mPermutations;
+    ::std::unordered_map<::std::string, ::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent>
+                                 mDeprecatedEventHandlers;
+    ::std::vector<::std::string> mOrderedV1CustomComponents;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockDefinitionDocument();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI BlockDefinitionDocument(::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument&&);
-
     MCNAPI BlockDefinitionDocument(::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument const&);
 
-    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument&
-    operator=(::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument&&);
+    MCNAPI BlockDefinitionDocument(::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument&&);
+
+    MCNAPI ~BlockDefinitionDocument();
 
     MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument&
     operator=(::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument const&) const;
+    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument&
+    operator=(::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument&&);
 
-    MCNAPI ~BlockDefinitionDocument();
+    MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument const&) const;
     // NOLINTEND
 
 public:
@@ -62,21 +57,23 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::SemVersionConstant const& VERSION();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

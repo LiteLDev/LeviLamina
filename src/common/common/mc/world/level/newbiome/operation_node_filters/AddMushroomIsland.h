@@ -17,15 +17,40 @@ struct AddMushroomIsland : public ::OperationNodeFilters::FilterBase<3, 3, ::Bio
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Biome const&>         mMushroomBiome;
-    ::ll::TypedStorage<8, 8, ::BiomeRegistry const&> mBiomeRegistry;
+    ::Biome const&         mMushroomBiome;
+    ::BiomeRegistry const& mBiomeRegistry;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AddMushroomIsland(::Biome const& mushroomBiome, ::BiomeRegistry const& biomeRegistry);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AddMushroomIsland(::Biome const& mushroomBiome, ::BiomeRegistry const& biomeRegistry);
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     AddMushroomIsland& operator=(AddMushroomIsland const&);
-    AddMushroomIsland(AddMushroomIsland const&);
     AddMushroomIsland();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Biome const& mushroomBiome, ::BiomeRegistry const& biomeRegistry);
+#endif
+    // NOLINTEND
 };
 
 } // namespace OperationNodeFilters

@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock { class DirectoryPickerConfig; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
 // clang-format on
 
 namespace Bedrock {
@@ -22,51 +22,57 @@ public:
     // clang-format on
 
     // FilePickerManager inner types define
+    using DirectoryPickerResultHandle =
+        ::Bedrock::Threading::Async<::Bedrock::FilePickerManager::DirectoryPickerResult>;
+
     struct DirectoryPickerResult {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnkc53a8c;
-        ::ll::UntypedStorage<8, 32> mUnk25b440;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka6ccc8;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk8273df;
         // NOLINTEND
 
-#ifdef LL_PLAT_S
-    public:
-        // prevent constructor by default
-        DirectoryPickerResult& operator=(DirectoryPickerResult const&);
-        DirectoryPickerResult(DirectoryPickerResult const&);
-        DirectoryPickerResult();
-
-#else // LL_PLAT_C
-    public:
-        // prevent constructor by default
-        DirectoryPickerResult& operator=(DirectoryPickerResult const&);
-        DirectoryPickerResult();
-
-#endif
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
         MCNAPI DirectoryPickerResult(::Bedrock::FilePickerManager::DirectoryPickerResult const&);
+#endif
 
+#if !defined(LL_PLAT_S)
         MCNAPI ~DirectoryPickerResult();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        DirectoryPickerResult& operator=(DirectoryPickerResult const&);
+        DirectoryPickerResult();
+#endif
+
+#if defined(LL_PLAT_A)
+        DirectoryPickerResult& operator=(DirectoryPickerResult const&);
+        DirectoryPickerResult();
+        DirectoryPickerResult(DirectoryPickerResult const&);
 #endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void* $ctor(::Bedrock::FilePickerManager::DirectoryPickerResult const&);
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::Bedrock::FilePickerManager::DirectoryPickerResult const&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -78,6 +84,10 @@ public:
 
     virtual ::Bedrock::Threading::Async<::Bedrock::FilePickerManager::DirectoryPickerResult>
     pickDirectory(::Bedrock::DirectoryPickerConfig const&) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~FilePickerManager() /*override*/ = default;
+#endif
     // NOLINTEND
 };
 

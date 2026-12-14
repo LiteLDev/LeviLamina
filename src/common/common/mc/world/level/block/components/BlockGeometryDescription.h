@@ -12,6 +12,9 @@
 // auto generated forward declare list
 // clang-format off
 class BlockComponentStorage;
+#if defined(LL_PLAT_A)
+class CerealSchemaUpgradeSet;
+#endif
 class CompoundTag;
 class ExpressionNode;
 class SemVersion;
@@ -31,29 +34,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 48, ::HashedString>                              mCullingName;
-        ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::ExpressionNode>> mBoneVisibilities;
+        ::HashedString                              mCullingName;
+        ::std::map<::std::string, ::ExpressionNode> mBoneVisibilities;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mGeometryName;
-    ::ll::TypedStorage<1, 1, bool>            mNeedsLegacyTopRotation;
-    ::ll::TypedStorage<1, 1, bool>            mUseBlockTypeLightAbsorption;
-    ::ll::TypedStorage<1, 1, bool>            mIgnoreGeometryForIsSolid;
-    ::ll::TypedStorage<1, 1, bool>            mIsFullBlockV1;
-    ::ll::TypedStorage<8, 48, ::HashedString> mCullingLayer;
-    ::ll::TypedStorage<8, 48, ::HashedString> mCullingShapeName;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BlockGeometryDescription::SharedInitializationData>>
-                                                                                mSharedInitializationData;
-    ::ll::TypedStorage<8, 24, ::std::variant<bool, ::std::set<::HashedString>>> mUVsLocked;
-    ::ll::TypedStorage<4, 52, ::BlockRendererDescription>                       mRenderer;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::shared_ptr<::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping>>
+    ::HashedString                                                          mGeometryName;
+    bool                                                                    mNeedsLegacyTopRotation;
+    bool                                                                    mUseBlockTypeLightAbsorption;
+    bool                                                                    mIgnoreGeometryForIsSolid;
+    bool                                                                    mIsFullBlockV1;
+    ::HashedString                                                          mCullingLayer;
+    ::HashedString                                                          mCullingShapeName;
+    ::std::shared_ptr<::BlockGeometryDescription::SharedInitializationData> mSharedInitializationData;
+    ::std::variant<bool, ::std::set<::HashedString>>                        mUVsLocked;
+    ::BlockRendererDescription                                              mRenderer;
+    ::std::shared_ptr<::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping>
         mNWayVisualRotation;
     // NOLINTEND
 
@@ -77,15 +76,19 @@ public:
 
     virtual void initializeUnboundDataFromNetwork(::CompoundTag const& tag) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~BlockGeometryDescription() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~BlockGeometryDescription() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI BlockGeometryDescription();
-
-    MCNAPI BlockGeometryDescription(::BlockGeometryDescription const&);
 
     MCNAPI BlockGeometryDescription(
         ::HashedString const&                                   geometryName,
@@ -97,9 +100,11 @@ public:
         bool                                                    isFullBlockV1
     );
 
-    MCNAPI ::BlockGeometryDescription& operator=(::BlockGeometryDescription&&);
+    MCNAPI BlockGeometryDescription(::BlockGeometryDescription const&);
 
     MCNAPI ::BlockGeometryDescription& operator=(::BlockGeometryDescription const&);
+
+    MCNAPI ::BlockGeometryDescription& operator=(::BlockGeometryDescription&&);
     // NOLINTEND
 
 public:
@@ -110,6 +115,10 @@ public:
     MCNAPI static ::std::map<::std::string, ::SharedTypes::Legacy::ExpressionNode>
     getBoneVisibility(::std::map<::std::string, ::ExpressionNode> const& boneVisibilities);
 
+#if defined(LL_PLAT_A)
+    MCNAPI static void registerVersionUpgrades(::CerealSchemaUpgradeSet& schemaUpgrades);
+#endif
+
     MCNAPI static ::std::map<::std::string, ::ExpressionNode>
     setBoneVisibility(::std::map<::std::string, ::SharedTypes::Legacy::ExpressionNode> const& boneVisibilities);
     // NOLINTEND
@@ -119,39 +128,47 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::HashedString const& CROSS_GEO_NAME();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& CULLING_LAYER_DOCUMENTATION();
+#endif
 
     MCNAPI static ::HashedString const& CULLING_LAYER_LEAVES();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& CULLING_LAYER_NAME_CONSTRAINT();
+#endif
 
     MCNAPI static ::HashedString const& CULLING_LAYER_UNDEFINED();
 
     MCNAPI static ::HashedString const& CULLING_SHAPE_DEFAULT();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& CULLING_SHAPE_DOCUMENTATION();
 
     MCNAPI static ::std::string const& CULLING_SHAPE_NAME_CONSTRAINT();
+#endif
 
     MCNAPI static ::HashedString const& FULL_BLOCK_GEO_NAME();
 
     MCNAPI static ::HashedString const& FULL_BLOCK_GEO_NAME_V1();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& GEO_NAME_CONSTRAINT();
+#endif
 
     MCNAPI static ::std::string const& NameID();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& UV_LOCKING_CONSTRAINT();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::BlockGeometryDescription const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::HashedString const&                                   geometryName,
         ::HashedString const&                                   cullingName,
         ::HashedString const&                                   cullingShapeName,
@@ -160,12 +177,14 @@ public:
         ::BlockRendererDescription const&                       renderer,
         bool                                                    isFullBlockV1
     );
+
+    MCNAPI void* $constructor(::BlockGeometryDescription const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -186,8 +205,6 @@ public:
     MCNAPI ::CompoundTag $buildUnboundDataNetworkTag() const;
 
     MCNAPI void $initializeUnboundDataFromNetwork(::CompoundTag const& tag);
-
-
     // NOLINTEND
 
 public:

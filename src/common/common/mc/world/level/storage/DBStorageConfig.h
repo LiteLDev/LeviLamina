@@ -21,46 +21,60 @@ struct DBStorageConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Scheduler&>                                             scheduler;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                       fullPath;
-    ::ll::TypedStorage<8, 32, ::std::string>                                           levelId;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                       dbSubfolder;
-    ::ll::TypedStorage<8, 8, ::ContentIdentity const*>                                 contentIdentity;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IContentKeyProvider const>> keyProvider;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::SaveTransactionManager>>    saveTransactionManager;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                               compactionInterval;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                               writeFlushInterval;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Core::FileStorageArea>>              storageArea;
-    ::ll::TypedStorage<1, 1, bool>                                                     enableCompactionListener;
-    ::ll::TypedStorage<1, 1, bool>                                                     enableStorage;
-    ::ll::TypedStorage<1, 1, bool>                                                     enableSnapshots;
-    ::ll::TypedStorage<1, 1, bool>                                                     jigsawPersistenceToggle;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LevelStorageEventing>>                levelStorageEventing;
+    ::Scheduler&                                            scheduler;
+    ::Core::PathBuffer<::std::string>                       fullPath;
+    ::std::string                                           levelId;
+    ::Core::PathBuffer<::std::string>                       dbSubfolder;
+    ::ContentIdentity const*                                contentIdentity;
+    ::Bedrock::NonOwnerPointer<::IContentKeyProvider const> keyProvider;
+    ::Bedrock::NonOwnerPointer<::SaveTransactionManager>    saveTransactionManager;
+    ::std::chrono::nanoseconds                              compactionInterval;
+    ::std::chrono::nanoseconds                              writeFlushInterval;
+    ::std::shared_ptr<::Core::FileStorageArea>              storageArea;
+    bool                                                    enableCompactionListener;
+    bool                                                    enableStorage;
+    bool                                                    enableSnapshots;
+    bool                                                    jigsawPersistenceToggle;
+    ::std::unique_ptr<::LevelStorageEventing>               levelStorageEventing;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DBStorageConfig& operator=(DBStorageConfig const&);
-    DBStorageConfig(DBStorageConfig const&);
-    DBStorageConfig();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI DBStorageConfig(::Scheduler& scheduler, ::Core::Path const& path, ::std::string const& levelId);
+#endif
 
     MCAPI ~DBStorageConfig();
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    DBStorageConfig(::Scheduler& scheduler, ::Core::Path const& path, ::std::string const& levelId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DBStorageConfig& operator=(DBStorageConfig const&);
+    DBStorageConfig();
+    DBStorageConfig(DBStorageConfig const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Scheduler& scheduler, ::Core::Path const& path, ::std::string const& levelId);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Scheduler& scheduler, ::Core::Path const& path, ::std::string const& levelId);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    MCAPI void $destructor();
     // NOLINTEND
 };

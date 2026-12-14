@@ -8,26 +8,33 @@ struct Subpack {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
-    ::ll::TypedStorage<8, 32, ::std::string> mFolderName;
-    ::ll::TypedStorage<4, 4, int>            mMemoryTier;
+    ::std::string mName;
+    ::std::string mFolderName;
+    int           mMemoryTier;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Subpack& operator=(Subpack const&);
-    Subpack();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI Subpack(::SharedTypes::v3_0_0::PackManifestDefinition::Subpack const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Subpack& operator=(Subpack const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v3_0_0::PackManifestDefinition::Subpack const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v3_0_0::PackManifestDefinition::Subpack const&);
+#endif
     // NOLINTEND
 };
 

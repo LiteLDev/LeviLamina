@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/items/components/ScriptItemComponent.h"
 #include "mc/world/item/enchanting/ItemEnchants.h"
 
@@ -12,6 +11,7 @@
 namespace ScriptModuleMinecraft { class ScriptItemStack; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -20,18 +20,13 @@ class ScriptItemEnchantmentComponent : public ::ScriptModuleMinecraft::ScriptIte
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::ItemEnchants> mEnchants;
+    ::ItemEnchants mEnchants;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptItemEnchantmentComponent& operator=(ScriptItemEnchantmentComponent const&);
-    ScriptItemEnchantmentComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptItemEnchantmentComponent() /*override*/ = default;
+    virtual ~ScriptItemEnchantmentComponent() /*override*/;
     // NOLINTEND
 
 public:
@@ -39,10 +34,30 @@ public:
     // NOLINTBEGIN
     MCNAPI ScriptItemEnchantmentComponent(::ScriptModuleMinecraft::ScriptItemEnchantmentComponent const&);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptItemEnchantmentComponent(
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack> item,
         ::Scripting::WeakLifetimeScope const&                                          scope
     );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptItemEnchantmentComponent(
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack> item,
+        ::Scripting::WeakLifetimeScope const&                                          scope
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptItemEnchantmentComponent& operator=(ScriptItemEnchantmentComponent const&);
+    ScriptItemEnchantmentComponent();
     // NOLINTEND
 
 public:
@@ -54,12 +69,20 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptItemEnchantmentComponent const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptItemEnchantmentComponent const&);
 
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack> item,
         ::Scripting::WeakLifetimeScope const&                                          scope
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

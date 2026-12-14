@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace AreaAttackSerialization {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::string const& ACTOR_ID_KEY();

@@ -8,7 +8,13 @@ class Operation {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~Operation();
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~Operation() = default;
+#endif
 
     virtual void Run() = 0;
     // NOLINTEND
@@ -16,13 +22,17 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

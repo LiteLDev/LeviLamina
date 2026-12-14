@@ -2,34 +2,35 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
-struct HeartbeatServerComponent;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct HeartbeatServerComponent;
 // clang-format on
 
 class HeartbeatDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk45c731;
-    ::ll::UntypedStorage<8, 16> mUnk6a3f0a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1d6e8b;
+    ::ll::UntypedStorage<8, 16>                    mUnkb49cc3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HeartbeatDefinition& operator=(HeartbeatDefinition const&);
-    HeartbeatDefinition(HeartbeatDefinition const&);
-    HeartbeatDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void initialize(::EntityContext& entity, ::HeartbeatServerComponent& component) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HeartbeatDefinition& operator=(HeartbeatDefinition const&);
+    HeartbeatDefinition();
+#endif
     // NOLINTEND
 
 public:

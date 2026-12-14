@@ -11,17 +11,13 @@ class PlayerRespawnBlockRadiusRandomizer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mSpawnRadius;
-    ::ll::TypedStorage<4, 4, uint> mPossibleOrigins;
-    ::ll::TypedStorage<4, 4, uint> mLargestPrime;
-    ::ll::TypedStorage<4, 4, uint> mStartOrigin;
-    ::ll::TypedStorage<4, 4, uint> mCurrentOrigin;
-    ::ll::TypedStorage<4, 4, uint> mIterationCount;
+    uint mSpawnRadius;
+    uint mPossibleOrigins;
+    uint mLargestPrime;
+    uint mStartOrigin;
+    uint mCurrentOrigin;
+    uint mIterationCount;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerRespawnBlockRadiusRandomizer();
 
 public:
     // member functions
@@ -30,8 +26,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerRespawnBlockRadiusRandomizer();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(uint spawnRadius, ::XoroshiroRandom& random);
+    MCNAPI void* $constructor(uint spawnRadius, ::XoroshiroRandom& random);
     // NOLINTEND
 };

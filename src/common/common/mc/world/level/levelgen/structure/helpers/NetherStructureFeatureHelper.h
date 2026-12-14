@@ -12,6 +12,7 @@ struct BiomeIdType;
 // clang-format on
 
 namespace NetherStructureFeatureHelper {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::HashedString getStructureFeatureTypeForChunk(

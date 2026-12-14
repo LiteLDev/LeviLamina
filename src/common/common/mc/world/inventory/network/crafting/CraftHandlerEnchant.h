@@ -9,6 +9,7 @@
 // auto generated forward declare list
 // clang-format off
 class ItemStackRequestActionCraftBase;
+class ItemStackRequestActionCraftHandler;
 class Player;
 // clang-format on
 
@@ -16,21 +17,15 @@ class CraftHandlerEnchant : public ::CraftHandlerBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>       mEnchantCost;
-    ::ll::TypedStorage<8, 8, ::Player&> mPlayer;
-    ::ll::TypedStorage<1, 1, bool>      mRecalculateOptions;
+    int       mEnchantCost;
+    ::Player& mPlayer;
+    bool      mRecalculateOptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CraftHandlerEnchant& operator=(CraftHandlerEnchant const&);
-    CraftHandlerEnchant(CraftHandlerEnchant const&);
-    CraftHandlerEnchant();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CraftHandlerEnchant() /*override*/ = default;
+    virtual ~CraftHandlerEnchant() /*override*/;
 
     virtual ::ItemStackNetResult
     _handleCraftAction(::ItemStackRequestActionCraftBase const& requestAction) /*override*/;
@@ -41,14 +36,62 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CraftHandlerEnchant(::Player& player, ::ItemStackRequestActionCraftHandler& craftRequestHandler);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CraftHandlerEnchant(::Player& player, ::ItemStackRequestActionCraftHandler& craftRequestHandler);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CraftHandlerEnchant& operator=(CraftHandlerEnchant const&);
+    CraftHandlerEnchant();
+    CraftHandlerEnchant(CraftHandlerEnchant const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Player& player, ::ItemStackRequestActionCraftHandler& craftRequestHandler);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::ItemStackNetResult $_handleCraftAction(::ItemStackRequestActionCraftBase const& requestAction);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStackNetResult $_handleCraftAction(
+        ::ItemStackRequestActionCraftBase const& requestAction
+    );
 
     MCNAPI void $_postCraftRequest(bool const wasSuccess);
 
     MCNAPI void $endRequestBatch();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

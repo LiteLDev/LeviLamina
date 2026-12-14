@@ -10,27 +10,22 @@
 // clang-format off
 class Mob;
 class Path;
+struct GoalId;
 // clang-format on
 
 class RandomHoverGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                    mMob;
-    ::ll::TypedStorage<4, 4, float>                     mSpeedModifier;
-    ::ll::TypedStorage<4, 4, int>                       mInterval;
-    ::ll::TypedStorage<4, 4, float>                     mXZDist;
-    ::ll::TypedStorage<4, 4, float>                     mYDist;
-    ::ll::TypedStorage<4, 4, float>                     mYOffset;
-    ::ll::TypedStorage<4, 8, ::IntRange>                mHoverHeight;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Path>> mPath;
+    ::Mob&                    mMob;
+    float                     mSpeedModifier;
+    int                       mInterval;
+    float                     mXZDist;
+    float                     mYDist;
+    float                     mYOffset;
+    ::IntRange                mHoverHeight;
+    ::std::unique_ptr<::Path> mPath;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RandomHoverGoal& operator=(RandomHoverGoal const&);
-    RandomHoverGoal(RandomHoverGoal const&);
-    RandomHoverGoal();
 
 public:
     // virtual functions
@@ -44,14 +39,54 @@ public:
     virtual bool canContinueToUse() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~RandomHoverGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RandomHoverGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI ::std::unique_ptr<::Path> _findNewTarget() const;
 
     MCNAPI void _moveToTarget();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RandomHoverGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    RandomHoverGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RandomHoverGoal& operator=(RandomHoverGoal const&);
+    RandomHoverGoal();
+    RandomHoverGoal(RandomHoverGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -66,8 +101,6 @@ public:
     MCNAPI bool $canContinueToUse();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

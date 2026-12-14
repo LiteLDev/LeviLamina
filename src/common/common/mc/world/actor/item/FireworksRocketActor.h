@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/world/actor/Actor.h"
+#endif
 #include "mc/world/actor/ActorEvent.h"
 #include "mc/world/actor/projectile/PredictableProjectile.h"
 
@@ -13,7 +16,9 @@ class CompoundTag;
 class DataLoadHelper;
 class EntityContext;
 class Level;
+#if !defined(LL_PLAT_A)
 class Random;
+#endif
 class SynchedActorDataEntityWrapper;
 class Vec3;
 struct ActorDefinitionIdentifier;
@@ -24,14 +29,10 @@ class FireworksRocketActor : public ::PredictableProjectile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>  mLife;
-    ::ll::TypedStorage<4, 4, int>  mLifeTime;
-    ::ll::TypedStorage<1, 1, bool> mDispensed;
+    int  mLife;
+    int  mLifeTime;
+    bool mDispensed;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FireworksRocketActor();
 
 public:
     // virtual functions
@@ -47,6 +48,8 @@ public:
     virtual void addAdditionalSaveData(::CompoundTag& tag) const /*override*/;
 
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
+
+    virtual ~FireworksRocketActor() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -58,7 +61,12 @@ public:
         ::EntityContext&                   entityContext
     );
 
-    MCAPI void init(
+#if defined(LL_PLAT_A)
+    MCNAPI int getLifeTime() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void init(
         ::Level& level,
         ::Vec3 const&,
         ::CompoundTag const& rocketUserData,
@@ -67,9 +75,25 @@ public:
         bool                 isProjectile
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI void initTagData(::Random& random);
+#endif
 
-    MCAPI void postNormalTick();
+#if defined(LL_PLAT_A)
+    MCNAPI bool isAttachedToEntity() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void postNormalTick();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setDispensed(bool dispensed);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FireworksRocketActor();
     // NOLINTEND
 
 public:
@@ -86,7 +110,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -107,7 +131,13 @@ public:
     MCNAPI void $addAdditionalSaveData(::CompoundTag& tag) const;
 
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

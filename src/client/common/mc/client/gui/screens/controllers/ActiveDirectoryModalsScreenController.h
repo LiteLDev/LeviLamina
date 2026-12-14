@@ -16,17 +16,13 @@ class ActiveDirectoryModalsScreenController : public ::MinecraftScreenController
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 192, ::ActiveDirectoryModalArgs> mArgs;
+    ::ActiveDirectoryModalArgs mArgs;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActiveDirectoryModalsScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ActiveDirectoryModalsScreenController() /*override*/ = default;
+    virtual ~ActiveDirectoryModalsScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -43,9 +39,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActiveDirectoryModalsScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model, ::ActiveDirectoryModalArgs args);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model, ::ActiveDirectoryModalArgs args);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -54,5 +62,15 @@ public:
     MCNAPI void $onOpen();
 
     MCNAPI ::ui::SceneType $getSceneType() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

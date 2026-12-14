@@ -3,9 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
-#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Realms { struct WorldBackup; }
+// clang-format on
 
 namespace OreUI {
 
@@ -13,19 +16,83 @@ class WorldBackupData : public ::OreUI::PropertyObject<::OreUI::WorldBackupData>
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>       mId;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>       mWorldName;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>       mBackupName;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int64, int64>>                       mEpochTime;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>       mDatePosted;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>       mTimePosted;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int64, int64>>                       mUncompressedSizeBytes;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int64, int64>>                       mCompressedSizeBytes;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>       mGameServerVersion;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::std::string, ::std::string>> mEnabledBehaviorPacks;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::std::string, ::std::string>> mEnabledResourcePacks;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                         mIsHardcore;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>>                           mGameMode;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mId;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mWorldName;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mBackupName;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mEpochTime;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mDatePosted;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mTimePosted;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mUncompressedSizeBytes;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mCompressedSizeBytes;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGameServerVersion;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mEnabledBehaviorPacks;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mEnabledResourcePacks;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsHardcore;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mGameMode;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~WorldBackupData() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit WorldBackupData(::Realms::WorldBackup const& backup);
+
+    MCNAPI WorldBackupData(::OreUI::WorldBackupData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit WorldBackupData(::Realms::WorldBackup const& backup);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    WorldBackupData();
+#endif
+
+#if defined(LL_PLAT_A)
+    WorldBackupData& operator=(WorldBackupData const&);
+    WorldBackupData();
+    WorldBackupData(WorldBackupData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Realms::WorldBackup const& backup);
+
+    MCNAPI void* $constructor(::OreUI::WorldBackupData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -2,10 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class ChunkLocalHeight {
+class ChunkLocalHeight : public ::ll::IndirectReturn<ChunkLocalHeight> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, short> mVal;
+    short mVal;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChunkLocalHeight() = default;
+
+    explicit ChunkLocalHeight(short);
     // NOLINTEND
 };

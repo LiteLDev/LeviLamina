@@ -7,11 +7,22 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace Scripting { struct ModuleDependency; }
+#endif
+#if !defined(LL_PLAT_A)
 namespace Scripting { struct ModuleDescriptor; }
+#endif
 namespace mce { class UUID; }
 // clang-format on
 
 class ScriptMinecraftServerUIPrivateBindingsModuleFactory : public ::Scripting::GenericModuleBindingFactory {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScriptMinecraftServerUIPrivateBindingsModuleFactory() /*override*/ = default;
+    // NOLINTEND
+
 public:
     // member functions
     // NOLINTBEGIN
@@ -23,13 +34,21 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::ModuleDependency makeModuleDependencyFor();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::ModuleDescriptor makeModuleDescriptorFor();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static char const*& ModuleName();
+#endif
 
     MCNAPI static ::mce::UUID const& ModuleUUID();
     // NOLINTEND
@@ -37,7 +56,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:

@@ -5,7 +5,7 @@
 struct Dependencies {
 public:
     // Dependencies inner types define
-    enum class AccessType : int {
+    enum class AccessType : LL_PLATVAL_CA(int, uint){
         Filter      = 0,
         Read        = 1,
         Write       = 2,
@@ -18,8 +18,24 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                   mBlocking;
-    ::ll::TypedStorage<1, 1, bool>                                   mUsesEntityFactory;
-    ::ll::TypedStorage<8, 144, ::std::array<::std::vector<uint>, 6>> mAccessGroups;
+    bool                                 mBlocking;
+    bool                                 mUsesEntityFactory;
+    ::std::array<::std::vector<uint>, 6> mAccessGroups;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~Dependencies();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

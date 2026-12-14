@@ -15,22 +15,46 @@ class PlayerSleepPercentageGetter : public ::IPlayerSleepPercentageGetter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::GameRules const> const> mGameRules;
+    ::Bedrock::NotNullNonOwnerPtr<::GameRules const> const mGameRules;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerSleepPercentageGetter() /*override*/ = default;
+    virtual ~PlayerSleepPercentageGetter() /*override*/;
 
     virtual float getPlayerSleepPercentageGoal() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PlayerSleepPercentageGetter(::Bedrock::NotNullNonOwnerPtr<::GameRules const>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerSleepPercentageGetter();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI float $getPlayerSleepPercentageGoal() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

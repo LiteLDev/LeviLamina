@@ -8,9 +8,9 @@
 // auto generated forward declare list
 // clang-format off
 class Player;
-struct ItemUseEvent;
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+struct ItemUseEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,12 +19,8 @@ struct ScriptItemUseBeforeEvent : public ::ScriptModuleMinecraft::ScriptItemUseA
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCancel;
+    bool mCancel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptItemUseBeforeEvent();
 
 public:
     // member functions
@@ -34,6 +30,12 @@ public:
         ::ItemUseEvent const&                 itemEvent,
         ::Scripting::WeakLifetimeScope const& scope
     );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptItemUseBeforeEvent();
     // NOLINTEND
 
 public:
@@ -48,7 +50,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::Player const& player, ::ItemUseEvent const& itemEvent, ::Scripting::WeakLifetimeScope const& scope);
+    $constructor(::Player const& player, ::ItemUseEvent const& itemEvent, ::Scripting::WeakLifetimeScope const& scope);
     // NOLINTEND
 };
 

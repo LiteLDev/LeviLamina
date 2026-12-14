@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 
 // auto generated forward declare list
@@ -15,8 +16,24 @@ struct PlayerItemAttackEntityBeforeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mPlayer;
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mTargetEntity;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>    mAimDirection;
+    ::WeakRef<::EntityContext> mPlayer;
+    ::WeakRef<::EntityContext> mTargetEntity;
+    ::std::optional<::Vec3>    mAimDirection;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PlayerItemAttackEntityBeforeEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/actor/ActorInitializationMethod.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/animal/WaterAnimal.h"
 
 // auto generated forward declare list
@@ -16,16 +17,14 @@ struct VariantParameterList;
 
 class Tadpole : public ::WaterAnimal {
 public:
-    // prevent constructor by default
-    Tadpole();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void
     initializeComponents(::ActorInitializationMethod method, ::VariantParameterList const& params) /*override*/;
 
     virtual float getShadowRadius() const /*override*/;
+
+    virtual ~Tadpole() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -39,9 +38,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Tadpole();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityId
@@ -54,8 +59,6 @@ public:
     MCNAPI void $initializeComponents(::ActorInitializationMethod method, ::VariantParameterList const& params);
 
     MCNAPI float $getShadowRadius() const;
-
-
     // NOLINTEND
 
 public:

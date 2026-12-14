@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/CarpetBlock.h"
 
 // auto generated forward declare list
@@ -22,13 +22,10 @@ class ItemInstance;
 class Player;
 class Random;
 namespace BlockEvents { class BlockQueuedTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class PaleMossCarpetBlock : public ::CarpetBlock {
-public:
-    // prevent constructor by default
-    PaleMossCarpetBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -61,6 +58,8 @@ public:
     virtual ::ItemInstance asItemInstance(::Block const& block, ::BlockActor const* blockActor) const /*override*/;
 
     virtual void _addHardCodedBlockComponents(::Experiments const&) /*override*/;
+
+    virtual ~PaleMossCarpetBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -74,11 +73,19 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PaleMossCarpetBlock();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool isBottom(::Block const& block);
 
+#if !defined(LL_PLAT_A)
     MCNAPI static bool isTop(::Block const& block);
+#endif
 
     MCNAPI static void placeWithRandomizedSides(::BlockSource& region, ::BlockPos const& pos, ::Random& random);
     // NOLINTEND
@@ -86,7 +93,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -117,8 +124,6 @@ public:
     MCNAPI ::ItemInstance $asItemInstance(::Block const& block, ::BlockActor const* blockActor) const;
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const&);
-
-
     // NOLINTEND
 
 public:

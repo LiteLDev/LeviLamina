@@ -4,6 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/nbt/CompoundTag.h"
+#include "mc/util/NewType.h"
+#include "mc/world/actor/Actor.h"
+#endif
 #include "mc/world/actor/ActorInitializationMethod.h"
 #include "mc/world/actor/projectile/PredictableProjectile.h"
 #include "mc/world/level/block/NewBlockID.h"
@@ -16,7 +21,9 @@ class ActorHurtResult;
 class Block;
 class BlockPos;
 class BlockSource;
+#if !defined(LL_PLAT_A)
 class CompoundTag;
+#endif
 class DataLoadHelper;
 class EntityContext;
 class ITickDelegate;
@@ -36,23 +43,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                             mCreative;
-    ::ll::TypedStorage<4, 4, ::FallingBlockActor::State>       mState;
-    ::ll::TypedStorage<4, 4, int>                              mWaitTicks;
-    ::ll::TypedStorage<4, 4, int>                              mTime;
-    ::ll::TypedStorage<1, 1, bool>                             mCancelDrop;
-    ::ll::TypedStorage<1, 1, bool>                             mHurtEntities;
-    ::ll::TypedStorage<4, 4, int>                              mFallDamageMax;
-    ::ll::TypedStorage<4, 4, float>                            mFallDamageAmount;
-    ::ll::TypedStorage<4, 12, ::Vec3>                          mRenderOffset;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompoundTag>> mFallingBlockSerId;
-    ::ll::TypedStorage<2, 2, ::NewBlockID>                     mFallingBlockId;
-    ::ll::TypedStorage<2, 2, ushort>                           mFallingBlockData;
+    bool                             mCreative;
+    ::FallingBlockActor::State       mState;
+    int                              mWaitTicks;
+    int                              mTime;
+    bool                             mCancelDrop;
+    bool                             mHurtEntities;
+    int                              mFallDamageMax;
+    float                            mFallDamageAmount;
+    ::Vec3                           mRenderOffset;
+    ::std::unique_ptr<::CompoundTag> mFallingBlockSerId;
+    ::NewBlockID                     mFallingBlockId;
+    ushort                           mFallingBlockData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FallingBlockActor();
 
 public:
     // virtual functions
@@ -82,6 +85,8 @@ public:
     virtual void addAdditionalSaveData(::CompoundTag& tag) const /*override*/;
 
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
+
+    virtual ~FallingBlockActor() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -95,17 +100,29 @@ public:
 
     MCNAPI bool _isBeingPushedUp(::Block const& pushingBlock, ::BlockSource& region, ::BlockPos const blockPos) const;
 
-    MCAPI void breakBlock();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void breakBlock();
 
     MCNAPI void doNormalTick(::ITickDelegate& tickDelegate);
 
-    MCAPI void setFallingBlock(::Block const& block, bool creative);
+#if defined(LL_PLAT_A)
+    MCNAPI ::Block const& getFallingBlock() const;
+
+    MCNAPI void setFallDamageAmount(float amount);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setFallingBlock(::Block const& block, bool creative);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FallingBlockActor();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -113,18 +130,26 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params);
 
-    MCAPI void $normalTick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $normalTick();
 
     MCNAPI float $getShadowRadius() const;
 
     MCNAPI float $causeFallDamageToActor(float distance, float multiplier, ::ActorDamageSource source);
 
-    MCFOLD void
-    $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
 
     MCNAPI bool $canChangeDimensionsUsingPortal() const;
 
@@ -132,10 +157,17 @@ public:
 
     MCNAPI ::ActorHurtResult $_hurt(::ActorDamageSource const&, float, ::HurtParameters const&);
 
-    MCAPI void $addAdditionalSaveData(::CompoundTag& tag) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $addAdditionalSaveData(::CompoundTag& tag) const;
 
-    MCAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -18,16 +18,24 @@ public:
     // clang-format on
 
     // ButtonChordTracker inner types define
+    using ButtonLastInputTimes = ::std::map<uint, ::std::chrono::steady_clock::time_point>;
+
+    using ButtonSequences = ::std::vector<::std::vector<uint>>;
+
+    using ChordMap = ::std::unordered_multimap<uint, ::ButtonChordTracker::ChordButtonDetails>;
+
+    using ChordState = ::std::vector<int>;
+
     struct ChordButtonDetails {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>   buttonMaskForThisChord;
-        ::ll::TypedStorage<4, 4, int>   completeChordMask;
-        ::ll::TypedStorage<4, 4, uint>  resultantButtonId;
-        ::ll::TypedStorage<4, 4, int>   currentStateIndex;
-        ::ll::TypedStorage<4, 4, int>   originalChordButtonSequenceIndex;
-        ::ll::TypedStorage<4, 4, float> minHoldTime;
+        int   buttonMaskForThisChord;
+        int   completeChordMask;
+        uint  resultantButtonId;
+        int   currentStateIndex;
+        int   originalChordButtonSequenceIndex;
+        float minHoldTime;
         // NOLINTEND
     };
 
@@ -35,9 +43,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                                     controllerId;
-        ::ll::TypedStorage<4, 4, float>                                   minHoldTime;
-        ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> timePressed;
+        int                                     controllerId;
+        float                                   minHoldTime;
+        ::std::chrono::steady_clock::time_point timePressed;
         // NOLINTEND
     };
 
@@ -45,56 +53,43 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::std::unordered_multimap<uint, ::ButtonChordTracker::ChordButtonDetails>> mChordMap;
-        ::ll::TypedStorage<8, 24, ::std::vector<int>>                                        mChordState;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::vector<uint>>>                        mButtonSequences;
-        ::ll::TypedStorage<8, 16, ::std::map<uint, ::std::chrono::steady_clock::time_point>> mButtonLastInputTimes;
+        ::std::unordered_multimap<uint, ::ButtonChordTracker::ChordButtonDetails> mChordMap;
+        ::std::vector<int>                                                        mChordState;
+        ::std::vector<::std::vector<uint>>                                        mButtonSequences;
+        ::std::map<uint, ::std::chrono::steady_clock::time_point>                 mButtonLastInputTimes;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        TrackerMappingAndState& operator=(TrackerMappingAndState const&);
-        TrackerMappingAndState(TrackerMappingAndState const&);
-        TrackerMappingAndState();
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI ::ButtonChordTracker::TrackerMappingAndState& operator=(::ButtonChordTracker::TrackerMappingAndState&&);
-
         MCNAPI ~TrackerMappingAndState();
+
+        MCNAPI ::ButtonChordTracker::TrackerMappingAndState& operator=(::ButtonChordTracker::TrackerMappingAndState&&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        TrackerMappingAndState& operator=(TrackerMappingAndState const&);
+        TrackerMappingAndState();
+        TrackerMappingAndState(TrackerMappingAndState const&);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
-
-    using ChordMap = ::std::unordered_multimap<uint, ::ButtonChordTracker::ChordButtonDetails>;
-
-    using ChordState = ::std::vector<int>;
-
-    using ButtonSequences = ::std::vector<::std::vector<uint>>;
-
-    using ButtonLastInputTimes = ::std::map<uint, ::std::chrono::steady_clock::time_point>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::InputEventQueue&>                                        mQueue;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ButtonChordTracker::ChordButtonDetails*>> mChordsDown;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::ButtonChordTracker::TrackerMappingAndState>>
-                                                                                               mPerIdTrackerData;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::ButtonChordTracker::ChordHoldInfo>> mMinHoldTimeTracker;
+    ::InputEventQueue&                                                      mQueue;
+    ::std::vector<::ButtonChordTracker::ChordButtonDetails*>                mChordsDown;
+    ::std::unordered_map<int, ::ButtonChordTracker::TrackerMappingAndState> mPerIdTrackerData;
+    ::std::unordered_map<uint, ::ButtonChordTracker::ChordHoldInfo>         mMinHoldTimeTracker;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ButtonChordTracker& operator=(ButtonChordTracker const&);
-    ButtonChordTracker(ButtonChordTracker const&);
-    ButtonChordTracker();
 
 public:
     // member functions
@@ -105,5 +100,19 @@ public:
     MCNAPI void clearMapping(int controllerId);
 
     MCNAPI void setMapping(::std::vector<::ChordButtonMapping> const& inputMapping, int controllerId);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ButtonChordTracker(::InputEventQueue&);
+
+    ::ButtonChordTracker& operator=(::ButtonChordTracker const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ButtonChordTracker();
     // NOLINTEND
 };

@@ -12,8 +12,40 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BasicToggle(bool);
+
+    MCNAPI bool getStateChange();
+
+    MCNAPI bool peek() const;
+
+    MCNAPI void setIsOn(bool isOn);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BasicToggle() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit BasicToggle(bool);
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     BasicToggle& operator=(BasicToggle const&);
-    BasicToggle(BasicToggle const&);
-    BasicToggle();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool);
+#endif
+    // NOLINTEND
 };

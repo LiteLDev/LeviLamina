@@ -11,7 +11,7 @@ struct BlockStateMatch {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier> mBlockState;
+    ::SharedTypes::v1_20_60::BlockSpecifier mBlockState;
     // NOLINTEND
 };
 

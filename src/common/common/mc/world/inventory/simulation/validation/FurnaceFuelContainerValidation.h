@@ -26,9 +26,11 @@ public:
     virtual int getAllowedAddCount(::ContainerScreenContext const&, ::ItemStackBase const& itemInSlot) const
         /*override*/;
 
-    virtual int getAvailableSetCount(int slot, ::ItemStackBase const& item) const /*override*/;
+    virtual int getAvailableSetCount(int slot, ::ItemStackBase const& item) const;
 
     virtual int getContainerOffset(::ContainerScreenContext const& screenContext) const /*override*/;
+
+    virtual ~FurnaceFuelContainerValidation() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -47,7 +49,13 @@ public:
     MCNAPI int $getAvailableSetCount(int slot, ::ItemStackBase const& item) const;
 
     MCNAPI int $getContainerOffset(::ContainerScreenContext const& screenContext) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

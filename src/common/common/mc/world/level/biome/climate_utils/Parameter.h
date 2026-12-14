@@ -8,28 +8,47 @@ struct Parameter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, int64> mMin;
-    ::ll::TypedStorage<8, 8, int64> mMax;
+    int64 mMin;
+    int64 mMax;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Parameter();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI Parameter(int64 const& min, int64 const& max);
-
     MCNAPI Parameter(float min, float max);
+
+#if !defined(LL_PLAT_A)
+    MCAPI Parameter(int64 const& min, int64 const& max);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Parameter() = default;
+
+#if defined(LL_PLAT_A)
+    Parameter(int64 const& min, int64 const& max);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ClimateUtils::Parameter
+    fromParameters(::ClimateUtils::Parameter const& minParam, ::ClimateUtils::Parameter const& maxParam);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(int64 const& min, int64 const& max);
+    MCNAPI void* $constructor(float min, float max);
 
-    MCNAPI void* $ctor(float min, float max);
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(int64 const& min, int64 const& max);
+#endif
     // NOLINTEND
 };
 

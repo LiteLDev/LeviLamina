@@ -21,14 +21,8 @@ class EndCityFeature : public ::StructureFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Dimension&> mDimension;
+    ::Dimension& mDimension;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EndCityFeature& operator=(EndCityFeature const&);
-    EndCityFeature(EndCityFeature const&);
-    EndCityFeature();
 
 public:
     // virtual functions
@@ -61,6 +55,40 @@ public:
         ::ChunkPos const& pos,
         ::IPreliminarySurfaceProvider const&
     ) /*override*/;
+
+    virtual ~EndCityFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI EndCityFeature(::Dimension& dimension, uint& seed);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EndCityFeature(::Dimension& dimension, uint& seed);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EndCityFeature& operator=(EndCityFeature const&);
+    EndCityFeature();
+    EndCityFeature(EndCityFeature const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Dimension& dimension, uint& seed);
+#endif
     // NOLINTEND
 
 public:
@@ -78,7 +106,8 @@ public:
 
     MCNAPI bool $shouldPostProcessMobs() const;
 
-    MCAPI bool $isFeatureChunk(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isFeatureChunk(
         ::BiomeSource const&,
         ::Random&                            random,
         ::ChunkPos const&                    pos,
@@ -94,8 +123,6 @@ public:
         ::ChunkPos const& pos,
         ::IPreliminarySurfaceProvider const&
     );
-
-
     // NOLINTEND
 
 public:

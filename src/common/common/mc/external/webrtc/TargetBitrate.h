@@ -16,27 +16,63 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 1> mUnkb35c44;
-        ::ll::UntypedStorage<1, 1> mUnk522ded;
-        ::ll::UntypedStorage<4, 4> mUnkbfcfa3;
+        ::ll::UntypedStorage<1, 1> mUnk3ab9c0;
+        ::ll::UntypedStorage<1, 1> mUnk9daca5;
+        ::ll::UntypedStorage<4, 4> mUnk6a2c68;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI BitrateItem();
+
+        MCNAPI BitrateItem(uchar spatial_layer, uchar temporal_layer, uint target_bitrate_kbps);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        BitrateItem() = default;
+
+        BitrateItem(uchar spatial_layer, uchar temporal_layer, uint target_bitrate_kbps);
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         BitrateItem& operator=(BitrateItem const&);
-        BitrateItem(BitrateItem const&);
-        BitrateItem();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor();
+
+        MCNAPI void* $constructor(uchar spatial_layer, uchar temporal_layer, uint target_bitrate_kbps);
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkfffd71;
+    ::ll::UntypedStorage<8, 24> mUnk4f5998;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI TargetBitrate();
+
+    MCNAPI TargetBitrate(::webrtc::rtcp::TargetBitrate const&);
+
+    MCNAPI ~TargetBitrate();
+
     MCNAPI void AddTargetBitrate(uchar spatial_layer, uchar temporal_layer, uint target_bitrate_kbps);
 
     MCNAPI uint64 BlockLength() const;
@@ -47,27 +83,21 @@ public:
 
     MCNAPI void Parse(uchar const* block, ushort block_length);
 
-    MCNAPI TargetBitrate();
-
-    MCNAPI TargetBitrate(::webrtc::rtcp::TargetBitrate const&);
-
     MCNAPI ::webrtc::rtcp::TargetBitrate& operator=(::webrtc::rtcp::TargetBitrate const&);
-
-    MCNAPI ~TargetBitrate();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::rtcp::TargetBitrate const&);
+    MCNAPI void* $constructor(::webrtc::rtcp::TargetBitrate const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

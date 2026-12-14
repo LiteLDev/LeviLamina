@@ -18,9 +18,25 @@ struct InsertTilePayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::GeometryAtlas::TileDefinition>                                           mDefinition;
-    ::ll::TypedStorage<8, 72, ::std::variant<::GeometryAtlas::ItemData, ::GeometryAtlas::PaperDollData>> mInitialState;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GeometryAtlas::TileHandleSharedState>>                 mShared;
+    ::GeometryAtlas::TileDefinition                                           mDefinition;
+    ::std::variant<::GeometryAtlas::ItemData, ::GeometryAtlas::PaperDollData> mInitialState;
+    ::std::shared_ptr<::GeometryAtlas::TileHandleSharedState>                 mShared;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~InsertTilePayload();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

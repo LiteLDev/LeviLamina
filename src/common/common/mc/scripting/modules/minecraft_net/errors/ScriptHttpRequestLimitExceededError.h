@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace Scripting { struct ErrorBinding; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraftNet {
@@ -21,27 +23,42 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptHttpRequestLimitExceededError& operator=(ScriptHttpRequestLimitExceededError const&);
-    ScriptHttpRequestLimitExceededError(ScriptHttpRequestLimitExceededError const&);
-    ScriptHttpRequestLimitExceededError();
-
-public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptHttpRequestLimitExceededError(uint64 maxConcurrentRequests, uint64 inFlightRequests);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptHttpRequestLimitExceededError(uint64 maxConcurrentRequests, uint64 inFlightRequests);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptHttpRequestLimitExceededError& operator=(ScriptHttpRequestLimitExceededError const&);
+    ScriptHttpRequestLimitExceededError();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::ErrorBinding bind();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(uint64 maxConcurrentRequests, uint64 inFlightRequests);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(uint64 maxConcurrentRequests, uint64 inFlightRequests);
+#endif
     // NOLINTEND
 };
 

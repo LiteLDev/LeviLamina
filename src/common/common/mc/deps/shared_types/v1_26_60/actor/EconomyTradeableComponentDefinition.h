@@ -16,36 +16,43 @@ struct EconomyTradeableComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>          mDisplayName;
-    ::ll::TypedStorage<8, 32, ::std::string>          mTradeTablePath;
-    ::ll::TypedStorage<1, 1, bool>                    mUseNewTradeScreen;
-    ::ll::TypedStorage<4, 4, int>                     mHeroDemandDiscount;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::IntRange> mCuredDiscount;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::IntRange> mMaxCuredDiscount;
-    ::ll::TypedStorage<4, 4, int>                     mNearbyCuredDiscount;
-    ::ll::TypedStorage<4, 4, int>                     mMaxNearbyCuredDiscount;
-    ::ll::TypedStorage<1, 1, bool>                    mPersistTrades;
-    ::ll::TypedStorage<1, 1, bool>                    mConvertTradesEconomy;
-    ::ll::TypedStorage<1, 1, bool>                    mShowTradeScreen;
-    ::ll::TypedStorage<1, 1, bool>                    mUseLegacyPrices;
+    ::std::string           mDisplayName;
+    ::std::string           mTradeTablePath;
+    bool                    mUseNewTradeScreen;
+    int                     mHeroDemandDiscount;
+    ::SharedTypes::IntRange mCuredDiscount;
+    ::SharedTypes::IntRange mMaxCuredDiscount;
+    int                     mNearbyCuredDiscount;
+    int                     mMaxNearbyCuredDiscount;
+    bool                    mPersistTrades;
+    bool                    mConvertTradesEconomy;
+    bool                    mShowTradeScreen;
+    bool                    mUseLegacyPrices;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EconomyTradeableComponentDefinition& operator=(EconomyTradeableComponentDefinition const&);
-    EconomyTradeableComponentDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI EconomyTradeableComponentDefinition(::SharedTypes::v1_26_60::EconomyTradeableComponentDefinition const&);
-
-    MCNAPI ::SharedTypes::v1_26_60::EconomyTradeableComponentDefinition&
-    operator=(::SharedTypes::v1_26_60::EconomyTradeableComponentDefinition&&);
-
-    MCNAPI bool operator==(::SharedTypes::v1_26_60::EconomyTradeableComponentDefinition const&) const;
+#endif
 
     MCNAPI ~EconomyTradeableComponentDefinition();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_26_60::EconomyTradeableComponentDefinition&
+    operator=(::SharedTypes::v1_26_60::EconomyTradeableComponentDefinition&&);
+#endif
+
+    MCNAPI bool operator==(::SharedTypes::v1_26_60::EconomyTradeableComponentDefinition const&) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EconomyTradeableComponentDefinition& operator=(EconomyTradeableComponentDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -57,19 +64,45 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool const& DEFAULT_CONVERT_TRADES_ECONOMY();
+
+    MCNAPI static ::SharedTypes::IntRange const& DEFAULT_CURED_DISCOUNT();
+
+    MCNAPI static int const& DEFAULT_HERO_DEMAND_DISCOUNT();
+
+    MCNAPI static ::SharedTypes::IntRange const& DEFAULT_MAX_CURED_DISCOUNT();
+
+    MCNAPI static int const& DEFAULT_MAX_NEARBY_CURED_DISCOUNT();
+
+    MCNAPI static int const& DEFAULT_NEARBY_CURED_DISCOUNT();
+
+    MCNAPI static bool const& DEFAULT_NEW_SCREEN();
+
+    MCNAPI static bool const& DEFAULT_PERSIST_TRADES();
+
+    MCNAPI static bool const& DEFAULT_SHOW_TRADE_SCREEN();
+
+    MCNAPI static bool const& DEFAULT_USE_LEGACY_PRICE_FORMULA();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_60::EconomyTradeableComponentDefinition const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_60::EconomyTradeableComponentDefinition const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

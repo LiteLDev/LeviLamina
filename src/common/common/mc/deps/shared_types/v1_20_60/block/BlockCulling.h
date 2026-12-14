@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class SemVersionConstant;
+#endif
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -26,19 +28,23 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mIdentifier;
+        ::std::string mIdentifier;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~Description();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -54,25 +60,33 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::TypedStorage<8, 32, ::std::string>                         mBoneName;
-            ::ll::TypedStorage<4, 8, ::std::optional<int>>                   mCubeIndex;
-            ::ll::TypedStorage<2, 4, ::std::optional<::SharedTypes::Facing>> mFace;
+            ::std::string                          mBoneName;
+            ::std::optional<int>                   mCubeIndex;
+            ::std::optional<::SharedTypes::Facing> mFace;
             // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 48, ::SharedTypes::v1_20_60::BlockCulling::Rule::GeometryPart> mGeometryPart;
-        ::ll::TypedStorage<2, 2, ::SharedTypes::Facing>                                      mDirectionToCheckAgainst;
+        ::SharedTypes::v1_20_60::BlockCulling::Rule::GeometryPart mGeometryPart;
+        ::SharedTypes::Facing                                     mDirectionToCheckAgainst;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::v1_20_60::BlockCulling::Description>         mDescription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_20_60::BlockCulling::Rule>> mRules;
+    ::SharedTypes::v1_20_60::BlockCulling::Description         mDescription;
+    ::std::vector<::SharedTypes::v1_20_60::BlockCulling::Rule> mRules;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~BlockCulling();
+#endif
     // NOLINTEND
 
 public:
@@ -84,8 +98,16 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::SemVersionConstant const& VERSION();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

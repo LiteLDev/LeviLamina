@@ -6,11 +6,11 @@
 #include "mc/platform/threading/SpinLockImpl.h"
 #include "mc/world/level/ChunkPos.h"
 #include "mc/world/level/chunk/ChunkState.h"
-#include "mc/world/level/chunk/LevelChunkGridAreaElement.h"
 
 // auto generated forward declare list
 // clang-format off
 class LevelChunk;
+template <typename T0> class LevelChunkGridAreaElement;
 // clang-format on
 
 class LevelChunkBuilderData {
@@ -25,28 +25,39 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::pair<::ChunkPos, ::ChunkState>> mChunkPosAndExpectedState;
-        ::ll::TypedStorage<4, 4, int>                                    mPriority;
+        ::std::pair<::ChunkPos, ::ChunkState> mChunkPosAndExpectedState;
+        int                                   mPriority;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ChunkReadyForProcessingElement(::std::pair<::ChunkPos, ::ChunkState> const&, int const);
+
+        ChunkReadyForProcessingElement(::std::pair<::ChunkPos, ::ChunkState>&, int const);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ChunkReadyForProcessingElement();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::SpinLockImpl> mChunkGenerationGridMapSpinLock;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::ChunkPos, ::std::shared_ptr<::LevelChunkGridAreaElement<::std::weak_ptr<::LevelChunk>>>>>
-                                                                                    mChunkGenerationGridMap;
-    ::ll::TypedStorage<8, 24, ::SpinLockImpl>                                       mChunksToAddToProcessingSpinLock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::ChunkPos, ::ChunkState>>> mChunksToAddToProcessing;
-    ::ll::TypedStorage<8, 24, ::SpinLockImpl>                                       mChunksReadyForProcessingSpinLock;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::std::pair<::ChunkPos, ::ChunkState>>> mChunksReadyForProcessing;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LevelChunkBuilderData::ChunkReadyForProcessingElement>> mChunkSortVector;
-    ::ll::TypedStorage<4, 4, ::std::atomic<int>> mChunkGenerationTasksInFlight;
-    ::ll::TypedStorage<4, 4, ::std::atomic<int>> mChunkQueueDepth;
-    ::ll::TypedStorage<8, 24, ::SpinLockImpl>    mSpawnTasksLock;
+    ::SpinLockImpl mChunkGenerationGridMapSpinLock;
+    ::std::unordered_map<::ChunkPos, ::std::shared_ptr<::LevelChunkGridAreaElement<::std::weak_ptr<::LevelChunk>>>>
+                                                                           mChunkGenerationGridMap;
+    ::SpinLockImpl                                                         mChunksToAddToProcessingSpinLock;
+    ::std::vector<::std::pair<::ChunkPos, ::ChunkState>>                   mChunksToAddToProcessing;
+    ::SpinLockImpl                                                         mChunksReadyForProcessingSpinLock;
+    ::std::unordered_set<::std::pair<::ChunkPos, ::ChunkState>>            mChunksReadyForProcessing;
+    ::std::vector<::LevelChunkBuilderData::ChunkReadyForProcessingElement> mChunkSortVector;
+    ::std::atomic<int>                                                     mChunkGenerationTasksInFlight;
+    ::std::atomic<int>                                                     mChunkQueueDepth;
+    ::SpinLockImpl                                                         mSpawnTasksLock;
     // NOLINTEND
 
 public:
@@ -54,20 +65,20 @@ public:
     // NOLINTBEGIN
     MCNAPI LevelChunkBuilderData();
 
-    MCNAPI void enqueueChunkForProcessing(::ChunkPos const& pos, ::ChunkState state);
-
     MCNAPI ~LevelChunkBuilderData();
+
+    MCNAPI void enqueueChunkForProcessing(::ChunkPos const& pos, ::ChunkState state);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

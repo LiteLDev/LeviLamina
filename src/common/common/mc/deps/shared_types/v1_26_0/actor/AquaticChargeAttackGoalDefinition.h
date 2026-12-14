@@ -17,13 +17,13 @@ struct AquaticChargeAttackGoalDefinition : public ::SharedTypes::BaseGoalDefinit
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                     mMaxChargeDistance;
-    ::ll::TypedStorage<4, 4, float>                     mAttackReach;
-    ::ll::TypedStorage<4, 4, float>                     mKnockbackForce;
-    ::ll::TypedStorage<4, 4, float>                     mChargeOvershootDistance;
-    ::ll::TypedStorage<4, 4, float>                     mChargeSpeed;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mChargeCooldownTime;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>    mChargeSpeedMultiplierDeprecated;
+    float                     mMaxChargeDistance;
+    float                     mAttackReach;
+    float                     mKnockbackForce;
+    float                     mChargeOvershootDistance;
+    float                     mChargeSpeed;
+    ::SharedTypes::FloatRange mChargeCooldownTime;
+    ::std::optional<float>    mChargeSpeedMultiplierDeprecated;
     // NOLINTEND
 
 public:
@@ -35,7 +35,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

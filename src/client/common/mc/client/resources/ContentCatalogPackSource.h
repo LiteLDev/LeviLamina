@@ -5,8 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/resources/IContentCatalogPackSource.h"
 #include "mc/deps/core/resource/PackType.h"
-#include "mc/deps/core/threading/Async.h"
-#include "mc/deps/core/threading/SharedAsync.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -15,9 +13,11 @@ class IContentCatalogPackSourceService;
 class IEntitlementManager;
 class IPackManifestFactory;
 class TaskGroup;
+namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace ContentManagerUtils { class ISourcesAsyncReloader; }
+struct ContentCatalogPackSourceOptions;
 struct PackSourceLoadOptions;
 struct PackSourceLoadResult;
-namespace ContentManagerUtils { class ISourcesAsyncReloader; }
 // clang-format on
 
 class ContentCatalogPackSource : public ::IContentCatalogPackSource,
@@ -25,20 +25,20 @@ class ContentCatalogPackSource : public ::IContentCatalogPackSource,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>>          mEntitlementManager;
-    ::ll::TypedStorage<1, 1, bool>                                                           mEnabled;
-    ::ll::TypedStorage<1, 1, ::PackType const>                                               mPackType;
-    ::ll::TypedStorage<1, 1, bool const>                                                     mHighPriorityIconRequests;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::SharedAsync<void>>                       mActiveFetch;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                                 mTaskGroup;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IContentCatalogPackSourceService>>          mCatalogService;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::ContentManagerUtils::ISourcesAsyncReloader>> mWeakSourcesAsyncReloader;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>          mEntitlementManager;
+    bool                                                          mEnabled;
+    ::PackType const                                              mPackType;
+    bool const                                                    mHighPriorityIconRequests;
+    ::ll::UntypedStorage<8, 16>                                   mActiveFetch;
+    ::std::unique_ptr<::TaskGroup>                                mTaskGroup;
+    ::std::unique_ptr<::IContentCatalogPackSourceService>         mCatalogService;
+    ::std::weak_ptr<::ContentManagerUtils::ISourcesAsyncReloader> mWeakSourcesAsyncReloader;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ContentCatalogPackSource() /*override*/ = default;
+    virtual ~ContentCatalogPackSource() /*override*/;
 
     virtual void setEnabled(bool enabled) /*override*/;
 
@@ -56,6 +56,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ContentCatalogPackSource(::ContentCatalogPackSourceOptions);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContentCatalogPackSource();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $setEnabled(bool enabled);
@@ -65,5 +83,13 @@ public:
     MCNAPI ::PackType $getPackType() const;
 
     MCNAPI void $refreshCatalogItems(::IPackManifestFactory&);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

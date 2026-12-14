@@ -3,13 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/WeightedRandomList.h"
 #include "mc/world/level/levelgen/v2/StructureBoundingBoxType.h"
-
-// auto generated forward declare list
-// clang-format off
-namespace br::worldgen { struct SpawnerData; }
-// clang-format on
 
 namespace br::worldgen {
 
@@ -17,8 +11,24 @@ struct StructureSpawnOverride {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::br::worldgen::StructureBoundingBoxType>           mBoundingBox;
-    ::ll::TypedStorage<8, 32, ::WeightedRandomList<::br::worldgen::SpawnerData>> mSpawnOverrides;
+    ::br::worldgen::StructureBoundingBoxType mBoundingBox;
+    ::ll::UntypedStorage<8, 32>              mSpawnOverrides;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~StructureSpawnOverride();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

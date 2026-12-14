@@ -11,6 +11,12 @@ class BuoyancyComponent;
 class EntityContext;
 class EntityRegistry;
 class MovementEffect;
+namespace BlockCollisionsSystem { struct BlockCollisionResolutionVectorComponent; }
+namespace History { struct EntityWithCache; }
+#if !defined(LL_PLAT_A)
+namespace History { struct NonPlayerComponents; }
+#endif
+namespace History { struct TurnInput; }
 struct ActorRotationComponent;
 struct BlockPosTrackerComponent;
 struct BuoyancyFloatRequestComponent;
@@ -25,10 +31,6 @@ struct RewindCollisionShapesComponent;
 struct RiptideTridentSpinAttackComponent;
 struct SpinAttackResultsComponent;
 struct VehicleInputIntentComponent;
-namespace BlockCollisionsSystem { struct BlockCollisionResolutionVectorComponent; }
-namespace History { struct EntityWithCache; }
-namespace History { struct NonPlayerComponents; }
-namespace History { struct TurnInput; }
 // clang-format on
 
 namespace History {
@@ -37,29 +39,23 @@ struct ReplayableActorInput : public ::IReplayableActorInput {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>   mUnk8266f1;
-    ::ll::UntypedStorage<4, 24>  mUnk22b25e;
-    ::ll::UntypedStorage<4, 4>   mUnk834abd;
-    ::ll::UntypedStorage<4, 12>  mUnk3826b7;
-    ::ll::UntypedStorage<4, 4>   mUnk704c8f;
-    ::ll::UntypedStorage<4, 100> mUnkea9050;
-    ::ll::UntypedStorage<8, 104> mUnk1e608c;
-    ::ll::UntypedStorage<4, 16>  mUnkf67562;
-    ::ll::UntypedStorage<8, 24>  mUnk7823f6;
-    ::ll::UntypedStorage<8, 40>  mUnk2879ec;
-    ::ll::UntypedStorage<8, 96>  mUnkd13a8f;
-    ::ll::UntypedStorage<8, 24>  mUnk437307;
-    ::ll::UntypedStorage<8, 8>   mUnk13f384;
-    ::ll::UntypedStorage<8, 24>  mUnk52db17;
-    ::ll::UntypedStorage<4, 40>  mUnke959f2;
-    ::ll::UntypedStorage<8, 8>   mUnk27a3aa;
+    ::ll::UntypedStorage<4, 4>   mUnk8576a4;
+    ::ll::UntypedStorage<4, 24>  mUnk920029;
+    ::ll::UntypedStorage<4, 4>   mUnk16afd5;
+    ::ll::UntypedStorage<4, 12>  mUnkdf4492;
+    ::ll::UntypedStorage<4, 4>   mUnkbef96e;
+    ::ll::UntypedStorage<4, 100> mUnk45f06f;
+    ::ll::UntypedStorage<8, 104> mUnkc86042;
+    ::ll::UntypedStorage<4, 16>  mUnkddcede;
+    ::ll::UntypedStorage<8, 24>  mUnk9802bf;
+    ::ll::UntypedStorage<8, 40>  mUnk356207;
+    ::ll::UntypedStorage<8, 96>  mUnk4e376c;
+    ::ll::UntypedStorage<8, 24>  mUnkdee332;
+    ::ll::UntypedStorage<8, 8>   mUnkcdbd21;
+    ::ll::UntypedStorage<8, 24>  mUnk1168e6;
+    ::ll::UntypedStorage<4, 40>  mUnk37055f;
+    ::ll::UntypedStorage<8, 8>   mUnk77be9d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ReplayableActorInput& operator=(ReplayableActorInput const&);
-    ReplayableActorInput(ReplayableActorInput const&);
-    ReplayableActorInput();
 
 public:
     // virtual functions
@@ -107,6 +103,8 @@ public:
     virtual void capture(::SpinAttackResultsComponent const& spinAttackResults) /*override*/;
 
     virtual void capture(::MovementInterpolatorComponent const& interpolator) /*override*/;
+
+    virtual ~ReplayableActorInput() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -114,7 +112,25 @@ public:
     // NOLINTBEGIN
     MCNAPI void applyCollisionData(::History::EntityWithCache& entity);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::History::NonPlayerComponents& getOrCreateNonPlayerComponents();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ReplayableActorInput& operator=(ReplayableActorInput const&);
+    ReplayableActorInput();
+    ReplayableActorInput(ReplayableActorInput const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -163,8 +179,6 @@ public:
     MCNAPI void $capture(::SpinAttackResultsComponent const& spinAttackResults);
 
     MCNAPI void $capture(::MovementInterpolatorComponent const& interpolator);
-
-
     // NOLINTEND
 
 public:

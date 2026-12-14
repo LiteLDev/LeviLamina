@@ -21,19 +21,23 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> message;
+        ::std::string message;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~Error();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -41,19 +45,23 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> message;
+        ::std::string message;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~Info();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -61,7 +69,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> message;
+        ::std::string message;
         // NOLINTEND
     };
 
@@ -69,39 +77,81 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> message;
+        ::std::string message;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::PackIdVersion const>                        mPackId;
-    ::ll::TypedStorage<8, 96, ::Scripting::ModuleDescriptor const>          mDescriptor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptPluginResult::Error>>   mErrors;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptPluginResult::Warning>> mWarnings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptPluginResult::Info>>    mInfos;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptPluginResult::Verbose>> mVerboses;
-    ::ll::TypedStorage<8, 8, ::std::chrono::microseconds>                   mRunDuration;
+    ::PackIdVersion const                        mPackId;
+    ::Scripting::ModuleDescriptor const          mDescriptor;
+    ::std::vector<::ScriptPluginResult::Error>   mErrors;
+    ::std::vector<::ScriptPluginResult::Warning> mWarnings;
+    ::std::vector<::ScriptPluginResult::Info>    mInfos;
+    ::std::vector<::ScriptPluginResult::Verbose> mVerboses;
+    ::std::chrono::microseconds                  mRunDuration;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::ScriptPluginResult::Error> const& getErrors() const;
+
+    MCNAPI ::Scripting::ModuleDescriptor const& getModuleDescriptor() const;
+
+    MCNAPI ::std::chrono::microseconds getRunDuration() const;
+
+    MCNAPI ::std::vector<::ScriptPluginResult::Warning> const& getWarnings() const;
+#endif
+
     MCNAPI void logError(::std::string const& error);
 
     MCNAPI void logInfo(::std::string const& info);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~ScriptPluginResult();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptPluginResult(::ScriptPluginResult&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPluginResult(::PackIdVersion, ::Scripting::ModuleDescriptor const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptPluginResult();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptPluginResult& operator=(ScriptPluginResult const&);
+    ScriptPluginResult();
+    ScriptPluginResult(ScriptPluginResult const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptPluginResult&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

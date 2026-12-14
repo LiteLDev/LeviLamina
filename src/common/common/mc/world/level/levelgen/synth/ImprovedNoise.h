@@ -6,6 +6,11 @@
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/world/level/levelgen/synth/YBlendingBugSettings.h"
 
+// auto generated forward declare list
+// clang-format off
+class IRandom;
+// clang-format on
+
 class ImprovedNoise {
 public:
     // ImprovedNoise inner types declare
@@ -18,23 +23,31 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float const> startY;
-        ::ll::TypedStorage<4, 4, int const>   startYUnit;
-        ::ll::TypedStorage<4, 4, float const> startYFraction;
+        float const startY;
+        int const   startYUnit;
+        float const startYFraction;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                 mOrigin;
-    ::ll::TypedStorage<4, 2048, int[512]>             mNoiseMap;
-    ::ll::TypedStorage<4, 12, ::YBlendingBugSettings> mYBlendingSettings;
+    ::Vec3                 mOrigin;
+    int                    mNoiseMap[512];
+    ::YBlendingBugSettings mYBlendingSettings;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ImprovedNoise(::IRandom& random, ::YBlendingBugSettings yBlendingSettings);
+
+    MCNAPI float _getValue(::Vec3 const& pos) const;
+
+    MCNAPI float _noise(::Vec3 const& pos) const;
+#endif
+
     MCNAPI void readArea(
         float*        buffer,
         ::Vec3 const& pos,
@@ -47,5 +60,29 @@ public:
         int           yStep,
         int           zStep
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ImprovedNoise(::IRandom& random, ::YBlendingBugSettings yBlendingSettings);
+#endif
+
+    ImprovedNoise(::Vec3 const&, ::IRandom&, ::YBlendingBugSettings);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ImprovedNoise();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IRandom& random, ::YBlendingBugSettings yBlendingSettings);
+#endif
     // NOLINTEND
 };

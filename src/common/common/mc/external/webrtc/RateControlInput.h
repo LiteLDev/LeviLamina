@@ -16,15 +16,9 @@ struct RateControlInput {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk3f7b6a;
-    ::ll::UntypedStorage<8, 16> mUnk15845d;
+    ::ll::UntypedStorage<4, 4>  mUnkd47a37;
+    ::ll::UntypedStorage<8, 16> mUnkb15113;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RateControlInput& operator=(RateControlInput const&);
-    RateControlInput(RateControlInput const&);
-    RateControlInput();
 
 public:
     // member functions
@@ -38,16 +32,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RateControlInput& operator=(RateControlInput const&);
+    RateControlInput();
+    RateControlInput(RateControlInput const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::webrtc::BandwidthUsage bw_state, ::std::optional<::webrtc::DataRate> const& estimated_throughput);
+    $constructor(::webrtc::BandwidthUsage bw_state, ::std::optional<::webrtc::DataRate> const& estimated_throughput);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -17,13 +17,15 @@ struct EmitterRateManualComponent : public ::SharedTypes::v1_20_80::ParticleEffe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode> mManualParticlesAllowedExpr;
+    ::SharedTypes::Legacy::ExpressionNode mManualParticlesAllowedExpr;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+    virtual ~EmitterRateManualComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -33,17 +35,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

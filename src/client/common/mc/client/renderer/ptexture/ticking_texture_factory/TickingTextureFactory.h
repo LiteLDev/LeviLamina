@@ -7,11 +7,12 @@
 class MinecraftGraphics;
 class ResourcePackManager;
 class TextureAtlas;
-struct FlipbookTextureDescription;
 namespace mce { class TextureGroup; }
+struct FlipbookTextureDescription;
 // clang-format on
 
 namespace TickingTextureFactory {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void createTickingTextures(
@@ -21,8 +22,15 @@ MCNAPI void createTickingTextures(
     ::std::shared_ptr<::mce::TextureGroup>             textureGroup
 );
 
+#if defined(LL_PLAT_C)
 MCNAPI ::std::vector<::FlipbookTextureDescription>
 parseDynamicTextures(::ResourcePackManager& loader, bool animationDisabled);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI ::std::vector<::FlipbookTextureDescription>
+parseDynamicTextures(::ResourcePackManager& loader, bool const animationDisabled);
+#endif
 // NOLINTEND
 
 } // namespace TickingTextureFactory

@@ -4,24 +4,21 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/typeid_t.h"
-#include "mc/platform/UUID.h"
-#include "mc/platform/brstd/associative_adapter.h"
-#include "mc/platform/brstd/copyable_function.h"
 #include "mc/server/commands/CommandFlag.h"
 #include "mc/server/commands/CommandLexer.h"
 #include "mc/server/commands/CommandPermissionLevel.h"
-#include "mc/server/commands/CommandSelector.h"
 #include "mc/server/commands/CommandStatus.h"
 #include "mc/server/commands/CommandTypeFlag.h"
 #include "mc/server/commands/CommandVersion.h"
 #include "mc/server/commands/SemanticConstraint.h"
-#include "mc/world/actor/selectors/InvertableFilter.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
 class AvailableCommandsPacket;
+#if !defined(LL_PLAT_S)
 class BlockType;
+#endif
 class Command;
 class CommandOrigin;
 class CommandParameterData;
@@ -30,17 +27,25 @@ class CommandSelectorBase;
 class IMinecraftEventing;
 class Packet;
 class PlayerListEntry;
+#if defined(LL_PLAT_S)
+namespace Json { class Value; }
+#endif
+namespace brstd { template <typename T0> class copyable_function; }
+namespace mce { class UUID; }
 struct ActorSelectorArgs;
 struct AutoCompleteInformation;
 struct CommandRegistryArguments;
 struct CommandSyntaxInformation;
-namespace Json { class Value; }
+template <typename T0> class CommandSelector;
+template <typename T0> struct InvertableFilter;
 // clang-format on
 
 class CommandRegistry {
 public:
     // CommandRegistry inner types declare
     // clang-format off
+    struct ChainedSubcommand;
+    struct Enum;
     struct RegistryState;
     struct SoftEnum;
     class Symbol;
@@ -49,18 +54,16 @@ public:
     struct LexicalToken;
     struct OptionalParameterChain;
     struct Overload;
-    struct ParamSymbols;
-    struct ParseToken;
-    struct ChainedSubcommand;
-    struct Enum;
     struct ParamParseRule;
+    struct ParamSymbols;
     struct ParseRule;
+    struct ParseToken;
+    class Parser;
     struct SemanticInfo;
     struct Signature;
     struct SymbolHasher;
     struct SymbolPairHasher;
     struct ParseTable;
-    class Parser;
     // clang-format on
 
     // CommandRegistry inner types define
@@ -162,434 +165,9 @@ public:
         CodeBuilderSelector       = 1048670,
     };
 
-    struct RegistryState {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>                 signatureCount;
-        ::ll::TypedStorage<4, 4, uint>                 enumValueCount;
-        ::ll::TypedStorage<4, 4, uint>                 postfixCount;
-        ::ll::TypedStorage<4, 4, uint>                 enumCount;
-        ::ll::TypedStorage<4, 4, uint>                 enumLookupCount;
-        ::ll::TypedStorage<4, 4, uint>                 typeLookupCount;
-        ::ll::TypedStorage<4, 4, uint>                 factorizationCount;
-        ::ll::TypedStorage<4, 4, uint>                 optionalCount;
-        ::ll::TypedStorage<4, 4, uint>                 ruleCount;
-        ::ll::TypedStorage<4, 4, uint>                 softEnumCount;
-        ::ll::TypedStorage<4, 4, uint>                 constraintCount;
-        ::ll::TypedStorage<4, 4, uint>                 chainedSubcommandCount;
-        ::ll::TypedStorage<4, 4, uint>                 chainedSubcommandValueCount;
-        ::ll::TypedStorage<8, 24, ::std::vector<uint>> enumValuesCount;
-        ::ll::TypedStorage<8, 24, ::std::vector<uint>> constrainedValueCount;
-        ::ll::TypedStorage<8, 24, ::std::vector<uint>> softEnumValuesCount;
-        // NOLINTEND
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI ~RegistryState();
-        // NOLINTEND
-
-    public:
-        // destructor thunk
-        // NOLINTBEGIN
-        MCNAPI void $dtor();
-        // NOLINTEND
-    };
-
-    struct SoftEnum {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                mName;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mValues;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SoftEnum();
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI SoftEnum(::std::string const& name, ::std::vector<::std::string> values);
-        // NOLINTEND
-
-    public:
-        // constructor thunks
-        // NOLINTBEGIN
-        MCNAPI void* $ctor(::std::string const& name, ::std::vector<::std::string> values);
-        // NOLINTEND
-    };
-
-    class Symbol {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mValue;
-        // NOLINTEND
-    };
-
-    struct ConstrainedValue {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> mValue;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> mEnum;
-        ::ll::TypedStorage<8, 24, ::std::vector<uchar>>     mConstraints;
-        // NOLINTEND
-    };
-
-    struct Factorization {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> commandSymbol;
-        // NOLINTEND
-    };
-
-    struct LexicalToken {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, char const*>               mText;
-        ::ll::TypedStorage<4, 4, uint>                      mLength;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> mType;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> mIdentifierInfo;
-        ::ll::TypedStorage<8, 8, ::CommandRegistry const&>  mRegistry;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        LexicalToken& operator=(LexicalToken const&);
-        LexicalToken(LexicalToken const&);
-        LexicalToken();
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI ::CommandRegistry::LexicalToken& operator=(::CommandLexer::Token const& token);
-        // NOLINTEND
-    };
-
-    struct OptionalParameterChain {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                       parameterCount;
-        ::ll::TypedStorage<4, 4, int>                       followingRuleIndex;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> paramSymbol;
-        // NOLINTEND
-    };
-
-    struct Overload {
-    public:
-        // Overload inner types define
-        using AllocFunction = ::brstd::copyable_function<::std::unique_ptr<::Command>() const>;
-
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 8, ::CommandVersion>                                                  version;
-        ::ll::TypedStorage<8, 64, ::brstd::copyable_function<::std::unique_ptr<::Command>() const>> alloc;
-        ::ll::TypedStorage<8, 24, ::std::vector<::CommandParameterData>>                            params;
-        ::ll::TypedStorage<4, 4, int>                                                               versionOffset;
-        ::ll::TypedStorage<1, 1, bool>                                                              isChaining;
-        ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::Symbol>>                         paramsSymbol;
-        // NOLINTEND
-    };
-
-    struct ParamSymbols {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> x;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> y;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> z;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> dx;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> dy;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> dz;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> r;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> rm;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> rx;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> rxm;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> ry;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> rym;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> l;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> lm;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> c;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> m;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> name;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> type;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> family;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> score;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> tag;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> hasitem;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> haspermission;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> hasproperty;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> codebuilder;
-        // NOLINTEND
-    };
-
-    struct ParseToken {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandRegistry::ParseToken>> child;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandRegistry::ParseToken>> next;
-        ::ll::TypedStorage<8, 8, ::CommandRegistry::ParseToken*>                   parent;
-        ::ll::TypedStorage<8, 8, char const*>                                      text;
-        ::ll::TypedStorage<4, 4, uint>                                             length;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol>                        type;
-        // NOLINTEND
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCAPI ::std::string toString() const;
-
-        MCNAPI ~ParseToken();
-        // NOLINTEND
-
-    public:
-        // destructor thunk
-        // NOLINTBEGIN
-        MCNAPI void $dtor();
-        // NOLINTEND
-    };
-
-    struct ChainedSubcommand {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                         name;
-        ::ll::TypedStorage<2, 2, ::Bedrock::typeid_t<::CommandRegistry>> type;
-        ::ll::TypedStorage<
-            8,
-            8,
-            bool (CommandRegistry::*)(
-                void*,
-                ::CommandRegistry::ParseToken const&,
-                ::CommandOrigin const&,
-                int,
-                ::std::string&,
-                ::std::vector<::std::string>&
-            ) const>
-                                                                            parse;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<uint64, uint>>> values;
-        // NOLINTEND
-    };
-
-    struct Enum {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                         name;
-        ::ll::TypedStorage<2, 2, ::Bedrock::typeid_t<::CommandRegistry>> type;
-        ::ll::TypedStorage<
-            8,
-            8,
-            bool (CommandRegistry::*)(
-                void*,
-                ::CommandRegistry::ParseToken const&,
-                ::CommandOrigin const&,
-                int,
-                ::std::string&,
-                ::std::vector<::std::string>&
-            ) const>
-                                                                              parse;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<uint64, uint64>>> values;
-        // NOLINTEND
-    };
-
-    struct ParamParseRule {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            8,
-            bool (CommandRegistry::*)(
-                void*,
-                ::CommandRegistry::ParseToken const&,
-                ::CommandOrigin const&,
-                int,
-                ::std::string&,
-                ::std::vector<::std::string>&
-            ) const>
-                                                            parse;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> symbol;
-        // NOLINTEND
-    };
-
-    struct ParseRule {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol> nonTerminal;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::std::function<::CommandRegistry::ParseToken*(::CommandRegistry::ParseToken&, ::CommandRegistry::Symbol)>>
-                                                                            process;
-        ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::Symbol>> derivation;
-        ::ll::TypedStorage<4, 8, ::CommandVersion>                          versions;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ParseRule& operator=(ParseRule const&);
-        ParseRule(ParseRule const&);
-        ParseRule();
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI ::CommandRegistry::ParseRule& operator=(::CommandRegistry::ParseRule&& rhs);
-        // NOLINTEND
-    };
-
-    struct SemanticInfo {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                                      mIsValid;
-        ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::Symbol>> mConstrainedParams;
-        ::ll::TypedStorage<8, 32, ::std::string>                            mSoftEnumText;
-        ::ll::TypedStorage<8, 32, ::std::string>                            mSoftEnumEscapeCharExceptions;
-        ::ll::TypedStorage<8, 16, ::std::set<::CommandRegistry::Symbol>>    mAlreadyCompletedSymbols;
-        // NOLINTEND
-    };
-
-    struct Signature {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                              name;
-        ::ll::TypedStorage<8, 32, ::std::string>                              description;
-        ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::Overload>> overloads;
-        ::ll::TypedStorage<8, 24, ::std::vector<uint>>                        chainedSubcommandIndexes;
-        ::ll::TypedStorage<1, 1, ::CommandPermissionLevel>                    permissionLevel;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol>                   commandSymbol;
-        ::ll::TypedStorage<4, 4, ::CommandRegistry::Symbol>                   commandAliasEnum;
-        ::ll::TypedStorage<2, 2, ::CommandFlag>                               flags;
-        ::ll::TypedStorage<4, 4, int>                                         firstRule;
-        ::ll::TypedStorage<4, 4, int>                                         firstFactorization;
-        ::ll::TypedStorage<4, 4, int>                                         firstOptional;
-        ::ll::TypedStorage<1, 1, bool>                                        runnable;
-        ::ll::TypedStorage<8, 8, uint64>                                      ruleCounter;
-        // NOLINTEND
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI ~Signature();
-        // NOLINTEND
-
-    public:
-        // destructor thunk
-        // NOLINTBEGIN
-        MCNAPI void $dtor();
-        // NOLINTEND
-    };
-
-    struct SymbolHasher {};
-
-    struct SymbolPairHasher {};
-
-    struct ParseTable {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            16,
-            ::std::map<
-                ::CommandRegistry::Symbol,
-                ::entt::dense_set<::CommandRegistry::Symbol, ::CommandRegistry::SymbolHasher, ::std::equal_to<void>>>>
-            first;
-        ::ll::TypedStorage<
-            8,
-            16,
-            ::std::map<
-                ::CommandRegistry::Symbol,
-                ::entt::dense_set<::CommandRegistry::Symbol, ::CommandRegistry::SymbolHasher, ::std::equal_to<void>>>>
-            follow;
-        ::ll::TypedStorage<
-            8,
-            72,
-            ::entt::dense_map<
-                ::std::pair<::CommandRegistry::Symbol, ::CommandRegistry::Symbol>,
-                int,
-                ::CommandRegistry::SymbolPairHasher,
-                ::std::equal_to<void>>>
-            predict;
-        ::ll::TypedStorage<
-            8,
-            72,
-            ::entt::dense_set<::CommandRegistry::Symbol, ::CommandRegistry::SymbolHasher, ::std::equal_to<void>>>
-                                                             nullableSymbols;
-        ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds> buildDuration;
-        // NOLINTEND
-    };
-
-    class Parser {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::CommandRegistry const&>             mRegistry;
-        ::ll::TypedStorage<8, 8, ::CommandRegistry::ParseTable const*> mParseTable;
-        ::ll::TypedStorage<8, 40, ::std::deque<::std::pair<::CommandRegistry::Symbol, ::CommandRegistry::ParseToken*>>>
-                                                                                   mStack;
-        ::ll::TypedStorage<8, 32, ::CommandRegistry::LexicalToken>                 mNext;
-        ::ll::TypedStorage<8, 32, ::std::string>                                   mInput;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandRegistry::ParseToken>> mRoot;
-        ::ll::TypedStorage<8, 32, ::std::string>                                   mError;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                    mErrorParams;
-        ::ll::TypedStorage<4, 4, int>                                              mVersion;
-        ::ll::TypedStorage<1, 1, bool>                                             mGenerateParams;
-        ::ll::TypedStorage<1, 1, bool>                                             mBreakAtEnd;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Parser& operator=(Parser const&);
-        Parser(Parser const&);
-        Parser();
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCAPI Parser(::CommandRegistry const& registry, int version);
-
-        MCNAPI bool _parse(::std::string const& in);
-
-        MCNAPI ::std::unique_ptr<::CommandSelector<::Actor>>
-        createSelector(::std::string const& selectorString, ::CommandOrigin const& origin);
-
-        MCNAPI ::std::vector<::std::string> getErrorParams() const;
-
-        MCAPI bool parseCommand(::std::string const& in);
-
-        MCNAPI bool parseSelector(::std::string const& in);
-
-        MCAPI ~Parser();
-        // NOLINTEND
-
-    public:
-        // constructor thunks
-        // NOLINTBEGIN
-        MCAPI void* $ctor(::CommandRegistry const& registry, int version);
-        // NOLINTEND
-
-    public:
-        // destructor thunk
-        // NOLINTBEGIN
-        MCAPI void $dtor();
-        // NOLINTEND
-    };
-
+#if !defined(LL_PLAT_A)
     using ChainedSubcommandConversionFunction = ::std::function<void(void*, uint64)>;
+#endif
 
     using ChainedSubcommandID = uint;
 
@@ -608,7 +186,9 @@ public:
 
     using CustomStorageIsSetFn = bool* (*)(::Command*, int);
 
+#if !defined(LL_PLAT_A)
     using EnumConversionFunction = ::std::function<void(void*, uint64)>;
+#endif
 
     using EnumID = uint;
 
@@ -616,9 +196,12 @@ public:
 
     using HardTerminal = ::CommandLexer::TokenType;
 
+    using NonTerminal = ::CommandRegistry::Symbol;
+
     using ParamVisitCallback = ::std::function<
         bool(::CommandParameterData const&, ::CommandOrigin const&, ::CommandRegistry::ParseToken const*)>;
 
+#if !defined(LL_PLAT_A)
     using ParseFunction = bool (CommandRegistry::*)(
         void*,
         ::CommandRegistry::ParseToken const&,
@@ -627,6 +210,17 @@ public:
         ::std::string&,
         ::std::vector<::std::string>&
     ) const;
+#endif
+#if defined(LL_PLAT_A)
+    using ParseFunction = bool (CommandRegistry::*)(
+        void*,
+        ::CommandRegistry::ParseToken const&,
+        ::CommandOrigin const&,
+        int,
+        ::std::string&,
+        ::std::vector<::std::string>&
+    ) const;
+#endif
 
     using ParseMap = ::std::map<
         ::CommandRegistry::Symbol,
@@ -649,9 +243,9 @@ public:
 
     using SemanticConstraintID = uchar;
 
+#if !defined(LL_PLAT_A)
     using SoftEnumID = uint;
-
-    using Symbol = ::CommandRegistry::Symbol;
+#endif
 
     using SymbolSet =
         ::entt::dense_set<::CommandRegistry::Symbol, ::CommandRegistry::SymbolHasher, ::std::equal_to<void>>;
@@ -662,63 +256,915 @@ public:
 
     using ValueTypeID = uint64;
 
+    struct ChainedSubcommand {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string              name;
+        ::ll::UntypedStorage<2, 2> type;
+#if !defined(LL_PLAT_A)
+        ::ll::UntypedStorage<8, 8> parse;
+#endif
+#if defined(LL_PLAT_A)
+        bool (CommandRegistry::*parse)(
+            void*,
+            ::CommandRegistry::ParseToken const&,
+            ::CommandOrigin const&,
+            int,
+            ::std::string&,
+            ::std::vector<::std::string>&
+        ) const;
+#endif
+        ::std::vector<::std::pair<uint64, uint>> values;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ChainedSubcommand();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ChainedSubcommand(
+            ::std::string const&,
+            ::Bedrock::typeid_t<::CommandRegistry>,
+            bool (CommandRegistry::*)(
+                void*,
+                ::CommandRegistry::ParseToken const&,
+                ::CommandOrigin const&,
+                int,
+                ::std::string&,
+                ::std::vector<::std::string>&
+            ) const
+        );
+#endif
+
+        ChainedSubcommand(::CommandRegistry::ChainedSubcommand&&) = default;
+
+        ::CommandRegistry::ChainedSubcommand& operator=(::CommandRegistry::ChainedSubcommand&&) = default;
+
+#if defined(LL_PLAT_A)
+        ChainedSubcommand(
+            ::std::string const&,
+            ::Bedrock::typeid_t<::CommandRegistry>,
+            bool (CommandRegistry::*)(
+                void*,
+                ::CommandRegistry::ParseToken const&,
+                ::CommandOrigin const&,
+                int,
+                ::std::string&,
+                ::std::vector<::std::string>&
+            ) const
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ChainedSubcommand& operator=(ChainedSubcommand const&);
+        ChainedSubcommand();
+        ChainedSubcommand(ChainedSubcommand const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct Enum {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string              name;
+        ::ll::UntypedStorage<2, 2> type;
+#if !defined(LL_PLAT_A)
+        ::ll::UntypedStorage<8, 8> parse;
+#endif
+#if defined(LL_PLAT_A)
+        bool (CommandRegistry::*parse)(
+            void*,
+            ::CommandRegistry::ParseToken const&,
+            ::CommandOrigin const&,
+            int,
+            ::std::string&,
+            ::std::vector<::std::string>&
+        ) const;
+#endif
+        ::std::vector<::std::pair<uint64, uint64>> values;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~Enum();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Enum(
+            ::std::string const&,
+            ::Bedrock::typeid_t<::CommandRegistry>,
+            bool (CommandRegistry::*)(
+                void*,
+                ::CommandRegistry::ParseToken const&,
+                ::CommandOrigin const&,
+                int,
+                ::std::string&,
+                ::std::vector<::std::string>&
+            ) const
+        );
+#endif
+
+        Enum(::CommandRegistry::Enum&&) = default;
+
+        ::CommandRegistry::Enum& operator=(::CommandRegistry::Enum&&) = default;
+
+#if defined(LL_PLAT_A)
+        Enum(
+            ::std::string const&,
+            ::Bedrock::typeid_t<::CommandRegistry>,
+            bool (CommandRegistry::*)(
+                void*,
+                ::CommandRegistry::ParseToken const&,
+                ::CommandOrigin const&,
+                int,
+                ::std::string&,
+                ::std::vector<::std::string>&
+            ) const
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Enum& operator=(Enum const&);
+        Enum();
+        Enum(Enum const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct RegistryState {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        uint                signatureCount;
+        uint                enumValueCount;
+        uint                postfixCount;
+        uint                enumCount;
+        uint                enumLookupCount;
+        uint                typeLookupCount;
+        uint                factorizationCount;
+        uint                optionalCount;
+        uint                ruleCount;
+        uint                softEnumCount;
+        uint                constraintCount;
+        uint                chainedSubcommandCount;
+        uint                chainedSubcommandValueCount;
+        ::std::vector<uint> enumValuesCount;
+        ::std::vector<uint> constrainedValueCount;
+        ::std::vector<uint> softEnumValuesCount;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~RegistryState();
+
+#if defined(LL_PLAT_A)
+        MCNAPI RegistryState(::CommandRegistry::RegistryState const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        RegistryState& operator=(RegistryState const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::CommandRegistry::RegistryState const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
+    };
+
+    struct SoftEnum {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string                mName;
+        ::std::vector<::std::string> mValues;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI SoftEnum(::std::string const& name, ::std::vector<::std::string> values);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        SoftEnum(::std::string const& name, ::std::vector<::std::string> values);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        SoftEnum();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::std::string const& name, ::std::vector<::std::string> values);
+#endif
+        // NOLINTEND
+    };
+
+    class Symbol : public ::ll::IndirectReturn<Symbol> {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int mValue;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI explicit Symbol(::CommandLexer::TokenType value);
+
+        MCNAPI uint64 toIndex() const;
+
+        MCNAPI int value() const;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Symbol() = default;
+
+        Symbol(::CommandRegistry::Symbol const&) = default;
+
+#if !defined(LL_PLAT_A)
+        explicit Symbol(::CommandLexer::TokenType value);
+#endif
+
+        explicit Symbol(::CommandRegistry::HardNonTerminal);
+
+        explicit Symbol(uint64);
+
+        ::CommandRegistry::Symbol& operator=(::CommandRegistry::Symbol const&) = default;
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::CommandLexer::TokenType value);
+#endif
+        // NOLINTEND
+    };
+
+    struct ConstrainedValue {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::CommandRegistry::Symbol mValue;
+        ::CommandRegistry::Symbol mEnum;
+        ::std::vector<uchar>      mConstraints;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ConstrainedValue(::CommandRegistry::ConstrainedValue&&) = default;
+
+        explicit ConstrainedValue(::std::pair<uint64, uint> const&);
+
+        ::CommandRegistry::ConstrainedValue& operator=(::CommandRegistry::ConstrainedValue&&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ConstrainedValue& operator=(ConstrainedValue const&);
+        ConstrainedValue();
+        ConstrainedValue(ConstrainedValue const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        ConstrainedValue& operator=(ConstrainedValue const&);
+        ConstrainedValue();
+#endif
+        // NOLINTEND
+    };
+
+    struct Factorization {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::CommandRegistry::Symbol commandSymbol;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit Factorization(::CommandRegistry::Symbol);
+
+        Factorization(::CommandRegistry::Factorization&&) = default;
+
+        ::CommandRegistry::Factorization& operator=(::CommandRegistry::Factorization&&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Factorization& operator=(Factorization const&);
+        Factorization();
+        Factorization(Factorization const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        Factorization& operator=(Factorization const&);
+        Factorization();
+#endif
+        // NOLINTEND
+    };
+
+    struct LexicalToken {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        char const*               mText;
+        uint                      mLength;
+        ::CommandRegistry::Symbol mType;
+        ::CommandRegistry::Symbol mIdentifierInfo;
+        ::CommandRegistry const&  mRegistry;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ::CommandRegistry::LexicalToken& operator=(::CommandLexer::Token const& token);
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit LexicalToken(::CommandRegistry const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        LexicalToken& operator=(LexicalToken const&);
+        LexicalToken();
+        // NOLINTEND
+    };
+
+    struct OptionalParameterChain {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int                       parameterCount;
+        int                       followingRuleIndex;
+        ::CommandRegistry::Symbol paramSymbol;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        OptionalParameterChain(int, int, ::CommandRegistry::Symbol);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        OptionalParameterChain();
+        // NOLINTEND
+    };
+
+    struct Overload {
+    public:
+        // Overload inner types define
+#if !defined(LL_PLAT_A)
+        using AllocFunction = ::brstd::copyable_function<::std::unique_ptr<::Command>() const>;
+#endif
+#if defined(LL_PLAT_A)
+        using AllocFunction = ::brstd::copyable_function<::std::unique_ptr<::Command>() const>;
+#endif
+
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::CommandVersion                               version;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> alloc;
+        ::std::vector<::CommandParameterData>          params;
+        int                                            versionOffset;
+        bool                                           isChaining;
+        ::std::vector<::CommandRegistry::Symbol>       paramsSymbol;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI Overload(::CommandRegistry::Overload&&);
+
+        MCNAPI ~Overload();
+
+        MCNAPI
+        Overload(::CommandVersion version_, ::brstd::copyable_function<::std::unique_ptr<::Command>() const> alloc_);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Overload(::CommandVersion, ::brstd::copyable_function<::std::unique_ptr<::Command>() const>);
+#endif
+
+        Overload(::CommandRegistry::Overload const&) = default;
+
+#if !defined(LL_PLAT_A)
+        Overload(::CommandRegistry::Overload&&) = default;
+
+        ~Overload() = default;
+#endif
+
+        ::CommandRegistry::Overload& operator=(::CommandRegistry::Overload const&) = default;
+
+        ::CommandRegistry::Overload& operator=(::CommandRegistry::Overload&&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Overload();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::CommandRegistry::Overload&&);
+
+        MCNAPI void* $constructor(
+            ::CommandVersion                                                 version_,
+            ::brstd::copyable_function<::std::unique_ptr<::Command>() const> alloc_
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct ParamParseRule {
+    public:
+        // member variables
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ::ll::UntypedStorage<8, 8> parse;
+#endif
+#if defined(LL_PLAT_A)
+        bool (CommandRegistry::*parse)(
+            void*,
+            ::CommandRegistry::ParseToken const&,
+            ::CommandOrigin const&,
+            int,
+            ::std::string&,
+            ::std::vector<::std::string>&
+        ) const;
+#endif
+        ::CommandRegistry::Symbol symbol;
+        // NOLINTEND
+    };
+
+    struct ParamSymbols {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::CommandRegistry::Symbol x;
+        ::CommandRegistry::Symbol y;
+        ::CommandRegistry::Symbol z;
+        ::CommandRegistry::Symbol dx;
+        ::CommandRegistry::Symbol dy;
+        ::CommandRegistry::Symbol dz;
+        ::CommandRegistry::Symbol r;
+        ::CommandRegistry::Symbol rm;
+        ::CommandRegistry::Symbol rx;
+        ::CommandRegistry::Symbol rxm;
+        ::CommandRegistry::Symbol ry;
+        ::CommandRegistry::Symbol rym;
+        ::CommandRegistry::Symbol l;
+        ::CommandRegistry::Symbol lm;
+        ::CommandRegistry::Symbol c;
+        ::CommandRegistry::Symbol m;
+        ::CommandRegistry::Symbol name;
+        ::CommandRegistry::Symbol type;
+        ::CommandRegistry::Symbol family;
+        ::CommandRegistry::Symbol score;
+        ::CommandRegistry::Symbol tag;
+        ::CommandRegistry::Symbol hasitem;
+        ::CommandRegistry::Symbol haspermission;
+        ::CommandRegistry::Symbol hasproperty;
+        ::CommandRegistry::Symbol codebuilder;
+        // NOLINTEND
+    };
+
+    struct ParseRule {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::CommandRegistry::Symbol nonTerminal;
+        ::std::function<::CommandRegistry::ParseToken*(::CommandRegistry::ParseToken&, ::CommandRegistry::Symbol)>
+                                                 process;
+        ::std::vector<::CommandRegistry::Symbol> derivation;
+        ::CommandVersion                         versions;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ::CommandRegistry::ParseRule& operator=(::CommandRegistry::ParseRule&& rhs);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ParseRule(
+            ::CommandRegistry::Symbol,
+            ::std::vector<::CommandRegistry::Symbol>&&,
+            ::std::function<::CommandRegistry::ParseToken*(::CommandRegistry::ParseToken&, ::CommandRegistry::Symbol)>,
+            ::CommandVersion
+        );
+
+        ParseRule(::CommandRegistry::ParseRule&&) = default;
+
+#if defined(LL_PLAT_A)
+        ::CommandRegistry::ParseRule& operator=(::CommandRegistry::ParseRule&& rhs) = default;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ParseRule& operator=(ParseRule const&);
+        ParseRule();
+        ParseRule(ParseRule const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        ParseRule& operator=(ParseRule const&);
+        ParseRule();
+#endif
+        // NOLINTEND
+    };
+
+    struct ParseToken {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::unique_ptr<::CommandRegistry::ParseToken> child;
+        ::std::unique_ptr<::CommandRegistry::ParseToken> next;
+        ::CommandRegistry::ParseToken*                   parent;
+        char const*                                      text;
+        uint                                             length;
+        ::CommandRegistry::Symbol                        type;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~ParseToken();
+#endif
+
+        MCAPI ::std::string toString() const;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ParseToken(::CommandRegistry::Symbol, ::CommandRegistry::ParseToken*);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ParseToken();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    class Parser {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::CommandRegistry const&                                                             mRegistry;
+        ::CommandRegistry::ParseTable const*                                                 mParseTable;
+        ::std::deque<::std::pair<::CommandRegistry::Symbol, ::CommandRegistry::ParseToken*>> mStack;
+        ::CommandRegistry::LexicalToken                                                      mNext;
+        ::std::string                                                                        mInput;
+        ::std::unique_ptr<::CommandRegistry::ParseToken>                                     mRoot;
+        ::std::string                                                                        mError;
+        ::std::vector<::std::string>                                                         mErrorParams;
+        int                                                                                  mVersion;
+        bool                                                                                 mGenerateParams;
+        bool                                                                                 mBreakAtEnd;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        LL_PLATVAL_CA(MCAPI, MCNAPI) Parser(::CommandRegistry const& registry, int version);
+
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~Parser();
+
+        MCNAPI bool _parse(::std::string const& in);
+
+#if defined(LL_PLAT_A)
+        MCNAPI ::std::unique_ptr<::Command> createCommand(::CommandOrigin const& origin);
+#endif
+
+        MCNAPI ::std::unique_ptr<::CommandSelector<::Actor>>
+        createSelector(::std::string const& selectorString, ::CommandOrigin const& origin);
+
+#if defined(LL_PLAT_A)
+        MCNAPI ::std::string const& getErrorMessage() const;
+#endif
+
+        MCNAPI ::std::vector<::std::string> getErrorParams() const;
+
+        LL_PLATVAL_CA(MCAPI, MCNAPI) bool parseCommand(::std::string const& in);
+
+        MCNAPI bool parseSelector(::std::string const& in);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Parser& operator=(Parser const&);
+        Parser();
+        Parser(Parser const&);
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::CommandRegistry const& registry, int version);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
+        // NOLINTEND
+    };
+
+    struct SemanticInfo {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        bool                                     mIsValid;
+        ::std::vector<::CommandRegistry::Symbol> mConstrainedParams;
+        ::std::string                            mSoftEnumText;
+        ::std::string                            mSoftEnumEscapeCharExceptions;
+        ::std::set<::CommandRegistry::Symbol>    mAlreadyCompletedSymbols;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~SemanticInfo();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct Signature {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string                              name;
+        ::std::string                              description;
+        ::std::vector<::CommandRegistry::Overload> overloads;
+        ::std::vector<uint>                        chainedSubcommandIndexes;
+        ::CommandPermissionLevel                   permissionLevel;
+        ::CommandRegistry::Symbol                  commandSymbol;
+        ::CommandRegistry::Symbol                  commandAliasEnum;
+        ::CommandFlag                              flags;
+        int                                        firstRule;
+        int                                        firstFactorization;
+        int                                        firstOptional;
+        bool                                       runnable;
+        uint64                                     ruleCounter;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~Signature();
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Signature(
+            ::std::string const&,
+            char const*,
+            ::CommandPermissionLevel,
+            ::CommandRegistry::Symbol,
+            ::CommandFlag,
+            uint64
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Signature();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
+    };
+
+    struct SymbolHasher {};
+
+    struct SymbolPairHasher {};
+
+    struct ParseTable {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::map<
+            ::CommandRegistry::Symbol,
+            ::entt::dense_set<::CommandRegistry::Symbol, ::CommandRegistry::SymbolHasher, ::std::equal_to<void>>>
+            first;
+        ::std::map<
+            ::CommandRegistry::Symbol,
+            ::entt::dense_set<::CommandRegistry::Symbol, ::CommandRegistry::SymbolHasher, ::std::equal_to<void>>>
+            follow;
+        ::entt::dense_map<
+            ::std::pair<::CommandRegistry::Symbol, ::CommandRegistry::Symbol>,
+            int,
+            ::CommandRegistry::SymbolPairHasher,
+            ::std::equal_to<void>>
+            predict;
+        ::entt::dense_set<::CommandRegistry::Symbol, ::CommandRegistry::SymbolHasher, ::std::equal_to<void>>
+                                   nullableSymbols;
+        ::std::chrono::nanoseconds buildDuration;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ParseTable();
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor();
+#endif
+        // NOLINTEND
+    };
+
+    template <typename T0>
+    struct DefaultIdConverter {};
+
+    template <typename T0>
+    struct ParseRuleFor {};
+
+    template <typename T0, typename T1, typename T2, typename T3>
+    struct ParseTreeVisitor {};
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Packet const&)>>                            mNetworkUpdateCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<int(bool&, ::std::string const&, ::Actor const&)>> mGetScoreForObjective;
-    ::ll::TypedStorage<1, 1, bool>                                                               mIsEduMode;
-    ::ll::TypedStorage<1, 1, bool>                                                               mIsCodeBuilderEnabled;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::ParseRule>>                       mRules;
-    ::ll::TypedStorage<8, 16, ::std::map<uint, ::CommandRegistry::ParseTable>>                   mParseTables;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::OptionalParameterChain>>          mOptionals;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                                      mEnumValues;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::Enum>>                            mEnums;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                            mChainedSubcommandValues;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::ChainedSubcommand>>     mChainedSubcommands;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::Factorization>>         mFactorizations;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                            mPostfixes;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, uint>>                         mEnumLookup;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, uint64>>                       mEnumValueLookup;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, uint>>                         mChainedSubcommandLookup;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, uint64>>                       mChainedSubcommandValueLookup;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::Symbol>>                mCommandSymbols;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::CommandRegistry::Signature>> mSignatures;
-    ::ll::TypedStorage<8, 16, ::std::map<::Bedrock::typeid_t<::CommandRegistry>, int>> mTypeLookup;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                mAliases;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SemanticConstraint>>                     mSemanticConstraints;
-    ::ll::TypedStorage<8, 16, ::std::map<::SemanticConstraint, uchar>>                 mSemanticConstraintLookup;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::ConstrainedValue>>      mConstrainedValues;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::pair<uint64, uint>, uint>>             mConstrainedValueLookup;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::SoftEnum>>              mSoftEnums;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, uint>>                         mSoftEnumLookup;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CommandRegistry::RegistryState>>         mStateStack;
-    ::ll::TypedStorage<4, 100, ::CommandRegistry::ParamSymbols>                        mArgs;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<int>>                               mSkipOnEpsAutocompleteSymbols;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<int>>                               mAllowEmptySymbols;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&, ::CommandFlag&, ::CommandPermissionLevel&)>>
-                                                                   mCommandOverrideFunctor;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandRunStats>> mCommandRunStats;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::string (*)(
-            ::std::string const&,
-            ::std::unordered_map<::mce::UUID, ::PlayerListEntry> const&,
-            ::AutoCompleteInformation&
-        )>
-        mAutoCompletePlayerMention;
+    ::std::function<void(::Packet const&)>                            mNetworkUpdateCallback;
+    ::std::function<int(bool&, ::std::string const&, ::Actor const&)> mGetScoreForObjective;
+    bool                                                              mIsEduMode;
+    bool                                                              mIsCodeBuilderEnabled;
+    ::std::vector<::CommandRegistry::ParseRule>                       mRules;
+    ::std::map<uint, ::CommandRegistry::ParseTable>                   mParseTables;
+    ::std::vector<::CommandRegistry::OptionalParameterChain>          mOptionals;
+    ::std::vector<::std::string>                                      mEnumValues;
+    ::std::vector<::CommandRegistry::Enum>                            mEnums;
+    ::std::vector<::std::string>                                      mChainedSubcommandValues;
+    ::std::vector<::CommandRegistry::ChainedSubcommand>               mChainedSubcommands;
+    ::std::vector<::CommandRegistry::Factorization>                   mFactorizations;
+    ::std::vector<::std::string>                                      mPostfixes;
+    ::std::map<::std::string, uint>                                   mEnumLookup;
+    ::std::map<::std::string, uint64>                                 mEnumValueLookup;
+    ::std::map<::std::string, uint>                                   mChainedSubcommandLookup;
+    ::std::map<::std::string, uint64>                                 mChainedSubcommandValueLookup;
+    ::std::vector<::CommandRegistry::Symbol>                          mCommandSymbols;
+    ::std::map<::std::string, ::CommandRegistry::Signature>           mSignatures;
+    ::std::map<::Bedrock::typeid_t<::CommandRegistry>, int>           mTypeLookup;
+    ::std::map<::std::string, ::std::string>                          mAliases;
+    ::std::vector<::SemanticConstraint>                               mSemanticConstraints;
+    ::std::map<::SemanticConstraint, uchar>                           mSemanticConstraintLookup;
+    ::std::vector<::CommandRegistry::ConstrainedValue>                mConstrainedValues;
+    ::std::map<::std::pair<uint64, uint>, uint>                       mConstrainedValueLookup;
+    ::std::vector<::CommandRegistry::SoftEnum>                        mSoftEnums;
+    ::std::map<::std::string, uint>                                   mSoftEnumLookup;
+    ::std::vector<::CommandRegistry::RegistryState>                   mStateStack;
+    ::CommandRegistry::ParamSymbols                                   mArgs;
+    ::std::unordered_set<int>                                         mSkipOnEpsAutocompleteSymbols;
+    ::std::unordered_set<int>                                         mAllowEmptySymbols;
+    ::std::function<void(::std::string const&, ::CommandFlag&, ::CommandPermissionLevel&)> mCommandOverrideFunctor;
+    ::std::unique_ptr<::CommandRunStats>                                                   mCommandRunStats;
+    ::std::string (*mAutoCompletePlayerMention)(
+        ::std::string const&,
+        ::std::unordered_map<::mce::UUID, ::PlayerListEntry> const&,
+        ::AutoCompleteInformation&
+    );
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommandRegistry();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit CommandRegistry(::CommandRegistryArguments args);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit CommandRegistry(::CommandRegistryArguments args);
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CommandRegistry();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::CommandRegistry::Symbol _addChainedSubcommandValuesInternal(
         ::std::string const&                                   name,
         ::std::vector<::std::pair<::std::string, uint>> const& strings,
@@ -733,13 +1179,14 @@ public:
         ) const,
         ::CommandRegistry::Signature* signature
     );
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ::CommandRegistry::Symbol _addChainedSubcommandValuesInternal(
         ::std::string const&                            name,
         ::std::vector<::std::pair<uint64, uint>> const& values,
         ::Bedrock::typeid_t<::CommandRegistry>          type,
-        bool (::CommandRegistry::*parse)(
+        bool (CommandRegistry::*parse)(
             void*,
             ::CommandRegistry::ParseToken const&,
             ::CommandOrigin const&,
@@ -751,6 +1198,7 @@ public:
     );
 #endif
 
+#if !defined(LL_PLAT_A)
     MCAPI ::CommandRegistry::Symbol _addEnumValuesInternal(
         ::std::string const&                                     name,
         ::std::vector<::std::pair<::std::string, uint64>> const& strings,
@@ -769,7 +1217,7 @@ public:
         ::std::string const&                              name,
         ::std::vector<::std::pair<uint64, uint64>> const& values,
         ::Bedrock::typeid_t<::CommandRegistry>            type,
-        bool (::CommandRegistry::*parse)(
+        bool (CommandRegistry::*parse)(
             void*,
             ::CommandRegistry::ParseToken const&,
             ::CommandOrigin const&,
@@ -778,6 +1226,7 @@ public:
             ::std::vector<::std::string>&
         ) const
     );
+#endif
 
     MCNAPI ::std::unique_ptr<::CommandSelector<::Actor>> _createSelector(
         ::CommandRegistry::ParseToken const& root,
@@ -787,8 +1236,14 @@ public:
         ::std::vector<::std::string>&        errorParams
     ) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ::CommandRegistry::Symbol _getConstrainedParamEnumSymbol(::CommandRegistry::Symbol symbol) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isCommandElementValid(::std::string const& name) const;
+
+    MCNAPI bool _isParamFullyParsed(::CommandRegistry::ParseToken const* token) const;
 #endif
 
     MCNAPI bool _matchesEnumConstraintsSet(
@@ -798,22 +1253,24 @@ public:
         ::SemanticConstraint             requiredConstraints
     ) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void
     addChainedSubcommandValuesToExisting(uint index, ::std::vector<::std::pair<uint64, uint>> const& values);
 #endif
 
-    MCAPI void addEnumValueConstraints(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void addEnumValueConstraints(
         ::std::string const&                enumName,
         ::std::vector<::std::string> const& values,
         ::SemanticConstraint                constraints
     );
 
-    MCAPI int addEnumValues(::std::string const& name, ::std::vector<::std::string> const& values);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    int addEnumValues(::std::string const& name, ::std::vector<::std::string> const& values);
 
     MCNAPI void addEnumValuesToExisting(uint index, ::std::vector<::std::pair<uint64, uint64>> const& values);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::CommandRegistry::Symbol addPostfix(::std::string const& name);
 #endif
 
@@ -833,7 +1290,7 @@ public:
 
     MCNAPI ::CommandRegistry::Symbol addSoftTerminal(::std::string const& name);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void autoComplete(
         ::CommandRegistry::Symbol        symbol,
         ::std::string const&             cmdLine,
@@ -869,7 +1326,7 @@ public:
     MCNAPI bool
     buildSelector(::ActorSelectorArgs const& args, ::CommandSelectorBase* output, ::std::string& error) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool canCommandBeUsed(
         ::std::string const&            commandLine,
         ::CommandPermissionLevel const& permissionLevel,
@@ -887,9 +1344,13 @@ public:
         ::std::vector<::std::string>&        errorParams
     ) const;
 
-    MCAPI ::std::string describe(::CommandRegistry::Symbol symbol) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string describe(::CommandParameterData const& param) const;
+#endif
 
-#ifdef LL_PLAT_C
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string describe(::CommandRegistry::Symbol symbol) const;
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string describe(
         ::CommandRegistry::Signature const& command,
         ::std::string const&                alias,
@@ -900,17 +1361,27 @@ public:
     ) const;
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool enabledInEditor(::std::string const& nameIn) const;
+#endif
+
     MCNAPI void finalizeChainedSubcommandOverloadRules(char const* command);
 
     MCNAPI ::CommandRegistry::Signature const* findCommand(::std::string const& name) const;
 
-    MCFOLD ::CommandRegistry::Signature* findCommand(::std::string const& name);
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::CommandRegistry::Signature* findCommand(::std::string const& name);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void fireCommandParseTableTelemetry(::IMinecraftEventing const& eventing, bool isServer) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void fireCommandParseTableTelemetry(::IMinecraftEventing const& eventing, bool const isServer) const;
+#endif
 
     MCNAPI void forEachNonTerminal(::std::function<void(::CommandRegistry::Symbol)> func) const;
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI ::Json::Value generateDocumentationMetadata(bool generateInternalMetadata) const;
 #endif
 
@@ -918,7 +1389,7 @@ public:
 
     MCNAPI ::std::vector<::std::string> getAlphabeticalLookup(::CommandOrigin const& origin) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::unique_ptr<::AutoCompleteInformation> getAutoCompleteOptions(
         ::CommandOrigin const& origin,
         ::std::string const&   _cmdLine,
@@ -928,14 +1399,24 @@ public:
 
     MCNAPI ::std::string getCommandName(::std::string const& commandLine) const;
 
-    MCAPI ::CommandSyntaxInformation
-    getCommandOverloadSyntaxInformation(::CommandOrigin const& origin, ::std::string const& commandName) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CommandSyntaxInformation getCommandOverloadSyntaxInformation(
+        ::CommandOrigin const& origin,
+        ::std::string const&   commandName
+    ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::CommandRunStats& getCommandRunStats() const;
+#endif
 
     MCNAPI ::CommandStatus getCommandStatus(::std::string const& nameIn) const;
 
+#if defined(LL_PLAT_A)
+    MCAPI uint64 getEnumData(::CommandRegistry::ParseToken const& token) const;
+#endif
+
     MCNAPI ::InvertableFilter<::std::string> getInvertableFilter(::CommandRegistry::ParseToken const& token) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::CommandSyntaxInformation getOverloadSyntaxInformation(
         ::CommandOrigin const& origin,
         ::std::string const&   cmdLine,
@@ -943,17 +1424,27 @@ public:
     ) const;
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasCommands() const;
+
+    MCNAPI bool hasState() const;
+#endif
+
     MCNAPI bool isCommandOfType(::std::string const& nameIn, ::CommandTypeFlag commandType) const;
 
     MCNAPI bool isValid(::CommandRegistry::Symbol symbol) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI bool isValidCommand(::std::string const& commandName) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCAPI void loadRemoteCommands(::AvailableCommandsPacket const& packet);
 #endif
 
     MCNAPI bool originCanRun(::CommandOrigin const& origin, ::CommandRegistry::Signature const& command) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool originCanRunOverloadWithParam(::CommandOrigin const& origin, ::CommandParameterData const& param) const;
 
     MCNAPI ::std::string parsePartialCommand(
@@ -965,15 +1456,6 @@ public:
 #endif
 
     MCNAPI bool parseSelector(
-        ::ActorSelectorArgs&                 args,
-        ::CommandRegistry::ParseToken const& token,
-        ::CommandOrigin const&               origin,
-        int                                  version,
-        ::std::string&                       error,
-        ::std::vector<::std::string>&        errorParams
-    ) const;
-
-    MCNAPI bool parseSelector(
         ::CommandSelectorBase*               output,
         ::CommandRegistry::ParseToken const& token,
         ::CommandOrigin const&               origin,
@@ -983,7 +1465,16 @@ public:
         bool                                 wildcard
     ) const;
 
-#ifdef LL_PLAT_C
+    MCNAPI bool parseSelector(
+        ::ActorSelectorArgs&                 args,
+        ::CommandRegistry::ParseToken const& token,
+        ::CommandOrigin const&               origin,
+        int                                  version,
+        ::std::string&                       error,
+        ::std::vector<::std::string>&        errorParams
+    ) const;
+
+#if !defined(LL_PLAT_S)
     MCNAPI void popState();
 
     MCNAPI void pushState();
@@ -999,14 +1490,15 @@ public:
         ::CommandFlag            f2
     );
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI void registerCommandFactory(
         char const*                                                      command,
         ::brstd::copyable_function<::std::unique_ptr<::Command>() const> createCommand
     );
 #endif
 
-    MCAPI void registerOverload(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void registerOverload(
         char const*                                     command,
         ::CommandVersion                                version,
         ::std::function<::std::unique_ptr<::Command>()> allocFn,
@@ -1017,7 +1509,19 @@ public:
 
     MCAPI void removeSoftEnumValues(::std::string const& enumName, ::std::vector<::std::string> values);
 
-    MCAPI ::AvailableCommandsPacket serializeAvailableCommands() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool requiresCheatsEnabled(::std::string const& nameIn) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::AvailableCommandsPacket serializeAvailableCommands() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setCommandRegistrationOverride(
+        ::std::function<void(::std::string const&, ::CommandFlag&, ::CommandPermissionLevel&)> functor
+    );
+
+    MCNAPI void setIsCodeBuilderEnabled(bool isCodeBuilderEnabled);
+#endif
 
     MCNAPI void setNetworkUpdateCallback(::std::function<void(::Packet const&)> callback);
 
@@ -1027,23 +1531,87 @@ public:
 
     MCNAPI void setupChainedSubcommandOverloadRules(::CommandRegistry::Signature& signature);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void setupOverloadRules(::CommandRegistry::Signature& signature);
 #endif
 
     MCAPI ::std::string symbolToString(::CommandRegistry::Symbol symbol) const;
 
-    MCAPI ~CommandRegistry();
+#if defined(LL_PLAT_A)
+    MCNAPI ::CommandRegistry::Symbol _addChainedSubcommandValuesInternal(
+        ::std::string const&                                   name,
+        ::std::vector<::std::pair<::std::string, uint>> const& strings,
+        ::Bedrock::typeid_t<::CommandRegistry>                 type,
+        bool (CommandRegistry::*parse)(
+            void*,
+            ::CommandRegistry::ParseToken const&,
+            ::CommandOrigin const&,
+            int,
+            ::std::string&,
+            ::std::vector<::std::string>&
+        ) const,
+        ::CommandRegistry::Signature* signature
+    );
+
+    MCNAPI ::CommandRegistry::Symbol _addChainedSubcommandValuesInternal(
+        ::std::string const&                            name,
+        ::std::vector<::std::pair<uint64, uint>> const& values,
+        ::Bedrock::typeid_t<::CommandRegistry>          type,
+        bool (CommandRegistry::*parse)(
+            void*,
+            ::CommandRegistry::ParseToken const&,
+            ::CommandOrigin const&,
+            int,
+            ::std::string&,
+            ::std::vector<::std::string>&
+        ) const,
+        ::CommandRegistry::Signature* signature
+    );
+
+    MCAPI ::CommandRegistry::Symbol _addEnumValuesInternal(
+        ::std::string const&                                     name,
+        ::std::vector<::std::pair<::std::string, uint64>> const& strings,
+        ::Bedrock::typeid_t<::CommandRegistry>                   type,
+        bool (CommandRegistry::*parse)(
+            void*,
+            ::CommandRegistry::ParseToken const&,
+            ::CommandOrigin const&,
+            int,
+            ::std::string&,
+            ::std::vector<::std::string>&
+        ) const
+    );
+
+    MCNAPI ::CommandRegistry::Symbol _addEnumValuesInternal(
+        ::std::string const&                              name,
+        ::std::vector<::std::pair<uint64, uint64>> const& values,
+        ::Bedrock::typeid_t<::CommandRegistry>            type,
+        bool (CommandRegistry::*parse)(
+            void*,
+            ::CommandRegistry::ParseToken const&,
+            ::CommandOrigin const&,
+            int,
+            ::std::string&,
+            ::std::vector<::std::string>&
+        ) const
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommandRegistry();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::BlockType const* _getBlockFromCmdParameters(::std::string const& parameters);
 #endif
 
-    MCAPI static ::std::string _removeStringQuotes(::std::string const& str);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string _removeStringQuotes(::std::string const& str);
 
     MCNAPI static ::CommandRegistry::ParseToken*
     collapse(::CommandRegistry::ParseToken& parent, ::CommandRegistry::Symbol symbol);
@@ -1106,37 +1674,42 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static char const*& CODE_STATUS_PROPERTY_NAME();
 
     MCNAPI static char const*& COMMAND_NAME_ENUM_NAME();
 
     MCNAPI static char const*& FUNCTION_NAME_SOFTENUM_NAME();
+#endif
 
     MCNAPI static char const*& POI_TAG_SOFTENUM();
 
     MCNAPI static char const*& POI_TYPE_SOFTENUM();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static char const*& TAG_VALUES_SOFTENUM_NAME();
 
     MCNAPI static char const*& UNLOCKABLE_RECIPES_SOFTENUM_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::CommandRegistryArguments args);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::CommandRegistryArguments args);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
+#if !defined(LL_PLAT_A)
 
 // clang-format off
 template <>
-MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::std::basic_string<char, ::std::char_traits<char>, ::std::allocator<char> >>();
+MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::std::string>();
 template <>
 MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, bool>();
 template <>
@@ -1144,3 +1717,4 @@ MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, floa
 template <>
 MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, int>();
 // clang-format on
+#endif

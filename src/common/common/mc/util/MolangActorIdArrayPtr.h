@@ -11,6 +11,18 @@ struct MolangActorIdArrayPtr {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorUniqueID>> mActorIds;
+    ::std::vector<::ActorUniqueID> mActorIds;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MolangActorIdArrayPtr(::std::vector<::ActorUniqueID>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MolangActorIdArrayPtr();
     // NOLINTEND
 };

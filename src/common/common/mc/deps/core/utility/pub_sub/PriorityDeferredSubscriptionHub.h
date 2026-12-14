@@ -20,25 +20,6 @@ public:
     // clang-format on
 
     // PriorityDeferredSubscriptionHub inner types define
-    struct DequeuedEntry {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void()>> mFunction;
-        ::ll::TypedStorage<4, 4, int>                                  mOrder;
-        // NOLINTEND
-    };
-
-    struct QueueEntry {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void()>> mFunction;
-        ::ll::TypedStorage<4, 8, ::std::optional<int>>                 mGroup;
-        ::ll::TypedStorage<4, 4, ::Bedrock::PubSub::ConnectPosition>   mPosition;
-        // NOLINTEND
-    };
-
     using DequeuedItemsType = ::std::deque<::Bedrock::PubSub::PriorityDeferredSubscriptionHub::DequeuedEntry>;
 
     using QueueType = ::Bedrock::MPSCQueue<
@@ -47,20 +28,30 @@ public:
         ::std::allocator<::Bedrock::PubSub::PriorityDeferredSubscriptionHub::QueueEntry>,
         0>;
 
+    struct DequeuedEntry {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mFunction;
+        int                                            mOrder;
+        // NOLINTEND
+    };
+
+    struct QueueEntry {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mFunction;
+        ::std::optional<int>                           mGroup;
+        ::Bedrock::PubSub::ConnectPosition             mPosition;
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        560,
-        ::Bedrock::MPSCQueue<
-            ::Bedrock::PubSub::PriorityDeferredSubscriptionHub::QueueEntry,
-            64,
-            ::std::allocator<::Bedrock::PubSub::PriorityDeferredSubscriptionHub::QueueEntry>,
-            0>>
-        mQueue;
-    ::ll::TypedStorage<8, 40, ::std::deque<::Bedrock::PubSub::PriorityDeferredSubscriptionHub::DequeuedEntry>>
-        mDequeuedItems;
+    ::ll::UntypedStorage<8, 560>                                                    mQueue;
+    ::std::deque<::Bedrock::PubSub::PriorityDeferredSubscriptionHub::DequeuedEntry> mDequeuedItems;
     // NOLINTEND
 
 public:
@@ -79,6 +70,16 @@ public:
     ) /*override*/;
 
     virtual void _runDequeuedEntry(::Bedrock::PubSub::PriorityDeferredSubscriptionHub::DequeuedEntry&& entry);
+
+    virtual ~PriorityDeferredSubscriptionHub() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -97,8 +98,6 @@ public:
     );
 
     MCNAPI void $_runDequeuedEntry(::Bedrock::PubSub::PriorityDeferredSubscriptionHub::DequeuedEntry&& entry);
-
-
     // NOLINTEND
 
 public:

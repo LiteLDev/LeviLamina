@@ -14,7 +14,15 @@ struct EmoteListPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>            mRuntimeId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::mce::UUID>> mEmotePieceIds;
+    ::ActorRuntimeID           mRuntimeId;
+    ::std::vector<::mce::UUID> mEmotePieceIds;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EmoteListPacketPayload() = default;
+
+    explicit EmoteListPacketPayload(::ActorRuntimeID);
     // NOLINTEND
 };

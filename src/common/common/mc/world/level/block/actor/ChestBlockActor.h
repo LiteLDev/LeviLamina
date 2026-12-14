@@ -42,54 +42,59 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ChestBlockActor&> mChest;
-        ::ll::TypedStorage<1, 1, bool>               mIsUsed;
-        ::ll::TypedStorage<8, 8, ::ActorUniqueID>    mActorId;
+        ::ChestBlockActor& mChest;
+        bool               mIsUsed;
+        ::ActorUniqueID    mActorId;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ChestCloser& operator=(ChestCloser const&);
-        ChestCloser(ChestCloser const&);
-        ChestCloser();
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCAPI void close();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void close();
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit ChestCloser(::ChestBlockActor const&);
+
+        ChestCloser(::ChestBlockActor&, ::ActorUniqueID const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ChestCloser& operator=(ChestCloser const&);
+        ChestCloser();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                  mSpeed;
-    ::ll::TypedStorage<1, 1, bool>                                   mIsGlobalChest;
-    ::ll::TypedStorage<1, 1, bool>                                   mAlwayCheckObstructionComponent;
-    ::ll::TypedStorage<4, 4, float>                                  mObstructionHeight;
+    float                                                            mSpeed;
+    bool                                                             mIsGlobalChest;
+    bool                                                             mAlwayCheckObstructionComponent;
+    float                                                            mObstructionHeight;
     bool                                                             mPairLead : 1;
-    ::ll::TypedStorage<4, 4, float>                                  mOpenness;
-    ::ll::TypedStorage<4, 4, float>                                  mOldOpenness;
-    ::ll::TypedStorage<1, 1, bool>                                   mIsOpen;
-    ::ll::TypedStorage<4, 4, int>                                    mTickInterval;
+    float                                                            mOpenness;
+    float                                                            mOldOpenness;
+    bool                                                             mIsOpen;
+    int                                                              mTickInterval;
     bool                                                             mPairingChanged   : 1;
     bool                                                             mAlongX           : 1;
     bool                                                             mDeferredPairLoad : 1;
     bool                                                             mConverted        : 1;
-    ::ll::TypedStorage<4, 4, int>                                    mDeferredPairX;
-    ::ll::TypedStorage<4, 4, int>                                    mDeferredPairZ;
-    ::ll::TypedStorage<8, 8, ::ChestBlockActor*>                     mLargeChestPaired;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                            mLargeChestPairedPosition;
-    ::ll::TypedStorage<1, 2, ::std::optional<::ChestType>>           mChestType;
-    ::ll::TypedStorage<1, 1, bool>                                   mIsFindable;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ActorUniqueID>> mOpenedByIds;
-    ::ll::TypedStorage<4, 4, int>                                    mUpdateFlags;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ChestBlockActor::ChestCloser>>> mChestClosers;
+    int                                                              mDeferredPairX;
+    int                                                              mDeferredPairZ;
+    ::ChestBlockActor*                                               mLargeChestPaired;
+    ::BlockPos                                                       mLargeChestPairedPosition;
+    ::std::optional<::ChestType>                                     mChestType;
+    bool                                                             mIsFindable;
+    ::std::unordered_set<::ActorUniqueID>                            mOpenedByIds;
+    int                                                              mUpdateFlags;
+    ::std::vector<::std::shared_ptr<::ChestBlockActor::ChestCloser>> mChestClosers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChestBlockActor();
 
 public:
     // virtual functions
@@ -149,7 +154,9 @@ public:
 
     virtual ::Container const* getContainer() const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual void onMove() /*override*/;
+#endif
 
     virtual void onPlace(::BlockSource& region) /*override*/;
 
@@ -166,6 +173,10 @@ public:
         ::BlockPos const&             debugPos,
         ::BlockSource const*          region
     ) const /*override*/;
+
+#if defined(LL_PLAT_A)
+    virtual void onMove() /*override*/;
+#endif
 
     virtual void addContentChangeListener(::ContainerContentChangeListener* listener) /*override*/;
 
@@ -202,17 +213,57 @@ public:
 
     MCNAPI void _closeChest(::BlockSource& region, ::Actor* actor);
 
-    MCAPI void _pairWith(::ChestBlockActor* chest, ::BlockSource& region, bool isLead);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _pairWith(::ChestBlockActor* chest, ::BlockSource& region, bool isLead);
 
     MCNAPI bool _saveClientSideState(::CompoundTag& tag, ::SaveContext const& saveContext) const;
 
-    MCAPI void _tryToPairWith(::BlockSource& region, ::BlockPos const& position);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _tryToPairWith(::BlockSource& region, ::BlockPos const& position);
 
-    MCAPI bool canPairWith(::BlockActor* entity, ::BlockSource& region);
+#if defined(LL_PLAT_A)
+    MCNAPI bool canOpen(::BlockSource& region) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canPairWith(::BlockActor* entity, ::BlockSource& region);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void forceCloseChest(::BlockSource& region);
+#endif
 
     MCNAPI ::std::weak_ptr<::ChestBlockActor::ChestCloser> getChestCloser(::Actor& closingActor);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool getIsGlobalChest();
+
+    MCNAPI ::ChestBlockActor& getMainChest();
+
+    MCNAPI float getModelOffsetX() const;
+
+    MCNAPI float getOldOpenness() const;
+
+    MCNAPI int getOpenCount() const;
+
+    MCNAPI float getOpenness() const;
+
+    MCNAPI ::BlockPos const& getPairedChestPosition() const;
+
+    MCNAPI bool isFindable() const;
+
+    MCNAPI bool isLargeChest() const;
+
+    MCNAPI bool isMainSubchest() const;
+
+    MCNAPI void onMove(::BlockSource& region, ::BlockPos const& from, ::BlockPos const& to);
+
+    MCNAPI void setFindable(bool isFindable);
+#endif
+
     MCNAPI void unpair(::BlockSource& region);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChestBlockActor();
     // NOLINTEND
 
 public:
@@ -225,7 +276,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::BlockActorType             type,
         ::BlockActorRendererId       renderId,
         ::std::optional<::ChestType> chestType,
@@ -236,7 +287,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -272,11 +323,11 @@ public:
 
     MCNAPI bool $saveItemInstanceData(::CompoundTag& base) const;
 
-    MCAPI void $tick(::BlockSource& region);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick(::BlockSource& region);
 
     MCNAPI void $triggerEvent(int b0, int b1);
 
-    MCAPI void $startOpen(::Actor& actor);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $startOpen(::Actor& actor);
 
     MCNAPI void $onRemoved(::BlockSource& region);
 
@@ -294,7 +345,9 @@ public:
 
     MCNAPI ::Container const* $getContainer() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $onMove();
+#endif
 
     MCNAPI void $onPlace(::BlockSource& region);
 
@@ -312,6 +365,10 @@ public:
         ::BlockSource const*          region
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $onMove();
+#endif
+
     MCNAPI void $addContentChangeListener(::ContainerContentChangeListener* listener);
 
     MCNAPI void $removeContentChangeListener(::ContainerContentChangeListener* listener);
@@ -324,30 +381,34 @@ public:
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
 
-    MCAPI bool $_canOpenThis(::BlockSource& region) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $_canOpenThis(::BlockSource& region) const;
 
     MCNAPI ::AABB $getObstructionAABB() const;
 
-    MCAPI bool $_detectEntityObstruction(::BlockSource& region) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $_detectEntityObstruction(::BlockSource& region) const;
 
     MCNAPI ::SharedTypes::Legacy::LevelSoundEvent $getOpenSound() const;
 
     MCNAPI ::SharedTypes::Legacy::LevelSoundEvent $getCloseSound() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+    MCNAPI static void** $vftable();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForBlockActor();
+#endif
+
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
     MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
 
     MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
 
-    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
-
-    MCNAPI static void** $vftableForBlockActor();
-
-    MCNAPI static void** $vftable();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForFillingContainer();
+#endif
     // NOLINTEND
 };

@@ -11,8 +11,15 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Xoroshiro128PlusPlus(uint64 const, uint64 const);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     Xoroshiro128PlusPlus& operator=(Xoroshiro128PlusPlus const&);
-    Xoroshiro128PlusPlus(Xoroshiro128PlusPlus const&);
     Xoroshiro128PlusPlus();
+    // NOLINTEND
 };

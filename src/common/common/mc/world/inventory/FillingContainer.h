@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/legacy/ContainerType.h"
 #include "mc/world/Container.h"
 
 // auto generated forward declare list
@@ -22,8 +23,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>> mItems;
-    ::ll::TypedStorage<8, 8, ::Player*>                   mPlayer;
+    ::std::vector<::ItemStack> mItems;
+    ::Player*                  mPlayer;
     // NOLINTEND
 
 public:
@@ -73,45 +74,90 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI int _addResource(::ItemStack const& item);
+#if defined(LL_PLAT_A)
+    MCNAPI FillingContainer(::Player* player, int numTotalSlots, ::SharedTypes::Legacy::ContainerType containerType);
+#endif
 
-    MCNAPI int _getSlotWithRemainingSpace(::ItemStack const& newItem) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int _addResource(::ItemStack const& item);
 
-    MCAPI int getSlotWithItem(::ItemStack const& item, bool checkAux, bool checkData) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void _doDrop(::ItemStack& item, bool randomly);
+
+    MCNAPI int _getFreeSlot() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int _getSlotWithRemainingSpace(::ItemStack const& newItem) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isCreative() const;
+
+    MCNAPI void _release(int slot);
+
+    MCNAPI int getHotbarSize() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getSlotWithItem(::ItemStack const& item, bool checkAux, bool checkData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasResource(int type);
+#endif
 
     MCNAPI bool removeResource(int type);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FillingContainer(::Player* player, int numTotalSlots, ::SharedTypes::Legacy::ContainerType containerType);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FillingContainer();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Player* player, int numTotalSlots, ::SharedTypes::Legacy::ContainerType containerType);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI int $removeResource(::ItemStack const& item, bool requireExactAux, bool requireExactData, int maxCount);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    int $removeResource(::ItemStack const& item, bool requireExactAux, bool requireExactData, int maxCount);
 
-    MCAPI void $swapSlots(int from, int to);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $swapSlots(int from, int to);
 
-    MCAPI bool $add(::ItemStack& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $add(::ItemStack& item);
 
     MCNAPI bool $canAdd(::ItemStack const& item) const;
 
-    MCAPI void $removeItem(int slot, int count);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $removeItem(int slot, int count);
 
-    MCAPI void $clearSlot(int slot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $clearSlot(int slot);
 
-    MCAPI int $clearInventory(int resizeTo);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $clearInventory(int resizeTo);
 
     MCNAPI ::std::unique_ptr<::ListTag> $saveToTag(::SaveContext const& saveContext) const;
 
-    MCAPI void $loadFromTag(::ListTag const& inventoryList);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $loadFromTag(::ListTag const& inventoryList);
 
     MCNAPI void $setItem(int slot, ::ItemStack const& item);
 
-    MCAPI void $setItemWithForceBalance(int slot, ::ItemStack const& item, bool forceBalanced);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setItemWithForceBalance(int slot, ::ItemStack const& item, bool forceBalanced);
 
     MCNAPI ::ItemStack const& $getItem(int slot) const;
 
@@ -128,8 +174,6 @@ public:
     );
 
     MCNAPI void $_trySetInSlot(::ItemStack& item, int const& slot, int const& inventorySize, int& backCompatOffset);
-
-
     // NOLINTEND
 
 public:

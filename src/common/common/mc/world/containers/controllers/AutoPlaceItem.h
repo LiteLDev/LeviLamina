@@ -6,40 +6,49 @@ struct AutoPlaceItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> collection;
-    ::ll::TypedStorage<1, 1, bool>           stopWhenPlaced;
+    ::std::string collection;
+    bool          stopWhenPlaced;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    AutoPlaceItem();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCAPI AutoPlaceItem(::std::string const& _collection, bool _stopWhenPlaced);
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) AutoPlaceItem(::std::string const& _collection, bool _stopWhenPlaced);
+#endif
 
+#if defined(LL_PLAT_C)
     MCAPI ~AutoPlaceItem();
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    AutoPlaceItem(::std::string const& _collection, bool _stopWhenPlaced);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AutoPlaceItem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCFOLD void* $ctor(::std::string const& _collection, bool _stopWhenPlaced);
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void* $constructor(::std::string const& _collection, bool _stopWhenPlaced);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCFOLD void $dtor();
+#if defined(LL_PLAT_C)
+    MCFOLD void $destructor();
 #endif
     // NOLINTEND
 };

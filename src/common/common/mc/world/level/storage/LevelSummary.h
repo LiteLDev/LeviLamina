@@ -31,59 +31,50 @@ struct LevelSummary {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                          mId;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mName;
-    ::ll::TypedStorage<8, 8, int64>                                   mLastSaved;
-    ::ll::TypedStorage<4, 4, ::GameType>                              mGameType;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsHardcore;
-    ::ll::TypedStorage<1, 1, bool>                                    mPlayerHasDied;
-    ::ll::TypedStorage<4, 4, int>                                     mTime;
-    ::ll::TypedStorage<1, 1, bool>                                    mShowDaysPlayed;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::Difficulty>       mGameDifficulty;
-    ::ll::TypedStorage<8, 8, ::LevelSeed64>                           mSeed;
-    ::ll::TypedStorage<4, 4, int>                                     mNetworkProtocolVersion;
-    ::ll::TypedStorage<8, 8, uint64>                                  mSizeOnDisk;
-    ::ll::TypedStorage<1, 1, bool>                                    mConfirmedPlatformLockedContent;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsMultiplayerEnabled;
-    ::ll::TypedStorage<1, 1, bool>                                    mLANBroadcastIntent;
-    ::ll::TypedStorage<4, 4, ::Social::GamePublishSetting>            mXBLBroadcastIntent;
-    ::ll::TypedStorage<1, 1, bool>                                    mCommandsEnabled;
-    ::ll::TypedStorage<4, 4, ::EducationEditionOfferValue>            mEducationEditionOffer;
-    ::ll::TypedStorage<8, 56, ::GameVersion>                          mLastLoadedGameVersion;
-    ::ll::TypedStorage<8, 56, ::GameVersion>                          mMinCompatibleClientVersion;
-    ::ll::TypedStorage<4, 4, ::StorageVersion>                        mStorageVersion;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>      mWorldDirectoryPath;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>      mWorldIconPath;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>      mWorldIconTargetPath;
-    ::ll::TypedStorage<4, 4, ::WorldIconType>                         mWorldIconType;
-    ::ll::TypedStorage<8, 24, ::ContentIdentity>                      mPremiumTemplateContentIdentity;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mMessUserId;
-    ::ll::TypedStorage<8, 72, ::Experiments>                          mExperiments;
-    ::ll::TypedStorage<8, 32, ::BaseGameVersion>                      mBaseGameVersion;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsSingleUseWorld;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsBetaRetailLevel;
-    ::ll::TypedStorage<8, 64, ::EduSharedUriResource>                 mEduSharedUriResource;
-    ::ll::TypedStorage<4, 4, ::Editor::WorldType>                     mEditorWorldType;
-    ::ll::TypedStorage<8, 176, ::std::optional<::CloudSaveLevelInfo>> mCloudSaveInfo;
-    ::ll::TypedStorage<4, 4, ::EduCloud::WorldSyncState>              mEduCloudWorldSyncState;
-    ::ll::TypedStorage<1, 1, bool>                                    mHasUncompleteWorldFileOnDisk;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mEducationCreatorId;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mEducationCreatorWorldId;
+    ::std::string                         mId;
+    ::std::string                         mName;
+    int64                                 mLastSaved;
+    ::GameType                            mGameType;
+    bool                                  mIsHardcore;
+    bool                                  mPlayerHasDied;
+    int                                   mTime;
+    bool                                  mShowDaysPlayed;
+    ::SharedTypes::Legacy::Difficulty     mGameDifficulty;
+    ::LevelSeed64                         mSeed;
+    int                                   mNetworkProtocolVersion;
+    uint64                                mSizeOnDisk;
+    bool                                  mConfirmedPlatformLockedContent;
+    bool                                  mIsMultiplayerEnabled;
+    bool                                  mLANBroadcastIntent;
+    ::Social::GamePublishSetting          mXBLBroadcastIntent;
+    bool                                  mCommandsEnabled;
+    ::EducationEditionOfferValue          mEducationEditionOffer;
+    ::GameVersion                         mLastLoadedGameVersion;
+    ::GameVersion                         mMinCompatibleClientVersion;
+    ::StorageVersion                      mStorageVersion;
+    ::Core::PathBuffer<::std::string>     mWorldDirectoryPath;
+    ::Core::PathBuffer<::std::string>     mWorldIconPath;
+    ::Core::PathBuffer<::std::string>     mWorldIconTargetPath;
+    ::WorldIconType                       mWorldIconType;
+    ::ContentIdentity                     mPremiumTemplateContentIdentity;
+    ::std::string                         mMessUserId;
+    ::Experiments                         mExperiments;
+    ::BaseGameVersion                     mBaseGameVersion;
+    bool                                  mIsSingleUseWorld;
+    bool                                  mIsBetaRetailLevel;
+    ::EduSharedUriResource                mEduSharedUriResource;
+    ::Editor::WorldType                   mEditorWorldType;
+    ::std::optional<::CloudSaveLevelInfo> mCloudSaveInfo;
+    ::EduCloud::WorldSyncState            mEduCloudWorldSyncState;
+    bool                                  mHasUncompleteWorldFileOnDisk;
+    ::std::string                         mEducationCreatorId;
+    ::std::string                         mEducationCreatorWorldId;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    LevelSummary& operator=(LevelSummary const&);
-
-#else // LL_PLAT_C
-#endif
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI LevelSummary();
-
-    MCNAPI LevelSummary(::LevelSummary const&);
 
     MCNAPI LevelSummary(
         ::std::string const& levelId,
@@ -93,7 +84,43 @@ public:
         bool                 isBetaRetailLevel
     );
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
+    MCNAPI LevelSummary(
+        ::std::string const&                  id,
+        ::std::string const&                  name,
+        int64                                 lastSaved,
+        ::GameType                            gameType,
+        bool const                            isHardcore,
+        bool const                            playerHasDied,
+        int                                   time,
+        bool const                            showDaysPlayed,
+        ::SharedTypes::Legacy::Difficulty     gameDifficulty,
+        ::LevelSeed64                         seed,
+        int                                   npv,
+        uint64                                sizeOnDisk,
+        bool const                            confirmedPlatformLockedContent,
+        bool const                            isMultiplayerEnabled,
+        bool const                            lanBroadcastIntent,
+        ::Social::GamePublishSetting          xblBroadcastIntent,
+        bool const                            commandsEnabled,
+        ::EducationEditionOffer               eduOffer,
+        ::GameVersion const&                  lastLoadedWithGameVersion,
+        ::GameVersion const&                  minCompatibleClientVersion,
+        ::StorageVersion                      storageVersion,
+        ::Core::Path const&                   path,
+        ::ContentIdentity const&              premiumContentIdentity,
+        ::std::string const&                  messUserId,
+        bool                                  isSingleUseWorld,
+        ::EduSharedUriResource const&         eduSharedUriResource,
+        ::Experiments const&                  experiments,
+        ::BaseGameVersion const&              baseGameVersion,
+        ::Editor::WorldType                   editorWorldType,
+        bool                                  uncompleteWorldFileOnDisk,
+        ::std::optional<::CloudSaveLevelInfo> cloudSaveInfo
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI LevelSummary(
         ::std::string const&                  id,
         ::std::string const&                  name,
@@ -119,49 +146,167 @@ public:
         ::Core::Path const&                   path,
         ::ContentIdentity const&              premiumContentIdentity,
         ::std::string const&                  messUserId,
-        bool                                  isSingleUseWorld,
+        bool const                            isSingleUseWorld,
         ::EduSharedUriResource const&         eduSharedUriResource,
         ::Experiments const&                  experiments,
         ::BaseGameVersion const&              baseGameVersion,
         ::Editor::WorldType                   editorWorldType,
-        bool                                  uncompleteWorldFileOnDisk,
+        bool const                            uncompleteWorldFileOnDisk,
         ::std::optional<::CloudSaveLevelInfo> cloudSaveInfo
     );
 #endif
 
+    MCNAPI LevelSummary(::LevelSummary const&);
+
+    MCNAPI ~LevelSummary();
+
     MCNAPI void _initializeWorldIconPath(::Core::Path const& directory);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::CloudSaveLevelInfo const& getCloudSaveInfo() const;
+
+    MCNAPI ::EduCloud::WorldSyncState const getEduCloudWorldSyncState() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string getEducationCreatorId() const;
 
     MCNAPI ::std::string getEducationCreatorWorldId() const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool getPlayerHasDied() const;
+
+    MCNAPI bool getShowDaysPlayed() const;
+
+    MCNAPI int getTime() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool hasCloudSaveAssociation() const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasValidId() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool isEditionCompatible() const;
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI bool isGameVersionCompatible() const;
+#endif
 
-    MCNAPI ::LevelSummary& operator=(::LevelSummary const&);
+#if defined(LL_PLAT_A)
+    MCNAPI bool isHardcore() const;
 
+    MCNAPI bool isVersionCompatible() const;
+
+    MCNAPI bool operator<(::LevelSummary const& rhs) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool operator==(::LevelSummary const& rhs) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void reinitializeWorldIconPath(::Core::Path const& directory);
+
+    MCNAPI void reinitializeWorldSize(::Core::Path const& directory);
+
+    MCNAPI void removeCloudSave();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setCloudSave(::CloudSaveLevelInfo const& value);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setCloudSaveFileName(::std::string const& value);
+
+    MCNAPI void setEduCloudWorldSyncState(::EduCloud::WorldSyncState const state);
+
+    MCNAPI void setEducationCreatorId(::std::string const& id);
+
+    MCNAPI void setEducationCreatorWorldId(::std::string const& id);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::LevelSummary& setId(::std::string Id);
 #endif
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::LevelSummary& setName(::std::string Name);
+#endif
 
-    MCNAPI ~LevelSummary();
+#if !defined(LL_PLAT_S)
+    MCNAPI ::LevelSummary& operator=(::LevelSummary const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    LevelSummary(
+        ::std::string const&                  id,
+        ::std::string const&                  name,
+        int64                                 lastSaved,
+        ::GameType                            gameType,
+        bool                                  isHardcore,
+        bool                                  playerHasDied,
+        int                                   time,
+        bool                                  showDaysPlayed,
+        ::SharedTypes::Legacy::Difficulty     gameDifficulty,
+        ::LevelSeed64                         seed,
+        int                                   npv,
+        uint64                                sizeOnDisk,
+        bool                                  confirmedPlatformLockedContent,
+        bool                                  isMultiplayerEnabled,
+        bool                                  lanBroadcastIntent,
+        ::Social::GamePublishSetting          xblBroadcastIntent,
+        bool                                  commandsEnabled,
+        ::EducationEditionOffer               eduOffer,
+        ::GameVersion const&                  lastLoadedWithGameVersion,
+        ::GameVersion const&                  minCompatibleClientVersion,
+        ::StorageVersion                      storageVersion,
+        ::Core::Path const&                   path,
+        ::ContentIdentity const&              premiumContentIdentity,
+        ::std::string const&                  messUserId,
+        bool const                            isSingleUseWorld,
+        ::EduSharedUriResource const&         eduSharedUriResource,
+        ::Experiments const&                  experiments,
+        ::BaseGameVersion const&              baseGameVersion,
+        ::Editor::WorldType                   editorWorldType,
+        bool const                            uncompleteWorldFileOnDisk,
+        ::std::optional<::CloudSaveLevelInfo> cloudSaveInfo
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    LevelSummary& operator=(LevelSummary const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Core::PathBuffer<::std::string> buildCustomIconPath(::Core::Path const& worldDirectory);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI static ::Core::PathBuffer<::std::string>
     buildScreenshotIconPath(::Core::Path const& worldDirectory, ::Core::Path const& previousScreenshotIconPath);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Core::PathBuffer<::std::string> buildWorldIconPath(::Core::Path const& worldDirectory);
 #endif
     // NOLINTEND
 
@@ -186,11 +331,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::LevelSummary const&);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const& levelId,
         ::LevelData const&   levelData,
         ::Core::Path const&  levelDirectory,
@@ -198,8 +341,44 @@ public:
         bool                 isBetaRetailLevel
     );
 
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::string const&                  id,
+        ::std::string const&                  name,
+        int64                                 lastSaved,
+        ::GameType                            gameType,
+        bool const                            isHardcore,
+        bool const                            playerHasDied,
+        int                                   time,
+        bool const                            showDaysPlayed,
+        ::SharedTypes::Legacy::Difficulty     gameDifficulty,
+        ::LevelSeed64                         seed,
+        int                                   npv,
+        uint64                                sizeOnDisk,
+        bool const                            confirmedPlatformLockedContent,
+        bool const                            isMultiplayerEnabled,
+        bool const                            lanBroadcastIntent,
+        ::Social::GamePublishSetting          xblBroadcastIntent,
+        bool const                            commandsEnabled,
+        ::EducationEditionOffer               eduOffer,
+        ::GameVersion const&                  lastLoadedWithGameVersion,
+        ::GameVersion const&                  minCompatibleClientVersion,
+        ::StorageVersion                      storageVersion,
+        ::Core::Path const&                   path,
+        ::ContentIdentity const&              premiumContentIdentity,
+        ::std::string const&                  messUserId,
+        bool                                  isSingleUseWorld,
+        ::EduSharedUriResource const&         eduSharedUriResource,
+        ::Experiments const&                  experiments,
+        ::BaseGameVersion const&              baseGameVersion,
+        ::Editor::WorldType                   editorWorldType,
+        bool                                  uncompleteWorldFileOnDisk,
+        ::std::optional<::CloudSaveLevelInfo> cloudSaveInfo
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::std::string const&                  id,
         ::std::string const&                  name,
         int64                                 lastSaved,
@@ -224,20 +403,22 @@ public:
         ::Core::Path const&                   path,
         ::ContentIdentity const&              premiumContentIdentity,
         ::std::string const&                  messUserId,
-        bool                                  isSingleUseWorld,
+        bool const                            isSingleUseWorld,
         ::EduSharedUriResource const&         eduSharedUriResource,
         ::Experiments const&                  experiments,
         ::BaseGameVersion const&              baseGameVersion,
         ::Editor::WorldType                   editorWorldType,
-        bool                                  uncompleteWorldFileOnDisk,
+        bool const                            uncompleteWorldFileOnDisk,
         ::std::optional<::CloudSaveLevelInfo> cloudSaveInfo
     );
 #endif
+
+    MCNAPI void* $constructor(::LevelSummary const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

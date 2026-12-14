@@ -20,18 +20,18 @@ class MegaPineTreeCanopy : public ::ITreeCanopy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::IntRange>          mHeight;
-    ::ll::TypedStorage<4, 4, int>                 mRadius;
-    ::ll::TypedStorage<4, 4, float>               mRadiusModifier;
-    ::ll::TypedStorage<4, 4, int>                 mCoreWidth;
-    ::ll::TypedStorage<1, 1, bool>                mUseParsedCoreWidth;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor> mLeavesBlockDescriptor;
+    ::IntRange        mHeight;
+    int               mRadius;
+    float             mRadiusModifier;
+    int               mCoreWidth;
+    bool              mUseParsedCoreWidth;
+    ::BlockDescriptor mLeavesBlockDescriptor;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MegaPineTreeCanopy() /*override*/ = default;
+    virtual ~MegaPineTreeCanopy() /*override*/;
 
     virtual ::std::optional<::BlockPos> placeCanopy(
         ::IBlockWorldGenAPI&             target,
@@ -43,6 +43,12 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const&
     ) const /*override*/;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -58,7 +64,13 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const&
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

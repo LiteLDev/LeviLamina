@@ -6,15 +6,18 @@ struct zip_fileinfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 24> mUnke1bfbb;
-    ::ll::UntypedStorage<4, 4>  mUnk75efae;
-    ::ll::UntypedStorage<4, 4>  mUnk174208;
-    ::ll::UntypedStorage<4, 4>  mUnk471872;
+    ::ll::UntypedStorage<4, 24>                                    mUnk2cb26b;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(4, 8), LL_PLATVAL_CA(4, 8)> LL_PLATVAL_CA(mUnk477342, mUnk482ad6);
+    ::ll::UntypedStorage<LL_PLATVAL_CA(4, 8), LL_PLATVAL_CA(4, 8)> LL_PLATVAL_CA(mUnk1c3032, mUnk4f1002);
+    ::ll::UntypedStorage<LL_PLATVAL_CA(4, 8), LL_PLATVAL_CA(4, 8)> LL_PLATVAL_CA(mUnk9e0649, mUnk22c29b);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     zip_fileinfo& operator=(zip_fileinfo const&);
-    zip_fileinfo(zip_fileinfo const&);
     zip_fileinfo();
+#endif
+    // NOLINTEND
 };

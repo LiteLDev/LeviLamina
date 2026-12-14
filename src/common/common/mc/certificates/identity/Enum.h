@@ -4,10 +4,10 @@
 
 namespace Identity::_TokenRefreshState {
 
-enum class Enum : int {
-    NoAction = 0,
-    Refresh  = 1,
-    Failed   = 2,
+enum class Enum : LL_PLATVAL_CA(int, uint){
+    NO_ACTION = 0,
+    REFRESH   = 1,
+    FAILED    = 2,
 };
 
 }

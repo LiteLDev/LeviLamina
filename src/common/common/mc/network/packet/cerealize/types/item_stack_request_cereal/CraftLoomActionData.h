@@ -8,8 +8,8 @@ struct CraftLoomActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mPatternNameId;
-    ::ll::TypedStorage<1, 1, uchar>          mNumCrafts;
+    ::std::string mPatternNameId;
+    uchar         mNumCrafts;
     // NOLINTEND
 };
 

@@ -3,16 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/string/StaticOptimizedString.h"
 #include "mc/molang/MolangVersion.h"
 #include "mc/util/molang/CompiledExpressionWithoutContentScope.h"
+#include "mc/util/molang/IComplexExpression.h"
+#include "mc/util/molang/Program.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
 struct MolangScriptArg;
-namespace Bedrock { class StaticOptimizedString; }
-namespace Molang::details { class IComplexExpression; }
-namespace Molang::details { class Program; }
 // clang-format on
 
 namespace Molang::details {
@@ -21,15 +21,9 @@ class CompiledExpressionWithContentScope : public ::Molang::details::CompiledExp
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk5052e8;
-    ::ll::UntypedStorage<8, 8> mUnk13bf71;
+    ::ll::UntypedStorage<8, 8> mUnkc7dbfb;
+    ::ll::UntypedStorage<8, 8> mUnk1e764e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CompiledExpressionWithContentScope& operator=(CompiledExpressionWithContentScope const&);
-    CompiledExpressionWithContentScope(CompiledExpressionWithContentScope const&);
-    CompiledExpressionWithContentScope();
 
 public:
     // virtual functions
@@ -37,38 +31,67 @@ public:
     virtual ::std::unique_ptr<::Molang::details::IComplexExpression> clone() const /*override*/;
 
     virtual ::MolangScriptArg const& evalGeneric(::RenderParams& params) const /*override*/;
+
+#if !defined(LL_PLAT_A)
+    virtual ~CompiledExpressionWithContentScope() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI CompiledExpressionWithContentScope(
         ::Molang::details::Program       instructions,
         ::Bedrock::StaticOptimizedString expressionString,
         ::MolangVersion                  version,
         bool                             hasVariableAssignments
     );
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    CompiledExpressionWithContentScope(
         ::Molang::details::Program       instructions,
         ::Bedrock::StaticOptimizedString expressionString,
         ::MolangVersion                  version,
         bool                             hasVariableAssignments
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CompiledExpressionWithContentScope& operator=(CompiledExpressionWithContentScope const&);
+    CompiledExpressionWithContentScope();
+    CompiledExpressionWithContentScope(CompiledExpressionWithContentScope const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Molang::details::Program       instructions,
+        ::Bedrock::StaticOptimizedString expressionString,
+        ::MolangVersion                  version,
+        bool                             hasVariableAssignments
+    );
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::unique_ptr<::Molang::details::IComplexExpression> $clone() const;
 
     MCNAPI ::MolangScriptArg const& $evalGeneric(::RenderParams& params) const;
-
-
+#endif
     // NOLINTEND
 };
 

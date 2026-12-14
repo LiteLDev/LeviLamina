@@ -11,8 +11,8 @@ struct ValidateContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>          mUpcomingCreatorFeaturesEnabled;
-    ::ll::TypedStorage<8, 24, ::SemVersion> mOriginalJsonVersion;
+    bool         mUpcomingCreatorFeaturesEnabled;
+    ::SemVersion mOriginalJsonVersion;
     // NOLINTEND
 };
 

@@ -20,14 +20,14 @@ class ToggleManagerComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ToggleManagerBehavior> mBehavior;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>    mToggleGroupNames;
+    ::ToggleManagerBehavior mBehavior;
+    ::std::vector<uint>     mToggleGroupNames;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ToggleManagerComponent() /*override*/ = default;
+    virtual ~ToggleManagerComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -48,6 +48,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ToggleManagerComponent(::UIControl&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ToggleManagerComponent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::UIComponent> $clone(::UIControl& cloneOwner) const;
@@ -60,5 +78,13 @@ public:
         ::UIAnimationController& animationController,
         ::ScreenEvent const&     screenEvent
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

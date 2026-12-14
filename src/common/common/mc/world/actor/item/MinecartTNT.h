@@ -34,11 +34,17 @@ public:
     _hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters) /*override*/;
 
     virtual float causeFallDamageToActor(float distance, float, ::ActorDamageSource) /*override*/;
+
+    virtual ~MinecartTNT() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI int getFuse() const;
+#endif
+
     MCNAPI void primeFuse(::SharedTypes::Legacy::ActorDamageCause cause);
     // NOLINTEND
 
@@ -59,7 +65,13 @@ public:
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
 
     MCNAPI float $causeFallDamageToActor(float distance, float, ::ActorDamageSource);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

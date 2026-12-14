@@ -3,12 +3,25 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#endif
 #include "mc/world/item/FertilizerType.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/block/BlockType.h"
+#include "mc/world/level/block/DoublePlantBaseBlock.h"
+#endif
 #include "mc/world/level/block/DoublePlantBlock.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/block/FoliageBlock.h"
+#include "mc/world/phys/AABB.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class AABB;
+#endif
 class Actor;
 class Block;
 class BlockPos;
@@ -22,14 +35,10 @@ class DoubleSaplingBlock : public ::DoublePlantBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mSingleSaplingTree;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mSingleSaplingTreeWithBeehive;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mQuadrupleSaplingTree;
+    ::std::optional<::std::string> mSingleSaplingTree;
+    ::std::optional<::std::string> mSingleSaplingTreeWithBeehive;
+    ::std::optional<::std::string> mQuadrupleSaplingTree;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DoubleSaplingBlock();
 
 public:
     // virtual functions
@@ -43,7 +52,13 @@ public:
     onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* entity, ::FertilizerType fertilizerType) const
         /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~DoubleSaplingBlock() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~DoubleSaplingBlock() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
@@ -66,9 +81,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DoubleSaplingBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                  nameId,
         int                                   id,
         ::std::optional<::std::string> const& singleSaplingTree,
@@ -80,7 +101,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -92,8 +113,6 @@ public:
 
     MCNAPI bool
     $onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* entity, ::FertilizerType fertilizerType) const;
-
-
     // NOLINTEND
 
 public:

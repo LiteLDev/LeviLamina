@@ -6,16 +6,19 @@ struct AdventureSettingsOverride {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 2> mUnka03f48;
-    ::ll::UntypedStorage<1, 2> mUnkc1d5b6;
-    ::ll::UntypedStorage<1, 2> mUnkfcaa16;
-    ::ll::UntypedStorage<1, 2> mUnk1939e7;
-    ::ll::UntypedStorage<1, 2> mUnk2c638f;
+    ::ll::UntypedStorage<1, 2> mUnkb76cf6;
+    ::ll::UntypedStorage<1, 2> mUnk679097;
+    ::ll::UntypedStorage<1, 2> mUnk1070ac;
+    ::ll::UntypedStorage<1, 2> mUnke8b3b8;
+    ::ll::UntypedStorage<1, 2> mUnkbbd2d3;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     AdventureSettingsOverride& operator=(AdventureSettingsOverride const&);
-    AdventureSettingsOverride(AdventureSettingsOverride const&);
     AdventureSettingsOverride();
+#endif
+    // NOLINTEND
 };

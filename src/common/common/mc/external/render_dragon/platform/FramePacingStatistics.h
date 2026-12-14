@@ -15,9 +15,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     FramePacingStatistics& operator=(FramePacingStatistics const&);
-    FramePacingStatistics(FramePacingStatistics const&);
     FramePacingStatistics();
+#endif
+    // NOLINTEND
 };
 
 } // namespace dragon::platform

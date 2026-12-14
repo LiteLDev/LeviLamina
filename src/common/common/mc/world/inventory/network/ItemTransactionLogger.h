@@ -11,15 +11,20 @@ class ItemStackResponsePacket;
 // clang-format on
 
 namespace ItemTransactionLogger {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void log(::InventoryAction const& action, ::std::string const& message);
 
-MCNAPI void log(::ItemStack const& item, ::std::string const& message);
-
 MCNAPI void log(::InventoryTransactionPacket const& packet, ::std::string const& message);
 
+MCNAPI void log(::ItemStack const& item, ::std::string const& message);
+
 MCNAPI void log(::ItemStackResponsePacket const& packet, ::std::string const& message);
+
+#if defined(LL_PLAT_A)
+MCNAPI void initializeLogger(bool enable);
+#endif
 // NOLINTEND
 
 } // namespace ItemTransactionLogger

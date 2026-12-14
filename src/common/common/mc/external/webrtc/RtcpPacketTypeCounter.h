@@ -8,18 +8,26 @@ struct RtcpPacketTypeCounter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd251ff;
-    ::ll::UntypedStorage<4, 4> mUnka9bb6f;
-    ::ll::UntypedStorage<4, 4> mUnkb779ff;
-    ::ll::UntypedStorage<4, 4> mUnk594592;
-    ::ll::UntypedStorage<4, 4> mUnk758c85;
+    ::ll::UntypedStorage<4, 4> mUnk59da66;
+    ::ll::UntypedStorage<4, 4> mUnk35d4d3;
+    ::ll::UntypedStorage<4, 4> mUnk3dbe87;
+    ::ll::UntypedStorage<4, 4> mUnk3cc362;
+    ::ll::UntypedStorage<4, 4> mUnked02c4;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtcpPacketTypeCounter() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     RtcpPacketTypeCounter& operator=(RtcpPacketTypeCounter const&);
-    RtcpPacketTypeCounter(RtcpPacketTypeCounter const&);
-    RtcpPacketTypeCounter();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

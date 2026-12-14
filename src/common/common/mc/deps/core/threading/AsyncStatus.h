@@ -4,7 +4,7 @@
 
 namespace Bedrock::Threading {
 
-enum class AsyncStatus : int {
+enum class AsyncStatus : LL_PLATVAL_CA(int, uint){
     Started   = 0,
     Completed = 1,
     Canceled  = 2,

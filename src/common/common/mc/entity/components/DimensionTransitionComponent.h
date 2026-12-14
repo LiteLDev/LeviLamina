@@ -18,10 +18,10 @@ struct DimensionTransitionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                  mPortalEntrancePosition;
-    ::ll::TypedStorage<4, 4, ::DimensionType>          mPortalEntranceDimension;
-    ::ll::TypedStorage<4, 4, ::PortalAxis>             mPortalEntranceAxis;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>> mExisitingTargetPosition;
+    ::Vec3                  mPortalEntrancePosition;
+    ::DimensionType         mPortalEntranceDimension;
+    ::PortalAxis            mPortalEntranceAxis;
+    ::std::optional<::Vec3> mExisitingTargetPosition;
     // NOLINTEND
 
 public:

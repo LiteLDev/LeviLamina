@@ -16,26 +16,44 @@ class MultiBlockFeature : public ::IFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*>                    mBlock;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>               mBlockDescriptor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mMayReplace;
-    ::ll::TypedStorage<1, 1, bool>                              mEnforcePlacementRules;
-    ::ll::TypedStorage<1, 1, bool>                              mRandomRotation;
+    ::Block const*                   mBlock;
+    ::BlockDescriptor                mBlockDescriptor;
+    ::std::vector<::BlockDescriptor> mMayReplace;
+    bool                             mEnforcePlacementRules;
+    bool                             mRandomRotation;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MultiBlockFeature() /*override*/ = default;
+    virtual ~MultiBlockFeature() /*override*/;
 
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MultiBlockFeature() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

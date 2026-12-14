@@ -8,14 +8,10 @@ struct VideoMediaSendInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk702284;
-    ::ll::UntypedStorage<8, 24> mUnkc70ab8;
-    ::ll::UntypedStorage<8, 16> mUnk1b9452;
+    ::ll::UntypedStorage<8, 24>                    mUnkbc40f0;
+    ::ll::UntypedStorage<8, 24>                    mUnkc03b8b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk216041;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VideoMediaSendInfo& operator=(VideoMediaSendInfo const&);
 
 public:
     // member functions
@@ -28,17 +24,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VideoMediaSendInfo& operator=(VideoMediaSendInfo const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::VideoMediaSendInfo const&);
+    MCNAPI void* $constructor(::webrtc::VideoMediaSendInfo const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

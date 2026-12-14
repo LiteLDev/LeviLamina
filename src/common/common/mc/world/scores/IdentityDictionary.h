@@ -16,18 +16,38 @@ class IdentityDictionary {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::PlayerScoreboardId, ::ScoreboardId>> mPlayers;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ActorUniqueID, ::ScoreboardId>>      mEntities;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::ScoreboardId>>        mFakes;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ScoreboardId, ::IdentityDefinition>> mIdentityDefs;
+    ::std::unordered_map<::PlayerScoreboardId, ::ScoreboardId> mPlayers;
+    ::std::unordered_map<::ActorUniqueID, ::ScoreboardId>      mEntities;
+    ::std::unordered_map<::std::string, ::ScoreboardId>        mFakes;
+    ::std::unordered_map<::ScoreboardId, ::IdentityDefinition> mIdentityDefs;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~IdentityDictionary();
+
     MCNAPI bool clearIdentity(::ScoreboardId const& scoreboardId);
 
-    MCAPI ::ScoreboardId const&
-    convertFakeToReal(::ScoreboardId const& scoreboardId, ::PlayerScoreboardId const& playerId);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ScoreboardId const& convertFakeToReal(
+        ::ScoreboardId const&       scoreboardId,
+        ::PlayerScoreboardId const& playerId
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::ScoreboardId> getAllScoreboardIds() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IdentityDictionary() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

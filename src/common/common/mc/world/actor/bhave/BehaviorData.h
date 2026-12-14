@@ -2,18 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated forward declare list
-// clang-format off
-class BlockPos;
-class Vec3;
-// clang-format on
-
 class BehaviorData {
 public:
     // BehaviorData inner types declare
     // clang-format off
     struct DataProxy;
-    template<typename T0> struct Data;
     // clang-format on
 
     // BehaviorData inner types define
@@ -31,16 +24,34 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>           mId;
-        ::ll::TypedStorage<1, 1, ::BehaviorData::DataType> mType;
+        ::std::string            mId;
+        ::BehaviorData::DataType mType;
         // NOLINTEND
 
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual ~DataProxy() = default;
+        virtual ~DataProxy();
 
         virtual ::std::unique_ptr<::BehaviorData::DataProxy> copy() = 0;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        DataProxy(::std::string const&, ::BehaviorData::DataType);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        DataProxy();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
 
     public:
@@ -53,30 +64,34 @@ public:
     template <typename T0>
     struct Data {};
 
-    using DataProxy = ::BehaviorData::DataProxy;
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::BehaviorData::DataProxy>>> mData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::BehaviorData::DataProxy>>> mDataStack;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::BehaviorData::DataProxy>> mData;
+    ::std::vector<::std::unique_ptr<::BehaviorData::DataProxy>>                       mDataStack;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~BehaviorData();
+#endif
+
     MCNAPI void copyData(::std::string const& from, ::std::string const& to, ::BehaviorData& other);
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool hasData(::std::string const& strId) const;
+#endif
 
     MCNAPI bool hasDataOfType(::std::string const& strId, ::BehaviorData::DataType type) const;
-
-    MCNAPI ~BehaviorData();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

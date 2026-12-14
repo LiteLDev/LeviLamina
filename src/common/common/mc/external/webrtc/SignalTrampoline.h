@@ -4,7 +4,7 @@
 
 namespace webrtc {
 
-template <typename T0, int T1>
+template <typename T0, auto T1>
 class SignalTrampoline {};
 
 } // namespace webrtc

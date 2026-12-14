@@ -8,7 +8,7 @@ struct ClipboardData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::wstring> mData;
+    ::std::wstring mData;
     // NOLINTEND
 };
 

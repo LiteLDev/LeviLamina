@@ -20,30 +20,32 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::OreUI::ViewId>  viewId;
-        ::ll::TypedStorage<4, 4, ::OreUI::FrameId> frameId;
+        ::OreUI::ViewId  viewId;
+        ::OreUI::FrameId frameId;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                          mMutex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FramesToPaintQueue::ViewFrame>> mFrames;
+    ::std::mutex                                          mMutex;
+    ::std::vector<::OreUI::FramesToPaintQueue::ViewFrame> mFrames;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void clear(::OreUI::ViewId viewId);
-
     MCNAPI ~FramesToPaintQueue();
+
+#if defined(LL_PLAT_C)
+    MCNAPI void clear(::OreUI::ViewId viewId);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -8,7 +8,7 @@ struct GameplayUIDebugData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> eventLog;
+    ::std::vector<::std::string> eventLog;
     // NOLINTEND
 };
 

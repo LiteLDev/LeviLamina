@@ -10,7 +10,7 @@ struct UserManagementModalScreenData : public ::ModalScreenData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ModalWindowSize> windowSize;
-    ::ll::TypedStorage<1, 1, bool>              defaultFocusOnLeftButton;
+    ::ModalWindowSize windowSize;
+    bool              defaultFocusOnLeftButton;
     // NOLINTEND
 };

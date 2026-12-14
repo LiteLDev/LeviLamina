@@ -11,50 +11,77 @@ class EditorAllowList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk27cb36;
-    ::ll::UntypedStorage<1, 1>  mUnk7a50ef;
-    ::ll::UntypedStorage<8, 16> mUnka5ff9c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1df25d;
+    ::ll::UntypedStorage<1, 1>                     mUnk7a50ef;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk701c81;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    EditorAllowList& operator=(EditorAllowList const&);
-    EditorAllowList(EditorAllowList const&);
-    EditorAllowList();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    EditorAllowList& operator=(EditorAllowList const&);
-    EditorAllowList(EditorAllowList const&);
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI EditorAllowList();
 #endif
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI explicit EditorAllowList(::Core::Path const& filePath);
 
     MCNAPI void _loadFromFile();
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isActive() const;
+#endif
+
     MCNAPI bool isAllowed(::std::string_view xuid) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~EditorAllowList();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    EditorAllowList() = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    explicit EditorAllowList(::Core::Path const& filePath);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EditorAllowList& operator=(EditorAllowList const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    EditorAllowList& operator=(EditorAllowList const&);
+    EditorAllowList(EditorAllowList const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor();
 #endif
 
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor(::Core::Path const& filePath);
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Core::Path const& filePath);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

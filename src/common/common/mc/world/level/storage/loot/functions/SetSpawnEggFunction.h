@@ -19,7 +19,7 @@ class SetSpawnEggFunction : public ::LootItemFunction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier> mActor;
+    ::ActorDefinitionIdentifier mActor;
     // NOLINTEND
 
 public:
@@ -30,6 +30,28 @@ public:
     virtual void applyPreVersion(::ItemStackBase& item, ::Random&, ::LootTableContext& context) /*override*/;
 
     virtual void apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context) /*override*/;
+
+    virtual ~SetSpawnEggFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getCanonicalName() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetSpawnEggFunction(::std::vector<::std::unique_ptr<::LootItemCondition>>&, ::ActorDefinitionIdentifier const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SetSpawnEggFunction();
     // NOLINTEND
 
 public:
@@ -40,6 +62,14 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction::FunctionType $getFunctionType() const;
@@ -47,7 +77,13 @@ public:
     MCNAPI void $applyPreVersion(::ItemStackBase& item, ::Random&, ::LootTableContext& context);
 
     MCNAPI void $apply26U6(::ItemStackBase& item, ::Random& random, ::LootTableContext& context);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

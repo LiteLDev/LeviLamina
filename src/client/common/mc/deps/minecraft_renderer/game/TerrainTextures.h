@@ -13,18 +13,12 @@ class TerrainTextures {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnkde8cfe;
-    ::ll::UntypedStorage<8, 32> mUnk6e9af9;
-    ::ll::UntypedStorage<8, 32> mUnkfe837b;
-    ::ll::UntypedStorage<8, 16> mUnk9c5a00;
-    ::ll::UntypedStorage<8, 24> mUnk91ad60;
+    ::ll::UntypedStorage<8, 64> mUnk23daa8;
+    ::ll::UntypedStorage<8, 32> mUnk4e358b;
+    ::ll::UntypedStorage<8, 32> mUnka86d88;
+    ::ll::UntypedStorage<8, 16> mUnk6b3f35;
+    ::ll::UntypedStorage<8, 24> mUnkff5666;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TerrainTextures& operator=(TerrainTextures const&);
-    TerrainTextures(TerrainTextures const&);
-    TerrainTextures();
 
 public:
     // member functions
@@ -36,5 +30,32 @@ public:
         ::std::shared_ptr<::mce::TextureGroupBase> textureGroup,
         ::std::vector<::mce::TexturePtr>&&         atlasTextures
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~TerrainTextures();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TerrainTextures& operator=(TerrainTextures const&);
+    TerrainTextures();
+#endif
+
+#if defined(LL_PLAT_A)
+    TerrainTextures& operator=(TerrainTextures const&);
+    TerrainTextures();
+    TerrainTextures(TerrainTextures const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

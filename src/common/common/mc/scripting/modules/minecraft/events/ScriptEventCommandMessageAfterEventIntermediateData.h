@@ -9,6 +9,7 @@
 // auto generated forward declare list
 // clang-format off
 class Level;
+struct ScriptCommandMessageEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -17,20 +18,27 @@ struct ScriptEventCommandMessageAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                    mMessageId;
-    ::ll::TypedStorage<8, 32, ::std::string>                    mMessageValue;
-    ::ll::TypedStorage<8, 8, ::Level const&>                    mLevel;
-    ::ll::TypedStorage<8, 16, ::std::optional<::ActorUniqueID>> mSourceActor;
-    ::ll::TypedStorage<8, 32, ::std::optional<::BlockObject>>   mBlockObject;
-    ::ll::TypedStorage<8, 16, ::std::optional<::ActorUniqueID>> mInitiator;
+    ::std::string                    mMessageId;
+    ::std::string                    mMessageValue;
+    ::Level const&                   mLevel;
+    ::std::optional<::ActorUniqueID> mSourceActor;
+    ::std::optional<::BlockObject>   mBlockObject;
+    ::std::optional<::ActorUniqueID> mInitiator;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptEventCommandMessageAfterEventIntermediateData(::ScriptCommandMessageEvent const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptEventCommandMessageAfterEventIntermediateData&
     operator=(ScriptEventCommandMessageAfterEventIntermediateData const&);
-    ScriptEventCommandMessageAfterEventIntermediateData(ScriptEventCommandMessageAfterEventIntermediateData const&);
     ScriptEventCommandMessageAfterEventIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

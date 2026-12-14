@@ -24,31 +24,27 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ui::AnimationType>            mAnimType;
-    ::ll::TypedStorage<4, 4, float>                          mTime;
-    ::ll::TypedStorage<8, 8, float (*)(float, float, float)> mEase;
-    ::ll::TypedStorage<4, 4, ::UIAnim::State>                mState;
-    ::ll::TypedStorage<4, 4, uint>                           mAnimEndEventId;
-    ::ll::TypedStorage<4, 4, uint>                           mPlayEventId;
-    ::ll::TypedStorage<4, 4, uint>                           mResetEventId;
-    ::ll::TypedStorage<4, 4, float>                          mDuration;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mNext;
-    ::ll::TypedStorage<8, 32, ::std::string>                 mDestroyControlAtEnd;
-    ::ll::TypedStorage<1, 1, bool>                           mResettable;
-    ::ll::TypedStorage<1, 1, bool>                           mWaitUntilRenderedToPlay;
-    ::ll::TypedStorage<1, 1, bool>                           mRendered;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::UIAnim>>   mNextAnim;
+    ::ui::AnimationType mAnimType;
+    float               mTime;
+    float (*mEase)(float, float, float);
+    ::UIAnim::State             mState;
+    uint                        mAnimEndEventId;
+    uint                        mPlayEventId;
+    uint                        mResetEventId;
+    float                       mDuration;
+    ::std::string               mName;
+    ::std::string               mNext;
+    ::std::string               mDestroyControlAtEnd;
+    bool                        mResettable;
+    bool                        mWaitUntilRenderedToPlay;
+    bool                        mRendered;
+    ::std::shared_ptr<::UIAnim> mNextAnim;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UIAnim();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UIAnim() = default;
+    virtual ~UIAnim();
 
     virtual ::std::shared_ptr<::UIAnim> clone();
 
@@ -70,17 +66,52 @@ public:
     // NOLINTBEGIN
     MCNAPI UIAnim(::ui::AnimationType animType, ::UIResolvedDef const& def);
 
+#if defined(LL_PLAT_C)
     MCNAPI bool _hasEndEventId(uint id, ::std::set<void const*>& otherAnimations) const;
 
     MCNAPI bool _hasPlayEventId(uint playEventId, ::std::set<void const*>& otherAnimations) const;
+#endif
 
     MCNAPI void destroy();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasEndEventId(uint id) const;
+
+    MCNAPI bool hasPlayEventId(uint playEventId) const;
+
+    MCNAPI UIAnim(::UIAnim const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    UIAnim();
+#endif
+
+#if defined(LL_PLAT_A)
+    UIAnim& operator=(UIAnim const&);
+    UIAnim();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ui::AnimationType animType, ::UIResolvedDef const& def);
+    MCNAPI void* $constructor(::ui::AnimationType animType, ::UIResolvedDef const& def);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIAnim const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -99,5 +130,13 @@ public:
     MCNAPI void $_reset(::UIControl& ownerControl);
 
     MCNAPI void $_play();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

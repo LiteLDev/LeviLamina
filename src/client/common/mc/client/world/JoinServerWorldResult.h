@@ -5,7 +5,7 @@
 namespace World {
 
 enum class JoinServerWorldResult : int {
-    Ok                                    = 0,
+    OK                                    = 0,
     InvalidServerIdError                  = 1,
     InvalidUserError                      = 2,
     NoInternetError                       = 3,

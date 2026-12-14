@@ -46,6 +46,12 @@ public:
 
     virtual void Resume() = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ~ILanDiscovery() = default;
+    // NOLINTEND
 };
 
 } // namespace NetherNet

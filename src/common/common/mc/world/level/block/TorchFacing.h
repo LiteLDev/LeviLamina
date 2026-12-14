@@ -9,5 +9,5 @@ enum class TorchFacing : int {
     North   = 3,
     South   = 4,
     Top     = 5,
-    Count   = 6,
+    _count  = 6,
 };

@@ -9,31 +9,48 @@ struct CreatePhotoPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mId;
-    ::ll::TypedStorage<8, 32, ::std::string>  mPhotoName;
-    ::ll::TypedStorage<8, 32, ::std::string>  mPhotoItemName;
+    ::ActorUniqueID mId;
+    ::std::string   mPhotoName;
+    ::std::string   mPhotoItemName;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    CreatePhotoPacketPayload();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI CreatePhotoPacketPayload(::ActorUniqueID, ::std::string const& photoName);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~CreatePhotoPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CreatePhotoPacketPayload() = default;
+
+    explicit CreatePhotoPacketPayload(::ActorUniqueID);
+
+#if defined(LL_PLAT_S)
+    CreatePhotoPacketPayload(::ActorUniqueID, ::std::string const& photoName);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::ActorUniqueID, ::std::string const& photoName);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::ActorUniqueID, ::std::string const& photoName);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

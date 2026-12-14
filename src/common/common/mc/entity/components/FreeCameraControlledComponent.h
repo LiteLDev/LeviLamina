@@ -6,7 +6,7 @@ struct FreeCameraControlledComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mStrafeSpeedModifier;
-    ::ll::TypedStorage<4, 4, float> mBackwardsSpeedModifier;
+    float mStrafeSpeedModifier;
+    float mBackwardsSpeedModifier;
     // NOLINTEND
 };

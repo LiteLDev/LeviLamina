@@ -15,19 +15,47 @@ class SceneStackNavigator : public ::ISceneStackNavigator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance&> mClient;
+    ::IClientInstance& mClient;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SceneStackNavigator& operator=(SceneStackNavigator const&);
-    SceneStackNavigator(SceneStackNavigator const&);
-    SceneStackNavigator();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void toMainMenu(::ui::RouteOperation routeOperation) /*override*/;
+
+    virtual ~SceneStackNavigator() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SceneStackNavigator(::IClientInstance& client);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit SceneStackNavigator(::IClientInstance& client);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SceneStackNavigator& operator=(SceneStackNavigator const&);
+    SceneStackNavigator();
+    SceneStackNavigator(SceneStackNavigator const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IClientInstance& client);
+#endif
     // NOLINTEND
 
 public:

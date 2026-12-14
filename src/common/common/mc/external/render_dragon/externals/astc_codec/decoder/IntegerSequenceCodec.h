@@ -4,44 +4,71 @@
 
 namespace astc_codec {
 
-class IntegerSequenceCodec {
+class IntegerSequenceCodec : public ::ll::IndirectReturn<IntegerSequenceCodec> {
 public:
     // IntegerSequenceCodec inner types define
-    enum class EncodingMode : int {
-        KTritEncoding  = 0,
-        KQuintEncoding = 1,
-        KBitEncoding   = 2,
+    enum class EncodingMode : LL_PLATVAL_CA(int, uint){
+        kTritEncoding  = 0,
+        kQuintEncoding = 1,
+        kBitEncoding   = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk8a234d;
-    ::ll::UntypedStorage<4, 4> mUnk1d06f7;
+    ::ll::UntypedStorage<4, 4> mUnkdc467d;
+    ::ll::UntypedStorage<4, 4> mUnkd9bf96;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IntegerSequenceCodec& operator=(IntegerSequenceCodec const&);
-    IntegerSequenceCodec(IntegerSequenceCodec const&);
-    IntegerSequenceCodec();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit IntegerSequenceCodec(int range);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI IntegerSequenceCodec(int trits, int quints, int bits);
+
+    MCNAPI int EncodedBlockSize() const;
+
+    MCNAPI void InitializeWithCounts(int trits, int quints, int bits);
+
+    MCNAPI int NumValsPerBlock() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit IntegerSequenceCodec(int range);
+#endif
+
+#if !defined(LL_PLAT_A)
+    IntegerSequenceCodec(int trits, int quints, int bits);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IntegerSequenceCodec& operator=(IntegerSequenceCodec const&);
+    IntegerSequenceCodec();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static int GetBitCount(int num_vals, int trits, int quints, int bits);
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI static int GetBitCountForRange(int num_vals, int range);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI static void GetCountsForRange(int range, int* trits, int* quints, int* bits);
 #endif
     // NOLINTEND
@@ -49,8 +76,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(int range);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(int range);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(int trits, int quints, int bits);
 #endif
     // NOLINTEND
 };

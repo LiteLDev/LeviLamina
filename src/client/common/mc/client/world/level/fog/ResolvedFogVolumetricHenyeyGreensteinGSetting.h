@@ -6,6 +6,6 @@ struct ResolvedFogVolumetricHenyeyGreensteinGSetting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mHenyeyGreensteinG;
+    float mHenyeyGreensteinG;
     // NOLINTEND
 };

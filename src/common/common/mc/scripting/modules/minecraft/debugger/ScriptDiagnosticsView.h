@@ -18,22 +18,31 @@ class ScriptDiagnosticsView {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ServerLevel const&>                                     mLevel;
-    ::ll::TypedStorage<8, 344, ::DebuggerDiagnosticsView>                              mData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleDebugUtilities::ScriptStat>> mPendingStats;
-    ::ll::TypedStorage<8, 8, uint64>                                                   mLastPushTick;
+    ::ServerLevel const&                                    mLevel;
+    ::DebuggerDiagnosticsView                               mData;
+    ::std::vector<::ScriptModuleDebugUtilities::ScriptStat> mPendingStats;
+    uint64                                                  mLastPushTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptDiagnosticsView& operator=(ScriptDiagnosticsView const&);
-    ScriptDiagnosticsView(ScriptDiagnosticsView const&);
-    ScriptDiagnosticsView();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::DebuggerDiagnosticsView createTabData(::std::string_view tabName) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptDiagnosticsView(::DebuggerDiagnosticsView, ::ServerLevel const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptDiagnosticsView& operator=(ScriptDiagnosticsView const&);
+    ScriptDiagnosticsView();
     // NOLINTEND
 
 public:

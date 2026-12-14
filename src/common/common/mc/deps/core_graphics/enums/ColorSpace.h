@@ -6,7 +6,7 @@ namespace cg {
 
 enum class ColorSpace : uchar {
     Unknown = 0,
-    SRGB    = 1,
+    sRGB    = 1,
     Linear  = 2,
 };
 

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -23,15 +22,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::SoundPlayerInterface>>               mPlayer;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<uint64, ::std::string, float, float>> mPlay;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, uint64, float>>                 mFadeOut;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<bool, uint64>>                        mIsPlaying;
+    ::Bedrock::NotNullNonOwnerPtr<::SoundPlayerInterface>               mPlayer;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mPlay;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mFadeOut;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mIsPlaying;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SoundCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SoundCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -40,9 +41,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SoundCommandGroup();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

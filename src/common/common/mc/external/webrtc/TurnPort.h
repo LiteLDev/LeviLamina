@@ -15,6 +15,9 @@
 namespace webrtc { class AsyncPacketSocket; }
 namespace webrtc { class Candidate; }
 namespace webrtc { class Connection; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class IPAddress; }
+#endif
 namespace webrtc { class ReceivedIpPacket; }
 namespace webrtc { class SSLCertificateVerifier; }
 namespace webrtc { class SocketAddress; }
@@ -39,18 +42,23 @@ public:
     // clang-format on
 
     // TurnPort inner types define
-    enum class PortState : int {
-        Connecting   = 0,
-        Connected    = 1,
-        Ready        = 2,
-        Receiveonly  = 3,
-        Disconnected = 4,
+    enum class PortState : LL_PLATVAL_CA(int, uint){
+        STATE_CONNECTING   = 0,
+        STATE_CONNECTED    = 1,
+        STATE_READY        = 2,
+        STATE_RECEIVEONLY  = 3,
+        STATE_DISCONNECTED = 4,
     };
+
+    using AttemptedServerSet = ::std::set<::webrtc::SocketAddress>;
+
+    using SocketOptionsMap = ::std::map<::webrtc::Socket::Option, int>;
 
     class CallbacksForTest {
     public:
         // virtual functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         virtual ~CallbacksForTest() = default;
 
         virtual void OnTurnCreatePermissionResult(int) = 0;
@@ -58,45 +66,40 @@ public:
         virtual void OnTurnRefreshResult(int) = 0;
 
         virtual void OnTurnPortClosed() = 0;
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 88> mUnk1e5b26;
-    ::ll::UntypedStorage<8, 32> mUnk4c1c1d;
-    ::ll::UntypedStorage<4, 4>  mUnkab5855;
-    ::ll::UntypedStorage<8, 24> mUnkf377ac;
-    ::ll::UntypedStorage<8, 24> mUnkd1849e;
-    ::ll::UntypedStorage<8, 8>  mUnk16a38d;
-    ::ll::UntypedStorage<8, 64> mUnka63854;
-    ::ll::UntypedStorage<8, 16> mUnk7611ad;
-    ::ll::UntypedStorage<8, 16> mUnk41bbee;
-    ::ll::UntypedStorage<8, 16> mUnkfd66af;
-    ::ll::UntypedStorage<8, 8>  mUnk7b3cc8;
-    ::ll::UntypedStorage<4, 4>  mUnkfa2e71;
-    ::ll::UntypedStorage<4, 4>  mUnkb19682;
-    ::ll::UntypedStorage<8, 88> mUnka0cc86;
-    ::ll::UntypedStorage<8, 32> mUnk9d57f1;
-    ::ll::UntypedStorage<8, 32> mUnk15199a;
-    ::ll::UntypedStorage<8, 32> mUnka7383a;
-    ::ll::UntypedStorage<4, 4>  mUnk63fb59;
-    ::ll::UntypedStorage<8, 24> mUnk41e4cc;
-    ::ll::UntypedStorage<4, 4>  mUnk481b47;
-    ::ll::UntypedStorage<4, 4>  mUnka8eb58;
-    ::ll::UntypedStorage<8, 8>  mUnk853715;
-    ::ll::UntypedStorage<8, 8>  mUnk34a40b;
-    ::ll::UntypedStorage<8, 32> mUnk679471;
-    ::ll::UntypedStorage<8, 8>  mUnk45686e;
-    ::ll::UntypedStorage<8, 8>  mUnk75a415;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 80)>                    mUnk28a02f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk99a2f3;
+    ::ll::UntypedStorage<4, 4>                                        mUnkb9776d;
+    ::ll::UntypedStorage<8, 24>                                       mUnkd8ff12;
+    ::ll::UntypedStorage<8, 24>                                       mUnk4f893d;
+    ::ll::UntypedStorage<8, 8>                                        mUnk539f17;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 48)>                    mUnkff2451;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnk6f1cb8;
+    ::ll::UntypedStorage<8, 16>                                       mUnk2e4731;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnkdee22a;
+    ::ll::UntypedStorage<8, 8>                                        mUnkb64201;
+    ::ll::UntypedStorage<4, 4>                                        mUnk36f5e5;
+    ::ll::UntypedStorage<4, 4>                                        mUnk4c2713;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(88, 80)> mUnked13b8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk40ce13;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk252631;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk603bad;
+    ::ll::UntypedStorage<4, 4>                                        mUnk58a1ba;
+    ::ll::UntypedStorage<8, 24>                                       mUnk3eacb2;
+    ::ll::UntypedStorage<4, 4>                                        mUnkea20ad;
+    ::ll::UntypedStorage<4, 4>                                        mUnk98bddf;
+    ::ll::UntypedStorage<8, 8>                                        mUnk853715;
+    ::ll::UntypedStorage<8, 8>                                        mUnkf2b7d9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk71b3f6;
+    ::ll::UntypedStorage<8, 8>                                        mUnk1dc339;
+    ::ll::UntypedStorage<8, 8>                                        mUnk342c1f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TurnPort& operator=(TurnPort const&);
-    TurnPort(TurnPort const&);
-    TurnPort();
 
 public:
     // virtual functions
@@ -163,52 +166,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void AddRequestAuthInfo(::webrtc::StunMessage* msg);
-
-    MCNAPI void Close();
-
-    MCNAPI bool CreateOrRefreshEntry(::webrtc::Connection* conn, int channel_number);
-
-    MCNAPI bool CreateTurnClientSocket();
-
-    MCNAPI void DispatchPacket(
-        char const*                    data,
-        uint64                         size,
-        ::webrtc::SocketAddress const& remote_addr,
-        ::webrtc::ProtocolType         proto,
-        int64                          packet_time_us
-    );
-
-    MCNAPI ::webrtc::TurnEntry* FindEntry(::webrtc::SocketAddress const& addr) const;
-
-    MCNAPI ::webrtc::SocketAddress GetLocalAddress() const;
-
-    MCNAPI void HandleChannelData(ushort channel_id, char const* data, uint64 size, int64 packet_time_us);
-
-    MCNAPI void HandleDataIndication(char const* data, uint64 size, int64 packet_time_us);
-
-    MCNAPI void OnAllocateError(int error_code, ::std::string_view reason);
-
-    MCNAPI void OnAllocateMismatch();
-
-    MCNAPI void OnLocalNetworkAccessPermissionGranted();
-
-    MCNAPI void OnRefreshError();
-
-    MCNAPI void OnSendStunPacket(void const* data, uint64 size, ::webrtc::StunRequest* request);
-
-    MCNAPI void OnSocketConnect(::webrtc::AsyncPacketSocket* socket);
-
-    MCNAPI ::std::string ReconstructServerUrl();
-
-    MCNAPI void ResolveTurnAddress(::webrtc::SocketAddress const& address);
-
-    MCNAPI bool ScheduleRefresh(uint lifetime);
-
-    MCNAPI bool SetAlternateServer(::webrtc::SocketAddress const& address);
-
-    MCNAPI void SetTurnLoggingId(::std::string_view turn_logging_id);
-
     MCNAPI TurnPort(
         ::webrtc::Port::PortParametersRef const&       args,
         ::std::shared_ptr<::webrtc::AsyncPacketSocket> socket,
@@ -234,11 +191,123 @@ public:
         ::webrtc::SSLCertificateVerifier*        tls_cert_verifier
     );
 
+    MCNAPI void AddRequestAuthInfo(::webrtc::StunMessage* msg);
+
+    MCNAPI void Close();
+
+    MCNAPI bool CreateOrRefreshEntry(::webrtc::Connection* conn, int channel_number);
+
+    MCNAPI bool CreateTurnClientSocket();
+
+    MCNAPI void DispatchPacket(
+        char const*                    data,
+        uint64                         size,
+        ::webrtc::SocketAddress const& remote_addr,
+        ::webrtc::ProtocolType         proto,
+        int64                          packet_time_us
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool FailAndPruneConnection(::webrtc::SocketAddress const& address);
+#endif
+
+    MCNAPI ::webrtc::TurnEntry* FindEntry(::webrtc::SocketAddress const& addr) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::TurnEntry* FindEntry(ushort channel_id) const;
+#endif
+
+    MCNAPI ::webrtc::SocketAddress GetLocalAddress() const;
+
+    MCNAPI void HandleChannelData(ushort channel_id, char const* data, uint64 size, int64 packet_time_us);
+
+    MCNAPI void HandleDataIndication(char const* data, uint64 size, int64 packet_time_us);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void HandleRefreshError();
+
+    MCNAPI bool HasPermission(::webrtc::IPAddress const& ipaddr) const;
+
+    MCNAPI void MaybeAddTurnLoggingId(::webrtc::StunMessage* msg);
+#endif
+
+    MCNAPI void OnAllocateError(int error_code, ::std::string_view reason);
+
+    MCNAPI void OnAllocateMismatch();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void OnAllocateRequestTimeout();
+
+    MCNAPI void OnAllocateSuccess(::webrtc::SocketAddress const& address, ::webrtc::SocketAddress const& stun_address);
+#endif
+
+    MCNAPI void OnLocalNetworkAccessPermissionGranted();
+
+    MCNAPI void OnRefreshError();
+
+    MCNAPI void OnSendStunPacket(void const* data, uint64 size, ::webrtc::StunRequest* request);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void OnSocketClose(::webrtc::AsyncPacketSocket* socket, int error);
+#endif
+
+    MCNAPI void OnSocketConnect(::webrtc::AsyncPacketSocket* socket);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void OnStunAddress(::webrtc::SocketAddress const& address);
+#endif
+
+    MCNAPI ::std::string ReconstructServerUrl();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void Release();
+
+    MCNAPI void ResetNonce();
+#endif
+
+    MCNAPI void ResolveTurnAddress(::webrtc::SocketAddress const& address);
+
+    MCNAPI bool ScheduleRefresh(uint lifetime);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int Send(void const* data, uint64 len, ::webrtc::AsyncSocketPacketOptions const& options);
+
+    MCNAPI void SendRequest(::webrtc::StunRequest* req, int delay);
+#endif
+
+    MCNAPI bool SetAlternateServer(::webrtc::SocketAddress const& address);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void SetCallbacksForTest(::webrtc::TurnPort::CallbacksForTest* callbacks);
+#endif
+
+    MCNAPI void SetTurnLoggingId(::std::string_view turn_logging_id);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void TryAlternateServer();
+
+    MCNAPI bool TurnCustomizerAllowChannelData(void const* data, uint64 size, bool payload);
+
+    MCNAPI void TurnCustomizerMaybeModifyOutgoingStunMessage(::webrtc::StunMessage* message);
+
+    MCNAPI void UpdateHash();
+#endif
+
     MCNAPI bool UpdateNonce(::webrtc::StunMessage* response);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void set_nonce(::std::string_view nonce);
+#endif
 
     MCNAPI void set_realm(::std::string_view realm);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TurnPort& operator=(TurnPort const&);
+    TurnPort();
+    TurnPort(TurnPort const&);
     // NOLINTEND
 
 public:
@@ -258,7 +327,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Port::PortParametersRef const&       args,
         ::std::shared_ptr<::webrtc::AsyncPacketSocket> socket,
         ::webrtc::ProtocolAddress const&               server_address,
@@ -270,7 +339,7 @@ public:
         ::webrtc::SSLCertificateVerifier*              tls_cert_verifier
     );
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Port::PortParametersRef const& args,
         ushort                                   min_port,
         ushort                                   max_port,
@@ -287,7 +356,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -344,16 +413,20 @@ public:
     MCNAPI void $HandleConnectionDestroyed(::webrtc::Connection* conn);
 
     MCNAPI ::webrtc::DiffServCodePoint $StunDscpValue() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForPortInterface();
+    MCNAPI static void** $vftableForhas_slots();
 
-    MCNAPI static void** $vftableForHasSlots();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForPortInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

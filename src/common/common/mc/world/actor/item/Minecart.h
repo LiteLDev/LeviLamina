@@ -18,6 +18,9 @@ class BlockSource;
 class CompoundTag;
 class DataLoadHelper;
 class EntityContext;
+#if defined(LL_PLAT_A)
+struct AABBShapeComponent;
+#endif
 struct ActorDefinitionIdentifier;
 struct ActorUniqueID;
 struct HurtParameters;
@@ -28,17 +31,13 @@ class Minecart : public ::Actor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompoundTag>> mDisplayBlockSerId;
-    ::ll::TypedStorage<1, 1, bool>                             mFlipped;
-    ::ll::TypedStorage<4, 4, float>                            mRailRenderRot;
-    ::ll::TypedStorage<8, 8, uint64>                           mBaseLoop;
-    ::ll::TypedStorage<8, 8, uint64>                           mRidingLoop;
-    ::ll::TypedStorage<4, 4, float>                            mSmoothSpeed;
+    ::std::unique_ptr<::CompoundTag> mDisplayBlockSerId;
+    bool                             mFlipped;
+    float                            mRailRenderRot;
+    uint64                           mBaseLoop;
+    uint64                           mRidingLoop;
+    float                            mSmoothSpeed;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Minecart();
 
 public:
     // virtual functions
@@ -88,11 +87,11 @@ public:
         ::EntityContext&                   entityContext
     );
 
-    MCAPI void _registerLoopingSounds();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _registerLoopingSounds();
 
     MCNAPI void dropMinecartWithContentsAndRemove(::std::string_view vanillaMinecartName, bool dropMinecartComponents);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Block const* getDisplayBlock() const;
 
     MCNAPI int getDisplayOffset() const;
@@ -103,12 +102,30 @@ public:
     MCNAPI ::BlockPos preNormalTick();
 
     MCNAPI void setDisplayBlock(::Block const& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setRailRenderRot(float railRot);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Minecart();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static float getHeightOffset(::AABBShapeComponent const& aabb);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -118,7 +135,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -154,7 +171,13 @@ public:
     MCNAPI void $applyNaturalSlowdown(::BlockSource& region);
 
     MCNAPI void $_lazyInitDisplayBlock();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

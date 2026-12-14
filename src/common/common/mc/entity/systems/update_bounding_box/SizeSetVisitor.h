@@ -11,7 +11,7 @@ struct SizeSetVisitor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::UpdateBoundingBox::SetSizeArgs> mArguments;
+    ::UpdateBoundingBox::SetSizeArgs mArguments;
     // NOLINTEND
 };
 

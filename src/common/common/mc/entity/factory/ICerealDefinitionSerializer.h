@@ -14,14 +14,8 @@ class ICerealDefinitionSerializer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnka5ad39;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk5a047a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ICerealDefinitionSerializer& operator=(ICerealDefinitionSerializer const&);
-    ICerealDefinitionSerializer(ICerealDefinitionSerializer const&);
-    ICerealDefinitionSerializer();
 
 public:
     // virtual functions
@@ -40,5 +34,13 @@ public:
         ::MinEngineVersion const&,
         ::cereal::ReflectionCtx const&
     ) const = 0;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ICerealDefinitionSerializer& operator=(ICerealDefinitionSerializer const&);
+    ICerealDefinitionSerializer();
+    ICerealDefinitionSerializer(ICerealDefinitionSerializer const&);
     // NOLINTEND
 };

@@ -13,7 +13,19 @@ struct ScriptBlockFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlock;
+    ::Block const* mBlock;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptBlockFilterData(::Block const*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockFilterData();
     // NOLINTEND
 };
 

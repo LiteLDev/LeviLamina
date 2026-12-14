@@ -3,18 +3,42 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/shared_types/legacy/ContainerType.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/containers/ContainerEnumName.h"
+#include "mc/world/containers/FullContainerName.h"
+#include "mc/world/containers/IContainerTransfer.h"
+#endif
 #include "mc/world/containers/SlotData.h"
 #include "mc/world/containers/managers/controllers/ContainerManagerController.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/containers/managers/controllers/ContainerSplitControl.h"
+#include "mc/world/containers/managers/controllers/CraftableCompounds.h"
+#include "mc/world/inventory/network/ContainerScreenContext.h"
+#include "mc/world/inventory/simulation/AutoPlaceTarget.h"
+#include "mc/world/inventory/simulation/ContainerScreenSimulation.h"
+#include "mc/world/inventory/simulation/ContainerScreenValidation.h"
+#include "mc/world/inventory/simulation/ContainerSimulationSplitStack.h"
+#include "mc/world/inventory/simulation/ContainerValidationSlotData.h"
+#include "mc/world/level/BlockPos.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class BlockReducer;
+#if !defined(LL_PLAT_S)
 class CraftableCompounds;
 class ItemStackBase;
+#endif
 class MaterialReducerContainerManagerModel;
 struct AutoPlaceItem;
 struct AutoPlaceResult;
+#if !defined(LL_PLAT_S)
 struct ItemTransferAmount;
+#endif
 // clang-format on
 
 class MaterialReducerContainerManagerController : public ::ContainerManagerController {
@@ -25,24 +49,23 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::MaterialReducerContainerManagerModel>> mModel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CraftableCompounds>>                  mCraftableCompounds;
-    ::ll::TypedStorage<8, 8, ::BlockReducer*>                                          mBlockReducer;
-    ::ll::TypedStorage<1, 1, bool>                                                     mObservingContainers;
-    ::ll::TypedStorage<8, 40, ::SlotData const>                                        mCreatedItemOutputSlot;
+    ::std::weak_ptr<::MaterialReducerContainerManagerModel> mModel;
+    ::std::unique_ptr<::CraftableCompounds>                 mCraftableCompounds;
+    ::BlockReducer*                                         mBlockReducer;
+    bool                                                    mObservingContainers;
+    ::SlotData const                                        mCreatedItemOutputSlot;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    MaterialReducerContainerManagerController();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~MaterialReducerContainerManagerController() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~MaterialReducerContainerManagerController() /*override*/;
+#endif
 
     virtual bool isOutputSlot(::std::string const& collectionName) const /*override*/;
 
@@ -63,7 +86,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit MaterialReducerContainerManagerController(
         ::std::weak_ptr<::MaterialReducerContainerManagerModel> containerManagerModel
     );
@@ -78,20 +101,50 @@ public:
 
     MCNAPI bool canInputAddToCursor();
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isRedemptionInProgress();
+
+    MCNAPI bool isStillValid(float pickRange);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit MaterialReducerContainerManagerController(
+        ::std::weak_ptr<::MaterialReducerContainerManagerModel> containerManagerModel
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MaterialReducerContainerManagerController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::weak_ptr<::MaterialReducerContainerManagerModel> containerManagerModel);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::weak_ptr<::MaterialReducerContainerManagerModel> containerManagerModel);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool $isOutputSlot(::std::string const& collectionName) const;
 
     MCNAPI void $closeContainers();
@@ -107,7 +160,13 @@ public:
 
     MCNAPI bool $handleSwap(::SlotData const& slotA, ::SlotData const& slotB);
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

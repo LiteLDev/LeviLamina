@@ -8,20 +8,15 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class RestrictOpenDoorGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&> mMob;
+    ::Mob& mMob;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RestrictOpenDoorGoal& operator=(RestrictOpenDoorGoal const&);
-    RestrictOpenDoorGoal(RestrictOpenDoorGoal const&);
-    RestrictOpenDoorGoal();
 
 public:
     // virtual functions
@@ -35,6 +30,42 @@ public:
     virtual void stop() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~RestrictOpenDoorGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RestrictOpenDoorGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RestrictOpenDoorGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    RestrictOpenDoorGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RestrictOpenDoorGoal& operator=(RestrictOpenDoorGoal const&);
+    RestrictOpenDoorGoal();
+    RestrictOpenDoorGoal(RestrictOpenDoorGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -49,8 +80,6 @@ public:
     MCNAPI void $stop();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

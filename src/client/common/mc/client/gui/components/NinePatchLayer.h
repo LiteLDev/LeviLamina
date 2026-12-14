@@ -25,42 +25,64 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> x0;
-        ::ll::TypedStorage<4, 4, float> x1;
-        ::ll::TypedStorage<4, 4, float> y0;
-        ::ll::TypedStorage<4, 4, float> y1;
-        ::ll::TypedStorage<4, 4, float> z;
-        ::ll::TypedStorage<4, 4, float> u0;
-        ::ll::TypedStorage<4, 4, float> u1;
-        ::ll::TypedStorage<4, 4, float> v0;
-        ::ll::TypedStorage<4, 4, float> v1;
+        float x0;
+        float x1;
+        float y0;
+        float y1;
+        float z;
+        float u0;
+        float u1;
+        float v0;
+        float v1;
         // NOLINTEND
     };
-
-    using CachedQuad = ::NinePatchLayer::CachedQuad;
-
-    using CachedQuad = ::NinePatchLayer::CachedQuad;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                             w;
-    ::ll::TypedStorage<4, 4, float>                             h;
-    ::ll::TypedStorage<4, 56, ::NinePatchDescription>           desc;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                texture;
-    ::ll::TypedStorage<4, 4, int>                               excluded;
-    ::ll::TypedStorage<4, 324, ::NinePatchLayer::CachedQuad[9]> quads;
+    float                        w;
+    float                        h;
+    ::NinePatchDescription       desc;
+    ::mce::TexturePtr            texture;
+    int                          excluded;
+    ::NinePatchLayer::CachedQuad quads[9];
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NinePatchLayer() = default;
+    virtual ~NinePatchLayer();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void draw(::ScreenContext& screenContext, ::Tessellator& tessellator, float x, float y);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NinePatchLayer(::NinePatchDescription const&, ::mce::TexturePtr, float, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NinePatchLayer();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

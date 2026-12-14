@@ -18,10 +18,10 @@ class ProducerComponent : public ::BaseCircuitComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                          mNextStrength;
-    ::ll::TypedStorage<1, 1, bool>                         mAttachedAllowed;
-    ::ll::TypedStorage<1, 1, bool>                         mStopPower;
-    ::ll::TypedStorage<8, 8, ::CircuitComponentType const> mCircuitComponentType;
+    int                          mNextStrength;
+    bool                         mAttachedAllowed;
+    bool                         mStopPower;
+    ::CircuitComponentType const mCircuitComponentType;
     // NOLINTEND
 
 public:
@@ -39,6 +39,34 @@ public:
     virtual void setStopPower(bool bPower) /*override*/;
 
     virtual ::CircuitComponentType getCircuitComponentType() const /*override*/;
+
+    virtual ~ProducerComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ProducerComponent();
+
+    MCNAPI void allowAttachments(bool bAttached);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ProducerComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
@@ -55,8 +83,6 @@ public:
     MCNAPI void $setStopPower(bool bPower);
 
     MCNAPI ::CircuitComponentType $getCircuitComponentType() const;
-
-
     // NOLINTEND
 
 public:

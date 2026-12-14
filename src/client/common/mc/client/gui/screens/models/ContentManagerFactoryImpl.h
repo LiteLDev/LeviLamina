@@ -9,10 +9,8 @@
 #include "mc/client/gui/screens/models/IContentManagerFactory.h"
 #include "mc/client/gui/screens/models/IPackManagerContentQueries.h"
 #include "mc/client/resources/ContentCatalogPackSource.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/resource/PackOrigin.h"
 #include "mc/deps/core/resource/PackType.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -25,6 +23,14 @@ class IContentTierManager;
 class Pack;
 class PackSource;
 class StoreCatalogRepository;
+namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace ContentManagerUtils { class ISourcesAsyncReloader; }
+namespace Core { class Path; }
+namespace Core { template <typename T0> class PathBuffer; }
+namespace Realms { class RealmsServicePackSource; }
+namespace Realms { struct Content; }
+namespace Realms { struct RealmId; }
+namespace mce { class UUID; }
 struct ContentSource;
 struct InvalidPacksFilterGroup;
 struct InvalidResourceSource;
@@ -33,12 +39,6 @@ struct PackManagerContentSourceData;
 struct RealmsUnknownPackSources;
 struct WorldContentSource;
 struct WorldTemplateSource;
-namespace ContentManagerUtils { class ISourcesAsyncReloader; }
-namespace Core { class Path; }
-namespace Realms { class RealmsServicePackSource; }
-namespace Realms { struct Content; }
-namespace Realms { struct RealmId; }
-namespace mce { class UUID; }
 // clang-format on
 
 class ContentManagerFactoryImpl : public ::IContentManagerFactory {
@@ -53,8 +53,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::StoreCatalogRepository>>       mStoreCatalog;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>> mContentTierManager;
+        ::Bedrock::NonOwnerPointer<::StoreCatalogRepository>       mStoreCatalog;
+        ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const> mContentTierManager;
         // NOLINTEND
 
     public:
@@ -64,6 +64,31 @@ public:
 
         virtual ::std::string const*
         getStoreCatalogItemAvailableDateByPackIdentityAndType(::mce::UUID const& uuid) const /*override*/;
+
+        virtual ~PackManagerContentQueriesImpl() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        PackManagerContentQueriesImpl(
+            ::Bedrock::NonOwnerPointer<::StoreCatalogRepository>,
+            ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        PackManagerContentQueriesImpl();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
@@ -74,12 +99,20 @@ public:
         MCNAPI ::std::string const*
         $getStoreCatalogItemAvailableDateByPackIdentityAndType(::mce::UUID const& uuid) const;
         // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 184, ::ContentManagerFactoryArgs> mArgs;
+    ::ContentManagerFactoryArgs mArgs;
     // NOLINTEND
 
 public:
@@ -152,6 +185,8 @@ public:
     virtual bool allowsResourcePackDevelopment() const /*override*/;
 
     virtual ::Bedrock::NonOwnerPointer<::AppPlatform> getPlatform() const /*override*/;
+
+    virtual ~ContentManagerFactoryImpl() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -162,6 +197,26 @@ public:
         ::ContentFlags                                  flags,
         ::std::vector<::PackManagerContentSourceData>&& data
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ContentManagerFactoryImpl(::ContentManagerFactoryArgs const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContentManagerFactoryImpl();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -234,5 +289,13 @@ public:
     MCNAPI bool $allowsResourcePackDevelopment() const;
 
     MCNAPI ::Bedrock::NonOwnerPointer<::AppPlatform> $getPlatform() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

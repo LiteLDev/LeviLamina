@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/input/gestures/GestureManager.h"
 #include "mc/client/gui/oreui/input/gestures/GestureMode.h"
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/oreui/input/gestures/GestureRecognizerBase.h"
+#endif
 #include "mc/client/gui/oreui/interface/IGestureListener.h"
 #include "mc/deps/core/math/Vec2.h"
 
@@ -12,7 +15,9 @@
 // clang-format off
 namespace OreUI { class ITouchSystem; }
 namespace OreUI { struct GestureParameters; }
+#if defined(LL_PLAT_C)
 namespace OreUI { struct TouchEventData; }
+#endif
 // clang-format on
 
 namespace OreUI {
@@ -21,21 +26,15 @@ class GesturePolicy : public ::OreUI::IGestureListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OreUI::ITouchSystem&>                          mTouchSystem;
-    ::ll::TypedStorage<8, 24, ::OreUI::GestureManager>                        mGestureManager;
-    ::ll::TypedStorage<4, 4, ::OreUI::GestureMode>                            mMode;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::chrono::milliseconds()>> mGetTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::milliseconds>                     mLastTapTime;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                          mLastTapPos;
-    ::ll::TypedStorage<4, 4, float const>                                     mTapDistanceTolerancePixels;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>                            mTtsDownTouchesIds;
+    ::OreUI::ITouchSystem&                         mTouchSystem;
+    ::OreUI::GestureManager                        mGestureManager;
+    ::OreUI::GestureMode                           mMode;
+    ::std::function<::std::chrono::milliseconds()> mGetTime;
+    ::std::chrono::milliseconds                    mLastTapTime;
+    ::Vec2                                         mLastTapPos;
+    float const                                    mTapDistanceTolerancePixels;
+    ::std::vector<uint>                            mTtsDownTouchesIds;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GesturePolicy& operator=(GesturePolicy const&);
-    GesturePolicy(GesturePolicy const&);
-    GesturePolicy();
 
 public:
     // virtual functions
@@ -52,6 +51,8 @@ public:
     ) /*override*/;
 
     virtual void onTapRecognized(::Vec2 const& position) /*override*/;
+
+    virtual ~GesturePolicy() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -65,19 +66,37 @@ public:
         bool                                                  isTTSEnabled
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI void onTouchesUpdate(::std::vector<::OreUI::TouchEventData> const& events);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GesturePolicy& operator=(GesturePolicy const&);
+    GesturePolicy();
+    GesturePolicy(GesturePolicy const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::OreUI::ITouchSystem&                                touchSystem,
         ::OreUI::GestureParameters const&                     gestureParameters,
         float                                                 pixelsPerCm,
         ::std::function<::std::chrono::milliseconds()> const& getTime,
         bool                                                  isTTSEnabled
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -91,6 +110,14 @@ public:
     $onFlingCompleted(::Vec2 const& endPos, ::Vec2 const& flingStart, ::std::chrono::milliseconds flingDuration);
 
     MCNAPI void $onTapRecognized(::Vec2 const& position);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

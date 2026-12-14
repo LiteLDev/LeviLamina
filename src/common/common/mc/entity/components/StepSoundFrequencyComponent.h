@@ -6,7 +6,7 @@ struct StepSoundFrequencyComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mMoveDist;
-    ::ll::TypedStorage<4, 4, float> mNextStep;
+    float mMoveDist;
+    float mNextStep;
     // NOLINTEND
 };

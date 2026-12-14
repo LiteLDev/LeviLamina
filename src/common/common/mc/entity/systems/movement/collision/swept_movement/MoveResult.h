@@ -12,9 +12,9 @@ struct MoveResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mAccumulatedMove;
-    ::ll::TypedStorage<4, 4, float>   mTotalPenetration;
-    ::ll::TypedStorage<4, 24, ::AABB> mResultShape;
+    ::Vec3 mAccumulatedMove;
+    float  mTotalPenetration;
+    ::AABB mResultShape;
     // NOLINTEND
 };
 

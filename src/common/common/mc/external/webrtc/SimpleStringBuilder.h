@@ -11,40 +11,58 @@ class SimpleStringBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkb514f3;
+    ::ll::UntypedStorage<8, 16> mUnke5a3d6;
     ::ll::UntypedStorage<8, 8>  mUnkffdc98;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SimpleStringBuilder& operator=(SimpleStringBuilder const&);
-    SimpleStringBuilder(SimpleStringBuilder const&);
-    SimpleStringBuilder();
-
-public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::webrtc::SimpleStringBuilder& AppendFormat(char const* fmt, ...);
-
     MCNAPI explicit SimpleStringBuilder(::webrtc::ArrayView<char> buffer);
+
+    MCNAPI ::webrtc::SimpleStringBuilder& AppendFormat(char const* fmt, ...);
 
     MCNAPI ::webrtc::SimpleStringBuilder& operator<<(char ch);
 
-    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(int i);
+    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(::std::string_view str);
 
-    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(uint i);
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(float f);
+
+    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(double f);
+#endif
+
+    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(int i);
 
     MCNAPI ::webrtc::SimpleStringBuilder& operator<<(int64 i);
 
+    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(uint i);
+
     MCNAPI ::webrtc::SimpleStringBuilder& operator<<(uint64 i);
 
-    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(::std::string_view str);
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(long double f);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SimpleStringBuilder(::webrtc::SimpleStringBuilder const&) = default;
+
+    ::webrtc::SimpleStringBuilder& operator=(::webrtc::SimpleStringBuilder const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SimpleStringBuilder();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::ArrayView<char> buffer);
+    MCNAPI void* $constructor(::webrtc::ArrayView<char> buffer);
     // NOLINTEND
 };
 

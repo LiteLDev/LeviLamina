@@ -2,7 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class FocusImpact : schar {
+enum class FocusImpact : char {
     Neutral         = 0,
     ActivateFocus   = 1,
     DeactivateFocus = 2,

@@ -7,31 +7,50 @@
 #include "mc/client/model/models/Model.h"
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class ScreenContext;
+#endif
+// clang-format on
+
 class BellModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBellBody;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBellBase;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mBellBody;
+    ::ModelPart        mBellBase;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BellModel() /*override*/ = default;
+    virtual ~BellModel() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI BellModel();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void renderBell(::ScreenContext& screenContext, float xRot, float zRot);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -29,40 +28,39 @@ class PreStartFlowQuery : public ::OreUI::QueryBase<::OreUI::PreStartFlowQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IOptionRegistry&>         mOptions;
-    ::ll::TypedStorage<8, 8, ::IReadWriteOptions const&> mReadWriteOptions;
-    ::ll::TypedStorage<8, 8, ::AppPlatform&>             mPlatform;
-    ::ll::TypedStorage<8, 8, ::Social::IUserManager&>    mUserManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager>>
-                                                                        mMultiplayerServiceManager;
-    ::ll::TypedStorage<8, 8, ::NewPlayerSystem&>                        mNewPlayerSystem;
-    ::ll::TypedStorage<8, 8, ::TrialManager&>                           mTrialManager;
-    ::ll::TypedStorage<8, 64, ::std::function<::TextToSpeechSystem*()>> mTtsProvider;
-    ::ll::TypedStorage<8, 64, ::std::function<::MainMenu::Gate*()>>     mMainMenuGateProvider;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>          mTextToSpeechDiscoveredToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>          mHasSetSafeZoneToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>          mAcknowledgedAutoSaveToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>          mForceFtuePopupsToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>          mLoggedIntoXblToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>          mShownPlatformNetworkConfirmation;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>          mShownFirstLaunchWelcomeModalToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>          mMainMenuGateToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>          mIdentitySignInToken;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>          mIdentitySignOutToken;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>           mIsPrimaryUserReady;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>           mShouldShowAccessibilitySettings;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>           mShouldShowSafeAreaWarning;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>           mShouldShowAutoSaveWarning;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>           mShouldShowPlatformSignInScreen;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>           mShouldShowXblFirstLaunchScreen;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>           mShouldShowBrandMoment;
+    ::IOptionRegistry&                                                 mOptions;
+    ::IReadWriteOptions const&                                         mReadWriteOptions;
+    ::AppPlatform&                                                     mPlatform;
+    ::Social::IUserManager&                                            mUserManager;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> mMultiplayerServiceManager;
+    ::NewPlayerSystem&                                                 mNewPlayerSystem;
+    ::TrialManager&                                                    mTrialManager;
+    ::std::function<::TextToSpeechSystem*()>                           mTtsProvider;
+    ::std::function<::MainMenu::Gate*()>                               mMainMenuGateProvider;
+    ::Bedrock::PubSub::Subscription                                    mTextToSpeechDiscoveredToken;
+    ::Bedrock::PubSub::Subscription                                    mHasSetSafeZoneToken;
+    ::Bedrock::PubSub::Subscription                                    mAcknowledgedAutoSaveToken;
+    ::Bedrock::PubSub::Subscription                                    mForceFtuePopupsToken;
+    ::Bedrock::PubSub::Subscription                                    mLoggedIntoXblToken;
+    ::Bedrock::PubSub::Subscription                                    mShownPlatformNetworkConfirmation;
+    ::Bedrock::PubSub::Subscription                                    mShownFirstLaunchWelcomeModalToken;
+    ::Bedrock::PubSub::Subscription                                    mMainMenuGateToken;
+    ::Bedrock::PubSub::Subscription                                    mIdentitySignInToken;
+    ::Bedrock::PubSub::Subscription                                    mIdentitySignOutToken;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mIsPrimaryUserReady;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mShouldShowAccessibilitySettings;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mShouldShowSafeAreaWarning;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mShouldShowAutoSaveWarning;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mShouldShowPlatformSignInScreen;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mShouldShowXblFirstLaunchScreen;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mShouldShowBrandMoment;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PreStartFlowQuery& operator=(PreStartFlowQuery const&);
-    PreStartFlowQuery(PreStartFlowQuery const&);
-    PreStartFlowQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PreStartFlowQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -73,9 +71,35 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PreStartFlowQuery& operator=(PreStartFlowQuery const&);
+    PreStartFlowQuery();
+    PreStartFlowQuery(PreStartFlowQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

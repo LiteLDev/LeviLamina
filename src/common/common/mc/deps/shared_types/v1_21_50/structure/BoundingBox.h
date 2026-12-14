@@ -13,12 +13,12 @@ struct BoundingBox {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mMinX;
-    ::ll::TypedStorage<4, 4, int> mMinY;
-    ::ll::TypedStorage<4, 4, int> mMinZ;
-    ::ll::TypedStorage<4, 4, int> mMaxX;
-    ::ll::TypedStorage<4, 4, int> mMaxY;
-    ::ll::TypedStorage<4, 4, int> mMaxZ;
+    int mMinX;
+    int mMinY;
+    int mMinZ;
+    int mMaxX;
+    int mMaxY;
+    int mMaxZ;
     // NOLINTEND
 
 public:

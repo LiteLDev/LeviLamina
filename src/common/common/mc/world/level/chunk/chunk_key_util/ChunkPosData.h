@@ -2,14 +2,27 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+class ChunkPos;
+// clang-format on
+
 namespace ChunkKeyUtil {
 
 struct ChunkPosData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> x;
-    ::ll::TypedStorage<4, 4, int> z;
+    int x;
+    int z;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChunkPosData() = default;
+
+    explicit ChunkPosData(::ChunkPos const&);
     // NOLINTEND
 };
 

@@ -7,7 +7,10 @@
 
 // auto generated forward declare list
 // clang-format off
+class Player;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+struct ChatEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -16,7 +19,23 @@ struct ScriptChatSendBeforeEvent : public ::ScriptModuleMinecraft::ScriptChatSen
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCancel;
+    bool mCancel;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptChatSendBeforeEvent(
+        ::ChatEvent const&                    chatEvent,
+        ::Player const&                       player,
+        ::Scripting::WeakLifetimeScope const& scope
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptChatSendBeforeEvent();
     // NOLINTEND
 
 public:

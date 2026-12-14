@@ -9,8 +9,8 @@ struct ContainerSetDataPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ContainerID> mContainerId;
-    ::ll::TypedStorage<4, 4, int>           mId;
-    ::ll::TypedStorage<4, 4, int>           mValue;
+    ::ContainerID mContainerId;
+    int           mId;
+    int           mValue;
     // NOLINTEND
 };

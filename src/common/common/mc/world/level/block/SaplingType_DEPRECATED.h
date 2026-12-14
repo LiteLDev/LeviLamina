@@ -10,5 +10,5 @@ enum class SaplingType_DEPRECATED : int {
     Acacia    = 4,
     RoofedOak = 5,
     PaleOak   = 6,
-    Count     = 7,
+    _count    = 7,
 };

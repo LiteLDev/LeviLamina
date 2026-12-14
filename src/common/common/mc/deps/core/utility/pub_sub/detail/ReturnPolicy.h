@@ -4,7 +4,7 @@
 
 namespace Bedrock::PubSub::Detail {
 
-template <typename T0, int T1>
+template <typename T0, auto T1>
 struct ReturnPolicy {};
 
 } // namespace Bedrock::PubSub::Detail

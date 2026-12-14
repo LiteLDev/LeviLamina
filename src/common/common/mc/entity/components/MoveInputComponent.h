@@ -6,7 +6,6 @@
 #include "mc/deps/core/math/Vec2.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/input/MoveInputState.h"
-#include "mc/platform/brstd/bitset.h"
 
 struct MoveInputComponent {
 public:
@@ -29,16 +28,26 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::MoveInputState>           mInputState;
-    ::ll::TypedStorage<4, 16, ::MoveInputState>           mRawInputState;
-    ::ll::TypedStorage<1, 1, uchar>                       mHoldAutoJumpInWaterTicks;
-    ::ll::TypedStorage<4, 8, ::Vec2>                      mMove;
-    ::ll::TypedStorage<4, 8, ::Vec2>                      mLookDelta;
-    ::ll::TypedStorage<4, 8, ::Vec2>                      mInteractDir;
-    ::ll::TypedStorage<4, 12, ::Vec3>                     mDisplacement;
-    ::ll::TypedStorage<4, 12, ::Vec3>                     mDisplacementDelta;
-    ::ll::TypedStorage<4, 12, ::Vec3>                     mCameraOrientation;
-    ::ll::TypedStorage<2, 2, ::brstd::bitset<11, ushort>> mFlagValues;
-    ::ll::TypedStorage<1, 2, ::std::array<bool, 2>>       mIsPaddling;
+    ::MoveInputState           mInputState;
+    ::MoveInputState           mRawInputState;
+    uchar                      mHoldAutoJumpInWaterTicks;
+    ::Vec2                     mMove;
+    ::Vec2                     mLookDelta;
+    ::Vec2                     mInteractDir;
+    ::Vec3                     mDisplacement;
+    ::Vec3                     mDisplacementDelta;
+    ::Vec3                     mCameraOrientation;
+    ::ll::UntypedStorage<2, 2> mFlagValues;
+    ::std::array<bool, 2>      mIsPaddling;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool checkFlag(::MoveInputComponent::Flag flag) const;
+
+    MCNAPI void setFlag(::MoveInputComponent::Flag flag, bool value);
+#endif
     // NOLINTEND
 };

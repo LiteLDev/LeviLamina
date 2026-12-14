@@ -5,7 +5,7 @@
 struct KeyOrNameResult {
 public:
     // KeyOrNameResult inner types define
-    enum class ResultType : int {
+    enum class ResultType : LL_PLATVAL_CA(int, uint){
         LocalizationKey = 0,
         Name            = 1,
     };
@@ -13,19 +13,23 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                mString;
-    ::ll::TypedStorage<4, 4, ::KeyOrNameResult::ResultType> mType;
+    ::std::string                 mString;
+    ::KeyOrNameResult::ResultType mType;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~KeyOrNameResult();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

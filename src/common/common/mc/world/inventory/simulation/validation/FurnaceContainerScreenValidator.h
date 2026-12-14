@@ -24,15 +24,14 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mLastItemRemovedExperienceReward;
+        int mLastItemRemovedExperienceReward;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::FurnaceContainerScreenValidator::ExperienceRewards>>
-        mExperienceRewards;
+    ::std::unique_ptr<::FurnaceContainerScreenValidator::ExperienceRewards> mExperienceRewards;
     // NOLINTEND
 
 public:
@@ -44,7 +43,13 @@ public:
         ::ItemStack const&        item
     ) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~FurnaceContainerScreenValidator() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~FurnaceContainerScreenValidator() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
@@ -56,13 +61,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -70,8 +75,6 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::ContainerValidationCommitObject>
     $postCommitItemRemoved(::ContainerEnumName const containerEnumName, int const slot, ::ItemStack const& item);
-
-
     // NOLINTEND
 
 public:

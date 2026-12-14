@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FoliageBlock.h"
 
 // auto generated forward declare list
@@ -20,13 +20,10 @@ class IConstBlockSource;
 class Vec3;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class SmallDripleafBlock : public ::FoliageBlock {
-public:
-    // prevent constructor by default
-    SmallDripleafBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -68,6 +65,8 @@ public:
     virtual ::Block const& getInitialDefaultState() /*override*/;
 
     virtual void _addHardCodedBlockComponents(::Experiments const&) /*override*/;
+
+    virtual ~SmallDripleafBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -76,6 +75,12 @@ public:
     MCNAPI SmallDripleafBlock(::std::string const& nameId, int id);
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SmallDripleafBlock();
     // NOLINTEND
 
 public:
@@ -90,7 +95,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -134,8 +139,6 @@ public:
     MCNAPI ::Block const& $getInitialDefaultState();
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const&);
-
-
     // NOLINTEND
 
 public:

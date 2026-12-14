@@ -16,18 +16,14 @@ class ModalScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 368, ::ModalScreenData> mModalScreenData;
-    ::ll::TypedStorage<1, 1, bool>                mHasDisplayedModal;
+    ::ModalScreenData mModalScreenData;
+    bool              mHasDisplayedModal;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ModalScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ModalScreenController() /*override*/ = default;
+    virtual ~ModalScreenController() /*override*/;
 
     virtual void onInit() /*override*/;
 
@@ -42,9 +38,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ModalScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::ModalScreenData const& modalData);
+    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::ModalScreenData const& modalData);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -58,8 +66,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

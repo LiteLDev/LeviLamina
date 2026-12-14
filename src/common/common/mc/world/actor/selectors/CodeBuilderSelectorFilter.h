@@ -9,7 +9,7 @@ struct CodeBuilderSelectorFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::CodeBuilderExecutionState::CodeStatus> mStatus;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mPropertyName;
+    ::CodeBuilderExecutionState::CodeStatus mStatus;
+    ::std::string                           mPropertyName;
     // NOLINTEND
 };

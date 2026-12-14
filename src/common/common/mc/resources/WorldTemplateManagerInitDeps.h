@@ -6,17 +6,11 @@ struct WorldTemplateManagerInitDeps {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk3aef9f;
-    ::ll::UntypedStorage<8, 8>  mUnk7b51e6;
-    ::ll::UntypedStorage<8, 24> mUnk7f9c4e;
-    ::ll::UntypedStorage<8, 24> mUnk63c776;
+    ::ll::UntypedStorage<8, 8>  mUnk3dd2bf;
+    ::ll::UntypedStorage<8, 8>  mUnk7d9e88;
+    ::ll::UntypedStorage<8, 24> mUnk44a480;
+    ::ll::UntypedStorage<8, 24> mUnkeb24f9;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldTemplateManagerInitDeps& operator=(WorldTemplateManagerInitDeps const&);
-    WorldTemplateManagerInitDeps(WorldTemplateManagerInitDeps const&);
-    WorldTemplateManagerInitDeps();
 
 public:
     // member functions
@@ -25,8 +19,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldTemplateManagerInitDeps& operator=(WorldTemplateManagerInitDeps const&);
+    WorldTemplateManagerInitDeps();
+    WorldTemplateManagerInitDeps(WorldTemplateManagerInitDeps const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -9,7 +9,13 @@ struct SwampBiomeSurfaceFlag : public ::BiomeComponentBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mMaxPuddleDepthBelowSeaLevel;
+    int mMaxPuddleDepthBelowSeaLevel;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SwampBiomeSurfaceFlag() /*override*/ = default;
     // NOLINTEND
 
 public:

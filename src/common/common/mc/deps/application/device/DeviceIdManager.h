@@ -31,6 +31,10 @@ public:
     virtual ::Bedrock::DeviceIdContext const& getDeviceIdContext() const = 0;
 
     virtual bool isDeviceIdValid() const = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~DeviceIdManager() /*override*/ = default;
+#endif
     // NOLINTEND
 };
 

@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/game_refs/OwnerPtr.h"
-#include "mc/util/OwnerPtrFactory.h"
 
 // auto generated forward declare list
 // clang-format off
 class Dimension;
 struct DerivedDimensionArguments;
+template <typename T0, typename T1> class OwnerPtrFactory;
 // clang-format on
 
 class IDimensionFactory {

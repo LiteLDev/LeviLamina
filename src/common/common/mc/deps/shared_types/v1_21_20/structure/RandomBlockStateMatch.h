@@ -11,20 +11,25 @@ struct RandomBlockStateMatch {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier> mBlockState;
-    ::ll::TypedStorage<4, 4, float>                                    mProbability;
+    ::SharedTypes::v1_20_60::BlockSpecifier mBlockState;
+    float                                   mProbability;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RandomBlockStateMatch(RandomBlockStateMatch const&);
-    RandomBlockStateMatch();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::RandomBlockStateMatch&
     operator=(::SharedTypes::v1_21_20::JigsawStructure::ProcessorRule::RandomBlockStateMatch const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RandomBlockStateMatch();
+#endif
     // NOLINTEND
 };
 

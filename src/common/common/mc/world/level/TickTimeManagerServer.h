@@ -26,22 +26,17 @@ class TickTimeManagerServer : public ::TickTimeManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::WorldClockRegistryServer>>>
-                                                               mWorldClockRegistry;
-    ::ll::TypedStorage<8, 8, int64>                            mLastTimePacketSent;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnGameplayUserAdded;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnSaveLevelDataSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnWakeUpAllPlayersSubscription;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::WorldClockRegistryServer>> mWorldClockRegistry;
+    int64                                                                      mLastTimePacketSent;
+    ::Bedrock::PubSub::Subscription                                            mOnGameplayUserAdded;
+    ::Bedrock::PubSub::Subscription                                            mOnSaveLevelDataSubscription;
+    ::Bedrock::PubSub::Subscription                                            mOnWakeUpAllPlayersSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TickTimeManagerServer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TickTimeManagerServer() /*override*/ = default;
+    virtual ~TickTimeManagerServer() /*override*/;
 
     virtual void update() /*override*/;
 
@@ -64,6 +59,10 @@ public:
 
     MCNAPI void _saveWorldClocks(::LevelStorage& levelStorage) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::WorldClockRegistryServer> const getWorldClockRegistryServer();
+#endif
+
     MCNAPI void
     intitializeWithLevelStorageManagerConnector(::ILevelStorageManagerConnector& levelStorageManagerConnector);
 
@@ -76,14 +75,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TickTimeManagerServer();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::LevelData> const&          levelData,
         ::cereal::ReflectionCtx&                                   ctx,
         ::Bedrock::NotNullNonOwnerPtr<::PacketSender> const&       packetSender,
         ::Bedrock::NonOwnerPointer<::LevelEventCoordinator> const& eventCoordinator
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -94,7 +105,13 @@ public:
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::WorldClockRegistry const> const $getWorldClockRegistry() const;
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::WorldClockRegistry> const $getWorldClockRegistry();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

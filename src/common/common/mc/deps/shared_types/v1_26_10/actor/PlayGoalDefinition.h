@@ -18,14 +18,22 @@ struct PlayGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                  mSpeedModifier;
-    ::ll::TypedStorage<4, 4, float>                                  mMaxPlayDurationSeconds;
-    ::ll::TypedStorage<4, 4, float>                                  mChanceToStart;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_21_120::EntityTypes> mFriendTypes;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                mFriendSearchArea;
-    ::ll::TypedStorage<4, 4, int>                                    mRandomPosSearchRange;
-    ::ll::TypedStorage<4, 4, int>                                    mRandomPosSearchHeight;
-    ::ll::TypedStorage<4, 4, int>                                    mFollowDistanceInBlocks;
+    float                                 mSpeedModifier;
+    float                                 mMaxPlayDurationSeconds;
+    float                                 mChanceToStart;
+    ::SharedTypes::v1_21_120::EntityTypes mFriendTypes;
+    ::Vec3                                mFriendSearchArea;
+    int                                   mRandomPosSearchRange;
+    int                                   mRandomPosSearchHeight;
+    int                                   mFollowDistanceInBlocks;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PlayGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -35,7 +43,17 @@ public:
 
     MCNAPI static ::SemVersionConstant const& JSONUTIL_DROP_UNRECOGNIZED_FIELDS_VERSION();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

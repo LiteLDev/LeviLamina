@@ -9,6 +9,14 @@ struct AutomationClientConnectPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::WebSocketPacketData> mWebSocketData;
+    ::WebSocketPacketData mWebSocketData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AutomationClientConnectPacketPayload() = default;
+
+    explicit AutomationClientConnectPacketPayload(::WebSocketPacketData);
     // NOLINTEND
 };

@@ -20,10 +20,16 @@ struct GameplayUIContext : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::GameplayUI::GameplayUIRouteHandler>                routing;
-    ::ll::TypedStorage<8, 24, ::GameplayUI::GameplayUIDebugData>                   debug;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::GameplayUI::ContainerAPI>>        containerAPI;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::GameplayUI::DataDrivenScreenAPI>> dataDrivenScreenAPI;
+    ::GameplayUI::GameplayUIRouteHandler                 routing;
+    ::GameplayUI::GameplayUIDebugData                    debug;
+    ::std::unique_ptr<::GameplayUI::ContainerAPI>        containerAPI;
+    ::std::unique_ptr<::GameplayUI::DataDrivenScreenAPI> dataDrivenScreenAPI;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~GameplayUIContext() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -32,6 +38,22 @@ public:
     MCNAPI void deinitializeAPI();
 
     MCNAPI void initializeAPI(::IClientInstance& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

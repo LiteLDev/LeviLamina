@@ -5,43 +5,78 @@
 // auto generated inclusion list
 #include "mc/deps/shared_types/actor/BaseGoalDefinition.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_21_110 {
 
 struct SonicBoomGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>          mDuration;
-    ::ll::TypedStorage<4, 4, float>          mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float>          mAttackDamage;
-    ::ll::TypedStorage<4, 4, float>          mAttackRangeHorizontal;
-    ::ll::TypedStorage<4, 4, float>          mAttackRangeVertical;
-    ::ll::TypedStorage<4, 4, float>          mAttackCooldown;
-    ::ll::TypedStorage<4, 4, float>          mKnockbackHorizontalStrength;
-    ::ll::TypedStorage<4, 4, float>          mKnockbackVerticalStrength;
-    ::ll::TypedStorage<4, 4, float>          mKnockbackHeightCap;
-    ::ll::TypedStorage<4, 4, float>          mDurationUntilAttackSound;
-    ::ll::TypedStorage<8, 32, ::std::string> mAttackSound;
-    ::ll::TypedStorage<8, 32, ::std::string> mChargeSound;
+    float         mDuration;
+    float         mSpeedMultiplier;
+    float         mAttackDamage;
+    float         mAttackRangeHorizontal;
+    float         mAttackRangeVertical;
+    float         mAttackCooldown;
+    float         mKnockbackHorizontalStrength;
+    float         mKnockbackVerticalStrength;
+    float         mKnockbackHeightCap;
+    float         mDurationUntilAttackSound;
+    ::std::string mAttackSound;
+    ::std::string mChargeSound;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SonicBoomGoalDefinition& operator=(SonicBoomGoalDefinition const&);
-    SonicBoomGoalDefinition(SonicBoomGoalDefinition const&);
-    SonicBoomGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_110::SonicBoomGoalDefinition&
     operator=(::SharedTypes::v1_21_110::SonicBoomGoalDefinition&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~SonicBoomGoalDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SonicBoomGoalDefinition& operator=(SonicBoomGoalDefinition const&);
+    SonicBoomGoalDefinition();
+    SonicBoomGoalDefinition(SonicBoomGoalDefinition const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -4,13 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace OreUI { class GameDependencies; }
-namespace OreUI { class InviteStatusData; }
 namespace Realms { class RealmsPlayerList; }
 // clang-format on
 
@@ -20,15 +18,16 @@ class RealmsInviteQuery : public ::OreUI::QueryBase<::OreUI::RealmsInviteQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsPlayerList>> mPlayerListManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>               mRealmInviteListSubscriber;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::OreUI::InviteStatusData, ::OreUI::InviteStatusData>>
-        mInviteStates;
+    ::std::shared_ptr<::Realms::RealmsPlayerList>    mPlayerListManager;
+    ::Bedrock::PubSub::Subscription                  mRealmInviteListSubscriber;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mInviteStates;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RealmsInviteQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RealmsInviteQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -39,9 +38,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsInviteQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

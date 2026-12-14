@@ -6,20 +6,23 @@ struct srtp_hdr_t {
 public:
     // member variables
     // NOLINTBEGIN
-    uchar                      mUnk3e04c4 : 4;
-    uchar                      mUnkadd1af : 1;
-    uchar                      mUnkc9cc37 : 1;
-    uchar                      mUnka87524 : 2;
-    uchar                      mUnk83964f : 7;
-    uchar                      mUnk95f576 : 1;
-    ::ll::UntypedStorage<2, 2> mUnk6fc5dd;
-    ::ll::UntypedStorage<4, 4> mUnka283b9;
-    ::ll::UntypedStorage<4, 4> mUnke2701f;
+    uchar                      mUnk92d12c : 4;
+    uchar                      mUnk32eb80 : 1;
+    uchar                      mUnk7b974f : 1;
+    uchar                      mUnka2cb22 : 2;
+    uchar                      mUnk2c2d46 : 7;
+    uchar                      mUnk1519b6 : 1;
+    ::ll::UntypedStorage<2, 2> mUnk7c1615;
+    ::ll::UntypedStorage<4, 4> mUnk3d207e;
+    ::ll::UntypedStorage<4, 4> mUnkd74e0c;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     srtp_hdr_t& operator=(srtp_hdr_t const&);
-    srtp_hdr_t(srtp_hdr_t const&);
     srtp_hdr_t();
+#endif
+    // NOLINTEND
 };

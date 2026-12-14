@@ -19,13 +19,13 @@ struct PanicGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                   mSpeedMultiplier;
-    ::ll::TypedStorage<1, 1, bool>                                                    mIgnoreMobDamage;
-    ::ll::TypedStorage<1, 1, bool>                                                    mPreferWater;
-    ::ll::TypedStorage<1, 1, bool>                                                    mForce;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ActorDamageCause>> mDamageSources;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>                  mPanicSound;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                               mSoundInterval;
+    float                                                  mSpeedMultiplier;
+    bool                                                   mIgnoreMobDamage;
+    bool                                                   mPreferWater;
+    bool                                                   mForce;
+    ::std::vector<::SharedTypes::Legacy::ActorDamageCause> mDamageSources;
+    ::SharedTypes::Legacy::LevelSoundEvent                 mPanicSound;
+    ::SharedTypes::FloatRange                              mSoundInterval;
     // NOLINTEND
 
 public:
@@ -37,7 +37,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

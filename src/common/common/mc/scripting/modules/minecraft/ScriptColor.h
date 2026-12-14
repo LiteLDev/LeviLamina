@@ -16,7 +16,23 @@ class ScriptColor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color> mColor;
+    ::mce::Color mColor;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptColor() = default;
+
+    ScriptColor(::ScriptModuleMinecraft::ScriptColor const&) = default;
+
+    ScriptColor(::ScriptModuleMinecraft::ScriptColor&&) = default;
+
+    explicit ScriptColor(::mce::Color const&);
+
+    ::ScriptModuleMinecraft::ScriptColor& operator=(::ScriptModuleMinecraft::ScriptColor const&) = default;
+
+    ::ScriptModuleMinecraft::ScriptColor& operator=(::ScriptModuleMinecraft::ScriptColor&&) = default;
     // NOLINTEND
 
 public:

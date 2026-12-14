@@ -3,38 +3,52 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/network/packet/GraphicsOverrideParameterType.h"
 
 // auto generated forward declare list
 // clang-format off
+class ServerLevel;
+namespace ScriptModuleMinecraft { class ScriptBiomeType; }
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { class ScriptRGB; }
 namespace ScriptModuleServerGraphics { struct BiomeKey; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct EngineError; }
 namespace Scripting { struct InvalidArgumentError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleServerGraphics {
 
 class ScriptBiomeLighting {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk78dde0;
-    ::ll::UntypedStorage<8, 32> mUnkf75dd0;
-    ::ll::UntypedStorage<8, 8>  mUnk79888d;
-    ::ll::UntypedStorage<8, 40> mUnkd81ff9;
-    // NOLINTEND
+    // ScriptBiomeLighting inner types define
+    using Key = ::ScriptModuleServerGraphics::BiomeKey;
 
 public:
-    // prevent constructor by default
-    ScriptBiomeLighting(ScriptBiomeLighting const&);
-    ScriptBiomeLighting();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 8>                     mUnk5801a2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk82f29e;
+    ::ll::UntypedStorage<8, 8>                     mUnk7ef716;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnka47fee;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptBiomeLighting(
+        ::ServerLevel*                           serverLevel,
+        ::ScriptModuleMinecraft::ScriptBiomeType biomeType,
+        ::ScriptModuleMinecraft::ScriptPlayer*   player
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptBiomeLighting();
+#endif
+
     MCNAPI ::Scripting::Result<void, ::Scripting::EngineError>
     _sendResetPacket(::GraphicsOverrideParameterType parameterType);
 
@@ -52,6 +66,7 @@ public:
         float                                                            maxValue
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleServerGraphics::ScriptBiomeLighting&
     operator=(::ScriptModuleServerGraphics::ScriptBiomeLighting const&);
 
@@ -76,6 +91,7 @@ public:
     MCNAPI ::Scripting::Result<void, ::Scripting::EngineError> resetSunColor();
 
     MCNAPI ::Scripting::Result<void, ::Scripting::EngineError> resetSunIlluminance();
+#endif
 
     MCNAPI ::Scripting::Result<void, ::Scripting::InvalidArgumentError> setAmbientColor(
         ::std::variant<
@@ -118,8 +134,32 @@ public:
 
     MCNAPI ::Scripting::Result<void, ::Scripting::InvalidArgumentError>
     setSunIlluminance(::std::variant<float, ::std::unordered_map<float, float>> const& illuminance);
+    // NOLINTEND
 
-    MCNAPI ~ScriptBiomeLighting();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBiomeLighting() = default;
+
+#if !defined(LL_PLAT_A)
+    ScriptBiomeLighting(
+        ::ServerLevel*                           serverLevel,
+        ::ScriptModuleMinecraft::ScriptBiomeType biomeType,
+        ::ScriptModuleMinecraft::ScriptPlayer*   player
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBiomeLighting(ScriptBiomeLighting const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptBiomeLighting& operator=(ScriptBiomeLighting const&);
+#endif
     // NOLINTEND
 
 public:
@@ -129,9 +169,23 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ServerLevel*                           serverLevel,
+        ::ScriptModuleMinecraft::ScriptBiomeType biomeType,
+        ::ScriptModuleMinecraft::ScriptPlayer*   player
+    );
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

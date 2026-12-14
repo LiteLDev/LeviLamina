@@ -15,8 +15,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>         mListener;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mSubscription;
+    ::std::function<void()>         mListener;
+    ::Bedrock::PubSub::Subscription mSubscription;
     // NOLINTEND
 
 public:
@@ -30,9 +30,17 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void notifyListener();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -9,47 +9,39 @@
 
 // auto generated forward declare list
 // clang-format off
-struct FileInfo;
 namespace Bedrock::Http { class Request; }
+struct FileInfo;
 // clang-format on
 
 class StreamFileDownloader : public ::IFileChunkDownloader,
                              public ::std::enable_shared_from_this<::StreamFileDownloader> {
 public:
+    // StreamFileDownloader inner types define
+    using DataCallback = ::std::function<void(::std::vector<uchar>, ::std::function<void(uint64, bool)>)>;
+
+public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>  mUnkebe6fb;
-    ::ll::UntypedStorage<8, 8>   mUnkd71e6f;
-    ::ll::UntypedStorage<8, 64>  mUnk3f161f;
-    ::ll::UntypedStorage<8, 64>  mUnk82ed74;
-    ::ll::UntypedStorage<8, 8>   mUnk402616;
-    ::ll::UntypedStorage<8, 8>   mUnk89347f;
-    ::ll::UntypedStorage<8, 8>   mUnk238343;
-    ::ll::UntypedStorage<1, 1>   mUnk1c4b1c;
-    ::ll::UntypedStorage<1, 1>   mUnkcb17b4;
-    ::ll::UntypedStorage<8, 336> mUnk6e3666;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk9ce40a;
+    ::ll::UntypedStorage<8, 8>                                        mUnkd71e6f;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk150b50;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk63367a;
+    ::ll::UntypedStorage<8, 8>                                        mUnk9589a7;
+    ::ll::UntypedStorage<8, 8>                                        mUnk2772f0;
+    ::ll::UntypedStorage<8, 8>                                        mUnk238343;
+    ::ll::UntypedStorage<1, 1>                                        mUnkfdc360;
+    ::ll::UntypedStorage<1, 1>                                        mUnkcb17b4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(336, 240)>                  mUnk4ec597;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    StreamFileDownloader& operator=(StreamFileDownloader const&);
-    StreamFileDownloader(StreamFileDownloader const&);
-    StreamFileDownloader();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    StreamFileDownloader& operator=(StreamFileDownloader const&);
-    StreamFileDownloader(StreamFileDownloader const&);
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     virtual ~StreamFileDownloader() /*override*/ = default;
-#else // LL_PLAT_C
+#endif
+
+#if !defined(LL_PLAT_S)
     virtual ~StreamFileDownloader() /*override*/;
 #endif
 
@@ -97,31 +89,46 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI StreamFileDownloader();
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    StreamFileDownloader() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StreamFileDownloader& operator=(StreamFileDownloader const&);
+    StreamFileDownloader(StreamFileDownloader const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor();
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $update();
 
     MCNAPI void $initRealmsFileDownloader(
@@ -162,13 +169,13 @@ public:
 
     MCNAPI ::Bedrock::Http::Request $_makeRequest();
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

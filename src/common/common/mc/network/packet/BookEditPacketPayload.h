@@ -27,16 +27,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mBookSlot;
-    ::ll::TypedStorage<
-        8,
-        104,
-        ::std::variant<
-            ::BookEditAction::ReplacePage,
-            ::BookEditAction::AddPage,
-            ::BookEditAction::DeletePage,
-            ::BookEditAction::SwapPages,
-            ::BookEditAction::Finalize>>
+    int mBookSlot;
+    ::std::variant<
+        ::BookEditAction::ReplacePage,
+        ::BookEditAction::AddPage,
+        ::BookEditAction::DeletePage,
+        ::BookEditAction::SwapPages,
+        ::BookEditAction::Finalize>
         mOperation;
     // NOLINTEND
 
@@ -45,12 +42,34 @@ public:
     // NOLINTBEGIN
     MCNAPI ::PageContent getPage() const;
 
-#ifdef LL_PLAT_C
-    MCNAPI void setToAddPage(int bookSlot, int pageIndex, ::PageContent const& page);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getText1() const;
 
+    MCNAPI ::std::string const& getText2() const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void setToAddPage(int bookSlot, int pageIndex, ::PageContent const& page);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setToDeletePage(int bookSlot, int pageIndex);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setToFinalize(int bookSlot, ::std::string title, ::std::string author, ::std::string xuid);
 
     MCNAPI void setToReplacePage(int bookSlot, int pageIndex, ::PageContent const& page);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setToSwapPages(int bookSlot, int pageIndex, int swapWithIndex);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BookEditPacketPayload() = default;
     // NOLINTEND
 };

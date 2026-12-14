@@ -9,6 +9,7 @@ class BlockType;
 // clang-format on
 
 namespace br::worldgen::processors::JigsawReplacementHelpers {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::Block const*& AIR();

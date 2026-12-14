@@ -5,18 +5,18 @@
 namespace webrtc {
 
 enum class RTCErrorType : int {
-    None                   = 0,
-    UnsupportedOperation   = 1,
-    UnsupportedParameter   = 2,
-    InvalidParameter       = 3,
-    InvalidRange           = 4,
-    SyntaxError            = 5,
-    InvalidState           = 6,
-    InvalidModification    = 7,
-    NetworkError           = 8,
-    ResourceExhausted      = 9,
-    InternalError          = 10,
-    OperationErrorWithData = 11,
+    NONE                      = 0,
+    UNSUPPORTED_OPERATION     = 1,
+    UNSUPPORTED_PARAMETER     = 2,
+    INVALID_PARAMETER         = 3,
+    INVALID_RANGE             = 4,
+    SYNTAX_ERROR              = 5,
+    INVALID_STATE             = 6,
+    INVALID_MODIFICATION      = 7,
+    NETWORK_ERROR             = 8,
+    RESOURCE_EXHAUSTED        = 9,
+    INTERNAL_ERROR            = 10,
+    OPERATION_ERROR_WITH_DATA = 11,
 };
 
 }

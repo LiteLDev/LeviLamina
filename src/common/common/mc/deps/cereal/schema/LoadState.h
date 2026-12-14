@@ -15,18 +15,21 @@ struct LoadState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::cereal::SerializerContext&>  mContext;
-    ::ll::TypedStorage<8, 8, ::cereal::LoaderConfig const&> mConfig;
-    ::ll::TypedStorage<8, 8, ::cereal::Constraint const*>   mConstraint;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>>         mScope;
-    ::ll::TypedStorage<1, 1, bool>                          mIsTopLevel;
+    ::cereal::SerializerContext&  mContext;
+    ::cereal::LoaderConfig const& mConfig;
+    ::cereal::Constraint const*   mConstraint;
+    ::std::optional<uint>         mScope;
+    bool                          mIsTopLevel;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     LoadState& operator=(LoadState const&);
-    LoadState(LoadState const&);
     LoadState();
+#endif
+    // NOLINTEND
 };
 
 } // namespace cereal::internal

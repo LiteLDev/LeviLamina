@@ -4,33 +4,55 @@
 
 // auto generated inclusion list
 #include "mc/comprehensive/Api.h"
-#include "mc/deps/core/threading/ITaskQueuePort.h"
-#include "mc/deps/core/threading/LocklessQueue.h"
 #include "mc/deps/core/threading/XTaskQueueDispatchMode.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace OS { struct ThreadPoolActionStatus; }
+struct ITaskQueuePort;
 struct ITaskQueuePortContext;
 struct XTaskQueuePortObject;
 struct XTaskQueueRegistrationToken;
-namespace OS { struct ThreadPoolActionStatus; }
+struct _TP_CALLBACK_INSTANCE;
+struct _TP_WAIT;
+template <typename T0> class LocklessQueue;
 // clang-format on
 
 class TaskQueuePortImpl : public ::Api<1, ::ITaskQueuePort> {
 public:
     // TaskQueuePortImpl inner types declare
     // clang-format off
+    struct QueueEntry;
     struct TerminationEntry;
     struct WaitRegistration;
-    struct QueueEntry;
     // clang-format on
 
     // TaskQueuePortImpl inner types define
+    struct QueueEntry {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<8, 8> mUnk40f621;
+        ::ll::UntypedStorage<8, 8> mUnk2fd3c6;
+        ::ll::UntypedStorage<8, 8> mUnkbfe41b;
+        ::ll::UntypedStorage<8, 8> mUnk5666af;
+        ::ll::UntypedStorage<8, 8> mUnkeffd76;
+        ::ll::UntypedStorage<8, 8> mUnkf64fb0;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        QueueEntry& operator=(QueueEntry const&);
+        QueueEntry();
+        // NOLINTEND
+    };
+
     struct TerminationEntry {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnkdacf6c;
+        ::ll::UntypedStorage<8, 8> mUnk127007;
         ::ll::UntypedStorage<8, 8> mUnk7d5495;
         ::ll::UntypedStorage<8, 8> mUnkfaaf35;
         ::ll::UntypedStorage<8, 8> mUnkff496d;
@@ -38,9 +60,10 @@ public:
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         TerminationEntry& operator=(TerminationEntry const&);
-        TerminationEntry(TerminationEntry const&);
         TerminationEntry();
+        // NOLINTEND
     };
 
     struct WaitRegistration {
@@ -49,69 +72,46 @@ public:
         // NOLINTBEGIN
         ::ll::UntypedStorage<8, 8>  mUnk9c4ca3;
         ::ll::UntypedStorage<8, 8>  mUnk93cc78;
-        ::ll::UntypedStorage<8, 8>  mUnkf8cd32;
-        ::ll::UntypedStorage<8, 8>  mUnk8aeb0a;
-        ::ll::UntypedStorage<8, 48> mUnk2d35dc;
-        ::ll::UntypedStorage<4, 4>  mUnk8d0460;
-        ::ll::UntypedStorage<4, 4>  mUnk303c8b;
+        ::ll::UntypedStorage<8, 8>  mUnk516511;
+        ::ll::UntypedStorage<8, 8>  mUnk82f115;
+        ::ll::UntypedStorage<8, 48> mUnk9ccd14;
+        ::ll::UntypedStorage<4, 4>  mUnk6a0a8e;
+        ::ll::UntypedStorage<4, 4>  mUnk5e05db;
         ::ll::UntypedStorage<1, 1>  mUnkb34bd1;
         // NOLINTEND
 
     public:
         // prevent constructor by default
-        WaitRegistration& operator=(WaitRegistration const&);
-        WaitRegistration(WaitRegistration const&);
-        WaitRegistration();
-    };
-
-    struct QueueEntry {
-    public:
-        // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnkbf6054;
-        ::ll::UntypedStorage<8, 8> mUnk2fd3c6;
-        ::ll::UntypedStorage<8, 8> mUnkbfe41b;
-        ::ll::UntypedStorage<8, 8> mUnk28c06a;
-        ::ll::UntypedStorage<8, 8> mUnkeffd76;
-        ::ll::UntypedStorage<8, 8> mUnkf64fb0;
+        WaitRegistration& operator=(WaitRegistration const&);
+        WaitRegistration();
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        QueueEntry& operator=(QueueEntry const&);
-        QueueEntry(QueueEntry const&);
-        QueueEntry();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24>  mUnk934f42;
-    ::ll::UntypedStorage<4, 4>   mUnk769562;
-    ::ll::UntypedStorage<8, 136> mUnkfa4e09;
-    ::ll::UntypedStorage<4, 4>   mUnkee88a0;
-    ::ll::UntypedStorage<4, 4>   mUnk500b9b;
-    ::ll::UntypedStorage<8, 72>  mUnk7302f0;
-    ::ll::UntypedStorage<8, 80>  mUnke94bfc;
-    ::ll::UntypedStorage<8, 8>   mUnk4820cc;
-    ::ll::UntypedStorage<8, 8>   mUnk15683e;
-    ::ll::UntypedStorage<8, 8>   mUnka75c9f;
-    ::ll::UntypedStorage<8, 8>   mUnk9f9912;
-    ::ll::UntypedStorage<8, 80>  mUnk4b85cd;
-    ::ll::UntypedStorage<8, 8>   mUnk89a610;
-    ::ll::UntypedStorage<8, 8>   mUnk8c66f0;
-    ::ll::UntypedStorage<8, 8>   mUnk3df8d0;
-    ::ll::UntypedStorage<8, 8>   mUnkb70277;
-    ::ll::UntypedStorage<1, 1>   mUnk67421d;
-    ::ll::UntypedStorage<8, 488> mUnkf3d0e8;
-    ::ll::UntypedStorage<8, 496> mUnk8c2eb0;
+    ::ll::UntypedStorage<8, 24>  mUnk17371e;
+    ::ll::UntypedStorage<4, 4>   mUnk4864d0;
+    ::ll::UntypedStorage<8, 136> mUnk953a31;
+    ::ll::UntypedStorage<4, 4>   mUnk439c5e;
+    ::ll::UntypedStorage<4, 4>   mUnk92e24b;
+    ::ll::UntypedStorage<8, 72>  mUnk2a5156;
+    ::ll::UntypedStorage<8, 80>  mUnk5c7070;
+    ::ll::UntypedStorage<8, 8>   mUnk2d8190;
+    ::ll::UntypedStorage<8, 8>   mUnk105699;
+    ::ll::UntypedStorage<8, 8>   mUnk93cc75;
+    ::ll::UntypedStorage<8, 8>   mUnk4064e8;
+    ::ll::UntypedStorage<8, 80>  mUnk5aed1a;
+    ::ll::UntypedStorage<8, 8>   mUnk58fd62;
+    ::ll::UntypedStorage<8, 8>   mUnk3b8c48;
+    ::ll::UntypedStorage<8, 8>   mUnkb17721;
+    ::ll::UntypedStorage<8, 8>   mUnk9783ca;
+    ::ll::UntypedStorage<1, 1>   mUnkb6b2a3;
+    ::ll::UntypedStorage<8, 488> mUnk51a7a2;
+    ::ll::UntypedStorage<8, 496> mUnke81446;
     ::ll::UntypedStorage<8, 8>   mUnk92e0b4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TaskQueuePortImpl& operator=(TaskQueuePortImpl const&);
-    TaskQueuePortImpl(TaskQueuePortImpl const&);
 
 public:
     // virtual functions
@@ -170,6 +170,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI TaskQueuePortImpl();
+
     MCNAPI bool AppendEntry(::TaskQueuePortImpl::QueueEntry const& entry, uint64 node);
 
     MCNAPI bool AppendWaitRegistrationEntry(::TaskQueuePortImpl::WaitRegistration* waitReg);
@@ -178,9 +180,9 @@ public:
 
     MCNAPI bool DrainOneItem(::OS::ThreadPoolActionStatus& status);
 
-    MCNAPI long Initialize(::XTaskQueueDispatchMode mode);
+    MCNAPI int Initialize(::XTaskQueueDispatchMode mode);
 
-    MCNAPI long InitializeWaitRegistration(::TaskQueuePortImpl::WaitRegistration* waitReg);
+    MCNAPI int InitializeWaitRegistration(::TaskQueuePortImpl::WaitRegistration* waitReg);
 
     MCNAPI void NotifyItemQueued();
 
@@ -195,9 +197,14 @@ public:
 
     MCNAPI void SubmitPendingCallback();
 
-    MCNAPI TaskQueuePortImpl();
-
     MCNAPI bool Wait(::ITaskQueuePortContext* portContext, uint timeout);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TaskQueuePortImpl& operator=(TaskQueuePortImpl const&);
+    TaskQueuePortImpl(TaskQueuePortImpl const&);
     // NOLINTEND
 
 public:
@@ -206,19 +213,19 @@ public:
     MCNAPI static void EraseQueue(::LocklessQueue<::TaskQueuePortImpl::QueueEntry>* queue);
 
     MCNAPI static void
-    WaitCallback(::_TP_CALLBACK_INSTANCE* instance, void* context, ::_TP_WAIT* wait, ulong waitResult);
+    WaitCallback(::_TP_CALLBACK_INSTANCE* instance, void* context, ::_TP_WAIT* wait, uint waitResult);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

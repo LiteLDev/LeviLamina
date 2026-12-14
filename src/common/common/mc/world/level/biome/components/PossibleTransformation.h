@@ -14,25 +14,44 @@ struct PossibleTransformation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::Biome const*, uint>>> mTransformsInto;
-    ::ll::TypedStorage<8, 64, ::BiomeFilterGroup>                               mCondition;
-    ::ll::TypedStorage<4, 4, uint>                                              mMinPassingNeighbors;
+    ::std::vector<::std::pair<::Biome const*, uint>> mTransformsInto;
+    ::BiomeFilterGroup                               mCondition;
+    uint                                             mMinPassingNeighbors;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PossibleTransformation& operator=(PossibleTransformation const&);
-    PossibleTransformation();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI PossibleTransformation(::PossibleTransformation const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~PossibleTransformation();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PossibleTransformation& operator=(PossibleTransformation const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::PossibleTransformation const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::PossibleTransformation const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

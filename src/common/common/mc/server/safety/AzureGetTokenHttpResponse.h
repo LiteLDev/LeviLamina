@@ -8,29 +8,38 @@ struct AzureGetTokenHttpResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkfb5979;
-    ::ll::UntypedStorage<8, 32> mUnk36300f;
+    ::ll::UntypedStorage<8, 24>                    mUnk8c416c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnke7ab67;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AzureGetTokenHttpResponse& operator=(AzureGetTokenHttpResponse const&);
-    AzureGetTokenHttpResponse(AzureGetTokenHttpResponse const&);
-    AzureGetTokenHttpResponse();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI ~AzureGetTokenHttpResponse();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    AzureGetTokenHttpResponse& operator=(AzureGetTokenHttpResponse const&);
+    AzureGetTokenHttpResponse();
+    AzureGetTokenHttpResponse(AzureGetTokenHttpResponse const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    AzureGetTokenHttpResponse& operator=(AzureGetTokenHttpResponse const&);
+    AzureGetTokenHttpResponse();
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

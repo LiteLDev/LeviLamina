@@ -11,17 +11,41 @@
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 // clang-format on
 
-class OnInteractTrigger : public ::DefinitionTrigger, public ::IBlockComponent {
+class OnInteractTrigger : public LL_PLATVAL_CA(::DefinitionTrigger, ::IBlockComponent),
+                          public LL_PLATVAL_CA(::IBlockComponent, ::DefinitionTrigger) {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OnInteractTrigger() = default;
+    virtual ~OnInteractTrigger();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void onEvent(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OnInteractTrigger() = default;
+
+    OnInteractTrigger(::OnInteractTrigger&&) = default;
+
+    ::OnInteractTrigger& operator=(::OnInteractTrigger&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OnInteractTrigger& operator=(OnInteractTrigger const&);
+    OnInteractTrigger(OnInteractTrigger const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

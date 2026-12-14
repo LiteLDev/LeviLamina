@@ -14,7 +14,7 @@ class ActorAnimationInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                             mName;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorSkeletalAnimation>> mPtr;
+    ::HashedString                              mName;
+    ::std::unique_ptr<::ActorSkeletalAnimation> mPtr;
     // NOLINTEND
 };

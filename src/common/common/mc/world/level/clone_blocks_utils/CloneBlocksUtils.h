@@ -15,9 +15,10 @@ namespace CloneBlocksUtils { struct FilterBlockInfo; }
 // clang-format on
 
 namespace CloneBlocksUtils {
+
 // functions
 // NOLINTBEGIN
-MCAPI ::CloneBlocksUtils::CloneBlocksResult cloneBlocks(
+LL_PLATVAL_CA(MCAPI, MCNAPI)::CloneBlocksUtils::CloneBlocksResult cloneBlocks(
     ::BlockPos const&                                                beginLocation,
     ::BlockPos const&                                                endLocation,
     ::BlockPos const&                                                destination,

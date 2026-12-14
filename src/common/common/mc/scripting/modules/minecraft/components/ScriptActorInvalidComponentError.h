@@ -14,13 +14,15 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptActorInvalidComponentError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptActorInvalidComponentError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptActorInvalidComponentError(::std::string_view entityComponentName);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorInvalidComponentError();
     // NOLINTEND
 
 public:
@@ -32,7 +34,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view entityComponentName);
+    MCNAPI void* $constructor(::std::string_view entityComponentName);
     // NOLINTEND
 };
 

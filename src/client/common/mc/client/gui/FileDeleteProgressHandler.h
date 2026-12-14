@@ -22,22 +22,16 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IContentManager&>                                     mContentManager;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ContentItem const>>> mToDelete;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                         mIOTaskGroup;
-    ::ll::TypedStorage<1, 1, bool>                                                   mDeleteComplete;
+    ::IContentManager&                                    mContentManager;
+    ::std::vector<::std::shared_ptr<::ContentItem const>> mToDelete;
+    ::std::unique_ptr<::TaskGroup>                        mIOTaskGroup;
+    bool                                                  mDeleteComplete;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileDeleteProgressHandler& operator=(FileDeleteProgressHandler const&);
-    FileDeleteProgressHandler(FileDeleteProgressHandler const&);
-    FileDeleteProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FileDeleteProgressHandler() /*override*/ = default;
+    virtual ~FileDeleteProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -66,10 +60,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileDeleteProgressHandler& operator=(FileDeleteProgressHandler const&);
+    FileDeleteProgressHandler();
+    FileDeleteProgressHandler(FileDeleteProgressHandler const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::IContentManager& contentManager, ::std::vector<::std::shared_ptr<::ContentItem const>>&& itemsToDelete);
+    MCNAPI void* $constructor(
+        ::IContentManager&                                      contentManager,
+        ::std::vector<::std::shared_ptr<::ContentItem const>>&& itemsToDelete
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

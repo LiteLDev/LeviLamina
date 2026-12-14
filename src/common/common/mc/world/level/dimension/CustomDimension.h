@@ -15,31 +15,27 @@ class CompoundTag;
 class LevelChunk;
 class Vec3;
 class WorldGenerator;
+namespace br::worldgen { class StructureSetRegistry; }
+namespace mce { class Color; }
 struct CustomDimensionOptions;
 struct DerivedDimensionArguments;
 struct DimensionType;
-namespace br::worldgen { class StructureSetRegistry; }
-namespace mce { class Color; }
 // clang-format on
 
 class CustomDimension : public ::Dimension {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::std::unique_ptr<::WorldGenerator>(::Dimension&)>> mGeneratorCreator;
-    ::ll::TypedStorage<2, 2, ::BiomeIdType>                                                       mDefaultBiome;
-    ::ll::TypedStorage<2, 2, short>                                                               mDefaultCloudHeight;
-    ::ll::TypedStorage<1, 1, bool>                                                                mRenderClouds;
+    ::std::function<::std::unique_ptr<::WorldGenerator>(::Dimension&)> mGeneratorCreator;
+    ::BiomeIdType                                                      mDefaultBiome;
+    short                                                              mDefaultCloudHeight;
+    bool                                                               mRenderClouds;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CustomDimension();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CustomDimension() /*override*/ = default;
+    virtual ~CustomDimension() /*override*/;
 
     virtual ::Vec3 translatePosAcrossDimension(::Vec3 const& originalPos, ::DimensionType fromId) const /*override*/;
 
@@ -79,14 +75,32 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CustomDimension(::DerivedDimensionArguments&&, ::DimensionType, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CustomDimension();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::DerivedDimensionArguments&&   args,
         ::DimensionType                 id,
         ::std::string const&            name,
         ::CustomDimensionOptions const& options
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -96,11 +110,11 @@ public:
 
     MCNAPI ::std::unique_ptr<::WorldGenerator> $createGenerator(::br::worldgen::StructureSetRegistry const&);
 
-    MCFOLD bool $levelChunkNeedsUpgrade(::LevelChunk const&) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $levelChunkNeedsUpgrade(::LevelChunk const&) const;
 
     MCNAPI void $upgradeLevelChunk(::ChunkSource&, ::LevelChunk&, ::LevelChunk&);
 
-    MCFOLD void $fixWallChunk(::ChunkSource&, ::LevelChunk&);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $fixWallChunk(::ChunkSource&, ::LevelChunk&);
 
     MCNAPI ::mce::Color $getBrightnessDependentFogColor(::mce::Color const& baseColor, float brightness) const;
 
@@ -108,11 +122,23 @@ public:
 
     MCNAPI bool $shouldRenderClouds() const;
 
-    MCFOLD void $_upgradeOldLimboEntity(::CompoundTag&, ::LimboEntitiesVersion);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $_upgradeOldLimboEntity(::CompoundTag&, ::LimboEntitiesVersion);
 
     MCNAPI ::std::unique_ptr<::ChunkSource>
     $_wrapStorageForVersionCompatibility(::std::unique_ptr<::ChunkSource> storageSource, ::StorageVersion levelVersion);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForLevelListener();
+
+    MCNAPI static void** $vftableForSavedData();
+#endif
     // NOLINTEND
 };

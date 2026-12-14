@@ -21,23 +21,19 @@ class PlayerFollowingListFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::P
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::FollowingList>>                  mFollowingList;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager const>> mUserManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>>  mResourceAllowList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::AddFriendUserItem>>                   mDisplayableList;
-    ::ll::TypedStorage<8, 32, ::std::string>                                               mXuid;
-    ::ll::TypedStorage<1, 1, bool>                                                         mIsDirty;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                             mFollowingListSubscriber;
+    ::std::shared_ptr<::Social::FollowingList>                  mFollowingList;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager const> mUserManager;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>  mResourceAllowList;
+    ::std::vector<::OreUI::AddFriendUserItem>                   mDisplayableList;
+    ::std::string                                               mXuid;
+    bool                                                        mIsDirty;
+    ::Bedrock::PubSub::Subscription                             mFollowingListSubscriber;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerFollowingListFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerFollowingListFacet() /*override*/ = default;
+    virtual ~PlayerFollowingListFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -58,24 +54,50 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerFollowingListFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[28]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager const> userManager,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>  resourceAllowList
     );
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

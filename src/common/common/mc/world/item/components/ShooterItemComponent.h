@@ -11,6 +11,9 @@
 // auto generated forward declare list
 // clang-format off
 class ComponentItem;
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 class ItemStack;
 class Player;
 class SemVersion;
@@ -27,11 +30,19 @@ public:
     // clang-format on
 
     // ShooterItemComponent inner types define
-    class DrawDuration {
+    class DrawDuration : public ::ll::IndirectReturn<DrawDuration> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mDuration;
+        float mDuration;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        DrawDuration() = default;
+
+        explicit DrawDuration(float);
         // NOLINTEND
     };
 
@@ -39,32 +50,28 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::ItemDescriptor> itemDesc;
-        ::ll::TypedStorage<1, 1, bool>              useOffhand;
-        ::ll::TypedStorage<1, 1, bool>              searchInventory;
-        ::ll::TypedStorage<1, 1, bool>              useInCreative;
+        ::ItemDescriptor itemDesc;
+        bool             useOffhand;
+        bool             searchInventory;
+        bool             useInCreative;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ShooterItemComponent::ShooterAmmunitionEntry>> mAmmunition;
-    ::ll::TypedStorage<4, 4, ::ShooterItemComponent::DrawDuration>                           mDrawDuration;
-    ::ll::TypedStorage<1, 1, bool>                                                           mScalePowerByDrawDuration;
-    ::ll::TypedStorage<1, 1, bool>                                                           mChargeOnDraw;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnUseTimeDepletedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnUseSubscription;
+    ::std::vector<::ShooterItemComponent::ShooterAmmunitionEntry> mAmmunition;
+    ::ShooterItemComponent::DrawDuration                          mDrawDuration;
+    bool                                                          mScalePowerByDrawDuration;
+    bool                                                          mChargeOnDraw;
+    ::Bedrock::PubSub::Subscription                               mOnUseTimeDepletedSubscription;
+    ::Bedrock::PubSub::Subscription                               mOnUseSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ShooterItemComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ShooterItemComponent() /*override*/ = default;
+    virtual ~ShooterItemComponent() /*override*/;
 
     virtual void _initializeComponent(::ComponentItem& owner) /*override*/;
 
@@ -74,9 +81,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ShooterItemComponent();
+#endif
+
     MCNAPI explicit ShooterItemComponent(::SharedTypes::v1_20_50::ShooterItemComponent const& component);
 
-    MCAPI void _consumeAmmunition(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _consumeAmmunition(
         ::Player*          player,
         ::ItemStack const& ammunition,
         int                slotIndex,
@@ -84,11 +96,30 @@ public:
         bool               fromOffhand
     ) const;
 
-    MCAPI int _getAmmunition(::Player const* player, bool, ::ItemStack& ammo, bool& fromOffhand) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    int _getAmmunition(::Player const* player, bool, ::ItemStack& ammo, bool& fromOffhand) const;
 
-    MCAPI void _shootProjectiles(::ItemStack& shooterStack, ::Player* player, int durationLeft) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _shootProjectiles(::ItemStack& shooterStack, ::Player* player, int durationLeft) const;
 
     MCNAPI bool releaseUsing(::ItemStack& item, ::Player* player, int durationLeft) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ShooterItemComponent() = default;
+#endif
+
+    ShooterItemComponent(::ShooterItemComponent&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ShooterItemComponent& operator=(ShooterItemComponent const&);
+    ShooterItemComponent(ShooterItemComponent const&);
     // NOLINTEND
 
 public:
@@ -99,12 +130,26 @@ public:
         ::std::vector<::AllExperiments> const& requiredToggles,
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_50::ShooterItemComponent const& component);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::SharedTypes::v1_20_50::ShooterItemComponent const& component);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -113,8 +158,6 @@ public:
     MCNAPI void $_initializeComponent(::ComponentItem& owner);
 
     MCNAPI bool $checkComponentDataForContentErrors() const;
-
-
     // NOLINTEND
 
 public:

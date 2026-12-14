@@ -13,31 +13,45 @@ class CPUProfileTokenMarker {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk52a7e8;
-    ::ll::UntypedStorage<8, 24> mUnk246fc2;
-    ::ll::UntypedStorage<4, 4>  mUnk646fb4;
-    ::ll::UntypedStorage<8, 24> mUnkb7e32e;
-    ::ll::UntypedStorage<8, 32> mUnkdf6bf6;
+    ::ll::UntypedStorage<8, 16>                    mUnk3778d9;
+    ::ll::UntypedStorage<8, 24>                    mUnkb25ad3;
+    ::ll::UntypedStorage<4, 4>                     mUnk4d8e01;
+    ::ll::UntypedStorage<8, 24>                    mUnk47bb54;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk74fc1a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CPUProfileTokenMarker& operator=(CPUProfileTokenMarker const&);
-    CPUProfileTokenMarker(CPUProfileTokenMarker const&);
-    CPUProfileTokenMarker();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI CPUProfileTokenMarker(char const* group, ::Bedrock::Profiler::details::StaticProfLabel label, uint color);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Core::Profile::CPUProfileTokenMarker& operator=(::Core::Profile::CPUProfileTokenMarker&& rhs);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CPUProfileTokenMarker() = default;
+
+    CPUProfileTokenMarker(char const*, char const*, uint);
+
+    CPUProfileTokenMarker(::Core::Profile::CPUProfileTokenMarker const&) = default;
+
+    CPUProfileTokenMarker(::Core::Profile::CPUProfileTokenMarker&&) = default;
+
+    ::Core::Profile::CPUProfileTokenMarker& operator=(::Core::Profile::CPUProfileTokenMarker const&) = default;
+
+#if defined(LL_PLAT_A)
+    ::Core::Profile::CPUProfileTokenMarker& operator=(::Core::Profile::CPUProfileTokenMarker&& rhs) = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(char const* group, ::Bedrock::Profiler::details::StaticProfLabel label, uint color);
+    MCNAPI void* $constructor(char const* group, ::Bedrock::Profiler::details::StaticProfLabel label, uint color);
     // NOLINTEND
 };
 

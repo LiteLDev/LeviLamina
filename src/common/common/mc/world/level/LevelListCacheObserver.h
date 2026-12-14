@@ -30,12 +30,16 @@ public:
     virtual void onSummaryUpdated(::std::string const& levelId);
 
     virtual void onStorageChanged();
+
+#if !defined(LL_PLAT_S)
+    virtual ~LevelListCacheObserver() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $onLevelAdded(::std::string const& levelId, ::LevelListCacheObserver::LevelAddedType type);
 
     MCNAPI void $onLevelUpdated(::std::string const& levelId);
@@ -46,7 +50,13 @@ public:
 
     MCNAPI void $onStorageChanged();
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

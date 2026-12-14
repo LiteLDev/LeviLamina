@@ -3,9 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
 #include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/BufferT.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/KeyType.h"
+#endif
 #include "mc/external/webrtc/SSLHandshakeError.h"
 #include "mc/external/webrtc/SSLMode.h"
 #include "mc/external/webrtc/SSLPeerCertificateDigestError.h"
@@ -15,6 +17,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class FieldTrialsView; }
 namespace webrtc { class SSLCertChain; }
 namespace webrtc { class SSLIdentity; }
@@ -28,12 +31,6 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnk8b60a6;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SSLStreamAdapter& operator=(SSLStreamAdapter const&);
-    SSLStreamAdapter(SSLStreamAdapter const&);
-    SSLStreamAdapter();
 
 public:
     // virtual functions
@@ -94,6 +91,25 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SSLStreamAdapter() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    SSLStreamAdapter();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SSLStreamAdapter& operator=(SSLStreamAdapter const&);
+    SSLStreamAdapter(SSLStreamAdapter const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::unique_ptr<::webrtc::SSLStreamAdapter> Create(
@@ -102,14 +118,34 @@ public:
         ::webrtc::FieldTrialsView const*                        field_trials
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI static void EnableTimeCallbackForTesting();
+#endif
+
     MCNAPI static ::std::vector<ushort>
     GetDefaultEphemeralKeyExchangeCipherGroups(::webrtc::FieldTrialsView const* field_trials);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::std::string> GetEphemeralKeyExchangeCipherGroupName(ushort group_id);
+
+    MCNAPI static ::webrtc::SSLProtocolVersion GetMaxSupportedDTLSProtocolVersion();
+
+    MCNAPI static ::std::set<ushort> GetSupportedEphemeralKeyExchangeCipherGroups();
+
+    MCNAPI static bool IsAcceptableCipher(::std::string_view cipher, ::webrtc::KeyType key_type);
+
+    MCNAPI static bool IsAcceptableCipher(int cipher, ::webrtc::KeyType key_type);
+
+    MCNAPI static bool IsBoringSsl();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -121,8 +157,14 @@ public:
         uint64                                   digest_len,
         ::webrtc::SSLPeerCertificateDigestError* error
     );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -13,56 +13,81 @@ struct EduHeadlessConnectionHandshake {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkd362eb;
-    ::ll::UntypedStorage<8, 32> mUnk380989;
-    ::ll::UntypedStorage<8, 32> mUnk985c6e;
-    ::ll::UntypedStorage<8, 32> mUnk69dace;
-    ::ll::UntypedStorage<8, 8>  mUnke2f149;
-    ::ll::UntypedStorage<1, 1>  mUnkbf426d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnke36baf;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk848177;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk28cbaa;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk329b28;
+    ::ll::UntypedStorage<8, 8>                     mUnke2f149;
+    ::ll::UntypedStorage<1, 1>                     mUnkbf426d;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    EduHeadlessConnectionHandshake& operator=(EduHeadlessConnectionHandshake const&);
-    EduHeadlessConnectionHandshake(EduHeadlessConnectionHandshake const&);
-    EduHeadlessConnectionHandshake();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    EduHeadlessConnectionHandshake();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI EduHeadlessConnectionHandshake(::Social::EduHeadlessConnectionHandshake const& other);
+#if defined(LL_PLAT_A)
+    MCNAPI EduHeadlessConnectionHandshake();
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI EduHeadlessConnectionHandshake(::std::string const& id, ::Json::Value const& json);
 
-    MCNAPI ::Social::EduHeadlessConnectionHandshake& operator=(::Social::EduHeadlessConnectionHandshake const&);
+    MCNAPI EduHeadlessConnectionHandshake(::Social::EduHeadlessConnectionHandshake const& other);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isExpired() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ~EduHeadlessConnectionHandshake();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::Social::EduHeadlessConnectionHandshake& operator=(::Social::EduHeadlessConnectionHandshake const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EduHeadlessConnectionHandshake() = default;
+#endif
+
+#if defined(LL_PLAT_S)
+    EduHeadlessConnectionHandshake(::std::string const& id, ::Json::Value const& json);
+
+    EduHeadlessConnectionHandshake(::Social::EduHeadlessConnectionHandshake const& other) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    EduHeadlessConnectionHandshake& operator=(EduHeadlessConnectionHandshake const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Social::EduHeadlessConnectionHandshake const& other);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::std::string const& id, ::Json::Value const& json);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::string const& id, ::Json::Value const& json);
+
+    MCNAPI void* $constructor(::Social::EduHeadlessConnectionHandshake const& other);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

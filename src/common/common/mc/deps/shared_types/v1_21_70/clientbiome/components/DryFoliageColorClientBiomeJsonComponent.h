@@ -3,9 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Color.h"
+#endif
 #include "mc/deps/shared_types/shared_types/Color255RGB.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/ClientBiomeComponentVersion.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/IClientBiomeJsonComponent.h"
+#if !defined(LL_PLAT_A)
+#include "mc/detail/ColorBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -18,13 +24,15 @@ struct DryFoliageColorClientBiomeJsonComponent : public ::SharedTypes::v1_21_40:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::SharedTypes::Color255RGB> mColor;
+    ::SharedTypes::Color255RGB mColor;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBiomeComponentVersion getType() const /*override*/;
+
+    virtual ~DryFoliageColorClientBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -43,8 +51,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBiomeComponentVersion $getType() const;
-
-
     // NOLINTEND
 
 public:

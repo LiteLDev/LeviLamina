@@ -8,6 +8,7 @@ class GameEvent;
 // clang-format on
 
 namespace GameEventRegistry {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::GameEvent const& blockActivate();
@@ -20,13 +21,13 @@ MCNAPI ::GameEvent const& blockClose();
 
 MCNAPI ::GameEvent const& blockDeactivate();
 
-MCAPI ::GameEvent const& blockDestroy();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::GameEvent const& blockDestroy();
 
 MCNAPI ::GameEvent const& blockDetach();
 
 MCNAPI ::GameEvent const& blockOpen();
 
-MCAPI ::GameEvent const& blockPlace();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::GameEvent const& blockPlace();
 
 MCNAPI ::GameEvent const& bounce();
 
@@ -90,9 +91,9 @@ MCNAPI ::GameEvent const& pistonExtend();
 
 MCNAPI ::GameEvent const& primeFuse();
 
-MCAPI ::GameEvent const& projectileLand();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::GameEvent const& projectileLand();
 
-MCAPI ::GameEvent const& projectileShoot();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::GameEvent const& projectileShoot();
 
 MCNAPI ::GameEvent const& resonate1();
 
@@ -138,7 +139,7 @@ MCNAPI ::GameEvent const& splash();
 
 MCNAPI ::GameEvent const& swim();
 
-MCAPI ::GameEvent const& teleport();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::GameEvent const& teleport();
 
 MCNAPI ::GameEvent const& unequip();
 // NOLINTEND

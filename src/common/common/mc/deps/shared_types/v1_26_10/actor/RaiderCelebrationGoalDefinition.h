@@ -19,11 +19,19 @@ struct RaiderCelebrationGoalDefinition : public ::SharedTypes::BaseGoalDefinitio
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>             mSoundEvent;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                          mSoundIntervalRange;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                          mJumpIntervalRange;
-    ::ll::TypedStorage<4, 4, float>                                              mDuration;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mCelebrationEndEvent;
+    ::SharedTypes::Legacy::LevelSoundEvent           mSoundEvent;
+    ::SharedTypes::FloatRange                        mSoundIntervalRange;
+    ::SharedTypes::FloatRange                        mJumpIntervalRange;
+    float                                            mDuration;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mCelebrationEndEvent;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~RaiderCelebrationGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -35,7 +43,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -8,14 +8,8 @@ struct TrialData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk23f736;
+    ::ll::UntypedStorage<4, 4> mUnk291a92;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TrialData& operator=(TrialData const&);
-    TrialData(TrialData const&);
-    TrialData();
 };
 
 } // namespace WebServices::EduSignin

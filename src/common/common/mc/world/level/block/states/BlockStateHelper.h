@@ -8,6 +8,7 @@ class Block;
 // clang-format on
 
 namespace BlockStateHelper {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool isOrientationSensitiveBlock(::Block const& block);

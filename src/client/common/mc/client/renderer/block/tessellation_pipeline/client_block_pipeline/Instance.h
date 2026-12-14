@@ -21,26 +21,37 @@ public:
     // clang-format on
 
     // Instance inner types define
+    using CallbackFunctionType = ::std::function<void(::ClientBlockPipeline::Inputs const&)>;
+
     struct StepCache {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64>                             mDependenciesCount;
-        ::ll::TypedStorage<8, 8, uint64>                             mDependentsCount;
-        ::ll::TypedStorage<8, 40, ::ClientBlockPipeline::StepResult> mResult;
+        uint64                            mDependenciesCount;
+        uint64                            mDependentsCount;
+        ::ClientBlockPipeline::StepResult mResult;
         // NOLINTEND
     };
-
-    using CallbackFunctionType = ::std::function<void(::ClientBlockPipeline::Inputs const&)>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ClientBlockPipeline::Description const*>                  mDescription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ClientBlockPipeline::Instance::StepCache>> mStepCache;
-    ::ll::TypedStorage<8, 40, ::std::queue<uint64, ::std::deque<uint64>>>                mStepsToProcess;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::function<void(::ClientBlockPipeline::Inputs const&)>>>
-        mCallbackFunctions;
+    ::ClientBlockPipeline::Description const*                                  mDescription;
+    ::std::vector<::ClientBlockPipeline::Instance::StepCache>                  mStepCache;
+    ::std::queue<uint64, ::std::deque<uint64>>                                 mStepsToProcess;
+    ::std::vector<::std::function<void(::ClientBlockPipeline::Inputs const&)>> mCallbackFunctions;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit Instance(::ClientBlockPipeline::Description const*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Instance();
     // NOLINTEND
 };
 

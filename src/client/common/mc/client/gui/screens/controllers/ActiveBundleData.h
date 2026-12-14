@@ -21,34 +21,62 @@ public:
         Hovered  = 2,
     };
 
+#if defined(LL_PLAT_C)
     enum class TooltipDirection : int {
         SouthEast = 0,
         NorthEast = 1,
         NorthWest = 2,
         SouthWest = 3,
     };
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                        mMinimizedTooltip;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                        mSelectedCollectionIndex;
-    ::ll::TypedStorage<8, 40, ::SlotData>                                 mSlotData;
-    ::ll::TypedStorage<4, 4, ::ActiveBundleData::BundleState>             mBundleState;
-    ::ll::TypedStorage<8, 80, ::std::optional<::BundleTooltipLayoutData>> mCachedBundleTooltipLayoutData;
+    bool                                       mMinimizedTooltip;
+    ::std::optional<int>                       mSelectedCollectionIndex;
+    ::SlotData                                 mSlotData;
+    ::ActiveBundleData::BundleState            mBundleState;
+    ::std::optional<::BundleTooltipLayoutData> mCachedBundleTooltipLayoutData;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ActiveBundleData();
+#endif
+
     MCNAPI ::BundleTooltipLayoutData const& getBundleTooltipLayoutData(
         ::ItemStackBase const&        bundleItem,
         ::ContainerManagerController& containerManagerController
     ) const;
 
-    MCAPI ::std::pair<::std::string, int> getCollectionNameAndIndex() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::pair<::std::string, int> getCollectionNameAndIndex() const;
 
     MCNAPI int
     getContainerIndexFromCollectionIndex(::BundleTooltipLayoutData const& tooltipLayoutData, int collectionIndex) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isActive() const;
+
+    MCNAPI bool isHovered() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ActiveBundleData() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

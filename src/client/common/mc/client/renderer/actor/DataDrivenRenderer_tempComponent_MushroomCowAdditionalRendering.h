@@ -13,6 +13,7 @@
 class ActorRenderData;
 class BaseActorRenderContext;
 class BlockTessellator;
+class DataDrivenRenderer;
 class ModelPart;
 class RenderParams;
 // clang-format on
@@ -21,21 +22,12 @@ class DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering : public :
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mMushroomMaterial;
-    ::ll::TypedStorage<8, 8, ::BlockTessellator&> mBlockTessellator;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>  mAtlasTexture;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>        mHead;
-    ::ll::TypedStorage<8, 8, ::ModelPart*>        mBody;
+    ::mce::MaterialPtr  mMushroomMaterial;
+    ::BlockTessellator& mBlockTessellator;
+    ::mce::TexturePtr   mAtlasTexture;
+    ::ModelPart*        mHead;
+    ::ModelPart*        mBody;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering&
-    operator=(DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering const&);
-    DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering(
-        DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering const&
-    );
-    DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering();
 
 public:
     // virtual functions
@@ -47,6 +39,36 @@ public:
         ::ActorRenderData&        actorRenderData,
         ::RenderParams&           renderParams
     ) /*override*/;
+
+    virtual ~DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering(
+        ::std::shared_ptr<::DataDrivenRenderer>,
+        ::BlockTessellator&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering&
+    operator=(DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering const&);
+    DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering();
+    DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering(
+        DataDrivenRenderer_tempComponent_MushroomCowAdditionalRendering const&
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,5 +78,13 @@ public:
 
     MCNAPI void
     $render(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData, ::RenderParams& renderParams);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

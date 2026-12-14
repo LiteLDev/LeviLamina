@@ -10,38 +10,45 @@ struct NetworkServerConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                serverType;
-    ::ll::TypedStorage<1, 1, bool>                          requireTrustedAuthentication;
-    ::ll::TypedStorage<1, 1, bool>                          requireNonce;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> extraTrustedKeys;
-    ::ll::TypedStorage<1, 1, ::NetworkPermissions>          networkPermissions;
-    ::ll::TypedStorage<1, 1, bool>                          allowSubclientLogin;
-    ::ll::TypedStorage<1, 1, bool>                          enablePacketReceiptEventing;
-    ::ll::TypedStorage<4, 4, ::ServerPlayerJoinBehavior>    defaultJoinBehavior;
+    ::std::string                serverType;
+    bool                         requireTrustedAuthentication;
+    bool                         requireNonce;
+    ::std::vector<::std::string> extraTrustedKeys;
+    ::NetworkPermissions         networkPermissions;
+    bool                         allowSubclientLogin;
+    bool                         enablePacketReceiptEventing;
+    ::ServerPlayerJoinBehavior   defaultJoinBehavior;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkServerConfig& operator=(NetworkServerConfig const&);
-    NetworkServerConfig();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI NetworkServerConfig(::NetworkServerConfig const&);
+#endif
 
-    MCAPI ~NetworkServerConfig();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~NetworkServerConfig();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NetworkServerConfig& operator=(NetworkServerConfig const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::NetworkServerConfig const&);
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::NetworkServerConfig const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

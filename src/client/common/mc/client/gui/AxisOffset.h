@@ -12,9 +12,35 @@ struct AxisOffset {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ui::LayoutAxisType>      type;
-    ::ll::TypedStorage<4, 4, float>                     value;
-    ::ll::TypedStorage<4, 4, ::ui::LayoutAxisOperation> operation;
+    ::ui::LayoutAxisType      type;
+    float                     value;
+    ::ui::LayoutAxisOperation operation;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AxisOffset(::ui::LayoutAxisType aType, float aValue, ::ui::LayoutAxisOperation aOperation);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AxisOffset() = default;
+
+#if defined(LL_PLAT_C)
+    AxisOffset(::ui::LayoutAxisType aType, float aValue, ::ui::LayoutAxisOperation aOperation);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ui::LayoutAxisType aType, float aValue, ::ui::LayoutAxisOperation aOperation);
+#endif
     // NOLINTEND
 };
 

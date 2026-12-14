@@ -15,9 +15,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     TransportOptions& operator=(TransportOptions const&);
-    TransportOptions(TransportOptions const&);
     TransportOptions();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

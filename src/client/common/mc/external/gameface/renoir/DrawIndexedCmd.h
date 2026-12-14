@@ -4,21 +4,29 @@
 
 namespace renoir {
 
-struct DrawIndexedCmd {
+#if defined(LL_PLAT_C)
+struct DrawIndexedCmd
+#else
+struct alignas(8) DrawIndexedCmd
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkda1d38;
-    ::ll::UntypedStorage<4, 4> mUnkd58cf4;
-    ::ll::UntypedStorage<4, 4> mUnkc11043;
-    ::ll::UntypedStorage<4, 4> mUnk3a26c8;
+    ::ll::UntypedStorage<4, 4> mUnk820f4d;
+    ::ll::UntypedStorage<4, 4> mUnkee940e;
+    ::ll::UntypedStorage<4, 4> mUnk904106;
+    ::ll::UntypedStorage<4, 4> mUnkb7ff08;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     DrawIndexedCmd& operator=(DrawIndexedCmd const&);
-    DrawIndexedCmd(DrawIndexedCmd const&);
     DrawIndexedCmd();
+#endif
+    // NOLINTEND
 };
 
 } // namespace renoir

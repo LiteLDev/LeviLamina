@@ -24,57 +24,89 @@ struct ModuleBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::Scripting::ModuleDescriptor>                descriptor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Scripting::ModuleDependency>> moduleDependencies;
-    ::ll::TypedStorage<8, 32, ::std::string>                                javaScript;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Scripting::ClassBinding>>     classBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Scripting::InterfaceBinding>> interfaceBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Scripting::ErrorBinding>>     errorBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Scripting::EnumBinding>>      enumBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Scripting::FunctionBinding>>  functionBindings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Scripting::ObjectFactory>>    objectFactories;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Scripting::ConstantFactory>>  constants;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Scripting::TypeMapData>>      typeMaps;
-    ::ll::TypedStorage<1, 1, bool>                                          importRestricted;
-    ::ll::TypedStorage<1, 1, bool>                                          requireDynamicImport;
+    ::Scripting::ModuleDescriptor                descriptor;
+    ::std::vector<::Scripting::ModuleDependency> moduleDependencies;
+    ::std::string                                javaScript;
+    ::std::vector<::Scripting::ClassBinding>     classBindings;
+    ::std::vector<::Scripting::InterfaceBinding> interfaceBindings;
+    ::std::vector<::Scripting::ErrorBinding>     errorBindings;
+    ::std::vector<::Scripting::EnumBinding>      enumBindings;
+    ::std::vector<::Scripting::FunctionBinding>  functionBindings;
+    ::std::vector<::Scripting::ObjectFactory>    objectFactories;
+    ::std::vector<::Scripting::ConstantFactory>  constants;
+    ::std::vector<::Scripting::TypeMapData>      typeMaps;
+    bool                                         importRestricted;
+    bool                                         requireDynamicImport;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ModuleBinding& operator=(ModuleBinding const&);
-    ModuleBinding(ModuleBinding const&);
-    ModuleBinding();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ModuleBinding(::Scripting::ModuleBinding&&);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ModuleBinding(
         ::Scripting::ModuleDescriptor                descriptor_,
         ::std::vector<::Scripting::ModuleDependency> dependencies_,
         ::std::string&&                              javaScript_
     );
+#endif
 
     MCNAPI ~ModuleBinding();
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Scripting::ModuleBinding&&);
+    ModuleBinding() = default;
 
-    MCNAPI void* $ctor(
+    ModuleBinding(::Scripting::ModuleBinding const&) = default;
+
+#if defined(LL_PLAT_A)
+    ModuleBinding(
         ::Scripting::ModuleDescriptor                descriptor_,
         ::std::vector<::Scripting::ModuleDependency> dependencies_,
         ::std::string&&                              javaScript_
     );
+#endif
+
+    ModuleBinding(
+        ::Scripting::ModuleDescriptor,
+        ::std::vector<::Scripting::ModuleDependency>,
+        ::std::vector<::Scripting::ClassBinding>,
+        ::std::vector<::Scripting::InterfaceBinding>,
+        ::std::vector<::Scripting::ErrorBinding>,
+        ::std::vector<::Scripting::EnumBinding>,
+        ::std::vector<::Scripting::FunctionBinding>,
+        ::std::vector<::Scripting::ObjectFactory>,
+        ::std::vector<::Scripting::ConstantFactory>,
+        ::std::vector<::Scripting::TypeMapData>,
+        bool
+    );
+
+    ::Scripting::ModuleBinding& operator=(::Scripting::ModuleBinding const&) = default;
+
+    ::Scripting::ModuleBinding& operator=(::Scripting::ModuleBinding&&) = default;
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Scripting::ModuleBinding&&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Scripting::ModuleDescriptor                descriptor_,
+        ::std::vector<::Scripting::ModuleDependency> dependencies_,
+        ::std::string&&                              javaScript_
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

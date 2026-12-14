@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/controls/renderers/IPaperDollRenderContext.h"
 #include "mc/client/gui/controls/renderers/PaperDollBaseActorRenderContext.h"
 #include "mc/client/gui/geometry_atlas/IPaperDollRenderContext.h"
 #include "mc/client/gui/geometry_atlas/Rect.h"
@@ -30,8 +31,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 16, ::GeometryAtlas::Rect> mGuiBounds;
-        ::ll::TypedStorage<4, 16, ::GeometryAtlas::Rect> mProjectionBounds;
+        ::GeometryAtlas::Rect mGuiBounds;
+        ::GeometryAtlas::Rect mProjectionBounds;
         // NOLINTEND
 
     public:
@@ -40,6 +41,20 @@ public:
         virtual float getLegacyGuiOffsetY(float screenScale) /*override*/;
 
         virtual ::glm::vec2 getMouseMove(::glm::vec2 const& ownerPos) /*override*/;
+
+        virtual ~RenderContext() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        RenderContext(::BaseActorRenderContext&, ::GeometryAtlas::Rect const&, ::GeometryAtlas::Rect const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        RenderContext();
         // NOLINTEND
 
     public:
@@ -49,22 +64,24 @@ public:
 
         MCNAPI ::glm::vec2 $getMouseMove(::glm::vec2 const& ownerPos);
         // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PaperDollRenderer&>      mRenderer;
-    ::ll::TypedStorage<8, 8, ::BaseActorRenderContext&> mContext;
-    ::ll::TypedStorage<4, 16, ::GeometryAtlas::Rect>    mScreenBounds;
-    ::ll::TypedStorage<4, 16, ::GeometryAtlas::Rect>    mProjectionBounds;
+    ::PaperDollRenderer&      mRenderer;
+    ::BaseActorRenderContext& mContext;
+    ::GeometryAtlas::Rect     mScreenBounds;
+    ::GeometryAtlas::Rect     mProjectionBounds;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DollRenderContextImpl& operator=(DollRenderContextImpl const&);
-    DollRenderContextImpl(DollRenderContextImpl const&);
-    DollRenderContextImpl();
 
 public:
     // virtual functions
@@ -76,6 +93,27 @@ public:
         ::OffscreenCaptureDescription const* capture,
         bool                                 isRenderingUI
     ) /*override*/;
+
+    virtual ~DollRenderContextImpl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DollRenderContextImpl(
+        ::PaperDollRenderer&,
+        ::BaseActorRenderContext&,
+        ::GeometryAtlas::Rect const&,
+        ::GeometryAtlas::Rect const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DollRenderContextImpl& operator=(DollRenderContextImpl const&);
+    DollRenderContextImpl();
+    DollRenderContextImpl(DollRenderContextImpl const&);
     // NOLINTEND
 
 public:
@@ -85,6 +123,14 @@ public:
 
     MCNAPI void
     $render(::PaperDollRenderOwnerData const& data, ::OffscreenCaptureDescription const* capture, bool isRenderingUI);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

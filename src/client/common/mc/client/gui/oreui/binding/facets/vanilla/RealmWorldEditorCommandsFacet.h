@@ -16,17 +16,13 @@ class RealmWorldEditorCommandsFacet : public ::OreUI::FacetBase_DEPRECATED<::Ore
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsWorldEditor>> mRealmsWorldEditor;
+    ::std::shared_ptr<::Realms::RealmsWorldEditor> mRealmsWorldEditor;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmWorldEditorCommandsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmWorldEditorCommandsFacet() /*override*/ = default;
+    virtual ~RealmWorldEditorCommandsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -46,15 +42,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmWorldEditorCommandsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[33]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::RealmsWorldEditor> worldEditor);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::RealmsWorldEditor> worldEditor);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -16,55 +16,88 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk14e3e0;
-        ::ll::UntypedStorage<8, 32> mUnk991769;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk58fd1b;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk34b122;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Profile() = default;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Profile& operator=(Profile const&);
-        Profile(Profile const&);
-        Profile();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnka9b901;
-    ::ll::UntypedStorage<8, 32> mUnkf64d1e;
-    ::ll::UntypedStorage<8, 64> mUnk6ecbd8;
-    ::ll::UntypedStorage<8, 32> mUnk61b709;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka01f84;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf2f6cd;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 48)> mUnk19243f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf53aa7;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    Asset& operator=(Asset const&);
-    Asset(Asset const&);
-    Asset();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    Asset(Asset const&);
-    Asset();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI ::glTF::Asset& operator=(::glTF::Asset const&);
+#if defined(LL_PLAT_A)
+    MCNAPI Asset();
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ~Asset();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::glTF::Asset& operator=(::glTF::Asset const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Asset() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    Asset& operator=(Asset const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    Asset(Asset const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    Asset& operator=(Asset const&);
+    Asset(Asset const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

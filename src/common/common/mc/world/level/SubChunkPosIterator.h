@@ -9,9 +9,21 @@ class SubChunkPosIterator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::SubChunkPos const> mMinCorner;
-    ::ll::TypedStorage<4, 12, ::SubChunkPos const> mMaxCorner;
-    ::ll::TypedStorage<4, 12, ::SubChunkPos>       mCurrentPos;
-    ::ll::TypedStorage<1, 1, bool>                 mDone;
+    ::SubChunkPos const mMinCorner;
+    ::SubChunkPos const mMaxCorner;
+    ::SubChunkPos       mCurrentPos;
+    bool                mDone;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SubChunkPosIterator(::SubChunkPos const&, ::SubChunkPos const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SubChunkPosIterator();
     // NOLINTEND
 };

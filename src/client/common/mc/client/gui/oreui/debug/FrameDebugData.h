@@ -24,8 +24,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mLogicalShader;
-        ::ll::TypedStorage<4, 4, int> mShaderType;
+        int mLogicalShader;
+        int mShaderType;
         // NOLINTEND
     };
 
@@ -33,25 +33,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                                   mDrawCount;
-        ::ll::TypedStorage<4, 4, ::OreUI::FrameDebugData::FlushTrigger> mTrigger;
+        int                                   mDrawCount;
+        ::OreUI::FrameDebugData::FlushTrigger mTrigger;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                          mDrawCount;
-    ::ll::TypedStorage<4, 4, int>                                                          mMaxDraws;
-    ::ll::TypedStorage<1, 1, bool>                                                         mDebugDraws;
-    ::ll::TypedStorage<1, 1, bool>                                                         mLimitDraws;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FrameDebugData::DrawcallDebugData>>   mDrawcallDebugData;
-    ::ll::TypedStorage<4, 4, int>                                                          mRenderTargetSwitches;
-    ::ll::TypedStorage<4, 4, int>                                                          mViewportChanges;
-    ::ll::TypedStorage<4, 4, int>                                                          mPipelineStateChanges;
-    ::ll::TypedStorage<4, 4, int>                                                          mFlushCalls;
-    ::ll::TypedStorage<4, 4, int>                                                          mSubmittedBatches;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FrameDebugData::SubmissionDebugData>> mSubmissionDebugData;
+    int                                                         mDrawCount;
+    int                                                         mMaxDraws;
+    bool                                                        mDebugDraws;
+    bool                                                        mLimitDraws;
+    ::std::vector<::OreUI::FrameDebugData::DrawcallDebugData>   mDrawcallDebugData;
+    int                                                         mRenderTargetSwitches;
+    int                                                         mViewportChanges;
+    int                                                         mPipelineStateChanges;
+    int                                                         mFlushCalls;
+    int                                                         mSubmittedBatches;
+    ::std::vector<::OreUI::FrameDebugData::SubmissionDebugData> mSubmissionDebugData;
     // NOLINTEND
 };
 

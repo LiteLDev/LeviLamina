@@ -9,6 +9,7 @@
 // clang-format off
 class Pack;
 namespace PackCommand { struct PackAssociations; }
+namespace PackCommand { struct RepositoriesOptions; }
 // clang-format on
 
 namespace PackCommand {
@@ -17,14 +18,8 @@ class RepositoryImpl : public ::PackCommand::IResourceRepositories {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnkfd56c9;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 80> mUnkfb0a3f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RepositoryImpl& operator=(RepositoryImpl const&);
-    RepositoryImpl(RepositoryImpl const&);
-    RepositoryImpl();
 
 public:
     // virtual functions
@@ -33,6 +28,30 @@ public:
     fillPackAssociations(::std::vector<::gsl::not_null<::PackCommand::PackAssociations*>>& packs) /*override*/;
 
     virtual void removePacks(::std::vector<::gsl::not_null<::Pack const*>> const& packs) /*override*/;
+
+    virtual ~RepositoryImpl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RepositoryImpl(::PackCommand::RepositoriesOptions);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RepositoryImpl& operator=(RepositoryImpl const&);
+    RepositoryImpl();
+    RepositoryImpl(RepositoryImpl const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -41,8 +60,6 @@ public:
     MCNAPI void $fillPackAssociations(::std::vector<::gsl::not_null<::PackCommand::PackAssociations*>>& packs);
 
     MCNAPI void $removePacks(::std::vector<::gsl::not_null<::Pack const*>> const& packs);
-
-
     // NOLINTEND
 
 public:

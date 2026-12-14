@@ -5,19 +5,18 @@
 // auto generated inclusion list
 #include "mc/deps/core/file/OutputFileStream.h"
 #include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
-#include "mc/world/events/LevelEventListener.h"
-#include "mc/world/events/PlayerEventListener.h"
-#include "mc/world/events/ServerInstanceEventListener.h"
-#include "mc/world/events/ServerNetworkEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
+class LevelEventListener;
 class Player;
+class PlayerEventListener;
 class ServerInstance;
+class ServerInstanceEventListener;
+class ServerNetworkEventListener;
 struct ChatEvent;
 struct PlayerMeCommandEvent;
 struct PlayerSayCommandEvent;
@@ -35,15 +34,11 @@ class ChatLoggingEventListener : public ::EventListenerDispatcher<::ServerInstan
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mLogFilePath;
-    ::ll::TypedStorage<8, 296, ::Core::OutputFileStream>         mLogFile;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                      mTaskGroup;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<void>> mPreviousFileWriteTask;
+    ::Core::PathBuffer<::std::string> mLogFilePath;
+    ::Core::OutputFileStream          mLogFile;
+    ::TaskGroup                       mTaskGroup;
+    ::ll::UntypedStorage<8, 16>       mPreviousFileWriteTask;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChatLoggingEventListener();
 
 public:
     // virtual functions
@@ -51,6 +46,10 @@ public:
     virtual ~ChatLoggingEventListener() /*override*/;
 
     virtual ::EventResult onEvent(::ChatEvent const& chatEvent) /*override*/;
+
+#if defined(LL_PLAT_A)
+    virtual ::EventResult onServerInitializeStart(::ServerInstance&) /*override*/;
+#endif
 
     virtual ::EventResult onEvent(::ServerInstanceLeaveGameDoneEvent const&) /*override*/;
 
@@ -66,7 +65,9 @@ public:
 
     virtual ::EventResult onEvent(::PlayerTitleRawCommandEvent const& titleRawEvent) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::EventResult onServerInitializeStart(::ServerInstance& instance) /*override*/;
+#endif
 
     virtual ::EventResult onLevelAddedPlayer(::Player& player) /*override*/;
 
@@ -84,21 +85,43 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChatLoggingEventListener(::ChatLoggingEventListener const&) = default;
+
+    ChatLoggingEventListener(::ChatLoggingEventListener&&) = default;
+
+    ::ChatLoggingEventListener& operator=(::ChatLoggingEventListener const&) = default;
+
+    ::ChatLoggingEventListener& operator=(::ChatLoggingEventListener&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChatLoggingEventListener();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::optional<::Core::PathBuffer<::std::string>> const& chatLogPathOverride);
+    MCNAPI void* $constructor(::std::optional<::Core::PathBuffer<::std::string>> const& chatLogPathOverride);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::EventResult $onEvent(::ChatEvent const& chatEvent);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::EventResult $onServerInitializeStart(::ServerInstance&);
+#endif
 
     MCNAPI ::EventResult $onEvent(::ServerInstanceLeaveGameDoneEvent const&);
 
@@ -114,12 +137,20 @@ public:
 
     MCNAPI ::EventResult $onEvent(::PlayerTitleRawCommandEvent const& titleRawEvent);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::EventResult $onServerInitializeStart(::ServerInstance& instance);
+#endif
 
     MCNAPI ::EventResult $onLevelAddedPlayer(::Player& player);
 
     MCNAPI ::EventResult $onLevelRemovedPlayer(::Player& player);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -7,11 +7,8 @@
 #include "mc/client/persona/IPersonaRepository.h"
 #include "mc/client/persona/character/ICharacterCollection.h"
 #include "mc/client/persona/character/IPersonaCharacterEditor.h"
-#include "mc/client/persona/defaults/DefaultAppearanceManager.h"
 #include "mc/client/persona/piece_loading/IPersonaPiecePackLoader.h"
 #include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/threading/Async.h"
-#include "mc/deps/core/threading/AsyncPromise.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/shared_types/persona/ArmSizeType.h"
 #include "mc/deps/shared_types/persona/BodySizeType.h"
@@ -55,13 +52,13 @@ class SkinHandle;
 class StoreCatalogRepository;
 class TaskGroup;
 class TintMapColor;
-struct PersonaCharacter;
-struct TextureHotReloader;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Json { class Value; }
 namespace Social { class XboxLiveUser; }
 namespace mce { class Color; }
 namespace persona { class AchievementOfferCollectionManager; }
 namespace persona { class CharacterCollection; }
+namespace persona { class DefaultAppearanceManager; }
 namespace persona { class PendingAppearance; }
 namespace persona { class PersonaCharacterHandleArray; }
 namespace persona { class PieceHandle; }
@@ -73,6 +70,8 @@ namespace persona { struct PieceToChange; }
 namespace persona::color { class ColorInfo; }
 namespace persona::debug { class PersonaDebugApi; }
 namespace splitscreen { class SplitscreenJsonAppearanceManager; }
+struct PersonaCharacter;
+struct TextureHotReloader;
 // clang-format on
 
 class PersonaRepository : public ::IPersonaRepository,
@@ -83,24 +82,49 @@ class PersonaRepository : public ::IPersonaRepository,
 public:
     // PersonaRepository inner types declare
     // clang-format off
-    struct StartupParams;
     struct PendingPieceDownloadBatch;
+    struct StartupParams;
     // clang-format on
 
     // PersonaRepository inner types define
+    struct PendingPieceDownloadBatch {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::vector<::std::string>       mPieceIds;
+        ::std::shared_ptr<::DlcBatchModel> mDlcBatch;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~PendingPieceDownloadBatch();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
     struct StartupParams {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                     mPersonaDefaultPath;
-        ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                     mPersonaPremiumPath;
-        ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                     mPersonaPremiumDevPath;
-        ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>                     mDevelopmentPacksPath;
-        ::ll::TypedStorage<8, 24, ::std::vector<::Core::PathBuffer<::std::string>>>      mLegacyPersonaPremiumPaths;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IPackSourceFactory>>   mSourceFactory;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IPackManifestFactory>> mManifestFactory;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const>> mKeyProvider;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ActorAnimationGroup>>                   mActorAnimationGroup;
+        ::Core::PathBuffer<::std::string>                          mPersonaDefaultPath;
+        ::Core::PathBuffer<::std::string>                          mPersonaPremiumPath;
+        ::Core::PathBuffer<::std::string>                          mPersonaPremiumDevPath;
+        ::Core::PathBuffer<::std::string>                          mDevelopmentPacksPath;
+        ::std::vector<::Core::PathBuffer<::std::string>>           mLegacyPersonaPremiumPaths;
+        ::Bedrock::NotNullNonOwnerPtr<::IPackSourceFactory>        mSourceFactory;
+        ::Bedrock::NotNullNonOwnerPtr<::IPackManifestFactory>      mManifestFactory;
+        ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> mKeyProvider;
+        ::std::shared_ptr<::ActorAnimationGroup>                   mActorAnimationGroup;
         // NOLINTEND
 
     public:
@@ -112,62 +136,46 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
-        // NOLINTEND
-    };
-
-    struct PendingPieceDownloadBatch {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>       mPieceIds;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::DlcBatchModel>> mDlcBatch;
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IPersonaImageProvider>>                         mImageProvider;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::ISkinRepository>>>             mSkinRepository;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>>              mResourceLoadManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IMinecraftEventing>>               mEventing;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::StoreCatalogRepository>>              mStoreCatalog;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::IContentAcquisition>>                 mContentAcquisition;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::TaskGroup>>>                    mTaskGroup;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PersonaPiecePackLoader>>>       mPiecePackLoader;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PersonaGeometryBuilder>>>       mGeometryBuilder;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PersonaTextureBuilder>>>        mTextureBuilder;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PersonaOfflineCache>>>          mOfflineCache;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PersonaSkinRegistrar>>>         mSkinRegistrar;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::persona::CharacterCollection>>> mCharacterRepository;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::PersonaCharacterEditor>>>       mCharacterEditor;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::persona::debug::PersonaDebugApi>>              mDebugApi;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::splitscreen::SplitscreenJsonAppearanceManager>>
-        mSplitscreenAppearanceManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::persona::AchievementOfferCollectionManager>>
-                                                                   mAchievementOfferCollectionManager;
-    ::ll::TypedStorage<8, 48, ::persona::DefaultAppearanceManager> mPersonaDefaults;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::persona::PendingAppearance>> mLoadingPersonaAppearances;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                             mLoadingPersonaAppearancesLock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PersonaRepository::PendingPieceDownloadBatch>>
-                                                                        mPendingPieceDownloadBatches;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::mce::UUID>>        mAllQueuedPieceDownloads;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                             mEmoteParseLock;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>                      mGeneralErrorQueue;
-    ::ll::TypedStorage<8, 8, int64>                                     mGeneralErrorTimer;
-    ::ll::TypedStorage<1, 1, bool>                                      mInitialized;
-    ::ll::TypedStorage<8, 24, ::Bedrock::Threading::AsyncPromise<void>> mInitPromise;
+    ::std::unique_ptr<::IPersonaImageProvider>                         mImageProvider;
+    ::gsl::not_null<::std::shared_ptr<::ISkinRepository>>              mSkinRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::ResourceLoadManager>               mResourceLoadManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IMinecraftEventing>                mEventing;
+    ::Bedrock::NonOwnerPointer<::StoreCatalogRepository>               mStoreCatalog;
+    ::Bedrock::NonOwnerPointer<::IContentAcquisition>                  mContentAcquisition;
+    ::gsl::not_null<::std::unique_ptr<::TaskGroup>>                    mTaskGroup;
+    ::gsl::not_null<::std::unique_ptr<::PersonaPiecePackLoader>>       mPiecePackLoader;
+    ::gsl::not_null<::std::unique_ptr<::PersonaGeometryBuilder>>       mGeometryBuilder;
+    ::gsl::not_null<::std::unique_ptr<::PersonaTextureBuilder>>        mTextureBuilder;
+    ::gsl::not_null<::std::unique_ptr<::PersonaOfflineCache>>          mOfflineCache;
+    ::gsl::not_null<::std::unique_ptr<::PersonaSkinRegistrar>>         mSkinRegistrar;
+    ::gsl::not_null<::std::unique_ptr<::persona::CharacterCollection>> mCharacterRepository;
+    ::gsl::not_null<::std::unique_ptr<::PersonaCharacterEditor>>       mCharacterEditor;
+    ::std::shared_ptr<::persona::debug::PersonaDebugApi>               mDebugApi;
+    ::std::unique_ptr<::splitscreen::SplitscreenJsonAppearanceManager> mSplitscreenAppearanceManager;
+    ::std::shared_ptr<::persona::AchievementOfferCollectionManager>    mAchievementOfferCollectionManager;
+    ::ll::UntypedStorage<8, 48>                                        mPersonaDefaults;
+    ::std::unordered_map<uint, ::persona::PendingAppearance>           mLoadingPersonaAppearances;
+    ::std::mutex                                                       mLoadingPersonaAppearancesLock;
+    ::std::vector<::PersonaRepository::PendingPieceDownloadBatch>      mPendingPieceDownloadBatches;
+    ::std::unordered_set<::mce::UUID>                                  mAllQueuedPieceDownloads;
+    ::std::mutex                                                       mEmoteParseLock;
+    ::std::vector<uint>                                                mGeneralErrorQueue;
+    int64                                                              mGeneralErrorTimer;
+    bool                                                               mInitialized;
+    ::ll::UntypedStorage<8, 24>                                        mInitPromise;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PersonaRepository();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PersonaRepository() /*override*/ = default;
+    virtual ~PersonaRepository() /*override*/;
 
     virtual bool isInitialized() const /*override*/;
 
@@ -436,11 +444,13 @@ public:
 
     MCNAPI ::PersonaAppearance _createAppearanceFromJson(::Json::Value const& valueAppearance);
 
+#if defined(LL_PLAT_C)
     MCNAPI ::persona::AchievementOfferCollectionManager& _initializeAchievementCollectionOfferManagerIfNeeded(
         ::Bedrock::NotNullNonOwnerPtr<::StoreCatalogRepository> storeRepo,
         ::Social::XboxLiveUser&                                 xboxLiveUser,
         ::IOptionRegistry&                                      options
     );
+#endif
 
     MCNAPI void _processEmotesFromLoadedPieces(
         ::std::vector<::std::string> const&      loadedPieces,
@@ -462,6 +472,16 @@ public:
     MCNAPI ::persona::AchievementOfferCollectionManager&
     getAchievementOfferCollectionManager(::Social::XboxLiveUser& xboxLiveUser, ::IOptionRegistry& options);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::std::string> getCoCoEntityIdentifier(::mce::UUID const& pieceId) const;
+
+    MCNAPI bool isSplitscreenAppearanceManagerReady();
+
+    MCNAPI void onAppResumed();
+
+    MCNAPI void onAppSuspended();
+#endif
+
     MCNAPI void onStoreCatalogReady(
         ::Bedrock::NotNullNonOwnerPtr<::StoreCatalogRepository> storeCatalog,
         ::Bedrock::NotNullNonOwnerPtr<::IContentAcquisition>    contentAcquisition,
@@ -470,9 +490,33 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PersonaRepository(::PersonaRepository const&) = default;
+
+    ::PersonaRepository& operator=(::PersonaRepository const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PersonaRepository();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Core::PathBuffer<::std::string> getPersonaDevPath();
+
+    MCNAPI static ::Core::PathBuffer<::std::string> getPersonaPath();
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::IPersonaImageProvider>                imageProvider,
         ::std::unique_ptr<::IPersonaRenderResourceProvider>       renderResourceProvider,
         ::std::shared_ptr<::ISkinRepository>                      skinRepository,
@@ -484,6 +528,12 @@ public:
         ::Bedrock::NonOwnerPointer<::TextureHotReloader>          textureReloader,
         ::std::shared_ptr<::GeometryGroup>                        skinGeometryGroup
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -719,5 +769,21 @@ public:
     MCNAPI ::std::shared_ptr<::persona::debug::PersonaDebugApi> $getPersonaDebugApi();
 
     MCNAPI ::PersonaCharacter& $_addCharacter(::persona::ProfileType profileType, ::std::string const& playFabId);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForIPersonaCharacterEditor();
+
+    MCNAPI static void** $vftableForIPersonaPiecePackLoader();
+
+    MCNAPI static void** $vftableForIPersonaPieceProvider();
+
+    MCNAPI static void** $vftableForICharacterCollection();
+#endif
     // NOLINTEND
 };

@@ -5,6 +5,10 @@
 // auto generated inclusion list
 #include "mc/client/gui/EmptyProgressHandler.h"
 #include "mc/client/gui/ProgressAnimation.h"
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/ProgressHandler.h"
+#include "mc/client/gui/ProgressHandlerType.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -16,14 +20,10 @@ class EduCloudFetchProgressHandler : public ::EmptyProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayScreenModel>>   mPlayScreenModel;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mEduCloudFetchStartTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::milliseconds const>       mDisplayInterval;
+    ::std::shared_ptr<::PlayScreenModel>    mPlayScreenModel;
+    ::std::chrono::steady_clock::time_point mEduCloudFetchStartTime;
+    ::std::chrono::milliseconds const       mDisplayInterval;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduCloudFetchProgressHandler();
 
 public:
     // virtual functions
@@ -39,6 +39,8 @@ public:
     virtual ::std::string getName() const /*override*/;
 
     virtual ::ProgressAnimation showLoadingBar() const /*override*/;
+
+    virtual ~EduCloudFetchProgressHandler() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -48,9 +50,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduCloudFetchProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::PlayScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::PlayScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

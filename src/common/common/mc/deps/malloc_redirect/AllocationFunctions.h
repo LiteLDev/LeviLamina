@@ -12,8 +12,8 @@ struct AllocationFunctions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Bedrock::MallocRedirect::RegularAllocationFunctions> regular;
-    ::ll::TypedStorage<8, 32, ::Bedrock::MallocRedirect::AlignedAllocationFunctions> aligned;
+    ::Bedrock::MallocRedirect::RegularAllocationFunctions regular;
+    ::Bedrock::MallocRedirect::AlignedAllocationFunctions aligned;
     // NOLINTEND
 };
 

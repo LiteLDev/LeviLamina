@@ -13,31 +13,41 @@ struct ScriptSoundDefinitionFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                         mMinDuration;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                         mMaxDuration;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mGenres;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mMoods;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mArtists;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mTitles;
-    ::ll::TypedStorage<8, 72, ::std::optional<::std::unordered_map<::std::string, ::std::vector<::std::string>>>> mTags;
+    ::std::optional<float>                                                             mMinDuration;
+    ::std::optional<float>                                                             mMaxDuration;
+    ::std::optional<::std::vector<::std::string>>                                      mGenres;
+    ::std::optional<::std::vector<::std::string>>                                      mMoods;
+    ::std::optional<::std::vector<::std::string>>                                      mArtists;
+    ::std::optional<::std::vector<::std::string>>                                      mTitles;
+    ::std::optional<::std::unordered_map<::std::string, ::std::vector<::std::string>>> mTags;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSoundDefinitionFilter();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptSoundDefinitionFilter(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter const&);
 
+    MCNAPI ~ScriptSoundDefinitionFilter();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptSoundDefinitionFilter&
+    operator=(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter const&);
+#endif
+
     MCNAPI ::ScriptModuleMinecraft::ScriptSoundDefinitionFilter&
     operator=(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter&&);
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptSoundDefinitionFilter&
-    operator=(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter const&);
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptSoundDefinitionFilter(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter&&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~ScriptSoundDefinitionFilter();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptSoundDefinitionFilter& operator=(ScriptSoundDefinitionFilter const&);
+#endif
     // NOLINTEND
 
 public:
@@ -49,13 +59,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

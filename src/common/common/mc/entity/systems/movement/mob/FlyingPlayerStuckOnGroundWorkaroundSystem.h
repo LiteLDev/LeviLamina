@@ -8,6 +8,7 @@ class EntitySystems;
 // clang-format on
 
 namespace FlyingPlayerStuckOnGroundWorkaroundSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerSystem(::EntitySystems& systemRegistry);

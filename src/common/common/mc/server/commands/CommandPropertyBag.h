@@ -9,13 +9,14 @@
 // clang-format off
 class BlockPos;
 class Vec3;
+namespace Json { class Value; }
 // clang-format on
 
 class CommandPropertyBag : public ::PropertyBag {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CommandPropertyBag() = default;
+    virtual ~CommandPropertyBag();
     // NOLINTEND
 
 public:
@@ -23,7 +24,31 @@ public:
     // NOLINTBEGIN
     MCNAPI void set(::std::string const& key, ::BlockPos const& pos);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void set(::std::string const& key, ::Json::Value const& val);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void set(::std::string const& key, ::Vec3 size);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void set(::std::string const& key, ::Vec3 const size);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CommandPropertyBag() = default;
+
+    explicit CommandPropertyBag(::Json::Value const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

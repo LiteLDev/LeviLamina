@@ -8,27 +8,41 @@ struct NetworkAdapter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>    mUnk10ab0a;
-    ::ll::UntypedStorage<4, 4>    mUnk9967c7;
+    ::ll::UntypedStorage<4, 4>    mUnk8fcc12;
+    ::ll::UntypedStorage<4, 4>    mUnkeb7dce;
     ::ll::UntypedStorage<1, 1>    mUnk4ed148;
-    ::ll::UntypedStorage<8, 2856> mUnk165a44;
+    ::ll::UntypedStorage<8, 2856> mUnk83b35c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkAdapter& operator=(NetworkAdapter const&);
-    NetworkAdapter(NetworkAdapter const&);
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI NetworkAdapter();
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint GetNumberOfAddresses();
+
+    MCNAPI ::RakNet::NetworkAdapter& operator=(::RakNet::NetworkAdapter&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NetworkAdapter& operator=(NetworkAdapter const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    NetworkAdapter& operator=(NetworkAdapter const&);
+    NetworkAdapter(NetworkAdapter const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };
 

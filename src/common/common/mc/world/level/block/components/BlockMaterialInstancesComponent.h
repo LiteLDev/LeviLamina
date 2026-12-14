@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/block/BlockRenderLayer.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -15,12 +18,8 @@ struct BlockMaterialInstancesComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::BlockMaterialInstance>> mMaterials;
+    ::std::unordered_map<::HashedString, ::BlockMaterialInstance> mMaterials;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockMaterialInstancesComponent();
 
 public:
     // member functions
@@ -28,11 +27,21 @@ public:
     MCNAPI explicit BlockMaterialInstancesComponent(
         ::BlockMaterialInstancesDescription const& blockMaterialInstancesDescription
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockRenderLayer getRenderLayer() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockMaterialInstancesComponent() = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockMaterialInstancesDescription const& blockMaterialInstancesDescription);
+    MCNAPI void* $constructor(::BlockMaterialInstancesDescription const& blockMaterialInstancesDescription);
     // NOLINTEND
 };

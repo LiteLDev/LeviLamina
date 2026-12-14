@@ -3,15 +3,19 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/particlesystem/particle/components/EffectComponentBase.h"
 #include "mc/client/particlesystem/particle/components/ParticleInitialComponentBase.h"
 #include "mc/util/molang/ExpressionNode.h"
+#if defined(LL_PLAT_C)
+#include "mc/util/molang/IComplexExpression.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ConstDeserializeDataParams;
 namespace ParticleSystem { struct CommonParticle; }
 namespace SharedTypes::v1_20_80 { struct ParticleEffectComponent; }
+struct ConstDeserializeDataParams;
 // clang-format on
 
 namespace ParticleSystem {
@@ -20,8 +24,8 @@ class ParticleInitialSpeedComponent : public ::ParticleSystem::ParticleInitialCo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::std::array<::ExpressionNode, 3>> mSpeedExpr;
-    ::ll::TypedStorage<1, 1, bool>                               mOverrideInitialDirection;
+    ::std::array<::ExpressionNode, 3> mSpeedExpr;
+    bool                              mOverrideInitialDirection;
     // NOLINTEND
 
 public:
@@ -34,6 +38,22 @@ public:
     virtual void parseJson(::ConstDeserializeDataParams const& deserializeDataParams) /*override*/;
 
     virtual void setInitialState(::ParticleSystem::CommonParticle& particle, ::RenderParams& renderParams) /*override*/;
+
+    virtual ~ParticleInitialSpeedComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ParticleInitialSpeedComponent() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -46,6 +66,14 @@ public:
     MCNAPI void $parseJson(::ConstDeserializeDataParams const& deserializeDataParams);
 
     MCNAPI void $setInitialState(::ParticleSystem::CommonParticle& particle, ::RenderParams& renderParams);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/world/item/FertilizerItem.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/item/FertilizerType.h"
+#include "mc/world/item/Item.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -15,14 +19,26 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual void fixupCommon(::ItemStackBase& stack) const /*override*/;
+
+    virtual ~RapidFertilizerItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RapidFertilizerItem(::std::string const&, int, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RapidFertilizerItem();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $fixupCommon(::ItemStackBase& stack) const;
-
-
     // NOLINTEND
 
 public:

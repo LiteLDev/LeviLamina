@@ -22,21 +22,17 @@ class OldWorldsQuery : public ::OreUI::QueryBase<::OreUI::OldWorldsQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::StorageManager::WorldConverter>>        mStorageWorldConverter;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mOldWorldsFetchedSubscription;
-    ::ll::TypedStorage<1, 1, ::StorageManager::ContentType>                               mType;
-    ::ll::TypedStorage<8, 296, ::OreUI::StorageContentCommonProperties>                   mCommon;
+    ::std::shared_ptr<::StorageManager::WorldConverter>        mStorageWorldConverter;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::Bedrock::PubSub::Subscription                            mOldWorldsFetchedSubscription;
+    ::StorageManager::ContentType                              mType;
+    ::OreUI::StorageContentCommonProperties                    mCommon;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OldWorldsQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OldWorldsQuery() /*override*/ = default;
+    virtual ~OldWorldsQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -48,9 +44,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OldWorldsQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, ::std::string const& type);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, ::std::string const& type);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

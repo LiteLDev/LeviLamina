@@ -12,27 +12,44 @@ struct MessToken {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk325db6;
-    ::ll::UntypedStorage<8, 32> mUnkcdb8ea;
-    ::ll::UntypedStorage<8, 32> mUnkcc6428;
-    ::ll::UntypedStorage<8, 32> mUnk7a5ce8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkdd9a05;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk4fbce8;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka9cd2a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkae67d1;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MessToken& operator=(MessToken const&);
-    MessToken();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI MessToken(::MessToken const&);
 
+    MCNAPI ~MessToken();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isExpired() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::MessToken& operator=(::MessToken&&);
+#endif
 
     MCNAPI ::std::string toString() const;
 
-    MCNAPI ~MessToken();
+#if defined(LL_PLAT_A)
+    MCNAPI MessToken(::MessToken&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MessToken() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MessToken& operator=(MessToken const&);
     // NOLINTEND
 
 public:
@@ -48,12 +65,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::MessToken const&);
+    MCNAPI void* $constructor(::MessToken const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::MessToken&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

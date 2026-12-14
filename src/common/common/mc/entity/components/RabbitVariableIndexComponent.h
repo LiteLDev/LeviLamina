@@ -9,6 +9,12 @@ struct RabbitVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mJumpRotation;
+    ::MolangVariableIndex mJumpRotation;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RabbitVariableIndexComponent() = default;
     // NOLINTEND
 };

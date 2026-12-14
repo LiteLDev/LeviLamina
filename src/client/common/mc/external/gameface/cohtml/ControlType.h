@@ -4,7 +4,7 @@
 
 namespace cohtml::TextInputControlType {
 
-enum class ControlType : int {
+enum class ControlType : LL_PLATVAL_SC(uint, int){
     TextInput = 0,
     Other     = 1,
 };

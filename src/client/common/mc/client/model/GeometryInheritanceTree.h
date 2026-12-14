@@ -23,22 +23,48 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                                                          mName;
-        ::ll::TypedStorage<8, 32, ::std::string>                                                          mFileName;
-        ::ll::TypedStorage<8, 112, ::ModelParent>                                                         mModelParent;
-        ::ll::TypedStorage<8, 24, ::std::vector<::GeometryInheritanceTree::GeometryInheritanceTreeNode*>> mChildren;
-        ::ll::TypedStorage<1, 1, bool>                                                                    mIsVisited;
+        ::std::string                                                          mName;
+        ::std::string                                                          mFileName;
+        ::ModelParent                                                          mModelParent;
+        ::std::vector<::GeometryInheritanceTree::GeometryInheritanceTreeNode*> mChildren;
+        bool                                                                   mIsVisited;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~GeometryInheritanceTreeNode();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        GeometryInheritanceTreeNode(::std::string const&, ::std::string const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        GeometryInheritanceTreeNode();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::Json::Value>>> mLoadedJsonFiles;
-    ::ll::
-        TypedStorage<8, 64, ::std::unordered_map<::std::string, ::GeometryInheritanceTree::GeometryInheritanceTreeNode>>
-                                            mNodes;
-    ::ll::TypedStorage<8, 80, ::std::mutex> mNodeLock;
+    ::std::vector<::std::unique_ptr<::Json::Value>>                                             mLoadedJsonFiles;
+    ::std::unordered_map<::std::string, ::GeometryInheritanceTree::GeometryInheritanceTreeNode> mNodes;
+    ::std::mutex                                                                                mNodeLock;
     // NOLINTEND
 
 public:
@@ -58,5 +84,24 @@ public:
         ::std::weak_ptr<::GeometryGroup> weakGeometryGroup,
         ::std::function<void(::std::weak_ptr<::GeometryGroup>, ::std::string const&, ::ModelParent const&)> callback
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GeometryInheritanceTree() = default;
+
+    GeometryInheritanceTree(::GeometryInheritanceTree&&) = default;
+
+    ~GeometryInheritanceTree() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    GeometryInheritanceTree& operator=(GeometryInheritanceTree const&);
+    GeometryInheritanceTree(GeometryInheritanceTree const&);
+#endif
     // NOLINTEND
 };

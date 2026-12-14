@@ -16,12 +16,12 @@ class WorldTemplateLevelData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::ContentIdentity> mPremiumTemplateContentIdentity;
-    ::ll::TypedStorage<8, 48, ::PackIdVersion>   mWorldTemplateIdentity;
-    ::ll::TypedStorage<8, 32, ::BaseGameVersion> mBaseGameVersion;
-    ::ll::TypedStorage<8, 32, ::BaseGameVersion> mMaxBaseGameVersion;
-    ::ll::TypedStorage<1, 1, bool>               mIsFromWorldTemplate;
-    ::ll::TypedStorage<1, 1, bool>               mIsWorldTemplateOptionLocked;
+    ::ContentIdentity mPremiumTemplateContentIdentity;
+    ::PackIdVersion   mWorldTemplateIdentity;
+    ::BaseGameVersion mBaseGameVersion;
+    ::BaseGameVersion mMaxBaseGameVersion;
+    bool              mIsFromWorldTemplate;
+    bool              mIsWorldTemplateOptionLocked;
     // NOLINTEND
 
 public:
@@ -29,14 +29,81 @@ public:
     // NOLINTBEGIN
     MCNAPI WorldTemplateLevelData();
 
+#if defined(LL_PLAT_A)
+    MCNAPI WorldTemplateLevelData(
+        bool                     isFromWorldTemplate,
+        bool                     isWorldTemplateOptionLocked,
+        ::BaseGameVersion const& baseGameVersion,
+        ::BaseGameVersion const& maxBaseGameVersion
+    );
+#endif
+
     MCNAPI void _getTagData(::CompoundTag const& tag);
 
     MCNAPI void _setTagData(::CompoundTag& tag) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BaseGameVersion const& getBaseGameVersion() const;
+
+    MCNAPI void getTagData(::CompoundTag const& tag);
+
+    MCNAPI ::PackIdVersion const& getWorldTemplateIdentity() const;
+
+    MCNAPI bool isFromWorldTemplate() const;
+
+    MCNAPI bool isWorldTemplateOptionLocked() const;
+
+    MCNAPI void setBaseGameVersion(::BaseGameVersion const& baseGameVersion);
+
+    MCNAPI void setContentIdentity(::ContentIdentity const& contentIdentity);
+
+    MCNAPI void setIsFromWorldTemplate(bool isFromWorldTemplate);
+
+    MCNAPI void setIsWorldTemplateOptionLocked(bool isWorldTemplateOptionLocked);
+
+    MCNAPI void setMaxBaseGameVersion(::BaseGameVersion const& maxBaseGameVersion);
+
+    MCNAPI void setTagData(::CompoundTag& tag) const;
+
+    MCNAPI void setWorldTemplateIdentity(::PackIdVersion const& identity);
+
+    MCNAPI ~WorldTemplateLevelData();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    WorldTemplateLevelData(
+        bool                     isFromWorldTemplate,
+        bool                     isWorldTemplateOptionLocked,
+        ::BaseGameVersion const& baseGameVersion,
+        ::BaseGameVersion const& maxBaseGameVersion
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        bool                     isFromWorldTemplate,
+        bool                     isWorldTemplateOptionLocked,
+        ::BaseGameVersion const& baseGameVersion,
+        ::BaseGameVersion const& maxBaseGameVersion
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

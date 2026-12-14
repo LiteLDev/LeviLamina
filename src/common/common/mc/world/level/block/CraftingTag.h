@@ -8,6 +8,7 @@ class HashedString;
 // clang-format on
 
 namespace CraftingTag {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::HashedString const& CARTOGRAPHY_TABLE();

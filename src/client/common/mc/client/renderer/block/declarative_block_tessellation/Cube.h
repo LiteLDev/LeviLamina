@@ -13,10 +13,22 @@ struct Cube {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::DeclarativeBlockTessellation::CubePoint>              mOrigin;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                             mSize;
-    ::ll::TypedStorage<4, 24, ::DeclarativeBlockTessellation::CubePoint>              mMax;
-    ::ll::TypedStorage<8, 192, ::std::array<::DeclarativeBlockTessellation::Face, 6>> mFaces;
+    ::DeclarativeBlockTessellation::CubePoint             mOrigin;
+    ::BlockPos                                            mSize;
+    ::DeclarativeBlockTessellation::CubePoint             mMax;
+    ::std::array<::DeclarativeBlockTessellation::Face, 6> mFaces;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Cube(::DeclarativeBlockTessellation::CubePoint, ::BlockPos, ::std::array<::DeclarativeBlockTessellation::Face, 6>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Cube();
     // NOLINTEND
 };
 

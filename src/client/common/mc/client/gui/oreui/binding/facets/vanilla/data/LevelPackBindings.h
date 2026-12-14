@@ -12,6 +12,7 @@ class IEntitlementManager;
 class LevelDataWrapper;
 namespace OreUI { class IResourceAllowList; }
 namespace World { struct PackDetails; }
+namespace World { struct WorldPacksData; }
 // clang-format on
 
 namespace OreUI {
@@ -20,23 +21,25 @@ struct LevelPackBindings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsDirty;
-    ::ll::TypedStorage<8, 8, ::LevelDataWrapper*>                                         mWorldData;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>>       mEntitlementManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsTrialMode;
-    ::ll::TypedStorage<8, 128, ::World::PackCollection>                                   mTexturePacks;
-    ::ll::TypedStorage<8, 128, ::World::PackCollection>                                   mBehaviorPacks;
-    ::ll::TypedStorage<1, 1, bool> mIsRealmsPlusSubscriptionActive;
+    bool                                                       mIsDirty;
+    ::LevelDataWrapper*                                        mWorldData;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>       mEntitlementManager;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    bool                                                       mIsTrialMode;
+    ::World::PackCollection                                    mTexturePacks;
+    ::World::PackCollection                                    mBehaviorPacks;
+    bool                                                       mIsRealmsPlusSubscriptionActive;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void _addPackIconPathToAllowList(
         ::World::PackCollection&                                   packCollection,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
+#endif
 
     MCNAPI ::std::vector<::World::PackDetails> const& getActiveBehaviorPacks() const;
 
@@ -55,6 +58,36 @@ public:
     MCNAPI bool isRealmsPlusSubscriptionActive();
 
     MCNAPI bool isRealmsPlusSupported() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~LevelPackBindings();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LevelPackBindings(
+        ::World::WorldPacksData const&,
+        ::LevelDataWrapper&,
+        bool,
+        ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelPackBindings();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

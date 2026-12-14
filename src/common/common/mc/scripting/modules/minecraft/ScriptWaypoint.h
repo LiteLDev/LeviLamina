@@ -3,20 +3,21 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/scripting/modules/minecraft/ScriptDimensionLocation.h"
 #include "mc/scripting/modules/minecraft/ScriptRGB.h"
 #include "mc/scripting/modules/minecraft/ScriptWaypointTextureSelector.h"
 
 // auto generated forward declare list
 // clang-format off
 class ServerWaypoint;
-namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
+#endif
+namespace ScriptModuleMinecraft { struct ScriptDimensionLocation; }
 namespace ScriptModuleMinecraft { struct ScriptInvalidWaypointError; }
 namespace ScriptModuleMinecraft { struct ScriptInvalidWaypointTextureSelectorError; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -33,30 +34,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::ScriptModuleMinecraft::ScriptWaypointTextureSelector> mTextureSelector;
-    ::ll::TypedStorage<8, 32, ::std::optional<::ScriptModuleMinecraft::ScriptRGB>>    mColor;
-    ::ll::TypedStorage<1, 1, bool>                                                    mIsEnabled;
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope const>                   mScope;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<
-            void(::std::variant<
-                 bool,
-                 ::std::optional<::ScriptModuleMinecraft::ScriptRGB>,
-                 ::ScriptModuleMinecraft::ScriptWaypointTextureSelector,
-                 ::ScriptModuleMinecraft::ScriptDimensionLocation> const&),
-            ::Bedrock::PubSub::ThreadModel::MultiThreaded,
-            0>>
-        mOnSetPropertyEvent;
-    ::ll::TypedStorage<8, 128, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mOnRemoveEvent;
+    ::ScriptModuleMinecraft::ScriptWaypointTextureSelector mTextureSelector;
+    ::std::optional<::ScriptModuleMinecraft::ScriptRGB>    mColor;
+    bool                                                   mIsEnabled;
+    ::Scripting::WeakLifetimeScope const                   mScope;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>        mOnSetPropertyEvent;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>        mOnRemoveEvent;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptWaypoint() = default;
+    virtual ~ScriptWaypoint();
 
     virtual ::std::unique_ptr<::ServerWaypoint> createWaypoint() const = 0;
 
@@ -70,9 +59,76 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptWaypoint(
+        ::Scripting::WeakLifetimeScope const&                         scope,
+        ::ScriptModuleMinecraft::ScriptWaypointTextureSelector const& textureSelector,
+        ::std::optional<::ScriptModuleMinecraft::ScriptRGB> const&    color
+    );
+
+    MCNAPI ::Bedrock::PubSub::Connector<void()>& getOnRemoveEvent();
+
+    MCNAPI ::Bedrock::PubSub::Connector<void(::std::variant<
+                                             bool,
+                                             ::std::optional<::ScriptModuleMinecraft::ScriptRGB>,
+                                             ::ScriptModuleMinecraft::ScriptWaypointTextureSelector,
+                                             ::ScriptModuleMinecraft::ScriptDimensionLocation> const&)>&
+    getOnSetPropertyEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptWaypoint(
+        ::Scripting::WeakLifetimeScope const&                         scope,
+        ::ScriptModuleMinecraft::ScriptWaypointTextureSelector const& textureSelector,
+        ::std::optional<::ScriptModuleMinecraft::ScriptRGB> const&    color
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWaypoint();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Scripting::WeakLifetimeScope const&                         scope,
+        ::ScriptModuleMinecraft::ScriptWaypointTextureSelector const& textureSelector,
+        ::std::optional<::ScriptModuleMinecraft::ScriptRGB> const&    color
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

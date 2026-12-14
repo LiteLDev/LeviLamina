@@ -3,13 +3,24 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/external/webrtc/PlanarYuv8Buffer.h"
+#endif
 #include "mc/external/webrtc/VideoFrameBuffer.h"
-#include "mc/external/webrtc/scoped_refptr.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace webrtc { template <typename T0> class scoped_refptr; }
+// clang-format on
 
 namespace webrtc {
 
-class I420BufferInterface : public ::webrtc::PlanarYuv8Buffer {
+#if !defined(LL_PLAT_A)
+class I420BufferInterface : public ::webrtc::PlanarYuv8Buffer
+#else
+class I420BufferInterface
+#endif
+{
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -29,7 +40,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -44,8 +57,6 @@ public:
     MCNAPI ::webrtc::scoped_refptr<::webrtc::I420BufferInterface> $ToI420();
 
     MCNAPI ::webrtc::I420BufferInterface const* $GetI420() const;
-
-
     // NOLINTEND
 };
 

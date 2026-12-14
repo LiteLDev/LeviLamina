@@ -8,6 +8,7 @@ class GameEvent;
 // clang-format on
 
 namespace VibrationListenerConstants {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::string const& IN_FLIGHT_VIBRATION_INFO_TAG();

@@ -16,19 +16,15 @@ class UserManagementScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 376, ::UserManagementModalScreenData> mScreenData;
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool)>>      mCallback;
-    ::ll::TypedStorage<1, 1, bool>                              mCallbackResult;
+    ::UserManagementModalScreenData mScreenData;
+    ::std::function<void(bool)>     mCallback;
+    bool                            mCallbackResult;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UserManagementScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UserManagementScreenController() /*override*/ = default;
+    virtual ~UserManagementScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -45,16 +41,34 @@ public:
         ::UserManagementModalScreenData const&    screenData,
         ::std::function<void(bool)>               callback
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+
+    MCNAPI void _registerEventHandlers();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UserManagementScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::UserManagementModalScreenData const&    screenData,
         ::std::function<void(bool)>               callback
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -65,5 +79,15 @@ public:
     MCNAPI ::std::string $getAdditionalScreenInfo() const;
 
     MCNAPI void $onLeave();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

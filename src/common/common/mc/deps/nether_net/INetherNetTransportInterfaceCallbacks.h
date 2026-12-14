@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/cereal/ContextArea.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/nether_net/ESessionError.h"
 #include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Json { class Value; }
 namespace NetherNet { struct NetworkID; }
 namespace cereal { struct SchemaWriter; }
@@ -18,6 +18,10 @@ namespace cereal { struct SchemaWriter; }
 namespace NetherNet {
 
 class INetherNetTransportInterfaceCallbacks {
+public:
+    // INetherNetTransportInterfaceCallbacks inner types define
+    using DiscoveryResponse = ::brstd::move_only_function<bool(::cereal::SchemaWriter&, ::cereal::ContextArea)>;
+
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -28,10 +32,6 @@ public:
     virtual ::Bedrock::Threading::Async<bool>
     OnSessionRequested(::NetherNet::NetworkID, uint64, ::std::string_view, ::std::string_view, bool) = 0;
 
-#ifdef LL_PLAT_S
-    virtual ::Bedrock::Threading::Async<bool>
-    OnSessionResponse(::NetherNet::NetworkID, uint64, ::std::string_view, ::std::string_view, bool);
-#else // LL_PLAT_C
     virtual ::Bedrock::Threading::Async<bool> OnSessionResponse(
         ::NetherNet::NetworkID networkID,
         uint64                 sessionId,
@@ -39,7 +39,6 @@ public:
         ::std::string_view     fingerprintJson,
         bool                   isLan
     );
-#endif
 
     virtual void
     OnSessionOpen(::NetherNet::NetworkID networkID, uint64 sessionId, ::std::string_view assertion, bool isLan) = 0;
@@ -61,10 +60,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI ::Bedrock::Threading::Async<bool>
-    $OnSessionResponse(::NetherNet::NetworkID, uint64, ::std::string_view, ::std::string_view, bool);
-#else // LL_PLAT_C
     MCNAPI ::Bedrock::Threading::Async<bool> $OnSessionResponse(
         ::NetherNet::NetworkID networkID,
         uint64                 sessionId,
@@ -72,9 +67,6 @@ public:
         ::std::string_view     fingerprintJson,
         bool                   isLan
     );
-#endif
-
-
     // NOLINTEND
 };
 

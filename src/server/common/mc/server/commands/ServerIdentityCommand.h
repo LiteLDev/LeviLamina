@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/platform/brstd/move_only_function.h"
+#include "mc/server/commands/Command.h"
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
 #include "mc/server/commands/ServerCommand.h"
 
 // auto generated forward declare list
@@ -28,14 +31,24 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ServerIdentityCommand::Action>       mAction;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::PrivateKeyManager>> mServerIdentityKey;
+    ::ServerIdentityCommand::Action      mAction;
+    ::std::weak_ptr<::PrivateKeyManager> mServerIdentityKey;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const&, ::CommandOutput& output) const /*override*/;
+
+    virtual ~ServerIdentityCommand() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerIdentityCommand() = default;
+
+    explicit ServerIdentityCommand(::std::weak_ptr<::PrivateKeyManager>);
     // NOLINTEND
 
 public:

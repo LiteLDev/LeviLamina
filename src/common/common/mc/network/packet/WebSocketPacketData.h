@@ -6,12 +6,8 @@ struct WebSocketPacketData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mIP;
+    ::std::string mIP;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WebSocketPacketData();
 
 public:
     // member functions
@@ -20,8 +16,14 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WebSocketPacketData() = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& ip);
+    MCNAPI void* $constructor(::std::string const& ip);
     // NOLINTEND
 };

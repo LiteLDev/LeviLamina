@@ -17,22 +17,16 @@ class RTCDataChannelStats : public ::webrtc::RTCStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnkf23494;
-    ::ll::UntypedStorage<8, 40> mUnk12457d;
-    ::ll::UntypedStorage<4, 8>  mUnkbe6535;
-    ::ll::UntypedStorage<8, 40> mUnk47d744;
-    ::ll::UntypedStorage<4, 8>  mUnkc1a4ad;
-    ::ll::UntypedStorage<8, 16> mUnk3363a0;
-    ::ll::UntypedStorage<8, 16> mUnkfec2c6;
-    ::ll::UntypedStorage<4, 8>  mUnk6a9b8d;
-    ::ll::UntypedStorage<8, 16> mUnk76b55c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk982b83;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk77db9e;
+    ::ll::UntypedStorage<4, 8>                     mUnk6d8650;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk1d4c77;
+    ::ll::UntypedStorage<4, 8>                     mUnk6a4ec3;
+    ::ll::UntypedStorage<8, 16>                    mUnke307fb;
+    ::ll::UntypedStorage<8, 16>                    mUnke63fbd;
+    ::ll::UntypedStorage<4, 8>                     mUnk65fcac;
+    ::ll::UntypedStorage<8, 16>                    mUnke78507;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTCDataChannelStats& operator=(RTCDataChannelStats const&);
-    RTCDataChannelStats(RTCDataChannelStats const&);
-    RTCDataChannelStats();
 
 public:
     // virtual functions
@@ -43,13 +37,32 @@ public:
 
     virtual char const* type() const /*override*/;
 
-    virtual ~RTCDataChannelStats() /*override*/ = default;
+    virtual ~RTCDataChannelStats() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RTCDataChannelStats(::std::string id, ::webrtc::Timestamp timestamp);
+
+#if defined(LL_PLAT_A)
+    MCNAPI RTCDataChannelStats(::webrtc::RTCDataChannelStats const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RTCDataChannelStats& operator=(RTCDataChannelStats const&);
+    RTCDataChannelStats();
+    RTCDataChannelStats(RTCDataChannelStats const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    RTCDataChannelStats& operator=(RTCDataChannelStats const&);
+    RTCDataChannelStats();
+#endif
     // NOLINTEND
 
 public:
@@ -61,7 +74,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string id, ::webrtc::Timestamp timestamp);
+    MCNAPI void* $constructor(::std::string id, ::webrtc::Timestamp timestamp);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::RTCDataChannelStats const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -72,8 +97,6 @@ public:
     MCNAPI ::std::unique_ptr<::webrtc::RTCStats> $copy() const;
 
     MCNAPI char const* $type() const;
-
-
     // NOLINTEND
 
 public:

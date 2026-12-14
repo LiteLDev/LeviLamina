@@ -6,8 +6,24 @@ struct NpcDialogueButton {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                mButtonName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mCommands;
-    ::ll::TypedStorage<8, 32, ::std::string>                mURL;
+    ::std::string                mButtonName;
+    ::std::vector<::std::string> mCommands;
+    ::std::string                mURL;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~NpcDialogueButton();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

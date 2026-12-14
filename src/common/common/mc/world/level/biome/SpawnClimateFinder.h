@@ -24,25 +24,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::BlockPos> position;
-        ::ll::TypedStorage<4, 4, int>         iterations;
-        ::ll::TypedStorage<8, 8, int64>       fitness;
+        ::BlockPos position;
+        int        iterations;
+        int64      fitness;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OverworldNoises3d const&>                mNoiseSampler;
-    ::ll::TypedStorage<8, 8, ::DimensionHeightRange const&>             mDimensionHeightRange;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ClimateParameters> const> mTargetClimates;
+    ::OverworldNoises3d const&               mNoiseSampler;
+    ::DimensionHeightRange const&            mDimensionHeightRange;
+    ::std::vector<::ClimateParameters> const mTargetClimates;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SpawnClimateFinder& operator=(SpawnClimateFinder const&);
-    SpawnClimateFinder(SpawnClimateFinder const&);
-    SpawnClimateFinder();
 
 public:
     // member functions
@@ -56,12 +50,23 @@ public:
     MCNAPI int64 _calculateClimateMinFitness(::BlockPos pos) const;
 
     MCNAPI ::SpawnClimateFinder::ResultDetails _findSpawnPositionDetailedResult() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockPos findSpawnPosition() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SpawnClimateFinder& operator=(SpawnClimateFinder const&);
+    SpawnClimateFinder();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::vector<::ClimateParameters> targetClimates,
         ::OverworldNoises3d const&         noiseSampler,
         ::DimensionHeightRange const&      dimensionHeightRange

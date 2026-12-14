@@ -3,9 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/utility/NonOwnerPointer.h"
+#endif
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Connector.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/world/level/storage/ILevelStorageManagerConnector.h"
 #include "mc/world/level/storage/SavedDataStorage.h"
@@ -20,61 +21,34 @@ class IPlayerDeathManagerConnector;
 class LevelStorage;
 class Player;
 class UserStorageChecker;
-namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
 // clang-format on
 
 class LevelStorageManager : public ::ILevelStorageManagerConnector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::LevelStorage>> const> mLevelStorage;
-    ::ll::TypedStorage<8, 80, ::SavedDataStorage>                                                   mSavedDataStorage;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::GameDataSaveTimer>>>               mGameDataSaveTimer;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::UserStorageChecker>>>              mUserStorageChecker;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::LevelStorage&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mSavePublisher;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::LevelStorage&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mSaveGameDataPublisher;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::LevelStorage&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mSaveLevelDataPublisher;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(bool&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mCanStartSaveTimerCheckPublisher;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::LevelStorage&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mOnStartLeaveGamePublisher;
-    ::ll::TypedStorage<8, 128, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-                                                               mOnAppSuspendPublisher;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnPlayerDeathSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnDimensionCreatedSubscription;
-    ::ll::TypedStorage<1, 1, bool>                             mIsLevelTearingDown;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&>            mEventing;
-    ::ll::TypedStorage<4, 4, uint>                             mPollSaveGameStatisticsCount;
+    ::gsl::not_null<::Bedrock::UniqueOwnerPointer<::LevelStorage>> const mLevelStorage;
+    ::SavedDataStorage                                                   mSavedDataStorage;
+    ::gsl::not_null<::std::unique_ptr<::GameDataSaveTimer>>              mGameDataSaveTimer;
+    ::gsl::not_null<::std::unique_ptr<::UserStorageChecker>>             mUserStorageChecker;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                      mSavePublisher;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                      mSaveGameDataPublisher;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                      mSaveLevelDataPublisher;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                      mCanStartSaveTimerCheckPublisher;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                      mOnStartLeaveGamePublisher;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                      mOnAppSuspendPublisher;
+    ::Bedrock::PubSub::Subscription                                      mOnPlayerDeathSubscription;
+    ::Bedrock::PubSub::Subscription                                      mOnDimensionCreatedSubscription;
+    bool                                                                 mIsLevelTearingDown;
+    ::IMinecraftEventing&                                                mEventing;
+    uint                                                                 mPollSaveGameStatisticsCount;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelStorageManager& operator=(LevelStorageManager const&);
-    LevelStorageManager(LevelStorageManager const&);
-    LevelStorageManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LevelStorageManager() /*override*/ = default;
+    virtual ~LevelStorageManager() /*override*/;
 
     virtual ::Bedrock::PubSub::Connector<void(::LevelStorage&)>& getOnSaveConnector() /*override*/;
 
@@ -103,11 +77,27 @@ public:
 
     MCNAPI void _savePlayer(::Player& player);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::LevelStorage> getLevelStorage();
+
+    MCNAPI ::SavedDataStorage& getSavedDataStorage();
+#endif
+
     MCNAPI void initializeWithDimensionManager(::IDimensionManagerConnector& dimensionManagerConnector);
 
     MCNAPI void initializeWithPlayerDeathManager(::IPlayerDeathManagerConnector& playerDeathManagerConnector);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void onAppSuspend();
+
+    MCNAPI void onLevelTearingDown();
+#endif
+
     MCNAPI void onStartLeaveGame();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<void*> requestTimedStorageDeferment();
+#endif
 
     MCNAPI void save(::std::chrono::steady_clock::time_point currentTime);
 
@@ -116,17 +106,35 @@ public:
     MCNAPI void saveLevelData();
 
     MCNAPI void trySaveGameData(::std::chrono::steady_clock::time_point currentTime);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tryStartGameDataSaveTimerIfNotSet(::std::chrono::steady_clock::time_point currentTime);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelStorageManager& operator=(LevelStorageManager const&);
+    LevelStorageManager();
+    LevelStorageManager(LevelStorageManager const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::UniqueOwnerPointer<::LevelStorage> levelStorage,
         ::std::unique_ptr<::GameDataSaveTimer>        gameDataSaveTimer,
         ::std::unique_ptr<::UserStorageChecker>       userStorageChecker,
         ::IMinecraftEventing&                         eventing
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -143,7 +151,13 @@ public:
     MCNAPI ::Bedrock::PubSub::Connector<void(::LevelStorage&)>& $getOnStartLeaveGameConnector();
 
     MCNAPI ::Bedrock::PubSub::Connector<void()>& $getOnAppSuspendConnector();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

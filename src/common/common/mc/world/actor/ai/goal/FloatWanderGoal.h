@@ -18,28 +18,22 @@ class FloatWanderGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>       mMob;
-    ::ll::TypedStorage<4, 12, ::Vec3>      mTargetPos;
-    ::ll::TypedStorage<4, 4, int>          mFloatDuration;
-    ::ll::TypedStorage<4, 4, float>        mTargetXZDist;
-    ::ll::TypedStorage<4, 4, float>        mTargetYDist;
-    ::ll::TypedStorage<4, 4, float>        mSurfaceXZDist;
-    ::ll::TypedStorage<4, 4, float>        mSurfaceYDist;
-    ::ll::TypedStorage<4, 4, float>        mYOffset;
-    ::ll::TypedStorage<1, 1, bool>         mMustReach;
-    ::ll::TypedStorage<1, 1, bool>         mRandomReselect;
-    ::ll::TypedStorage<1, 1, bool>         mUseHomePositionRestriction;
-    ::ll::TypedStorage<1, 1, bool>         mAdditionalCollisionBuffer;
-    ::ll::TypedStorage<1, 1, bool>         mAllowNavigatingThroughLiquids;
-    ::ll::TypedStorage<1, 1, bool>         mNavigateAroundSurface;
-    ::ll::TypedStorage<4, 8, ::FloatRange> mFloatDurationRange;
+    ::Mob&       mMob;
+    ::Vec3       mTargetPos;
+    int          mFloatDuration;
+    float        mTargetXZDist;
+    float        mTargetYDist;
+    float        mSurfaceXZDist;
+    float        mSurfaceYDist;
+    float        mYOffset;
+    bool         mMustReach;
+    bool         mRandomReselect;
+    bool         mUseHomePositionRestriction;
+    bool         mAdditionalCollisionBuffer;
+    bool         mAllowNavigatingThroughLiquids;
+    bool         mNavigateAroundSurface;
+    ::FloatRange mFloatDurationRange;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FloatWanderGoal& operator=(FloatWanderGoal const&);
-    FloatWanderGoal(FloatWanderGoal const&);
-    FloatWanderGoal();
 
 public:
     // virtual functions
@@ -49,6 +43,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~FloatWanderGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -62,9 +58,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FloatWanderGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FloatWanderGoal& operator=(FloatWanderGoal const&);
+    FloatWanderGoal();
+    FloatWanderGoal(FloatWanderGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
@@ -75,8 +85,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

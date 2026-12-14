@@ -11,17 +11,33 @@ struct PreviewedItemEventInformation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                 mPieceIndex;
-    ::ll::TypedStorage<8, 16, ::mce::UUID>                        mPieceId;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mProductId;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mCreatorId;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mCreatorName;
-    ::ll::TypedStorage<4, 4, ::IMinecraftEventing::PromotionType> mPromotionType;
-    ::ll::TypedStorage<1, 1, ::persona::ProfileType>              mProfileType;
-    ::ll::TypedStorage<4, 4, int>                                 mRow;
-    ::ll::TypedStorage<4, 4, int>                                 mCol;
-    ::ll::TypedStorage<8, 8, double>                              mSecondsToLoad;
-    ::ll::TypedStorage<1, 1, bool>                                mIsOwned;
-    ::ll::TypedStorage<1, 1, bool>                                mEventSent;
+    int                                 mPieceIndex;
+    ::mce::UUID                         mPieceId;
+    ::std::string                       mProductId;
+    ::std::string                       mCreatorId;
+    ::std::string                       mCreatorName;
+    ::IMinecraftEventing::PromotionType mPromotionType;
+    ::persona::ProfileType              mProfileType;
+    int                                 mRow;
+    int                                 mCol;
+    double                              mSecondsToLoad;
+    bool                                mIsOwned;
+    bool                                mEventSent;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PreviewedItemEventInformation();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

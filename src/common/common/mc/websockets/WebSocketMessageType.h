@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class WebSocketMessageType : uint {
-    Unknown = 0,
-    Text    = 1,
-    Binary  = 2,
+    UNKNOWN = 0,
+    TEXT    = 1,
+    BINARY  = 2,
 };

@@ -16,13 +16,15 @@ struct ParticleLifetimeKillPlaneComponent : public ::SharedTypes::v1_20_80::Part
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::std::array<float, 4>> mKillPlane;
+    ::std::array<float, 4> mKillPlane;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+    virtual ~ParticleLifetimeKillPlaneComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -35,14 +37,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -15,16 +15,19 @@ struct BackendTextureStorageDependencies {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Gameface::TemporaryTextureHolder&>                             mTemporaryTextureHolder;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Gameface::IRenderingBackendTextureService>&> mTextureService;
-    ::ll::TypedStorage<8, 8, ::Gameface::RenderUtils::BackendRenderConfig&&>                  mConfig;
+    ::Gameface::TemporaryTextureHolder&                             mTemporaryTextureHolder;
+    ::std::unique_ptr<::Gameface::IRenderingBackendTextureService>& mTextureService;
+    ::Gameface::RenderUtils::BackendRenderConfig&&                  mConfig;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     BackendTextureStorageDependencies& operator=(BackendTextureStorageDependencies const&);
-    BackendTextureStorageDependencies(BackendTextureStorageDependencies const&);
     BackendTextureStorageDependencies();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Gameface

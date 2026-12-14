@@ -23,25 +23,50 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk8e1033;
-        ::ll::UntypedStorage<4, 4> mUnk1b3300;
-        ::ll::UntypedStorage<4, 4> mUnk5d3915;
-        ::ll::UntypedStorage<4, 4> mUnkc76f5b;
-        ::ll::UntypedStorage<4, 4> mUnkf9db13;
-        ::ll::UntypedStorage<4, 4> mUnkc40279;
+        ::ll::UntypedStorage<4, 4> mUnk4e1cf9;
+        ::ll::UntypedStorage<4, 4> mUnk73371b;
+        ::ll::UntypedStorage<4, 4> mUnk4d747f;
+        ::ll::UntypedStorage<4, 4> mUnk5edb6e;
+        ::ll::UntypedStorage<4, 4> mUnk2b7ea1;
+        ::ll::UntypedStorage<4, 4> mUnkd41a4f;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI explicit PacketStats(uint id);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        explicit PacketStats(uint id);
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         PacketStats& operator=(PacketStats const&);
-        PacketStats(PacketStats const&);
         PacketStats();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(uint id);
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::PacketObserver::PacketStats> mQueuedStatsInfo;
+    ::PacketObserver::PacketStats mQueuedStatsInfo;
     // NOLINTEND
 
 public:
@@ -56,6 +81,22 @@ public:
     virtual void dataReceivedFrom(::NetworkIdentifier const& source, ::std::string const& data) /*override*/;
 
     virtual void reset();
+
+    virtual ~PacketObserver() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI int getQueuedPacketsRcvdCount();
+
+    MCNAPI int getQueuedPacketsRcvdSize();
+
+    MCNAPI int getQueuedPacketsSentCount();
+
+    MCNAPI int getQueuedPacketsSentSize();
+#endif
     // NOLINTEND
 
 public:
@@ -70,7 +111,13 @@ public:
     MCNAPI void $dataReceivedFrom(::NetworkIdentifier const& source, ::std::string const& data);
 
     MCNAPI void $reset();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

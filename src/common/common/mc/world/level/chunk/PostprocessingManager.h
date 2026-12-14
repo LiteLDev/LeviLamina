@@ -2,14 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/platform/threading/UniqueLock.h"
-
 // auto generated forward declare list
 // clang-format off
 class ChunkPos;
 class ChunkSource;
 class LevelChunk;
+namespace Bedrock::Threading { template <typename T0> class UniqueLock; }
 // clang-format on
 
 class PostprocessingManager {
@@ -24,15 +22,37 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LevelChunk>>                mChunk;
-        ::ll::TypedStorage<8, 16, ::Bedrock::Threading::UniqueLock<::std::mutex>> mChunkLock;
+        ::std::shared_ptr<::LevelChunk> mChunk;
+        ::ll::UntypedStorage<8, 16>     mChunkLock;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        LockedChunk(::std::shared_ptr<::LevelChunk>, ::Bedrock::Threading::UniqueLock<::std::mutex>);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        LockedChunk();
         // NOLINTEND
     };
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::std::optional<::std::vector<::PostprocessingManager::LockedChunk>>
-    tryLock(::ChunkPos const& center, ::ChunkSource& neighborhood);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::std::vector<::PostprocessingManager::LockedChunk>> tryLock(
+        ::ChunkPos const& center,
+        ::ChunkSource&    neighborhood
+    );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PostprocessingManager() = default;
+
+    ~PostprocessingManager() = default;
     // NOLINTEND
 };

@@ -18,8 +18,8 @@ public:
 
     // DcSctpSocketHandoverState inner types define
     enum class SocketState : int {
-        KClosed    = 0,
-        KConnected = 1,
+        kClosed    = 0,
+        kConnected = 1,
     };
 
     struct Capabilities {
@@ -30,82 +30,70 @@ public:
         ::ll::UntypedStorage<1, 1> mUnka4ef5f;
         ::ll::UntypedStorage<1, 1> mUnk690c49;
         ::ll::UntypedStorage<1, 1> mUnk564b7d;
-        ::ll::UntypedStorage<2, 2> mUnkeb86ee;
-        ::ll::UntypedStorage<2, 2> mUnkcd17ad;
+        ::ll::UntypedStorage<2, 2> mUnkf444b6;
+        ::ll::UntypedStorage<2, 2> mUnkf48867;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Capabilities& operator=(Capabilities const&);
-        Capabilities(Capabilities const&);
-        Capabilities();
     };
 
     struct OrderedStream {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk77295c;
-        ::ll::UntypedStorage<4, 4> mUnk9b0497;
+        ::ll::UntypedStorage<4, 4> mUnk720c44;
+        ::ll::UntypedStorage<4, 4> mUnk1f0c2e;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        OrderedStream& operator=(OrderedStream const&);
-        OrderedStream(OrderedStream const&);
-        OrderedStream();
     };
 
     struct OutgoingStream {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk135506;
-        ::ll::UntypedStorage<4, 4> mUnkb04d85;
-        ::ll::UntypedStorage<4, 4> mUnka877ec;
-        ::ll::UntypedStorage<4, 4> mUnk87c8c5;
-        ::ll::UntypedStorage<2, 2> mUnk35be5f;
+        ::ll::UntypedStorage<4, 4> mUnk2ed63e;
+        ::ll::UntypedStorage<4, 4> mUnk9baf68;
+        ::ll::UntypedStorage<4, 4> mUnk914ee7;
+        ::ll::UntypedStorage<4, 4> mUnkff4b8c;
+        ::ll::UntypedStorage<2, 2> mUnk79a8af;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         OutgoingStream& operator=(OutgoingStream const&);
-        OutgoingStream(OutgoingStream const&);
         OutgoingStream();
+#endif
+        // NOLINTEND
     };
 
     struct Transmission {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4>  mUnk856faa;
-        ::ll::UntypedStorage<4, 4>  mUnkb30011;
-        ::ll::UntypedStorage<4, 4>  mUnke1e5c3;
-        ::ll::UntypedStorage<4, 4>  mUnk221d98;
-        ::ll::UntypedStorage<4, 4>  mUnkc1bba8;
-        ::ll::UntypedStorage<4, 4>  mUnk1a65aa;
-        ::ll::UntypedStorage<8, 24> mUnk45285a;
+        ::ll::UntypedStorage<4, 4>  mUnk52c138;
+        ::ll::UntypedStorage<4, 4>  mUnka19520;
+        ::ll::UntypedStorage<4, 4>  mUnkdac8e1;
+        ::ll::UntypedStorage<4, 4>  mUnkbaadd6;
+        ::ll::UntypedStorage<4, 4>  mUnkb422bd;
+        ::ll::UntypedStorage<4, 4>  mUnka8e7ba;
+        ::ll::UntypedStorage<8, 24> mUnkd2bf2a;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Transmission& operator=(Transmission const&);
-        Transmission(Transmission const&);
         Transmission();
+#endif
+        // NOLINTEND
     };
 
     struct UnorderedStream {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkc19cbe;
+        ::ll::UntypedStorage<4, 4> mUnk8cc16f;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        UnorderedStream& operator=(UnorderedStream const&);
-        UnorderedStream(UnorderedStream const&);
-        UnorderedStream();
     };
 
     struct Receive {
@@ -113,40 +101,37 @@ public:
         // member variables
         // NOLINTBEGIN
         ::ll::UntypedStorage<1, 1>  mUnk78b9a3;
-        ::ll::UntypedStorage<4, 4>  mUnkb5717b;
-        ::ll::UntypedStorage<4, 4>  mUnk299dc8;
-        ::ll::UntypedStorage<4, 4>  mUnk90110c;
-        ::ll::UntypedStorage<4, 4>  mUnk6727a2;
-        ::ll::UntypedStorage<8, 24> mUnk7cbebb;
-        ::ll::UntypedStorage<8, 24> mUnka1f827;
+        ::ll::UntypedStorage<4, 4>  mUnkfa3d43;
+        ::ll::UntypedStorage<4, 4>  mUnkea9a00;
+        ::ll::UntypedStorage<4, 4>  mUnk7eb940;
+        ::ll::UntypedStorage<4, 4>  mUnkab8fd3;
+        ::ll::UntypedStorage<8, 24> mUnk8d5a32;
+        ::ll::UntypedStorage<8, 24> mUnk96b054;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Receive& operator=(Receive const&);
-        Receive(Receive const&);
         Receive();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk8611ae;
-    ::ll::UntypedStorage<4, 4>  mUnkf565e1;
-    ::ll::UntypedStorage<4, 4>  mUnk55ee4c;
-    ::ll::UntypedStorage<4, 4>  mUnkabe6a6;
-    ::ll::UntypedStorage<4, 4>  mUnk8dd4c6;
+    ::ll::UntypedStorage<4, 4>  mUnkac3bc4;
+    ::ll::UntypedStorage<4, 4>  mUnk514ad5;
+    ::ll::UntypedStorage<4, 4>  mUnk4ad426;
+    ::ll::UntypedStorage<4, 4>  mUnk44549c;
+    ::ll::UntypedStorage<4, 4>  mUnkf9a4b9;
     ::ll::UntypedStorage<8, 8>  mUnk4185be;
-    ::ll::UntypedStorage<2, 8>  mUnk10d443;
-    ::ll::UntypedStorage<8, 48> mUnk43058d;
-    ::ll::UntypedStorage<8, 72> mUnke3bdc9;
+    ::ll::UntypedStorage<2, 8>  mUnk4ec3dd;
+    ::ll::UntypedStorage<8, 48> mUnk220c2f;
+    ::ll::UntypedStorage<8, 72> mUnkeb6ec5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DcSctpSocketHandoverState& operator=(DcSctpSocketHandoverState const&);
-    DcSctpSocketHandoverState(DcSctpSocketHandoverState const&);
-    DcSctpSocketHandoverState();
 
 public:
     // member functions
@@ -155,9 +140,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DcSctpSocketHandoverState& operator=(DcSctpSocketHandoverState const&);
+    DcSctpSocketHandoverState();
+    DcSctpSocketHandoverState(DcSctpSocketHandoverState const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

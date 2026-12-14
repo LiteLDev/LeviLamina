@@ -16,13 +16,13 @@ struct GuardianAttackGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   mMagicDamage;
-    ::ll::TypedStorage<4, 4, int>   mHardModeExtraMagicDamage;
-    ::ll::TypedStorage<4, 4, int>   mElderExtraMagicDamage;
-    ::ll::TypedStorage<4, 4, float> mMaxRotationX;
-    ::ll::TypedStorage<4, 4, float> mMaxHeadRotationY;
-    ::ll::TypedStorage<4, 4, float> mMinDistance;
-    ::ll::TypedStorage<4, 4, float> mSoundDelayTime;
+    int   mMagicDamage;
+    int   mHardModeExtraMagicDamage;
+    int   mElderExtraMagicDamage;
+    float mMaxRotationX;
+    float mMaxHeadRotationY;
+    float mMinDistance;
+    float mSoundDelayTime;
     // NOLINTEND
 
 public:
@@ -34,7 +34,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

@@ -13,7 +13,7 @@ struct LightEmissionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar> mLightEmission;
+    uchar mLightEmission;
     // NOLINTEND
 
 public:

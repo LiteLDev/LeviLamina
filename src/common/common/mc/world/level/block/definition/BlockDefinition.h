@@ -12,40 +12,44 @@
 // clang-format off
 class CerealDocumentUpgrader;
 class DefinitionEvent;
-struct BlockPermutationDescription;
+#if defined(LL_PLAT_S)
 namespace Core { class Path; }
+#endif
 namespace cereal { struct ReflectionCtx; }
+struct BlockPermutationDescription;
 // clang-format on
 
 struct BlockDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::SemVersion>                                           mFormatVersion;
-    ::ll::TypedStorage<8, 32, ::MinEngineVersion>                                     mMinEngineVersion;
-    ::ll::TypedStorage<8, 24, ::SemVersion>                                           mOriginalJsonVersion;
-    ::ll::TypedStorage<8, 240, ::BlockDescription>                                    mDescription;
-    ::ll::TypedStorage<8, 112, ::BlockComponentGroupDescription>                      mBaseComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPermutationDescription>>           mPermutationDescriptions;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::DefinitionEvent>> mEventHandlers;
+    ::SemVersion                                           mFormatVersion;
+    ::MinEngineVersion                                     mMinEngineVersion;
+    ::SemVersion                                           mOriginalJsonVersion;
+    ::BlockDescription                                     mDescription;
+    ::BlockComponentGroupDescription                       mBaseComponents;
+    ::std::vector<::BlockPermutationDescription>           mPermutationDescriptions;
+    ::std::unordered_map<::std::string, ::DefinitionEvent> mEventHandlers;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI BlockDefinition();
-
-#ifdef LL_PLAT_C
-    MCNAPI BlockDefinition(::BlockDefinition&&);
 #endif
 
     MCNAPI BlockDefinition(::BlockDefinition const&);
 
-    MCNAPI ::BlockDefinition& operator=(::BlockDefinition&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~BlockDefinition();
 
     MCNAPI ::BlockDefinition& operator=(::BlockDefinition const&);
 
-    MCAPI ~BlockDefinition();
+    MCNAPI ::BlockDefinition& operator=(::BlockDefinition&&);
+
+#if !defined(LL_PLAT_S)
+    MCNAPI BlockDefinition(::BlockDefinition&&);
+#endif
     // NOLINTEND
 
 public:
@@ -55,7 +59,7 @@ public:
 
     MCNAPI static void registerBlockDefinitionTypes(::cereal::ReflectionCtx& ctx);
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI static ::std::pair<bool, ::SemVersion> upgradeJson(
         ::cereal::ReflectionCtx const& ctx,
         ::std::string&                 json,
@@ -69,18 +73,20 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
-
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::BlockDefinition&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 #endif
 
-    MCNAPI void* $ctor(::BlockDefinition const&);
+    MCNAPI void* $constructor(::BlockDefinition const&);
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::BlockDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

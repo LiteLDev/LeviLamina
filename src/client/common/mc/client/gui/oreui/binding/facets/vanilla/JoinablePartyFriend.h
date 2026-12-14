@@ -11,8 +11,24 @@ struct JoinablePartyFriend {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>          partyId;
-    ::ll::TypedStorage<8, 688, ::OreUI::SocialPlayer> partyFriend;
+    ::std::string         partyId;
+    ::OreUI::SocialPlayer partyFriend;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~JoinablePartyFriend();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

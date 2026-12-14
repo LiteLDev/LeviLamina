@@ -13,16 +13,11 @@ struct ParticleCurveSimpleBase : public ::SharedTypes::v1_20_80::ParticleCurveBa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                                       mCurveType;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ExpressionNode>> mCurveNodes;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode>                mInputExpr;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode>                mHorizontalRange;
+    ::HashedString                                       mCurveType;
+    ::std::vector<::SharedTypes::Legacy::ExpressionNode> mCurveNodes;
+    ::SharedTypes::Legacy::ExpressionNode                mInputExpr;
+    ::SharedTypes::Legacy::ExpressionNode                mHorizontalRange;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ParticleCurveSimpleBase& operator=(ParticleCurveSimpleBase const&);
-    ParticleCurveSimpleBase();
 
 public:
     // virtual functions
@@ -31,25 +26,49 @@ public:
 
     virtual uint64 _getMaxCurveNodesAllowed();
 
+#if !defined(LL_PLAT_A)
     virtual ~ParticleCurveSimpleBase() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ParticleCurveSimpleBase() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ParticleCurveSimpleBase(::SharedTypes::v1_20_80::ParticleCurveSimpleBase const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void validateNodeListSize();
+
+    MCNAPI ::SharedTypes::v1_20_80::ParticleCurveSimpleBase&
+    operator=(::SharedTypes::v1_20_80::ParticleCurveSimpleBase const&);
+
+    MCNAPI ::SharedTypes::v1_20_80::ParticleCurveSimpleBase&
+    operator=(::SharedTypes::v1_20_80::ParticleCurveSimpleBase&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ParticleCurveSimpleBase& operator=(ParticleCurveSimpleBase const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::ParticleCurveSimpleBase const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleCurveSimpleBase const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -58,8 +77,6 @@ public:
     MCNAPI uint64 $_getMinCurveNodesAllowed();
 
     MCNAPI uint64 $_getMaxCurveNodesAllowed();
-
-
     // NOLINTEND
 
 public:

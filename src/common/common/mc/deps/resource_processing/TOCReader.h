@@ -2,16 +2,14 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/platform/Result.h"
-#include "mc/platform/brstd/function_ref.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock { struct ImplCtor; }
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Core { class File; }
 namespace Core { class FileHandlePool; }
 namespace Core { class PathView; }
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace Bedrock::Resources::Archive {

@@ -14,16 +14,22 @@ struct StorageItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                   mNumSlots;
-    ::ll::TypedStorage<1, 1, bool>                                                  mAllowNestedStorageItem;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ItemDescriptor>> mBannedItems;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ItemDescriptor>> mAllowedItems;
+    int                                                  mNumSlots;
+    bool                                                 mAllowNestedStorageItem;
+    ::std::vector<::SharedTypes::Legacy::ItemDescriptor> mBannedItems;
+    ::std::vector<::SharedTypes::Legacy::ItemDescriptor> mAllowedItems;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_21_60::StorageItemComponent const&) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~StorageItemComponent();
+#endif
     // NOLINTEND
 
 public:
@@ -35,7 +41,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

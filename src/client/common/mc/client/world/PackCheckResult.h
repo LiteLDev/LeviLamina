@@ -11,11 +11,27 @@ struct PackCheckResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::DlcCheckResult>                dlcCheckResult;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>   missingPackIds;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> missingTemplateId;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>   brokenPackIds;
-    ::ll::TypedStorage<8, 32, ::std::string>                  missingPackSize;
+    ::DlcCheckResult               dlcCheckResult;
+    ::std::vector<::std::string>   missingPackIds;
+    ::std::optional<::std::string> missingTemplateId;
+    ::std::vector<::std::string>   brokenPackIds;
+    ::std::string                  missingPackSize;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PackCheckResult();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -9,6 +9,7 @@ struct EntitySystemTickingMode;
 // clang-format on
 
 namespace ClientAcceptanceSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerSystems(::EntitySystems& systems, ::EntitySystemTickingMode const& mode);

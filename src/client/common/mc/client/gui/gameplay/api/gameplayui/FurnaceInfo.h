@@ -8,8 +8,8 @@ struct FurnaceInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> litProgress;
-    ::ll::TypedStorage<4, 4, int> burnProgress;
+    int litProgress;
+    int burnProgress;
     // NOLINTEND
 };
 

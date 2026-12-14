@@ -13,18 +13,6 @@ class Item;
 // clang-format on
 
 class ItemInstance : public ::ItemStackBase {
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    ItemInstance& operator=(ItemInstance const&);
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ItemInstance& operator=(ItemInstance const&);
-    ItemInstance();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -33,54 +21,96 @@ public:
     virtual void reinit(::Item const& item, int count, int auxValue) /*override*/;
 
     virtual void reinit(::std::string_view const name, int count, int auxValue) /*override*/;
+
+    virtual ~ItemInstance() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCAPI ItemInstance();
+#if !defined(LL_PLAT_C)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ItemInstance();
 #endif
 
-    MCAPI ItemInstance(::ItemInstance const& rhs);
+#if defined(LL_PLAT_A)
+    MCNAPI ItemInstance(::Block const& block, int count, ::CompoundTag const* _userData);
 
-    MCAPI explicit ItemInstance(::ItemStackBase const& rhs);
+    MCNAPI ItemInstance(::Item const& item, int count, int auxValue, ::CompoundTag const* _userData);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ItemInstance(::ItemInstance const& rhs);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit ItemInstance(::ItemStackBase const& rhs);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ItemInstance(::std::string_view name, int count, int auxValue, ::CompoundTag const* _userData);
+
+    MCNAPI ::ItemInstance clone() const;
+
+    MCNAPI ::ItemInstance& operator=(::ItemInstance const& rhs);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ItemInstance() = default;
+#endif
+
+#if !defined(LL_PLAT_A)
+    ItemInstance(::Block const& block, int count, ::CompoundTag const* _userData);
+
+    ItemInstance(::Item const& item, int count, int auxValue, ::CompoundTag const* _userData);
+
+    ItemInstance(::std::string_view name, int count, int auxValue, ::CompoundTag const* _userData);
+
+    ::ItemInstance& operator=(::ItemInstance const& rhs) = default;
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::ItemInstance fromTag(::CompoundTag const& tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::ItemInstance fromTag(::CompoundTag const& tag);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::ItemInstance const& EMPTY_ITEM();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::ItemInstance const& EMPTY_ITEM();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCAPI void* $ctor();
+#if !defined(LL_PLAT_C)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor();
 #endif
 
-    MCFOLD void* $ctor(::ItemInstance const& rhs);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Block const& block, int count, ::CompoundTag const* _userData);
 
-    MCFOLD void* $ctor(::ItemStackBase const& rhs);
+    MCNAPI void* $constructor(::Item const& item, int count, int auxValue, ::CompoundTag const* _userData);
+#endif
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void* $constructor(::ItemInstance const& rhs);
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void* $constructor(::ItemStackBase const& rhs);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string_view name, int count, int auxValue, ::CompoundTag const* _userData);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $reinit(::Block const& block, int count);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $reinit(::Block const& block, int count);
 
-    MCAPI void $reinit(::Item const& item, int count, int auxValue);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $reinit(::Item const& item, int count, int auxValue);
 
-    MCAPI void $reinit(::std::string_view const name, int count, int auxValue);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $reinit(::std::string_view const name, int count, int auxValue);
     // NOLINTEND
 
 public:

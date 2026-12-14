@@ -11,33 +11,29 @@
 
 // auto generated forward declare list
 // clang-format off
-struct MinecraftScreenModelContext;
 namespace Bedrock::StorageMigration { class MigrationDetector; }
 namespace Bedrock::StorageMigration { class StorageMigrationService; }
 namespace Bedrock::StorageMigration { class StorageMigrator; }
 namespace Bedrock::StorageMigration { struct ManifestData; }
+struct MinecraftScreenModelContext;
 // clang-format on
 
 class StorageMigrationProgressScreenModel : public ::MainMenuScreenModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 152, ::StorageMigrationStatus>                                         mTransferStatus;
-    ::ll::TypedStorage<4, 4, ::Bedrock::StorageMigration::StorageMigrationType>                  mMigrationType;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Bedrock::StorageMigration::ManifestData>>      mManifest;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Bedrock::StorageMigration::MigrationDetector>> mDetector;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Bedrock::StorageMigration::StorageMigrator>>   mMigrator;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                                      mTaskGroup;
+    ::StorageMigrationStatus                                          mTransferStatus;
+    ::Bedrock::StorageMigration::StorageMigrationType                 mMigrationType;
+    ::std::shared_ptr<::Bedrock::StorageMigration::ManifestData>      mManifest;
+    ::std::shared_ptr<::Bedrock::StorageMigration::MigrationDetector> mDetector;
+    ::std::shared_ptr<::Bedrock::StorageMigration::StorageMigrator>   mMigrator;
+    ::TaskGroup                                                       mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StorageMigrationProgressScreenModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StorageMigrationProgressScreenModel() /*override*/ = default;
+    virtual ~StorageMigrationProgressScreenModel() /*override*/;
     // NOLINTEND
 
 public:
@@ -47,13 +43,47 @@ public:
 
     MCNAPI void beginTransfer();
 
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 getAvailableDiskFreeSpace() const;
+
+    MCNAPI ::StorageMigrationStatus const& getTransferStatus() const;
+#endif
+
     MCNAPI void
     initTransferSystem(::Bedrock::NonOwnerPointer<::Bedrock::StorageMigration::StorageMigrationService> const& service);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void resetTransfer();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StorageMigrationProgressScreenModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::MinecraftScreenModelContext context);
+    MCNAPI void* $constructor(::MinecraftScreenModelContext context);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForIDlcBatcher();
+
+    MCNAPI static void** $vftableForIMainMenuScreenModel();
+#endif
     // NOLINTEND
 };

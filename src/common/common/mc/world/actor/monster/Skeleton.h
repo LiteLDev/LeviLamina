@@ -4,7 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/actor/ActorDamageCause.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/HumanoidMonster.h"
+#include "mc/world/actor/monster/Monster.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,23 +23,19 @@ struct ActorDefinitionIdentifier;
 class Skeleton : public ::HumanoidMonster {
 public:
     // Skeleton inner types define
-    enum class SkeletonType : int {
-        Default = 0,
-        Wither  = 1,
-        Stray   = 2,
-        Bogged  = 3,
-        Parched = 4,
+    enum class SkeletonType : LL_PLATVAL_CA(int, uint){
+        DEFAULT = 0,
+        WITHER  = 1,
+        STRAY   = 2,
+        BOGGED  = 3,
+        PARCHED = 4,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::WitherBoss*> mParentWither;
+    ::WitherBoss* mParentWither;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Skeleton();
 
 public:
     // virtual functions
@@ -53,6 +52,8 @@ public:
     virtual void normalTick() /*override*/;
 
     virtual void getDebugText(::std::vector<::std::string>& outputInfo) /*override*/;
+
+    virtual ~Skeleton() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -63,12 +64,22 @@ public:
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setWitherParent(::WitherBoss* wither);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Skeleton();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -89,8 +100,6 @@ public:
     MCNAPI void $normalTick();
 
     MCNAPI void $getDebugText(::std::vector<::std::string>& outputInfo);
-
-
     // NOLINTEND
 
 public:

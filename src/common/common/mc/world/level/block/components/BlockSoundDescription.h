@@ -15,16 +15,9 @@ struct BlockSoundDescription : public ::NetworkedBlockComponentDescription<::Blo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mSoundType;
+    ::std::string mSoundType;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    BlockSoundDescription();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -40,8 +33,24 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI BlockSoundDescription();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI explicit BlockSoundDescription(::std::string_view soundType);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockSoundDescription() = default;
+#endif
+
+#if defined(LL_PLAT_S)
+    explicit BlockSoundDescription(::std::string_view soundType);
 #endif
     // NOLINTEND
 
@@ -60,15 +69,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::string_view soundType);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::string_view soundType);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -79,8 +92,6 @@ public:
     MCNAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
 
     MCNAPI void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
-
-
     // NOLINTEND
 
 public:

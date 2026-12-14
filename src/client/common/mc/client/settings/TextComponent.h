@@ -10,13 +10,9 @@ namespace Settings {
 
 class TextComponent : public ::Settings::Component<::Settings::TextComponent> {
 public:
-    // prevent constructor by default
-    TextComponent();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TextComponent() /*override*/ = default;
+    virtual ~TextComponent() /*override*/;
 
     virtual ::Settings::ComponentState getDefaultState() const /*override*/;
     // NOLINTEND
@@ -28,9 +24,36 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TextComponent(::Settings::TextComponent const&) = default;
+
+    TextComponent(::Settings::TextComponent&&) = default;
+
+    ::Settings::TextComponent& operator=(::Settings::TextComponent const&) = default;
+
+    ::Settings::TextComponent& operator=(::Settings::TextComponent&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextComponent();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view id, ::std::string_view name, ::std::optional<::std::string> description);
+    MCNAPI void*
+    $constructor(::std::string_view id, ::std::string_view name, ::std::optional<::std::string> description);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

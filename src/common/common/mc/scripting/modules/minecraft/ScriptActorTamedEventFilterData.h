@@ -5,14 +5,21 @@
 // auto generated inclusion list
 #include "mc/scripting/modules/minecraft/actor/ScriptActorData.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class Actor;
+#endif
+// clang-format on
+
 namespace ScriptModuleMinecraft::EventFilters {
 
 struct ScriptActorTamedEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mActorData;
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mTamingActorData;
+    ::ScriptModuleMinecraft::ScriptActorData mActorData;
+    ::ScriptModuleMinecraft::ScriptActorData mTamingActorData;
     // NOLINTEND
 
 public:
@@ -22,9 +29,18 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ScriptModuleMinecraft::EventFilters::ScriptActorTamedEventFilterData
+    create(::Actor const& actor, ::Actor const& tamingActor);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

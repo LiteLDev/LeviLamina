@@ -25,16 +25,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnkb87fa2;
-        ::ll::UntypedStorage<8, 8> mUnkd37bfa;
-        ::ll::UntypedStorage<8, 8> mUnk72e4fc;
+        ::ll::UntypedStorage<8, 8> mUnk2d05fe;
+        ::ll::UntypedStorage<8, 8> mUnkd31880;
+        ::ll::UntypedStorage<8, 8> mUnk1a05ae;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        AlrDetectorConfig& operator=(AlrDetectorConfig const&);
-        AlrDetectorConfig(AlrDetectorConfig const&);
-        AlrDetectorConfig();
 
     public:
         // member functions
@@ -43,52 +37,67 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        AlrDetectorConfig& operator=(AlrDetectorConfig const&);
+        AlrDetectorConfig();
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::webrtc::FieldTrialsView const& key_value_config);
+        MCNAPI void* $constructor(::webrtc::FieldTrialsView const& key_value_config);
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnk549fb8;
-    ::ll::UntypedStorage<8, 24> mUnk783c87;
-    ::ll::UntypedStorage<8, 16> mUnk64aa48;
-    ::ll::UntypedStorage<8, 32> mUnka7d0ff;
-    ::ll::UntypedStorage<8, 16> mUnk8d31aa;
+    ::ll::UntypedStorage<8, 40> mUnk1b1922;
+    ::ll::UntypedStorage<8, 24> mUnk6c1ace;
+    ::ll::UntypedStorage<8, 16> mUnkfe0f15;
+    ::ll::UntypedStorage<8, 32> mUnkf12d61;
+    ::ll::UntypedStorage<8, 16> mUnk7ca8e3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AlrDetector& operator=(AlrDetector const&);
-    AlrDetector(AlrDetector const&);
-    AlrDetector();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit AlrDetector(::webrtc::Environment const& env);
 
+    MCNAPI ~AlrDetector();
+
     MCNAPI ::std::optional<::webrtc::Timestamp> GetApplicationLimitedRegionStartTime() const;
 
     MCNAPI void OnBytesSent(::webrtc::DataSize bytes_sent, ::webrtc::Timestamp send_time);
 
     MCNAPI void SetEstimatedBitrate(::webrtc::DataRate bitrate);
+    // NOLINTEND
 
-    MCNAPI ~AlrDetector();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AlrDetector(::webrtc::AlrDetector const&) = default;
+
+    ::webrtc::AlrDetector& operator=(::webrtc::AlrDetector const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AlrDetector();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::Environment const& env);
+    MCNAPI void* $constructor(::webrtc::Environment const& env);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -12,6 +12,6 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SentryEnvelopeItem::Type> type;
+    ::SentryEnvelopeItem::Type type;
     // NOLINTEND
 };

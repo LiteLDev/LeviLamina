@@ -17,9 +17,9 @@ class MemoryReader : public ::bx::ReaderSeekerI {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uchar const*> m_data;
-    ::ll::TypedStorage<8, 8, int64>        m_pos;
-    ::ll::TypedStorage<8, 8, int64>        m_top;
+    uchar const* m_data;
+    int64        m_pos;
+    int64        m_top;
     // NOLINTEND
 
 public:
@@ -33,9 +33,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MemoryReader(void const*, uint);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MemoryReader();
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -49,9 +63,15 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForReaderI();
+#endif
+
     MCNAPI static void** $vftableForSeekerI();
 
-    MCNAPI static void** $vftableForReaderI();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

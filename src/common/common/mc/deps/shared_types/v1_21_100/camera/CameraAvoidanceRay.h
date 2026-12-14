@@ -8,8 +8,8 @@ struct CameraAvoidanceRay {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mAngleRadians;
-    ::ll::TypedStorage<4, 4, float> mWeight;
+    float mAngleRadians;
+    float mWeight;
     // NOLINTEND
 };
 

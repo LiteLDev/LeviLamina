@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
@@ -15,7 +14,9 @@ class BlockPos;
 class EntityContext;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
+class Material;
 namespace BlockEvents { class BlockEntityFallOnEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class HoneyBlock : public ::BlockType {
@@ -36,18 +37,47 @@ public:
     virtual int getExtraRenderLayers() const /*override*/;
 
     virtual ::AABB const& getVisualShape(::Block const&, ::AABB& bufferAABB) const /*override*/;
+
+    virtual ~HoneyBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI HoneyBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+
     MCNAPI void onFallOn(::BlockEvents::BlockEntityFallOnEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HoneyBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HoneyBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void triggerSlidingDownEffects(::Actor& entity, ::BlockPos const& pos, ::Block const& honeyBlock);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void triggerSlidingDownEffects(::Actor& entity, ::BlockPos const& pos, ::Block const& honeyBlock);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
+#endif
     // NOLINTEND
 
 public:
@@ -67,8 +97,6 @@ public:
     MCNAPI int $getExtraRenderLayers() const;
 
     MCNAPI ::AABB const& $getVisualShape(::Block const&, ::AABB& bufferAABB) const;
-
-
     // NOLINTEND
 
 public:

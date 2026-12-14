@@ -8,8 +8,8 @@ struct UniformIntProvider {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mMinInclusive;
-    ::ll::TypedStorage<4, 4, int> mMaxInclusive;
+    int mMinInclusive;
+    int mMaxInclusive;
     // NOLINTEND
 };
 

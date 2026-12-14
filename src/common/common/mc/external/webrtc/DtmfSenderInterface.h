@@ -34,21 +34,27 @@ public:
 
     virtual int comma_delay() const;
 
+#if !defined(LL_PLAT_A)
     virtual ~DtmfSenderInterface() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~DtmfSenderInterface() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $InsertDtmf(::std::string const& tones, int duration, int inter_tone_gap);
-
-
     // NOLINTEND
 };
 

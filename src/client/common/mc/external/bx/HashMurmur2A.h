@@ -8,10 +8,10 @@ class HashMurmur2A {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> m_hash;
-    ::ll::TypedStorage<4, 4, uint> m_tail;
-    ::ll::TypedStorage<4, 4, uint> m_count;
-    ::ll::TypedStorage<4, 4, uint> m_size;
+    uint m_hash;
+    uint m_tail;
+    uint m_count;
+    uint m_size;
     // NOLINTEND
 
 public:

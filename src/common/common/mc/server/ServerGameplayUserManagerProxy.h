@@ -19,6 +19,8 @@ public:
         /*override*/;
 
     virtual bool shouldGeneratePlayerIndex() const /*override*/;
+
+    virtual ~ServerGameplayUserManagerProxy() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -28,7 +30,13 @@ public:
     $validatePlayerName(::std::string const& playerName, ::GameplayUserManager const& gameplayUserManager) const;
 
     MCNAPI bool $shouldGeneratePlayerIndex() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

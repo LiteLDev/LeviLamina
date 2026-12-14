@@ -8,16 +8,41 @@ struct ReportFunctionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk9e209c;
-    ::ll::UntypedStorage<8, 64> mUnk6b63f9;
-    ::ll::UntypedStorage<1, 1>  mUnkbae8df;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk5a5af1;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkc30fc9;
+    ::ll::UntypedStorage<1, 1>                                        mUnkbae8df;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ReportFunctionData();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ReportFunctionData& operator=(ReportFunctionData const&);
-    ReportFunctionData(ReportFunctionData const&);
     ReportFunctionData();
+#endif
+
+#if defined(LL_PLAT_A)
+    ReportFunctionData& operator=(ReportFunctionData const&);
+    ReportFunctionData();
+    ReportFunctionData(ReportFunctionData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace PlayerReportingSignal

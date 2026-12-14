@@ -19,31 +19,61 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mNetherNetId;
-        ::ll::TypedStorage<8, 32, ::std::string> mMessage;
+        ::std::string mNetherNetId;
+        ::std::string mMessage;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~Params();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::JsonRpc::NetherNetMessage::Params> mParams;
+    ::JsonRpc::NetherNetMessage::Params mParams;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetherNetMessage();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI NetherNetMessage(::std::string netherNetId, ::std::string message);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) NetherNetMessage(::std::string netherNetId, ::std::string message);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~NetherNetMessage();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetherNetMessage();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::string netherNetId, ::std::string message);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string netherNetId, ::std::string message);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

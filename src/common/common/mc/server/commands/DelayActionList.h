@@ -25,24 +25,40 @@ public:
     // clang-format on
 
     // DelayActionList inner types define
-    class DelayRequestQueue : public ::MovePriorityQueue<::DelayRequest, ::std::greater<::DelayRequest>> {};
+    class DelayRequestQueue : public ::MovePriorityQueue<::DelayRequest, ::std::greater<::DelayRequest>> {
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI int removeRequestWithAction(
+            ::DimensionDataSerializer          dimensionDataSerializer,
+            ::LevelStorage&                    levelStorage,
+            ::gsl::not_null<::IRequestAction*> actionToRemove
+        );
+#endif
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::DelayActionList::DelayRequestQueue> mDelayRequests;
-    ::ll::TypedStorage<4, 4, ::DimensionDataSerializer>             mDimensionDataSerializer;
+    ::DelayActionList::DelayRequestQueue mDelayRequests;
+    ::DimensionDataSerializer            mDimensionDataSerializer;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DelayActionList() = default;
+    virtual ~DelayActionList();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DelayActionList();
+#endif
+
     MCNAPI void _loadRequests(
         ::Dimension&            dimension,
         ::LevelStorage&         levelStorage,
@@ -50,6 +66,7 @@ public:
         uint64                  currentTick
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::QueueRequestResult _queueRequestOrExecuteAction(
         ::DelayRequest  request,
         ::LevelStorage& levelStorage,
@@ -57,8 +74,27 @@ public:
         uint64          currentTick,
         bool            allowDuplicates
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::QueueRequestResult _queueRequestOrExecuteAction(
+        ::DelayRequest  request,
+        ::LevelStorage& levelStorage,
+        ::Dimension&    dimension,
+        uint64 const    currentTick,
+        bool            allowDuplicates
+    );
+
+    MCNAPI void
+    _saveRequest(::DelayRequest& request, ::std::string const& dimensionPrefix, ::LevelStorage& levelStorage);
+#endif
 
     MCNAPI int clearRequestWithAction(::LevelStorage& levelStorage, ::gsl::not_null<::IRequestAction*> actionToRemove);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    loadRequests(::Dimension& dimension, ::LevelStorage& storage, ::ICommandOriginLoader& loader, uint64 currentTick);
+#endif
 
     MCNAPI ::QueueRequestResult queueRequestOrExecuteAction(
         ::DelayRequest request,
@@ -67,7 +103,35 @@ public:
         bool           allowDuplicates
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI void tick(::ServerLevel& level, ::Dimension& dimension, uint64 currentTick);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tick(::ServerLevel& level, ::Dimension& dimension, uint64 const currentTick);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DelayActionList() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

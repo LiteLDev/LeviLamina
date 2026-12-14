@@ -14,30 +14,26 @@ class ChunkViewSource;
 class Level;
 class LevelChunk;
 class Random;
+namespace LevelChunkTicking { struct Registry; }
 struct Bounds;
 struct DimensionType;
 struct Tick;
-namespace LevelChunkTicking { struct Registry; }
 // clang-format on
 
 class TickingAreaView : public ::ITickingAreaView {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ChunkViewSource>> mTickingArea;
-    ::ll::TypedStorage<4, 4, uint>                                  mPolicyHandle;
-    ::ll::TypedStorage<1, 1, bool>                                  mInfluenceDirty;
-    ::ll::TypedStorage<1, 1, bool>                                  mDoneLoading;
+    ::std::shared_ptr<::ChunkViewSource> mTickingArea;
+    uint                                 mPolicyHandle;
+    bool                                 mInfluenceDirty;
+    bool                                 mDoneLoading;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TickingAreaView();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TickingAreaView() /*override*/ = default;
+    virtual ~TickingAreaView() /*override*/;
 
     virtual void init(::Bounds const& bounds, bool isCircle) /*override*/;
 
@@ -67,7 +63,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI explicit TickingAreaView(::ChunkSource& parent);
+#endif
 
     MCNAPI bool _tickChunk(
         ::Tick const&                  currentTick,
@@ -79,39 +77,63 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit TickingAreaView(::ChunkSource& parent);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TickingAreaView();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::ChunkSource& parent);
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::ChunkSource& parent);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $init(::Bounds const& bounds, bool isCircle);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $init(::Bounds const& bounds, bool isCircle);
 
-    MCAPI void $tick(::Tick const& currentTick, ::BlockSource& region, bool preload, bool randomize);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $tick(::Tick const& currentTick, ::BlockSource& region, bool preload, bool randomize);
 
-    MCAPI void $tickSeasons(::BlockSource& region, ::Random& random);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tickSeasons(::BlockSource& region, ::Random& random);
 
-    MCAPI ::DimensionType $getDimensionId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::DimensionType $getDimensionId() const;
 
-    MCAPI ::Bounds const $getBoundsCopy() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bounds const $getBoundsCopy() const;
 
-    MCAPI bool $isCircle() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isCircle() const;
 
-    MCAPI bool $isDoneLoading() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isDoneLoading() const;
 
-    MCAPI bool $checkInitialLoadDone(::Tick currentLevelTick);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkInitialLoadDone(::Tick currentLevelTick);
 
-    MCAPI bool $checkLoadedChunkNeighborsDone(::BlockSource const& region, bool useDoneLoading) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $checkLoadedChunkNeighborsDone(::BlockSource const& region, bool useDoneLoading) const;
 
-    MCAPI void $move(::Bounds const& bounds);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $move(::Bounds const& bounds);
 
-    MCAPI ::std::unique_ptr<::ChunkViewSource> $createChildSource();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::ChunkViewSource> $createChildSource();
 
-    MCAPI ::std::shared_ptr<::LevelChunk> $getAvailableChunk(::ChunkPos const& cp);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::LevelChunk> $getAvailableChunk(::ChunkPos const& cp);
     // NOLINTEND
 
 public:

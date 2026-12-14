@@ -4,22 +4,22 @@
 
 // auto generated inclusion list
 #include "mc/util/FloatRange.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
 
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
-struct AttackCooldownComponent;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct AttackCooldownComponent;
 // clang-format on
 
 class AttackCooldownDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger> mOnAttackCooldownComplete;
-    ::ll::TypedStorage<4, 8, ::FloatRange>               mCooldownTime;
+    ::ActorDefinitionTrigger mOnAttackCooldownComplete;
+    ::FloatRange             mCooldownTime;
     // NOLINTEND
 
 public:

@@ -23,19 +23,29 @@ public:
 
     virtual void SetRetransmissionMode(int retransmission_mode) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~VCMProtectionCallback();
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~VCMProtectionCallback() = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

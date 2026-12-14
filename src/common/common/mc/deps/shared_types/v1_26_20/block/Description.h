@@ -19,34 +19,31 @@ struct Description {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                               mIdentifier;
-    ::ll::TypedStorage<8, 56, ::SharedTypes::v1_26_20::BlockDefinition::BlockMenuCategory> mMenuCategory;
-    ::ll::TypedStorage<8, 256, ::SharedTypes::v1_26_20::BlockDefinition::States>           mStates;
-    ::ll::TypedStorage<8, 72, ::SharedTypes::v1_26_20::BlockDefinition::Traits>            mTraits;
-    ::ll::TypedStorage<8, 80, ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::VanillaBlockData>>
-        mVanillaBlockData;
+    ::std::string                                                               mIdentifier;
+    ::SharedTypes::v1_26_20::BlockDefinition::BlockMenuCategory                 mMenuCategory;
+    ::SharedTypes::v1_26_20::BlockDefinition::States                            mStates;
+    ::SharedTypes::v1_26_20::BlockDefinition::Traits                            mTraits;
+    ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::VanillaBlockData> mVanillaBlockData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Description();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI Description(::SharedTypes::v1_26_20::BlockDefinition::Description&&);
-
     MCNAPI Description(::SharedTypes::v1_26_20::BlockDefinition::Description const&);
 
-    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::Description&
-    operator=(::SharedTypes::v1_26_20::BlockDefinition::Description&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI Description(::SharedTypes::v1_26_20::BlockDefinition::Description&&);
+#endif
+
+    MCNAPI ~Description();
 
     MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::Description&
     operator=(::SharedTypes::v1_26_20::BlockDefinition::Description const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::Description const&) const;
+    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::Description&
+    operator=(::SharedTypes::v1_26_20::BlockDefinition::Description&&);
 
-    MCNAPI ~Description();
+    MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::Description const&) const;
     // NOLINTEND
 
 public:
@@ -58,15 +55,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::BlockDefinition::Description&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::Description const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::BlockDefinition::Description const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::Description&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

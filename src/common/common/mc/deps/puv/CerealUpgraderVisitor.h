@@ -5,21 +5,22 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/MetaVisitor.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace Puv::internal {
 
 class CerealUpgraderVisitor : public ::cereal::MetaVisitor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 240> mUnkaade51;
-    ::ll::UntypedStorage<8, 8>   mUnkcac3de;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(240, 224)> mUnk57a05c;
+    ::ll::UntypedStorage<8, 8>                       mUnk1e38cd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CerealUpgraderVisitor& operator=(CerealUpgraderVisitor const&);
-    CerealUpgraderVisitor(CerealUpgraderVisitor const&);
-    CerealUpgraderVisitor();
 
 public:
     // virtual functions
@@ -56,13 +57,35 @@ public:
         ::std::shared_ptr<void> const&                                                                    visitorData
     ) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~CerealUpgraderVisitor() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~CerealUpgraderVisitor() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void MetaVisitor(::cereal::ReflectionCtx const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CerealUpgraderVisitor& operator=(CerealUpgraderVisitor const&);
+    CerealUpgraderVisitor();
+    CerealUpgraderVisitor(CerealUpgraderVisitor const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -99,8 +122,6 @@ public:
         ::std::function<void(::entt::meta_data, ::entt::meta_any&, ::entt::meta_data, ::entt::meta_any&)> cb,
         ::std::shared_ptr<void> const&                                                                    visitorData
     );
-
-
     // NOLINTEND
 
 public:

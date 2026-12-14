@@ -18,7 +18,7 @@ class InfestedBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString const> mUninfestedBlockId;
+    ::HashedString const mUninfestedBlockId;
     // NOLINTEND
 
 public:
@@ -32,12 +32,52 @@ public:
         ::BlockPos const&             pos,
         ::ResourceDropsContext const& resourceDropsContext
     ) const /*override*/;
+
+    virtual ~InfestedBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI InfestedBlock(::std::string const& nameId, int id, ::HashedString const& uninfestedBlockId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    InfestedBlock(::std::string const& nameId, int id, ::HashedString const& uninfestedBlockId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InfestedBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void spawnSilverfish(::BlockSource& region, ::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::HashedString const& uninfestedBlockId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -51,8 +91,6 @@ public:
         ::BlockPos const&             pos,
         ::ResourceDropsContext const& resourceDropsContext
     ) const;
-
-
     // NOLINTEND
 
 public:

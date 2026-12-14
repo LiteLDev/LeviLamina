@@ -4,7 +4,7 @@
 
 namespace cohtml::Logging {
 
-enum class Severity : int {
+enum class Severity : LL_PLATVAL_SC(uint, int){
     Trace           = 0,
     Debug           = 1,
     Info            = 2,

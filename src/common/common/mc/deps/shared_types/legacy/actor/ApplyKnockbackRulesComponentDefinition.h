@@ -19,42 +19,36 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilter;
-        ::ll::TypedStorage<4, 4, float>                                      mHorizontalPower;
-        ::ll::TypedStorage<4, 4, float>                                      mVerticalPower;
-        ::ll::TypedStorage<4, 4, float>                                      mVerticalVelocityCap;
-        ::ll::TypedStorage<1, 1, bool>                                       mCheckIfTargetIsImmersedInWater;
+        ::SharedTypes::v1_21_20::FilterGroupData mFilter;
+        float                                    mHorizontalPower;
+        float                                    mVerticalPower;
+        float                                    mVerticalVelocityCap;
+        bool                                     mCheckIfTargetIsImmersedInWater;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI bool operator==(
             ::SharedTypes::Legacy::ApplyKnockbackRulesComponentDefinition::ApplyKnockbackRulesPreset const& other
         ) const;
+#endif
         // NOLINTEND
 
     public:
         // static variables
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI static ::std::string_view const& NAME();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::SharedTypes::Legacy::ApplyKnockbackRulesComponentDefinition::ApplyKnockbackRulesPreset>>
-        mPresets;
-    // NOLINTEND
-
-public:
-    // static variables
-    // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+    ::std::vector<::SharedTypes::Legacy::ApplyKnockbackRulesComponentDefinition::ApplyKnockbackRulesPreset> mPresets;
     // NOLINTEND
 };
 

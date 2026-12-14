@@ -16,16 +16,11 @@ class FontHandle : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::FontRepository>> mFontRepository;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Font>>                    mDefaultFont;
-    ::ll::TypedStorage<8, 8, uint64>                                        mFontId;
-    ::ll::TypedStorage<1, 1, bool>                                          mIsDummyHandle;
+    ::Bedrock::NonOwnerPointer<::FontRepository> mFontRepository;
+    ::std::shared_ptr<::Font>                    mDefaultFont;
+    uint64                                       mFontId;
+    bool                                         mIsDummyHandle;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FontHandle(FontHandle const&);
-    FontHandle();
 
 public:
     // virtual functions
@@ -44,7 +39,29 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::FontRepository> fontRepository
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Font& getFont() const;
+
+    MCNAPI bool isLoaded() const;
+
+    MCNAPI bool isValid() const;
+#endif
+
     MCNAPI ::FontHandle& operator=(::FontHandle const&);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FontHandle() = default;
+
+    explicit FontHandle(bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FontHandle(FontHandle const&);
     // NOLINTEND
 
 public:
@@ -52,15 +69,17 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::FontHandle& INVALID_FONT_HANDLE();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::FontHandle& TEST_FONT_HANDLE();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::FontHandle defaultFont, ::std::string const& newFontAlias);
+    MCNAPI void* $constructor(::FontHandle defaultFont, ::std::string const& newFontAlias);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::Font>                       defaultFont,
         uint64 const                                    fontId,
         ::Bedrock::NotNullNonOwnerPtr<::FontRepository> fontRepository
@@ -70,7 +89,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 
 public:

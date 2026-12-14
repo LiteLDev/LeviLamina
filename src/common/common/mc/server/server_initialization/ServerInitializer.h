@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/resources/ResourceLoadType.h"
 #include "mc/server/server_initialization/IServerInitializer.h"
 
@@ -13,8 +12,10 @@ class IAssetLoadWorkQueue;
 class ResourceLoadManager;
 class ServerNetworkSystem;
 class TaskGroup;
-struct AssetWorkExecutionPolicy;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace ServerInitialization { struct ServerInitResult; }
+struct AssetLoadWorkOptions;
+struct AssetWorkExecutionPolicy;
 // clang-format on
 
 namespace ServerInitialization {
@@ -23,17 +24,11 @@ class ServerInitializer : public ::ServerInitialization::IServerInitializer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>   mUnk158557;
-    ::ll::UntypedStorage<8, 16>  mUnk51034f;
-    ::ll::UntypedStorage<8, 8>   mUnk4229a2;
-    ::ll::UntypedStorage<8, 336> mUnk60f6f2;
+    ::ll::UntypedStorage<1, 1>                       mUnk8be03b;
+    ::ll::UntypedStorage<8, 16>                      mUnk489360;
+    ::ll::UntypedStorage<8, 8>                       mUnk265f06;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(336, 240)> mUnk641e1c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerInitializer& operator=(ServerInitializer const&);
-    ServerInitializer(ServerInitializer const&);
-    ServerInitializer();
 
 public:
     // virtual functions
@@ -63,7 +58,49 @@ public:
 
     virtual void storeAbortToken(::std::shared_ptr<void> token) /*override*/;
 
-    virtual ::std::shared_ptr<void> _abort() /*override*/;
+    virtual ::std::shared_ptr<void> _abort() && /*override*/;
+
+    virtual ~ServerInitializer() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ServerInitializer(::AssetLoadWorkOptions const& ops);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ServerInitializer(::AssetLoadWorkOptions const& ops);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerInitializer& operator=(ServerInitializer const&);
+    ServerInitializer();
+    ServerInitializer(ServerInitializer const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::AssetLoadWorkOptions const& ops);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -94,9 +131,7 @@ public:
 
     MCNAPI void $storeAbortToken(::std::shared_ptr<void> token);
 
-    MCNAPI ::std::shared_ptr<void> $_abort();
-
-
+    MCNAPI ::std::shared_ptr<void> $_abort() &&;
     // NOLINTEND
 
 public:

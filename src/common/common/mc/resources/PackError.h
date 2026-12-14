@@ -14,15 +14,15 @@ class PackError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mErrorParameters;
-    ::ll::TypedStorage<4, 4, int>                           mErrorValue;
-    ::ll::TypedStorage<4, 4, ::PackErrorType>               mPackErrorType;
+    ::std::vector<::std::string> mErrorParameters;
+    int                          mErrorValue;
+    ::PackErrorType              mPackErrorType;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PackError() = default;
+    virtual ~PackError();
 
     virtual ::std::string getLocErrorMessage(::I18n& loc) const;
 
@@ -34,15 +34,37 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::string> const& getErrorParameters() const;
+
+    MCNAPI int getErrorValue() const;
+#endif
+
     MCNAPI ::std::string getEventErrorMessage() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::PackErrorType getPackErrorType() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PackError() = default;
+
+    PackError(::PackErrorType, ::std::vector<::std::string> const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string $getLocErrorMessage(::I18n& loc) const;
-
-
     // NOLINTEND
 
 public:

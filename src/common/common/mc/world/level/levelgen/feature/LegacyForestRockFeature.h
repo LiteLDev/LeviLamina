@@ -5,13 +5,14 @@
 // auto generated inclusion list
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/level/levelgen/feature/Feature.h"
-#include "mc/world/level/levelgen/feature/IFeature.h"
+#include "mc/world/level/levelgen/feature/gamerefs_feature/GameRefsFeature.h"
 
 // auto generated forward declare list
 // clang-format off
 class BlockPos;
 class BlockSource;
 class FeatureRegistry;
+class IFeature;
 class Random;
 // clang-format on
 
@@ -19,17 +20,13 @@ class LegacyForestRockFeature : public ::Feature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::IFeature>> mForestRockFeature;
+    ::WeakRef<::IFeature> mForestRockFeature;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacyForestRockFeature();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LegacyForestRockFeature() /*override*/ = default;
+    virtual ~LegacyForestRockFeature() /*override*/;
 
     virtual bool place(::BlockSource& region, ::BlockPos const& origin, ::Random& random) const /*override*/;
     // NOLINTEND
@@ -41,17 +38,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LegacyForestRockFeature();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::FeatureRegistry const& registry);
+    MCNAPI void* $constructor(::FeatureRegistry const& registry);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& origin, ::Random& random) const;
-
-
     // NOLINTEND
 
 public:

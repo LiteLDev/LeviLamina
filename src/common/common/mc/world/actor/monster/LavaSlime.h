@@ -3,6 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/comprehensive/ParticleType.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Mob.h"
+#include "mc/world/actor/monster/Monster.h"
 #include "mc/world/actor/monster/Slime.h"
 
 // auto generated forward declare list
@@ -15,10 +19,6 @@ struct ActorDefinitionIdentifier;
 
 class LavaSlime : public ::Slime {
 public:
-    // prevent constructor by default
-    LavaSlime();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool checkSpawnRules(bool fromSpawner) /*override*/;
@@ -30,6 +30,8 @@ public:
     virtual float getBrightness(float a, ::IConstBlockSource const& region) const /*override*/;
 
     virtual bool isOnFire() const /*override*/;
+
+    virtual ~LavaSlime() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -43,9 +45,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LavaSlime();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -64,8 +72,6 @@ public:
     MCNAPI float $getBrightness(float a, ::IConstBlockSource const& region) const;
 
     MCNAPI bool $isOnFire() const;
-
-
     // NOLINTEND
 
 public:

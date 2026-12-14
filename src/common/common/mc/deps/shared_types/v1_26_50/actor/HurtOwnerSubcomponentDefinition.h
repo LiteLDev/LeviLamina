@@ -11,15 +11,17 @@ struct HurtOwnerSubcomponentDefinition : public ::SharedTypes::v1_26_50::Project
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mOwnerDamage;
-    ::ll::TypedStorage<1, 1, bool>  mKnockback;
-    ::ll::TypedStorage<1, 1, bool>  mIgnite;
+    float mOwnerDamage;
+    bool  mKnockback;
+    bool  mIgnite;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::string_view const getName() const /*override*/;
+
+    virtual ~HurtOwnerSubcomponentDefinition() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -32,8 +34,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string_view const $getName() const;
-
-
     // NOLINTEND
 
 public:

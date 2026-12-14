@@ -9,25 +9,20 @@ struct EmotePacketPayload {
 public:
     // EmotePacketPayload inner types define
     enum class Flags : uchar {
-        ServerSide    = 1,
-        MuteEmoteChat = 2,
+        SERVER_SIDE     = 1,
+        MUTE_EMOTE_CHAT = 2,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID> mRuntimeId;
-    ::ll::TypedStorage<8, 32, ::std::string>   mPieceId;
-    ::ll::TypedStorage<4, 4, uint>             mEmoteTicks;
-    ::ll::TypedStorage<8, 32, ::std::string>   mXuid;
-    ::ll::TypedStorage<8, 32, ::std::string>   mPlatformId;
-    ::ll::TypedStorage<1, 1, uchar>            mFlags;
+    ::ActorRuntimeID mRuntimeId;
+    ::std::string    mPieceId;
+    uint             mEmoteTicks;
+    ::std::string    mXuid;
+    ::std::string    mPlatformId;
+    uchar            mFlags;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EmotePacketPayload& operator=(EmotePacketPayload const&);
-    EmotePacketPayload();
 
 public:
     // member functions
@@ -35,17 +30,41 @@ public:
     MCNAPI EmotePacketPayload(::EmotePacketPayload const&);
 
     MCNAPI ~EmotePacketPayload();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEmoteChatMuted() const;
+
+    MCNAPI bool isServerSide() const;
+
+    MCNAPI void setEmoteChatMute();
+
+    MCNAPI void setServerSide();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EmotePacketPayload() = default;
+
+    EmotePacketPayload(::ActorRuntimeID, ::std::string const&, uint, ::std::string const&, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EmotePacketPayload& operator=(EmotePacketPayload const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::EmotePacketPayload const&);
+    MCNAPI void* $constructor(::EmotePacketPayload const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

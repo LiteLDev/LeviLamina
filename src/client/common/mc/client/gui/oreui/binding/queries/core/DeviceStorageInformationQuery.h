@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/file/LevelStorageState.h"
 #include "mc/deps/core/file/StorageAreaStateListener.h"
 #include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
@@ -36,57 +35,55 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::std::function<void()>>                mCallable;
-        ::ll::TypedStorage<8, 8, ::std::chrono::seconds>                  mDuration;
-        ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastUpdate;
+        ::std::function<void()>                 mCallable;
+        ::std::chrono::seconds                  mDuration;
+        ::std::chrono::steady_clock::time_point mLastUpdate;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ThrottledUpdater();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::OreUI::DeviceStorageInformationQuery::ThrottledUpdater> mStorageUpdater;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                          mDeleteContentSubscription;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                           mIsUsingExternalStorage;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                           mIsUsingAppDataStorage;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<float, float>>                         mStorageSize;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<float, float>>                         mStorageUsed;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>         mStorageAvailableSize;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                           mSupportsSizeQuery;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                           mIsStorageFull;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                           mIsStorageLow;
-    ::ll::TypedStorage<1, 1, bool>                                                      mRunOnMarketplaceStorage;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                           mIsUsingMarketplaceStorage;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<float, float>>                         mMarketplaceStorageSize;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<float, float>>                         mMarketplaceStorageUsed;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mMarketplaceStorageAvailableSize;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                   mIsMarketplaceStorageFull;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                   mIsMarketplaceStorageLow;
+    ::OreUI::DeviceStorageInformationQuery::ThrottledUpdater mStorageUpdater;
+    ::Bedrock::PubSub::Subscription                          mDeleteContentSubscription;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsUsingExternalStorage;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsUsingAppDataStorage;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mStorageSize;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mStorageUsed;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>         mStorageAvailableSize;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mSupportsSizeQuery;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsStorageFull;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsStorageLow;
+    bool                                                     mRunOnMarketplaceStorage;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsUsingMarketplaceStorage;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mMarketplaceStorageSize;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mMarketplaceStorageUsed;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>         mMarketplaceStorageAvailableSize;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsMarketplaceStorageFull;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsMarketplaceStorageLow;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DeviceStorageInformationQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DeviceStorageInformationQuery() /*override*/ = default;
+    virtual ~DeviceStorageInformationQuery() /*override*/;
 
     virtual void update(double) /*override*/;
 
-    virtual void onLowDiskSpace(bool, uint64) /*override*/;
+    virtual void onLowDiskSpace(bool, uint64);
 
-    virtual void onOutOfDiskSpace(bool, uint64) /*override*/;
+    virtual void onOutOfDiskSpace(bool, uint64);
 
-    virtual void onExtendDiskSpace(
-        bool,
-        ::std::weak_ptr<::Core::FileStorageArea> const&,
-        uint64,
-        ::std::function<void()>
-    ) /*override*/;
+    virtual void
+    onExtendDiskSpace(bool, ::std::weak_ptr<::Core::FileStorageArea> const&, uint64, ::std::function<void()>);
 
-    virtual void onCriticalDiskError(bool, ::Core::LevelStorageState const&) /*override*/;
+    virtual void onCriticalDiskError(bool, ::Core::LevelStorageState const&);
     // NOLINTEND
 
 public:
@@ -103,9 +100,33 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DeviceStorageInformationQuery(::OreUI::DeviceStorageInformationQuery const&) = default;
+
+    DeviceStorageInformationQuery(::OreUI::DeviceStorageInformationQuery&&) = default;
+
+    ::OreUI::DeviceStorageInformationQuery& operator=(::OreUI::DeviceStorageInformationQuery const&) = default;
+
+    ::OreUI::DeviceStorageInformationQuery& operator=(::OreUI::DeviceStorageInformationQuery&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeviceStorageInformationQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -121,6 +142,20 @@ public:
     $onExtendDiskSpace(bool, ::std::weak_ptr<::Core::FileStorageArea> const&, uint64, ::std::function<void()>);
 
     MCNAPI void $onCriticalDiskError(bool, ::Core::LevelStorageState const&);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableQueueForMainThread();
+
+    MCNAPI static void** $vftableForStorageAreaStateListener();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

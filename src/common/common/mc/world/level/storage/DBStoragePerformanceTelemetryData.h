@@ -20,7 +20,10 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     DBStoragePerformanceTelemetryData& operator=(DBStoragePerformanceTelemetryData const&);
-    DBStoragePerformanceTelemetryData(DBStoragePerformanceTelemetryData const&);
     DBStoragePerformanceTelemetryData();
+#endif
+    // NOLINTEND
 };

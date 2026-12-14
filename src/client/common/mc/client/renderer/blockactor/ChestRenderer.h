@@ -6,40 +6,36 @@
 #include "mc/client/model/models/ChestModel.h"
 #include "mc/client/renderer/actor/ActorTextureInfo.h"
 #include "mc/client/renderer/blockactor/BlockActorRenderer.h"
-#include "mc/deps/core/container/DenseEnumMap.h"
-#include "mc/world/level/block/CopperType.h"
 
 // auto generated forward declare list
 // clang-format off
 class BaseActorRenderContext;
-struct BlockActorRenderData;
 namespace mce { class TextureGroup; }
+struct BlockActorRenderData;
 // clang-format on
 
 class ChestRenderer : public ::BlockActorRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 320, ::ActorTextureInfo>                                            largeTex;
-    ::ll::TypedStorage<8, 320, ::ActorTextureInfo>                                            normalTex;
-    ::ll::TypedStorage<8, 320, ::ActorTextureInfo>                                            trappedLargeTex;
-    ::ll::TypedStorage<8, 320, ::ActorTextureInfo>                                            trappedTex;
-    ::ll::TypedStorage<8, 320, ::ActorTextureInfo>                                            enderTex;
-    ::ll::TypedStorage<8, 1280, ::Bedrock::DenseEnumMap<::CopperType, ::ActorTextureInfo, 4>> mCopperTextures;
-    ::ll::TypedStorage<8, 1280, ::Bedrock::DenseEnumMap<::CopperType, ::ActorTextureInfo, 4>> mLargeCopperTextures;
-    ::ll::TypedStorage<8, 2072, ::ChestModel>                                                 mChestModel;
-    ::ll::TypedStorage<8, 2072, ::ChestModel>                                                 mLargeChestModel;
+    ::ActorTextureInfo                                 largeTex;
+    ::ActorTextureInfo                                 normalTex;
+    ::ActorTextureInfo                                 trappedLargeTex;
+    ::ActorTextureInfo                                 trappedTex;
+    ::ActorTextureInfo                                 enderTex;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(1184, 1280)> mCopperTextures;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(1184, 1280)> mLargeCopperTextures;
+    ::ChestModel                                       mChestModel;
+    ::ChestModel                                       mLargeChestModel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChestRenderer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void
     render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData) /*override*/;
+
+    virtual ~ChestRenderer() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -49,14 +45,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChestRenderer();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+    MCNAPI void* $constructor(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -4,6 +4,6 @@
 
 namespace bgfx {
 
-struct RenderBind {};
+struct alignas(64) RenderBind {};
 
 } // namespace bgfx

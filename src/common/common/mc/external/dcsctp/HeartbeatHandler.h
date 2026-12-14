@@ -18,28 +18,18 @@ class HeartbeatHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkd82752;
-    ::ll::UntypedStorage<8, 8>  mUnk6712ef;
-    ::ll::UntypedStorage<8, 8>  mUnk2c70eb;
-    ::ll::UntypedStorage<8, 8>  mUnkcba34b;
+    ::ll::UntypedStorage<8, 16> mUnk2613ff;
+    ::ll::UntypedStorage<8, 8>  mUnk30bbb9;
+    ::ll::UntypedStorage<8, 8>  mUnk48d2ee;
+    ::ll::UntypedStorage<8, 8>  mUnke29c9e;
     ::ll::UntypedStorage<1, 1>  mUnke84df7;
-    ::ll::UntypedStorage<8, 8>  mUnk2fa827;
-    ::ll::UntypedStorage<8, 8>  mUnkb1e5e9;
+    ::ll::UntypedStorage<8, 8>  mUnk46fa7c;
+    ::ll::UntypedStorage<8, 8>  mUnk67570b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HeartbeatHandler& operator=(HeartbeatHandler const&);
-    HeartbeatHandler(HeartbeatHandler const&);
-    HeartbeatHandler();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void HandleHeartbeatAck(::dcsctp::HeartbeatAckChunk chunk);
-
-    MCNAPI void HandleHeartbeatRequest(::dcsctp::HeartbeatRequestChunk chunk);
-
     MCNAPI HeartbeatHandler(
         ::std::string_view             log_prefix,
         ::dcsctp::DcSctpOptions const& options,
@@ -47,19 +37,31 @@ public:
         ::dcsctp::TimerManager*        timer_manager
     );
 
+    MCNAPI ~HeartbeatHandler();
+
+    MCNAPI void HandleHeartbeatAck(::dcsctp::HeartbeatAckChunk chunk);
+
+    MCNAPI void HandleHeartbeatRequest(::dcsctp::HeartbeatRequestChunk chunk);
+
     MCNAPI ::webrtc::TimeDelta OnIntervalTimerExpiry();
 
     MCNAPI ::webrtc::TimeDelta OnTimeoutTimerExpiry();
 
     MCNAPI void RestartTimer();
+    // NOLINTEND
 
-    MCNAPI ~HeartbeatHandler();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HeartbeatHandler& operator=(HeartbeatHandler const&);
+    HeartbeatHandler();
+    HeartbeatHandler(HeartbeatHandler const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string_view             log_prefix,
         ::dcsctp::DcSctpOptions const& options,
         ::dcsctp::Context*             context,
@@ -70,7 +72,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

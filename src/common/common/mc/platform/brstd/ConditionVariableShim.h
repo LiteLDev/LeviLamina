@@ -8,15 +8,18 @@ struct ConditionVariableShim {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 64> mUnke6ff9f;
-    ::ll::UntypedStorage<8, 64> mUnk60372a;
+    ::ll::UntypedStorage<64, 64> mUnke084bc;
+    ::ll::UntypedStorage<64, 64> mUnk22c3b1;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ConditionVariableShim& operator=(ConditionVariableShim const&);
-    ConditionVariableShim(ConditionVariableShim const&);
     ConditionVariableShim();
+#endif
+    // NOLINTEND
 };
 
 } // namespace brstd::detail

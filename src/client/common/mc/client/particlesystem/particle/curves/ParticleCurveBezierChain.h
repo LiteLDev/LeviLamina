@@ -11,8 +11,8 @@
 // clang-format off
 class HashedString;
 class RenderParams;
-struct ConstDeserializeDataParams;
 namespace SharedTypes::v1_20_80 { struct ParticleCurveBase; }
+struct ConstDeserializeDataParams;
 // clang-format on
 
 namespace ParticleSystem {
@@ -29,21 +29,21 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mStartValue;
-        ::ll::TypedStorage<4, 4, float> mEndValue;
-        ::ll::TypedStorage<4, 4, float> mStartValueControlPoint;
-        ::ll::TypedStorage<4, 4, float> mEndValueControlPoint;
-        ::ll::TypedStorage<4, 4, float> mStartRange;
-        ::ll::TypedStorage<4, 4, float> mEndRange;
+        float mStartValue;
+        float mEndValue;
+        float mStartValueControlPoint;
+        float mEndValueControlPoint;
+        float mStartRange;
+        float mEndRange;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                                                   mInputExpr;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ParticleSystem::ParticleCurveBezierChain::Segment>> mSegments;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                                                   mHorizontalRange;
+    ::ExpressionNode                                                   mInputExpr;
+    ::std::vector<::ParticleSystem::ParticleCurveBezierChain::Segment> mSegments;
+    ::ExpressionNode                                                   mHorizontalRange;
     // NOLINTEND
 
 public:
@@ -62,6 +62,16 @@ public:
     virtual void evaluateCurve(::RenderParams& renderParams) /*override*/;
 
     virtual ::ParticleSystem::ParticleCurveType getCurveType() const /*override*/;
+
+    virtual ~ParticleCurveBezierChain() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -77,6 +87,14 @@ public:
     MCNAPI void $evaluateCurve(::RenderParams& renderParams);
 
     MCNAPI ::ParticleSystem::ParticleCurveType $getCurveType() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

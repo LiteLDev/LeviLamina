@@ -11,6 +11,6 @@ struct ClientFireSoundEventComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ClientSynchedSoundEvent>> mSynchedEvents;
+    ::std::vector<::ClientSynchedSoundEvent> mSynchedEvents;
     // NOLINTEND
 };

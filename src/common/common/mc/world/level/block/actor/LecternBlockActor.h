@@ -3,9 +3,27 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/EnumSet.h"
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/safety/RedactableString.h"
 #include "mc/world/Container.h"
+#include "mc/world/actor/ActorTerrainInterlockData.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
+#include "mc/world/inventory/network/TypedClientNetId.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
+#endif
 #include "mc/world/item/ItemStack.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/item/ItemStackBase.h"
+#endif
+#include "mc/world/level/block/actor/BlockActor.h"
+#include "mc/world/level/block/actor/BlockActorRendererId.h"
 #include "mc/world/level/block/actor/VanillaBlockActor.h"
+#include "mc/world/level/block/actor/component/IVanillaMainBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaRenderBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaTickBlockActorComponent.h"
+#include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -23,14 +41,10 @@ class LecternBlockActor : public ::VanillaBlockActor, public ::Container {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>           mPage;
-    ::ll::TypedStorage<4, 4, int>           mTotalPages;
-    ::ll::TypedStorage<8, 152, ::ItemStack> mBook;
+    int         mPage;
+    int         mTotalPages;
+    ::ItemStack mBook;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LecternBlockActor();
 
 public:
     // virtual functions
@@ -66,6 +80,8 @@ public:
     virtual ::std::unique_ptr<::BlockActorDataPacket> _getUpdatePacket(::BlockSource& region) /*override*/;
 
     virtual void _onUpdatePacket(::CompoundTag const& data, ::BlockSource& region) /*override*/;
+
+    virtual ~LecternBlockActor() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -75,15 +91,45 @@ public:
 
     MCNAPI void dropBook(::BlockSource& region);
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getPage() const;
+
+    MCNAPI int getTotalPages() const;
+
+    MCNAPI bool hasBook() const;
+
+    MCNAPI bool isPageInBounds(int const page) const;
+#endif
+
     MCNAPI void setItemFromBlock(int slot, ::ItemStack const& item);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void setPageOnServer(int page, ::BlockSource& region);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setPageOnServer(int const page, ::BlockSource& region);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LecternBlockActor();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos);
+    MCNAPI void* $constructor(::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -120,21 +166,25 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource& region);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+    MCNAPI static void** $vftable();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForBlockActor();
+#endif
 
     MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
 
-    MCNAPI static void** $vftable();
-
     MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForContainer();
+#endif
     // NOLINTEND
 };

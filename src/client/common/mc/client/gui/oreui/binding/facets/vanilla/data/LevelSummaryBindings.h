@@ -8,8 +8,8 @@
 
 // auto generated forward declare list
 // clang-format off
-struct LevelSummary;
 namespace OreUI { class IResourceAllowList; }
+struct LevelSummary;
 // clang-format on
 
 namespace OreUI {
@@ -18,16 +18,10 @@ struct LevelSummaryBindings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath> mWorldIconPathString;
-    ::ll::TypedStorage<8, 32, ::std::string>          mFileSizeString;
-    ::ll::TypedStorage<8, 32, ::std::string>          mLastSavedString;
+    ::OreUI::AllowListPath mWorldIconPathString;
+    ::std::string          mFileSizeString;
+    ::std::string          mLastSavedString;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelSummaryBindings& operator=(LevelSummaryBindings const&);
-    LevelSummaryBindings(LevelSummaryBindings const&);
-    LevelSummaryBindings();
 
 public:
     // member functions
@@ -37,15 +31,31 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
 
-    MCNAPI ::OreUI::LevelSummaryBindings& operator=(::OreUI::LevelSummaryBindings&&);
-
     MCNAPI ~LevelSummaryBindings();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::OreUI::LevelSummaryBindings& operator=(::OreUI::LevelSummaryBindings&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    LevelSummaryBindings& operator=(LevelSummaryBindings const&);
+    LevelSummaryBindings();
+    LevelSummaryBindings(LevelSummaryBindings const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    LevelSummaryBindings();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::LevelSummary const&                                      levelSummary,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
@@ -54,7 +64,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

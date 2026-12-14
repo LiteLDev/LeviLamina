@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace stamp {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI char const* const& BUILD_ID();

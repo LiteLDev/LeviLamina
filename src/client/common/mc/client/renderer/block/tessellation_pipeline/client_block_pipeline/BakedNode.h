@@ -11,11 +11,11 @@ struct BakedNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPivot;
-    ::ll::TypedStorage<4, 12, ::Vec3> mRotation;
-    ::ll::TypedStorage<4, 12, ::Vec3> mScale;
-    ::ll::TypedStorage<4, 12, ::Vec3> mBindPoseRotation;
-    ::ll::TypedStorage<4, 4, float>   mInflate;
+    ::Vec3 mPivot;
+    ::Vec3 mRotation;
+    ::Vec3 mScale;
+    ::Vec3 mBindPoseRotation;
+    float  mInflate;
     // NOLINTEND
 };
 

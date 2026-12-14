@@ -14,27 +14,7 @@ public:
     // clang-format on
 
     // DropdownScreenController inner types define
-    struct SetUpCallbacksForCollectionDropdownOptionsParameters {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string const>                            mCollectionName;
-        ::ll::TypedStorage<8, 32, ::std::string const>                            mDropdownName;
-        ::ll::TypedStorage<8, 32, ::std::string const>                            mDropdownToggleLabelBindingName;
-        ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, int> const> mNameValuePairs;
-        ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::std::string> const> mValueLabelPairs;
-        ::ll::TypedStorage<8, 32, ::std::string const>                            mEnabledBindingName;
-        ::ll::TypedStorage<8, 64, ::std::function<bool(int)>>                     mIsEnabled;
-        ::ll::TypedStorage<8, 64, ::std::function<int(int)>>                      mGetValue;
-        ::ll::TypedStorage<8, 64, ::std::function<void(int, int)>>                mSetValue;
-        // NOLINTEND
-    };
-
     using BooleanOptionGetter = ::std::function<bool()>;
-
-    using IntegerOptionGetter = ::std::function<int()>;
-
-    using IntegerOptionSetter = ::std::function<void(int)>;
 
     using CollectionBooleanOptionGetter = ::std::function<bool(int)>;
 
@@ -42,23 +22,77 @@ public:
 
     using CollectionIntegerOptionSetter = ::std::function<void(int, int)>;
 
+    using IntegerOptionGetter = ::std::function<int()>;
+
+    using IntegerOptionSetter = ::std::function<void(int)>;
+
+    struct SetUpCallbacksForCollectionDropdownOptionsParameters {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string const                            mCollectionName;
+        ::std::string const                            mDropdownName;
+        ::std::string const                            mDropdownToggleLabelBindingName;
+        ::std::unordered_map<::std::string, int> const mNameValuePairs;
+        ::std::unordered_map<int, ::std::string> const mValueLabelPairs;
+        ::std::string const                            mEnabledBindingName;
+        ::std::function<bool(int)>                     mIsEnabled;
+        ::std::function<int(int)>                      mGetValue;
+        ::std::function<void(int, int)>                mSetValue;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~SetUpCallbacksForCollectionDropdownOptionsParameters();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        SetUpCallbacksForCollectionDropdownOptionsParameters(
+            ::std::string const&,
+            ::std::string const&,
+            ::std::string const&,
+            ::std::unordered_map<::std::string, int> const&,
+            ::std::unordered_map<int, ::std::string> const&,
+            ::std::string const&,
+            ::std::function<bool(int)>,
+            ::std::function<int(int)>,
+            ::std::function<void(int, int)>
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        SetUpCallbacksForCollectionDropdownOptionsParameters();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                  mOffset;
-    ::ll::TypedStorage<8, 32, ::std::vector<bool>> mActiveDropdown;
-    ::ll::TypedStorage<1, 1, bool>                 mUpdateBindings;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<::DropdownScreenController::SetUpCallbacksForCollectionDropdownOptionsParameters>>
-        mDelayedParams;
+    int                                                                                                 mOffset;
+    ::std::vector<bool>                                                                                 mActiveDropdown;
+    bool                                                                                                mUpdateBindings;
+    ::std::unique_ptr<::DropdownScreenController::SetUpCallbacksForCollectionDropdownOptionsParameters> mDelayedParams;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DropdownScreenController() /*override*/ = default;
+    virtual ~DropdownScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
     // NOLINTEND
@@ -66,6 +100,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DropdownScreenController();
+
+    MCNAPI void setOffset(int offset);
+#endif
+
     MCNAPI void setUpCallbacksForCollectionDropdownOption(
         ::std::string const&                            collectionName,
         int const&                                      collectionSize,
@@ -91,6 +131,28 @@ public:
     );
 
     MCNAPI void updateDropdownCollectionSize(int const& collectionSize);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    DropdownScreenController() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

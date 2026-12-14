@@ -22,23 +22,17 @@ class PackManifestFactory : public ::IPackManifestFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkf4e802;
-    ::ll::UntypedStorage<8, 8>  mUnk848295;
-    ::ll::UntypedStorage<8, 16> mUnk6440d6;
-    ::ll::UntypedStorage<8, 8>  mUnk7afdc0;
-    ::ll::UntypedStorage<8, 8>  mUnke128bf;
+    ::ll::UntypedStorage<8, 8>                     mUnk433950;
+    ::ll::UntypedStorage<8, 8>                     mUnk668bc4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnkcf7146;
+    ::ll::UntypedStorage<8, 8>                     mUnk4e799a;
+    ::ll::UntypedStorage<8, 8>                     mUnk3f7d8b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackManifestFactory& operator=(PackManifestFactory const&);
-    PackManifestFactory(PackManifestFactory const&);
-    PackManifestFactory();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PackManifestFactory() /*override*/ = default;
+    virtual ~PackManifestFactory() /*override*/;
 
     virtual ::std::unique_ptr<::PackManifest> create(
         ::PackAccessStrategy&     accessStrategy,
@@ -57,6 +51,30 @@ public:
         ::std::unique_ptr<::cereal::ReflectionCtx>    context,
         ::I18n&                                       loc
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void load();
+
+    MCNAPI void save();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackManifestFactory& operator=(PackManifestFactory const&);
+    PackManifestFactory();
+    PackManifestFactory(PackManifestFactory const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string alternateContentKeyLookup(::std::string const& packIdentity);
+
+    MCNAPI static ::std::string contentKeyLookup(::std::string const& packIdentity);
+#endif
     // NOLINTEND
 
 public:
@@ -72,12 +90,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::PackCapabilityRegistry const&               packCapabilityRegistry,
         ::std::unique_ptr<::IPackManifestFactoryImpl> impl,
         ::std::unique_ptr<::cereal::ReflectionCtx>    context,
         ::I18n&                                       loc
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -89,8 +113,6 @@ public:
         ::PackReport&             report,
         ::SubpackInfoCollection*  subpackInfoStack
     );
-
-
     // NOLINTEND
 
 public:

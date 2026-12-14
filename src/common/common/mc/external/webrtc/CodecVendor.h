@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/RTCErrorOr.h"
 #include "mc/external/webrtc/RtpTransceiverDirection.h"
 
 // auto generated forward declare list
@@ -16,6 +15,7 @@ namespace webrtc { class PayloadTypeSuggester; }
 namespace webrtc { struct Codec; }
 namespace webrtc { struct MediaDescriptionOptions; }
 namespace webrtc { struct MediaSessionOptions; }
+namespace webrtc { template <typename T0> class RTCErrorOr; }
 // clang-format on
 
 namespace webrtc {
@@ -24,17 +24,11 @@ class CodecVendor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk4eed55;
-    ::ll::UntypedStorage<8, 24> mUnk5bdd6b;
-    ::ll::UntypedStorage<8, 24> mUnka0d50e;
-    ::ll::UntypedStorage<8, 24> mUnk897f8c;
+    ::ll::UntypedStorage<8, 24> mUnke5e18c;
+    ::ll::UntypedStorage<8, 24> mUnk1254b2;
+    ::ll::UntypedStorage<8, 24> mUnk6fb13e;
+    ::ll::UntypedStorage<8, 24> mUnka236ec;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CodecVendor& operator=(CodecVendor const&);
-    CodecVendor(CodecVendor const&);
-    CodecVendor();
 
 public:
     // member functions
@@ -44,6 +38,15 @@ public:
         bool                             rtx_enabled,
         ::webrtc::FieldTrialsView const& trials
     );
+
+    MCNAPI ~CodecVendor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::CodecList GetAudioCodecsForAnswer(
+        ::webrtc::RtpTransceiverDirection const& offer,
+        ::webrtc::RtpTransceiverDirection const& answer
+    ) const;
+#endif
 
     MCNAPI ::webrtc::CodecList GetAudioCodecsForOffer(::webrtc::RtpTransceiverDirection const& direction) const;
 
@@ -64,6 +67,13 @@ public:
         ::webrtc::PayloadTypeSuggester&          pt_suggester
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::CodecList GetVideoCodecsForAnswer(
+        ::webrtc::RtpTransceiverDirection const& offer,
+        ::webrtc::RtpTransceiverDirection const& answer
+    ) const;
+#endif
+
     MCNAPI ::webrtc::CodecList GetVideoCodecsForOffer(::webrtc::RtpTransceiverDirection const& direction) const;
 
     MCNAPI void ModifyVideoCodecs(::std::vector<::std::pair<::webrtc::Codec, ::webrtc::Codec>> changes);
@@ -76,24 +86,45 @@ public:
 
     MCNAPI ::webrtc::CodecList const& audio_send_codecs() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::CodecList audio_sendrecv_codecs() const;
+
+    MCNAPI void set_audio_codecs(::webrtc::CodecList const& send_codecs, ::webrtc::CodecList const& recv_codecs);
+
+    MCNAPI void set_video_codecs(::webrtc::CodecList const& send_codecs, ::webrtc::CodecList const& recv_codecs);
+#endif
+
     MCNAPI ::webrtc::CodecList const& video_recv_codecs() const;
 
     MCNAPI ::webrtc::CodecList const& video_send_codecs() const;
 
-    MCNAPI ~CodecVendor();
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::CodecList video_sendrecv_codecs() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CodecVendor& operator=(CodecVendor const&);
+    CodecVendor();
+    CodecVendor(CodecVendor const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::webrtc::MediaEngineInterface* media_engine, bool rtx_enabled, ::webrtc::FieldTrialsView const& trials);
+    MCNAPI void* $constructor(
+        ::webrtc::MediaEngineInterface*  media_engine,
+        bool                             rtx_enabled,
+        ::webrtc::FieldTrialsView const& trials
+    );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -4,14 +4,14 @@
 
 namespace RakNet {
 
-enum class ConnectionState : int {
-    Pending               = 0,
-    Connecting            = 1,
-    Connected             = 2,
-    Disconnecting         = 3,
-    SilentlyDisconnecting = 4,
-    Disconnected          = 5,
-    NotConnected          = 6,
+enum class ConnectionState : LL_PLATVAL_CA(int, uint){
+    IS_PENDING                = 0,
+    IS_CONNECTING             = 1,
+    IS_CONNECTED              = 2,
+    IS_DISCONNECTING          = 3,
+    IS_SILENTLY_DISCONNECTING = 4,
+    IS_DISCONNECTED           = 5,
+    IS_NOT_CONNECTED          = 6,
 };
 
 }

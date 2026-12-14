@@ -8,14 +8,8 @@ class Animating {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk6444a2;
+    ::ll::UntypedStorage<4, 4> mUnka382d3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Animating& operator=(Animating const&);
-    Animating(Animating const&);
-    Animating();
 };
 
 } // namespace AgentComponents

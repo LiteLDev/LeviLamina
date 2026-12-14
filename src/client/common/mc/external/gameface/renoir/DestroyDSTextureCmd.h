@@ -4,18 +4,12 @@
 
 namespace renoir {
 
-struct DestroyDSTextureCmd {
+struct alignas(8) DestroyDSTextureCmd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 8> mUnkbde0c4;
+    ::ll::UntypedStorage<8, 8> mUnka41e70;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DestroyDSTextureCmd& operator=(DestroyDSTextureCmd const&);
-    DestroyDSTextureCmd(DestroyDSTextureCmd const&);
-    DestroyDSTextureCmd();
 };
 
 } // namespace renoir

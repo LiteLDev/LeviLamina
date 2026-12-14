@@ -17,7 +17,7 @@ struct CameraSplineFile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_26_0::CameraSplinesDefinition> mSplinesDefinition;
+    ::SharedTypes::v1_26_0::CameraSplinesDefinition mSplinesDefinition;
     // NOLINTEND
 
 public:
@@ -41,7 +41,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -13,29 +13,24 @@ struct InheritedReference {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk6c4299;
-    ::ll::UntypedStorage<8, 72> mUnk50693a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk3bb166;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 48)> mUnka1a9a5;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    InheritedReference& operator=(InheritedReference const&);
-    InheritedReference(InheritedReference const&);
-    InheritedReference();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    InheritedReference& operator=(InheritedReference const&);
-    InheritedReference();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI InheritedReference(::CerealHelpers::InheritedReference const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    InheritedReference& operator=(InheritedReference const&);
+    InheritedReference();
 #endif
     // NOLINTEND
 
@@ -48,8 +43,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::CerealHelpers::InheritedReference const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::CerealHelpers::InheritedReference const&);
 #endif
     // NOLINTEND
 };

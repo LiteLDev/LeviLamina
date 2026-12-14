@@ -15,6 +15,7 @@ class MinecraftUIRenderContext;
 class Mob;
 class UIControl;
 class UICustomRenderer;
+class UIPropertyBag;
 // clang-format on
 
 class ActorPortraitRenderer : public ::MinecraftUICustomRenderer {
@@ -34,20 +35,32 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::glm::vec3>                        mScale;
-        ::ll::TypedStorage<4, 12, ::glm::vec3>                        mRotate;
-        ::ll::TypedStorage<4, 12, ::glm::vec3>                        mTranslate;
-        ::ll::TypedStorage<8, 8, ::ActorUniqueID>                     mActorId;
-        ::ll::TypedStorage<1, 1, bool>                                mUseLiveAnimation;
-        ::ll::TypedStorage<1, 1, ::ActorPortraitRenderer::RotateMode> mRotateMode;
-        ::ll::TypedStorage<4, 16, ::SkinData>                         mSkin;
+        ::glm::vec3                         mScale;
+        ::glm::vec3                         mRotate;
+        ::glm::vec3                         mTranslate;
+        ::ActorUniqueID                     mActorId;
+        bool                                mUseLiveAnimation;
+        ::ActorPortraitRenderer::RotateMode mRotateMode;
+        ::SkinData                          mSkin;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit Args(::UIPropertyBag const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Args();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mElapsedTime;
+    float mElapsedTime;
     // NOLINTEND
 
 public:
@@ -57,6 +70,8 @@ public:
 
     virtual void
     render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl& owner, int) /*override*/;
+
+    virtual ~ActorPortraitRenderer() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -71,6 +86,12 @@ public:
         ::ActorPortraitRenderer::Args const& args,
         ::Mob const&                         mob
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorPortraitRenderer() = default;
     // NOLINTEND
 
 public:

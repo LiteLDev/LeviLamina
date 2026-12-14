@@ -9,6 +9,7 @@
 // clang-format off
 class EnchantmentInstance;
 class ItemStackBase;
+class LootItemCondition;
 class LootTableContext;
 class Random;
 // clang-format on
@@ -17,18 +18,48 @@ class EnchantRandomlyFunction : public ::LootItemFunction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::EnchantmentInstance>> mEnchantments;
-    ::ll::TypedStorage<1, 1, bool>                                  mTreasure;
+    ::std::vector<::EnchantmentInstance> mEnchantments;
+    bool                                 mTreasure;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EnchantRandomlyFunction() /*override*/ = default;
+    virtual ~EnchantRandomlyFunction() /*override*/;
 
     virtual ::LootItemFunction::FunctionType getFunctionType() const /*override*/;
 
     virtual void applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext&) /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool getTreasure() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EnchantRandomlyFunction(
+        ::std::vector<::std::unique_ptr<::LootItemCondition>>&,
+        ::std::vector<::EnchantmentInstance>,
+        bool
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EnchantRandomlyFunction();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -37,7 +68,13 @@ public:
     MCNAPI ::LootItemFunction::FunctionType $getFunctionType() const;
 
     MCNAPI void $applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext&);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

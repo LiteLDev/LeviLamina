@@ -4,6 +4,11 @@
 
 namespace Social {
 
-enum class SocialGroupState : int {};
+enum class SocialGroupState : int {
+    Unavailable = 0,
+    Loading     = 1,
+    Ready       = 2,
+    Error       = 3,
+};
 
 }

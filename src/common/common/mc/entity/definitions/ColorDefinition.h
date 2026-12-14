@@ -2,26 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 struct ColorDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnkb1b293;
+    ::ll::UntypedStorage<1, 1> mUnka7b2b0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ColorDefinition& operator=(ColorDefinition const&);
-    ColorDefinition(ColorDefinition const&);
-    ColorDefinition();
 
 public:
     // member functions

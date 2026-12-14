@@ -17,16 +17,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                       mTabPrefix;
-    ::ll::TypedStorage<8, 64, ::std::function<int(::Settings::RegistryBuilder::IBuilderContext&)>> mGetBroadcastStateFn;
-    ::ll::TypedStorage<1, 1, bool>                mShouldUseDescriptions;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>> mIgnoredInvitations;
+    ::std::string                                                       mTabPrefix;
+    ::std::function<int(::Settings::RegistryBuilder::IBuilderContext&)> mGetBroadcastStateFn;
+    bool                                                                mShouldUseDescriptions;
+    ::std::vector<int>                                                  mIgnoredInvitations;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MultiplayerBroadcastStateInfo& operator=(MultiplayerBroadcastStateInfo const&);
-    MultiplayerBroadcastStateInfo();
 
 public:
     // member functions
@@ -37,15 +32,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MultiplayerBroadcastStateInfo& operator=(MultiplayerBroadcastStateInfo const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Settings::MultiplayerBroadcastStateInfo const&);
+    MCNAPI void* $constructor(::Settings::MultiplayerBroadcastStateInfo const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

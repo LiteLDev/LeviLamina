@@ -8,15 +8,9 @@ struct EcPublicKeyComponents {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk2d9baf;
-    ::ll::UntypedStorage<8, 32> mUnk47d188;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk9937cd;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk7236e2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EcPublicKeyComponents& operator=(EcPublicKeyComponents const&);
-    EcPublicKeyComponents(EcPublicKeyComponents const&);
-    EcPublicKeyComponents();
 
 public:
     // member functions
@@ -25,9 +19,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EcPublicKeyComponents& operator=(EcPublicKeyComponents const&);
+    EcPublicKeyComponents();
+    EcPublicKeyComponents(EcPublicKeyComponents const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

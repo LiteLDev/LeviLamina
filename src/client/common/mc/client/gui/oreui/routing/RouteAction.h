@@ -11,32 +11,48 @@ struct RouteAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>              route;
-    ::ll::TypedStorage<4, 4, ::OreUI::RouteHistoryAction> action;
+    ::std::string               route;
+    ::OreUI::RouteHistoryAction action;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RouteAction();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI RouteAction(::std::string const& route, ::OreUI::RouteHistoryAction const action);
 
     MCAPI ~RouteAction();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    RouteAction(::std::string const& route, ::OreUI::RouteHistoryAction const action);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RouteAction();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCFOLD void* $ctor(::std::string const& route, ::OreUI::RouteHistoryAction const action);
+#if defined(LL_PLAT_C)
+    MCFOLD void* $constructor(::std::string const& route, ::OreUI::RouteHistoryAction const action);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+#if defined(LL_PLAT_C)
+    MCFOLD void $destructor();
+#endif
     // NOLINTEND
 };
 

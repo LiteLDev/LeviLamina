@@ -11,18 +11,18 @@ struct SummonSpellStage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SummonShape>  shape;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SummonTarget> target;
-    ::ll::TypedStorage<4, 4, float>                                                            size;
-    ::ll::TypedStorage<4, 4, int>                                                              baseDelay;
-    ::ll::TypedStorage<4, 4, int>                                                              delayPerSummoning;
-    ::ll::TypedStorage<4, 4, int>                                                              summonCap;
-    ::ll::TypedStorage<4, 4, float>                                                            summonCapRadius;
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier>                                    entityIdentifier;
-    ::ll::TypedStorage<4, 4, int>                                                              entityLifespan;
-    ::ll::TypedStorage<4, 4, int>                                                              entityCount;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>                           stageSoundEvent;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                   summonEvent;
+    ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SummonShape  shape;
+    ::SharedTypes::v1_26_40::SummonActorGoalDefinition::SummonTarget target;
+    float                                                            size;
+    int                                                              baseDelay;
+    int                                                              delayPerSummoning;
+    int                                                              summonCap;
+    float                                                            summonCapRadius;
+    ::ActorDefinitionIdentifier                                      entityIdentifier;
+    int                                                              entityLifespan;
+    int                                                              entityCount;
+    ::SharedTypes::Legacy::LevelSoundEvent                           stageSoundEvent;
+    ::std::string                                                    summonEvent;
     // NOLINTEND
 
 public:
@@ -34,6 +34,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

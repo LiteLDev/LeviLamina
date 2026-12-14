@@ -8,27 +8,47 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class EntityContext;
+#endif
 // clang-format on
 
 struct MovementInterpolatorComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPos;
-    ::ll::TypedStorage<4, 8, ::Vec2>  mRot;
-    ::ll::TypedStorage<4, 4, float>   mHeadYaw;
-    ::ll::TypedStorage<4, 4, int>     mPositionSteps;
-    ::ll::TypedStorage<4, 4, int>     mRotationSteps;
-    ::ll::TypedStorage<4, 4, int>     mHeadYawSteps;
-    ::ll::TypedStorage<1, 1, bool>    mMustBeCompleted;
-    ::ll::TypedStorage<1, 1, bool>    mPlayerControlServerVehicle;
+    ::Vec3 mPos;
+    ::Vec2 mRot;
+    float  mHeadYaw;
+    int    mPositionSteps;
+    int    mRotationSteps;
+    int    mHeadYawSteps;
+    bool   mMustBeCompleted;
+    bool   mPlayerControlServerVehicle;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool canStartLerpTo(bool mustBeCompleted) const;
+
+    MCNAPI bool isActive() const;
+
+    MCNAPI void lerpTo(::Vec3 const& pos, ::Vec2 const& rot, int steps);
+
+    MCNAPI void lerpToRotation(::Vec2 const& rot, int steps);
+
+    MCNAPI void reset();
+
+    MCNAPI void setHeadYawLerpTarget(float headYaw, int steps);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void
     startLerpTo(::EntityContext& entity, ::Vec3 const& pos, ::Vec2 const& rot, int steps, bool mustBeCompleted);
 #endif

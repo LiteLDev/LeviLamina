@@ -4,7 +4,7 @@
 
 namespace Scripting::internal {
 
-template <typename... T0>
+template <typename T0, typename... T1>
 class BaseClosure {};
 
 } // namespace Scripting::internal

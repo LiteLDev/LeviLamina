@@ -11,22 +11,26 @@
 // clang-format off
 class DBStorageFolderWatcher;
 class LevelData;
-struct WorldSaveAndExitPackTelemetryData;
 namespace Core { class PathView; }
+#if defined(LL_PLAT_A)
+struct DBStoragePerformanceTelemetryData;
+#endif
+struct WorldSaveAndExitPackTelemetryData;
 // clang-format on
 
 class LevelStorageEventing : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 112, ::LevelStorageEventingContext> mContext;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::WorldSaveAndExitPackTelemetryData>>>
-        mWorldSaveAndExitPackTelemetry;
+    ::LevelStorageEventingContext                                       mContext;
+    ::std::optional<::std::vector<::WorldSaveAndExitPackTelemetryData>> mWorldSaveAndExitPackTelemetry;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    LevelStorageEventing();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~LevelStorageEventing() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -46,6 +50,10 @@ public:
         ::DBStorageFolderWatcherSnapshotKind kind
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void fireEventLevelDBPerformanceData(::DBStoragePerformanceTelemetryData const& perfData) const;
+#endif
+
     MCNAPI void fireEventWorldCorruptionCausedWorldShutdown(
         ::std::string const&  reason,
         ::std::optional<bool> isOutOfDiskSpace
@@ -58,8 +66,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelStorageEventing();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& creationReason, ::LevelData const& levelData, ::std::string const& levelId);
+    MCNAPI void*
+    $constructor(::std::string const& creationReason, ::LevelData const& levelData, ::std::string const& levelId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

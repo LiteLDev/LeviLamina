@@ -25,37 +25,61 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                              mDimension;
-        ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Reference<3>>> mTargetBiomes;
-        ::ll::TypedStorage<4, 4, float>                                       mAmount;
-        ::ll::TypedStorage<4, 4, float>                                       mNoiseFrequencyScale;
+        ::std::string                                                        mDimension;
+        ::std::vector<::SharedTypes::Reference<(::SharedTypes::AssetType)3>> mTargetBiomes;
+        float                                                                mAmount;
+        float                                                                mNoiseFrequencyScale;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        BiomeReplacement& operator=(BiomeReplacement const&);
-        BiomeReplacement();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI BiomeReplacement(::SharedTypes::v1_21_80::ReplaceBiomesBiomeJsonComponent::BiomeReplacement const&);
+#endif
 
         MCNAPI bool operator==(::SharedTypes::v1_21_80::ReplaceBiomesBiomeJsonComponent::BiomeReplacement const&) const;
+
+#if defined(LL_PLAT_A)
+        MCNAPI ~BiomeReplacement();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        BiomeReplacement& operator=(BiomeReplacement const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::SharedTypes::v1_21_80::ReplaceBiomesBiomeJsonComponent::BiomeReplacement const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::SharedTypes::v1_21_80::ReplaceBiomesBiomeJsonComponent::BiomeReplacement const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_80::ReplaceBiomesBiomeJsonComponent::BiomeReplacement>>
-        mBiomeReplacements;
+    ::std::vector<::SharedTypes::v1_21_80::ReplaceBiomesBiomeJsonComponent::BiomeReplacement> mBiomeReplacements;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ReplaceBiomesBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -68,6 +92,14 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> SCHEMA_NAME();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

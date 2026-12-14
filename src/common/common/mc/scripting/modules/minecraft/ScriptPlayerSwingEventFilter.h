@@ -22,8 +22,16 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<::ScriptModuleMinecraft::ScriptHeldItemOption>> mHeldItemOption;
-    ::ll::TypedStorage<1, 2, ::std::optional<::ActorSwingSource>>                            mSwingSource;
+    ::std::optional<::ScriptModuleMinecraft::ScriptHeldItemOption> mHeldItemOption;
+    ::std::optional<::ActorSwingSource>                            mSwingSource;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptPlayerSwingEventFilterData const& data) const;
+#endif
     // NOLINTEND
 
 public:

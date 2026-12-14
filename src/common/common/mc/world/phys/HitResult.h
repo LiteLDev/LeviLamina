@@ -12,55 +12,154 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
+struct AABBHitResult;
 // clang-format on
 
 class HitResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>          mStartPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>          mRayDir;
-    ::ll::TypedStorage<4, 4, ::HitResultType>  mType;
-    ::ll::TypedStorage<1, 1, uchar>            mFacing;
-    ::ll::TypedStorage<4, 12, ::BlockPos>      mBlock;
-    ::ll::TypedStorage<4, 12, ::Vec3>          mPos;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mEntity;
-    ::ll::TypedStorage<4, 24, ::AABB>          mEntityAABB;
-    ::ll::TypedStorage<1, 1, bool>             mIsHitLiquid;
-    ::ll::TypedStorage<1, 1, uchar>            mLiquidFacing;
-    ::ll::TypedStorage<4, 12, ::BlockPos>      mLiquid;
-    ::ll::TypedStorage<4, 12, ::Vec3>          mLiquidPos;
-    ::ll::TypedStorage<1, 1, bool>             mIndirectHit;
+    ::Vec3          mStartPos;
+    ::Vec3          mRayDir;
+    ::HitResultType mType;
+    uchar           mFacing;
+    ::BlockPos      mBlock;
+    ::Vec3          mPos;
+    ::WeakEntityRef mEntity;
+    ::AABB          mEntityAABB;
+    bool            mIsHitLiquid;
+    uchar           mLiquidFacing;
+    ::BlockPos      mLiquid;
+    ::Vec3          mLiquidPos;
+    bool            mIndirectHit;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    HitResult& operator=(HitResult const&);
-    HitResult(HitResult const&);
-    HitResult();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI HitResult();
+
+    MCNAPI HitResult(::Vec3 const& startPos, ::Vec3 const& rayDir, ::Actor& entity);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI HitResult(::Vec3 const& startPos, ::Vec3 const& rayDir, ::Actor& entity, ::Vec3 const& pos);
 #endif
 
-    MCAPI ::Actor* getEntity() const;
+#if defined(LL_PLAT_A)
+    MCNAPI HitResult(
+        ::Vec3 const&     startPos,
+        ::Vec3 const&     rayDir,
+        ::BlockPos const& blockPos,
+        uchar             facing,
+        ::Vec3 const&     pos
+    );
 
-#ifdef LL_PLAT_C
-    MCAPI ::HitResult& operator=(::HitResult&&);
+    MCNAPI HitResult(::Vec3 const& startPos, ::Vec3 const& rayDir, ::Vec3 const& rayEnd);
+
+    MCNAPI explicit HitResult(::AABBHitResult const& hit);
+
+    MCNAPI float distanceToSqr(::Actor const& otherEntity) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* getEntity() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setIsHitLiquid(bool isHit, ::HitResult const& liquidHit);
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::HitResult& operator=(::HitResult&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~HitResult();
+
+    MCNAPI ::HitResult& operator=(::HitResult const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HitResult() = default;
+
+    HitResult(::Vec3 const& startPos, ::Vec3 const& rayDir, ::Actor& entity);
+#endif
+
+#if defined(LL_PLAT_S)
+    HitResult(::Vec3 const& startPos, ::Vec3 const& rayDir, ::Actor& entity, ::Vec3 const& pos);
+#endif
+
+    HitResult(::Vec3 const&, ::Vec3 const&, ::Actor&, ::Vec3 const&, ::AABB const&);
+
+#if !defined(LL_PLAT_A)
+    HitResult(
+        ::Vec3 const&     startPos,
+        ::Vec3 const&     rayDir,
+        ::BlockPos const& blockPos,
+        uchar             facing,
+        ::Vec3 const&     pos
+    );
+#endif
+
+    HitResult(::Vec3 const&, ::Vec3 const&, ::HitResult const&);
+
+#if !defined(LL_PLAT_A)
+    HitResult(::Vec3 const& startPos, ::Vec3 const& rayDir, ::Vec3 const& rayEnd);
+
+    explicit HitResult(::AABBHitResult const& hit);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    HitResult& operator=(HitResult const&);
+    HitResult(HitResult const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    HitResult(HitResult const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Vec3 const& startPos, ::Vec3 const& rayDir, ::Actor& entity, ::Vec3 const& pos);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::Vec3 const& startPos, ::Vec3 const& rayDir, ::Actor& entity);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Vec3 const& startPos, ::Vec3 const& rayDir, ::Actor& entity, ::Vec3 const& pos);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Vec3 const&     startPos,
+        ::Vec3 const&     rayDir,
+        ::BlockPos const& blockPos,
+        uchar             facing,
+        ::Vec3 const&     pos
+    );
+
+    MCNAPI void* $constructor(::Vec3 const& startPos, ::Vec3 const& rayDir, ::Vec3 const& rayEnd);
+
+    MCNAPI void* $constructor(::AABBHitResult const& hit);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

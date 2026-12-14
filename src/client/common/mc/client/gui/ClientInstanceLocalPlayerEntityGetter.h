@@ -16,15 +16,51 @@ class ClientInstanceLocalPlayerEntityGetter : public ::ILocalPlayerEntityGetter 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance const> const> mClientInstance;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance const> const mClientInstance;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ClientInstanceLocalPlayerEntityGetter() /*override*/ = default;
+    virtual ~ClientInstanceLocalPlayerEntityGetter() /*override*/;
 
     virtual ::EntityContext* getLocalPlayerEntityContext() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ClientInstanceLocalPlayerEntityGetter(::IClientInstance const& clientInstance);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit ClientInstanceLocalPlayerEntityGetter(::IClientInstance const& clientInstance);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientInstanceLocalPlayerEntityGetter();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IClientInstance const& clientInstance);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -9,6 +9,6 @@ struct ParticleEventDispatcherComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::StrictEntityContext> mEventQueueOwner;
+    ::StrictEntityContext mEventQueueOwner;
     // NOLINTEND
 };

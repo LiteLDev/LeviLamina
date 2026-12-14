@@ -36,9 +36,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<::SharedTypes::v1_20_60::OverworldHeightBiomeJsonComponent::NoiseType>>
-                                                                       mNoiseType;
-    ::ll::TypedStorage<4, 12, ::std::optional<::std::array<float, 2>>> mNoiseParams;
+    ::std::optional<::SharedTypes::v1_20_60::OverworldHeightBiomeJsonComponent::NoiseType> mNoiseType;
+    ::std::optional<::std::array<float, 2>>                                                mNoiseParams;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~OverworldHeightBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:

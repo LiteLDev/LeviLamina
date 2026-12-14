@@ -15,7 +15,7 @@ public:
     // clang-format on
 
     // RendererDebugLayerOutputManager inner types define
-    struct ErrorState {
+    struct ErrorState : public ::ll::IndirectReturn<ErrorState> {
     public:
         // member variables
         // NOLINTBEGIN
@@ -23,30 +23,63 @@ public:
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ErrorState() = default;
+
+        ~ErrorState() = default;
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         ErrorState& operator=(ErrorState const&);
-        ErrorState(ErrorState const&);
-        ErrorState();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnke4a53e;
-    ::ll::UntypedStorage<8, 40> mUnk5871d7;
-    ::ll::UntypedStorage<2, 2>  mUnkc57680;
+    ::ll::UntypedStorage<8, 8>                     mUnk1d502a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(48, 40)> mUnk1d8952;
+    ::ll::UntypedStorage<2, 2>                     mUnkdd793f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RendererDebugLayerOutputManager& operator=(RendererDebugLayerOutputManager const&);
-    RendererDebugLayerOutputManager(RendererDebugLayerOutputManager const&);
-    RendererDebugLayerOutputManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RendererDebugLayerOutputManager() /*override*/ = default;
+    virtual ~RendererDebugLayerOutputManager() /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void debugMessageCallback(char const* msg);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RendererDebugLayerOutputManager() = default;
+
+    explicit RendererDebugLayerOutputManager(ushort const);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RendererDebugLayerOutputManager& operator=(RendererDebugLayerOutputManager const&);
+    RendererDebugLayerOutputManager(RendererDebugLayerOutputManager const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

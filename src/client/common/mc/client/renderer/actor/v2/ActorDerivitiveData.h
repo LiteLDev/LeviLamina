@@ -26,12 +26,12 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3>              mPos;
-        ::ll::TypedStorage<4, 24, ::AABB>              mAabb;
-        ::ll::TypedStorage<4, 4, float>                mHeightOffset;
-        bool                                           mIsItem             : 1;
-        bool                                           mHasUpsideDownLight : 1;
-        ::ll::TypedStorage<8, 8, ::BlockSource const*> mBlockSource;
+        ::Vec3               mPos;
+        ::AABB               mAabb;
+        float                mHeightOffset;
+        bool                 mIsItem             : 1;
+        bool                 mHasUpsideDownLight : 1;
+        ::BlockSource const* mBlockSource;
         // NOLINTEND
     };
 
@@ -39,18 +39,18 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 8, ::ActorIndex>       mActorIdx;
-        ::ll::TypedStorage<4, 4, uint>               mEnabledBits;
-        ::ll::TypedStorage<4, 4, uint>               mColorOverrideOffset;
-        ::ll::TypedStorage<1, 1, ::ActorUniformBits> mBits;
+        ::ActorIndex       mActorIdx;
+        uint               mEnabledBits;
+        uint               mColorOverrideOffset;
+        ::ActorUniformBits mBits;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDerivitiveData::TileLightInformation>> mTileLightInfo;
-    ::ll::TypedStorage<8, 24, ::std::vector<::glm::vec4>>                                 mColorOverrides;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDerivitiveData::UniformEntry>>         mUniformEntries;
+    ::std::vector<::ActorDerivitiveData::TileLightInformation> mTileLightInfo;
+    ::std::vector<::glm::vec4>                                 mColorOverrides;
+    ::std::vector<::ActorDerivitiveData::UniformEntry>         mUniformEntries;
     // NOLINTEND
 };

@@ -12,7 +12,9 @@ class LootItemCondition;
 class LootTableContext;
 class Random;
 class SemVersionConstant;
+#if !defined(LL_PLAT_C)
 namespace Json { class Value; }
+#endif
 // clang-format on
 
 class LootPoolEntry {
@@ -28,11 +30,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                    mWeight;
-    ::ll::TypedStorage<4, 4, int>                                                    mQuality;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::LootItemCondition>>> mConditions;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::LootPoolEntry>>                     mSubTable;
-    ::ll::TypedStorage<8, 24, ::SemVersion>                                          mJsonVersion;
+    int                                                   mWeight;
+    int                                                   mQuality;
+    ::std::vector<::std::unique_ptr<::LootItemCondition>> mConditions;
+    ::std::unique_ptr<::LootPoolEntry>                    mSubTable;
+    ::SemVersion                                          mJsonVersion;
     // NOLINTEND
 
 public:
@@ -41,15 +43,41 @@ public:
     virtual bool
     _createItem(::std::vector<::ItemStack>& output, ::Random& random, ::LootTableContext& context) const = 0;
 
-    virtual ~LootPoolEntry() = default;
+    virtual ~LootPoolEntry();
 
     virtual ::LootPoolEntry::EntryType getEntryType() const = 0;
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void createItem(::std::vector<::ItemStack>& output, ::Random& random, ::LootTableContext& context) const;
+
+    MCNAPI int getBaseWeight() const;
+
+    MCNAPI ::std::vector<::std::unique_ptr<::LootItemCondition>> const& getConditions() const;
+
+    MCNAPI int getQuality() const;
+
+    MCNAPI ::LootPoolEntry const* getSubTable() const;
+
+    MCNAPI int getWeight(float luck) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LootPoolEntry() = default;
+
+    LootPoolEntry(int, int, ::std::vector<::std::unique_ptr<::LootItemCondition>>&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_C)
     MCNAPI static ::std::unique_ptr<::LootPoolEntry> deserialize(
         ::Json::Value const& entryJson,
         bool                 usingUpcomingCreatorFeaturesExperiment,
@@ -62,5 +90,21 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::SemVersionConstant const& START_VERSIONING_VERSION();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

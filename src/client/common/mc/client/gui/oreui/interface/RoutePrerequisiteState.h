@@ -5,8 +5,8 @@
 namespace OreUI {
 
 enum class RoutePrerequisiteState : int {
-    AllConditionsMetNoFurtherActionsNeeded = 0,
-    ConditionsNotMetNewScreenPushed        = 1,
+    AllConditionsMet_NoFurtherActionsNeeded = 0,
+    ConditionsNotMet_NewScreenPushed        = 1,
 };
 
 }

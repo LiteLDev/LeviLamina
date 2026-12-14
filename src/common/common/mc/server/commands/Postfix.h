@@ -8,7 +8,19 @@ struct Postfix {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, char const*> postfix;
+    char const* postfix;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit Postfix(char const*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Postfix();
     // NOLINTEND
 };
 

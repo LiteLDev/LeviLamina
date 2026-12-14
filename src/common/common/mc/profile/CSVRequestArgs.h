@@ -11,12 +11,6 @@ public:
     ::ll::UntypedStorage<1, 1> mUnkaf96da;
     ::ll::UntypedStorage<1, 1> mUnk698716;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CSVRequestArgs& operator=(CSVRequestArgs const&);
-    CSVRequestArgs(CSVRequestArgs const&);
-    CSVRequestArgs();
 };
 
 } // namespace Bedrock::Profiling::Control

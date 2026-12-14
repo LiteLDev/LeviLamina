@@ -5,11 +5,11 @@
 namespace SharedTypes::v1_26_20 {
 
 enum class MultiBlockPart : uchar {
-    Part0 = 0,
-    Part1 = 1,
-    Part2 = 2,
-    Part3 = 3,
-    Count = 4,
+    Part0  = 0,
+    Part1  = 1,
+    Part2  = 2,
+    Part3  = 3,
+    _Count = 4,
 };
 
 }

@@ -23,6 +23,16 @@ public:
     // clang-format on
 
     // TextureSetImageDescription inner types define
+    using LayerInfoVarList = ::std::vector<::cg::TextureSetImageDescription::LayerInfoVar>;
+
+#if !defined(LL_PLAT_A)
+    using LayerInfoVarListIterator = ::std::_Vector_const_iterator<
+        ::std::_Vector_val<::std::_Simple_types<::cg::TextureSetImageDescription::LayerInfoVar>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using LayerInfoVarListIterator = ::std::__wrap_iter<::cg::TextureSetImageDescription::LayerInfoVar const*>;
+#endif
+
     class LayerInfoVar {
     public:
         // LayerInfoVar inner types define
@@ -31,56 +41,126 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::cg::TextureSetLayerType>                                             mLayerType;
-        ::ll::TypedStorage<4, 24, ::std::variant<::cg::ImageDescription, ::ColorChannel, ::mce::Color>> mData;
+        ::cg::TextureSetLayerType                                            mLayerType;
+        ::std::variant<::cg::ImageDescription, ::ColorChannel, ::mce::Color> mData;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool isColor() const;
+
+        MCNAPI bool isColorChannel() const;
+
+        MCNAPI bool isImage() const;
+
+        MCNAPI ::cg::TextureSetImageDescription::LayerInfoVar&
+        operator=(::cg::TextureSetImageDescription::LayerInfoVar const& var);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        LayerInfoVar(
+            ::cg::TextureSetLayerType const&,
+            ::std::variant<::cg::ImageDescription, ::ColorChannel, ::mce::Color> const
+        );
+
+#if !defined(LL_PLAT_A)
+        ::cg::TextureSetImageDescription::LayerInfoVar&
+        operator=(::cg::TextureSetImageDescription::LayerInfoVar const& var) = default;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        LayerInfoVar();
         // NOLINTEND
     };
-
-    using LayerInfoVarList = ::std::vector<::cg::TextureSetImageDescription::LayerInfoVar>;
-
-    using LayerInfoVarListIterator = ::std::_Vector_const_iterator<
-        ::std::_Vector_val<::std::_Simple_types<::cg::TextureSetImageDescription::LayerInfoVar>>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::cg::TextureSetImageDescription::LayerInfoVar>> mLayerInfo;
+    ::std::vector<::cg::TextureSetImageDescription::LayerInfoVar> mLayerInfo;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    TextureSetImageDescription();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI explicit TextureSetImageDescription(::cg::ImageDescription const& imageDesc);
+#if defined(LL_PLAT_A)
+    MCNAPI TextureSetImageDescription();
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI explicit TextureSetImageDescription(::gsl::not_null<::cg::TextureSetDefinition const*> textureSet);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI explicit TextureSetImageDescription(::gsl::not_null<::cg::TextureSetDefinition const*> const textureSet);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI explicit TextureSetImageDescription(::cg::ImageDescription const& imageDesc);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::__wrap_iter<::cg::TextureSetImageDescription::LayerInfoVar const*> const begin() const;
+
+    MCNAPI ::std::__wrap_iter<::cg::TextureSetImageDescription::LayerInfoVar const*> const end() const;
+
+    MCNAPI uint64 const getLayerCount() const;
+
+    MCNAPI ::cg::TextureSetImageDescription::LayerInfoVar const*
+    tryGetLayerInfo(::cg::TextureSetLayerType const& layerType) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ~TextureSetImageDescription();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TextureSetImageDescription() = default;
+#endif
+
+#if defined(LL_PLAT_S)
+    explicit TextureSetImageDescription(::gsl::not_null<::cg::TextureSetDefinition const*> const textureSet);
+
+    explicit TextureSetImageDescription(::cg::ImageDescription const& imageDesc);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::cg::ImageDescription const& imageDesc);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::gsl::not_null<::cg::TextureSetDefinition const*> textureSet);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::gsl::not_null<::cg::TextureSetDefinition const*> textureSet);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::gsl::not_null<::cg::TextureSetDefinition const*> const textureSet);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::cg::ImageDescription const& imageDesc);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

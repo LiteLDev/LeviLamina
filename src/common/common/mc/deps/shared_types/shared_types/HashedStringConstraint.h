@@ -18,17 +18,15 @@ class HashedStringConstraint : public ::cereal::ConstraintHandle<::SharedTypes::
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 112, ::cereal::StringConstraint> mConstraint;
+    ::cereal::StringConstraint mConstraint;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HashedStringConstraint();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::cereal::internal::ConstraintDescription doDescription(::cereal::ContextArea req) const /*override*/;
+
+    virtual ~HashedStringConstraint() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -38,17 +36,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HashedStringConstraint();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::cereal::StringConstraint constraint);
+    MCNAPI void* $constructor(::cereal::StringConstraint constraint);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::cereal::internal::ConstraintDescription $doDescription(::cereal::ContextArea req) const;
-
-
     // NOLINTEND
 
 public:

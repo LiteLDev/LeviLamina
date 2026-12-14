@@ -8,14 +8,22 @@ struct RegionId {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkf6ecc9;
+    ::ll::UntypedStorage<4, 4> mUnk9e2be8;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RegionId() = default;
+
+    explicit RegionId(uint);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     RegionId& operator=(RegionId const&);
-    RegionId(RegionId const&);
-    RegionId();
+    // NOLINTEND
 };
 
 } // namespace Poi

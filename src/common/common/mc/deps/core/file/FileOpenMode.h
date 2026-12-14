@@ -4,39 +4,65 @@
 
 namespace Core {
 
-class FileOpenMode {
+class FileOpenMode : public ::ll::IndirectReturn<FileOpenMode> {
 public:
     // member variables
     // NOLINTBEGIN
-    bool mUnkd21c33 : 1;
-    bool mUnkb28032 : 1;
-    bool mUnk379bb9 : 1;
-    bool mUnke8464a : 1;
-    bool mUnkac531a : 1;
-    bool mUnkf14fe5 : 1;
-    bool mUnk7660af : 1;
-    bool mUnk8dc531 : 1;
-    bool mUnk7357bd : 1;
+    bool mUnke41fa9 : 1;
+    bool mUnk3ec3ca : 1;
+    bool mUnk28516f : 1;
+    bool mUnke9a14f : 1;
+    bool mUnkb031b6 : 1;
+    bool mUnkcbf4a7 : 1;
+    bool mUnk5ef536 : 1;
+    bool mUnk395101 : 1;
+    bool mUnk9c4bfd : 1;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileOpenMode& operator=(FileOpenMode const&);
-    FileOpenMode(FileOpenMode const&);
-    FileOpenMode();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit FileOpenMode(int openMode);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI char const* cMode();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI wchar_t const* cModeWide();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit FileOpenMode(uint openMode);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FileOpenMode() = default;
+
+    explicit FileOpenMode(::std::string_view);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileOpenMode& operator=(FileOpenMode const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(int openMode);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(int openMode);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(uint openMode);
+#endif
     // NOLINTEND
 };
 

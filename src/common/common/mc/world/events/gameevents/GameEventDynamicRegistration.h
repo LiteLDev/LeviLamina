@@ -24,23 +24,18 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ChunkPos>      mChunkPos;
-        ::ll::TypedStorage<4, 4, ::DimensionType> mDimensionId;
+        ::ChunkPos      mChunkPos;
+        ::DimensionType mDimensionId;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IGameEventListener>>                       mListener;
-    ::ll::TypedStorage<8, 80, ::std::optional<::gsl::final_action<::std::function<void()>>>> mRegistration;
-    ::ll::TypedStorage<8, 24, ::std::optional<::GameEventDynamicRegistration::RegistrationLocation>>
-        mRegistrationLocation;
+    ::std::shared_ptr<::IGameEventListener>                               mListener;
+    ::std::optional<::gsl::final_action<::std::function<void()>>>         mRegistration;
+    ::std::optional<::GameEventDynamicRegistration::RegistrationLocation> mRegistrationLocation;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameEventDynamicRegistration();
 
 public:
     // member functions
@@ -49,12 +44,25 @@ public:
 
     MCNAPI void _onActorChangedChunk(::BlockSource const& region, ::ChunkPos toChunkPos, ::DimensionType toDimensionId);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void onActorLoadedIntoChunk(::BlockSource const& region, ::ChunkPos chunkPos, ::DimensionType dimensionId);
+
+    MCNAPI void
+    onActorMovedBetweenChunks(::BlockSource const& region, ::ChunkPos toChunkPos, ::DimensionType toDimensionId);
+#endif
+
     MCNAPI void onActorRemoved();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameEventDynamicRegistration();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::IGameEventListener> listener);
+    MCNAPI void* $constructor(::std::shared_ptr<::IGameEventListener> listener);
     // NOLINTEND
 };

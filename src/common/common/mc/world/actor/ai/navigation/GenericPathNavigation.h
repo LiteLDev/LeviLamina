@@ -26,6 +26,8 @@ public:
     virtual void stop(::NavigationComponent& parent, ::Mob& mob) /*override*/;
 
     virtual void updatePath(::NavigationComponent& parent, ::Mob& mob) /*override*/;
+
+    virtual ~GenericPathNavigation() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -33,15 +35,13 @@ public:
     // NOLINTBEGIN
     MCNAPI void $initializeInternal(::Mob& mob, ::NavigationDescription const* description);
 
-    MCNAPI void $tick(::NavigationComponent& parent, ::Mob& mob);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick(::NavigationComponent& parent, ::Mob& mob);
 
     MCNAPI ::Vec3 $getTempMobPos(::Mob const& mob) const;
 
     MCNAPI void $stop(::NavigationComponent& parent, ::Mob& mob);
 
-    MCNAPI void $updatePath(::NavigationComponent& parent, ::Mob& mob);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $updatePath(::NavigationComponent& parent, ::Mob& mob);
     // NOLINTEND
 
 public:

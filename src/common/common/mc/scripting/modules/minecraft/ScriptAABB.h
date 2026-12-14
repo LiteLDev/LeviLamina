@@ -7,6 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class AABB;
 namespace Scripting { struct InterfaceBinding; }
 // clang-format on
 
@@ -16,14 +17,42 @@ class ScriptAABB {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mCenter;
-    ::ll::TypedStorage<4, 12, ::Vec3> mExtent;
+    ::Vec3 mCenter;
+    ::Vec3 mExtent;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ScriptAABB(::AABB const& aabb);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptAABB() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit ScriptAABB(::AABB const& aabb);
+#endif
+
+    ScriptAABB(::Vec3 const&, ::Vec3 const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::AABB const& aabb);
+#endif
     // NOLINTEND
 };
 

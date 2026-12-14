@@ -8,7 +8,7 @@ struct MobEventFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mEvent;
+    ::std::string mEvent;
     // NOLINTEND
 
 public:

@@ -8,14 +8,24 @@ class Controller {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkc1c0f9;
+    ::ll::UntypedStorage<8, 16> mUnkfce675;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Controller() = default;
+
+    ~Controller() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     Controller& operator=(Controller const&);
-    Controller(Controller const&);
-    Controller();
+#endif
+    // NOLINTEND
 };
 
 } // namespace NetherNet::RunLoop

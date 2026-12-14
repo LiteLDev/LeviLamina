@@ -3,9 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
 #include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/BufferT.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/KeyType.h"
+#endif
 #include "mc/external/webrtc/SSLHandshakeError.h"
 #include "mc/external/webrtc/SSLMode.h"
 #include "mc/external/webrtc/SSLPeerCertificateDigestError.h"
@@ -17,10 +19,15 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class FieldTrialsView; }
 namespace webrtc { class SSLCertChain; }
 namespace webrtc { class SSLIdentity; }
 namespace webrtc { class StreamInterface; }
+#if defined(LL_PLAT_A)
+struct ssl_ctx_st;
+#endif
+struct x509_store_ctx_st;
 // clang-format on
 
 namespace webrtc {
@@ -28,51 +35,45 @@ namespace webrtc {
 class OpenSSLStreamAdapter : public ::webrtc::SSLStreamAdapter {
 public:
     // OpenSSLStreamAdapter inner types define
-    enum class SSLState : int {
-        None       = 0,
-        Wait       = 1,
-        Connecting = 2,
-        Connected  = 3,
-        Error      = 4,
-        Closed     = 5,
+    enum class SSLState : LL_PLATVAL_CA(int, uint){
+        SSL_NONE       = 0,
+        SSL_WAIT       = 1,
+        SSL_CONNECTING = 2,
+        SSL_CONNECTED  = 3,
+        SSL_ERROR      = 4,
+        SSL_CLOSED     = 5,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk16d6d3;
-    ::ll::UntypedStorage<8, 32> mUnk643a68;
-    ::ll::UntypedStorage<8, 8>  mUnk1019f2;
-    ::ll::UntypedStorage<8, 8>  mUnk614385;
-    ::ll::UntypedStorage<8, 8>  mUnk7ca7b7;
-    ::ll::UntypedStorage<4, 4>  mUnk1fec66;
-    ::ll::UntypedStorage<4, 4>  mUnkd71e7d;
-    ::ll::UntypedStorage<4, 4>  mUnke39464;
-    ::ll::UntypedStorage<1, 1>  mUnk975961;
-    ::ll::UntypedStorage<1, 1>  mUnkca11c0;
-    ::ll::UntypedStorage<8, 8>  mUnkf50e69;
-    ::ll::UntypedStorage<8, 8>  mUnkdf0e98;
-    ::ll::UntypedStorage<8, 8>  mUnkdce34e;
-    ::ll::UntypedStorage<8, 8>  mUnkef2ed1;
-    ::ll::UntypedStorage<1, 1>  mUnkf67773;
-    ::ll::UntypedStorage<8, 24> mUnk65736d;
-    ::ll::UntypedStorage<8, 32> mUnk4cc766;
-    ::ll::UntypedStorage<8, 32> mUnkd3c949;
-    ::ll::UntypedStorage<8, 24> mUnk5d087c;
-    ::ll::UntypedStorage<4, 4>  mUnk9649dc;
-    ::ll::UntypedStorage<4, 4>  mUnk41afb9;
-    ::ll::UntypedStorage<4, 4>  mUnkaf73bb;
-    ::ll::UntypedStorage<4, 4>  mUnk5ed65d;
-    ::ll::UntypedStorage<4, 4>  mUnk7ddbba;
-    ::ll::UntypedStorage<4, 4>  mUnkddd01f;
-    ::ll::UntypedStorage<1, 1>  mUnka2d7f4;
+    ::ll::UntypedStorage<8, 8>                     mUnka1e754;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 32> mUnkddb143;
+    ::ll::UntypedStorage<8, 8>                     mUnk33bd2d;
+    ::ll::UntypedStorage<8, 8>                     mUnkbe9806;
+    ::ll::UntypedStorage<8, 8>                     mUnk86b482;
+    ::ll::UntypedStorage<4, 4>                     mUnkda5f77;
+    ::ll::UntypedStorage<4, 4>                     mUnk109b7c;
+    ::ll::UntypedStorage<4, 4>                     mUnkcff720;
+    ::ll::UntypedStorage<1, 1>                     mUnk975961;
+    ::ll::UntypedStorage<1, 1>                     mUnkca11c0;
+    ::ll::UntypedStorage<8, 8>                     mUnkf7bb90;
+    ::ll::UntypedStorage<8, 8>                     mUnka57cba;
+    ::ll::UntypedStorage<8, 8>                     mUnkf86667;
+    ::ll::UntypedStorage<8, 8>                     mUnkb64faf;
+    ::ll::UntypedStorage<1, 1>                     mUnkf67773;
+    ::ll::UntypedStorage<8, 24>                    mUnk304b7b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk56ec0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk242b88;
+    ::ll::UntypedStorage<8, 24>                    mUnkcd9db1;
+    ::ll::UntypedStorage<4, 4>                     mUnke0ffe8;
+    ::ll::UntypedStorage<4, 4>                     mUnk4fc0e3;
+    ::ll::UntypedStorage<4, 4>                     mUnkb77334;
+    ::ll::UntypedStorage<4, 4>                     mUnk584aa7;
+    ::ll::UntypedStorage<4, 4>                     mUnk1770ff;
+    ::ll::UntypedStorage<4, 4>                     mUnkd68e86;
+    ::ll::UntypedStorage<1, 1>                     mUnka2d7f4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OpenSSLStreamAdapter& operator=(OpenSSLStreamAdapter const&);
-    OpenSSLStreamAdapter(OpenSSLStreamAdapter const&);
-    OpenSSLStreamAdapter();
 
 public:
     // virtual functions
@@ -137,6 +138,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI OpenSSLStreamAdapter(
+        ::std::unique_ptr<::webrtc::StreamInterface>            stream,
+        ::absl::AnyInvocable<void(::webrtc::SSLHandshakeError)> handshake_error,
+        ::webrtc::FieldTrialsView const*                        field_trials
+    );
+
     MCNAPI int BeginSSL();
 
     MCNAPI void Cleanup(uchar alert);
@@ -145,29 +152,55 @@ public:
 
     MCNAPI void Error(::std::string_view context, int err, uchar alert, bool signal);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void FlushInput(uint left);
+#endif
+
     MCNAPI void MaybeSetTimeout();
 
     MCNAPI void OnEvent(int events, int err);
 
-    MCNAPI OpenSSLStreamAdapter(
-        ::std::unique_ptr<::webrtc::StreamInterface>            stream,
-        ::absl::AnyInvocable<void(::webrtc::SSLHandshakeError)> handshake_error,
-        ::webrtc::FieldTrialsView const*                        field_trials
-    );
+#if defined(LL_PLAT_A)
+    MCNAPI void PostEvent(int events, int err);
+
+    MCNAPI void SetTimeout(int delay_ms);
+
+    MCNAPI ::ssl_ctx_st* SetupSSLContext();
+#endif
 
     MCNAPI bool VerifyPeerCertificate();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OpenSSLStreamAdapter& operator=(OpenSSLStreamAdapter const&);
+    OpenSSLStreamAdapter();
+    OpenSSLStreamAdapter(OpenSSLStreamAdapter const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void EnableTimeCallbackForTesting();
+
+    MCNAPI static ::webrtc::SSLProtocolVersion GetMaxSupportedDTLSProtocolVersion();
+
+    MCNAPI static bool IsAcceptableCipher(::std::string_view cipher, ::webrtc::KeyType key_type);
+
+    MCNAPI static bool IsAcceptableCipher(int cipher, ::webrtc::KeyType key_type);
+
+    MCNAPI static bool IsBoringSsl();
+#endif
+
     MCNAPI static int SSLVerifyCallback(::x509_store_ctx_st* store, void* arg);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::webrtc::StreamInterface>            stream,
         ::absl::AnyInvocable<void(::webrtc::SSLHandshakeError)> handshake_error,
         ::webrtc::FieldTrialsView const*                        field_trials
@@ -177,7 +210,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -235,8 +268,6 @@ public:
     MCNAPI bool $SetSslGroupIds(::std::vector<ushort> const& groups);
 
     MCNAPI ushort $GetSslGroupId() const;
-
-
     // NOLINTEND
 
 public:

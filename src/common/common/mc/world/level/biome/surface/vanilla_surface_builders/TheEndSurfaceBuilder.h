@@ -30,6 +30,8 @@ public:
     ) const /*override*/;
 
     virtual bool getUsesDepthValue() const /*override*/;
+
+    virtual ~TheEndSurfaceBuilder() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -48,8 +50,14 @@ public:
     ) const;
 
     MCNAPI bool $getUsesDepthValue() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

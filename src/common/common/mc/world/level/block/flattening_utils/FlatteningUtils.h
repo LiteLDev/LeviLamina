@@ -7,31 +7,47 @@
 class Block;
 class CompoundTagUpdaterContext;
 class SemVersionConstant;
-struct ItemRegistryComplexAlias;
 namespace FlatteningUtils { class RemovedState; }
 namespace FlatteningUtils { struct LegacyBlockInfo; }
+#if !defined(LL_PLAT_A)
+struct ItemRegistryComplexAlias;
+#endif
 // clang-format on
 
 namespace FlatteningUtils {
+
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
 MCNAPI void addUpdate(
     ::CompoundTagUpdaterContext&                                             context,
     uchar const* const                                                       version,
     ::FlatteningUtils::LegacyBlockInfo const&                                legacyBlockInfo,
     ::std::vector<::std::shared_ptr<::FlatteningUtils::RemovedState>> const& removedStates
 );
-
-#ifdef LL_PLAT_C
-MCNAPI void
-assignPreFlatteningDestructionParticlesTexture(::Block const& block, ::std::string& texture, ushort& auxValue);
 #endif
 
+#if defined(LL_PLAT_A)
+MCNAPI void addUpdate(
+    ::CompoundTagUpdaterContext&                                             context,
+    uchar const*                                                             version,
+    ::FlatteningUtils::LegacyBlockInfo const&                                legacyBlockInfo,
+    ::std::vector<::std::shared_ptr<::FlatteningUtils::RemovedState>> const& removedStates
+);
+#endif
+
+#if !defined(LL_PLAT_A)
 MCNAPI ::std::function<::Block const*(int)>
 getSimpleBlockComplexAliasCallback(::FlatteningUtils::LegacyBlockInfo const& legacyBlockInfo, uint64 expectedCount);
 
 MCNAPI ::ItemRegistryComplexAlias
 getSimpleItemComplexAliasCallback(::FlatteningUtils::LegacyBlockInfo const& legacyBlockInfo, bool allowCommands);
+#endif
+
+#if !defined(LL_PLAT_S)
+MCNAPI void
+assignPreFlatteningDestructionParticlesTexture(::Block const& block, ::std::string& texture, ushort& auxValue);
+#endif
 // NOLINTEND
 
 // static variables

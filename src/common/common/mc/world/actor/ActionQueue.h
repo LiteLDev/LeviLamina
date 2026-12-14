@@ -9,6 +9,12 @@ class ActionQueue {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::deque<::ActionEvent>> mQueue;
+    ::std::deque<::ActionEvent> mQueue;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActionQueue() = default;
     // NOLINTEND
 };

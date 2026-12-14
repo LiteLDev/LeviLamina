@@ -17,9 +17,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MallocFunctions& operator=(MallocFunctions const&);
-    MallocFunctions(MallocFunctions const&);
     MallocFunctions();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Scripting::QuickJS

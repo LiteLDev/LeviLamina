@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -14,18 +13,10 @@ class PackAccessStrategy;
 class PackManifest;
 class ResourceLoadManager;
 class ResourcePackManager;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 // clang-format on
 
 class I18n {
-public:
-    // I18n inner types declare
-    // clang-format off
-    class Property;
-    // clang-format on
-
-    // I18n inner types define
-    class Property {};
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -111,5 +102,13 @@ public:
     getLocalizedAssetFileWithFallback(::std::string const& fileNamePrefix, ::std::string const& fileNameSuffix) = 0;
 
     virtual bool isPackKeyword(::std::string const& key) = 0;
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[8]> NeutralLangCode();
+#endif
     // NOLINTEND
 };

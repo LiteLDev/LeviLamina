@@ -6,6 +6,6 @@ class FireAnimationTrackerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mFireStartTick;
+    int mFireStartTick;
     // NOLINTEND
 };

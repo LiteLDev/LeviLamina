@@ -18,12 +18,12 @@ class ActorDefinitionEventSubcomponent : public ::OnHitSubcomponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                       mAffectShooter;
-    ::ll::TypedStorage<1, 1, bool>                       mAffectProjectile;
-    ::ll::TypedStorage<1, 1, bool>                       mAffectTarget;
-    ::ll::TypedStorage<1, 1, bool>                       mAffectSplashArea;
-    ::ll::TypedStorage<4, 4, float>                      mSplashArea;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger> mTrigger;
+    bool                     mAffectShooter;
+    bool                     mAffectProjectile;
+    bool                     mAffectTarget;
+    bool                     mAffectSplashArea;
+    float                    mSplashArea;
+    ::ActorDefinitionTrigger mTrigger;
     // NOLINTEND
 
 public:
@@ -36,6 +36,16 @@ public:
     virtual void doOnHitEffect(::Actor& owner, ::ProjectileComponent&) /*override*/;
 
     virtual char const* getName() const /*override*/;
+
+    virtual ~ActorDefinitionEventSubcomponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -48,7 +58,13 @@ public:
     MCNAPI void $doOnHitEffect(::Actor& owner, ::ProjectileComponent&);
 
     MCNAPI char const* $getName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

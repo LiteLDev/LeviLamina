@@ -2,14 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/platform/brstd/move_only_function.h"
-
-// auto generated forward declare list
-// clang-format off
-namespace GeometryAtlas { struct RenderableUpdateCommand; }
-// clang-format on
-
 namespace GeometryAtlas {
 
 struct CommandDispatcherArgs {
@@ -20,22 +12,21 @@ public:
     // clang-format on
 
     // CommandDispatcherArgs inner types define
+    using DispatchFunctionPointer = ::std::weak_ptr<::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions>;
+
     struct DispatchFunctions {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::brstd::move_only_function<void(::GeometryAtlas::RenderableUpdateCommand&&)>>
-            mDispatch;
+        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mDispatch;
         // NOLINTEND
     };
-
-    using DispatchFunctionPointer = ::std::weak_ptr<::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                                                        mId;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions>> mDispatcher;
+    uint                                                                       mId;
+    ::std::weak_ptr<::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions> mDispatcher;
     // NOLINTEND
 };
 

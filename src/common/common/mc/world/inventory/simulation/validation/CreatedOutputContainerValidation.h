@@ -28,6 +28,8 @@ public:
     virtual int getContainerOffset(::ContainerScreenContext const& screenContext) const /*override*/;
 
     virtual bool canItemMoveToContainer(::ItemStackBase const& item) const /*override*/;
+
+    virtual ~CreatedOutputContainerValidation() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -46,7 +48,13 @@ public:
     MCNAPI int $getContainerOffset(::ContainerScreenContext const& screenContext) const;
 
     MCNAPI bool $canItemMoveToContainer(::ItemStackBase const& item) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

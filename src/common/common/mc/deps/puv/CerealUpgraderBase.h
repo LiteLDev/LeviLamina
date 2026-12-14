@@ -13,20 +13,18 @@ class CerealUpgraderBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24>  mUnk52983c;
-    ::ll::UntypedStorage<8, 224> mUnkcce99d;
+    ::ll::UntypedStorage<8, 24>                                         mUnkcdaab8;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(224, 208)> mUnk677c43;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CerealUpgraderBase& operator=(CerealUpgraderBase const&);
-    CerealUpgraderBase(CerealUpgraderBase const&);
-    CerealUpgraderBase();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit CerealUpgraderBase(::cereal::ReflectionCtx const& ctx);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~CerealUpgraderBase();
+#endif
 
     MCNAPI void bindCallback(
         ::std::function<void(::entt::meta_any&, ::entt::meta_any&)> cb,
@@ -34,21 +32,40 @@ public:
         ::std::vector<::std::string>                                destination
     );
 
-    MCNAPI void move(::std::vector<::std::string> const& source, ::std::vector<::std::string> destination);
+#if defined(LL_PLAT_A)
+    MCNAPI void ignore(::std::vector<::std::string> const& source);
+#endif
 
-    MCNAPI ~CerealUpgraderBase();
+    MCNAPI void move(::std::vector<::std::string> const& source, ::std::vector<::std::string> destination);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CerealUpgraderBase& operator=(CerealUpgraderBase const&);
+    CerealUpgraderBase();
+    CerealUpgraderBase(CerealUpgraderBase const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    CerealUpgraderBase& operator=(CerealUpgraderBase const&);
+    CerealUpgraderBase();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::cereal::ReflectionCtx const& ctx);
+    MCNAPI void* $constructor(::cereal::ReflectionCtx const& ctx);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

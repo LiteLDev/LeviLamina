@@ -18,19 +18,15 @@ class LocalWorldUploadScreenController : public ::PlayScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mRealmID;
-    ::ll::TypedStorage<4, 4, int>                                                    mSlotIndex;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::UploadState, ::Realms::World)>> mCallbackAfterUpload;
+    ::std::string                                         mRealmID;
+    int                                                   mSlotIndex;
+    ::std::function<void(::UploadState, ::Realms::World)> mCallbackAfterUpload;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LocalWorldUploadScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LocalWorldUploadScreenController() /*override*/ = default;
+    virtual ~LocalWorldUploadScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -42,6 +38,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI LocalWorldUploadScreenController(
         ::std::shared_ptr<::PlayScreenModel>                  model,
         ::std::string const&                                  realmID,
@@ -49,20 +46,55 @@ public:
         ::ui::ScreenTechStackSelector&                        techStackSelector,
         ::std::function<void(::UploadState, ::Realms::World)> callbackAfterUpload
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI LocalWorldUploadScreenController(
+        ::std::shared_ptr<::PlayScreenModel>                  model,
+        ::std::string const&                                  realmID,
+        int const                                             slotIndex,
+        ::ui::ScreenTechStackSelector&                        techStackSelector,
+        ::std::function<void(::UploadState, ::Realms::World)> callbackAfterUpload
+    );
+#endif
 
     MCNAPI void _upload(int const worldIndex);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalWorldUploadScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::PlayScreenModel>                  model,
         ::std::string const&                                  realmID,
         int                                                   slotIndex,
         ::ui::ScreenTechStackSelector&                        techStackSelector,
         ::std::function<void(::UploadState, ::Realms::World)> callbackAfterUpload
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::PlayScreenModel>                  model,
+        ::std::string const&                                  realmID,
+        int const                                             slotIndex,
+        ::ui::ScreenTechStackSelector&                        techStackSelector,
+        ::std::function<void(::UploadState, ::Realms::World)> callbackAfterUpload
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -73,5 +105,15 @@ public:
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI void $_registerEventHandlers();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

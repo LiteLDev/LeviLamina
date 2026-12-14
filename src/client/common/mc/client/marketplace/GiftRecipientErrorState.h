@@ -4,6 +4,10 @@
 
 namespace Marketplace {
 
-enum class GiftRecipientErrorState : int {};
+enum class GiftRecipientErrorState : int {
+    None         = 0,
+    NetworkError = 1,
+    Ineligible   = 2,
+};
 
 }

@@ -11,19 +11,37 @@ namespace cohtml { class View; }
 
 namespace OreUI::Detail {
 
-class Binder {
+class Binder : public ::ll::IndirectReturn<Binder> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::cohtml::View*> mView;
+    ::cohtml::View* mView;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void destroyObject(::OreUI::Detail::IPropertyObject* object) const;
+#endif
+
     MCNAPI void triggerCreated(::OreUI::Detail::IdType id, ::OreUI::Detail::IPropertyObject const& object) const;
 
     MCNAPI void triggerUpdated(::OreUI::Detail::IdType id, ::OreUI::Detail::IPropertyObject const& object) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit Binder(::cohtml::View*);
+
+    ~Binder() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Binder();
     // NOLINTEND
 };
 

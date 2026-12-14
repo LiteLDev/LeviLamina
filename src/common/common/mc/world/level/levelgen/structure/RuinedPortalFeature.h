@@ -21,11 +21,11 @@ class RuinedPortalFeature : public ::StructureFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const> mNether;
-    ::ll::TypedStorage<4, 4, int const>  mOverworldSpacing;
-    ::ll::TypedStorage<4, 4, int const>  mOverworldMinSeparation;
-    ::ll::TypedStorage<4, 4, int const>  mNetherSpacing;
-    ::ll::TypedStorage<4, 4, int const>  mNetherMinSeparation;
+    bool const mNether;
+    int const  mOverworldSpacing;
+    int const  mOverworldMinSeparation;
+    int const  mNetherSpacing;
+    int const  mNetherMinSeparation;
     // NOLINTEND
 
 public:
@@ -57,12 +57,45 @@ public:
         ::IPreliminarySurfaceProvider const&,
         ::Dimension const&
     ) /*override*/;
+
+    virtual ~RuinedPortalFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RuinedPortalFeature(uint const seed, bool const nether);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RuinedPortalFeature(uint const seed, bool const nether);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RuinedPortalFeature();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(uint const seed, bool const nether);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $getNearestGeneratedFeature(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $getNearestGeneratedFeature(
         ::Dimension&                           dimension,
         ::BiomeSource const&                   biomeSource,
         ::BlockPos const&                      origin,
@@ -72,7 +105,7 @@ public:
         ::std::optional<::HashedString> const& biomeTag
     );
 
-    MCAPI ::std::unique_ptr<::StructureStart> $createStructureStart(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::StructureStart> $createStructureStart(
         ::Dimension&         dimension,
         ::BiomeSource const& biomeSource,
         ::Random&,
@@ -80,7 +113,8 @@ public:
         ::IPreliminarySurfaceProvider const& preliminarySurfaceLevel
     );
 
-    MCAPI bool $isFeatureChunk(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isFeatureChunk(
         ::BiomeSource const&,
         ::Random&         random,
         ::ChunkPos const& pos,
@@ -88,8 +122,6 @@ public:
         ::IPreliminarySurfaceProvider const&,
         ::Dimension const&
     );
-
-
     // NOLINTEND
 
 public:

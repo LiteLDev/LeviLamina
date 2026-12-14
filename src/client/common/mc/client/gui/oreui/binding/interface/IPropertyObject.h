@@ -14,9 +14,9 @@ namespace OreUI::Detail {
 class IPropertyObject {
 public:
     // IPropertyObject inner types define
-    using NameType = char const*;
-
     using ListenerSignature = ::std::function<void()>;
+
+    using NameType = char const*;
 
 public:
     // virtual functions
@@ -48,6 +48,20 @@ public:
     virtual ::std::vector<::OreUI::Detail::IPropertyObject*> children() = 0;
 
     virtual ::std::vector<::OreUI::Detail::IProperty*> properties() = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IPropertyObject() = default;
+
+    IPropertyObject(::OreUI::Detail::IPropertyObject const&) = default;
+
+    IPropertyObject(::OreUI::Detail::IPropertyObject&&) = default;
+
+    ::OreUI::Detail::IPropertyObject& operator=(::OreUI::Detail::IPropertyObject const&) = default;
+
+    ::OreUI::Detail::IPropertyObject& operator=(::OreUI::Detail::IPropertyObject&&) = default;
     // NOLINTEND
 };
 

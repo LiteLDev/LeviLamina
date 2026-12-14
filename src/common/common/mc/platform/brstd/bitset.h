@@ -4,7 +4,7 @@
 
 namespace brstd {
 
-template <int T0, typename T1>
+template <uint64 T0, typename T1>
 class bitset {};
 
 } // namespace brstd

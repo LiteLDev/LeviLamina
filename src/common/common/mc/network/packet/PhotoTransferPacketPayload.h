@@ -8,44 +8,63 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class PhotoTransferPacket;
 namespace Core { class Path; }
+#endif
 // clang-format on
 
 struct PhotoTransferPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>  mPhotoName;
-    ::ll::TypedStorage<8, 32, ::std::string>  mPhotoData;
-    ::ll::TypedStorage<8, 32, ::std::string>  mBookId;
-    ::ll::TypedStorage<1, 1, ::PhotoType>     mType;
-    ::ll::TypedStorage<1, 1, ::PhotoType>     mSourceType;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mOwnerId;
-    ::ll::TypedStorage<8, 32, ::std::string>  mNewPhotoName;
+    ::std::string   mPhotoName;
+    ::std::string   mPhotoData;
+    ::std::string   mBookId;
+    ::PhotoType     mType;
+    ::PhotoType     mSourceType;
+    ::ActorUniqueID mOwnerId;
+    ::std::string   mNewPhotoName;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    PhotoTransferPacketPayload();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit PhotoTransferPacketPayload(::std::string const& photoName);
 #endif
 
     MCNAPI ~PhotoTransferPacketPayload();
+
+#if defined(LL_PLAT_A)
+    MCNAPI PhotoTransferPacketPayload(::PhotoTransferPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PhotoTransferPacketPayload() = default;
+
+#if defined(LL_PLAT_S)
+    explicit PhotoTransferPacketPayload(::std::string const& photoName);
+#endif
+
+    PhotoTransferPacketPayload(::std::string const&, ::std::string&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    PhotoTransferPacketPayload& operator=(PhotoTransferPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static bool fromDisk(::Core::Path path, ::PhotoTransferPacket& result);
 #endif
     // NOLINTEND
@@ -53,14 +72,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::string const& photoName);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::string const& photoName);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::PhotoTransferPacketPayload const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

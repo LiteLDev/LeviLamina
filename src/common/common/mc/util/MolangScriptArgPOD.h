@@ -16,13 +16,13 @@ union MolangScriptArgPOD {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>               _mData;
-    ::ll::TypedStorage<8, 8, int64>                mActorId;
-    ::ll::TypedStorage<8, 8, ::Actor*>             mActorPtr;
-    ::ll::TypedStorage<4, 8, float>                mFloat;
-    ::ll::TypedStorage<8, 8, uint64>               mHashType64;
-    ::ll::TypedStorage<8, 8, ::ItemStackBase*>     mItemStackBasePtr;
-    ::ll::TypedStorage<1, 8, ::MolangLoopBreak>    mLoopBreak;
-    ::ll::TypedStorage<1, 8, ::MolangLoopContinue> mLoopContinue;
+    float                mFloat;
+    uint64               mHashType64;
+    ::MolangLoopBreak    mLoopBreak;
+    ::MolangLoopContinue mLoopContinue;
+    ::Actor*             mActorPtr;
+    int64                mActorId;
+    ::ItemStackBase*     mItemStackBasePtr;
+    uint64               _mData;
     // NOLINTEND
 };

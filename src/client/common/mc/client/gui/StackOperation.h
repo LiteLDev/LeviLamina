@@ -4,7 +4,7 @@
 
 namespace ui {
 
-enum class StackOperation : uchar {
+enum class StackOperation : bool {
     None  = 0,
     Flush = 1,
 };

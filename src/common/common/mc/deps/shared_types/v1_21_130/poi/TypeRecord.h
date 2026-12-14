@@ -13,8 +13,8 @@ struct TypeRecord {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mId;
-    ::ll::TypedStorage<2, 2, ushort>         mType;
+    ::std::string mId;
+    ushort        mType;
     // NOLINTEND
 
 public:

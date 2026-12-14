@@ -11,6 +11,7 @@ namespace Settings::RegistryBuilder { class IBuilderContext; }
 // clang-format on
 
 namespace Settings::InputControlsSettingsHelper {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Settings::InputControlsSettingsHelper::InputBindingGroup createInputBindingGroup(

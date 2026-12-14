@@ -8,6 +8,7 @@ namespace webrtc { class Network; }
 // clang-format on
 
 namespace webrtc::webrtc_network_internal {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool

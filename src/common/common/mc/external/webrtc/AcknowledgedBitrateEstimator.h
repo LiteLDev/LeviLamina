@@ -7,6 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace webrtc { class BitrateEstimator; }
 namespace webrtc { class DataRate; }
 namespace webrtc { class FieldTrialsView; }
 namespace webrtc { class Timestamp; }
@@ -19,21 +20,15 @@ class AcknowledgedBitrateEstimator : public ::webrtc::AcknowledgedBitrateEstimat
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnke05fee;
+    ::ll::UntypedStorage<8, 16> mUnk6786d8;
     ::ll::UntypedStorage<1, 1>  mUnk11ba18;
-    ::ll::UntypedStorage<8, 8>  mUnk341f57;
+    ::ll::UntypedStorage<8, 8>  mUnk2bbbc9;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AcknowledgedBitrateEstimator& operator=(AcknowledgedBitrateEstimator const&);
-    AcknowledgedBitrateEstimator(AcknowledgedBitrateEstimator const&);
-    AcknowledgedBitrateEstimator();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AcknowledgedBitrateEstimator() /*override*/ = default;
+    virtual ~AcknowledgedBitrateEstimator() /*override*/;
 
     virtual void
     IncomingPacketFeedbackVector(::std::vector<::webrtc::PacketResult> const& packet_feedback_vector) /*override*/;
@@ -51,12 +46,51 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit AcknowledgedBitrateEstimator(::webrtc::FieldTrialsView const* key_value_config);
+
+#if defined(LL_PLAT_A)
+    MCNAPI AcknowledgedBitrateEstimator(
+        ::webrtc::FieldTrialsView const*,
+        ::std::unique_ptr<::webrtc::BitrateEstimator> bitrate_estimator
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AcknowledgedBitrateEstimator(
+        ::webrtc::FieldTrialsView const*,
+        ::std::unique_ptr<::webrtc::BitrateEstimator> bitrate_estimator
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AcknowledgedBitrateEstimator& operator=(AcknowledgedBitrateEstimator const&);
+    AcknowledgedBitrateEstimator();
+    AcknowledgedBitrateEstimator(AcknowledgedBitrateEstimator const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::FieldTrialsView const* key_value_config);
+    MCNAPI void* $constructor(::webrtc::FieldTrialsView const* key_value_config);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::webrtc::FieldTrialsView const*, ::std::unique_ptr<::webrtc::BitrateEstimator> bitrate_estimator);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -71,8 +105,6 @@ public:
     MCNAPI void $SetAlr(bool in_alr);
 
     MCNAPI void $SetAlrEndedTime(::webrtc::Timestamp alr_ended_time);
-
-
     // NOLINTEND
 
 public:

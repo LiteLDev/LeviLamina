@@ -5,8 +5,8 @@
 namespace webrtc {
 
 enum class LocalNetworkAccessPermissionStatus : int {
-    KGranted = 0,
-    KDenied  = 1,
+    kGranted = 0,
+    kDenied  = 1,
 };
 
 }

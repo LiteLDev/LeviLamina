@@ -12,8 +12,8 @@
 // auto generated forward declare list
 // clang-format off
 class LocalPlayer;
-struct LocalPlayerChangedConnector;
 namespace OreUI { class IResourceAllowList; }
+struct LocalPlayerChangedConnector;
 // clang-format on
 
 namespace OreUI {
@@ -22,26 +22,22 @@ class LevelInfofacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::LevelInfofa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mLocalPlayerSubscription;
-    ::ll::TypedStorage<8, 64, ::std::function<::LocalPlayer*()>>                          mGetCurrentLocalPlayer;
-    ::ll::TypedStorage<8, 64, ::std::function<::LevelSummary*(::std::string)>>            mGetCurrentLevelSummary;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>                                     mWorldIconPathString;
-    ::ll::TypedStorage<8, 848, ::LevelSummary>                                            mLevelSummary;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mWorldName;
-    ::ll::TypedStorage<1, 1, bool>                                                        mStateChanged;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsInitialized;
-    ::ll::TypedStorage<1, 1, bool>                                                        mLocalPlayerLoaded;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::Bedrock::PubSub::Subscription                            mLocalPlayerSubscription;
+    ::std::function<::LocalPlayer*()>                          mGetCurrentLocalPlayer;
+    ::std::function<::LevelSummary*(::std::string)>            mGetCurrentLevelSummary;
+    ::OreUI::AllowListPath                                     mWorldIconPathString;
+    ::LevelSummary                                             mLevelSummary;
+    ::std::string                                              mWorldName;
+    bool                                                       mStateChanged;
+    bool                                                       mIsInitialized;
+    bool                                                       mLocalPlayerLoaded;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelInfofacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LevelInfofacet() /*override*/ = default;
+    virtual ~LevelInfofacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -66,15 +62,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelInfofacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[18]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::LocalPlayerChangedConnector const&                       localPlayerChangedConnector,
         ::std::function<::LocalPlayer*()>                          getCurrentLocalPlayer,
@@ -83,9 +91,23 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

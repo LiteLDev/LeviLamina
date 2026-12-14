@@ -15,20 +15,16 @@ class StoreProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool&)>> mOnTick;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>      mOnCancel;
-    ::ll::TypedStorage<8, 32, ::std::string>                mTitleText;
-    ::ll::TypedStorage<1, 1, bool>                          mDone;
+    ::std::function<void(bool&)> mOnTick;
+    ::std::function<void()>      mOnCancel;
+    ::std::string                mTitleText;
+    bool                         mDone;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StoreProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StoreProgressHandler() /*override*/ = default;
+    virtual ~StoreProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -58,13 +54,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StoreProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&         title,
         ::std::function<void(bool&)> tickCallback,
         ::std::function<void()>      cancelCallback
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -85,5 +93,13 @@ public:
     MCNAPI ::std::string $getTitleText() const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

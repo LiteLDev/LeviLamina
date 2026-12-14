@@ -14,13 +14,15 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptWorldClockNotFoundError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptWorldClockNotFoundError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptWorldClockNotFoundError(::std::string const& clockName);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldClockNotFoundError();
     // NOLINTEND
 
 public:
@@ -32,7 +34,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& clockName);
+    MCNAPI void* $constructor(::std::string const& clockName);
     // NOLINTEND
 };
 

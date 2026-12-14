@@ -8,6 +8,7 @@ class HashedString;
 // clang-format on
 
 namespace DebugInfoMessageType {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::HashedString const& COMPONENT_GROUPS();

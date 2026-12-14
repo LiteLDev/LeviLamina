@@ -16,39 +16,28 @@ class CompoundTag;
 class DataLoadHelper;
 class ILevel;
 class Item;
+#if defined(LL_PLAT_A)
+class ItemDescriptor;
+#endif
 class SaveContext;
 // clang-format on
 
 class BrewingStandBlockActor : public ::VanillaBlockActor, public ::Container {
 public:
-    // BrewingStandBlockActor inner types define
-    enum : int {
-        Ingredient = 0,
-        Potion1    = 1,
-        Potion2    = 2,
-        Potion3    = 3,
-        Fuel       = 4,
-    };
-
-public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>              mBrewTime;
-    ::ll::TypedStorage<4, 4, int>              mFuelAmount;
-    ::ll::TypedStorage<4, 4, int>              mFuelTotal;
-    ::ll::TypedStorage<8, 8, ::Item const*>    mIngredient;
-    ::ll::TypedStorage<8, 760, ::ItemStack[5]> mItems;
-    ::ll::TypedStorage<1, 1, bool>             mNotifyPlayersOnChange;
+    int           mBrewTime;
+    int           mFuelAmount;
+    int           mFuelTotal;
+    ::Item const* mIngredient;
+    ::ItemStack   mItems[5];
+    bool          mNotifyPlayersOnChange;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BrewingStandBlockActor();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BrewingStandBlockActor() /*override*/ = default;
+    virtual ~BrewingStandBlockActor() /*override*/;
 
     virtual ::ItemStack const& getItem(int slot) const /*override*/;
 
@@ -97,12 +86,46 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit BrewingStandBlockActor(::BlockPos const& pos);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getBrewTime() const;
+
+    MCNAPI int getFuelAmount() const;
+
+    MCNAPI int getFuelTotal() const;
+
+    MCNAPI void setBrewTime(int value);
+
+    MCNAPI void setFuelAmount(int value);
+
+    MCNAPI void setFuelTotal(int value);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BrewingStandBlockActor();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isFuel(::ItemDescriptor const& itemDescriptor);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos);
+    MCNAPI void* $constructor(::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -126,7 +149,7 @@ public:
 
     MCNAPI void $onRemoved(::BlockSource&);
 
-    MCAPI bool $canPushInItem(int slot, int face, ::ItemStack const& item) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canPushInItem(int slot, int face, ::ItemStack const& item) const;
 
     MCNAPI bool $canPullOutItem(int slot, int face, ::ItemStack const&) const;
 
@@ -149,21 +172,25 @@ public:
         int                                            count,
         ::std::function<void(int, ::ItemStack const&)> onNetIdChanged
     );
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForBlockActor();
-
     MCNAPI static void** $vftable();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForBlockActor();
+#endif
 
     MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
 
     MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
 
     MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForContainer();
+#endif
     // NOLINTEND
 };

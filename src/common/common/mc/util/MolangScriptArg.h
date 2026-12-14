@@ -24,92 +24,119 @@
 #include "mc/util/MolangTempVariable.h"
 #include "mc/util/MolangTextureVariable.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+class HashedString;
+struct MolangActorPtr;
+struct MolangItemStackBasePtr;
+#endif
+// clang-format on
+
 struct MolangScriptArg {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::MolangScriptArgType> mType;
-    ::ll::TypedStorage<8, 8, ::MolangScriptArgPOD>  mPOD;
-#ifdef LL_PLAT_S
-    ::ll::TypedStorage<
-        8,
-        72,
-        ::std::variant<
-            ::MolangMatrix,
-            ::MaterialVariants,
-            ::MolangActorArrayPtr,
-            ::MolangActorIdArrayPtr,
-            ::MolangArrayVariable,
-            ::MolangClientTextureSet,
-            ::MolangContextVariable,
-            ::MolangDataDrivenGeometry,
-            ::MolangEntityVariable,
-            ::MolangGeometryVariable,
-            ::MolangMaterialVariable,
-            ::MolangMemberAccessor,
-            ::MolangMemberArray,
-            ::MolangQueryFunctionPtr,
-            ::MolangTempVariable,
-            ::MolangTextureVariable,
-            ::MolangOffsetPlaceholder,
-            ::MolangResourceOffset>>
+    ::MolangScriptArgType mType;
+    ::MolangScriptArgPOD  mPOD;
+    ::std::variant<
+        ::MolangMatrix,
+        ::MaterialVariants,
+        ::MolangActorArrayPtr,
+        ::MolangActorIdArrayPtr,
+        ::MolangArrayVariable,
+        ::MolangClientTextureSet,
+        ::MolangContextVariable,
+        ::MolangDataDrivenGeometry,
+        ::MolangEntityVariable,
+        ::MolangGeometryVariable,
+        ::MolangMaterialVariable,
+        ::MolangMemberAccessor,
+        ::MolangMemberArray,
+        ::MolangQueryFunctionPtr,
+        ::MolangTempVariable,
+        ::MolangTextureVariable,
+        ::MolangOffsetPlaceholder,
+        ::MolangResourceOffset>
         mData;
-#else // LL_PLAT_C
-    ::ll::TypedStorage<
-        8,
-        80,
-        ::std::variant<
-            ::MolangMatrix,
-            ::MaterialVariants,
-            ::MolangActorArrayPtr,
-            ::MolangActorIdArrayPtr,
-            ::MolangArrayVariable,
-            ::MolangClientTextureSet,
-            ::MolangContextVariable,
-            ::MolangDataDrivenGeometry,
-            ::MolangEntityVariable,
-            ::MolangGeometryVariable,
-            ::MolangMaterialVariable,
-            ::MolangMemberAccessor,
-            ::MolangMemberArray,
-            ::MolangQueryFunctionPtr,
-            ::MolangTempVariable,
-            ::MolangTextureVariable,
-            ::MolangOffsetPlaceholder,
-            ::MolangResourceOffset>>
-        mData;
-#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MolangScriptArg& operator=(MolangScriptArg const&);
-    MolangScriptArg();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI MolangScriptArg(::MolangScriptArg const& other);
+#if defined(LL_PLAT_A)
+    MCNAPI MolangScriptArg();
 
-    MCAPI ::MolangScriptArg& operator=(::MolangScriptArg&& other);
+    MCNAPI explicit MolangScriptArg(float value);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) MolangScriptArg(::MolangScriptArg const& other);
+
+#if defined(LL_PLAT_A)
+    MCNAPI MolangScriptArg(::MolangScriptArg&&);
+
+    MCNAPI ~MolangScriptArg();
+
+    MCNAPI void _setPOD(float value);
+
+    MCNAPI void _setPOD(::MolangActorPtr value);
+
+    MCNAPI void _setPOD(::MolangItemStackBasePtr value);
+
+    MCNAPI void _setPOD(uint64 value);
+
+    MCNAPI ::HashedString const& getName() const;
+
+    MCNAPI ::MolangScriptArg& operator=(::MolangScriptArg const& other);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MolangScriptArg& operator=(::MolangScriptArg&& other);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::MolangScriptArg const& rhs) const;
+#endif
 
     MCNAPI void reportGetFailure() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setType(::MolangScriptArgType type);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MolangScriptArg() = default;
+
+    explicit MolangScriptArg(float value);
+
+    MolangScriptArg(::MolangScriptArg&&) = default;
+
+    ~MolangScriptArg() = default;
+
+    ::MolangScriptArg& operator=(::MolangScriptArg const& other) = default;
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::MolangScriptArg const& mDefaultReturnValue_break();
 
     MCNAPI static ::MolangScriptArg const& mDefaultReturnValue_emptyStringHash();
+#endif
 
-    MCAPI static ::MolangScriptArg const& mDefaultReturnValue_float0();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::MolangScriptArg const& mDefaultReturnValue_float0();
 
     MCNAPI static ::MolangScriptArg const& mDefaultReturnValue_float1();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::MolangScriptArg const& mDefaultReturnValue_floatNeg1();
 
     MCNAPI static ::MolangScriptArg const& mDefaultReturnValue_molangActorIdEmptyArrayPtr();
+#endif
 
     MCNAPI static ::MolangScriptArg const& mDefaultReturnValue_structUV0();
     // NOLINTEND
@@ -117,6 +144,24 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::MolangScriptArg const& other);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(float value);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::MolangScriptArg const& other);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::MolangScriptArg&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

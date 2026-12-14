@@ -10,6 +10,8 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual uint generate() /*override*/;
+
+    virtual ~InstanceIdGenerator() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -21,15 +23,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI uint $generate();
-
-
     // NOLINTEND
 
 public:

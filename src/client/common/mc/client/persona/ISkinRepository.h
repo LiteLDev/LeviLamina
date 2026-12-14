@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/persona/defaults/DefaultSkinType.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -23,8 +22,9 @@ class Skin;
 class SkinHandle;
 class SkinPack;
 class TaskGroup;
-struct SkinPackMeta;
+namespace Core { template <typename T0> class PathBuffer; }
 namespace mce { class UUID; }
+struct SkinPackMeta;
 // clang-format on
 
 class ISkinRepository : public ::Bedrock::EnableNonOwnerReferences {

@@ -2,50 +2,81 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if !defined(LL_PLAT_A)
+struct _Mbstatet;
+#endif
+// clang-format on
+
 namespace Core {
 
 class FileStdStreamBuf : public ::std::streambuf {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk2320e4;
-    ::ll::UntypedStorage<1, 2>  mUnka28c60;
-    ::ll::UntypedStorage<8, 24> mUnk5a4631;
+    ::ll::UntypedStorage<8, 16> mUnk556e6f;
+    ::ll::UntypedStorage<1, 2>  mUnkedda4b;
+    ::ll::UntypedStorage<8, 24> mUnk5f3c4a;
     ::ll::UntypedStorage<8, 8>  mUnk892e32;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    FileStdStreamBuf& operator=(FileStdStreamBuf const&);
-    FileStdStreamBuf(FileStdStreamBuf const&);
-    FileStdStreamBuf();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FileStdStreamBuf() /*override*/;
+    virtual ~FileStdStreamBuf();
 
-    virtual int underflow() /*override*/;
+    virtual int underflow();
 
-    virtual int overflow(int c) /*override*/;
+    virtual int overflow(int c);
 
-    virtual ::std::fpos<::_Mbstatet> seekoff(int64 off, int way, int) /*override*/;
+#if !defined(LL_PLAT_A)
+    virtual ::std::fpos<::_Mbstatet> seekoff(int64 off, int way, int);
 
-    virtual ::std::fpos<::_Mbstatet> seekpos(::std::fpos<::_Mbstatet> pos, int) /*override*/;
+    virtual ::std::fpos<::_Mbstatet> seekpos(::std::fpos<::_Mbstatet> pos, int);
+#endif
 
-    virtual int sync() /*override*/;
+#if defined(LL_PLAT_A)
+    virtual void __unk_vfn_3();
+
+    virtual void __unk_vfn_4();
+#endif
+
+    virtual int sync();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI int _flushoutput(bool syncToStorage);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void close();
+
+    MCNAPI bool isOpen() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FileStdStreamBuf(::Core::FileStdStreamBuf const&) = default;
+
+    explicit FileStdStreamBuf(uint64 const);
+
+    ::Core::FileStdStreamBuf& operator=(::Core::FileStdStreamBuf const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileStdStreamBuf();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -55,13 +86,21 @@ public:
 
     MCNAPI int $overflow(int c);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::fpos<::_Mbstatet> $seekoff(int64 off, int way, int);
 
     MCNAPI ::std::fpos<::_Mbstatet> $seekpos(::std::fpos<::_Mbstatet> pos, int);
+#endif
 
     MCNAPI int $sync();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

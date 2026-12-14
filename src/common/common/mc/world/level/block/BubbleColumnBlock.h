@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
@@ -17,17 +16,18 @@ class GetCollisionShapeInterface;
 class HashedString;
 class IConstBlockSource;
 class Random;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+struct BlockAnimateTickData;
 struct BlockGraphicsModeChangeContext;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class BubbleColumnBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mFancyBubbles;
+    bool mFancyBubbles;
     // NOLINTEND
 
 public:
@@ -76,14 +76,34 @@ public:
     virtual ::std::optional<::HashedString> getRequiredMedium() const /*override*/;
 
     virtual void onGraphicsModeChanged(::BlockGraphicsModeChangeContext const& context) /*override*/;
+
+    virtual ~BubbleColumnBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BubbleColumnBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BubbleColumnBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BubbleColumnBlock();
     // NOLINTEND
 
 public:
@@ -98,6 +118,14 @@ public:
     MCNAPI static bool shouldDragDown(::Block const& block);
 
     MCNAPI static void spawnBubbles(::BlockSource& region, ::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -144,8 +172,6 @@ public:
     MCNAPI ::std::optional<::HashedString> $getRequiredMedium() const;
 
     MCNAPI void $onGraphicsModeChanged(::BlockGraphicsModeChangeContext const& context);
-
-
     // NOLINTEND
 
 public:

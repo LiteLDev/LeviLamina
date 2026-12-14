@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/AudioSourceInterface.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/MediaSourceInterface.h"
+#endif
 #include "mc/external/webrtc/MediaType.h"
 #include "mc/external/webrtc/ObserverInterface.h"
 #include "mc/external/webrtc/RtpReceiverInternal.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -22,6 +24,7 @@ namespace webrtc { class RtpSource; }
 namespace webrtc { class Thread; }
 namespace webrtc { class VoiceMediaReceiveChannelInterface; }
 namespace webrtc { struct RtpParameters; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -32,31 +35,31 @@ class AudioRtpReceiver : public ::webrtc::ObserverInterface,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnk14aa39;
-    ::ll::UntypedStorage<8, 8>  mUnk295e5b;
-    ::ll::UntypedStorage<8, 32> mUnkd4a6b4;
-    ::ll::UntypedStorage<8, 8>  mUnk40ee5a;
-    ::ll::UntypedStorage<8, 8>  mUnke945c6;
-    ::ll::UntypedStorage<8, 8>  mUnk32ec3f;
-    ::ll::UntypedStorage<4, 8>  mUnk9e29a4;
-    ::ll::UntypedStorage<8, 24> mUnka13ce8;
-    ::ll::UntypedStorage<1, 1>  mUnk5c7f82;
-    ::ll::UntypedStorage<8, 8>  mUnk11ae2e;
-    ::ll::UntypedStorage<8, 8>  mUnka0a6ee;
-    ::ll::UntypedStorage<1, 1>  mUnk6a1869;
-    ::ll::UntypedStorage<4, 4>  mUnk85ffda;
-    ::ll::UntypedStorage<8, 8>  mUnk184b1d;
-    ::ll::UntypedStorage<8, 8>  mUnk32eabd;
-    ::ll::UntypedStorage<8, 24> mUnk5908ad;
-    ::ll::UntypedStorage<8, 8>  mUnk36d93d;
-    ::ll::UntypedStorage<8, 8>  mUnk20684a;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<1, 1> mUnkd9415d;
+#endif
+#if defined(LL_PLAT_A)
+    LL_NO_UNIQUE_ADDRESS struct {
+    } mUnkd9415d;
+#endif
+    ::ll::UntypedStorage<8, 8>                     mUnkc3e624;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk3decc0;
+    ::ll::UntypedStorage<8, 8>                     mUnk7e5166;
+    ::ll::UntypedStorage<8, 8>                     mUnkf62f60;
+    ::ll::UntypedStorage<8, 8>                     mUnk9791ec;
+    ::ll::UntypedStorage<4, 8>                     mUnke401e4;
+    ::ll::UntypedStorage<8, 24>                    mUnkad8963;
+    ::ll::UntypedStorage<1, 1>                     mUnk5c7f82;
+    ::ll::UntypedStorage<8, 8>                     mUnkee3fcb;
+    ::ll::UntypedStorage<8, 8>                     mUnk5ef471;
+    ::ll::UntypedStorage<1, 1>                     mUnk6a1869;
+    ::ll::UntypedStorage<4, 4>                     mUnk246137;
+    ::ll::UntypedStorage<8, 8>                     mUnk2c1dea;
+    ::ll::UntypedStorage<8, 8>                     mUnk2ab13c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(24, 16)> mUnkc85d1c;
+    ::ll::UntypedStorage<8, 8>                     mUnk60ca2a;
+    ::ll::UntypedStorage<8, 8>                     mUnk34b90f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AudioRtpReceiver& operator=(AudioRtpReceiver const&);
-    AudioRtpReceiver(AudioRtpReceiver const&);
-    AudioRtpReceiver();
 
 public:
     // virtual functions
@@ -121,52 +124,68 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI AudioRtpReceiver(
-        ::webrtc::Thread*                            worker_thread,
-        ::std::string                                receiver_id,
-        ::std::vector<::std::string>                 stream_ids,
-        bool                                         is_unified_plan,
-        ::webrtc::VoiceMediaReceiveChannelInterface* voice_channel
-    );
-
-    MCNAPI AudioRtpReceiver(
         ::webrtc::Thread*                                                             worker_thread,
         ::std::string const&                                                          receiver_id,
         ::std::vector<::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>> const& streams,
         bool                                                                          is_unified_plan,
         ::webrtc::VoiceMediaReceiveChannelInterface*                                  voice_channel
+    );
+
+    MCNAPI AudioRtpReceiver(
+        ::webrtc::Thread*                            worker_thread,
+        ::std::string                                receiver_id,
+        ::std::vector<::std::string>                 stream_ids,
+        bool                                         is_unified_plan,
+        ::webrtc::VoiceMediaReceiveChannelInterface* voice_channel
     );
 
     MCNAPI void Reconfigure(bool track_enabled);
 
     MCNAPI void RestartMediaChannel(::std::optional<uint> ssrc);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void RestartMediaChannel_w(
+        ::std::optional<uint>                       ssrc,
+        bool                                        track_enabled,
+        ::webrtc::MediaSourceInterface::SourceState state
+    );
+#endif
+
     MCNAPI void SetOutputVolume_w(double volume);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AudioRtpReceiver& operator=(AudioRtpReceiver const&);
+    AudioRtpReceiver();
+    AudioRtpReceiver(AudioRtpReceiver const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::webrtc::Thread*                            worker_thread,
-        ::std::string                                receiver_id,
-        ::std::vector<::std::string>                 stream_ids,
-        bool                                         is_unified_plan,
-        ::webrtc::VoiceMediaReceiveChannelInterface* voice_channel
-    );
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Thread*                                                             worker_thread,
         ::std::string const&                                                          receiver_id,
         ::std::vector<::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>> const& streams,
         bool                                                                          is_unified_plan,
         ::webrtc::VoiceMediaReceiveChannelInterface*                                  voice_channel
     );
+
+    MCNAPI void* $constructor(
+        ::webrtc::Thread*                            worker_thread,
+        ::std::string                                receiver_id,
+        ::std::vector<::std::string>                 stream_ids,
+        bool                                         is_unified_plan,
+        ::webrtc::VoiceMediaReceiveChannelInterface* voice_channel
+    );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -221,20 +240,26 @@ public:
     MCNAPI int $AttachmentId() const;
 
     MCNAPI void $SetFrameTransformer(::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface> frame_transformer);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForRefCountInterface();
-
     MCNAPI static void** $vftableForAudioObserver();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForFrameTransformerHost();
 
     MCNAPI static void** $vftableForObserverInterface();
 
-    MCNAPI static void** $vftableForFrameTransformerHost();
+    MCNAPI static void** $vftableForRefCountInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForRtpReceiverInternal();
+#endif
     // NOLINTEND
 };
 

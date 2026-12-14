@@ -7,9 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
-struct PackIdVersion;
 namespace World { struct PackCheckResult; }
 namespace World { struct PackDownloadProgressInfo; }
+struct PackIdVersion;
 // clang-format on
 
 namespace World {

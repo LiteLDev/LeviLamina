@@ -19,16 +19,12 @@ class WeatherManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::DimensionManager> const>      mDimensionManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelEventCoordinator> const> mLevelEventCoordinator;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelEventManager> const>     mLevelEventManager;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IWeatherManagerProxy>>>    mWeatherManagerProxy;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnWakeUpAllPlayersSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::DimensionManager> const      mDimensionManager;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelEventCoordinator> const mLevelEventCoordinator;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelEventManager> const     mLevelEventManager;
+    ::gsl::not_null<::std::unique_ptr<::IWeatherManagerProxy>>   mWeatherManagerProxy;
+    ::Bedrock::PubSub::Subscription                              mOnWakeUpAllPlayersSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WeatherManager();
 
 public:
     // member functions
@@ -45,13 +41,20 @@ public:
 
     MCNAPI void stopWeather();
 
-    MCAPI void updateWeather(float rainLevel, int rainTime, float lightningLevel, int lightningTime);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void updateWeather(float rainLevel, int rainTime, float lightningLevel, int lightningTime);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WeatherManager();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::DimensionManager>      dimensionManager,
         ::Bedrock::NotNullNonOwnerPtr<::LevelEventCoordinator> levelEventCoordinator,
         ::Bedrock::NotNullNonOwnerPtr<::LevelEventManager>     levelEventManager,

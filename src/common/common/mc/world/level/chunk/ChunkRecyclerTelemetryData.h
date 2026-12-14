@@ -34,22 +34,28 @@ public:
         GenTimeSavedByCacheSize20000 = 7,
         GenTimeSavedByCacheSize50000 = 8,
         GenTimeSavedByCacheSizeINF   = 9,
-        Count                        = 10,
+        _Count                       = 10,
     };
 
-    class TaskInfo {
+    class TaskInfo : public ::ll::IndirectReturn<TaskInfo> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mTimeStart;
+        ::std::chrono::steady_clock::time_point mTimeStart;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        TaskInfo() = default;
         // NOLINTEND
     };
 
-    class TimeAccumulator {
+    class TimeAccumulator : public ::ll::IndirectReturn<TimeAccumulator> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64> mNanoseconds;
+        uint64 mNanoseconds;
         // NOLINTEND
     };
 
@@ -57,10 +63,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::ChunkRecyclerTelemetryData::Bucket>          mBucket;
-        ::ll::TypedStorage<8, 32, ::std::string>                                mName;
-        ::ll::TypedStorage<8, 8, ::ChunkRecyclerTelemetryData::TimeAccumulator> mTimeAccumulator;
-        ::ll::TypedStorage<8, 64, ::std::function<bool(int64)>>                 isInRangeInclusive;
+        ::ChunkRecyclerTelemetryData::Bucket          mBucket;
+        ::std::string                                 mName;
+        ::ChunkRecyclerTelemetryData::TimeAccumulator mTimeAccumulator;
+        ::std::function<bool(int64)>                  isInRangeInclusive;
         // NOLINTEND
     };
 
@@ -68,41 +74,51 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ChunkRecyclerTelemetryData::TimeAccumulator> mTimeAccumulator;
-        ::ll::TypedStorage<8, 8, int64>                                         mSequence;
+        ::ChunkRecyclerTelemetryData::TimeAccumulator mTimeAccumulator;
+        int64                                         mSequence;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ChunkRecyclerTelemetryData::BucketContext>>      mTimeBuckets;
-    ::ll::TypedStorage<8, 16, ::std::map<::ChunkPos, ::ChunkRecyclerTelemetryData::ChunkData>> mChunkCache;
-    ::ll::TypedStorage<8, 8, ::ChunkRecyclerTelemetryData::TimeAccumulator>                    mTotalTime;
-    ::ll::TypedStorage<8, 8, uint64>                                                           mDeletedChunks;
-    ::ll::TypedStorage<8, 8, uint64>                                                           mGeneratedChunks;
-    ::ll::TypedStorage<1, 1, bool>                                                             mIsLocked;
-    ::ll::TypedStorage<1, 1, bool>                                                             mIsLevelStarted;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                          mLevelStartTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds>                                       mDuration;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                                    mMutex;
-    ::ll::TypedStorage<4, 4, int>                                                              mCurrentTick;
-    ::ll::TypedStorage<8, 8, uint64>                                                           mOuterUpdateCount;
-    ::ll::TypedStorage<8, 8, uint64>                                                           mInnerUpdateCount;
-    ::ll::TypedStorage<8, 8, uint64>                                                           mChunkRadiusSum;
-    ::ll::TypedStorage<8, 8, uint64>                                                           mOverworldPlayerSum;
-    ::ll::TypedStorage<8, 8, uint64>                                                           mMaximumOverworldPlayers;
-    ::ll::TypedStorage<8, 8, uint64> mActiveOverworldChunksSum;
+    ::std::vector<::ChunkRecyclerTelemetryData::BucketContext>      mTimeBuckets;
+    ::std::map<::ChunkPos, ::ChunkRecyclerTelemetryData::ChunkData> mChunkCache;
+    ::ChunkRecyclerTelemetryData::TimeAccumulator                   mTotalTime;
+    uint64                                                          mDeletedChunks;
+    uint64                                                          mGeneratedChunks;
+    bool                                                            mIsLocked;
+    bool                                                            mIsLevelStarted;
+    ::std::chrono::steady_clock::time_point                         mLevelStartTime;
+    ::std::chrono::nanoseconds                                      mDuration;
+    ::std::mutex                                                    mMutex;
+    int                                                             mCurrentTick;
+    uint64                                                          mOuterUpdateCount;
+    uint64                                                          mInnerUpdateCount;
+    uint64                                                          mChunkRadiusSum;
+    uint64                                                          mOverworldPlayerSum;
+    uint64                                                          mMaximumOverworldPlayers;
+    uint64                                                          mActiveOverworldChunksSum;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    virtual ~ChunkRecyclerTelemetryData() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI ChunkRecyclerTelemetryData();
 #endif
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _reset();
+#endif
 
     MCNAPI void endLevel(::Level& level);
 
@@ -114,10 +130,18 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    ChunkRecyclerTelemetryData() = default;
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor();
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor();
 #endif
     // NOLINTEND
 };

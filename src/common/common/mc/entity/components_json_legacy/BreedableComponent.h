@@ -26,25 +26,25 @@ public:
     // clang-format on
 
     // BreedableComponent inner types define
+    using MatingResult = ::std::vector<::WeakEntityRef>;
+
     struct LoveCauses {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Player const*> mPrimary;
-        ::ll::TypedStorage<8, 8, ::Player const*> mSecondary;
+        ::Player const* mPrimary;
+        ::Player const* mSecondary;
         // NOLINTEND
     };
-
-    using MatingResult = ::std::vector<::WeakEntityRef>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BreedableDefinition const*> mStaticData;
-    ::ll::TypedStorage<4, 4, int>                          mLoveTimer;
-    ::ll::TypedStorage<4, 4, int>                          mBreedCooldown;
-    ::ll::TypedStorage<4, 4, int>                          mBreedCooldownTime;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>              mLoveCause;
+    ::BreedableDefinition const* mStaticData;
+    int                          mLoveTimer;
+    int                          mBreedCooldown;
+    int                          mBreedCooldownTime;
+    ::ActorUniqueID              mLoveCause;
     // NOLINTEND
 
 public:
@@ -56,20 +56,42 @@ public:
 
     MCNAPI bool canMate(::Actor const& owner, ::Actor const& partner) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void decrementBreedCooldown();
+
+    MCNAPI void decrementLoveTimer();
+
+    MCNAPI int getBreedCooldown() const;
+#endif
+
     MCNAPI ::Interaction getInteraction(::Actor& owner, ::Player& player, ::HandSlot handSlot);
 
-    MCAPI ::std::vector<::WeakEntityRef> mate(::Actor& owner, ::Actor& partner);
+#if defined(LL_PLAT_A)
+    MCNAPI int getLoveTimer() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::WeakEntityRef> mate(::Actor& owner, ::Actor& partner);
 
     MCNAPI void readAdditionalSaveData(::Actor&, ::CompoundTag const& tag, ::DataLoadHelper&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void resetLove(::Actor& owner);
+
+    MCNAPI void setLoveTimer(int loveTimer);
+
+    MCNAPI bool meetsSittingRequirements(::Actor const& actor) const;
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void _spawnExperienceOrbs(::Actor& owner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void _spawnExperienceOrbs(::Actor& owner);
 
-    MCAPI static void _spawnLoveParticles(::Actor& owner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void _spawnLoveParticles(::Actor& owner);
 
+#if !defined(LL_PLAT_A)
     MCNAPI static bool meetsSittingRequirements(::Actor const& actor);
+#endif
     // NOLINTEND
 };

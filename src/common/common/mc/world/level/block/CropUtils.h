@@ -10,9 +10,11 @@ class BlockType;
 // clang-format on
 
 namespace CropUtils {
+
 // functions
 // NOLINTBEGIN
-MCAPI float getGrowthSpeed(::BlockType const& blockType, ::BlockSource const& region, ::BlockPos const& pos);
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+float getGrowthSpeed(::BlockType const& blockType, ::BlockSource const& region, ::BlockPos const& pos);
 // NOLINTEND
 
 } // namespace CropUtils

@@ -3,8 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/network/IIdentityAssertionVerifier.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock::Threading { template <typename T0> class Async; }
+// clang-format on
 
 class ServerIdentityAssertionVerifier : public ::IIdentityAssertionVerifier {
 public:
@@ -12,6 +16,14 @@ public:
     // NOLINTBEGIN
     virtual ::Bedrock::Threading::Async<bool>
     verify(::std::string_view assertion, ::std::string_view fingerprintJson) /*override*/;
+
+    virtual ~ServerIdentityAssertionVerifier() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerIdentityAssertionVerifier() = default;
     // NOLINTEND
 
 public:
@@ -25,8 +37,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Bedrock::Threading::Async<bool> $verify(::std::string_view assertion, ::std::string_view fingerprintJson);
-
-
     // NOLINTEND
 
 public:

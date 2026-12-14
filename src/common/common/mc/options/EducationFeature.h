@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class EducationFeature : uchar {
-    // bitfield representation
     None            = 0,
     Chemistry       = 1 << 0,
     Education       = 1 << 1,

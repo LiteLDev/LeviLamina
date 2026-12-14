@@ -8,8 +8,8 @@ struct SaverConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mWriteDeprecatedFields;
-    ::ll::TypedStorage<1, 1, bool> mSkipDefaultFields;
+    bool mWriteDeprecatedFields;
+    bool mSkipDefaultFields;
     // NOLINTEND
 };
 

@@ -8,38 +8,33 @@ struct PeerConnectionFactoryDependencies {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk7bf3db;
-    ::ll::UntypedStorage<8, 8>  mUnk6d58d0;
-    ::ll::UntypedStorage<8, 8>  mUnk508a17;
-    ::ll::UntypedStorage<8, 8>  mUnk9d5531;
-    ::ll::UntypedStorage<8, 48> mUnk3a5d71;
-    ::ll::UntypedStorage<8, 8>  mUnka55694;
-    ::ll::UntypedStorage<8, 8>  mUnka39262;
-    ::ll::UntypedStorage<8, 8>  mUnkd27cf0;
-    ::ll::UntypedStorage<8, 8>  mUnk1b30c3;
-    ::ll::UntypedStorage<8, 8>  mUnk3b5c59;
-    ::ll::UntypedStorage<8, 8>  mUnkaca880;
-    ::ll::UntypedStorage<8, 8>  mUnkbda73c;
-    ::ll::UntypedStorage<8, 8>  mUnkc120d8;
-    ::ll::UntypedStorage<8, 8>  mUnk5001e3;
-    ::ll::UntypedStorage<8, 8>  mUnka4a7d4;
-    ::ll::UntypedStorage<8, 8>  mUnk7c8b83;
-    ::ll::UntypedStorage<8, 8>  mUnkfb739b;
-    ::ll::UntypedStorage<8, 8>  mUnk2794d0;
-    ::ll::UntypedStorage<8, 8>  mUnkabb970;
-    ::ll::UntypedStorage<8, 8>  mUnk669338;
-    ::ll::UntypedStorage<8, 8>  mUnkb16a76;
-    ::ll::UntypedStorage<8, 8>  mUnk550b6d;
-    ::ll::UntypedStorage<8, 8>  mUnkccd62e;
-    ::ll::UntypedStorage<8, 8>  mUnk141edb;
-    ::ll::UntypedStorage<8, 8>  mUnk96d9ab;
-    ::ll::UntypedStorage<8, 8>  mUnk969762;
+    ::ll::UntypedStorage<8, 8>  mUnk1a2abd;
+    ::ll::UntypedStorage<8, 8>  mUnk602a14;
+    ::ll::UntypedStorage<8, 8>  mUnk21af5c;
+    ::ll::UntypedStorage<8, 8>  mUnkc42de2;
+    ::ll::UntypedStorage<8, 48> mUnk1dd06b;
+    ::ll::UntypedStorage<8, 8>  mUnk460bf9;
+    ::ll::UntypedStorage<8, 8>  mUnk45bcac;
+    ::ll::UntypedStorage<8, 8>  mUnk8fde95;
+    ::ll::UntypedStorage<8, 8>  mUnk2a5478;
+    ::ll::UntypedStorage<8, 8>  mUnkc2538b;
+    ::ll::UntypedStorage<8, 8>  mUnkfeeb02;
+    ::ll::UntypedStorage<8, 8>  mUnkadd26a;
+    ::ll::UntypedStorage<8, 8>  mUnk67c6b2;
+    ::ll::UntypedStorage<8, 8>  mUnk985885;
+    ::ll::UntypedStorage<8, 8>  mUnka8f7a8;
+    ::ll::UntypedStorage<8, 8>  mUnk3af67f;
+    ::ll::UntypedStorage<8, 8>  mUnkd8c60a;
+    ::ll::UntypedStorage<8, 8>  mUnk680f60;
+    ::ll::UntypedStorage<8, 8>  mUnkba1feb;
+    ::ll::UntypedStorage<8, 8>  mUnk408654;
+    ::ll::UntypedStorage<8, 8>  mUnk7a21f3;
+    ::ll::UntypedStorage<8, 8>  mUnkc782e0;
+    ::ll::UntypedStorage<8, 8>  mUnk725798;
+    ::ll::UntypedStorage<8, 8>  mUnk193d06;
+    ::ll::UntypedStorage<8, 8>  mUnkaefc8c;
+    ::ll::UntypedStorage<8, 8>  mUnkf73301;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PeerConnectionFactoryDependencies& operator=(PeerConnectionFactoryDependencies const&);
-    PeerConnectionFactoryDependencies(PeerConnectionFactoryDependencies const&);
 
 public:
     // member functions
@@ -52,17 +47,28 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PeerConnectionFactoryDependencies(::webrtc::PeerConnectionFactoryDependencies const&) = default;
+
+    ::webrtc::PeerConnectionFactoryDependencies&
+    operator=(::webrtc::PeerConnectionFactoryDependencies const&) = default;
+
+    ::webrtc::PeerConnectionFactoryDependencies& operator=(::webrtc::PeerConnectionFactoryDependencies&&) = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::PeerConnectionFactoryDependencies&&);
+    MCNAPI void* $constructor(::webrtc::PeerConnectionFactoryDependencies&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

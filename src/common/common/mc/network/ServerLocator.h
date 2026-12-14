@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/network/NetworkEnableDisableListener.h"
 #include "mc/network/ServerConnectivityTestResult.h"
 #include "mc/world/level/GameType.h"
@@ -12,22 +11,24 @@
 // clang-format off
 class AsynchronousIPResolver;
 class TransportEndpointCache;
+namespace Bedrock::PubSub { class Subscription; }
+#if !defined(LL_PLAT_S)
+namespace Bedrock::Threading { template <typename T0> class Async; }
+#endif
+namespace Social { struct Nonce; }
 struct PingedCompatibleServer;
 struct PortPair;
 struct ServerSupportedAuthenticationTypes;
-namespace Bedrock::PubSub { class Subscription; }
-namespace Social { struct Nonce; }
 // clang-format on
 
 class ServerLocator : public ::NetworkEnableDisableListener {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ServerLocator() /*override*/ = default;
+    virtual ~ServerLocator() /*override*/;
 
     virtual ::std::shared_ptr<::TransportEndpointCache> getTransportEndpointCache() const;
 
-#ifdef LL_PLAT_S
     virtual void startAnnouncingServer(
         ::std::string const&                 playerName,
         ::std::string const&                 worldName,
@@ -40,20 +41,6 @@ public:
         ::ServerSupportedAuthenticationTypes supportedAuth,
         ::Social::Nonce const&               nonce
     ) = 0;
-#else // LL_PLAT_C
-    virtual void startAnnouncingServer(
-        ::std::string const&                 playerName,
-        ::std::string const&                 worldName,
-        ::GameType                           worldGameType,
-        int                                  numPlayers,
-        int                                  maxNumPlayers,
-        bool                                 isJoinableThroughServerScreen,
-        bool                                 isEditorWorld,
-        bool                                 isHardcore,
-        ::ServerSupportedAuthenticationTypes supportedAuth,
-        ::Social::Nonce const&               nonce
-    ) = 0;
-#endif
 
     virtual void stopAnnouncingServer() = 0;
 
@@ -85,9 +72,23 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Bedrock::Threading::Async<::ServerConnectivityTestResult>
     checkCanConnectToCustomServerAsync(::std::string const& hostIpAddress, int port);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerLocator() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -101,7 +102,13 @@ public:
     MCNAPI void $_onDisable();
 
     MCNAPI void $_onEnable();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

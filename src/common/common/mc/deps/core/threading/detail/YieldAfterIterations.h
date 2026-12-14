@@ -4,13 +4,25 @@
 
 namespace Bedrock::Threading::Detail {
 
-class YieldAfterIterations {
+class YieldAfterIterations : public ::ll::IndirectReturn<YieldAfterIterations> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>   mCounter;
-    ::ll::TypedStorage<2, 2, ushort> mIterationsBeforeYielding;
-    ::ll::TypedStorage<2, 2, ushort> mYieldCount;
+    uint   mCounter;
+    ushort mIterationsBeforeYielding;
+    ushort mYieldCount;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit YieldAfterIterations(ushort);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    YieldAfterIterations();
     // NOLINTEND
 };
 

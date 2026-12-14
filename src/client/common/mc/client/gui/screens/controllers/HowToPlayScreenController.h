@@ -18,21 +18,17 @@ class HowToPlayScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>        mCurrentFocus;
-    ::ll::TypedStorage<8, 32, ::std::string>        mCurrentTabTitle;
-    ::ll::TypedStorage<4, 4, ::HowToPlayTopicIndex> mCurrentTab;
-    ::ll::TypedStorage<4, 4, ::HowToPlayTopicIndex> mInitialTab;
-    ::ll::TypedStorage<1, 1, bool>                  mInitialTabSelected;
+    ::std::string         mCurrentFocus;
+    ::std::string         mCurrentTabTitle;
+    ::HowToPlayTopicIndex mCurrentTab;
+    ::HowToPlayTopicIndex mInitialTab;
+    bool                  mInitialTabSelected;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HowToPlayScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HowToPlayScreenController() /*override*/ = default;
+    virtual ~HowToPlayScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -59,9 +55,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HowToPlayScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model, ::HowToPlayTopicIndex topic);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model, ::HowToPlayTopicIndex topic);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -81,5 +89,15 @@ public:
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI ::std::string $_getButtonADescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

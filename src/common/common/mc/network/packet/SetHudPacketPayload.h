@@ -10,7 +10,15 @@ struct SetHudPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::HudElement>> mHudElement;
-    ::ll::TypedStorage<4, 4, ::HudVisibility>              mHudVisible;
+    ::std::vector<::HudElement> mHudElement;
+    ::HudVisibility             mHudVisible;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetHudPacketPayload() = default;
+
+    SetHudPacketPayload(::std::vector<::HudElement>, ::HudVisibility);
     // NOLINTEND
 };

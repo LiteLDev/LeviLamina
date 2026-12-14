@@ -8,6 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 namespace SharedTypes::v1_26_50 { struct DurabilitySensorItemComponent; }
 // clang-format on
 
@@ -15,23 +18,67 @@ class DurabilitySensorItemComponent : public ::ItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::DurabilityThreshold>> mDurabilityThresholds;
+    ::std::vector<::DurabilityThreshold> mDurabilityThresholds;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    DurabilitySensorItemComponent();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~DurabilitySensorItemComponent() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit DurabilitySensorItemComponent(::std::vector<::DurabilityThreshold> const& durabilityThresholds);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI explicit DurabilitySensorItemComponent(::SharedTypes::v1_26_50::DurabilitySensorItemComponent data);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DurabilitySensorItemComponent() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit DurabilitySensorItemComponent(::std::vector<::DurabilityThreshold> const& durabilityThresholds);
+#endif
+
+#if defined(LL_PLAT_A)
+    explicit DurabilitySensorItemComponent(::SharedTypes::v1_26_50::DurabilitySensorItemComponent data);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_50::DurabilitySensorItemComponent data);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::vector<::DurabilityThreshold> const& durabilityThresholds);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_50::DurabilitySensorItemComponent data);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

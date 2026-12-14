@@ -16,9 +16,9 @@ struct ScriptCustomCommandParamInterface {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mName;
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptCustomCommandParamType> mParamType;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                       mEnumName;
+    ::std::string                                         mName;
+    ::ScriptModuleMinecraft::ScriptCustomCommandParamType mParamType;
+    ::std::optional<::std::string>                        mEnumName;
     // NOLINTEND
 
 public:

@@ -14,24 +14,34 @@ struct ItemListInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mTitle;
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::StoreCatalogItem const&)>> mFilterFunction;
-    ::ll::TypedStorage<1, 1, bool>                                              mAllowSeeMoreBy;
-    ::ll::TypedStorage<4, 4, int>                                               mMaxOffersVisible;
-    ::ll::TypedStorage<1, 1, bool>                                              mIsClientSideInventorySearchEnabled;
-    ::ll::TypedStorage<4, 4, ::StoreCatalogCategory>                            mCatalogCategory;
-    ::ll::TypedStorage<1, 1, bool>                                              mShowSalesCollection;
-    ::ll::TypedStorage<1, 1, bool>                                              mHideNonSaleList;
-    ::ll::TypedStorage<1, 1, bool>                                              mIsSearchScreen;
+    ::std::string                                    mTitle;
+    ::std::function<bool(::StoreCatalogItem const&)> mFilterFunction;
+    bool                                             mAllowSeeMoreBy;
+    int                                              mMaxOffersVisible;
+    bool                                             mIsClientSideInventorySearchEnabled;
+    ::StoreCatalogCategory                           mCatalogCategory;
+    bool                                             mShowSalesCollection;
+    bool                                             mHideNonSaleList;
+    bool                                             mIsSearchScreen;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemListInfo();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ItemListInfo(
+        ::std::string const&                             title,
+        ::std::function<bool(::StoreCatalogItem const&)> filterFunction,
+        bool const                                       allowSeeMoreBy,
+        int                                              maxOffersVisible,
+        bool const                                       isClientSideInventorySearchEnabled,
+        ::StoreCatalogCategory                           catelogCategory,
+        bool                                             showSalesCollection,
+        bool const                                       hideNonSaleList
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ItemListInfo(
         ::std::string const&                             title,
         ::std::function<bool(::StoreCatalogItem const&)> filterFunction,
@@ -39,31 +49,53 @@ public:
         int                                              maxOffersVisible,
         bool                                             isClientSideInventorySearchEnabled,
         ::StoreCatalogCategory                           catelogCategory,
-        bool                                             showSalesCollection,
+        bool const                                       showSalesCollection,
         bool                                             hideNonSaleList
     );
+#endif
 
     MCNAPI ~ItemListInfo();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemListInfo();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::string const&                             title,
+        ::std::function<bool(::StoreCatalogItem const&)> filterFunction,
+        bool const                                       allowSeeMoreBy,
+        int                                              maxOffersVisible,
+        bool const                                       isClientSideInventorySearchEnabled,
+        ::StoreCatalogCategory                           catelogCategory,
+        bool                                             showSalesCollection,
+        bool const                                       hideNonSaleList
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::std::string const&                             title,
         ::std::function<bool(::StoreCatalogItem const&)> filterFunction,
         bool                                             allowSeeMoreBy,
         int                                              maxOffersVisible,
         bool                                             isClientSideInventorySearchEnabled,
         ::StoreCatalogCategory                           catelogCategory,
-        bool                                             showSalesCollection,
+        bool const                                       showSalesCollection,
         bool                                             hideNonSaleList
     );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

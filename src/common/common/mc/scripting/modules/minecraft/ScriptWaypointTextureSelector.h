@@ -17,19 +17,31 @@ struct ScriptWaypointTextureSelector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleMinecraft::ScriptWaypointTextureBounds>> mTextureBoundsList;
+    ::std::vector<::ScriptModuleMinecraft::ScriptWaypointTextureBounds> mTextureBoundsList;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::ServerWaypoint::TextureSelector getNative() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ScriptWaypointTextureSelector();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

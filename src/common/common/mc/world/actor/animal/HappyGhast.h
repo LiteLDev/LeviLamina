@@ -18,17 +18,13 @@ class HappyGhast : public ::Animal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mRidingLoop;
+    uint64 mRidingLoop;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HappyGhast();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~HappyGhast() /*override*/ = default;
+    virtual ~HappyGhast() /*override*/;
 
     virtual void reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params) /*override*/;
 
@@ -52,13 +48,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HappyGhast();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -73,7 +81,13 @@ public:
     MCNAPI float $getShadowRadius() const;
 
     MCNAPI void $aiStep();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

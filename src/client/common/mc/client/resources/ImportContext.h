@@ -7,7 +7,6 @@
 #include "mc/client/resources/ImportFailure.h"
 #include "mc/client/resources/ImportMode.h"
 #include "mc/client/resources/ImportSuccess.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/resources/core/zip_utils/ZipProgressList.h"
 
 // auto generated forward declare list
@@ -16,24 +15,25 @@ class PackManifest;
 class PackReport;
 class ResourcePack;
 namespace Core { class Path; }
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 class ImportContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 104, ::Core::ZipUtils::ZipProgressList> mZipProgressList;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mSerializedGlobalStackPreUpdate;
-    ::ll::TypedStorage<1, 1, bool>                                mSuppressImportStartedToast;
-    ::ll::TypedStorage<1, 1, bool>                                mSuppressImportFinishedToast;
-    ::ll::TypedStorage<1, 1, bool>                                mSuppressSelfToasts;
-    ::ll::TypedStorage<1, 1, bool>                                mSuppressImportProgressScreen;
+    ::Core::ZipUtils::ZipProgressList mZipProgressList;
+    ::std::string                     mSerializedGlobalStackPreUpdate;
+    bool                              mSuppressImportStartedToast;
+    bool                              mSuppressImportFinishedToast;
+    bool                              mSuppressSelfToasts;
+    bool                              mSuppressImportProgressScreen;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ImportContext() = default;
+    virtual ~ImportContext();
 
     virtual ::Core::PathBuffer<::std::string> generatePackFolderName(::PackManifest const& manifest) = 0;
 
@@ -77,5 +77,27 @@ public:
     ) = 0;
 
     virtual bool modifyManifest(::PackManifest& manifest) = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ImportContext() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

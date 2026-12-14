@@ -4,12 +4,17 @@
 
 // auto generated inclusion list
 #include "mc/world/level/biome/surface/ISurfaceBuilder.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/levelgen/synth/PerlinNoise.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class Block;
 class LevelSeed64;
+#if defined(LL_PLAT_A)
 class PerlinNoise;
+#endif
 class SurfaceBuilderData;
 // clang-format on
 
@@ -27,7 +32,7 @@ public:
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual ~MaterialHelper() = default;
+        virtual ~MaterialHelper();
 
         virtual bool isFoundationBlock(::Block const& block) const;
 
@@ -36,6 +41,12 @@ public:
         virtual bool isLavaBlock(::Block const& block) const;
 
         virtual bool isSolidBlock(::Block const& block) const;
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
 
     public:
@@ -48,8 +59,6 @@ public:
         MCNAPI bool $isLavaBlock(::Block const& block) const;
 
         MCNAPI bool $isSolidBlock(::Block const& block) const;
-
-
         // NOLINTEND
 
     public:
@@ -62,10 +71,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                             mLevelSeed;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>> mBeachNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::VanillaSurfaceBuilders::CappedSurfaceBuilder::MaterialHelper>>
-        mMaterialHelper;
+    uint                                                                              mLevelSeed;
+    ::std::unique_ptr<::PerlinNoise>                                                  mBeachNoise;
+    ::std::unique_ptr<::VanillaSurfaceBuilders::CappedSurfaceBuilder::MaterialHelper> mMaterialHelper;
     // NOLINTEND
 
 public:
@@ -84,6 +92,42 @@ public:
     ) const /*override*/;
 
     virtual bool getUsesDepthValue() const /*override*/;
+
+    virtual ~CappedSurfaceBuilder() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CappedSurfaceBuilder();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CappedSurfaceBuilder() = default;
+#endif
+
+    explicit CappedSurfaceBuilder(::std::unique_ptr<::VanillaSurfaceBuilders::CappedSurfaceBuilder::MaterialHelper>);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -102,8 +146,6 @@ public:
     ) const;
 
     MCNAPI bool $getUsesDepthValue() const;
-
-
     // NOLINTEND
 
 public:

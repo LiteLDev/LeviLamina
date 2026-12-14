@@ -11,7 +11,31 @@ struct ColorExpr {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 192, ::std::array<::SharedTypes::Legacy::ExpressionNode, 4>> mColorExpr;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 4> mColorExpr;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ColorExpr();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ColorExpr() = default;
+
+    explicit ColorExpr(::std::array<::SharedTypes::Legacy::ExpressionNode, 4>);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

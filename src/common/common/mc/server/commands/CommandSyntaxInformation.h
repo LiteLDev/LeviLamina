@@ -11,20 +11,42 @@ struct CommandSyntaxInformation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                        isValid;
-    ::ll::TypedStorage<8, 32, ::std::string>                              description;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OverloadSyntaxInformation>> possibilities;
+    bool                                       isValid;
+    ::std::string                              description;
+    ::std::vector<::OverloadSyntaxInformation> possibilities;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~CommandSyntaxInformation();
+#if defined(LL_PLAT_A)
+    MCNAPI CommandSyntaxInformation();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CommandSyntaxInformation();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CommandSyntaxInformation() = default;
+#endif
+
+    CommandSyntaxInformation(bool, ::std::string const&, ::std::vector<::OverloadSyntaxInformation>&&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

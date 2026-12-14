@@ -8,6 +8,9 @@
 // auto generated forward declare list
 // clang-format off
 class BlockPos;
+#if defined(LL_PLAT_A)
+class BlockSource;
+#endif
 class ItemStack;
 class LabTableReactionComponent;
 class Random;
@@ -17,27 +20,51 @@ class LabTableReaction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                            mLifetime;
-    ::ll::TypedStorage<4, 4, int>                                                            mMaxLifetime;
-    ::ll::TypedStorage<4, 4, int>                                                            mStartDelay;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ItemStack>>                                 mResultItem;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BlockPos>>                                  mPos;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Random>>                                    mRandom;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::LabTableReactionComponent>>> mComponents;
-    ::ll::TypedStorage<1, 1, ::LabTableReactionType>                                         mType;
-    ::ll::TypedStorage<1, 1, bool>                                                           mIsClientSide;
+    int                                                           mLifetime;
+    int                                                           mMaxLifetime;
+    int                                                           mStartDelay;
+    ::std::unique_ptr<::ItemStack>                                mResultItem;
+    ::std::unique_ptr<::BlockPos>                                 mPos;
+    ::std::unique_ptr<::Random>                                   mRandom;
+    ::std::vector<::std::unique_ptr<::LabTableReactionComponent>> mComponents;
+    ::LabTableReactionType                                        mType;
+    bool                                                          mIsClientSide;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LabTableReaction() = default;
+    virtual ~LabTableReaction();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void addComponent(::std::unique_ptr<::LabTableReactionComponent> comp);
+#endif
+
     MCNAPI void addResultItem(::ItemStack const& resultItem);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getReactionId();
+
+    MCNAPI ::LabTableReactionType getType();
+
+    MCNAPI bool tick(::BlockSource& region);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LabTableReaction(::LabTableReactionType, ::BlockPos const&, bool, int, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LabTableReaction();
     // NOLINTEND
 
 public:
@@ -45,5 +72,19 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::unique_ptr<::LabTableReaction>
     createReaction(::LabTableReactionType type, ::BlockPos const& pos, bool isClientSide);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

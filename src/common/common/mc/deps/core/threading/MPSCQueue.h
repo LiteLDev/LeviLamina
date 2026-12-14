@@ -4,7 +4,7 @@
 
 namespace Bedrock {
 
-template <typename T0, int T1, typename T2, int T3>
+template <typename T0, uint64 T1, typename T2, bool T3>
 class MPSCQueue {};
 
 } // namespace Bedrock

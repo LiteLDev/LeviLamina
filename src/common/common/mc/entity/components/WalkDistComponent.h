@@ -6,7 +6,7 @@ struct WalkDistComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mCurrent;
-    ::ll::TypedStorage<4, 4, float> mPrevious;
+    float mCurrent;
+    float mPrevious;
     // NOLINTEND
 };

@@ -30,6 +30,16 @@ public:
     virtual ::OreUI::Status
     init(::std::unordered_map<::std::string, ::std::variant<double, bool, ::std::string>> const&) = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IFacet() = default;
+
+    IFacet(::OreUI::IFacet const&) = default;
+
+    ::OreUI::IFacet& operator=(::OreUI::IFacet const&) = default;
+    // NOLINTEND
 };
 
 } // namespace OreUI

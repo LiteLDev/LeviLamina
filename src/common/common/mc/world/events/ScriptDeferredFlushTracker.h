@@ -14,19 +14,37 @@ class ScriptDeferredFlushTracker {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mWorkDone;
-    ::ll::TypedStorage<
-        8,
-        8,
+    bool mWorkDone;
+    ::Bedrock::PubSub::Publisher<void(::ScriptDeferredFlushTracker&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>&
+         mFlushingCoroutinePublisher;
+    bool mFlushingCoroutines;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void onCoroutineExecuted();
+
+    MCNAPI void onEventSignalExecuted();
+
+    MCNAPI void onSystemRunTaskExecuted();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptDeferredFlushTracker(
         ::Bedrock::PubSub::
-            Publisher<void(::ScriptDeferredFlushTracker&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>&>
-                                   mFlushingCoroutinePublisher;
-    ::ll::TypedStorage<1, 1, bool> mFlushingCoroutines;
+            Publisher<void(::ScriptDeferredFlushTracker&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>&
+    );
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptDeferredFlushTracker& operator=(ScriptDeferredFlushTracker const&);
-    ScriptDeferredFlushTracker(ScriptDeferredFlushTracker const&);
     ScriptDeferredFlushTracker();
+    // NOLINTEND
 };

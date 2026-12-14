@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/binding_type/scripting/EnumBindingBuilder.h"
 #include "mc/scripting/modules/minecraft/components/ScriptComponentType.h"
 
 // auto generated forward declare list
@@ -19,13 +18,9 @@ class ScriptComponentTypeEnumBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptComponentType const>              mType;
-    ::ll::TypedStorage<8, 152, ::Scripting::EnumBindingBuilder<::std::string, ::std::string>> mEnumBuilder;
+    ::ScriptModuleMinecraft::ScriptComponentType const mType;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(152, 144)>   mEnumBuilder;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptComponentTypeEnumBuilder();
 
 public:
     // member functions
@@ -36,12 +31,30 @@ public:
 
     MCNAPI ::Scripting::ConstantFactory&
     bindComponentId(::std::string const& componentName, ::std::string const& componentId);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ScriptComponentTypeEnumBuilder();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptComponentTypeEnumBuilder();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptComponentType componentType);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptComponentType componentType);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

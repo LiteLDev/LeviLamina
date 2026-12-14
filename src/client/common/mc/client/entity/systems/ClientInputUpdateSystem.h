@@ -2,10 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-
 // auto generated forward declare list
 // clang-format off
 class ActorOwnerComponent;
@@ -20,8 +16,13 @@ struct PassengerComponent;
 struct RawMoveInputComponent;
 struct ShouldStopEmotingRequestComponent;
 struct SneakingComponent;
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
 struct VanillaClientGameplayComponent;
 struct WasInWaterFlagComponent;
+template <typename T0> class Optional;
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 class ClientInputUpdateSystem {
@@ -38,7 +39,19 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void extractRawHIDInput(
+#if defined(LL_PLAT_A)
+    MCNAPI static uchar _getLookBitmask(::ClientInputUpdateSystem::LookDirection lookDir);
+
+    MCNAPI static uchar _getLookBitmask(
+        ::ClientInputUpdateSystem::LookDirection firstDir,
+        ::ClientInputUpdateSystem::LookDirection secondDir
+    );
+
+    MCNAPI static ::TickingSystemWithInfo create();
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void extractRawHIDInput(
         ::MovementAbilitiesComponent const&         abilities,
         ::MoveInputComponent const&                 moveInput,
         ::ActorDataFlagComponent const&             synchedActorData,
@@ -47,7 +60,8 @@ public:
         ::Optional<::WasInWaterFlagComponent const> isInWater
     );
 
-    MCAPI static void inputHandlerUpdatePlayerState(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static void inputHandlerUpdatePlayerState(
         ::MovementAbilitiesComponent const&         abilities,
         ::MobEffectsComponent const&                mobEffects,
         ::ActorDataFlagComponent const&             synchedActorData,

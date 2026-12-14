@@ -8,7 +8,6 @@
 #include "mc/client/gui/screens/controllers/EduRefreshType.h"
 #include "mc/client/gui/screens/controllers/SettingsScreenControllerBase.h"
 #include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/threading/BasicLockbox.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/platform/brstd/flat_map.h"
 #include "mc/social/EduResponseError.h"
@@ -21,79 +20,57 @@ class EduPasscodeEntryScreenController;
 class IContentManager;
 class PlayScreenModel;
 class UIPropertyBag;
-struct PackManagerContentSource;
-struct ScreenEvent;
 namespace Json { class Value; }
 namespace Social { struct EduDedicatedServerDetails; }
+struct PackManagerContentSource;
+struct ScreenEvent;
 // clang-format on
 
 class EduServersScreenController : public ::SettingsScreenControllerBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayScreenModel>>   mPlayScreenModel;
-    ::ll::TypedStorage<1, 1, bool>                                    mShowNestedButtons;
-    ::ll::TypedStorage<1, 1, bool>                                    mMatchedServersNeedsRefresh;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mSearchString;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mAddServerInfoString;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mMostRecentlyAddedServer;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>           mMatchedServers;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DlcUIWrapper>>       mDlcUIWrapper;
-    ::ll::TypedStorage<8, 8, ::PackManagerContentSource*>             mWorldContentSource;
-    ::ll::TypedStorage<8, 8, ::IContentManager&>                      mContentManager;
-    ::ll::TypedStorage<1, 1, bool>                                    mHasInitializedServerList;
-    ::ll::TypedStorage<1, 1, bool>                                    mErrorFromRefresh;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsDoneLoadingKnownServers;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsDoneLoadingUnknownServers;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsDoneFetchHandler;
-    ::ll::TypedStorage<1, 1, bool>                                    mNeedsRefocus;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastFullServerInfoRefresh;
-    ::ll::TypedStorage<8, 40, ::std::queue<::Social::EduResponseError, ::std::deque<::Social::EduResponseError>>>
-        mFetchErrorQueue;
-    ::ll::TypedStorage<8, 40, ::std::queue<::Social::EduResponseError, ::std::deque<::Social::EduResponseError>>>
-                                             mAddErrorQueue;
-    ::ll::TypedStorage<8, 32, ::std::string> mBannerErrorString;
-    ::ll::TypedStorage<1, 1, bool>           mPopupOpen;
-    ::ll::TypedStorage<8, 32, ::std::string> mAddServerId;
-    ::ll::TypedStorage<8, 32, ::std::string> mJoinServerId;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::std::string,
-            ::std::string,
-            ::std::less<::std::string>,
-            ::std::vector<::std::string>,
-            ::std::vector<::std::string>>>
-                                                                                     mUnmatchedServers;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::EduAddServerScreenController>>     mAddServerScreenController;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::EduPasscodeEntryScreenController>> mPasscodeEntryScreenController;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::Threading::BasicLockbox<
-            ::brstd::flat_map<
-                ::std::string,
-                ::Social::EduDedicatedServerDetails,
-                ::std::less<::std::string>,
-                ::std::vector<::std::string>,
-                ::std::vector<::Social::EduDedicatedServerDetails>>,
-            ::std::mutex>>
-                                                                 mServersBox;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mCacheFilePath;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                      mTaskGroup;
+    ::std::shared_ptr<::PlayScreenModel>                                               mPlayScreenModel;
+    bool                                                                               mShowNestedButtons;
+    bool                                                                               mMatchedServersNeedsRefresh;
+    ::std::string                                                                      mSearchString;
+    ::std::string                                                                      mAddServerInfoString;
+    ::std::string                                                                      mMostRecentlyAddedServer;
+    ::std::vector<::std::string>                                                       mMatchedServers;
+    ::std::unique_ptr<::DlcUIWrapper>                                                  mDlcUIWrapper;
+    ::PackManagerContentSource*                                                        mWorldContentSource;
+    ::IContentManager&                                                                 mContentManager;
+    bool                                                                               mHasInitializedServerList;
+    bool                                                                               mErrorFromRefresh;
+    bool                                                                               mIsDoneLoadingKnownServers;
+    bool                                                                               mIsDoneLoadingUnknownServers;
+    bool                                                                               mIsDoneFetchHandler;
+    bool                                                                               mNeedsRefocus;
+    ::std::chrono::steady_clock::time_point                                            mLastFullServerInfoRefresh;
+    ::std::queue<::Social::EduResponseError, ::std::deque<::Social::EduResponseError>> mFetchErrorQueue;
+    ::std::queue<::Social::EduResponseError, ::std::deque<::Social::EduResponseError>> mAddErrorQueue;
+    ::std::string                                                                      mBannerErrorString;
+    bool                                                                               mPopupOpen;
+    ::std::string                                                                      mAddServerId;
+    ::std::string                                                                      mJoinServerId;
+    ::brstd::flat_map<
+        ::std::string,
+        ::std::string,
+        ::std::less<::std::string>,
+        ::std::vector<::std::string>,
+        ::std::vector<::std::string>>
+                                                          mUnmatchedServers;
+    ::std::shared_ptr<::EduAddServerScreenController>     mAddServerScreenController;
+    ::std::shared_ptr<::EduPasscodeEntryScreenController> mPasscodeEntryScreenController;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>       mServersBox;
+    ::Core::PathBuffer<::std::string>                     mCacheFilePath;
+    ::TaskGroup                                           mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduServersScreenController& operator=(EduServersScreenController const&);
-    EduServersScreenController(EduServersScreenController const&);
-    EduServersScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EduServersScreenController() /*override*/ = default;
+    virtual ~EduServersScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -130,21 +107,51 @@ public:
 
     MCNAPI void _showAddServerModal();
 
+#if defined(LL_PLAT_C)
     MCNAPI void _showFetchErrorMessage(::Social::EduResponseError& error);
+#endif
 
     MCNAPI void _showPasscodeEntryModal(::Social::EduDedicatedServerDetails const& details);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void cacheAddServer(::std::string const& serverId);
+
+    MCNAPI void cacheJoinServer(::std::string const& serverId);
+
+    MCNAPI bool getIsDoneLoadingServers() const;
+
+    MCNAPI void setDoneFetchHandler();
+
+    MCNAPI uint64 _getTileIndex(::UIPropertyBag& bag) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduServersScreenController& operator=(EduServersScreenController const&);
+    EduServersScreenController();
+    EduServersScreenController(EduServersScreenController const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static uint64 _getTileIndex(::UIPropertyBag& bag);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::PlayScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::PlayScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -159,5 +166,15 @@ public:
     MCNAPI ::ui::ViewRequest $handleEvent(::ScreenEvent& screenEvent);
 
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

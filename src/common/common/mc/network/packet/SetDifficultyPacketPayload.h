@@ -9,6 +9,14 @@ struct SetDifficultyPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::Difficulty> mDifficulty;
+    ::SharedTypes::Legacy::Difficulty mDifficulty;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetDifficultyPacketPayload() = default;
+
+    explicit SetDifficultyPacketPayload(::SharedTypes::Legacy::Difficulty);
     // NOLINTEND
 };

@@ -3,7 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/external/sigslot/signal_with_thread_policy.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/AdapterType.h"
+#include "mc/external/webrtc/ArrayView.h"
+#endif
+#include "mc/external/webrtc/DefaultLocalAddressProvider.h"
+#include "mc/external/webrtc/MdnsResponderProvider.h"
 #include "mc/external/webrtc/NetworkManager.h"
+#include "mc/external/webrtc/SignalTrampoline.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,21 +25,15 @@ class NetworkManagerBase : public ::webrtc::NetworkManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk353eea;
-    ::ll::UntypedStorage<8, 24> mUnkca587a;
-    ::ll::UntypedStorage<8, 16> mUnk7b0ea9;
-    ::ll::UntypedStorage<8, 8>  mUnke257ab;
-    ::ll::UntypedStorage<8, 8>  mUnk3cbcc5;
-    ::ll::UntypedStorage<8, 32> mUnk7c3c2f;
-    ::ll::UntypedStorage<8, 32> mUnkf224a4;
-    ::ll::UntypedStorage<2, 2>  mUnk85de49;
+    ::ll::UntypedStorage<4, 4>                     mUnk5196d6;
+    ::ll::UntypedStorage<8, 24>                    mUnk587b6a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk4bd4b4;
+    ::ll::UntypedStorage<8, 8>                     mUnke5f6ca;
+    ::ll::UntypedStorage<8, 8>                     mUnkedd071;
+    ::ll::UntypedStorage<8, 32>                    mUnka47101;
+    ::ll::UntypedStorage<8, 32>                    mUnk3ba5be;
+    ::ll::UntypedStorage<2, 2>                     mUnke432ab;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkManagerBase& operator=(NetworkManagerBase const&);
-    NetworkManagerBase(NetworkManagerBase const&);
-    NetworkManagerBase();
 
 public:
     // virtual functions
@@ -50,19 +52,70 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI NetworkManagerBase();
+
+    MCNAPI ::std::unique_ptr<::webrtc::Network> CreateNetwork(
+        ::std::string_view         name,
+        ::std::string_view         description,
+        ::webrtc::IPAddress const& prefix,
+        int                        prefix_length,
+        ::webrtc::AdapterType      type
+    ) const;
+#endif
+
     MCNAPI ::webrtc::Network* GetNetworkFromAddress(::webrtc::IPAddress const& ip) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void MergeNetworkList(::std::vector<::std::unique_ptr<::webrtc::Network>> new_networks, bool* changed);
+#endif
 
     MCNAPI void MergeNetworkList(
         ::std::vector<::std::unique_ptr<::webrtc::Network>> new_networks,
         bool*                                               changed,
         ::webrtc::NetworkManager::Stats*                    stats
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void set_default_local_addresses(::webrtc::IPAddress const& ipv4, ::webrtc::IPAddress const& ipv6);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NetworkManagerBase() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkManagerBase& operator=(NetworkManagerBase const&);
+    NetworkManagerBase(NetworkManagerBase const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool IsVpnMacAddress(::webrtc::ArrayView<uchar const> address);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -75,16 +128,20 @@ public:
     MCNAPI ::webrtc::NetworkManager::EnumerationPermission $enumeration_permission() const;
 
     MCNAPI bool $GetDefaultLocalAddress(int family, ::webrtc::IPAddress* ipaddr) const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForDefaultLocalAddressProvider();
+#endif
+
     MCNAPI static void** $vftableForMdnsResponderProvider();
 
-    MCNAPI static void** $vftableForDefaultLocalAddressProvider();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

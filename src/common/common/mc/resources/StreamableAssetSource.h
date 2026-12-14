@@ -17,73 +17,110 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 1032> mUnkcec3cf;
-        ::ll::UntypedStorage<8, 32>   mUnke80587;
+        ::ll::UntypedStorage<8, 1032>                  mUnk9f16c3;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk2ef038;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         EncryptedFileSource& operator=(EncryptedFileSource const&);
-        EncryptedFileSource(EncryptedFileSource const&);
         EncryptedFileSource();
+#endif
+        // NOLINTEND
     };
 
     struct EncryptedZipExtractSource {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>    mUnk8f08b7;
-        ::ll::UntypedStorage<8, 1032> mUnkf1bd8c;
-        ::ll::UntypedStorage<8, 1032> mUnkad7aed;
-        ::ll::UntypedStorage<8, 32>   mUnk1a01c7;
+        ::ll::UntypedStorage<8, 8>                     mUnk9c3f4a;
+        ::ll::UntypedStorage<8, 1032>                  mUnk801ca6;
+        ::ll::UntypedStorage<8, 1032>                  mUnk456c64;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6cf563;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         EncryptedZipExtractSource& operator=(EncryptedZipExtractSource const&);
-        EncryptedZipExtractSource(EncryptedZipExtractSource const&);
         EncryptedZipExtractSource();
+#endif
+        // NOLINTEND
     };
 
     struct FileSource {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 1032> mUnkf8f530;
+        ::ll::UntypedStorage<8, 1032> mUnkd9349a;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         FileSource& operator=(FileSource const&);
-        FileSource(FileSource const&);
         FileSource();
+#endif
+        // NOLINTEND
     };
 
     struct ZipExtractSource {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>    mUnkc5b638;
-        ::ll::UntypedStorage<8, 1032> mUnkebc8ac;
-        ::ll::UntypedStorage<8, 1032> mUnkc67195;
+        ::ll::UntypedStorage<8, 8>    mUnkd663ca;
+        ::ll::UntypedStorage<8, 1032> mUnk874ebb;
+        ::ll::UntypedStorage<8, 1032> mUnk9f4a83;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         ZipExtractSource& operator=(ZipExtractSource const&);
-        ZipExtractSource(ZipExtractSource const&);
         ZipExtractSource();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 2112> mUnka0154c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(2112, 2104)> mUnkc6fbde;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~StreamableAssetSource();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     StreamableAssetSource& operator=(StreamableAssetSource const&);
-    StreamableAssetSource(StreamableAssetSource const&);
     StreamableAssetSource();
+#endif
+
+#if defined(LL_PLAT_A)
+    StreamableAssetSource& operator=(StreamableAssetSource const&);
+    StreamableAssetSource();
+    StreamableAssetSource(StreamableAssetSource const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };

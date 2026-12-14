@@ -16,17 +16,16 @@ class NavigateToGameScreenProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::LoadingState> state;
-    ::ll::TypedStorage<1, 1, bool>           hasWaitedToUnloadAssets;
-    ::ll::TypedStorage<1, 1, bool>           mHasNavigated;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::ILocalPlayerEntityGetter const>> const>
-        mLocalPlayerEntityGetter;
+    ::LoadingState                                                             state;
+    bool                                                                       hasWaitedToUnloadAssets;
+    bool                                                                       mHasNavigated;
+    ::gsl::not_null<::std::unique_ptr<::ILocalPlayerEntityGetter const>> const mLocalPlayerEntityGetter;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NavigateToGameScreenProgressHandler() /*override*/ = default;
+    virtual ~NavigateToGameScreenProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel& minecraftScreenModel) /*override*/;
 
@@ -45,6 +44,46 @@ public:
     virtual ::std::string getTitleText() const /*override*/;
 
     virtual ::std::string getName() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit NavigateToGameScreenProgressHandler(
+        ::std::unique_ptr<::ILocalPlayerEntityGetter const> localPlayerEntityGetter
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit NavigateToGameScreenProgressHandler(
+        ::std::unique_ptr<::ILocalPlayerEntityGetter const> localPlayerEntityGetter
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NavigateToGameScreenProgressHandler();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::unique_ptr<::ILocalPlayerEntityGetter const> localPlayerEntityGetter);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

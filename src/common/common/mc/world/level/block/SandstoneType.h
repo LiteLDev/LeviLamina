@@ -7,5 +7,5 @@ enum class SandstoneType : int {
     Heiroglyphs = 1,
     Cut         = 2,
     Smooth      = 3,
-    Count       = 4,
+    _count      = 4,
 };

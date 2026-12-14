@@ -8,20 +8,32 @@
 // auto generated forward declare list
 // clang-format off
 class Player;
-class ServerLocatorBar;
 // clang-format on
 
 class VanillaWaypointManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ServerLocatorBar::GroupStrongHandle> mWaypointGroup;
-    ::ll::TypedStorage<1, 1, bool>                                   mIsLocatorBarEnabled;
+    ::ServerLocatorBar::GroupStrongHandle mWaypointGroup;
+    bool                                  mIsLocatorBarEnabled;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void update(::Player& self, ::ServerLocatorBar& serverLocatorBar, bool isLocatorBarEnabled);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void update(::Player& self, ::ServerLocatorBar& serverLocatorBar, bool isLocatorBarEnabled);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~VanillaWaypointManager();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

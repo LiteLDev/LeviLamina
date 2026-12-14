@@ -17,14 +17,8 @@ class PlayerData : public ::PlayerCapabilities::IPlayerData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player const&> mPlayer;
+    ::Player const& mPlayer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerData& operator=(PlayerData const&);
-    PlayerData(PlayerData const&);
-    PlayerData();
 
 public:
     // virtual functions
@@ -36,6 +30,40 @@ public:
     virtual bool isOperator() const /*override*/;
 
     virtual bool isExternalPlayerCommunicationAllowed() const /*override*/;
+
+    virtual ~PlayerData() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PlayerData(::Player const& player);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit PlayerData(::Player const& player);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerData& operator=(PlayerData const&);
+    PlayerData();
+    PlayerData(PlayerData const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Player const& player);
+#endif
     // NOLINTEND
 
 public:
@@ -48,8 +76,6 @@ public:
     MCNAPI bool $isOperator() const;
 
     MCNAPI bool $isExternalPlayerCommunicationAllowed() const;
-
-
     // NOLINTEND
 
 public:

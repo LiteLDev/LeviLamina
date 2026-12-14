@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/npc/VillagerBase.h"
 #include "mc/world/item/HandSlot.h"
 
@@ -23,10 +24,6 @@ struct VariantParameterList;
 
 class VillagerV2 : public ::VillagerBase {
 public:
-    // prevent constructor by default
-    VillagerV2();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params) /*override*/;
@@ -42,6 +39,8 @@ public:
     virtual ::Interaction getInteraction(::Player& player, ::Vec3 const& location, ::HandSlot handSlot) /*override*/;
 
     virtual ::SharedTypes::Legacy::LevelSoundEvent getAmbientSound() const /*override*/;
+
+    virtual ~VillagerV2() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -57,9 +56,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VillagerV2();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -71,7 +76,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void $reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params);
 
-    MCAPI void $newServerAiStep();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $newServerAiStep();
 
     MCNAPI void $die(::ActorDamageSource const& source);
 
@@ -82,8 +87,6 @@ public:
     MCNAPI ::Interaction $getInteraction(::Player& player, ::Vec3 const& location, ::HandSlot handSlot);
 
     MCNAPI ::SharedTypes::Legacy::LevelSoundEvent $getAmbientSound() const;
-
-
     // NOLINTEND
 
 public:

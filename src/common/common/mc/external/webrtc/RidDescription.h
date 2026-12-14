@@ -11,10 +11,10 @@ struct RidDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk2121d9;
-    ::ll::UntypedStorage<4, 4>  mUnkf0b10b;
-    ::ll::UntypedStorage<8, 24> mUnk9de998;
-    ::ll::UntypedStorage<8, 16> mUnkb18fff;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkce5eb0;
+    ::ll::UntypedStorage<4, 4>                     mUnk702c8d;
+    ::ll::UntypedStorage<8, 24>                    mUnk885990;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnkc0e95e;
     // NOLINTEND
 
 public:
@@ -22,29 +22,33 @@ public:
     // NOLINTBEGIN
     MCNAPI RidDescription();
 
+    MCNAPI RidDescription(::std::string const& rid, ::webrtc::RidDirection direction);
+
     MCNAPI RidDescription(::webrtc::RidDescription const&);
 
-    MCNAPI RidDescription(::std::string const& rid, ::webrtc::RidDirection direction);
+    MCNAPI ~RidDescription();
 
     MCNAPI ::webrtc::RidDescription& operator=(::webrtc::RidDescription const&);
 
-    MCNAPI ~RidDescription();
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::webrtc::RidDescription const& other) const;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::RidDescription const&);
+    MCNAPI void* $constructor(::std::string const& rid, ::webrtc::RidDirection direction);
 
-    MCNAPI void* $ctor(::std::string const& rid, ::webrtc::RidDirection direction);
+    MCNAPI void* $constructor(::webrtc::RidDescription const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -15,12 +15,8 @@ struct MolangEntityVariable : public ::MolangHashStringVariable<::MolangEntityVa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mMolangVariableIndex;
+    ::MolangVariableIndex mMolangVariableIndex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MolangEntityVariable();
 
 public:
     // member functions
@@ -29,8 +25,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MolangEntityVariable();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::HashedString value);
+    MCNAPI void* $constructor(::HashedString value);
     // NOLINTEND
 };

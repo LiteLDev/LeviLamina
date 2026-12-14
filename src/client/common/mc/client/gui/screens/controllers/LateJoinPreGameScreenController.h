@@ -16,30 +16,26 @@ class LateJoinPreGameScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                             mUserReadyToJoinCallback;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsSigningIn;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsUserReady;
-    ::ll::TypedStorage<1, 1, bool>                                                 mShouldPromptForPlatformConnection;
-    ::ll::TypedStorage<1, 1, bool>                                                 mShouldCheckPremiumPlatformAccess;
-    ::ll::TypedStorage<1, 1, bool>                                                 mCheckingPremiumPlatformAccess;
-    ::ll::TypedStorage<1, 1, bool>                                                 mAutoXBLSignInAttempted;
-    ::ll::TypedStorage<1, 1, bool>                                                 mShowingWarning;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsAnimatingTextVisible;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mAnimatedMessage;
-    ::ll::TypedStorage<4, 4, int>                                                  mAnimationCount;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>              mLastAnimatingTextUpdate;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlatformMultiplayerRestrictions>> mPlatformMultiplayerRestrictions;
-    ::ll::TypedStorage<1, 1, bool>                                                 mHasXBLBroadcast;
+    ::std::function<void()>                              mUserReadyToJoinCallback;
+    bool                                                 mIsSigningIn;
+    bool                                                 mIsUserReady;
+    bool                                                 mShouldPromptForPlatformConnection;
+    bool                                                 mShouldCheckPremiumPlatformAccess;
+    bool                                                 mCheckingPremiumPlatformAccess;
+    bool                                                 mAutoXBLSignInAttempted;
+    bool                                                 mShowingWarning;
+    bool                                                 mIsAnimatingTextVisible;
+    ::std::string                                        mAnimatedMessage;
+    int                                                  mAnimationCount;
+    ::std::chrono::steady_clock::time_point              mLastAnimatingTextUpdate;
+    ::std::unique_ptr<::PlatformMultiplayerRestrictions> mPlatformMultiplayerRestrictions;
+    bool                                                 mHasXBLBroadcast;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LateJoinPreGameScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LateJoinPreGameScreenController() /*override*/ = default;
+    virtual ~LateJoinPreGameScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -67,13 +63,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LateJoinPreGameScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::std::function<void()> const&            userReadyCallback,
         bool                                      hasXBLBroadcast
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -84,5 +92,15 @@ public:
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI ::std::string $_getButtonBDescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

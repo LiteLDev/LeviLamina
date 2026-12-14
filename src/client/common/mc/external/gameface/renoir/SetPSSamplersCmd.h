@@ -4,19 +4,18 @@
 
 namespace renoir {
 
-struct SetPSSamplersCmd {
+#if defined(LL_PLAT_C)
+struct SetPSSamplersCmd
+#else
+struct alignas(8) SetPSSamplersCmd
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk307a1f;
-    ::ll::UntypedStorage<4, 4> mUnkc7fc72;
+    ::ll::UntypedStorage<4, 4> mUnkd0f24e;
+    ::ll::UntypedStorage<4, 4> mUnkad29fc;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetPSSamplersCmd& operator=(SetPSSamplersCmd const&);
-    SetPSSamplersCmd(SetPSSamplersCmd const&);
-    SetPSSamplersCmd();
 };
 
 } // namespace renoir

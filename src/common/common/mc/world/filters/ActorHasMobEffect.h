@@ -7,23 +7,17 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Json { class Value; }
 struct FilterContext;
 struct FilterInputs;
-namespace Json { class Value; }
 // clang-format on
 
 class ActorHasMobEffect : public ::FilterTest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkac8dd4;
+    ::ll::UntypedStorage<8, 8> mUnk8de35e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorHasMobEffect& operator=(ActorHasMobEffect const&);
-    ActorHasMobEffect(ActorHasMobEffect const&);
-    ActorHasMobEffect();
 
 public:
     // virtual functions
@@ -37,6 +31,16 @@ public:
     virtual ::std::optional<::std::variant<bool, int, float, ::std::string>> getValue() const /*override*/;
 
     virtual ::Json::Value _serializeValue() const /*override*/;
+
+    virtual ~ActorHasMobEffect() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorHasMobEffect& operator=(ActorHasMobEffect const&);
+    ActorHasMobEffect();
+    ActorHasMobEffect(ActorHasMobEffect const&);
     // NOLINTEND
 
 public:
@@ -51,7 +55,13 @@ public:
     MCNAPI ::std::optional<::std::variant<bool, int, float, ::std::string>> $getValue() const;
 
     MCNAPI ::Json::Value $_serializeValue() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

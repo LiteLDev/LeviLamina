@@ -15,9 +15,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     NaluIndex& operator=(NaluIndex const&);
-    NaluIndex(NaluIndex const&);
     NaluIndex();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc::H264

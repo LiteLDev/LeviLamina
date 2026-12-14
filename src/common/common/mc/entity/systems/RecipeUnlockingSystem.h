@@ -5,6 +5,10 @@
 // auto generated forward declare list
 // clang-format off
 class ItemStack;
+#if defined(LL_PLAT_A)
+class Level;
+struct TickingSystemWithInfo;
+#endif
 // clang-format on
 
 class RecipeUnlockingSystem {
@@ -19,14 +23,27 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack const*>> allItemSlots;
-        ::ll::TypedStorage<8, 8, ::std::unordered_set<int> const&>   changedItemSlotIndices;
+        ::std::vector<::ItemStack const*> allItemSlots;
+        ::std::unordered_set<int> const&  changedItemSlotIndices;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         InventoryChangedData& operator=(InventoryChangedData const&);
-        InventoryChangedData(InventoryChangedData const&);
         InventoryChangedData();
+#endif
+        // NOLINTEND
     };
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createSystem();
+
+    MCNAPI static bool isEnabled(::Level const& level);
+#endif
+    // NOLINTEND
 };

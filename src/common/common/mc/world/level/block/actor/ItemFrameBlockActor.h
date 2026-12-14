@@ -3,13 +3,33 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/container/EnumSet.h"
+#include "mc/deps/core/math/Vec3.h"
+#endif
 #include "mc/deps/ecs/WeakEntityRef.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
+#include "mc/deps/game_refs/WeakRef.h"
+#include "mc/safety/RedactableString.h"
+#include "mc/world/actor/ActorTerrainInterlockData.h"
+#endif
 #include "mc/world/item/ClockSpriteCalculator.h"
 #include "mc/world/item/CompassSpriteCalculator.h"
 #include "mc/world/item/ItemInstance.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/item/ItemStackBase.h"
+#include "mc/world/level/block/actor/BlockActor.h"
+#include "mc/world/level/block/actor/BlockActorRendererId.h"
+#endif
 #include "mc/world/level/block/actor/BlockActorType.h"
 #include "mc/world/level/block/actor/VanillaBlockActor.h"
-#include "mc/world/level/block/states/BlockStateVariant.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/block/actor/component/IVanillaMainBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaRenderBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaTickBlockActorComponent.h"
+#include "mc/world/phys/AABB.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -22,29 +42,26 @@ class DataLoadHelper;
 class HashedString;
 class ILevel;
 class SaveContext;
+template <typename T0> class BlockStateVariant;
 // clang-format on
 
 class ItemFrameBlockActor : public ::VanillaBlockActor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::ClockSpriteCalculator>   mClockSpriteCalc;
-    ::ll::TypedStorage<8, 32, ::CompassSpriteCalculator> mCompassSpriteCalc;
-    ::ll::TypedStorage<8, 32, ::CompassSpriteCalculator> mRecoveryCompassSpriteCalc;
-    ::ll::TypedStorage<1, 1, bool>                       mInstantClockCalculatorUpdate;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>           mItem;
-    ::ll::TypedStorage<4, 4, float>                      mDropChance;
-    ::ll::TypedStorage<4, 4, float>                      mRotation;
-    ::ll::TypedStorage<1, 1, bool>                       mUpgradeMapBit;
-    ::ll::TypedStorage<1, 1, bool>                       mUpgradePhotoBit;
-    ::ll::TypedStorage<1, 1, bool>                       mRefreshMap;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>           mDisplayEntity;
-    ::ll::TypedStorage<1, 1, bool>                       mIgnoreLighting;
+    ::ClockSpriteCalculator   mClockSpriteCalc;
+    ::CompassSpriteCalculator mCompassSpriteCalc;
+    ::CompassSpriteCalculator mRecoveryCompassSpriteCalc;
+    bool                      mInstantClockCalculatorUpdate;
+    ::ItemInstance            mItem;
+    float                     mDropChance;
+    float                     mRotation;
+    bool                      mUpgradeMapBit;
+    bool                      mUpgradePhotoBit;
+    bool                      mRefreshMap;
+    ::WeakEntityRef           mDisplayEntity;
+    bool                      mIgnoreLighting;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemFrameBlockActor();
 
 public:
     // virtual functions
@@ -67,12 +84,22 @@ public:
 
     virtual void _onUpdatePacket(::CompoundTag const& data, ::BlockSource& region) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~ItemFrameBlockActor() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ItemFrameBlockActor() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ItemFrameBlockActor(::BlockPos const& pos);
+#endif
+
     MCNAPI ItemFrameBlockActor(::BlockPos const& pos, ::BlockActorType type);
 
     MCNAPI void
@@ -80,23 +107,61 @@ public:
 
     MCNAPI void actuallyDropItem(::BlockSource& region, bool dropItem, ::Actor* entitySource);
 
-    MCAPI void dropFramedItem(::BlockSource& region, bool dropItem, ::Actor* entitySource);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void dropFramedItem(::BlockSource& region, bool dropItem, ::Actor* entitySource);
 
-    MCAPI void setItem(::BlockSource& region, ::ItemInstance const& item, ::Actor* entitySource);
+#if defined(LL_PLAT_A)
+    MCNAPI ::ClockSpriteCalculator& getClockCalculator();
+
+    MCNAPI ::CompassSpriteCalculator& getCompassCalculator();
+
+    MCNAPI ::ItemInstance const& getFramedItem() const;
+
+    MCNAPI ::CompassSpriteCalculator& getRecoveryCompassCalculator();
+
+    MCNAPI float getRotation();
+
+    MCNAPI bool const ignoreLighting() const;
+
+    MCNAPI void rotateFramedItem(::BlockSource& region, ::Actor& entitySource);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setItem(::BlockSource& region, ::ItemInstance const& item, ::Actor* entitySource);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Actor* tryGetOrCreateDisplayEntity(::BlockSource& region);
+#endif
 
     MCNAPI void updateNameTag();
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ItemFrameBlockActor(::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemFrameBlockActor();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos, ::BlockActorType type);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPos const& pos);
+#endif
+
+    MCNAPI void* $constructor(::BlockPos const& pos, ::BlockActorType type);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -119,19 +184,23 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForBlockActor();
+#endif
+
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
     MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
 
     MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
 
-    MCNAPI static void** $vftableForBlockActor();
-
-    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

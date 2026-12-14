@@ -8,6 +8,7 @@
 #include "mc/platform/diagnostics/bedrock_log/LogRule.h"
 
 namespace Bedrock::Diagnostics::Detail {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void logFmt(

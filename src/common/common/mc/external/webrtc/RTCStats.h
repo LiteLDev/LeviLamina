@@ -5,6 +5,7 @@
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class Attribute; }
+namespace webrtc { class Timestamp; }
 // clang-format on
 
 namespace webrtc {
@@ -13,14 +14,9 @@ class RTCStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk1769ac;
-    ::ll::UntypedStorage<8, 8>  mUnk39fdb3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk11b9c9;
+    ::ll::UntypedStorage<8, 8>                     mUnk4b1226;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTCStats& operator=(RTCStats const&);
-    RTCStats();
 
 public:
     // virtual functions
@@ -39,27 +35,48 @@ public:
     // NOLINTBEGIN
     MCNAPI RTCStats(::webrtc::RTCStats const& other);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::webrtc::Attribute> Attributes() const;
+#endif
+
     MCNAPI ::std::string ToJson() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator!=(::webrtc::RTCStats const& other) const;
+
+    MCNAPI bool operator==(::webrtc::RTCStats const& other) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RTCStats(::std::string const& id, ::webrtc::Timestamp timestamp);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTCStats& operator=(RTCStats const&);
+    RTCStats();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RTCStats const& other);
+    MCNAPI void* $constructor(::webrtc::RTCStats const& other);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::vector<::webrtc::Attribute> $AttributesImpl(uint64 additional_capacity) const;
-
-
     // NOLINTEND
 
 public:

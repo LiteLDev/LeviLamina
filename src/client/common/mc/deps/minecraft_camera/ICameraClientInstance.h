@@ -14,7 +14,13 @@ class ICameraClientInstance {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~ICameraClientInstance() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ICameraClientInstance();
+#endif
 
     virtual float getFrameAlpha() = 0;
 
@@ -29,5 +35,13 @@ public:
     virtual ::Vec2 getLookDelta() = 0;
 
     virtual float getSecondsSinceProgramStart() = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

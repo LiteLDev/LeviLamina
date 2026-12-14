@@ -9,8 +9,8 @@
 // clang-format off
 class ComponentItem;
 class HashedString;
-struct ItemCustomComponentData;
 namespace ScriptModuleMinecraft { class ScriptItemCustomComponentInterface; }
+struct ItemCustomComponentData;
 // clang-format on
 
 namespace ScriptModuleMinecraft {

@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class PathCompletionType : uchar {
-    Empty   = 0,
-    Partial = 1,
-    Full    = 2,
+    EMPTY   = 0,
+    PARTIAL = 1,
+    FULL    = 2,
 };

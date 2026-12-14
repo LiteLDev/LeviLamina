@@ -30,16 +30,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PackManifestFactory&>                                      mManifestFactory;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const>> mKeyProvider;
-    ::ll::TypedStorage<8, 64, ::std::function<::IContentManager&()>>                      mGetContentManager;
+    ::PackManifestFactory&                                     mManifestFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> mKeyProvider;
+    ::std::function<::IContentManager&()>                      mGetContentManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ManifestValidation& operator=(ManifestValidation const&);
-    ManifestValidation(ManifestValidation const&);
-    ManifestValidation();
 
 public:
     // virtual functions
@@ -51,11 +45,21 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const /*override*/;
+
+    virtual ~ManifestValidation() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ManifestValidation(
+        ::PackManifestFactory&                                            manifestFactory,
+        ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const& keyProvider,
+        ::std::function<::IContentManager&()>                             getContentManager
+    );
+#endif
+
     MCNAPI void _navigateToManifestValidationScreen(
         ::SceneFactory&                                      sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const&  sceneStack,
@@ -66,13 +70,59 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ManifestValidation(
+        ::PackManifestFactory&                                            manifestFactory,
+        ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const& keyProvider,
+        ::std::function<::IContentManager&()>                             getContentManager
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ManifestValidation& operator=(ManifestValidation const&);
+    ManifestValidation();
+    ManifestValidation(ManifestValidation const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[20]> BASE_SCREEN_ID();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[21]> ROUTE();
+#endif
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[29]> ROUTE_STORAGE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::PackManifestFactory&                                            manifestFactory,
+        ::Bedrock::NotNullNonOwnerPtr<::IContentKeyProvider const> const& keyProvider,
+        ::std::function<::IContentManager&()>                             getContentManager
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

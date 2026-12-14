@@ -39,45 +39,39 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 1>  mUnka78adf;
-        ::ll::UntypedStorage<1, 1>  mUnkaee14f;
-        ::ll::UntypedStorage<8, 8>  mUnkf899be;
-        ::ll::UntypedStorage<8, 8>  mUnkf4e0c9;
-        ::ll::UntypedStorage<8, 8>  mUnk40ee54;
-        ::ll::UntypedStorage<8, 8>  mUnk8c652a;
-        ::ll::UntypedStorage<8, 8>  mUnkf205e4;
-        ::ll::UntypedStorage<8, 8>  mUnk566305;
-        ::ll::UntypedStorage<8, 8>  mUnk28f816;
-        ::ll::UntypedStorage<8, 8>  mUnk3a26bf;
-        ::ll::UntypedStorage<8, 8>  mUnk4c17db;
-        ::ll::UntypedStorage<8, 8>  mUnk17e23a;
-        ::ll::UntypedStorage<8, 8>  mUnka20af1;
-        ::ll::UntypedStorage<8, 8>  mUnkce9c79;
-        ::ll::UntypedStorage<8, 8>  mUnk308036;
-        ::ll::UntypedStorage<8, 8>  mUnk800d0a;
-        ::ll::UntypedStorage<8, 8>  mUnk627d15;
-        ::ll::UntypedStorage<8, 8>  mUnka40e19;
-        ::ll::UntypedStorage<8, 8>  mUnk36d3c9;
-        ::ll::UntypedStorage<4, 4>  mUnk703513;
-        ::ll::UntypedStorage<1, 1>  mUnk3bb62b;
-        ::ll::UntypedStorage<8, 8>  mUnkfb4202;
-        ::ll::UntypedStorage<8, 8>  mUnkd1a451;
-        ::ll::UntypedStorage<1, 1>  mUnk1f0933;
-        ::ll::UntypedStorage<1, 1>  mUnk340253;
-        ::ll::UntypedStorage<1, 1>  mUnk3d3cd8;
-        ::ll::UntypedStorage<4, 4>  mUnkd28b07;
-        ::ll::UntypedStorage<4, 8>  mUnkbcc29e;
-        ::ll::UntypedStorage<1, 1>  mUnk2ab222;
-        ::ll::UntypedStorage<1, 1>  mUnkd00a00;
-        ::ll::UntypedStorage<8, 32> mUnk951a68;
-        ::ll::UntypedStorage<1, 1>  mUnkafbb52;
+        ::ll::UntypedStorage<1, 1>                     mUnka78adf;
+        ::ll::UntypedStorage<1, 1>                     mUnkaee14f;
+        ::ll::UntypedStorage<8, 8>                     mUnk8a77d0;
+        ::ll::UntypedStorage<8, 8>                     mUnkef36e9;
+        ::ll::UntypedStorage<8, 8>                     mUnkd6b5fb;
+        ::ll::UntypedStorage<8, 8>                     mUnk35575d;
+        ::ll::UntypedStorage<8, 8>                     mUnkf2e8de;
+        ::ll::UntypedStorage<8, 8>                     mUnkbd6f28;
+        ::ll::UntypedStorage<8, 8>                     mUnkb014a8;
+        ::ll::UntypedStorage<8, 8>                     mUnk455e58;
+        ::ll::UntypedStorage<8, 8>                     mUnk5627c2;
+        ::ll::UntypedStorage<8, 8>                     mUnk52efac;
+        ::ll::UntypedStorage<8, 8>                     mUnk6790ce;
+        ::ll::UntypedStorage<8, 8>                     mUnkcc2023;
+        ::ll::UntypedStorage<8, 8>                     mUnk69a8a3;
+        ::ll::UntypedStorage<8, 8>                     mUnk68f6a6;
+        ::ll::UntypedStorage<8, 8>                     mUnk108a07;
+        ::ll::UntypedStorage<8, 8>                     mUnke55481;
+        ::ll::UntypedStorage<8, 8>                     mUnkde4440;
+        ::ll::UntypedStorage<4, 4>                     mUnk9f334b;
+        ::ll::UntypedStorage<1, 1>                     mUnk3bb62b;
+        ::ll::UntypedStorage<8, 8>                     mUnk78061d;
+        ::ll::UntypedStorage<8, 8>                     mUnkddff98;
+        ::ll::UntypedStorage<1, 1>                     mUnk1f0933;
+        ::ll::UntypedStorage<1, 1>                     mUnk340253;
+        ::ll::UntypedStorage<1, 1>                     mUnk3d3cd8;
+        ::ll::UntypedStorage<4, 4>                     mUnk840df8;
+        ::ll::UntypedStorage<4, 8>                     mUnkc59fab;
+        ::ll::UntypedStorage<1, 1>                     mUnk2ab222;
+        ::ll::UntypedStorage<1, 1>                     mUnkd00a00;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk69e528;
+        ::ll::UntypedStorage<1, 1>                     mUnkafbb52;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Configuration& operator=(Configuration const&);
-        Configuration(Configuration const&);
-        Configuration();
 
     public:
         // member functions
@@ -86,9 +80,17 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Configuration& operator=(Configuration const&);
+        Configuration();
+        Configuration(Configuration const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -96,36 +98,42 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnka33d58;
-        ::ll::UntypedStorage<8, 8>  mUnke18230;
-        ::ll::UntypedStorage<4, 4>  mUnkaa4286;
+        ::ll::UntypedStorage<8, 16> mUnk2a2149;
+        ::ll::UntypedStorage<8, 8>  mUnk3a9108;
+        ::ll::UntypedStorage<4, 4>  mUnkc75305;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         NonSenderRttStats& operator=(NonSenderRttStats const&);
-        NonSenderRttStats(NonSenderRttStats const&);
         NonSenderRttStats();
+#endif
+        // NOLINTEND
     };
 
     struct SenderReportStats {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnkc87b9c;
-        ::ll::UntypedStorage<8, 8> mUnk29ad06;
-        ::ll::UntypedStorage<8, 8> mUnk98da76;
-        ::ll::UntypedStorage<4, 4> mUnk8f8f3b;
-        ::ll::UntypedStorage<4, 4> mUnkccfbec;
+        ::ll::UntypedStorage<8, 8> mUnk875a37;
+        ::ll::UntypedStorage<8, 8> mUnk972110;
+        ::ll::UntypedStorage<8, 8> mUnk6afcfa;
+        ::ll::UntypedStorage<4, 4> mUnkda6613;
+        ::ll::UntypedStorage<4, 4> mUnk2fb7a1;
         ::ll::UntypedStorage<8, 8> mUnkddfc83;
         ::ll::UntypedStorage<8, 8> mUnkbd873e;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         SenderReportStats& operator=(SenderReportStats const&);
-        SenderReportStats(SenderReportStats const&);
         SenderReportStats();
+#endif
+        // NOLINTEND
     };
 
 public:
@@ -284,7 +292,9 @@ public:
         bool   buffering_allowed
     ) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ~RtpRtcpInterface() /*override*/ = default;
+#endif
     // NOLINTEND
 };
 

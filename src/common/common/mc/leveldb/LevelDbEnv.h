@@ -9,69 +9,70 @@ class LevelDbEnv : public ::Bedrock::EnableNonOwnerReferences, public ::leveldb:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkcc5166;
-    ::ll::UntypedStorage<4, 4> mUnkfe3fa7;
+    ::ll::UntypedStorage<8, 8> mUnk582f47;
+    ::ll::UntypedStorage<4, 4> mUnkfdcab2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelDbEnv& operator=(LevelDbEnv const&);
-    LevelDbEnv(LevelDbEnv const&);
-    LevelDbEnv();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~LevelDbEnv() /*override*/;
 
-    virtual ::leveldb::Status
-    NewSequentialFile(::std::string const& fname, ::leveldb::SequentialFile** result) /*override*/;
+    virtual ::leveldb::Status NewSequentialFile(::std::string const& fname, ::leveldb::SequentialFile** result);
 
-    virtual ::leveldb::Status
-    NewRandomAccessFile(::std::string const& fname, ::leveldb::RandomAccessFile** result) /*override*/;
+    virtual ::leveldb::Status NewRandomAccessFile(::std::string const& fname, ::leveldb::RandomAccessFile** result);
 
-    virtual ::leveldb::Status
-    NewWritableFile(::std::string const& fname, ::leveldb::WritableFile** result) /*override*/;
+    virtual ::leveldb::Status NewWritableFile(::std::string const& fname, ::leveldb::WritableFile** result);
 
-    virtual ::leveldb::Status
-    NewAppendableFile(::std::string const& fname, ::leveldb::WritableFile** result) /*override*/;
+    virtual ::leveldb::Status NewAppendableFile(::std::string const& fname, ::leveldb::WritableFile** result);
 
-    virtual bool FileExists(::std::string const& fname) /*override*/;
+    virtual bool FileExists(::std::string const& fname);
 
-    virtual ::leveldb::Status
-    GetChildren(::std::string const& dir, ::std::vector<::std::string>* pChildrenOut) /*override*/;
+    virtual ::leveldb::Status GetChildren(::std::string const& dir, ::std::vector<::std::string>* pChildrenOut);
 
-    virtual ::leveldb::Status RemoveFile(::std::string const& fname) /*override*/;
+    virtual ::leveldb::Status RemoveFile(::std::string const& fname);
 
-    virtual ::leveldb::Status CreateDir(::std::string const& path) /*override*/;
+    virtual ::leveldb::Status CreateDir(::std::string const& path);
 
-    virtual ::leveldb::Status RemoveDir(::std::string const& name) /*override*/;
+    virtual ::leveldb::Status RemoveDir(::std::string const& name);
 
-    virtual ::leveldb::Status GetFileSize(::std::string const& fname, uint64* size) /*override*/;
+    virtual ::leveldb::Status GetFileSize(::std::string const& fname, uint64* size);
 
-    virtual ::leveldb::Status RenameFile(::std::string const& src, ::std::string const& target) /*override*/;
+    virtual ::leveldb::Status RenameFile(::std::string const& src, ::std::string const& target);
 
-    virtual ::leveldb::Status LockFile(::std::string const& fname, ::leveldb::FileLock** lock) /*override*/;
+    virtual ::leveldb::Status LockFile(::std::string const& fname, ::leveldb::FileLock** lock);
 
-    virtual ::leveldb::Status UnlockFile(::leveldb::FileLock* lock) /*override*/;
+    virtual ::leveldb::Status UnlockFile(::leveldb::FileLock* lock);
 
-    virtual void Schedule(void (*function)(void*), void* arg) /*override*/;
+    virtual void Schedule(void (*function)(void*), void* arg);
 
-    virtual void StartThread(void (*function)(void*), void* arg) /*override*/;
+    virtual void StartThread(void (*function)(void*), void* arg);
 
-    virtual ::leveldb::Status GetTestDirectory(::std::string* result) /*override*/;
+    virtual ::leveldb::Status GetTestDirectory(::std::string* result);
 
-    virtual ::leveldb::Status NewLogger(::std::string const& fname, ::leveldb::Logger** result) /*override*/;
+    virtual ::leveldb::Status NewLogger(::std::string const& fname, ::leveldb::Logger** result);
 
-    virtual uint64 NowMicros() /*override*/;
+    virtual uint64 NowMicros();
 
-    virtual void SleepForMicroseconds(int microseconds) /*override*/;
+    virtual void SleepForMicroseconds(int microseconds);
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit LevelDbEnv(int maxOpenFiles);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsComplete() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelDbEnv& operator=(LevelDbEnv const&);
+    LevelDbEnv();
+    LevelDbEnv(LevelDbEnv const&);
     // NOLINTEND
 
 public:
@@ -83,13 +84,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(int maxOpenFiles);
+    MCNAPI void* $constructor(int maxOpenFiles);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -132,15 +133,19 @@ public:
     MCNAPI uint64 $NowMicros();
 
     MCNAPI void $SleepForMicroseconds(int microseconds);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
 
     MCNAPI static void** $vftableForEnv();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

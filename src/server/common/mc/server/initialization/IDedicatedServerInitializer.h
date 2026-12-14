@@ -2,17 +2,15 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
-#include "mc/platform/brstd/future.h"
-
 // auto generated forward declare list
 // clang-format off
 class TaskGroup;
 class TaskResult;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace DedicatedServerInitialization { struct ClassroomModeListenerDep; }
 namespace DedicatedServerInitialization { struct NetworkSystemDep; }
 namespace DedicatedServerInitialization { struct ServerInstanceDep; }
+namespace brstd { template <typename T0> class future; }
 // clang-format on
 
 namespace DedicatedServerInitialization {
@@ -29,15 +27,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnk8d397d;
-        ::ll::UntypedStorage<8, 16> mUnkf63253;
+        ::ll::UntypedStorage<8, 16> mUnk6f90eb;
+        ::ll::UntypedStorage<8, 16> mUnk7cea5a;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         ServerInitTuple& operator=(ServerInitTuple const&);
-        ServerInitTuple(ServerInitTuple const&);
         ServerInitTuple();
+        // NOLINTEND
     };
 
 public:

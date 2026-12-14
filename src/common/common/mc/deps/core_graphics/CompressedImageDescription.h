@@ -12,10 +12,10 @@ struct CompressedImageDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                 mWidth;
-    ::ll::TypedStorage<4, 4, uint>                 mHeight;
-    ::ll::TypedStorage<4, 4, ::mce::TextureFormat> mTextureFormat;
-    ::ll::TypedStorage<1, 1, ::cg::ColorSpace>     mColorSpace;
+    uint                 mWidth;
+    uint                 mHeight;
+    ::mce::TextureFormat mTextureFormat;
+    ::cg::ColorSpace     mColorSpace;
     // NOLINTEND
 };
 

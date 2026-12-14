@@ -5,12 +5,12 @@
 // auto generated inclusion list
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
-#include "mc/world/events/ScriptingEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
-struct ScriptCommandMessageEvent;
+class ScriptingEventListener;
 namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils { struct Listener; }
+struct ScriptCommandMessageEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,24 +19,33 @@ class ScriptScriptingGlobalEventListener : public ::EventListenerDispatcher<::Sc
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener>>
-        mListeners;
+    ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener> mListeners;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptScriptingGlobalEventListener() /*override*/ = default;
+    virtual ~ScriptScriptingGlobalEventListener() /*override*/;
 
     virtual ::EventResult onEvent(::ScriptCommandMessageEvent const& scriptCommandMessageEvent) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptScriptingGlobalEventListener() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::EventResult $onEvent(::ScriptCommandMessageEvent const& scriptCommandMessageEvent);
-
-
     // NOLINTEND
 
 public:

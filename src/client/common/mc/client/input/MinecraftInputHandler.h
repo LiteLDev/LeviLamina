@@ -6,10 +6,11 @@
 #include "mc/client/game/IConfigListener.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
+#if defined(LL_PLAT_A)
 #include "mc/deps/input/InputMode.h"
 #include "mc/deps/input/enums/ButtonState.h"
 #include "mc/deps/input/enums/RawInputType.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -26,49 +27,32 @@ class MinecraftInputHandlerProxy;
 class MinecraftInputMappingFactoryMap;
 class MouseMapper;
 class SplitscreenJoinListener;
-struct ControllerIDtoClientMap;
-namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { class Subscription; }
+#endif
 namespace Input::Debug { class ISplitscreenRedirect; }
+struct ControllerIDtoClientMap;
 // clang-format on
 
 class MinecraftInputHandler : public ::IConfigListener, public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::InputHandler>>                          mInputHandler;
-    ::ll::TypedStorage<4, 4, int>                                                        mControllerId;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>>          mClient;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IAdvancedGraphicsOptions>> mAdvancedGraphicsOptions;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect>>
-                                                                                   mDebugSplitscreenInputRedirect;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::MinecraftBindingFactoryMap>>      mBindingFactoryMap;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::MinecraftInputMappingFactoryMap>> mMappingFactoryMap;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SplitscreenJoinListener>>         mSplitscreenJoinListener;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::InputSettingsHandler>>            mInputSettingsHandler;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::IClientInstance&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mAnyInputSubscription;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::
-            Publisher<void(int, ::RawInputType, ::ButtonState, bool), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mRawInputEventPublisher;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::
-            Publisher<void(::IClientInstance&, ::InputMode), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-                                                                              mInputModePublisher;
-    ::ll::TypedStorage<8, 8, ::MouseMapper*>                                  mMouseMapper;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::MinecraftInputHandlerProxy>> mProxy;
+    ::std::unique_ptr<::InputHandler>                                   mInputHandler;
+    int                                                                 mControllerId;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>                    mClient;
+    ::Bedrock::NotNullNonOwnerPtr<::IAdvancedGraphicsOptions>           mAdvancedGraphicsOptions;
+    ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect> mDebugSplitscreenInputRedirect;
+    ::std::unique_ptr<::MinecraftBindingFactoryMap>                     mBindingFactoryMap;
+    ::std::unique_ptr<::MinecraftInputMappingFactoryMap>                mMappingFactoryMap;
+    ::std::unique_ptr<::SplitscreenJoinListener>                        mSplitscreenJoinListener;
+    ::std::unique_ptr<::InputSettingsHandler>                           mInputSettingsHandler;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>                     mAnyInputSubscription;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>                     mRawInputEventPublisher;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>                     mInputModePublisher;
+    ::MouseMapper*                                                      mMouseMapper;
+    ::std::unique_ptr<::MinecraftInputHandlerProxy>                     mProxy;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftInputHandler();
 
 public:
     // virtual functions
@@ -95,13 +79,37 @@ public:
 
     MCNAPI void _registerMenuButton(::std::string const& buttonName, bool suspendable);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void changeControllerId(int oldId, int newId);
+
+    MCNAPI void clearInputDeviceQueues();
+
+    MCNAPI void clearInputDeviceQueuesForFrame();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void
     getCursorPos(float& xCursor, float& yCursor, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::InputSettingsHandler& getInputSettingsHandler();
+#endif
 
     MCNAPI void init(::IGameModuleApp& gameModuleApp);
 
     MCNAPI ::ClientMoveInputHandler*
     initClientInput(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client, ::IGameModuleApp& gameModuleApp);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::PubSub::Subscription
+    registerToInputModePublisher(::std::function<void(::IClientInstance&, ::InputMode)> callback);
+
+    MCNAPI ::Bedrock::PubSub::Subscription
+    registerToRawInputEventPublisher(::std::function<void(int, ::RawInputType, ::ButtonState, bool)> callback);
+
+    MCNAPI ::Bedrock::PubSub::Subscription subscribeToRawInput(::std::function<void(::IClientInstance&)> callback);
+#endif
 
     MCNAPI void tick(
         ::IMinecraftGame&                                               mcGame,
@@ -112,9 +120,27 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MinecraftInputHandler(::MinecraftInputHandler const&) = default;
+
+    MinecraftInputHandler(::MinecraftInputHandler&&) = default;
+
+    ::MinecraftInputHandler& operator=(::MinecraftInputHandler const&) = default;
+
+    ::MinecraftInputHandler& operator=(::MinecraftInputHandler&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftInputHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&                    client,
         ::Bedrock::NotNullNonOwnerPtr<::IAdvancedGraphicsOptions> const&           advancedGraphicsOptions,
         ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect> const& debugSplitscreenInputRedirect
@@ -124,7 +150,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -135,5 +161,15 @@ public:
     MCAPI void $_registerInputHandlers();
 
     MCNAPI void $_registerDebugInputHandlers();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

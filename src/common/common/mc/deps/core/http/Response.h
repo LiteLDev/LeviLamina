@@ -18,41 +18,83 @@ class Response {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::Bedrock::Http::HeaderCollection>                                            mHeaders;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::Bedrock::Http::Internal::IResponseBody>>> mBody;
-    ::ll::TypedStorage<8, 24, ::Bedrock::Http::Status>                                                      mStatus;
+    ::Bedrock::Http::HeaderCollection                                            mHeaders;
+    ::gsl::not_null<::std::shared_ptr<::Bedrock::Http::Internal::IResponseBody>> mBody;
+    ::Bedrock::Http::Status                                                      mStatus;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    Response(Response const&);
-    Response();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI Response();
+
+    MCNAPI explicit Response(::Bedrock::Http::Status status);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~Response();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::gsl::not_null<::std::shared_ptr<::Bedrock::Http::Internal::IResponseBody const>> getBody() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::gsl::span<uchar const> getBodyAsBytes() const;
 #endif
 
     MCNAPI ::Json::Value getBodyAsJson() const;
 
-    MCAPI ::std::string getBodyAsUtf8String() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getBodyAsUtf8String() const;
 
-#ifdef LL_PLAT_C
-    MCNAPI ::Bedrock::Http::Response& operator=(::Bedrock::Http::Response const&);
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Http::Status getStatus() const;
+
+    MCNAPI void setBody(::gsl::not_null<::std::shared_ptr<::Bedrock::Http::Internal::IResponseBody>> body);
+
+    MCNAPI void setHeaders(::Bedrock::Http::HeaderCollection const& headers);
+
+    MCNAPI void setStatus(::Bedrock::Http::Status status);
 #endif
 
-    MCAPI ~Response();
+#if defined(LL_PLAT_C)
+    MCNAPI ::Bedrock::Http::Response& operator=(::Bedrock::Http::Response const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Response() = default;
+
+    explicit Response(::Bedrock::Http::Status status);
+#endif
+
+    Response(::Bedrock::Http::Status, ::gsl::not_null<::std::shared_ptr<::Bedrock::Http::Internal::IResponseBody>>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    Response(Response const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::Bedrock::Http::Status status);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

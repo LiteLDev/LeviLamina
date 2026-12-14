@@ -15,9 +15,25 @@ struct TripWireTripEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BlockSourceHandle> const> mBlockSourceHandle;
-    ::ll::TypedStorage<4, 12, ::BlockPos const>                             mTripWireBlockPos;
-    ::ll::TypedStorage<1, 1, bool const>                                    mIsPowered;
-    ::ll::TypedStorage<8, 24, ::std::vector<::WeakEntityRef> const>         mSources;
+    ::std::shared_ptr<::BlockSourceHandle> const mBlockSourceHandle;
+    ::BlockPos const                             mTripWireBlockPos;
+    bool const                                   mIsPowered;
+    ::std::vector<::WeakEntityRef> const         mSources;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~TripWireTripEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

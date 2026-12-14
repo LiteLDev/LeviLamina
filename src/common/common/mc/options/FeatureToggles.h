@@ -23,19 +23,6 @@ public:
     // clang-format on
 
     // FeatureToggles inner types define
-    struct FeatureToggle {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::FeatureOptionID>                 featureID;
-        ::ll::TypedStorage<4, 4, ::FeatureOptionID>                 dependencyFeatureID;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Option>>       option;
-        ::ll::TypedStorage<8, 64, ::std::function<void(::Option&)>> setup;
-        ::ll::TypedStorage<8, 64, ::std::function<void(bool&)>>     lock;
-        ::ll::TypedStorage<4, 4, ::FeatureOptionTabID>              tabID;
-        // NOLINTEND
-    };
-
     using ExpectedDisabled = ::std::vector<::FeatureOptionID>;
 
     using ExpectedEnabled = ::std::vector<::FeatureOptionID>;
@@ -46,18 +33,55 @@ public:
 
     using SetupFunction = ::std::function<void(::Option&)>;
 
+    struct FeatureToggle {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::FeatureOptionID                featureID;
+        ::FeatureOptionID                dependencyFeatureID;
+        ::std::unique_ptr<::Option>      option;
+        ::std::function<void(::Option&)> setup;
+        ::std::function<void(bool&)>     lock;
+        ::FeatureOptionTabID             tabID;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~FeatureToggle();
+
+        MCNAPI ::FeatureToggles::FeatureToggle& operator=(::FeatureToggles::FeatureToggle&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        FeatureToggle& operator=(FeatureToggle const&);
+        FeatureToggle();
+        FeatureToggle(FeatureToggle const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::FeatureToggles::FeatureToggle>> mFeatures;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::PubSub::Subscription>> mOptionLockSubscriptions;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>              mFilePath;
-    ::ll::TypedStorage<1, 1, bool>                                            mIsInGame;
+    ::std::vector<::FeatureToggles::FeatureToggle> mFeatures;
+    ::std::vector<::Bedrock::PubSub::Subscription> mOptionLockSubscriptions;
+    ::Core::PathBuffer<::std::string>              mFilePath;
+    bool                                           mIsInGame;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FeatureToggles();
 
 public:
     // virtual functions
@@ -70,10 +94,12 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit FeatureToggles(::AppPlatform& appPlatform);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::function<void(bool&)> _getLockIfInGameOrOptionExpectationsNotMetLockCallback(
         ::std::vector<::FeatureOptionID> expectedDisabledOptions,
         ::std::vector<::FeatureOptionID> expectedEnabledOptions
     );
+#endif
 
     MCNAPI void _initialize(::AppPlatform& appPlatform);
 
@@ -90,19 +116,35 @@ public:
 
     MCNAPI void _registerFeatures();
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Option* get(::FeatureOptionID featureID);
+
+    MCNAPI ::FeatureOptionID getFeatureIDFromSaveTag(::std::string_view const featureSaveTag) const;
+#endif
+
     MCNAPI bool isEnabled(::FeatureOptionID featureID) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isGraniteBayFeatureEnabled() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FeatureToggles() = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::AppPlatform& appPlatform);
+    MCNAPI void* $constructor(::AppPlatform& appPlatform);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

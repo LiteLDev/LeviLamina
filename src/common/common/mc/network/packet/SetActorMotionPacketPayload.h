@@ -16,14 +16,10 @@ struct SetActorMotionPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>  mRuntimeId;
-    ::ll::TypedStorage<4, 12, ::Vec3>           mMotion;
-    ::ll::TypedStorage<8, 8, ::PlayerInputTick> mTick;
+    ::ActorRuntimeID  mRuntimeId;
+    ::Vec3            mMotion;
+    ::PlayerInputTick mTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetActorMotionPacketPayload();
 
 public:
     // member functions
@@ -32,8 +28,14 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetActorMotionPacketPayload() = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Actor const& entity);
+    MCNAPI void* $constructor(::Actor const& entity);
     // NOLINTEND
 };

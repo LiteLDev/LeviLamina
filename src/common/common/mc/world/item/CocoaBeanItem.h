@@ -22,7 +22,7 @@ class CocoaBeanItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const> mAllowLegacyUseAsDye;
+    bool const mAllowLegacyUseAsDye;
     // NOLINTEND
 
 public:
@@ -46,6 +46,38 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const /*override*/;
+
+    virtual ~CocoaBeanItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CocoaBeanItem(::std::string const& name, int id, bool allowLegacyUseAsDye);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CocoaBeanItem(::std::string const& name, int id, bool allowLegacyUseAsDye);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CocoaBeanItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, bool allowLegacyUseAsDye);
+#endif
     // NOLINTEND
 
 public:
@@ -69,8 +101,6 @@ public:
         ::HandSlot    handSlot,
         ::Vec3 const& clickPos
     ) const;
-
-
     // NOLINTEND
 
 public:

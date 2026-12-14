@@ -14,8 +14,8 @@ struct BlockBlockEntityDescription : public ::BlockComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mDynamicProperties;
-    ::ll::TypedStorage<1, 1, bool> mEntityStorage;
+    bool mDynamicProperties;
+    bool mEntityStorage;
     // NOLINTEND
 
 public:
@@ -26,12 +26,44 @@ public:
     virtual void initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const /*override*/;
 
     virtual void initializeComponent(::BlockComponentStorage& blockComponentStorage) const /*override*/;
+
+    virtual ~BlockBlockEntityDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockBlockEntityDescription(bool dynamicProperties, bool entityStorage);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockBlockEntityDescription(bool dynamicProperties, bool entityStorage);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockBlockEntityDescription();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string const& NameID();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool dynamicProperties, bool entityStorage);
+#endif
     // NOLINTEND
 
 public:
@@ -42,8 +74,6 @@ public:
     MCNAPI void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
 
     MCNAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
-
-
     // NOLINTEND
 
 public:

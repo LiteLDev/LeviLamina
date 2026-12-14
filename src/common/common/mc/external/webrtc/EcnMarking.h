@@ -5,10 +5,10 @@
 namespace webrtc {
 
 enum class EcnMarking : int {
-    KNotEct = 0,
-    KEct1   = 1,
-    KEct0   = 2,
-    KCe     = 3,
+    kNotEct = 0,
+    kEct1   = 1,
+    kEct0   = 2,
+    kCe     = 3,
 };
 
 }

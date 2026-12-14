@@ -26,26 +26,48 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 176, ::BlockDescriptor> filter;
-        ::ll::TypedStorage<4, 4, int>                 destroySpeed;
+        ::BlockDescriptor filter;
+        int               destroySpeed;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        BlockInfo() = default;
+
+        BlockInfo(::BlockDescriptor const&, int);
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                             mUseEfficiency;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DiggerItemComponent::BlockInfo>> mDestroySpeeds;
+    bool                                            mUseEfficiency;
+    ::std::vector<::DiggerItemComponent::BlockInfo> mDestroySpeeds;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    DiggerItemComponent();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~DiggerItemComponent() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit DiggerItemComponent(::SharedTypes::v1_20_50::DiggerItemComponent component);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DiggerItemComponent() = default;
+
+#if defined(LL_PLAT_A)
+    explicit DiggerItemComponent(::SharedTypes::v1_20_50::DiggerItemComponent component);
+#endif
     // NOLINTEND
 
 public:
@@ -61,7 +83,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_50::DiggerItemComponent component);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_50::DiggerItemComponent component);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

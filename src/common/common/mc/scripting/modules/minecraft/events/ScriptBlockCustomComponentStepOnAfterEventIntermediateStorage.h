@@ -13,7 +13,7 @@ struct ScriptBlockCustomComponentStepOnAfterEventIntermediateStorage
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef const> mEntity;
+    ::WeakEntityRef const mEntity;
     // NOLINTEND
 };
 

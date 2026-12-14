@@ -9,6 +9,12 @@ namespace webrtc {
 
 class BaseRtpStringExtension {
 public:
+    // BaseRtpStringExtension inner types define
+#if !defined(LL_PLAT_A)
+    using value_type = ::std::string;
+#endif
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool Parse(::webrtc::ArrayView<uchar const> data, ::std::string* str);

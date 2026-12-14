@@ -4,13 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
-#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/BaseSensorEntryDefinition.h"
 #include "mc/deps/shared_types/v1_26_20/actor/brain/SensorResponseDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace SharedTypes::Brain { struct EntityRef; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -22,25 +20,13 @@ struct InRangeOfEntitySensorEntryDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
-        mTargetEntityMemory;
-    ::ll::TypedStorage<8, 72, ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition>>
-        mEnteredRangeResponse;
-    ::ll::TypedStorage<8, 72, ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition>>
-        mExitedRangeResponse;
-    ::ll::TypedStorage<8, 72, ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition>>
-        mWithinRangeResponse;
-    ::ll::TypedStorage<8, 72, ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition>>
-                                      mOutOfRangeResponse;
-    ::ll::TypedStorage<4, 12, ::Vec3> mSearchRange;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>                                           mTargetEntityMemory;
+    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition> mEnteredRangeResponse;
+    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition> mExitedRangeResponse;
+    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition> mWithinRangeResponse;
+    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition> mOutOfRangeResponse;
+    ::Vec3                                                                                   mSearchRange;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InRangeOfEntitySensorEntryDefinition();
 
 public:
     // member functions
@@ -49,16 +35,32 @@ public:
         ::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition const&
     );
 
-    MCNAPI ::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition&
-    operator=(::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition&&);
+    MCNAPI ~InRangeOfEntitySensorEntryDefinition();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition&
     operator=(::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition const&);
+#endif
+
+    MCNAPI ::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition&
+    operator=(::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition&&);
 
     MCNAPI bool
     operator==(::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition const&) const;
 
-    MCNAPI ~InRangeOfEntitySensorEntryDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI InRangeOfEntitySensorEntryDefinition(
+        ::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition&&
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    InRangeOfEntitySensorEntryDefinition& operator=(InRangeOfEntitySensorEntryDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -70,6 +72,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& ENTERED_RANGE_RESPONSE_NAME();
 
     MCNAPI static ::std::string_view const& EXITED_RANGE_RESPONSE_NAME();
@@ -83,18 +86,24 @@ public:
     MCNAPI static ::std::string_view const& TYPE_NAME();
 
     MCNAPI static ::std::string_view const& WITHIN_RANGE_RESPONSE_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition const&);
+    MCNAPI void*
+    $constructor(::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

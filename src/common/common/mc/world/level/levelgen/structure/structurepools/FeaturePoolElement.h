@@ -6,6 +6,7 @@
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/util/Rotation.h"
+#include "mc/world/level/levelgen/feature/gamerefs_feature/GameRefsFeature.h"
 #include "mc/world/level/levelgen/structure/structurepools/JigsawReplacement.h"
 #include "mc/world/level/levelgen/structure/structurepools/StructurePoolElement.h"
 #include "mc/world/level/levelgen/structure/structurepools/StructurePoolElementType.h"
@@ -23,20 +24,16 @@ class IStructureTemplateManager;
 class JigsawBlockInfo;
 class LegacyStructureSettings;
 class Random;
-struct ActorDefinitionIdentifier;
 namespace SharedTypes::v1_21_80 { struct JigsawStructureMetadata; }
+struct ActorDefinitionIdentifier;
 // clang-format on
 
 class FeaturePoolElement : public ::StructurePoolElement {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::IFeature>> mFeature;
+    ::WeakRef<::IFeature> mFeature;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FeaturePoolElement();
 
 public:
     // virtual functions
@@ -78,6 +75,8 @@ public:
     virtual ::StructurePoolElementType type() const /*override*/;
 
     virtual ::std::shared_ptr<::SharedTypes::v1_21_80::JigsawStructureMetadata> createMetadata() const /*override*/;
+
+    virtual ~FeaturePoolElement() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -91,9 +90,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FeaturePoolElement();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::FeatureRegistry&                                         featureRegistry,
         ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> structureManager,
         ::std::string const&                                       name
@@ -137,8 +142,6 @@ public:
     MCNAPI ::StructurePoolElementType $type() const;
 
     MCNAPI ::std::shared_ptr<::SharedTypes::v1_21_80::JigsawStructureMetadata> $createMetadata() const;
-
-
     // NOLINTEND
 
 public:

@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/util/molang/ExpressionNode.h"
 #include "mc/util/molang/ExpressionOp.h"
+#if !defined(LL_PLAT_A)
+#include "mc/util/molang/IComplexExpression.h"
+#endif
 #include "mc/world/level/biome/components/BiomeComponentBase.h"
 #include "mc/world/level/biome/components/SurfaceMaterialAttributes.h"
 
@@ -28,19 +31,41 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float>                        mNoiseFreqScale;
-        ::ll::TypedStorage<4, 4, float>                        mNoiseLowerBound;
-        ::ll::TypedStorage<4, 4, float>                        mNoiseUpperBound;
-        ::ll::TypedStorage<8, 16, ::ExpressionNode>            mHeightMin;
-        ::ll::TypedStorage<8, 16, ::ExpressionNode>            mHeightMax;
-        ::ll::TypedStorage<8, 56, ::SurfaceMaterialAttributes> mAdjustedMaterials;
+        float                       mNoiseFreqScale;
+        float                       mNoiseLowerBound;
+        float                       mNoiseUpperBound;
+        ::ExpressionNode            mHeightMin;
+        ::ExpressionNode            mHeightMax;
+        ::SurfaceMaterialAttributes mAdjustedMaterials;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~Element();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SurfaceMaterialAdjustmentAttributes::Element>> mAdjustments;
+    ::std::vector<::SurfaceMaterialAdjustmentAttributes::Element> mAdjustments;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SurfaceMaterialAdjustmentAttributes() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -60,5 +85,21 @@ public:
     // NOLINTBEGIN
     MCNAPI static void
     parseExpressionNodeFloat(::ExpressionOp op, ::std::string const& data, ::ExpressionNode& node, float defaultValue);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

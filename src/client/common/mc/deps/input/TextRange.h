@@ -2,17 +2,31 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class TextRange {
+class TextRange : public ::ll::IndirectReturn<TextRange> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mStartCaretPos;
-    ::ll::TypedStorage<4, 4, int> mEndCaretPos;
+    int mStartCaretPos;
+    int mEndCaretPos;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TextRange(int, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextRange();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::pair<int, int> getWordRange(::std::string const& textLine, int caret);
+#endif
     // NOLINTEND
 };

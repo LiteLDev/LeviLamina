@@ -13,7 +13,13 @@ class ContainerValidationBase {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ContainerValidationBase() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ContainerValidationBase();
+#endif
 
     virtual bool isValidSlotForContainer(
         ::ContainerScreenContext const& screenContext,
@@ -47,6 +53,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerValidationBase() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $isValidSlotForContainer(
@@ -63,10 +83,10 @@ public:
         bool
     ) const;
 
-    MCAPI int $getAvailableSetCount(int const slot, ::ItemStackBase const& item) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getAvailableSetCount(int const slot, ::ItemStackBase const& item) const;
 
-    MCAPI int
-    $getAllowedAddCount(::ContainerScreenContext const& screenContext, ::ItemStackBase const& itemInSlot) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    int $getAllowedAddCount(::ContainerScreenContext const& screenContext, ::ItemStackBase const& itemInSlot) const;
 
     MCNAPI bool
     $isItemAllowedToRemove(::ContainerScreenContext const& screenContext, ::ItemStackBase const& item) const;
@@ -78,7 +98,5 @@ public:
     MCNAPI int $getContainerOffset(::ContainerScreenContext const& screenContext) const;
 
     MCNAPI int $getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const;
-
-
     // NOLINTEND
 };

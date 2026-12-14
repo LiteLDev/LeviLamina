@@ -12,7 +12,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::CraftUISetResultNameEvent::BlockType const> mType;
-    ::ll::TypedStorage<8, 32, ::std::string const>                         mName;
+    ::CraftUISetResultNameEvent::BlockType const mType;
+    ::std::string const                          mName;
     // NOLINTEND
 };

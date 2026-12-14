@@ -19,30 +19,35 @@ struct ParticleCurve {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 184, ::std::optional<::SharedTypes::v1_20_80::ParticleCurveLinear>>      mLinear;
-    ::ll::TypedStorage<8, 184, ::std::optional<::SharedTypes::v1_20_80::ParticleCurveBezier>>      mBezier;
-    ::ll::TypedStorage<8, 184, ::std::optional<::SharedTypes::v1_20_80::ParticleCurveCatmullRom>>  mCatmullRom;
-    ::ll::TypedStorage<8, 120, ::std::optional<::SharedTypes::v1_20_80::ParticleCurveBezierChain>> mBezierChain;
+    ::std::optional<::SharedTypes::v1_20_80::ParticleCurveLinear>      mLinear;
+    ::std::optional<::SharedTypes::v1_20_80::ParticleCurveBezier>      mBezier;
+    ::std::optional<::SharedTypes::v1_20_80::ParticleCurveCatmullRom>  mCatmullRom;
+    ::std::optional<::SharedTypes::v1_20_80::ParticleCurveBezierChain> mBezierChain;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ParticleCurve& operator=(ParticleCurve const&);
-    ParticleCurve();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI ParticleCurve(::SharedTypes::v1_20_80::ParticleCurve&&);
-#endif
-
     MCNAPI ParticleCurve(::SharedTypes::v1_20_80::ParticleCurve const&);
 
     MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleCurve const&) const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
+    MCNAPI ParticleCurve(::SharedTypes::v1_20_80::ParticleCurve&&);
+
     MCNAPI ~ParticleCurve();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_80::ParticleCurve& operator=(::SharedTypes::v1_20_80::ParticleCurve const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ParticleCurve& operator=(ParticleCurve const&);
 #endif
     // NOLINTEND
 
@@ -55,18 +60,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::ParticleCurve&&);
-#endif
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleCurve const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::ParticleCurve const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleCurve&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

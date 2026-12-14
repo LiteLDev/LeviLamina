@@ -17,14 +17,16 @@ struct ParticleInitialSpeedComponent : public ::SharedTypes::v1_20_80::ParticleE
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 144, ::std::array<::SharedTypes::Legacy::ExpressionNode, 3>> mSpeedExpr;
-    ::ll::TypedStorage<1, 1, bool>                                                     mOverrideInitialDirection;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 3> mSpeedExpr;
+    bool                                                   mOverrideInitialDirection;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+    virtual ~ParticleInitialSpeedComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -34,17 +36,25 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

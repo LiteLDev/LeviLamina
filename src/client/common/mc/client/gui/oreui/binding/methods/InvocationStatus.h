@@ -18,8 +18,26 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OreUI::Detail::ICallable*>          mCallable;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::OreUI::LifeToken>> mToken;
+    ::OreUI::Detail::ICallable*         mCallable;
+    ::std::weak_ptr<::OreUI::LifeToken> mToken;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InvocationStatus() = default;
+
+    InvocationStatus(::OreUI::Detail::ICallable* const, ::std::weak_ptr<::OreUI::LifeToken> const&);
+
+    InvocationStatus(::OreUI::InvocationStatus const&) = default;
+
+    InvocationStatus(::OreUI::InvocationStatus&&) = default;
+
+    ~InvocationStatus() = default;
+
+    ::OreUI::InvocationStatus& operator=(::OreUI::InvocationStatus const&) = default;
+
+    ::OreUI::InvocationStatus& operator=(::OreUI::InvocationStatus&&) = default;
     // NOLINTEND
 };
 

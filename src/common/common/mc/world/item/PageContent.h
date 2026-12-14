@@ -19,34 +19,40 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                  mText;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mFilteredText;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mParsedFilteredText;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mParsedText;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mPhotoName;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mFilteredPhotoName;
+    ::std::string                  mText;
+    ::std::optional<::std::string> mFilteredText;
+    ::std::optional<::std::string> mParsedFilteredText;
+    ::std::string                  mParsedText;
+    ::std::string                  mPhotoName;
+    ::std::optional<::std::string> mFilteredPhotoName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PageContent();
 
 public:
     // member functions
     // NOLINTBEGIN
+    LL_PLATVAL_CA(MCAPI, MCNAPI) PageContent(::std::string nText, ::std::optional<::std::string> nFilteredText);
+
     MCNAPI PageContent(::PageContent const&);
 
-    MCAPI PageContent(::std::string nText, ::std::optional<::std::string> nFilteredText);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PageContent();
 
     MCNAPI ::std::unique_ptr<::CompoundTag> createTag() const;
 
-#ifdef LL_PLAT_C
-    MCNAPI ::PageContent& operator=(::PageContent&&);
+#if defined(LL_PLAT_A)
+    MCNAPI ::PageContent::PageType getType() const;
 #endif
 
     MCNAPI ::PageContent& operator=(::PageContent const&);
 
-    MCAPI ~PageContent();
+#if !defined(LL_PLAT_S)
+    MCNAPI ::PageContent& operator=(::PageContent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PageContent() = default;
     // NOLINTEND
 
 public:
@@ -66,14 +72,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::PageContent const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string nText, ::std::optional<::std::string> nFilteredText);
 
-    MCAPI void* $ctor(::std::string nText, ::std::optional<::std::string> nFilteredText);
+    MCNAPI void* $constructor(::PageContent const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

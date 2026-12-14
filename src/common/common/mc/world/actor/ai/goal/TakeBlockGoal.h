@@ -12,28 +12,23 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class TakeBlockGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                            mMob;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mValidBlocks;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>               mCanTake;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>        mOnTake;
-    ::ll::TypedStorage<4, 8, ::IntRange>                        mXZRange;
-    ::ll::TypedStorage<4, 8, ::IntRange>                        mYRange;
-    ::ll::TypedStorage<4, 4, float>                             mChance;
-    ::ll::TypedStorage<1, 1, bool>                              mAffectedByGriefingRule;
-    ::ll::TypedStorage<1, 1, bool>                              mRequiresLineOfSight;
+    ::Mob&                           mMob;
+    ::std::vector<::BlockDescriptor> mValidBlocks;
+    ::ActorFilterGroup               mCanTake;
+    ::ActorDefinitionTrigger         mOnTake;
+    ::IntRange                       mXZRange;
+    ::IntRange                       mYRange;
+    float                            mChance;
+    bool                             mAffectedByGriefingRule;
+    bool                             mRequiresLineOfSight;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TakeBlockGoal& operator=(TakeBlockGoal const&);
-    TakeBlockGoal(TakeBlockGoal const&);
-    TakeBlockGoal();
 
 public:
     // virtual functions
@@ -43,17 +38,49 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~TakeBlockGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit TakeBlockGoal(::Mob&);
+
+    TakeBlockGoal(::Mob&, ::std::string, ::GoalId const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TakeBlockGoal& operator=(TakeBlockGoal const&);
+    TakeBlockGoal();
+    TakeBlockGoal(TakeBlockGoal const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $canUse();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canUse();
 
-    MCAPI void $tick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

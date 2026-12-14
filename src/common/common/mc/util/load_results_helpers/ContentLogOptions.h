@@ -11,32 +11,34 @@ struct ContentLogOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2>  mUnkc66f7d;
-    ::ll::UntypedStorage<1, 1>  mUnk8c7efb;
-    ::ll::UntypedStorage<1, 1>  mUnk92c993;
-    ::ll::UntypedStorage<8, 24> mUnkd1cab7;
-    ::ll::UntypedStorage<8, 24> mUnkea5aaf;
-    ::ll::UntypedStorage<8, 24> mUnkb675fb;
+    ::ll::UntypedStorage<2, 2>  mUnkf1c0ce;
+    ::ll::UntypedStorage<1, 1>  mUnkcd99d1;
+    ::ll::UntypedStorage<1, 1>  mUnkc6ec88;
+    ::ll::UntypedStorage<8, 24> mUnk4dc5af;
+    ::ll::UntypedStorage<8, 24> mUnk5e06f3;
+    ::ll::UntypedStorage<8, 24> mUnk945ce6;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ContentLogOptions& operator=(ContentLogOptions const&);
-    ContentLogOptions(ContentLogOptions const&);
-    ContentLogOptions();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void addParseFormat(::cereal::ResultCode mask, ::std::string const& formatString);
-
     MCNAPI ~ContentLogOptions();
+
+    MCNAPI void addParseFormat(::cereal::ResultCode mask, ::std::string const& formatString);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContentLogOptions& operator=(ContentLogOptions const&);
+    ContentLogOptions();
+    ContentLogOptions(ContentLogOptions const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

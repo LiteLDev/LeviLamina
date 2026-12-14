@@ -6,32 +6,60 @@ class Timer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                     mTicksPerSecond;
-    ::ll::TypedStorage<4, 4, int>                       mTicks;
-    ::ll::TypedStorage<4, 4, float>                     mAlpha;
-    ::ll::TypedStorage<4, 4, float>                     mTimeScale;
-    ::ll::TypedStorage<4, 4, float>                     mPassedTime;
-    ::ll::TypedStorage<4, 4, float>                     mFrameStepAlignmentRemainder;
-    ::ll::TypedStorage<4, 4, float>                     mLastTimestep;
-    ::ll::TypedStorage<4, 4, float>                     mOverflowTime;
-    ::ll::TypedStorage<8, 8, int64>                     mLastMs;
-    ::ll::TypedStorage<8, 8, int64>                     mLastMsSysTime;
-    ::ll::TypedStorage<8, 8, int64>                     mLastTimeMs;
-    ::ll::TypedStorage<4, 4, float>                     mAdjustTime;
-    ::ll::TypedStorage<4, 4, float>                     mSteppingTick;
-    ::ll::TypedStorage<8, 64, ::std::function<int64()>> mGetTimeMSCallback;
+    float                    mTicksPerSecond;
+    int                      mTicks;
+    float                    mAlpha;
+    float                    mTimeScale;
+    float                    mPassedTime;
+    float                    mFrameStepAlignmentRemainder;
+    float                    mLastTimestep;
+    float                    mOverflowTime;
+    int64                    mLastMs;
+    int64                    mLastMsSysTime;
+    int64                    mLastTimeMs;
+    float                    mAdjustTime;
+    float                    mSteppingTick;
+    ::std::function<int64()> mGetTimeMSCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Timer();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI Timer(float ticksPerSecond, ::std::function<int64()> getTimeMSCallback);
 
-    MCAPI void advanceTime(float preferredFrameStep, bool forceOnlySingleTick);
+#if defined(LL_PLAT_A)
+    MCNAPI void advanceAlpha();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void advanceTime(float preferredFrameStep, bool forceOnlySingleTick);
+
+#if defined(LL_PLAT_A)
+    MCNAPI float getAlpha() const;
+
+    MCNAPI uint64 getTicks() const;
+
+    MCNAPI float getTime() const;
+
+    MCNAPI float getTimeScale() const;
+
+    MCNAPI int popOverflowTicks();
+
+    MCNAPI void resetTimePassed();
+
+    MCNAPI void setTimeScale(float timeScale);
+
+    MCNAPI void stepTick(float numSteps);
+
+    MCNAPI void stepTick(int numSteps);
+
+    MCNAPI bool stepping() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Timer();
     // NOLINTEND
 
 public:
@@ -43,6 +71,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(float ticksPerSecond, ::std::function<int64()> getTimeMSCallback);
+    MCNAPI void* $constructor(float ticksPerSecond, ::std::function<int64()> getTimeMSCallback);
     // NOLINTEND
 };

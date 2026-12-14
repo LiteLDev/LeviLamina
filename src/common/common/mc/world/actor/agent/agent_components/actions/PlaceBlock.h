@@ -12,9 +12,25 @@ struct PlaceBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::AgentComponents::Direction> dir;
-    ::ll::TypedStorage<4, 4, int>                          slot;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                item;
+    ::AgentComponents::Direction dir;
+    int                          slot;
+    ::ItemStack                  item;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PlaceBlock();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -12,29 +12,46 @@ struct SettingsScreenControllerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(int)>>       mSelectTab;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::string()>> mGetAdditionalScreenInfo;
-    ::ll::TypedStorage<8, 64, ::std::function<::GeneralSettingsScreenControllerProxy*()>>
-                                                                mGetGeneralSettingsScreenController;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::string()>> mGetCurrentTabTitle;
-    ::ll::TypedStorage<8, 64, ::std::function<::WorldSettingsScreenControllerProxy*()>>
-        mGetWorldSettingsScreenController;
+    ::std::function<void(int)>                                 mSelectTab;
+    ::std::function<::std::string()>                           mGetAdditionalScreenInfo;
+    ::std::function<::GeneralSettingsScreenControllerProxy*()> mGetGeneralSettingsScreenController;
+    ::std::function<::std::string()>                           mGetCurrentTabTitle;
+    ::std::function<::WorldSettingsScreenControllerProxy*()>   mGetWorldSettingsScreenController;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SettingsScreenControllerProxyCallbacks& operator=(SettingsScreenControllerProxyCallbacks const&);
-    SettingsScreenControllerProxyCallbacks();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI SettingsScreenControllerProxyCallbacks(::SettingsScreenControllerProxyCallbacks const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~SettingsScreenControllerProxyCallbacks();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    SettingsScreenControllerProxyCallbacks& operator=(SettingsScreenControllerProxyCallbacks const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SettingsScreenControllerProxyCallbacks const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::SettingsScreenControllerProxyCallbacks const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

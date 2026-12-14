@@ -8,7 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 class Option;
+#endif
 namespace ui { class OreUIScreenConfiguration; }
 // clang-format on
 
@@ -18,7 +20,7 @@ class ScreenTechStackSelector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::ui::OreUIScreenConfiguration>> mConfigurations;
+    ::std::unordered_map<::std::string, ::ui::OreUIScreenConfiguration> mConfigurations;
     // NOLINTEND
 
 public:
@@ -28,15 +30,17 @@ public:
 
     MCNAPI ::OreUI::NewOreUIScreenOverride getScreenOverride(::std::string const& screenName) const;
 
-    MCAPI ::ui::TechStack getTechStackForScreen(::std::string const& screenName) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::TechStack getTechStackForScreen(::std::string const& screenName) const;
 
     MCNAPI bool isOreUISupportedForScreen(::std::string const& screenName) const;
 
+#if defined(LL_PLAT_C)
     MCNAPI ::ui::OreUIScreenConfiguration& registerScreen(
         ::std::string const&       screenName,
         ::std::optional<::Option*> isSelectedOption,
         ::std::optional<::Option*> isForceEnabledOption
     );
+#endif
 
     MCNAPI void selectPreferredTechStackForScreen(::std::string const& screenName, ::ui::TechStack tech);
     // NOLINTEND

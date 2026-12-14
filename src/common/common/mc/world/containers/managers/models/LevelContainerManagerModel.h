@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/ContainerID.h"
 #include "mc/world/containers/managers/models/ContainerManagerModel.h"
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/block/actor/BlockActorType.h"
@@ -11,17 +12,21 @@
 // auto generated forward declare list
 // clang-format off
 class BlockActor;
+#if defined(LL_PLAT_A)
+class Container;
+#endif
 class ContainerScreenContext;
 class ItemStack;
+class Player;
 // clang-format on
 
 class LevelContainerManagerModel : public ::ContainerManagerModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>      mBlockPos;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>  mEntityUniqueID;
-    ::ll::TypedStorage<1, 1, ::BlockActorType> mBlockActorType;
+    ::BlockPos       mBlockPos;
+    ::ActorUniqueID  mEntityUniqueID;
+    ::BlockActorType mBlockActorType;
     // NOLINTEND
 
 public:
@@ -49,13 +54,64 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LevelContainerManagerModel(
+        ::ContainerID     containerId,
+        ::Player&         player,
+        ::BlockPos const& pos,
+        ::BlockActorType  blockEntityType
+    );
+
+    MCNAPI LevelContainerManagerModel(::ContainerID containerId, ::Player& player, ::ActorUniqueID const uniqueID);
+#endif
+
     MCNAPI ::BlockActor* _getBlockEntity();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Container* _getRawContainer();
+
+    MCNAPI ::BlockPos const& getBlockPos() const;
+
+    MCNAPI ::ActorUniqueID getEntityUniqueID() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LevelContainerManagerModel(
+        ::ContainerID     containerId,
+        ::Player&         player,
+        ::BlockPos const& pos,
+        ::BlockActorType  blockEntityType
+    );
+
+    LevelContainerManagerModel(::ContainerID containerId, ::Player& player, ::ActorUniqueID const uniqueID);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelContainerManagerModel();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::ContainerID containerId, ::Player& player, ::BlockPos const& pos, ::BlockActorType blockEntityType);
+
+    MCNAPI void* $constructor(::ContainerID containerId, ::Player& player, ::ActorUniqueID const uniqueID);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
@@ -69,15 +125,13 @@ public:
 
     MCNAPI void $setData(int id, int value);
 
-    MCAPI void $broadcastChanges();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $broadcastChanges();
 
-    MCAPI bool $isValid(float pickRange);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isValid(float pickRange);
 
     MCNAPI ::ContainerScreenContext $_postInit();
 
     MCNAPI void $_onDynamicContainerContentsChanged();
-
-
     // NOLINTEND
 
 public:

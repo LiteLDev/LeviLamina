@@ -6,8 +6,8 @@ struct EduDiscoveryDialogCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mToIpEntry;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mToJoincodeEntry;
+    ::std::function<void()> mToIpEntry;
+    ::std::function<void()> mToJoincodeEntry;
     // NOLINTEND
 
 public:
@@ -19,6 +19,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

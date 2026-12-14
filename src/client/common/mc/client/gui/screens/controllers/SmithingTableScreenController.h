@@ -12,8 +12,8 @@ class BlockPos;
 class ClientInstanceScreenModel;
 class Player;
 class SmithingTableContainerManagerController;
-struct ActorUniqueID;
 namespace Json { class Value; }
+struct ActorUniqueID;
 // clang-format on
 
 class SmithingTableScreenController : public ::ContainerScreenController {
@@ -29,20 +29,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SmithingTableContainerManagerController>>
-                                                                         mSmithingTableContainerManagerController;
-    ::ll::TypedStorage<4, 4, ::SmithingTableScreenController::SlotIndex> mHoveredSlot;
-    ::ll::TypedStorage<1, 1, bool>                                       mUseSmithingTable2UI;
+    ::std::shared_ptr<::SmithingTableContainerManagerController> mSmithingTableContainerManagerController;
+    ::SmithingTableScreenController::SlotIndex                   mHoveredSlot;
+    bool                                                         mUseSmithingTable2UI;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SmithingTableScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SmithingTableScreenController() /*override*/ = default;
+    virtual ~SmithingTableScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -60,23 +55,57 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI SmithingTableScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI SmithingTableScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SmithingTableScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -93,5 +122,15 @@ public:
     MCNAPI ::std::string $_getButtonXDescription();
 
     MCNAPI ::ui::ViewRequest $_onContainerSlotHovered(::std::string const& collectionName, int index);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

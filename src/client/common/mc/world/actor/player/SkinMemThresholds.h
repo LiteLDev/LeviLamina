@@ -6,8 +6,8 @@ struct SkinMemThresholds {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, int64> lowMemMb;
-    ::ll::TypedStorage<8, 8, int64> criticalMemMb;
-    ::ll::TypedStorage<8, 8, int64> skinCutoffSizeKb;
+    int64 lowMemMb;
+    int64 criticalMemMb;
+    int64 skinCutoffSizeKb;
     // NOLINTEND
 };

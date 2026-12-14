@@ -2,4 +2,19 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct JumpEndSystem {};
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
+// clang-format on
+
+struct JumpEndSystem {
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo create();
+#endif
+    // NOLINTEND
+};

@@ -18,11 +18,7 @@ public:
     // NOLINTBEGIN
     virtual ~ILanEventHandler() = default;
 
-#ifdef LL_PLAT_S
-    virtual void OnLanEvent(::NetherNet::LanEvents::MessageSent const&);
-#else // LL_PLAT_C
     virtual void OnLanEvent(::NetherNet::LanEvents::MessageSent const& event);
-#endif
 
     virtual void OnLanEvent(::NetherNet::LanEvents::MessageReceived const& event);
 
@@ -34,19 +30,13 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void $OnLanEvent(::NetherNet::LanEvents::MessageSent const&);
-#else // LL_PLAT_C
     MCNAPI void $OnLanEvent(::NetherNet::LanEvents::MessageSent const& event);
-#endif
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $OnLanEvent(::NetherNet::LanEvents::DiscoveryRequest const& event);
 
     MCNAPI void $OnLanEvent(::NetherNet::LanEvents::DiscoveryResponse const& event);
 #endif
-
-
     // NOLINTEND
 };
 

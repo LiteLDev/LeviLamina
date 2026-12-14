@@ -16,8 +16,8 @@ struct ScriptGetBlocksStandingOnOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                         mIgnoreThinBlocks;
-    ::ll::TypedStorage<8, 168, ::std::optional<::ScriptModuleMinecraft::ScriptBlockFilter>> mBlockFilter;
+    ::std::optional<bool>                                       mIgnoreThinBlocks;
+    ::std::optional<::ScriptModuleMinecraft::ScriptBlockFilter> mBlockFilter;
     // NOLINTEND
 
 public:

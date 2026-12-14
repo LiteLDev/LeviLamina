@@ -11,8 +11,20 @@ struct UVMap {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::Vec2> mStart;
-    ::ll::TypedStorage<4, 8, ::Vec2> mEnd;
+    ::Vec2 mStart;
+    ::Vec2 mEnd;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UVMap(::Vec2, ::Vec2);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UVMap();
     // NOLINTEND
 };
 

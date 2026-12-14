@@ -17,8 +17,8 @@ struct BlockDestructibleByMiningDescription : public ::BlockComponentDescription
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                               mSecondsToDestroy;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemSpecificSpeed>> mItemSpecificSpeeds;
+    float                              mSecondsToDestroy;
+    ::std::vector<::ItemSpecificSpeed> mItemSpecificSpeeds;
     // NOLINTEND
 
 public:
@@ -36,37 +36,73 @@ public:
 
     virtual void initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~BlockDestructibleByMiningDescription() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~BlockDestructibleByMiningDescription() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BlockDestructibleByMiningDescription(float destroyTime);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockDestructibleByMiningDescription() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit BlockDestructibleByMiningDescription(float destroyTime);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& NameID();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(float destroyTime);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::string const& $getName() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string const& $getName() const;
 
-    MCAPI void $initializeComponent(::BlockComponentStorage& blockComponentSortage) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $initializeComponent(::BlockComponentStorage& blockComponentSortage) const;
 
-    MCFOLD void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
 
-    MCFOLD bool $isNetworkComponent() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isNetworkComponent() const;
 
-    MCAPI ::std::unique_ptr<::CompoundTag> $buildNetworkTag(::cereal::ReflectionCtx const& ctx) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CompoundTag> $buildNetworkTag(
+        ::cereal::ReflectionCtx const& ctx
+    ) const;
 
-    MCAPI void $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx);
     // NOLINTEND
 
 public:

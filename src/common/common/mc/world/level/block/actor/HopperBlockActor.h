@@ -3,12 +3,31 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/EnumSet.h"
+#include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/shared_types/legacy/ContainerType.h"
+#include "mc/safety/RedactableString.h"
 #include "mc/world/Container.h"
+#include "mc/world/actor/ActorTerrainInterlockData.h"
 #include "mc/world/actor/Hopper.h"
+#include "mc/world/actor/HopperCallbacks.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
+#include "mc/world/inventory/network/TypedClientNetId.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
+#endif
 #include "mc/world/item/ItemStack.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/item/ItemStackBase.h"
+#endif
 #include "mc/world/level/Tick.h"
+#include "mc/world/level/block/actor/BlockActor.h"
+#include "mc/world/level/block/actor/BlockActorRendererId.h"
 #include "mc/world/level/block/actor/VanillaBlockActor.h"
+#include "mc/world/level/block/actor/component/IVanillaMainBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaRenderBlockActorComponent.h"
+#include "mc/world/level/block/actor/component/IVanillaTickBlockActorComponent.h"
+#include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -27,13 +46,9 @@ class HopperBlockActor : public ::VanillaBlockActor, public ::Container, public 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 760, ::ItemStack[5]> mItems;
-    ::ll::TypedStorage<8, 8, ::Tick>           mLastTick;
+    ::ItemStack mItems[5];
+    ::Tick      mLastTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HopperBlockActor();
 
 public:
     // virtual functions
@@ -79,6 +94,8 @@ public:
     virtual ::std::unique_ptr<::BlockActorDataPacket> _getUpdatePacket(::BlockSource&) /*override*/;
 
     virtual void _onUpdatePacket(::CompoundTag const& data, ::BlockSource&) /*override*/;
+
+    virtual ~HopperBlockActor() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -88,7 +105,11 @@ public:
 
     MCNAPI int _countItems() const;
 
-    MCAPI void _tick(::BlockSource& region, int maxRecursion);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _tick(::BlockSource& region, int maxRecursion);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void checkForSmeltEverythingAchievement(::BlockSource& region);
+#endif
 
     MCNAPI ::FurnaceBlockActor* getAttachedFurnace(::BlockSource& region);
 
@@ -96,13 +117,35 @@ public:
 
     MCNAPI bool isAttachedToContainerType(::BlockSource& region, ::SharedTypes::Legacy::ContainerType containerType);
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool isSourceOfContainerType(::BlockSource& region, ::SharedTypes::Legacy::ContainerType containerType);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updateCooldownAfterMove(::Tick const& currentTick, int time);
+
+    MCNAPI void updateMoveCooldownAfterMove(::Tick const& currentTick, int time);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HopperBlockActor();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos);
+    MCNAPI void* $constructor(::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -114,9 +157,9 @@ public:
 
     MCNAPI bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
 
-    MCAPI ::ItemStack const& $getItem(int slot) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack const& $getItem(int slot) const;
 
-    MCAPI void $setItem(int slot, ::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setItem(int slot, ::ItemStack const& item);
 
     MCNAPI ::std::string $getName() const;
 
@@ -149,7 +192,21 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource&);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForContainer();
+
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+#endif
     // NOLINTEND
 };

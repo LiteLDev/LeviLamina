@@ -2,10 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class JumpType : int {
-    None   = 0,
-    Hop    = 1,
-    Step   = 2,
-    Sprint = 3,
-    Count  = 4,
+enum class JumpType : LL_PLATVAL_CA(int, uint){
+    NONE   = 0,
+    HOP    = 1,
+    STEP   = 2,
+    SPRINT = 3,
+    _COUNT = 4,
 };

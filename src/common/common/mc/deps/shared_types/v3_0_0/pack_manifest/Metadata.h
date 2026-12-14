@@ -13,47 +13,49 @@ struct Metadata {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mAuthors;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                mUrl;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                mLicense;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                mProductType;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::optional<
-            ::std::map<::std::string, ::std::vector<::SharedTypes::v3_0_0::PackManifestDefinition::RelaxedSemVersion>>>>
+    ::std::optional<::std::vector<::std::string>> mAuthors;
+    ::std::optional<::std::string>                mUrl;
+    ::std::optional<::std::string>                mLicense;
+    ::std::optional<::std::string>                mProductType;
+    ::std::optional<
+        ::std::map<::std::string, ::std::vector<::SharedTypes::v3_0_0::PackManifestDefinition::RelaxedSemVersion>>>
         mGeneratedWith;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    Metadata();
-
-public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI Metadata(::SharedTypes::v3_0_0::PackManifestDefinition::Metadata&&);
-
     MCNAPI Metadata(::SharedTypes::v3_0_0::PackManifestDefinition::Metadata const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI Metadata(::SharedTypes::v3_0_0::PackManifestDefinition::Metadata&&);
+#endif
+
+    MCNAPI ~Metadata();
 
     MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::Metadata&
     operator=(::SharedTypes::v3_0_0::PackManifestDefinition::Metadata const&);
 
-    MCNAPI ~Metadata();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::Metadata&
+    operator=(::SharedTypes::v3_0_0::PackManifestDefinition::Metadata&&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v3_0_0::PackManifestDefinition::Metadata&&);
+    MCNAPI void* $constructor(::SharedTypes::v3_0_0::PackManifestDefinition::Metadata const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v3_0_0::PackManifestDefinition::Metadata const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v3_0_0::PackManifestDefinition::Metadata&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

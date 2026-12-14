@@ -9,6 +9,6 @@ struct CameraFadeInstructionEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 32, ::CameraInstructionOptions::FadeInstruction> mCameraFadeInstruction;
+    ::CameraInstructionOptions::FadeInstruction mCameraFadeInstruction;
     // NOLINTEND
 };

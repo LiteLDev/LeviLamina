@@ -13,23 +13,54 @@ struct ScriptTextFieldOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 224> mUnkc0a39e;
-    ::ll::UntypedStorage<8, 48>  mUnkf1ab09;
-    ::ll::UntypedStorage<8, 48>  mUnkb24150;
-    ::ll::UntypedStorage<8, 224> mUnkb2e4da;
-    ::ll::UntypedStorage<8, 48>  mUnkea8d4c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(224, 200)> mUnk7b8bf8;
+    ::ll::UntypedStorage<8, 48>                      mUnk5ae7dd;
+    ::ll::UntypedStorage<8, 48>                      mUnk1ac8f3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(224, 200)> mUnk996198;
+    ::ll::UntypedStorage<8, 48>                      mUnke50e99;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptTextFieldOptions(::ScriptModuleMinecraftServerUI::ScriptTextFieldOptions const&);
+
+    MCNAPI ScriptTextFieldOptions(::ScriptModuleMinecraftServerUI::ScriptTextFieldOptions&&);
+
+    MCNAPI ~ScriptTextFieldOptions();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptTextFieldOptions& operator=(ScriptTextFieldOptions const&);
-    ScriptTextFieldOptions(ScriptTextFieldOptions const&);
     ScriptTextFieldOptions();
+    // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptTextFieldOptions const&);
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptTextFieldOptions&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

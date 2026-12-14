@@ -18,23 +18,40 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::InputMode>                     inputMode;
-        ::ll::TypedStorage<4, 8, ::std::optional<::KeyboardType>> keyboardType;
-        ::ll::TypedStorage<8, 32, ::std::string>                  action;
+        ::InputMode                     inputMode;
+        ::std::optional<::KeyboardType> keyboardType;
+        ::std::string                   action;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::queue<::std::function<void()>, ::std::deque<::std::function<void()>>>>
-                                                                                       mDeferredCallbacks;
-    ::ll::TypedStorage<8, 56, ::std::optional<::InputSettingsHandler::KeymappingInfo>> mCapturingKeymapping;
+    ::std::queue<::std::function<void()>, ::std::deque<::std::function<void()>>> mDeferredCallbacks;
+    ::std::optional<::InputSettingsHandler::KeymappingInfo>                      mCapturingKeymapping;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void clearCapturingKeymapping();
+
+    MCNAPI void enqueueDeferredCallback(::std::function<void()> callback);
+
+    MCNAPI ::std::optional<::InputSettingsHandler::KeymappingInfo> const& getCapturingKeymapping();
+#endif
+
     MCNAPI void setCapturingKeymapping(::InputSettingsHandler::KeymappingInfo info);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tick();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InputSettingsHandler() = default;
     // NOLINTEND
 };

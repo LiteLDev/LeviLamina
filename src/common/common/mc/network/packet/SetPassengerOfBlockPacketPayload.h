@@ -10,15 +10,25 @@ struct SetPassengerOfBlockPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                               mPassenger;
-    ::ll::TypedStorage<4, 40, ::std::optional<::PassengerOfBlockArguments>> mPassengerOfBlockData;
+    ::ActorUniqueID                              mPassenger;
+    ::std::optional<::PassengerOfBlockArguments> mPassengerOfBlockData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetPassengerOfBlockPacketPayload() = default;
+
+    SetPassengerOfBlockPacketPayload(::ActorUniqueID, ::std::optional<::PassengerOfBlockArguments> const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& PASSENGER_BLOCK_DATA_ID();
 
     MCNAPI static ::std::string_view const& PASSENGER_ID();
+#endif
     // NOLINTEND
 };

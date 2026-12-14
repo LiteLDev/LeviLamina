@@ -10,6 +10,7 @@ namespace BlockTessellatorCustomExtraData { class Map; }
 // clang-format on
 
 namespace BlockTessellatorCustomExtraData {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::BlockTessellatorCustomExtraData::Map

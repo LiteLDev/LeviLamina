@@ -16,11 +16,25 @@ struct ISharedData {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ISharedData() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ISharedData();
+#endif
 
     virtual ::std::optional<bool> isGameRuleEnabled(::GameRuleId) const = 0;
 
     virtual ::ChatRestrictionLevel getChatRestrictionLevel() const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

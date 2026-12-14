@@ -10,10 +10,10 @@ struct ParseJsonResultItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::Path>  mFilename;
-    ::ll::TypedStorage<8, 16, ::Json::Value> mValue;
-    ::ll::TypedStorage<8, 32, ::std::string> mErrorMessage;
-    ::ll::TypedStorage<1, 1, bool>           mParsed;
+    ::Core::Path  mFilename;
+    ::Json::Value mValue;
+    ::std::string mErrorMessage;
+    bool          mParsed;
     // NOLINTEND
 
 public:
@@ -25,6 +25,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

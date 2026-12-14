@@ -23,19 +23,55 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 24> mUnk1d51d2;
+        ::ll::UntypedStorage<8, 24> mUnk43cfe0;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        EphemeralKeyExchangeCipherGroups& operator=(EphemeralKeyExchangeCipherGroups const&);
-        EphemeralKeyExchangeCipherGroups(EphemeralKeyExchangeCipherGroups const&);
-        EphemeralKeyExchangeCipherGroups();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI EphemeralKeyExchangeCipherGroups();
+
+        MCNAPI void AddFirst(ushort group);
+#endif
+
         MCNAPI void Update(::webrtc::FieldTrialsView const* field_trials, ::std::vector<ushort> const* disabled_groups);
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::webrtc::CryptoOptions::EphemeralKeyExchangeCipherGroups const& other) const;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        EphemeralKeyExchangeCipherGroups() = default;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        EphemeralKeyExchangeCipherGroups& operator=(EphemeralKeyExchangeCipherGroups const&);
+        // NOLINTEND
+
+    public:
+        // static functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static ::std::optional<::std::string> GetName(ushort group_id);
+
+        MCNAPI static ::std::set<ushort> GetSupported();
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor();
+#endif
         // NOLINTEND
     };
 
@@ -45,12 +81,6 @@ public:
         // NOLINTBEGIN
         ::ll::UntypedStorage<1, 1> mUnk39f362;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SFrame& operator=(SFrame const&);
-        SFrame(SFrame const&);
-        SFrame();
     };
 
     struct Srtp {
@@ -62,56 +92,68 @@ public:
         ::ll::UntypedStorage<1, 1> mUnka663a9;
         ::ll::UntypedStorage<1, 1> mUnk3ec5f1;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Srtp& operator=(Srtp const&);
-        Srtp(Srtp const&);
-        Srtp();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 4>  mUnk3ce9db;
-    ::ll::UntypedStorage<1, 1>  mUnk364cb9;
-    ::ll::UntypedStorage<8, 24> mUnk86fac7;
+    ::ll::UntypedStorage<1, 4>  mUnka43ab1;
+    ::ll::UntypedStorage<1, 1>  mUnkc86970;
+    ::ll::UntypedStorage<8, 24> mUnk1806bc;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CryptoOptions& operator=(CryptoOptions const&);
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI CryptoOptions();
 
+#if !defined(LL_PLAT_A)
     MCNAPI CryptoOptions(::webrtc::CryptoOptions const&);
+
+    MCNAPI ~CryptoOptions();
+#endif
 
     MCNAPI ::std::vector<int> GetSupportedDtlsSrtpCryptoSuites() const;
 
     MCNAPI bool operator!=(::webrtc::CryptoOptions const& other) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::webrtc::CryptoOptions& operator=(::webrtc::CryptoOptions&&);
+#endif
 
     MCNAPI bool operator==(::webrtc::CryptoOptions const& other) const;
+    // NOLINTEND
 
-    MCNAPI ~CryptoOptions();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CryptoOptions& operator=(CryptoOptions const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::webrtc::CryptoOptions NoGcm();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::CryptoOptions const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::CryptoOptions const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

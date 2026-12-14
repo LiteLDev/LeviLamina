@@ -14,34 +14,35 @@ class RetransmissionTimeout {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk572b86;
-    ::ll::UntypedStorage<8, 8> mUnkc6578b;
-    ::ll::UntypedStorage<8, 8> mUnk3b5d81;
-    ::ll::UntypedStorage<8, 8> mUnk7f645b;
+    ::ll::UntypedStorage<8, 8> mUnkcafbfc;
+    ::ll::UntypedStorage<8, 8> mUnkd1d6a6;
+    ::ll::UntypedStorage<8, 8> mUnk6990be;
+    ::ll::UntypedStorage<8, 8> mUnk7f8395;
     ::ll::UntypedStorage<1, 1> mUnk5b93ba;
-    ::ll::UntypedStorage<8, 8> mUnk23f349;
-    ::ll::UntypedStorage<8, 8> mUnkbc89bc;
-    ::ll::UntypedStorage<8, 8> mUnk9a3cd4;
+    ::ll::UntypedStorage<8, 8> mUnk47ea9c;
+    ::ll::UntypedStorage<8, 8> mUnka2bbb8;
+    ::ll::UntypedStorage<8, 8> mUnk4a627c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RetransmissionTimeout& operator=(RetransmissionTimeout const&);
-    RetransmissionTimeout(RetransmissionTimeout const&);
-    RetransmissionTimeout();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void ObserveRTT(::webrtc::TimeDelta rtt);
-
     MCNAPI explicit RetransmissionTimeout(::dcsctp::DcSctpOptions const& options);
+
+    MCNAPI void ObserveRTT(::webrtc::TimeDelta rtt);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RetransmissionTimeout& operator=(RetransmissionTimeout const&);
+    RetransmissionTimeout();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::dcsctp::DcSctpOptions const& options);
+    MCNAPI void* $constructor(::dcsctp::DcSctpOptions const& options);
     // NOLINTEND
 };
 

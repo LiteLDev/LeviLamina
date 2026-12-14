@@ -16,25 +16,62 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ClientboundTextureShiftPacketPayload::Action> mAction;
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mCollectionName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mFromStep;
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mToStep;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                  mAllSteps;
-    ::ll::TypedStorage<8, 8, uint64>                                         mTotalLengthInTicks;
-    ::ll::TypedStorage<8, 8, uint64>                                         mCurrentLengthInTicks;
-    ::ll::TypedStorage<1, 1, bool>                                           mEnabled;
+    ::ClientboundTextureShiftPacketPayload::Action mAction;
+    ::std::string                                  mCollectionName;
+    ::std::string                                  mFromStep;
+    ::std::string                                  mToStep;
+    ::std::vector<::std::string>                   mAllSteps;
+    uint64                                         mTotalLengthInTicks;
+    uint64                                         mCurrentLengthInTicks;
+    bool                                           mEnabled;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~ClientboundTextureShiftPacketPayload();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ClientboundTextureShiftPacketPayload(::ClientboundTextureShiftPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientboundTextureShiftPacketPayload() = default;
+
+    ClientboundTextureShiftPacketPayload(
+        ::ClientboundTextureShiftPacketPayload::Action const,
+        ::std::string,
+        ::std::string,
+        ::std::string,
+        ::std::vector<::std::string>,
+        uint64,
+        uint64,
+        bool
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ClientboundTextureShiftPacketPayload& operator=(ClientboundTextureShiftPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ClientboundTextureShiftPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

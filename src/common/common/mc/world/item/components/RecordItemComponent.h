@@ -9,9 +9,13 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class HashedString;
+#endif
 class SemVersion;
 namespace Bedrock::Safety { class RedactableString; }
 namespace SharedTypes::Beta { struct RecordItemComponent; }
+namespace SharedTypes::v1_20_50 { struct RecordItemComponent; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -19,23 +23,57 @@ class RecordItemComponent : public ::NetworkedItemComponent<::RecordItemComponen
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::SoundEventIdentifier> mSoundEvent;
-    ::ll::TypedStorage<4, 4, float>                   mDuration;
-    ::ll::TypedStorage<4, 4, int>                     mComparatorSignal;
+    ::SoundEventIdentifier mSoundEvent;
+    float                  mDuration;
+    int                    mComparatorSignal;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RecordItemComponent();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RecordItemComponent() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RecordItemComponent();
+#endif
+
     MCNAPI explicit RecordItemComponent(::SharedTypes::Beta::RecordItemComponent component);
 
-    MCAPI void appendFormattedHovertext(::Bedrock::Safety::RedactableString& hovertext) const;
+#if defined(LL_PLAT_A)
+    MCNAPI explicit RecordItemComponent(::SharedTypes::v1_20_50::RecordItemComponent component);
+
+    MCNAPI RecordItemComponent(::SoundEventIdentifier soundEvent, float duration, int comparatorSignal);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void appendFormattedHovertext(::Bedrock::Safety::RedactableString& hovertext) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getComparatorSignal() const;
+
+    MCNAPI float getDuration() const;
+#endif
 
     MCNAPI ::std::string getRecordDescription() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::SoundEventIdentifier getSound() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RecordItemComponent() = default;
+
+    explicit RecordItemComponent(::SharedTypes::v1_20_50::RecordItemComponent component);
+
+    RecordItemComponent(::SoundEventIdentifier soundEvent, float duration, int comparatorSignal);
+#endif
     // NOLINTEND
 
 public:
@@ -46,12 +84,34 @@ public:
         ::std::vector<::AllExperiments> const& requiredToggles,
         ::std::optional<::SemVersion>          releasedMinFormatVersion
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::Beta::RecordItemComponent component);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::SharedTypes::Beta::RecordItemComponent component);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_50::RecordItemComponent component);
+
+    MCNAPI void* $constructor(::SoundEventIdentifier soundEvent, float duration, int comparatorSignal);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

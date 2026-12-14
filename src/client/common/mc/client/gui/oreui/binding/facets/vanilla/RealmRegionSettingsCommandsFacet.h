@@ -17,13 +17,13 @@ class RealmRegionSettingsCommandsFacet
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Realms::RealmsRegionSettings>> mRealmsRegionSettings;
+    ::std::weak_ptr<::Realms::RealmsRegionSettings> mRealmsRegionSettings;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmRegionSettingsCommandsFacet() /*override*/ = default;
+    virtual ~RealmRegionSettingsCommandsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -31,6 +31,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit RealmRegionSettingsCommandsFacet(
+        ::std::weak_ptr<::Realms::RealmsRegionSettings> realmsRegionSettings
+    );
+#endif
+
     MCNAPI void fetchRegions();
 
     MCNAPI void resetLowPingWarning();
@@ -45,9 +51,43 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit RealmRegionSettingsCommandsFacet(::std::weak_ptr<::Realms::RealmsRegionSettings> realmsRegionSettings);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmRegionSettingsCommandsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[37]> NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::weak_ptr<::Realms::RealmsRegionSettings> realmsRegionSettings);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

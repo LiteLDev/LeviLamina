@@ -13,8 +13,20 @@ struct ScriptTickEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   mCurrentTick;
-    ::ll::TypedStorage<4, 4, float> mDeltaTime;
+    int   mCurrentTick;
+    float mDeltaTime;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptTickEvent(int, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptTickEvent();
     // NOLINTEND
 
 public:

@@ -4,6 +4,11 @@
 
 namespace Realms {
 
-enum class DownloadBackupFailureReason : int {};
+enum class DownloadBackupFailureReason : int {
+    VanillaWorldNotAvailable = 0,
+    LevelDatUnparsed         = 1,
+    LevelDatInvalid          = 2,
+    InvalidDestinationPath   = 3,
+};
 
 }

@@ -5,8 +5,8 @@
 // auto generated forward declare list
 // clang-format off
 class LevelData;
-struct LevelSummary;
 namespace Core { class FileStorageArea; }
+struct LevelSummary;
 // clang-format on
 
 class IWorldSettingsStorage {

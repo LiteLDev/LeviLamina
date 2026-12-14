@@ -14,25 +14,98 @@ class InsideBlockEventMap {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>      mOnEnteredBlock;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>      mOnExitedBlock;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Block const*>> mBlock;
-    ::ll::TypedStorage<1, 1, bool>                            mWatchEnter;
-    ::ll::TypedStorage<1, 1, bool>                            mWatchExit;
-    ::ll::TypedStorage<1, 1, bool>                            mCurrentlyInside;
-    ::ll::TypedStorage<1, 1, bool>                            mWasInside;
-    ::ll::TypedStorage<1, 1, bool>                            mIgnoreStates;
+    ::ActorDefinitionTrigger        mOnEnteredBlock;
+    ::ActorDefinitionTrigger        mOnExitedBlock;
+    ::gsl::not_null<::Block const*> mBlock;
+    bool                            mWatchEnter;
+    bool                            mWatchExit;
+    bool                            mCurrentlyInside;
+    bool                            mWasInside;
+    bool                            mIgnoreStates;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI InsideBlockEventMap(
+        ::Block const&                  block,
+        bool                            watchEnter,
+        bool                            watchExit,
+        bool                            ignoreStates,
+        ::ActorDefinitionTrigger const& enteredEvent,
+        ::ActorDefinitionTrigger const& exitedEvent
+    );
+#endif
+
     MCNAPI ~InsideBlockEventMap();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::gsl::not_null<::Block const*> getBlock() const;
+
+    MCNAPI ::ActorDefinitionTrigger const& getExitedEvent() const;
+
+    MCNAPI bool isActorCurrentlyInside() const;
+
+    MCNAPI bool isIgnoringStates() const;
+
+    MCNAPI bool isWatchingIfActorEnters() const;
+
+    MCNAPI bool isWatchingIfActorExits() const;
+
+    MCNAPI void setCurrentlyInside(bool isInside);
+
+    MCNAPI void setWasInside(bool wasInside);
+
+    MCNAPI bool wasActorInsideLastTick() const;
+
+    MCNAPI InsideBlockEventMap(::InsideBlockEventMap const&);
+
+    MCNAPI ::InsideBlockEventMap& operator=(::InsideBlockEventMap const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    InsideBlockEventMap(
+        ::Block const&                  block,
+        bool                            watchEnter,
+        bool                            watchExit,
+        bool                            ignoreStates,
+        ::ActorDefinitionTrigger const& enteredEvent,
+        ::ActorDefinitionTrigger const& exitedEvent
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InsideBlockEventMap();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Block const&                  block,
+        bool                            watchEnter,
+        bool                            watchExit,
+        bool                            ignoreStates,
+        ::ActorDefinitionTrigger const& enteredEvent,
+        ::ActorDefinitionTrigger const& exitedEvent
+    );
+
+    MCNAPI void* $constructor(::InsideBlockEventMap const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

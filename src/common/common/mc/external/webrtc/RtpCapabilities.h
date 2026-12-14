@@ -8,15 +8,10 @@ struct RtpCapabilities {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkf25ad3;
-    ::ll::UntypedStorage<8, 24> mUnk1f97eb;
-    ::ll::UntypedStorage<8, 24> mUnk2ae35f;
+    ::ll::UntypedStorage<8, 24> mUnk9871e9;
+    ::ll::UntypedStorage<8, 24> mUnk1dc59c;
+    ::ll::UntypedStorage<8, 24> mUnk883d77;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpCapabilities& operator=(RtpCapabilities const&);
-    RtpCapabilities(RtpCapabilities const&);
 
 public:
     // member functions
@@ -27,15 +22,22 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpCapabilities& operator=(RtpCapabilities const&);
+    RtpCapabilities(RtpCapabilities const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

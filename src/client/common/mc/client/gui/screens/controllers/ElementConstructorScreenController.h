@@ -27,19 +27,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ElementConstructorContainerManagerController>> mManagerController;
-    ::ll::TypedStorage<4, 12, int[3]>                                                            mParticleCounts;
-    ::ll::TypedStorage<1, 1, bool>                                                               mInitModel;
+    ::std::shared_ptr<::ElementConstructorContainerManagerController> mManagerController;
+    int                                                               mParticleCounts[3];
+    bool                                                              mInitModel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ElementConstructorScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ElementConstructorScreenController() /*override*/ = default;
+    virtual ~ElementConstructorScreenController() /*override*/;
 
     virtual bool _isStillValid() const /*override*/;
 
@@ -55,12 +51,23 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ElementConstructorScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ElementConstructorScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId
+    );
+#endif
 
     MCNAPI void
     _registerParticleBindings(::ElementConstructorScreenController::ParticleType type, ::std::string const& name);
@@ -70,14 +77,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ElementConstructorScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&                                      player,
+        ::BlockPos const&                              pos,
+        ::ActorUniqueID const                          uniqueId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -92,5 +122,15 @@ public:
     MCNAPI ::std::string $_getButtonADescription();
 
     MCNAPI ::std::string $_getButtonXDescription();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

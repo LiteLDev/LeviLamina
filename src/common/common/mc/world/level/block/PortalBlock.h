@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
@@ -18,10 +17,11 @@ class GetCollisionShapeInterface;
 class IConstBlockSource;
 class ItemInstance;
 class Random;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRandomTickEvent; }
+struct BlockAnimateTickData;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class PortalBlock : public ::BlockType {
@@ -60,11 +60,17 @@ public:
     virtual ::ItemInstance asItemInstance(::Block const&, ::BlockActor const*) const /*override*/;
 
     virtual bool isLavaBlocking() const /*override*/;
+
+    virtual ~PortalBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PortalBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
@@ -72,14 +78,42 @@ public:
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void tryMatchPortalRecordToFrameBlocksContainingPos(::BlockSource& region, ::BlockPos const& pos) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _tick(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PortalBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PortalBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI static void _tick(::BlockSource& region, ::BlockPos const& pos, ::Random& random);
+#endif
 
-    MCAPI static bool trySpawnPortal(::BlockSource& region, ::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool trySpawnPortal(::BlockSource& region, ::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -115,8 +149,6 @@ public:
     MCNAPI ::ItemInstance $asItemInstance(::Block const&, ::BlockActor const*) const;
 
     MCNAPI bool $isLavaBlocking() const;
-
-
     // NOLINTEND
 
 public:

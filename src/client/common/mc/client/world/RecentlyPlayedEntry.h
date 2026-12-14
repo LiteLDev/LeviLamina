@@ -11,10 +11,10 @@ struct RecentlyPlayedEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 488, ::World::RecentlyPlayedTarget> mTarget;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mDisplayName;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mCachedImagePath;
-    ::ll::TypedStorage<8, 8, int64>                           mLastSuccessfulJoinTime;
+    ::World::RecentlyPlayedTarget  mTarget;
+    ::std::string                  mDisplayName;
+    ::std::optional<::std::string> mCachedImagePath;
+    int64                          mLastSuccessfulJoinTime;
     // NOLINTEND
 
 public:
@@ -26,7 +26,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -7,7 +7,7 @@ namespace ClientBlockPipeline {
 enum class FaceDimmingMethod : int {
     NDotL       = 0,
     Barycentric = 1,
-    Brdf        = 2,
+    BRDF        = 2,
 };
 
 }

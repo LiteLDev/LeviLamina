@@ -9,13 +9,15 @@ struct ResolvedFogVolumetricCoefficientSetting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::SharedTypes::ColorNormRGB> mScattering;
-    ::ll::TypedStorage<4, 16, ::SharedTypes::ColorNormRGB> mAbsorption;
+    ::SharedTypes::ColorNormRGB mScattering;
+    ::SharedTypes::ColorNormRGB mAbsorption;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::ResolvedFogVolumetricCoefficientSetting const& ZERO_SETTING();
+#endif
     // NOLINTEND
 };

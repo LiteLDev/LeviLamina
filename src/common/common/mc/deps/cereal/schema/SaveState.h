@@ -14,16 +14,19 @@ struct SaveState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::cereal::SerializerContext&> mContext;
-    ::ll::TypedStorage<8, 8, ::cereal::SaverConfig const&> mConfig;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>>        mScope;
+    ::cereal::SerializerContext& mContext;
+    ::cereal::SaverConfig const& mConfig;
+    ::std::optional<uint>        mScope;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     SaveState& operator=(SaveState const&);
-    SaveState(SaveState const&);
     SaveState();
+#endif
+    // NOLINTEND
 };
 
 } // namespace cereal::internal

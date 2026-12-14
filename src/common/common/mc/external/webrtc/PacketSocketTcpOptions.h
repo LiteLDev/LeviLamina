@@ -8,17 +8,11 @@ struct PacketSocketTcpOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk3fe5db;
-    ::ll::UntypedStorage<8, 24> mUnk41e980;
-    ::ll::UntypedStorage<8, 24> mUnkc1e088;
-    ::ll::UntypedStorage<8, 8>  mUnka45b68;
+    ::ll::UntypedStorage<4, 4>  mUnkb7cba6;
+    ::ll::UntypedStorage<8, 24> mUnk5d0d14;
+    ::ll::UntypedStorage<8, 24> mUnk894371;
+    ::ll::UntypedStorage<8, 8>  mUnk59c4f3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PacketSocketTcpOptions& operator=(PacketSocketTcpOptions const&);
-    PacketSocketTcpOptions(PacketSocketTcpOptions const&);
-    PacketSocketTcpOptions();
 
 public:
     // member functions
@@ -27,9 +21,22 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PacketSocketTcpOptions() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PacketSocketTcpOptions& operator=(PacketSocketTcpOptions const&);
+    PacketSocketTcpOptions(PacketSocketTcpOptions const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -16,13 +16,13 @@ struct PaperDollData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GeometryAtlas::PaperDollHandle>> mDoll;
-    ::ll::TypedStorage<4, 4, float>                                                mPosX;
-    ::ll::TypedStorage<4, 4, float>                                                mPosY;
-    ::ll::TypedStorage<4, 4, float>                                                mScaleX;
-    ::ll::TypedStorage<4, 4, float>                                                mScaleY;
-    ::ll::TypedStorage<4, 16, ::GeometryAtlas::Rect>                               mProjectionBounds;
-    ::ll::TypedStorage<4, 16, ::GeometryAtlas::Rect>                               mScreenBounds;
+    ::std::shared_ptr<::GeometryAtlas::PaperDollHandle> mDoll;
+    float                                               mPosX;
+    float                                               mPosY;
+    float                                               mScaleX;
+    float                                               mScaleY;
+    ::GeometryAtlas::Rect                               mProjectionBounds;
+    ::GeometryAtlas::Rect                               mScreenBounds;
     // NOLINTEND
 };
 

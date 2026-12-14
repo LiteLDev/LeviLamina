@@ -12,12 +12,12 @@ struct TransientVertexBuffer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uchar*>                     data;
-    ::ll::TypedStorage<4, 4, uint>                       size;
-    ::ll::TypedStorage<4, 4, uint>                       startVertex;
-    ::ll::TypedStorage<2, 2, ushort>                     stride;
-    ::ll::TypedStorage<2, 2, ::bgfx::VertexBufferHandle> handle;
-    ::ll::TypedStorage<2, 2, ::bgfx::VertexDeclHandle>   decl;
+    uchar*                     data;
+    uint                       size;
+    uint                       startVertex;
+    ushort                     stride;
+    ::bgfx::VertexBufferHandle handle;
+    ::bgfx::VertexDeclHandle   decl;
     // NOLINTEND
 };
 

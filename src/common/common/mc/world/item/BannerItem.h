@@ -28,15 +28,9 @@ class BannerItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const&> mWallBanner;
-    ::ll::TypedStorage<8, 8, ::Block const&> mStandingBanner;
+    ::Block const& mWallBanner;
+    ::Block const& mStandingBanner;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BannerItem& operator=(BannerItem const&);
-    BannerItem(BannerItem const&);
-    BannerItem();
 
 public:
     // virtual functions
@@ -60,13 +54,15 @@ public:
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
-    ) const /*override*/;
+    ) const;
 
     virtual bool isValidAuxValue(int auxValue) const /*override*/;
 
     virtual bool isWearableThroughLootTable(::CompoundTag const* userData) const /*override*/;
 
     virtual void fixupCommon(::ItemStackBase& item) const /*override*/;
+
+    virtual ~BannerItem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -76,16 +72,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BannerItem& operator=(BannerItem const&);
+    BannerItem();
+    BannerItem(BannerItem const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::std::vector<::std::pair<::gsl::not_null<::BannerPattern const*>, ::ItemColor>>
-    getPatternAndColorPairsFromItemStack(::ItemStackBase const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::
+        vector<::std::pair<::gsl::not_null<::BannerPattern const*>, ::ItemColor>> getPatternAndColorPairsFromItemStack(
+            ::ItemStackBase const& item
+        );
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, int id);
+    MCNAPI void* $constructor(::std::string const& name, int id);
     // NOLINTEND
 
 public:
@@ -105,7 +112,8 @@ public:
 
     MCNAPI ::Rarity $getRarity(::ItemStackBase const& stack) const;
 
-    MCAPI void $appendFormattedHovertext(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
@@ -117,8 +125,6 @@ public:
     MCNAPI bool $isWearableThroughLootTable(::CompoundTag const* userData) const;
 
     MCNAPI void $fixupCommon(::ItemStackBase& item) const;
-
-
     // NOLINTEND
 
 public:

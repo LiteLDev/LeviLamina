@@ -4,6 +4,10 @@
 
 namespace catalog {
 
-enum class InventoryFilter : schar {};
+enum class InventoryFilter : char {
+    None            = 0,
+    InstalledOnly   = 1,
+    UninstalledOnly = 2,
+};
 
 }

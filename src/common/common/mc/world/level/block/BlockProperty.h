@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class BlockProperty : uint64 {
-    // bitfield representation
     None                             = 0,
     Stair                            = 1ull << 0,
     HalfSlab                         = 1ull << 1,

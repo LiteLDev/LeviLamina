@@ -8,7 +8,7 @@ struct TargetedActorPolicy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mClientPredictionRange;
+    float mClientPredictionRange;
     // NOLINTEND
 };
 

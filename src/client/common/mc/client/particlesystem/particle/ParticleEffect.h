@@ -19,6 +19,10 @@ namespace ParticleSystem { class ParticleInitialComponentBase; }
 namespace ParticleSystem { class ParticleLifetimeComponentBase; }
 namespace ParticleSystem { class ParticleMotionComponentBase; }
 namespace SharedTypes::v1_20_80 { struct ParticleEffectComponents; }
+namespace SharedTypes::v1_20_80 { struct ParticleEffectData; }
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace ParticleSystem {
@@ -27,43 +31,69 @@ class ParticleEffect {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ParticleSystem::EmitterInitialComponentBase>>>
-        mEmitterInitialComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ParticleSystem::EmitterLifetimeComponentBase>>>
-        mEmitterLifetimeComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ParticleSystem::EmitterRateComponentBase>>>
-        mEmitterRateComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ParticleSystem::EmitterShapeComponentBase>>>
-        mEmitterShapeComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ParticleSystem::ParticleAppearanceComponentBase>>>
-        mParticleAppearanceComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ParticleSystem::ParticleInitialComponentBase>>>
-        mParticleInitialComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ParticleSystem::ParticleLifetimeComponentBase>>>
-        mParticleLifetimeComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ParticleSystem::ParticleMotionComponentBase>>>
-        mParticleMotionComponents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::ParticleSystem::ParticleCurveBase>>> mParticleCurves;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::ParticleEventNode>>>
-                                              mParticleEvents;
-    ::ll::TypedStorage<8, 32, ::std::string>  mName;
-    ::ll::TypedStorage<8, 32, ::std::string>  mContainerName;
-    ::ll::TypedStorage<8, 48, ::HashedString> mMaterialNameHash;
-    ::ll::TypedStorage<8, 32, ::std::string>  mTextureName;
+    ::std::vector<::std::unique_ptr<::ParticleSystem::EmitterInitialComponentBase>>     mEmitterInitialComponents;
+    ::std::vector<::std::unique_ptr<::ParticleSystem::EmitterLifetimeComponentBase>>    mEmitterLifetimeComponents;
+    ::std::vector<::std::unique_ptr<::ParticleSystem::EmitterRateComponentBase>>        mEmitterRateComponents;
+    ::std::vector<::std::unique_ptr<::ParticleSystem::EmitterShapeComponentBase>>       mEmitterShapeComponents;
+    ::std::vector<::std::unique_ptr<::ParticleSystem::ParticleAppearanceComponentBase>> mParticleAppearanceComponents;
+    ::std::vector<::std::unique_ptr<::ParticleSystem::ParticleInitialComponentBase>>    mParticleInitialComponents;
+    ::std::vector<::std::unique_ptr<::ParticleSystem::ParticleLifetimeComponentBase>>   mParticleLifetimeComponents;
+    ::std::vector<::std::unique_ptr<::ParticleSystem::ParticleMotionComponentBase>>     mParticleMotionComponents;
+    ::std::vector<::std::unique_ptr<::ParticleSystem::ParticleCurveBase>>               mParticleCurves;
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::ParticleSystem::ParticleEventNode>> mParticleEvents;
+    ::std::string                                                                                mName;
+    ::std::string                                                                                mContainerName;
+    ::HashedString                                                                               mMaterialNameHash;
+    ::std::string                                                                                mTextureName;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void _generateEffectComponents(
+    MCNAPI ~ParticleEffect();
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _generateEffectComponents(
         ::SharedTypes::v1_20_80::ParticleEffectComponents&       componentData,
         ::ParticleSystem::ParticleEffectComponentRegistry const* particleComponentRegistry
     );
 
-    MCAPI bool isManualEmitter() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool isManualEmitter() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ParticleEffect(
+        ::SharedTypes::v1_20_80::ParticleEffectData&,
+        ::ParticleSystem::ParticleEffectComponentRegistry const*
+    );
+
+    ParticleEffect(
+        ::SharedTypes::v1_20_80::ParticleEffectData&,
+        ::ParticleSystem::ParticleEffectComponentRegistry const*,
+        ::std::string const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ParticleEffect();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void registerParticleEffectData(::cereal::ReflectionCtx& ctx);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

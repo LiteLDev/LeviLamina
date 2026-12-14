@@ -14,13 +14,15 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptUnloadedChunksError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptUnloadedChunksError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptUnloadedChunksError(uint64 unloadedChunks, uint64 totalChunks);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptUnloadedChunksError();
     // NOLINTEND
 
 public:
@@ -32,7 +34,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(uint64 unloadedChunks, uint64 totalChunks);
+    MCNAPI void* $constructor(uint64 unloadedChunks, uint64 totalChunks);
     // NOLINTEND
 };
 

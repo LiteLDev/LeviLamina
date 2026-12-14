@@ -8,25 +8,36 @@ struct DropdownOption {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
-    ::ll::TypedStorage<8, 32, ::std::string> mText;
+    ::std::string mName;
+    ::std::string mText;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DropdownOption& operator=(DropdownOption const&);
-    DropdownOption();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI DropdownOption(::SharedTypes::v3_0_0::PackManifestDefinition::DropdownOption const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v3_0_0::PackManifestDefinition::DropdownOption const& other) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DropdownOption& operator=(DropdownOption const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v3_0_0::PackManifestDefinition::DropdownOption const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v3_0_0::PackManifestDefinition::DropdownOption const&);
+#endif
     // NOLINTEND
 };
 

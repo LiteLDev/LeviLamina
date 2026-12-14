@@ -17,9 +17,9 @@ struct ScriptRotationKeyFrame {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                       mRotation;
-    ::ll::TypedStorage<4, 4, float>                         mTime;
-    ::ll::TypedStorage<4, 8, ::std::optional<::EasingType>> mEasingFunc;
+    ::Vec3                        mRotation;
+    float                         mTime;
+    ::std::optional<::EasingType> mEasingFunc;
     // NOLINTEND
 
 public:

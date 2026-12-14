@@ -12,8 +12,8 @@ class BlockPos;
 class ClientInstanceScreenModel;
 class Player;
 class StonecutterContainerManagerController;
-struct ActorUniqueID;
 namespace Json { class Value; }
+struct ActorUniqueID;
 // clang-format on
 
 class StonecutterScreenController : public ::ContainerScreenController {
@@ -28,20 +28,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::StonecutterScreenController::LeftTabIndex> mSelectedTabIndex;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::StonecutterContainerManagerController>>
-                                                        mStonecutterContainerManagerController;
-    ::ll::TypedStorage<8, 136, ::RepeatCraftButtonData> mRepeatCraftButton;
+    ::StonecutterScreenController::LeftTabIndex                mSelectedTabIndex;
+    ::std::shared_ptr<::StonecutterContainerManagerController> mStonecutterContainerManagerController;
+    ::RepeatCraftButtonData                                    mRepeatCraftButton;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StonecutterScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StonecutterScreenController() /*override*/ = default;
+    virtual ~StonecutterScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -55,21 +50,59 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI StonecutterScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&,
         ::BlockPos const& pos,
         ::ActorUniqueID
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI StonecutterScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const& pos,
+        ::ActorUniqueID const
+    );
+#endif
 
     MCNAPI void _changeLeftTab(int dir);
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StonecutterScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::Player&, ::BlockPos const& pos, ::ActorUniqueID);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const& pos,
+        ::ActorUniqueID
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const& pos,
+        ::ActorUniqueID const
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -82,5 +115,15 @@ public:
     MCNAPI void $_registerCoalesceOrder();
 
     MCNAPI void $_registerAutoPlaceOrder();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

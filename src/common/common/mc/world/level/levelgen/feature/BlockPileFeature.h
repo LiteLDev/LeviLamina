@@ -17,14 +17,8 @@ class BlockPileFeature : public ::Feature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const&> mBlock;
+    ::Block const& mBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockPileFeature& operator=(BlockPileFeature const&);
-    BlockPileFeature(BlockPileFeature const&);
-    BlockPileFeature();
 
 public:
     // virtual functions
@@ -32,6 +26,40 @@ public:
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const /*override*/;
 
     virtual ::Block const& getBlockToPlace(::Random& random) const;
+
+    virtual ~BlockPileFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BlockPileFeature(::Block const& block);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit BlockPileFeature(::Block const& block);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockPileFeature& operator=(BlockPileFeature const&);
+    BlockPileFeature();
+    BlockPileFeature(BlockPileFeature const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Block const& block);
+#endif
     // NOLINTEND
 
 public:
@@ -40,8 +68,6 @@ public:
     MCNAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
 
     MCNAPI ::Block const& $getBlockToPlace(::Random& random) const;
-
-
     // NOLINTEND
 
 public:

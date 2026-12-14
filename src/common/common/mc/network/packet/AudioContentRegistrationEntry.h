@@ -9,21 +9,47 @@ struct AudioContentRegistrationEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>               mAudioContentId;
-    ::ll::TypedStorage<8, 32, ::Audio::SignedAudioContent> mSharedMetadata;
-    ::ll::TypedStorage<8, 32, ::Audio::SignedAudioContent> mServerContent;
-    ::ll::TypedStorage<8, 32, ::Audio::SignedAudioContent> mPlaybackContent;
+    ::std::string               mAudioContentId;
+    ::Audio::SignedAudioContent mSharedMetadata;
+    ::Audio::SignedAudioContent mServerContent;
+    ::Audio::SignedAudioContent mPlaybackContent;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~AudioContentRegistrationEntry();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::AudioContentRegistrationEntry const& other) const;
+
+    MCNAPI AudioContentRegistrationEntry(::AudioContentRegistrationEntry const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    AudioContentRegistrationEntry& operator=(AudioContentRegistrationEntry const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::AudioContentRegistrationEntry const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

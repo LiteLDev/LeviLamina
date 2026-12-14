@@ -4,16 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
-#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
-#include "mc/client/social/XboxAPICallResult.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace OreUI { class AddFriendObject; }
 namespace OreUI { class GameDependencies; }
 namespace OreUI { class IResourceAllowList; }
 namespace Social { class ReceivedFriendRequestsList; }
@@ -25,23 +21,21 @@ class ReceivedFriendRequestsQuery : public ::OreUI::QueryBase<::OreUI::ReceivedF
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                                               mIsLoading;
-    ::ll::TypedStorage<8, 120, ::OreUI::PropertyVector<::OreUI::AddFriendObject, ::OreUI::AddFriendObject>> mRequests;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::XboxAPICallResult, ::XboxAPICallResult>> mXboxAPICallResult;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::ReceivedFriendRequestsList>>      mReceivedFriendRequestsList;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mReceivedFriendRequestsListSubscriber;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                               mTaskGroup;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>           mIsLoading;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>           mRequests;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>           mXboxAPICallResult;
+    ::std::shared_ptr<::Social::ReceivedFriendRequestsList>    mReceivedFriendRequestsList;
+    ::Bedrock::PubSub::Subscription                            mReceivedFriendRequestsListSubscriber;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::TaskGroup                                                mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ReceivedFriendRequestsQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double) /*override*/;
+
+    virtual ~ReceivedFriendRequestsQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -53,15 +47,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ReceivedFriendRequestsQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update(double);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

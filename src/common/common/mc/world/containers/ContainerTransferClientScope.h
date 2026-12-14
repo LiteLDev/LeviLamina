@@ -16,7 +16,7 @@ struct ContainerTransferClientScope : public ::ContainerTransferScope {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ItemStackRequestScope> mItemStackRequestScope;
+    ::ItemStackRequestScope mItemStackRequestScope;
     // NOLINTEND
 
 public:
@@ -24,15 +24,45 @@ public:
     // NOLINTBEGIN
     virtual void
     createItem(::ItemStack const& item, ::std::shared_ptr<::SimpleSparseContainer> createdOutputContainer) /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~ContainerTransferClientScope() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ContainerTransferClientScope(::ItemStackRequestScope&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerTransferClientScope();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $createItem(::ItemStack const& item, ::std::shared_ptr<::SimpleSparseContainer> createdOutputContainer);
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -54,12 +54,23 @@
 #include "mc/world/level/block/WallBlockType.h"
 #include "mc/world/level/block/WallConnectionType.h"
 #include "mc/world/level/block/WoodType.h"
-#include "mc/world/level/block/states/state_serialization_utils/EnumStateMapper.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace StateSerializationUtils { template <typename T0> class EnumStateMapper; }
+// clang-format on
 
 namespace StateSerializationUtils {
+
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
 MCNAPI ::WallConnectionType fromJavaNbtString(::std::string_view tag);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI ::WallConnectionType fromJavaNbtString(::std::string_view const tag);
+#endif
 // NOLINTEND
 
 // static variables

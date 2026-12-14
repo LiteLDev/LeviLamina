@@ -8,15 +8,13 @@
 
 class PackDiscoveryError : public ::PackError {
 public:
-    // prevent constructor by default
-    PackDiscoveryError();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::unordered_map<int, ::std::string> const& getLocErrorMessageMap() const /*override*/;
 
     virtual ::std::unordered_map<int, ::std::string> const& getEventErrorMessageMap() const /*override*/;
+
+    virtual ~PackDiscoveryError() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -26,9 +24,15 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PackDiscoveryError() = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::PackParseErrorType errorType, ::std::vector<::std::string> const& errorParam);
+    MCNAPI void* $constructor(::PackParseErrorType errorType, ::std::vector<::std::string> const& errorParam);
     // NOLINTEND
 
 public:
@@ -37,13 +41,13 @@ public:
     MCNAPI ::std::unordered_map<int, ::std::string> const& $getLocErrorMessageMap() const;
 
     MCNAPI ::std::unordered_map<int, ::std::string> const& $getEventErrorMessageMap() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

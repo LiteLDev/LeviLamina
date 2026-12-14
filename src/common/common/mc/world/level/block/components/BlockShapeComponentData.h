@@ -12,9 +12,9 @@ struct BlockShapeComponentData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                   mEnabled;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AABB>> mOriginalAABBs;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AABB>> mTransformedAABBs;
+    bool                  mEnabled;
+    ::std::vector<::AABB> mOriginalAABBs;
+    ::std::vector<::AABB> mTransformedAABBs;
     // NOLINTEND
 
 public:

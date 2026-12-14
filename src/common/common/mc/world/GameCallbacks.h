@@ -6,7 +6,13 @@ class GameCallbacks {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual ~GameCallbacks();
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ~GameCallbacks() = default;
+#endif
 
     virtual void onLevelCorrupt() = 0;
 
@@ -28,10 +34,16 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onBeforeSimTick();
-
-
     // NOLINTEND
 };

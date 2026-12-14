@@ -25,8 +25,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::CircuitComponentType const>    mCircuitComponentType;
-    ::ll::TypedStorage<4, 4, ::BaseRailTransporter::RailType> mRailType;
+    ::CircuitComponentType const    mCircuitComponentType;
+    ::BaseRailTransporter::RailType mRailType;
     // NOLINTEND
 
 public:
@@ -45,6 +45,8 @@ public:
     virtual bool evaluate(::CircuitSystem& system, ::BlockPos const& pos) /*override*/;
 
     virtual ::CircuitComponentType getCircuitComponentType() const /*override*/;
+
+    virtual ~BaseRailTransporter() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -58,7 +60,13 @@ public:
     MCNAPI bool $evaluate(::CircuitSystem& system, ::BlockPos const& pos);
 
     MCNAPI ::CircuitComponentType $getCircuitComponentType() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

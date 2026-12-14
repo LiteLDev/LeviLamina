@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/util/BlockCerealSchemaUpgrade.h"
+#include "mc/util/CerealSchemaUpgrade.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -28,6 +29,14 @@ public:
             ::rapidjson::CrtAllocator>& document,
         ::SemVersion const&
     ) const /*override*/;
+
+    virtual ~BlockUnitCube12060Upgrade() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockUnitCube12060Upgrade() = default;
     // NOLINTEND
 
 public:
@@ -45,8 +54,14 @@ public:
             ::rapidjson::CrtAllocator>& document,
         ::SemVersion const&
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

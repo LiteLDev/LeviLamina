@@ -15,7 +15,7 @@ class CartographyInputContainerValidation : public ::ContainerValidationBase {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CartographyInputContainerValidation() /*override*/ = default;
+    virtual ~CartographyInputContainerValidation() /*override*/;
 
     virtual bool isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
@@ -26,6 +26,20 @@ public:
     ) const /*override*/;
 
     virtual int getContainerOffset(::ContainerScreenContext const& screenContext) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CartographyInputContainerValidation() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -40,7 +54,13 @@ public:
     ) const;
 
     MCNAPI int $getContainerOffset(::ContainerScreenContext const& screenContext) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

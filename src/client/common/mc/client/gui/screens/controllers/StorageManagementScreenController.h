@@ -17,7 +17,9 @@ class LegacyWorldConverter;
 class MainMenuScreenModel;
 class StorageDependencyScreenController;
 class StorageManagementScreenControllerProxy;
+#if defined(LL_PLAT_C)
 struct ContentItem;
+#endif
 struct LegacyWorldInfo;
 // clang-format on
 
@@ -30,9 +32,11 @@ public:
         TryClose = 2,
     };
 
-    using ContentItemPtr = ::std::shared_ptr<::ContentItem>;
-
+#if defined(LL_PLAT_C)
     using ConstContentItemPtr = ::std::shared_ptr<::ContentItem const>;
+
+    using ContentItemPtr = ::std::shared_ptr<::ContentItem>;
+#endif
 
     using ConvertProgressHandlerCallback = ::std::function<float()>;
 
@@ -41,31 +45,25 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IContentManager*>                                          mContentManager;
-    ::ll::TypedStorage<4, 4, ::ui::DirtyFlag>                                             mReloadFlag;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::StorageDependencyScreenController>>       mDependencyScreenController;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::StorageManagementScreenControllerProxy>> mProxy;
-    ::ll::TypedStorage<1, 1, bool>                                                        mShowDeleteModal;
-    ::ll::TypedStorage<1, 1, bool> mShowDeleteLocalScreenshotsModal;
-    ::ll::TypedStorage<1, 1, bool> mIsLegacyWorldTabExpanded;
-    ::ll::TypedStorage<1, 1, bool> mLegacySyncOnly;
-    ::ll::TypedStorage<4, 4, ::StorageManagementScreenController::ConvertProgressState>      mProgressScreenState;
-    ::ll::TypedStorage<8, 8, ::LegacyWorldConverter&>                                        mLegacyWorldConverter;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::IStorageManagementModel>>> mModel;
-    ::ll::TypedStorage<8, 144, ::StorageManagementViews>                                     mViews;
-    ::ll::TypedStorage<1, 5, ::StorageManagementScreenData>                                  mData;
+    ::IContentManager*                                            mContentManager;
+    ::ui::DirtyFlag                                               mReloadFlag;
+    ::std::weak_ptr<::StorageDependencyScreenController>          mDependencyScreenController;
+    ::std::unique_ptr<::StorageManagementScreenControllerProxy>   mProxy;
+    bool                                                          mShowDeleteModal;
+    bool                                                          mShowDeleteLocalScreenshotsModal;
+    bool                                                          mIsLegacyWorldTabExpanded;
+    bool                                                          mLegacySyncOnly;
+    ::StorageManagementScreenController::ConvertProgressState     mProgressScreenState;
+    ::LegacyWorldConverter&                                       mLegacyWorldConverter;
+    ::gsl::not_null<::std::shared_ptr<::IStorageManagementModel>> mModel;
+    ::StorageManagementViews                                      mViews;
+    ::StorageManagementScreenData                                 mData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StorageManagementScreenController& operator=(StorageManagementScreenController const&);
-    StorageManagementScreenController(StorageManagementScreenController const&);
-    StorageManagementScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StorageManagementScreenController() /*override*/ = default;
+    virtual ~StorageManagementScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
     // NOLINTEND
@@ -81,22 +79,63 @@ public:
 
     MCNAPI void _convertLegacyWorld(::LegacyWorldInfo const& world);
 
+#if defined(LL_PLAT_C)
     MCNAPI ::LegacyWorldInfo _getLegacyWorld(int worldIndex);
+#endif
 
     MCNAPI ::std::string _getLegacyWorldsSize(uint numberElements, uint64 size);
 
+#if defined(LL_PLAT_C)
     MCNAPI ::LegacyWorldInfo _getRetailToPreviewWorld(int worldIndex);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::StorageManagementScreenControllerProxy* getStorageManagementScreenControllerProxy();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StorageManagementScreenController& operator=(StorageManagementScreenController const&);
+    StorageManagementScreenController();
+    StorageManagementScreenController(StorageManagementScreenController const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void _deleteResources(::IStorageManagementModel& model, ::StorageManagementViews& views);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model, ::IContentManager& manager, bool legacySyncOnly);
+    MCNAPI void*
+    $constructor(::std::shared_ptr<::MainMenuScreenModel> model, ::IContentManager& manager, bool legacySyncOnly);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

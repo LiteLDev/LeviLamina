@@ -18,15 +18,17 @@ struct InputMapping;
 class DeviceButtonMapper : public ::InputDeviceMapper {
 public:
     // DeviceButtonMapper inner types define
+#if defined(LL_PLAT_C)
     using DeviceButtonId = int;
+#endif
 
     using DeviceButtonToButtonIdMap = ::std::unordered_multimap<int, uint>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_multimap<int, uint>> mDeviceButtonToButtonIdMap;
-    ::ll::TypedStorage<4, 4, int>                                   mPrimaryGameControllerId;
+    ::std::unordered_multimap<int, uint> mDeviceButtonToButtonIdMap;
+    int                                  mPrimaryGameControllerId;
     // NOLINTEND
 
 public:
@@ -49,6 +51,40 @@ public:
     virtual void changeControllerId(int oldId, int newId) /*override*/;
 
     virtual void clearInputDeviceQueue() /*override*/;
+
+    virtual ~DeviceButtonMapper() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DeviceButtonMapper();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    DeviceButtonMapper() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

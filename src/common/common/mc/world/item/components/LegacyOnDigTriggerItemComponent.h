@@ -3,8 +3,19 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#endif
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
+#include "mc/platform/threading/SpinLockImpl.h"
+#include "mc/util/molang/ExpressionNode.h"
+#endif
 #include "mc/world/actor/DefinitionTrigger.h"
+#include "mc/world/item/components/ItemComponent.h"
 #include "mc/world/item/components/LegacyTriggerItemComponent.h"
 #include "mc/world/level/block/BlockDescriptor.h"
 
@@ -27,24 +38,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 176, ::BlockDescriptor>  filter;
-        ::ll::TypedStorage<8, 56, ::DefinitionTrigger> onDig;
+        ::BlockDescriptor   filter;
+        ::DefinitionTrigger onDig;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                  mCanUseOnDig;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>      mOnMineBlockSubscription;
-    ::ll::TypedStorage<8, 64, ::std::optional<::DefinitionTrigger>> mOnDigDefault;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LegacyOnDigTriggerItemComponent::DiggerBlockDefinitionTrigger>>
-        mOnDigTriggers;
+    bool                                                                           mCanUseOnDig;
+    ::Bedrock::PubSub::Subscription                                                mOnMineBlockSubscription;
+    ::std::optional<::DefinitionTrigger>                                           mOnDigDefault;
+    ::std::vector<::LegacyOnDigTriggerItemComponent::DiggerBlockDefinitionTrigger> mOnDigTriggers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacyOnDigTriggerItemComponent();
 
 public:
     // virtual functions
@@ -52,6 +58,8 @@ public:
     virtual void handleVersionBasedInitialization(::SemVersion const& originalJsonVersion) /*override*/;
 
     virtual void _initializeComponent(::ComponentItem& owner) /*override*/;
+
+    virtual ~LegacyOnDigTriggerItemComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -63,9 +71,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LegacyOnDigTriggerItemComponent();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::HashedString const& getIdentifier();
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_50::DiggerItemComponent const& diggerComponentData);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_50::DiggerItemComponent const& diggerComponentData);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -74,8 +104,6 @@ public:
     MCNAPI void $handleVersionBasedInitialization(::SemVersion const& originalJsonVersion);
 
     MCNAPI void $_initializeComponent(::ComponentItem& owner);
-
-
     // NOLINTEND
 
 public:

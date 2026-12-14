@@ -15,26 +15,36 @@ struct RandomSpreadPlacement {
 public:
     // RandomSpreadPlacement inner types define
     enum class Type : uchar {
-        Linear     = 0,
-        Triangular = 1,
+        LINEAR     = 0,
+        TRIANGULAR = 1,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                         mSeparation;
-    ::ll::TypedStorage<4, 4, int>                                         mSpacing;
-    ::ll::TypedStorage<1, 1, ::br::worldgen::RandomSpreadPlacement::Type> mType;
+    int                                         mSeparation;
+    int                                         mSpacing;
+    ::br::worldgen::RandomSpreadPlacement::Type mType;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI ::ChunkPos placementChunk(
         ::br::worldgen::StructurePlacement const&           def,
         ::br::worldgen::ChunkGeneratorStructureState const& state,
         ::ChunkPos                                          chunkPos
     ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ChunkPos placementChunk(
+        ::br::worldgen::StructurePlacement const&           def,
+        ::br::worldgen::ChunkGeneratorStructureState const& state,
+        ::ChunkPos const                                    chunkPos
+    ) const;
+#endif
     // NOLINTEND
 };
 

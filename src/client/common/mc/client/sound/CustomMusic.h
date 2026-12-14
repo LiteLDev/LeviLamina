@@ -18,21 +18,31 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>    mEventName;
-        ::ll::TypedStorage<4, 4, float>             mVolume;
-        ::ll::TypedStorage<4, 4, float>             mFadeoutSeconds;
-        ::ll::TypedStorage<1, 1, ::MusicRepeatMode> mPlayMode;
+        ::std::string     mEventName;
+        float             mVolume;
+        float             mFadeoutSeconds;
+        ::MusicRepeatMode mPlayMode;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        QueuedMusicItem(::std::string const&, float, float, ::MusicRepeatMode);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        QueuedMusicItem();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::MusicRepeatMode> mCurrentPlayMode;
-    ::ll::
-        TypedStorage<8, 40, ::std::queue<::CustomMusic::QueuedMusicItem, ::std::deque<::CustomMusic::QueuedMusicItem>>>
-                                   mMusicQueue;
-    ::ll::TypedStorage<1, 1, bool> _mIsActive;
+    ::MusicRepeatMode                                                                          mCurrentPlayMode;
+    ::std::queue<::CustomMusic::QueuedMusicItem, ::std::deque<::CustomMusic::QueuedMusicItem>> mMusicQueue;
+    bool                                                                                       _mIsActive;
     // NOLINTEND
 
 public:
@@ -50,6 +60,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI CustomMusic();
+#endif
+
     MCNAPI void addQueuedMusic(
         ::std::string const& eventName,
         float                volume,
@@ -58,13 +72,31 @@ public:
         bool                 treatFadeAsDelay
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI void clearQueuedMusic();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    CustomMusic() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

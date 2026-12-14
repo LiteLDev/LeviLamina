@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/script_core/runtime/scripting/BaseError.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -12,6 +11,7 @@ class HashedString;
 namespace Scripting { struct EngineError; }
 namespace Scripting { struct EnumBinding; }
 namespace Scripting { struct ErrorBinding; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -28,7 +28,22 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptCustomComponentNameError::Reason> mReason;
+    ::ScriptModuleMinecraft::ScriptCustomComponentNameError::Reason mReason;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptCustomComponentNameError(
+        ::HashedString const&,
+        ::ScriptModuleMinecraft::ScriptCustomComponentNameError::Reason
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCustomComponentNameError();
     // NOLINTEND
 
 public:

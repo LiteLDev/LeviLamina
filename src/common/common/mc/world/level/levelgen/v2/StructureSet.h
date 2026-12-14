@@ -25,8 +25,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::br::worldgen::Structure const>> mStructure;
-        ::ll::TypedStorage<4, 4, int>                                                 mWeight;
+        ::std::shared_ptr<::br::worldgen::Structure const> mStructure;
+        int                                                mWeight;
         // NOLINTEND
 
     public:
@@ -38,28 +38,21 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::br::worldgen::StructureSet::Entry>> mItems;
-    ::ll::TypedStorage<8, 32, ::br::worldgen::StructurePlacement>                 mPlacement;
+    ::std::vector<::br::worldgen::StructureSet::Entry> mItems;
+    ::br::worldgen::StructurePlacement                 mPlacement;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    StructureSet();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI StructureSet(
         ::std::vector<::br::worldgen::StructureSet::Entry> entries,
         ::br::worldgen::StructurePlacement                 placement
@@ -67,6 +60,25 @@ public:
 #endif
 
     MCNAPI bool contains(::HashedString type) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StructureSet(::std::initializer_list<::br::worldgen::StructureSet::Entry>, ::br::worldgen::StructurePlacement);
+
+#if !defined(LL_PLAT_C)
+    StructureSet(
+        ::std::vector<::br::worldgen::StructureSet::Entry> entries,
+        ::br::worldgen::StructurePlacement                 placement
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructureSet();
     // NOLINTEND
 
 public:
@@ -79,9 +91,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void*
-    $ctor(::std::vector<::br::worldgen::StructureSet::Entry> entries, ::br::worldgen::StructurePlacement placement);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::vector<::br::worldgen::StructureSet::Entry> entries,
+        ::br::worldgen::StructurePlacement                 placement
+    );
 #endif
     // NOLINTEND
 };

@@ -2,6 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/scripting/modules/minecraft/ScriptWeatherType.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraft { struct ScriptWeatherChangedAfterEventIntermediateData; }
@@ -14,21 +19,19 @@ namespace ScriptModuleMinecraft {
 struct ScriptWeatherChangedAfterEvent {
 public:
     // ScriptWeatherChangedAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptWeatherChangedAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mDimension;
-    ::ll::TypedStorage<1, 1, bool>           mWasRaining;
-    ::ll::TypedStorage<1, 1, bool>           mWasLightning;
-    ::ll::TypedStorage<1, 1, bool>           mIsRaining;
-    ::ll::TypedStorage<1, 1, bool>           mIsLightning;
+    ::std::string mDimension;
+    bool          mWasRaining;
+    bool          mWasLightning;
+    bool          mIsRaining;
+    bool          mIsLightning;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptWeatherChangedAfterEvent();
 
 public:
     // member functions
@@ -37,6 +40,18 @@ public:
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptWeatherChangedAfterEventIntermediateData> const& eventData,
         ::Scripting::WeakLifetimeScope const&
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptWeatherType _getNewWeather() const;
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptWeatherType _getPreviousWeather() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWeatherChangedAfterEvent();
     // NOLINTEND
 
 public:
@@ -50,7 +65,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptWeatherChangedAfterEventIntermediateData> const& eventData,
         ::Scripting::WeakLifetimeScope const&
     );

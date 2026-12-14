@@ -17,36 +17,31 @@ class RTCIceCandidatePairStats : public ::webrtc::RTCStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnkaec1f6;
-    ::ll::UntypedStorage<8, 40> mUnk1797c2;
-    ::ll::UntypedStorage<8, 40> mUnkfb4017;
-    ::ll::UntypedStorage<8, 40> mUnk41220b;
-    ::ll::UntypedStorage<8, 16> mUnkabced7;
-    ::ll::UntypedStorage<1, 2>  mUnka9e687;
-    ::ll::UntypedStorage<1, 2>  mUnk1ef149;
-    ::ll::UntypedStorage<8, 16> mUnkc7379a;
-    ::ll::UntypedStorage<8, 16> mUnk991825;
-    ::ll::UntypedStorage<8, 16> mUnk2f907e;
-    ::ll::UntypedStorage<8, 16> mUnk90fc4a;
-    ::ll::UntypedStorage<8, 16> mUnk715b93;
-    ::ll::UntypedStorage<8, 16> mUnk37bb8f;
-    ::ll::UntypedStorage<8, 16> mUnkd0a1cf;
-    ::ll::UntypedStorage<8, 16> mUnkbf6b29;
-    ::ll::UntypedStorage<8, 16> mUnk795395;
-    ::ll::UntypedStorage<8, 16> mUnk81b198;
-    ::ll::UntypedStorage<8, 16> mUnk89a631;
-    ::ll::UntypedStorage<8, 16> mUnk134237;
-    ::ll::UntypedStorage<8, 16> mUnka2109c;
-    ::ll::UntypedStorage<8, 16> mUnk78be27;
-    ::ll::UntypedStorage<8, 16> mUnkf0f41a;
-    ::ll::UntypedStorage<8, 16> mUnkcc04d6;
-    ::ll::UntypedStorage<8, 16> mUnk77efda;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk12a564;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk22e470;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk6ab478;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk9ad704;
+    ::ll::UntypedStorage<8, 16>                    mUnk14d070;
+    ::ll::UntypedStorage<1, 2>                     mUnke1d264;
+    ::ll::UntypedStorage<1, 2>                     mUnk1d1594;
+    ::ll::UntypedStorage<8, 16>                    mUnk8da356;
+    ::ll::UntypedStorage<8, 16>                    mUnk9c2839;
+    ::ll::UntypedStorage<8, 16>                    mUnk6327c8;
+    ::ll::UntypedStorage<8, 16>                    mUnkcbc699;
+    ::ll::UntypedStorage<8, 16>                    mUnkf41db6;
+    ::ll::UntypedStorage<8, 16>                    mUnk1a52aa;
+    ::ll::UntypedStorage<8, 16>                    mUnkfa3044;
+    ::ll::UntypedStorage<8, 16>                    mUnka4c008;
+    ::ll::UntypedStorage<8, 16>                    mUnk18eeaf;
+    ::ll::UntypedStorage<8, 16>                    mUnkf29268;
+    ::ll::UntypedStorage<8, 16>                    mUnka6454c;
+    ::ll::UntypedStorage<8, 16>                    mUnk7549af;
+    ::ll::UntypedStorage<8, 16>                    mUnk579646;
+    ::ll::UntypedStorage<8, 16>                    mUnke67eac;
+    ::ll::UntypedStorage<8, 16>                    mUnk6374c8;
+    ::ll::UntypedStorage<8, 16>                    mUnke0be35;
+    ::ll::UntypedStorage<8, 16>                    mUnk45fe35;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTCIceCandidatePairStats& operator=(RTCIceCandidatePairStats const&);
-    RTCIceCandidatePairStats();
 
 public:
     // virtual functions
@@ -57,15 +52,22 @@ public:
 
     virtual char const* type() const /*override*/;
 
-    virtual ~RTCIceCandidatePairStats() /*override*/ = default;
+    virtual ~RTCIceCandidatePairStats() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI RTCIceCandidatePairStats(::webrtc::RTCIceCandidatePairStats const&);
-
     MCNAPI RTCIceCandidatePairStats(::std::string id, ::webrtc::Timestamp timestamp);
+
+    MCNAPI RTCIceCandidatePairStats(::webrtc::RTCIceCandidatePairStats const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTCIceCandidatePairStats& operator=(RTCIceCandidatePairStats const&);
+    RTCIceCandidatePairStats();
     // NOLINTEND
 
 public:
@@ -77,9 +79,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RTCIceCandidatePairStats const&);
+    MCNAPI void* $constructor(::std::string id, ::webrtc::Timestamp timestamp);
 
-    MCNAPI void* $ctor(::std::string id, ::webrtc::Timestamp timestamp);
+    MCNAPI void* $constructor(::webrtc::RTCIceCandidatePairStats const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -90,8 +100,6 @@ public:
     MCNAPI ::std::unique_ptr<::webrtc::RTCStats> $copy() const;
 
     MCNAPI char const* $type() const;
-
-
     // NOLINTEND
 
 public:

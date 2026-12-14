@@ -5,35 +5,69 @@
 // auto generated inclusion list
 #include "mc/deps/core/memory/MemoryStreamBuffer.h"
 
-struct MemoryStream : public ::MemoryStreamBuffer, public virtual ::std::ios, public ::std::istream {
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
+struct MemoryStream : public ::MemoryStreamBuffer, public ::std::istream {
 public:
-    // prevent constructor by default
-    MemoryStream();
-
+    // virtual functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    virtual ~MemoryStream() = default;
 #endif
+    // NOLINTEND
+
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI MemoryStream(char const* base, uint64 size);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    MemoryStream(char const* base, uint64 size);
+#endif
+
+    explicit MemoryStream(::std::string const&);
+
+    MemoryStream(::MemoryStream const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MemoryStream& operator=(MemoryStream const&);
+    MemoryStream();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(char const* base, uint64 size);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(char const* base, uint64 size);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForMemoryStreamBuffer();
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForbasic_istream();
 
-    MCNAPI static void** $vftableForBasicIstream();
+    MCNAPI static void** $vftableForMemoryStreamBuffer();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

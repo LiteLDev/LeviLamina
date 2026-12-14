@@ -4,20 +4,23 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/file/DirectoryIterationFlags.h"
+#include "mc/deps/core/file/FileAccessType.h"
 #include "mc/deps/core/file/FileBufferingMode.h"
 #include "mc/deps/core/file/FileType.h"
 #include "mc/deps/core/file/file_system/FileSystemImpl.h"
-#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Core { class FileImpl; }
 namespace Core { class FileOpenMode; }
 namespace Core { class FileStorageArea; }
+namespace Core { class FlatFileManifestTracker; }
 namespace Core { class MemoryFileSystemEntryFile; }
 namespace Core { class PathView; }
 namespace Core { class Result; }
 namespace Core { struct DirectoryIterationItem; }
+namespace Core { struct MemoryFileSystemData; }
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace Core {
@@ -26,15 +29,9 @@ class MemoryFileSystem : public ::Core::FileSystemImpl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk152713;
-    ::ll::UntypedStorage<8, 64> mUnkb7d9d3;
+    ::ll::UntypedStorage<8, 16>                                       mUnkbcd52a;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk4f5b87;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MemoryFileSystem& operator=(MemoryFileSystem const&);
-    MemoryFileSystem(MemoryFileSystem const&);
-    MemoryFileSystem();
 
 public:
     // virtual functions
@@ -93,6 +90,33 @@ public:
 
     virtual ::std::unique_ptr<::Core::FileImpl>
     _createMemoryFileHandle(::Core::MemoryFileSystemEntryFile*, ::Core::FileOpenMode, uint64);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MemoryFileSystem(
+        ::std::shared_ptr<::Core::MemoryFileSystemData>,
+        ::Core::FileAccessType,
+        ::std::shared_ptr<::Core::FileStorageArea>,
+        ::std::function<int64()>,
+        ::std::shared_ptr<::Core::FlatFileManifestTracker>
+    );
+
+    MemoryFileSystem(
+        ::Core::FileAccessType,
+        ::std::shared_ptr<::Core::FileStorageArea>,
+        ::std::function<int64()>,
+        ::std::shared_ptr<::Core::FlatFileManifestTracker>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MemoryFileSystem& operator=(MemoryFileSystem const&);
+    MemoryFileSystem();
+    MemoryFileSystem(MemoryFileSystem const&);
     // NOLINTEND
 };
 

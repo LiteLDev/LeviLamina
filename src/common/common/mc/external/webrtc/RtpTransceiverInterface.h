@@ -7,7 +7,6 @@
 #include "mc/external/webrtc/MediaType.h"
 #include "mc/external/webrtc/RefCountInterface.h"
 #include "mc/external/webrtc/RtpTransceiverDirection.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,6 +15,7 @@ namespace webrtc { class RtpReceiverInterface; }
 namespace webrtc { class RtpSenderInterface; }
 namespace webrtc { struct RtpCodecCapability; }
 namespace webrtc { struct RtpHeaderExtensionCapability; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -71,7 +71,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -79,9 +81,25 @@ public:
     // NOLINTBEGIN
     MCNAPI void $SetDirection(::webrtc::RtpTransceiverDirection new_direction);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::RTCError $SetDirectionWithError(::webrtc::RtpTransceiverDirection new_direction);
+
+    MCNAPI ::std::optional<::webrtc::RtpTransceiverDirection> $fired_direction() const;
+
+    MCNAPI ::webrtc::RTCError $StopStandard();
+
+    MCNAPI void $StopInternal();
+#endif
+
     MCNAPI void $Stop();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

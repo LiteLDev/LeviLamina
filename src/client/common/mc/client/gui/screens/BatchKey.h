@@ -14,49 +14,70 @@ struct BatchKey {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::UIBatchType>                         mBatchType;
-    ::ll::TypedStorage<4, 4, int>                                   mCustomId;
-    ::ll::TypedStorage<4, 4, int>                                   mDepth;
-    ::ll::TypedStorage<4, 4, float>                                 mAlpha;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                         mColor;
-    ::ll::TypedStorage<4, 4, ::UIMaterialType>                      mUIMaterialType;
-    ::ll::TypedStorage<4, 20, ::BatchClippingState>                 mClippingState;
-    ::ll::TypedStorage<8, 112, ::std::array<::ResourceLocation, 2>> mResourceLocations;
-    ::ll::TypedStorage<1, 1, ::UIItemRenderInfo>                    mUIItemRenderInfo;
+    ::UIBatchType                       mBatchType;
+    int                                 mCustomId;
+    int                                 mDepth;
+    float                               mAlpha;
+    ::mce::Color                        mColor;
+    ::UIMaterialType                    mUIMaterialType;
+    ::BatchClippingState                mClippingState;
+    ::std::array<::ResourceLocation, 2> mResourceLocations;
+    ::UIItemRenderInfo                  mUIItemRenderInfo;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BatchKey& operator=(BatchKey const&);
-    BatchKey();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI BatchKey(::BatchKey&& rha);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) BatchKey(int depth, float alpha, ::BatchClippingState const& clippingState);
 
     MCNAPI BatchKey(::BatchKey const& rha);
 
-    MCAPI BatchKey(int depth, float alpha, ::BatchClippingState const& clippingState);
-
-    MCNAPI bool operator==(::BatchKey const& rhs) const;
+    MCNAPI BatchKey(::BatchKey&& rha);
 
     MCNAPI ~BatchKey();
+
+    MCNAPI bool operator==(::BatchKey const& rhs) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BatchKey(
+        ::UIBatchType,
+        int,
+        int,
+        ::ResourceLocation const&,
+        ::ResourceLocation const&,
+        ::UIMaterialType,
+        ::BatchClippingState const&
+    );
+
+    BatchKey(int, float, ::mce::Color const&, ::ResourceLocation const&, ::BatchClippingState const&, ::UIMaterialType);
+
+    ::BatchKey& operator=(::BatchKey const&) = default;
+
+    ::BatchKey& operator=(::BatchKey&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BatchKey();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BatchKey&& rha);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(int depth, float alpha, ::BatchClippingState const& clippingState);
 
-    MCNAPI void* $ctor(::BatchKey const& rha);
+    MCNAPI void* $constructor(::BatchKey const& rha);
 
-    MCAPI void* $ctor(int depth, float alpha, ::BatchClippingState const& clippingState);
+    MCNAPI void* $constructor(::BatchKey&& rha);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

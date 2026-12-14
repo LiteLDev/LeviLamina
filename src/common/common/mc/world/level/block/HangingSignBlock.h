@@ -3,8 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
+#include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockSupportType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/SignBlock.h"
 
 // auto generated forward declare list
@@ -17,6 +18,7 @@ class BlockSource;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
 class ItemInstance;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class HangingSignBlock : public ::SignBlock {
@@ -44,24 +46,61 @@ public:
     virtual float getYRotationInDegrees(::Block const& block) const /*override*/;
 
     virtual ::ItemInstance _getItemInstance() const /*override*/;
+
+    virtual ~HangingSignBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI bool _canAttachTo(::BlockSource& region, ::BlockPos const attachPos, uchar attachFace, uchar ourFace) const;
+#if defined(LL_PLAT_A)
+    MCNAPI HangingSignBlock(::std::string const& nameId, int id, bool onGround, ::SignBlock::SignType signType);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _canAttachTo(::BlockSource& region, ::BlockPos const attachPos, uchar attachFace, uchar ourFace) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HangingSignBlock(::std::string const& nameId, int id, bool onGround, ::SignBlock::SignType signType);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HangingSignBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static bool _isDoubleChainAttached(::Block const& block);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool _isDoubleChainAttached(::Block const& block);
 
-    MCAPI static bool _isHangingSign(::Block const& block);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool _isHangingSign(::Block const& block);
 
-    MCAPI static bool _isVShapedChainAttached(::Block const& block);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool _isVShapedChainAttached(::Block const& block);
 
-    MCAPI static bool isSideAttachedHangingSign(::Block const& block);
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isDoubleChainHangingSign(::Block const& block);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool isSideAttachedHangingSign(::Block const& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isVShapedHangingSign(::Block const& block);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool onGround, ::SignBlock::SignType signType);
+#endif
     // NOLINTEND
 
 public:
@@ -80,15 +119,14 @@ public:
 
     MCNAPI bool $canProvideSupport(::Block const&, uchar face, ::BlockSupportType type) const;
 
-    MCAPI bool $checkIsPathable(::Actor& entity, ::BlockPos const& lastPathPos, ::BlockPos const& pathPos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $checkIsPathable(::Actor& entity, ::BlockPos const& lastPathPos, ::BlockPos const& pathPos) const;
 
     MCNAPI bool $mayPlace(::BlockSource& region, ::BlockPos const& pos, uchar face) const;
 
-    MCAPI float $getYRotationInDegrees(::Block const& block) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float $getYRotationInDegrees(::Block const& block) const;
 
     MCNAPI ::ItemInstance $_getItemInstance() const;
-
-
     // NOLINTEND
 
 public:

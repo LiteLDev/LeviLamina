@@ -16,9 +16,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<uint64, ::std::shared_ptr<::LevelChunkMetaData>>> mDictionary;
-    ::ll::TypedStorage<1, 1, bool>                                                         mDictionaryDirty;
-    ::ll::TypedStorage<8, 8, ::std::shared_mutex>                                          mSharedMutex;
+    ::std::map<uint64, ::std::shared_ptr<::LevelChunkMetaData>> mDictionary;
+    bool                                                        mDictionaryDirty;
+#if !defined(LL_PLAT_A)
+    ::std::shared_mutex mSharedMutex;
+#endif
+#if defined(LL_PLAT_A)
+    alignas(4)::std::shared_timed_mutex mSharedMutex;
+#endif
     // NOLINTEND
 
 public:
@@ -29,5 +34,9 @@ public:
     MCNAPI void checkAndSerialize(::std::function<void(::std::string const&)> postSerializeWriteCallback) const;
 
     MCNAPI void deserialize(::IDataInput& stream);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::LevelChunkMetaData> registerMetaData(::LevelChunkMetaData const& candidateMetaData);
+#endif
     // NOLINTEND
 };

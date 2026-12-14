@@ -9,7 +9,19 @@ class ActorParticleEffectEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 120, ::ActorParticleEffect> mParticleEffect;
-    ::ll::TypedStorage<4, 4, float>                   mTime;
+    ::ActorParticleEffect mParticleEffect;
+    float                 mTime;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ActorParticleEffectEvent(float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorParticleEffectEvent();
     // NOLINTEND
 };

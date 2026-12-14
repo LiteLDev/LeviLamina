@@ -3,11 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/ShapeType.h"
 #include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockSupportType.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,6 +16,7 @@ class Block;
 class BlockActor;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class GetCollisionShapeInterface;
 class HitResult;
 class IConstBlockSource;
@@ -25,13 +24,10 @@ class ItemInstance;
 class Vec3;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockRedstoneUpdateEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class HopperBlock : public ::ActorBlock {
-public:
-    // prevent constructor by default
-    HopperBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -87,6 +83,8 @@ public:
         /*override*/;
 
     virtual void movedByPiston(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
+
+    virtual ~HopperBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -102,9 +100,19 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HopperBlock();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void _onSetupRedstoneComponent(::BlockSource& region, ::BlockPos const& pos);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::BlockPos getAttachedOffset(uchar facing);
+#endif
     // NOLINTEND
 
 public:
@@ -116,7 +124,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -177,8 +185,6 @@ public:
     MCNAPI bool $allowStateMismatchOnPlacement(::Block const& clientTarget, ::Block const& serverTarget) const;
 
     MCNAPI void $movedByPiston(::BlockSource& region, ::BlockPos const& pos) const;
-
-
     // NOLINTEND
 
 public:

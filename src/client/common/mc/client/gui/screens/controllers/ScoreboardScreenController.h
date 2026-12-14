@@ -21,21 +21,17 @@ class ScoreboardScreenController : public ::ClientInstanceScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::UserDataScreenController>> mUserDataScreenController;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScoreboardCacheData>>          mSidebarCache;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScoreboardCacheData>>          mListCache;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScoreboardCacheData>>          mListUnscoredPlayers;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::ActorUniqueID const&)>> mNavigateToPermissionsCallback;
+    ::std::shared_ptr<::UserDataScreenController> mUserDataScreenController;
+    ::std::vector<::ScoreboardCacheData>          mSidebarCache;
+    ::std::vector<::ScoreboardCacheData>          mListCache;
+    ::std::vector<::ScoreboardCacheData>          mListUnscoredPlayers;
+    ::std::function<void(::ActorUniqueID const&)> mNavigateToPermissionsCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScoreboardScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScoreboardScreenController() /*override*/ = default;
+    virtual ~ScoreboardScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
     // NOLINTEND
@@ -62,21 +58,47 @@ public:
         ::std::function<::std::string const&(::ActorUniqueID)> const& playerNameResolver
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::UserDataScreenController> getUserDataScreenController() const;
+#endif
+
     MCNAPI bool isSidebarValid();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScoreboardScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::std::function<void(::ActorUniqueID const&)>  navigateToPermissions
     );
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

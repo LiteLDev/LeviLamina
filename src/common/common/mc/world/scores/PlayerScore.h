@@ -9,7 +9,23 @@ struct PlayerScore {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ScoreboardId> mScoreboardId;
-    ::ll::TypedStorage<4, 4, int>             mScore;
+    ::ScoreboardId mScoreboardId;
+    int            mScore;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI int getScore() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerScore() = default;
+
+    PlayerScore(::ScoreboardId const&, int);
     // NOLINTEND
 };

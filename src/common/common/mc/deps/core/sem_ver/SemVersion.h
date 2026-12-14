@@ -4,11 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/sem_ver/SemVersionBase.h"
-#include "mc/deps/core/string/StaticOptimizedString.h"
 
 // auto generated forward declare list
 // clang-format off
 class SemVersionConstant;
+class SemVersionView;
+namespace Bedrock { class StaticOptimizedString; }
 namespace Json { class Value; }
 // clang-format on
 
@@ -27,13 +28,37 @@ public:
     };
 
 public:
-    // prevent constructor by default
-    SemVersion();
-
-public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit SemVersion(::SemVersionConstant const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit SemVersion(::SemVersionConstant const& other);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+        SemVersionBase(ushort, ushort, ushort, ::Bedrock::StaticOptimizedString, ::Bedrock::StaticOptimizedString);
+
+    MCNAPI ::SemVersion& operator=(::SemVersion const&);
+
+    MCNAPI ::SemVersion& operator=(::SemVersion&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SemVersion(::SemVersionView const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SemVersion();
+#endif
+
+#if defined(LL_PLAT_A)
+    SemVersion();
+    SemVersion(SemVersion const&);
+#endif
     // NOLINTEND
 
 public:
@@ -51,12 +76,14 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& SemVerRegexStr();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::SemVersionConstant const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::SemVersionConstant const& other);
     // NOLINTEND
 };

@@ -15,9 +15,9 @@ class BaseCyclingComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                           mMaxCycleCount;
-    ::ll::TypedStorage<8, 8, uint64>                           mCurrentCycleIndex;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mPageIndicatorManagerSub;
+    uint64                          mMaxCycleCount;
+    uint64                          mCurrentCycleIndex;
+    ::Bedrock::PubSub::Subscription mPageIndicatorManagerSub;
     // NOLINTEND
 
 public:
@@ -37,15 +37,41 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BaseCyclingComponent(::UIControl& owner);
+#endif
+
     MCNAPI void _notifyPageIndicatorManagerOfNewSubscriber();
 
     MCNAPI void _notifySubPageChanged(uint64 newPage);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit BaseCyclingComponent(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseCyclingComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

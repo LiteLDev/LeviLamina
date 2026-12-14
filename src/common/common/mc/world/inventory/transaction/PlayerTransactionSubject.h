@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/brstd/copyable_function.h"
-#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/ContainerID.h"
 #include "mc/world/gamemode/entity_attack/ValidationMode.h"
 #include "mc/world/inventory/transaction/IItemUseTransactionSubject.h"
@@ -20,7 +18,10 @@ class InteractionResult;
 class InventoryAction;
 class ItemStack;
 class NetworkItemStackDescriptor;
+class Player;
 class Vec3;
+namespace brstd { template <typename T0, typename T1> class function_ref; }
+namespace brstd { template <typename T0> class copyable_function; }
 struct DepenetrationComponent;
 struct PlayerInventorySlotData;
 // clang-format on
@@ -29,14 +30,8 @@ class PlayerTransactionSubject : public ::IItemUseTransactionSubject {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk18866d;
+    ::ll::UntypedStorage<8, 8> mUnkd0194a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerTransactionSubject& operator=(PlayerTransactionSubject const&);
-    PlayerTransactionSubject(PlayerTransactionSubject const&);
-    PlayerTransactionSubject();
 
 public:
     // virtual functions
@@ -47,9 +42,9 @@ public:
 
     virtual ::ItemStack unwrapItem(::NetworkItemStackDescriptor const& item) const /*override*/;
 
-    virtual ::ItemStack const& getItemInHandSlot(::HandSlot const slot) const /*override*/;
+    virtual ::ItemStack const& getItemInHandSlot(::HandSlot const slot) const;
 
-    virtual void setItemInHandSlot(::HandSlot const slot, ::ItemStack const& item) /*override*/;
+    virtual void setItemInHandSlot(::HandSlot const slot, ::ItemStack const& item);
 
     virtual ::PlayerInventorySlotData getSelectedSlot() const /*override*/;
 
@@ -67,10 +62,9 @@ public:
 
     virtual void addExpectedAction(::InventoryAction const& action) /*override*/;
 
-    virtual bool baseUseItem(::ItemStack& item, ::HandSlot const handSlot) /*override*/;
+    virtual bool baseUseItem(::ItemStack& item, ::HandSlot const handSlot);
 
-    virtual bool
-    baseUseItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot const handSlot) /*override*/;
+    virtual bool baseUseItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot const handSlot);
 
     virtual ::InteractionResult useItemOn(
         ::ItemStack&      item,
@@ -80,7 +74,7 @@ public:
         ::HandSlot const  handSlot,
         ::Block const*    targetBlock,
         bool              isFirstEvent
-    ) /*override*/;
+    );
 
     virtual void resendBlocksAroundArea(::BlockPos const& pos, uchar facing) const /*override*/;
 
@@ -105,6 +99,22 @@ public:
     virtual ::Experiments const& getExperiments() const /*override*/;
 
     virtual ::EntityAttack::ValidationMode getEntityAttackRequestCompatibilityMode() const /*override*/;
+
+    virtual ~PlayerTransactionSubject() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PlayerTransactionSubject(::Player&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerTransactionSubject& operator=(PlayerTransactionSubject const&);
+    PlayerTransactionSubject();
+    PlayerTransactionSubject(PlayerTransactionSubject const&);
     // NOLINTEND
 
 public:
@@ -173,7 +183,13 @@ public:
     MCNAPI ::Experiments const& $getExperiments() const;
 
     MCNAPI ::EntityAttack::ValidationMode $getEntityAttackRequestCompatibilityMode() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

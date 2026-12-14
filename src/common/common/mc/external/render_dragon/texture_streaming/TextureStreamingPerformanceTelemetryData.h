@@ -22,9 +22,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     TextureStreamingPerformanceTelemetryData& operator=(TextureStreamingPerformanceTelemetryData const&);
-    TextureStreamingPerformanceTelemetryData(TextureStreamingPerformanceTelemetryData const&);
     TextureStreamingPerformanceTelemetryData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace dragon::texturestreaming

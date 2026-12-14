@@ -4,6 +4,14 @@
 
 namespace catalog {
 
-enum class SortBy : uint {};
+enum class SortBy : uint {
+    Alphabetical  = 0,
+    AverageRating = 1,
+    Price         = 2,
+    StartDate     = 3,
+    Relevance     = 4,
+    Installed     = 5,
+    COUNT         = 6,
+};
 
 }

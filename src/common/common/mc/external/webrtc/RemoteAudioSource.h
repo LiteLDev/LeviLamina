@@ -26,37 +26,50 @@ public:
 
     // RemoteAudioSource inner types define
     enum class OnAudioChannelGoneAction : int {
-        KSurvive = 0,
-        KEnd     = 1,
+        kSurvive = 0,
+        kEnd     = 1,
     };
 
     class AudioDataProxy : public ::webrtc::AudioSinkInterface {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk707b79;
+        ::ll::UntypedStorage<8, 8> mUnk8481b5;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        AudioDataProxy& operator=(AudioDataProxy const&);
-        AudioDataProxy(AudioDataProxy const&);
-        AudioDataProxy();
 
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual ~AudioDataProxy() /*override*/ = default;
+        virtual ~AudioDataProxy() /*override*/;
 
         virtual void OnData(::webrtc::AudioSinkInterface::Data const& audio) /*override*/;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        AudioDataProxy() = default;
+
+        explicit AudioDataProxy(::webrtc::RemoteAudioSource*);
+
+        AudioDataProxy(::webrtc::RemoteAudioSource::AudioDataProxy const&) = default;
+
+        ::webrtc::RemoteAudioSource::AudioDataProxy&
+        operator=(::webrtc::RemoteAudioSource::AudioDataProxy const&) = default;
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI void $OnData(::webrtc::AudioSinkInterface::Data const& audio);
-
-
         // NOLINTEND
 
     public:
@@ -69,20 +82,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkf74eb3;
-    ::ll::UntypedStorage<8, 8>  mUnk9d8e30;
-    ::ll::UntypedStorage<4, 4>  mUnkf9ba77;
-    ::ll::UntypedStorage<8, 16> mUnk4dfaad;
-    ::ll::UntypedStorage<8, 40> mUnkd75021;
-    ::ll::UntypedStorage<8, 16> mUnk68f3f0;
-    ::ll::UntypedStorage<4, 4>  mUnka3c4c2;
+    ::ll::UntypedStorage<8, 8>                     mUnk277b1a;
+    ::ll::UntypedStorage<8, 8>                     mUnkb4bcbc;
+    ::ll::UntypedStorage<4, 4>                     mUnk52c270;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk8fce4c;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), 40>  mUnk36bbcd;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk17ca88;
+    ::ll::UntypedStorage<4, 4>                     mUnk41b7c2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RemoteAudioSource& operator=(RemoteAudioSource const&);
-    RemoteAudioSource(RemoteAudioSource const&);
-    RemoteAudioSource();
 
 public:
     // virtual functions
@@ -112,6 +119,12 @@ public:
         ::webrtc::RemoteAudioSource::OnAudioChannelGoneAction on_audio_channel_gone_action
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void OnAudioChannelGone();
+
+    MCNAPI void OnData(::webrtc::AudioSinkInterface::Data const& audio);
+#endif
+
     MCNAPI void SetState(::webrtc::MediaSourceInterface::SourceState new_state);
 
     MCNAPI void Start(::webrtc::VoiceMediaReceiveChannelInterface* media_channel, ::std::optional<uint> ssrc);
@@ -120,9 +133,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RemoteAudioSource& operator=(RemoteAudioSource const&);
+    RemoteAudioSource();
+    RemoteAudioSource(RemoteAudioSource const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::TaskQueueBase*                              worker_thread,
         ::webrtc::RemoteAudioSource::OnAudioChannelGoneAction on_audio_channel_gone_action
     );
@@ -131,7 +152,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -150,8 +171,6 @@ public:
     MCNAPI void $AddSink(::webrtc::AudioTrackSinkInterface* sink);
 
     MCNAPI void $RemoveSink(::webrtc::AudioTrackSinkInterface* sink);
-
-
     // NOLINTEND
 
 public:
@@ -159,7 +178,13 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForNotifierInterface();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForRefCountInterface();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

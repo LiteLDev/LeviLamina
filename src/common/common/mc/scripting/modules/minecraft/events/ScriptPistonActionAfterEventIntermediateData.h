@@ -8,6 +8,7 @@
 // auto generated forward declare list
 // clang-format off
 class Dimension;
+struct PistonActionEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -16,16 +17,23 @@ struct ScriptPistonActionAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Dimension&> mDimension;
-    ::ll::TypedStorage<4, 12, ::BlockPos>  mBlockPos;
-    ::ll::TypedStorage<1, 1, bool>         mIsExpanding;
+    ::Dimension& mDimension;
+    ::BlockPos   mBlockPos;
+    bool         mIsExpanding;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptPistonActionAfterEventIntermediateData(::PistonActionEvent const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptPistonActionAfterEventIntermediateData& operator=(ScriptPistonActionAfterEventIntermediateData const&);
-    ScriptPistonActionAfterEventIntermediateData(ScriptPistonActionAfterEventIntermediateData const&);
     ScriptPistonActionAfterEventIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

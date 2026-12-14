@@ -5,7 +5,6 @@
 namespace mce {
 
 enum class RenderState : ushort {
-    // bitfield representation
     None                  = 0,
     DisableDepthTest      = 1 << 0,
     Blending              = 1 << 1,
@@ -17,7 +16,7 @@ enum class RenderState : ushort {
     InvertCulling         = 1 << 7,
     EnableStencilTest     = 1 << 8,
     EnableAlphaToCoverage = 1 << 9,
-    Count                 = DisableDepthTest | EnableAlphaToCoverage,
+    _count                = DisableDepthTest | EnableAlphaToCoverage,
 };
 
 }

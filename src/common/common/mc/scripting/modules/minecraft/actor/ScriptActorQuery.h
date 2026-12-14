@@ -3,9 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 #include "mc/world/actor/selectors/ActorSelectorType.h"
 
 // auto generated forward declare list
@@ -13,7 +10,6 @@
 class Actor;
 class Dimension;
 class Level;
-struct ActorSelectorArgs;
 namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace ScriptModuleMinecraft { class ScriptActorIterator; }
 namespace ScriptModuleMinecraft { class ScriptPlayer; }
@@ -23,6 +19,10 @@ namespace ScriptModuleMinecraft { struct ScriptCommandError; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct InvalidArgumentError; }
 namespace Scripting { struct UnsupportedAPIError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+struct ActorSelectorArgs;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -31,8 +31,10 @@ class ScriptActorQuery {
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::UnsupportedAPIError
     _incompatableWorldQueryOptionError(::std::string const& propertyName);
+#endif
 
     MCNAPI static ::Scripting::
         Result<::ActorSelectorArgs, ::Scripting::InvalidArgumentError, ::Scripting::UnsupportedAPIError>

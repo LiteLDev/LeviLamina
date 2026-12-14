@@ -15,7 +15,7 @@ class WeatherManagerProxy : public ::IWeatherManagerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelData> const> mLevelData;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelData> const mLevelData;
     // NOLINTEND
 
 public:
@@ -36,6 +36,46 @@ public:
     virtual void setRainTime(int rainTime) /*override*/;
 
     virtual void setLightningTime(int lightningTime) /*override*/;
+
+    virtual ~WeatherManagerProxy() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit WeatherManagerProxy(::Bedrock::NotNullNonOwnerPtr<::LevelData> levelData);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit WeatherManagerProxy(::Bedrock::NotNullNonOwnerPtr<::LevelData> levelData);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WeatherManagerProxy();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::LevelData> levelData);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,8 +96,6 @@ public:
     MCNAPI void $setRainTime(int rainTime);
 
     MCNAPI void $setLightningTime(int lightningTime);
-
-
     // NOLINTEND
 
 public:

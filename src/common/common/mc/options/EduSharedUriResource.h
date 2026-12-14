@@ -11,33 +11,60 @@ struct EduSharedUriResource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> linkUri;
-    ::ll::TypedStorage<8, 32, ::std::string> buttonName;
+    ::std::string linkUri;
+    ::std::string buttonName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduSharedUriResource& operator=(EduSharedUriResource const&);
-    EduSharedUriResource();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI EduSharedUriResource(::EduSharedUriResource const&);
+#if defined(LL_PLAT_A)
+    MCNAPI EduSharedUriResource();
 
-#ifdef LL_PLAT_C
+    MCNAPI explicit EduSharedUriResource(::CompoundTag const& tag);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI EduSharedUriResource(::EduSharedUriResource const&);
+#endif
+
+    MCNAPI ~EduSharedUriResource();
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool operator!=(::EduSharedUriResource const& rhs) const;
 #endif
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::EduSharedUriResource& operator=(::EduSharedUriResource&&);
+#endif
 
-    MCNAPI ~EduSharedUriResource();
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::EduSharedUriResource const& rhs) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EduSharedUriResource() = default;
+
+    explicit EduSharedUriResource(::CompoundTag const& tag);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EduSharedUriResource& operator=(EduSharedUriResource const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::optional<::EduSharedUriResource>
     create(::std::unordered_map<::std::string, ::std::string> const& values);
 #endif
@@ -50,12 +77,20 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::EduSharedUriResource const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::CompoundTag const& tag);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::EduSharedUriResource const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

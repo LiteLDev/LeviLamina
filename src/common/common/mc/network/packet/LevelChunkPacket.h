@@ -7,25 +7,22 @@
 #include "mc/network/Packet.h"
 #include "mc/network/packet/LevelChunkPacketPayload.h"
 #include "mc/network/packet/cerealize/core/SerializationMode.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
 class BinaryStream;
 class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class LevelChunkPacket : public ::ll::PayloadPacket<::LevelChunkPacketPayload> {
+class LevelChunkPacket : public ::Packet {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SerializationMode> mSerializationMode;
+    ::LevelChunkPacketPayload mPayload;
+    ::SerializationMode       mSerializationMode;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelChunkPacket();
 
 public:
     // virtual functions
@@ -46,10 +43,17 @@ public:
 
     virtual void write(::BinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) const /*override*/;
 
-    virtual void write(::BinaryStream& stream) const /*override*/;
-
+#if defined(LL_PLAT_A)
     virtual ::Bedrock::Result<void>
     read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
+#endif
+
+    virtual void write(::BinaryStream& stream) const /*override*/;
+
+#if !defined(LL_PLAT_A)
+    virtual ::Bedrock::Result<void>
+    read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
+#endif
 
     virtual bool disallowBatching() const /*override*/;
 
@@ -63,56 +67,108 @@ public:
 
     virtual ::Bedrock::Result<void>
     _read(::ReadOnlyBinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
+
+    virtual ~LevelChunkPacket() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LevelChunkPacket();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI explicit LevelChunkPacket(::LevelChunkPacketPayload payload);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LevelChunkPacket() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    explicit LevelChunkPacket(::LevelChunkPacketPayload payload);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::LevelChunkPacketPayload payload);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::LevelChunkPacketPayload payload);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::MinecraftPacketIds $getId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MinecraftPacketIds $getId() const;
 
-    MCAPI ::std::string_view $getName() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string_view $getName() const;
 
-    MCFOLD ::SerializationMode $getSerializationMode() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::SerializationMode $getSerializationMode() const;
 
-    MCFOLD void $setSerializationMode(::SerializationMode mode);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $setSerializationMode(::SerializationMode mode);
 
-    MCAPI void $writeWithSerializationMode(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $writeWithSerializationMode(
         ::BinaryStream&                      stream,
         ::cereal::ReflectionCtx const&       reflectionCtx,
         ::std::optional<::SerializationMode> overrideMode
     ) const;
 
-    MCFOLD void $write(::BinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $write(::BinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) const;
 
-    MCAPI void $write(::BinaryStream& stream) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Result<void>
+    $read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx);
+#endif
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $write(::BinaryStream& stream) const;
+
+#if !defined(LL_PLAT_A)
     MCAPI ::Bedrock::Result<void>
     $read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx);
+#endif
 
-    MCFOLD bool $disallowBatching() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $disallowBatching() const;
 
-    MCAPI bool $isValid() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isValid() const;
 
-    MCFOLD uint64 $getMaxSize() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) uint64 $getMaxSize() const;
 
-    MCAPI ::std::string $toString() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $toString() const;
 
-    MCAPI ::Bedrock::Result<void> $_read(::ReadOnlyBinaryStream& stream);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<void> $_read(::ReadOnlyBinaryStream& stream);
 
-    MCAPI ::Bedrock::Result<void> $_read(::ReadOnlyBinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<void> $_read(
+        ::ReadOnlyBinaryStream&        stream,
+        ::cereal::ReflectionCtx const& reflectionCtx
+    );
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

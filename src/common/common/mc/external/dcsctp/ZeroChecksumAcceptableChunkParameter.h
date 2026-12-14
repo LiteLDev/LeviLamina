@@ -9,6 +9,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace dcsctp { class ZeroChecksumAlternateErrorDetectionMethod; }
 namespace dcsctp { struct ZeroChecksumAcceptableChunkParameterConfig; }
 // clang-format on
 
@@ -20,14 +21,8 @@ class ZeroChecksumAcceptableChunkParameter
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkc599ab;
+    ::ll::UntypedStorage<4, 4> mUnk1e6ae0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ZeroChecksumAcceptableChunkParameter& operator=(ZeroChecksumAcceptableChunkParameter const&);
-    ZeroChecksumAcceptableChunkParameter(ZeroChecksumAcceptableChunkParameter const&);
-    ZeroChecksumAcceptableChunkParameter();
 
 public:
     // virtual functions
@@ -37,6 +32,20 @@ public:
     virtual ::std::string ToString() const /*override*/;
 
     virtual ~ZeroChecksumAcceptableChunkParameter() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ZeroChecksumAcceptableChunkParameter(::dcsctp::ZeroChecksumAlternateErrorDetectionMethod);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ZeroChecksumAcceptableChunkParameter& operator=(ZeroChecksumAcceptableChunkParameter const&);
+    ZeroChecksumAcceptableChunkParameter();
+    ZeroChecksumAcceptableChunkParameter(ZeroChecksumAcceptableChunkParameter const&);
     // NOLINTEND
 
 public:
@@ -52,8 +61,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

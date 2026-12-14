@@ -8,7 +8,7 @@ enum class WorldLoadPerformancePhase : uchar {
     ResourceProcessing = 0,
     ContentLoad        = 1,
     ChunkGen           = 2,
-    Count              = 3,
+    _Count             = 3,
 };
 
 }

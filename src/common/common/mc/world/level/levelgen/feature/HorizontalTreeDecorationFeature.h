@@ -15,22 +15,44 @@ class HorizontalTreeDecorationFeature : public ::IFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor> mBlockToPlace;
-    ::ll::TypedStorage<1, 1, bool>                mAllowBarkSideOnly;
-    ::ll::TypedStorage<1, 1, bool>                mAllowAdjacent;
+    ::BlockDescriptor mBlockToPlace;
+    bool              mAllowBarkSideOnly;
+    bool              mAllowAdjacent;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::optional<::BlockPos> place(::IFeature::PlacementContext const& context) const /*override*/;
+
+    virtual ~HorizontalTreeDecorationFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    HorizontalTreeDecorationFeature() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $place(::IFeature::PlacementContext const& context) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

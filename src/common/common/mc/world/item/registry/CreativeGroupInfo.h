@@ -18,24 +18,109 @@ class CreativeGroupInfo : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::CreativeItemCategory> mCategory;
-    ::ll::TypedStorage<8, 8, ::CreativeItemRegistry*>             mRegistry;
-    ::ll::TypedStorage<8, 48, ::HashedString>                     mName;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                    mIcon;
-    ::ll::TypedStorage<4, 4, uint>                                mIndex;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>                mItemIndexes;
+    ::SharedTypes::CreativeItemCategory mCategory;
+    ::CreativeItemRegistry*             mRegistry;
+    ::HashedString                      mName;
+    ::ItemInstance                      mIcon;
+    uint                                mIndex;
+    ::std::vector<uint>                 mItemIndexes;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CreativeGroupInfo() /*override*/ = default;
+    virtual ~CreativeGroupInfo() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void _addCreativeItemEntry(::CreativeItemEntry* itemEntry);
+#if defined(LL_PLAT_A)
+    MCNAPI CreativeGroupInfo(
+        ::CreativeItemRegistry*             registry,
+        ::SharedTypes::CreativeItemCategory category,
+        ::HashedString const&               name,
+        uint                                index,
+        ::ItemInstance const&               icon
+    );
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _addCreativeItemEntry(::CreativeItemEntry* itemEntry);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addCreativeItem(::CreativeItemEntry* itemEntry);
+
+    MCNAPI ::SharedTypes::CreativeItemCategory getCreativeCategory() const;
+
+    MCNAPI ::ItemInstance const& getIcon() const;
+
+    MCNAPI uint getIndex() const;
+
+    MCNAPI ::std::vector<uint> const& getItems() const;
+
+    MCNAPI ::std::string const& getName() const;
+
+    MCNAPI CreativeGroupInfo(::CreativeGroupInfo const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CreativeGroupInfo(
+        ::CreativeItemRegistry*             registry,
+        ::SharedTypes::CreativeItemCategory category,
+        ::HashedString const&               name,
+        uint                                index,
+        ::ItemInstance const&               icon
+    );
+#endif
+
+    CreativeGroupInfo(
+        ::CreativeItemRegistry*,
+        ::SharedTypes::CreativeItemCategory,
+        ::HashedString&&,
+        uint,
+        ::ItemInstance&&
+    );
+
+    CreativeGroupInfo(::CreativeItemRegistry*, ::SharedTypes::CreativeItemCategory, uint);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CreativeGroupInfo();
+#endif
+
+#if defined(LL_PLAT_A)
+    CreativeGroupInfo& operator=(CreativeGroupInfo const&);
+    CreativeGroupInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::CreativeItemRegistry*             registry,
+        ::SharedTypes::CreativeItemCategory category,
+        ::HashedString const&               name,
+        uint                                index,
+        ::ItemInstance const&               icon
+    );
+
+    MCNAPI void* $constructor(::CreativeGroupInfo const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

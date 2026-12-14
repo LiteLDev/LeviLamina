@@ -1,0 +1,26 @@
+#pragma once
+
+#include "mc/_HeaderOutputPredefine.h"
+
+namespace Social::Events::PlayerTelemetryItemUtilities {
+
+struct Property {
+public:
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1456be;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf22fa5;
+    ::ll::UntypedStorage<1, 1>                     mUnk203ad8;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Property& operator=(Property const&);
+    Property();
+#endif
+    // NOLINTEND
+};
+
+} // namespace Social::Events::PlayerTelemetryItemUtilities

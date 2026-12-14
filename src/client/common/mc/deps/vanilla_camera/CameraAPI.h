@@ -9,7 +9,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 class Actor;
+#endif
 class EntityContext;
 class EntityRegistry;
 class IClientInstance;
@@ -21,14 +23,8 @@ class CameraAPI : public ::ICameraAPI {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance&> mClientInstance;
+    ::IClientInstance& mClientInstance;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CameraAPI& operator=(CameraAPI const&);
-    CameraAPI(CameraAPI const&);
-    CameraAPI();
 
 public:
     // virtual functions
@@ -39,14 +35,12 @@ public:
     ) const /*override*/;
 
     virtual ::std::optional<::Vec3>
-    tryGetActorInterpolatedPosition(::WeakRef<::EntityContext> const actorRef, float interpolationFactor) const
-        /*override*/;
+    tryGetActorInterpolatedPosition(::WeakRef<::EntityContext> const actorRef, float interpolationFactor) const;
 
     virtual ::std::optional<::Vec2> tryGetActorRotation(::WeakRef<::EntityContext const> const actorRef) const
         /*override*/;
 
-    virtual ::std::optional<::Vec3> tryGetActorPositionDelta(::WeakRef<::EntityContext> const actorRef) const
-        /*override*/;
+    virtual ::std::optional<::Vec3> tryGetActorPositionDelta(::WeakRef<::EntityContext> const actorRef) const;
 
     virtual ::std::vector<::ICameraAPI::ShakeParameters> tryGetShakeParameters(
         ::WeakRef<::EntityContext> actorRef,
@@ -76,12 +70,44 @@ public:
     virtual bool isInWall(::Vec3 const& pos) const /*override*/;
 
     virtual bool isAlive(::WeakRef<::EntityContext> const actorRef) const /*override*/;
+
+    virtual ~CameraAPI() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit CameraAPI(::IClientInstance& client);
+#endif
+
+#if defined(LL_PLAT_C)
     MCAPI ::Actor const* _getActor(::WeakRef<::EntityContext> const actorRef) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit CameraAPI(::IClientInstance& client);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CameraAPI& operator=(CameraAPI const&);
+    CameraAPI();
+    CameraAPI(CameraAPI const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IClientInstance& client);
+#endif
     // NOLINTEND
 
 public:
@@ -92,8 +118,10 @@ public:
         ::SharedTypes::Legacy::ActorLocation actorLoc
     ) const;
 
-    MCAPI ::std::optional<::Vec3>
-    $tryGetActorInterpolatedPosition(::WeakRef<::EntityContext> const actorRef, float interpolationFactor) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::optional<::Vec3> $tryGetActorInterpolatedPosition(
+        ::WeakRef<::EntityContext> const actorRef,
+        float                            interpolationFactor
+    ) const;
 
     MCNAPI ::std::optional<::Vec2> $tryGetActorRotation(::WeakRef<::EntityContext const> const actorRef) const;
 
@@ -106,9 +134,9 @@ public:
         float                      amplitude
     ) const;
 
-    MCAPI ::std::optional<float> $tryGetFOV() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::optional<float> $tryGetFOV() const;
 
-    MCAPI ::ICameraAPI::CameraMovementData $getCameraMovementVector() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ICameraAPI::CameraMovementData $getCameraMovementVector() const;
 
     MCNAPI float $getSecondsSinceProgramStart() const;
 

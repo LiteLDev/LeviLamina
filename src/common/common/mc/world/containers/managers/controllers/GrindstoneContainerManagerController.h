@@ -3,15 +3,43 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/shared_types/legacy/ContainerType.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/containers/ContainerEnumName.h"
+#include "mc/world/containers/FullContainerName.h"
+#include "mc/world/containers/IContainerTransfer.h"
+#endif
 #include "mc/world/containers/SlotData.h"
 #include "mc/world/containers/managers/controllers/ContainerManagerController.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/containers/managers/controllers/ContainerSplitControl.h"
+#include "mc/world/inventory/network/ContainerScreenContext.h"
+#endif
 #include "mc/world/inventory/network/ItemStackNetIdVariant.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/inventory/network/TypedClientNetId.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
+#include "mc/world/inventory/simulation/AutoPlaceTarget.h"
+#include "mc/world/inventory/simulation/ContainerScreenSimulation.h"
+#include "mc/world/inventory/simulation/ContainerScreenValidation.h"
+#include "mc/world/inventory/simulation/ContainerSimulationSplitStack.h"
+#include "mc/world/inventory/simulation/ContainerValidationSlotData.h"
+#endif
 #include "mc/world/item/ItemInstance.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/item/ItemStackBase.h"
+#include "mc/world/level/BlockPos.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class GrindstoneContainerManagerModel;
+#if !defined(LL_PLAT_S)
 class ItemStackBase;
+#endif
 struct AutoPlaceItem;
 struct AutoPlaceResult;
 struct CreateContainerItemScope;
@@ -23,23 +51,22 @@ class GrindstoneContainerManagerController : public ::ContainerManagerController
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::GrindstoneContainerManagerModel>> mGrindstoneContainerManagerModel;
-    ::ll::TypedStorage<8, 40, ::SlotData const>                                   mCreatedItemOutputSlot;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                                    mResultItemPreview;
-    ::ll::TypedStorage<8, 24, ::ItemStackNetIdVariant>                            mSrcItemNetId;
+    ::std::weak_ptr<::GrindstoneContainerManagerModel> mGrindstoneContainerManagerModel;
+    ::SlotData const                                   mCreatedItemOutputSlot;
+    ::ItemInstance                                     mResultItemPreview;
+    ::ItemStackNetIdVariant                            mSrcItemNetId;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    GrindstoneContainerManagerController();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~GrindstoneContainerManagerController() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~GrindstoneContainerManagerController() /*override*/;
+#endif
 
     virtual bool isOutputSlot(::std::string const& collectionName) const /*override*/;
 
@@ -60,44 +87,70 @@ public:
         ::std::vector<::AutoPlaceResult>&     destinations
     ) /*override*/;
 
-#ifdef LL_PLAT_S
-    virtual ::CreateContainerItemScope
-    _makeCreateItemScope(::SlotData const&, ::ItemTransferAmount const&) /*override*/;
-#else // LL_PLAT_C
     virtual ::CreateContainerItemScope
     _makeCreateItemScope(::SlotData const& srcSlot, ::ItemTransferAmount const&) /*override*/;
-#endif
-
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit GrindstoneContainerManagerController(
         ::std::weak_ptr<::GrindstoneContainerManagerModel> containerManagerModel
     );
 
     MCNAPI bool _handleTransferCraft(::SlotData const& srcSlot, ::SlotData const& dstSlot);
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI void _setupCallbacks();
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void _updateResultPreview();
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldCrossOutIconBeVisible() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit GrindstoneContainerManagerController(
+        ::std::weak_ptr<::GrindstoneContainerManagerModel> containerManagerModel
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GrindstoneContainerManagerController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::weak_ptr<::GrindstoneContainerManagerModel> containerManagerModel);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::weak_ptr<::GrindstoneContainerManagerModel> containerManagerModel);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool $isOutputSlot(::std::string const& collectionName) const;
 
     MCNAPI ::ItemStackBase const& $getTakeableItemStackBase(::SlotData const& slot) const;
@@ -119,13 +172,13 @@ public:
 
     MCNAPI ::CreateContainerItemScope $_makeCreateItemScope(::SlotData const& srcSlot, ::ItemTransferAmount const&);
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

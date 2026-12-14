@@ -24,48 +24,82 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                                         mDistanceToPlayerSq;
-        ::ll::TypedStorage<4, 12, ::SubChunkPos>                              mPosition;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SubChunkPacketHandler>> mHandler;
+        int                                        mDistanceToPlayerSq;
+        ::SubChunkPos                              mPosition;
+        ::std::shared_ptr<::SubChunkPacketHandler> mHandler;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~SubChunkInsertTaskInfo();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        SubChunkInsertTaskInfo(::SubChunkPos, ::std::shared_ptr<::SubChunkPacketHandler>);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        SubChunkInsertTaskInfo();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SubChunkInsertManager::SubChunkInsertTaskInfo>> mQueuedSubChunkTasks;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                                   mTaskGroup;
-    ::ll::TypedStorage<8, 8, uint64>                                                          mMaxInFlightTasksFloor;
-    ::ll::TypedStorage<8, 8, uint64>                                                          mMaxInFlightTasks;
-    ::ll::TypedStorage<1, 1, bool>                                                            mIsLeavingGame;
-    ::ll::TypedStorage<8, 64, ::std::function<::Player*()>>                                   mGetPrimaryLocalPlayer;
+    ::std::vector<::SubChunkInsertManager::SubChunkInsertTaskInfo> mQueuedSubChunkTasks;
+    ::TaskGroup                                                    mTaskGroup;
+    uint64                                                         mMaxInFlightTasksFloor;
+    uint64                                                         mMaxInFlightTasks;
+    bool                                                           mIsLeavingGame;
+    ::std::function<::Player*()>                                   mGetPrimaryLocalPlayer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SubChunkInsertManager();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit SubChunkInsertManager(::std::function<::Player*()> getPrimaryLocalPlayer);
 
-    MCAPI void addSubChunkInsertTask(::std::shared_ptr<::SubChunkPacketHandler> handler);
+    MCNAPI ~SubChunkInsertManager();
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void addSubChunkInsertTask(::std::shared_ptr<::SubChunkPacketHandler> handler);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void stopAndFlushTasks();
+#endif
 
     MCNAPI void tick();
+    // NOLINTEND
 
-    MCNAPI ~SubChunkInsertManager();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SubChunkInsertManager();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::function<::Player*()> getPrimaryLocalPlayer);
+    MCNAPI void* $constructor(::std::function<::Player*()> getPrimaryLocalPlayer);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

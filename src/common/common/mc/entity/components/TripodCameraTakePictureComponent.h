@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 
 // auto generated forward declare list
@@ -14,15 +15,19 @@ class TripodCameraTakePictureComponent {
 public:
     // TripodCameraTakePictureComponent inner types declare
     // clang-format off
+#if !defined(LL_PLAT_A)
     class Definition;
+#endif
     // clang-format on
 
     // TripodCameraTakePictureComponent inner types define
+#if !defined(LL_PLAT_A)
     class Definition {};
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mSubject;
+    ::WeakRef<::EntityContext> mSubject;
     // NOLINTEND
 };

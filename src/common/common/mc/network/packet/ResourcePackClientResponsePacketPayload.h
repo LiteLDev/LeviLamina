@@ -16,19 +16,29 @@ public:
     // clang-format on
 
     // ResourcePackClientResponsePacketPayload inner types define
+    using Response = ::std::variant<
+        ::ResourcePackClientResponsePacketPayload::Cancel,
+        ::ResourcePackClientResponsePacketPayload::Downloading,
+        ::ResourcePackClientResponsePacketPayload::DownloadingFinished,
+        ::ResourcePackClientResponsePacketPayload::ResourcePackStackFinished>;
+
     struct Cancel {};
 
     struct Downloading {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::set<::std::string>> mDownloadingPacks;
+        ::std::set<::std::string> mDownloadingPacks;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::ResourcePackClientResponsePacketPayload::Downloading const&) const;
+#endif
+
+#if defined(LL_PLAT_C)
         MCAPI ~Downloading();
 #endif
         // NOLINTEND
@@ -36,8 +46,8 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCFOLD void $dtor();
+#if defined(LL_PLAT_C)
+        MCFOLD void $destructor();
 #endif
         // NOLINTEND
     };
@@ -46,38 +56,22 @@ public:
 
     struct ResourcePackStackFinished {};
 
-    using Response = ::std::variant<
-        ::ResourcePackClientResponsePacketPayload::Cancel,
-        ::ResourcePackClientResponsePacketPayload::Downloading,
-        ::ResourcePackClientResponsePacketPayload::DownloadingFinished,
-        ::ResourcePackClientResponsePacketPayload::ResourcePackStackFinished>;
-
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::variant<
-            ::ResourcePackClientResponsePacketPayload::Cancel,
-            ::ResourcePackClientResponsePacketPayload::Downloading,
-            ::ResourcePackClientResponsePacketPayload::DownloadingFinished,
-            ::ResourcePackClientResponsePacketPayload::ResourcePackStackFinished>>
+    ::std::variant<
+        ::ResourcePackClientResponsePacketPayload::Cancel,
+        ::ResourcePackClientResponsePacketPayload::Downloading,
+        ::ResourcePackClientResponsePacketPayload::DownloadingFinished,
+        ::ResourcePackClientResponsePacketPayload::ResourcePackStackFinished>
         mResponse;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ResourcePackClientResponsePacketPayload();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCAPI explicit ResourcePackClientResponsePacketPayload(::ResourcePackResponse response);
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit ResourcePackClientResponsePacketPayload(::ResourcePackResponse response);
 
     MCNAPI ResourcePackClientResponsePacketPayload(
         ::ResourcePackResponse    response,
@@ -85,24 +79,47 @@ public:
     );
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCAPI ~ResourcePackClientResponsePacketPayload();
+#endif
+
     MCNAPI ::std::set<::std::string> const& getDownloadingPacks() const;
 
-    MCAPI ~ResourcePackClientResponsePacketPayload();
+#if defined(LL_PLAT_A)
+    MCNAPI bool isResponse(::ResourcePackResponse haveThis) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ResourcePackClientResponsePacketPayload() = default;
+
+#if defined(LL_PLAT_S)
+    explicit ResourcePackClientResponsePacketPayload(::ResourcePackResponse response);
+
+    ResourcePackClientResponsePacketPayload(
+        ::ResourcePackResponse    response,
+        ::std::set<::std::string> downloadingPacks
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCAPI void* $ctor(::ResourcePackResponse response);
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ResourcePackResponse response);
 
-    MCNAPI void* $ctor(::ResourcePackResponse response, ::std::set<::std::string> downloadingPacks);
+    MCNAPI void* $constructor(::ResourcePackResponse response, ::std::set<::std::string> downloadingPacks);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+#if !defined(LL_PLAT_A)
+    MCFOLD void $destructor();
+#endif
     // NOLINTEND
 };

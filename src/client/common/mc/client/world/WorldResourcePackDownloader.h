@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/services/download/IDlcBatcher.h"
 #include "mc/client/world/IWorldResourcePackDownloader.h"
 #include "mc/client/world/PackDownloadError.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -12,15 +13,14 @@
 class IClientInstance;
 class IContentAcquisition;
 class IDlcBatchModel;
-class IDlcBatcher;
 class IDlcValidation;
 class IEntitlementManager;
 class ILevelListCache;
 class IStoreCatalogRepository;
-struct DlcValidationState;
-struct PackIdVersion;
 namespace World { struct PackCheckResult; }
 namespace World { struct PackDownloadProgressInfo; }
+struct DlcValidationState;
+struct PackIdVersion;
 // clang-format on
 
 namespace World {
@@ -29,28 +29,22 @@ class WorldResourcePackDownloader : public ::World::IWorldResourcePackDownloader
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IDlcBatcher>>                      mDlcBatcher;
-    ::ll::TypedStorage<8, 8, ::IDlcValidation&>                                     mDlcValidation;
-    ::ll::TypedStorage<8, 8, ::IContentAcquisition&>                                mContentAcquisition;
-    ::ll::TypedStorage<8, 8, ::IStoreCatalogRepository&>                            mStoreCatalogRepository;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>> mEntitlementManager;
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>                                    mClientInstance;
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                    mLevelListCache;
-    ::ll::TypedStorage<8, 8, ::IDlcBatchModel*>                                     mDlcBatchModel;
-    ::ll::TypedStorage<8, 8, uint64>                                                mDlcSizeToDownload;
-    ::ll::TypedStorage<8, 8, uint64>                                                mDlcIdsToDownload;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::DlcValidationState>>              mDlcState;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                              mExistenceTracker;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::optional<::World::PackDownloadError>)>> mOnCheckPackComplete;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>       mOnDownloadCompleteCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(uint64)>> mOnGetPackSizeCompleteCallback;
+    ::std::unique_ptr<::IDlcBatcher>                                   mDlcBatcher;
+    ::IDlcValidation&                                                  mDlcValidation;
+    ::IContentAcquisition&                                             mContentAcquisition;
+    ::IStoreCatalogRepository&                                         mStoreCatalogRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>               mEntitlementManager;
+    ::IClientInstance&                                                 mClientInstance;
+    ::ILevelListCache&                                                 mLevelListCache;
+    ::IDlcBatchModel*                                                  mDlcBatchModel;
+    uint64                                                             mDlcSizeToDownload;
+    uint64                                                             mDlcIdsToDownload;
+    ::std::shared_ptr<::DlcValidationState>                            mDlcState;
+    ::std::shared_ptr<bool>                                            mExistenceTracker;
+    ::std::function<void(::std::optional<::World::PackDownloadError>)> mOnCheckPackComplete;
+    ::std::function<void()>                                            mOnDownloadCompleteCallback;
+    ::std::function<void(uint64)>                                      mOnGetPackSizeCompleteCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldResourcePackDownloader& operator=(WorldResourcePackDownloader const&);
-    WorldResourcePackDownloader(WorldResourcePackDownloader const&);
-    WorldResourcePackDownloader();
 
 public:
     // virtual functions
@@ -76,6 +70,46 @@ public:
     virtual ::World::PackCheckResult
     checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool const isForRealms) const
         /*override*/;
+
+    virtual ~WorldResourcePackDownloader() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    _hasExpiredRealmsPlusSubscription(::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager> entitlementManager) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WorldResourcePackDownloader(
+        ::IDlcValidation&,
+        ::IContentAcquisition&,
+        ::IStoreCatalogRepository&,
+        ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>,
+        ::IClientInstance&,
+        ::ILevelListCache&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldResourcePackDownloader& operator=(WorldResourcePackDownloader const&);
+    WorldResourcePackDownloader();
+    WorldResourcePackDownloader(WorldResourcePackDownloader const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -98,6 +132,14 @@ public:
 
     MCNAPI ::World::PackCheckResult
     $checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool const isForRealms) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

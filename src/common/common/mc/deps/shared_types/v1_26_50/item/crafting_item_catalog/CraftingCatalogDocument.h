@@ -15,7 +15,7 @@ struct CraftingCatalogDocument {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_60::CraftingCatalogCategory>> mCategories;
+    ::std::vector<::SharedTypes::v1_21_60::CraftingCatalogCategory> mCategories;
     // NOLINTEND
 
 public:
@@ -39,7 +39,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -9,6 +9,7 @@ class HitboxComponent;
 // clang-format on
 
 namespace HitboxComponentSerialization {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void fromCompoundTag(::HitboxComponent& result, ::CompoundTag const& tag);

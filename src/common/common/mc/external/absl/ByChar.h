@@ -4,7 +4,7 @@
 
 namespace absl {
 
-class ByChar {
+class ByChar : public ::ll::IndirectReturn<ByChar> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -12,15 +12,22 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ByChar& operator=(ByChar const&);
-    ByChar(ByChar const&);
-    ByChar();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::std::string_view Find(::std::string_view text, uint64 pos) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ByChar(char);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ByChar& operator=(ByChar const&);
+    ByChar();
     // NOLINTEND
 };
 

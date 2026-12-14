@@ -15,8 +15,8 @@ class MutableContentItemCollection : public ::IVersionedContentItemCollection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ContentItemCollectionVersion>                                    mVersion;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::std::shared_ptr<::ContentItem>>>> mItems;
+    ::ContentItemCollectionVersion                                   mVersion;
+    ::std::vector<::gsl::not_null<::std::shared_ptr<::ContentItem>>> mItems;
     // NOLINTEND
 
 public:
@@ -28,6 +28,28 @@ public:
     ) const /*override*/;
 
     virtual ::ContentItemCollectionVersion getVersion() const /*override*/;
+
+    virtual ~MutableContentItemCollection() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void forceVersion();
+
+    MCNAPI ::std::vector<::gsl::not_null<::std::shared_ptr<::ContentItem>>> const& get() const;
+
+    MCNAPI void set(::std::vector<::gsl::not_null<::std::shared_ptr<::ContentItem>>>&& items);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

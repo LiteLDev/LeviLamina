@@ -5,12 +5,9 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
-#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/CreateOnRealmsError.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/CreateWorldError.h"
 #include "mc/client/gui/screens/ProgressScreenNavigation.h"
-#include "mc/client/network/realms/RealmId.h"
-#include "mc/client/network/realms/World.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/world/level/LevelListCacheObserver.h"
@@ -20,11 +17,11 @@
 class ContentAcquisition;
 class ILevelListCache;
 class WorldSettingsRules;
-struct LevelSummary;
 namespace OreUI { class IResourceAllowList; }
 namespace OreUI { class Router; }
 namespace OreUI { class WorldSettingsProvider_DEPRECATED; }
 namespace OreUI { struct LevelDataBindings; }
+struct LevelSummary;
 // clang-format on
 
 namespace OreUI {
@@ -57,41 +54,35 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                          mIsDirty;
-    ::ll::TypedStorage<1, 1, ::OreUI::CreateNewWorldFacet_DEPRECATED::FacetStatus>          mStatus;
-    ::ll::TypedStorage<8, 8, ::LevelSummary&>                                               mLevelSummary;
-    ::ll::TypedStorage<8, 8, ::WorldSettingsRules&>                                         mWorldSettingsRules;
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                            mLevelListCache;
-    ::ll::TypedStorage<4, 8, ::std::optional<::OreUI::CreateWorldError>>                    mCreateWorldError;
-    ::ll::TypedStorage<4, 8, ::std::optional<::OreUI::CreateOnRealmsError>>                 mCreateOnRealmsError;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                                 mTaskGroup;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                mCheckDlcError;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                mInputError;
-    ::ll::TypedStorage<1, 1, bool>                                                          mShowedAchievementWarning;
-    ::ll::TypedStorage<8, 8, ::OreUI::Router&>                                              mUiRouter;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUI::WorldSettingsProvider_DEPRECATED>> mWorldSettingsProvider;
-    ::ll::TypedStorage<8, 104, ::ui::ProgressScreenNavigation>                              mProgressScreenNavigation;
-    ::ll::TypedStorage<8, 720, ::Realms::World>                                             mRealmWorld;
-    ::ll::TypedStorage<4, 12, ::OreUI::FacetTaskTracker<::std::monostate>>                  mApplyTemplateTask;
-    ::ll::TypedStorage<1, 1, bool>                                                          mCreatingOnRealms;
-    ::ll::TypedStorage<1, 1, bool>                                                          mInWorldCreation;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>>   mResourceAllowList;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                mWorldPreviewImageOverride;
-    ::ll::TypedStorage<8, 8, ::Realms::RealmId>                                             mCreatedPreviewRealmId;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                                      mIsAlive;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ContentAcquisition>>          mContentAcquisition;
+    bool                                                         mIsDirty;
+    ::OreUI::CreateNewWorldFacet_DEPRECATED::FacetStatus         mStatus;
+    ::LevelSummary&                                              mLevelSummary;
+    ::WorldSettingsRules&                                        mWorldSettingsRules;
+    ::ILevelListCache&                                           mLevelListCache;
+    ::std::optional<::OreUI::CreateWorldError>                   mCreateWorldError;
+    ::std::optional<::OreUI::CreateOnRealmsError>                mCreateOnRealmsError;
+    ::TaskGroup                                                  mTaskGroup;
+    ::std::string                                                mCheckDlcError;
+    ::std::string                                                mInputError;
+    bool                                                         mShowedAchievementWarning;
+    ::OreUI::Router&                                             mUiRouter;
+    ::std::shared_ptr<::OreUI::WorldSettingsProvider_DEPRECATED> mWorldSettingsProvider;
+    ::ui::ProgressScreenNavigation                               mProgressScreenNavigation;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(608, 720)>             mRealmWorld;
+    ::ll::UntypedStorage<4, 12>                                  mApplyTemplateTask;
+    bool                                                         mCreatingOnRealms;
+    bool                                                         mInWorldCreation;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>   mResourceAllowList;
+    ::std::string                                                mWorldPreviewImageOverride;
+    ::ll::UntypedStorage<8, 8>                                   mCreatedPreviewRealmId;
+    ::std::shared_ptr<bool>                                      mIsAlive;
+    ::Bedrock::NotNullNonOwnerPtr<::ContentAcquisition>          mContentAcquisition;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CreateNewWorldFacet_DEPRECATED& operator=(CreateNewWorldFacet_DEPRECATED const&);
-    CreateNewWorldFacet_DEPRECATED(CreateNewWorldFacet_DEPRECATED const&);
-    CreateNewWorldFacet_DEPRECATED();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CreateNewWorldFacet_DEPRECATED() /*override*/ = default;
+    virtual ~CreateNewWorldFacet_DEPRECATED() /*override*/;
 
     virtual bool update() /*override*/;
 
@@ -112,7 +103,7 @@ public:
 
     MCNAPI void applyTemplate(::std::string const& worldTemplateId);
 
-    MCAPI void clearErrors();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void clearErrors();
 
     MCNAPI bool consumeResetFlag() const;
 
@@ -128,7 +119,7 @@ public:
 
     MCNAPI ::std::optional<::OreUI::CreateWorldError> const& getCreateWorldError() const;
 
-    MCAPI ::OreUI::LevelDataBindings& getLevelDataBindings() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::OreUI::LevelDataBindings& getLevelDataBindings() const;
 
     MCNAPI ::std::string const& getWorldPreviewImagePath() const;
 
@@ -138,7 +129,7 @@ public:
 
     MCNAPI bool isCreatingWorld() const;
 
-    MCAPI bool isEditorWorld() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool isEditorWorld() const;
 
     MCNAPI bool isRandomSeedAllowed() const;
 
@@ -154,15 +145,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CreateNewWorldFacet_DEPRECATED& operator=(CreateNewWorldFacet_DEPRECATED const&);
+    CreateNewWorldFacet_DEPRECATED();
+    CreateNewWorldFacet_DEPRECATED(CreateNewWorldFacet_DEPRECATED const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[23]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::OreUI::Router&                                             uiRouter,
         ::std::shared_ptr<::OreUI::WorldSettingsProvider_DEPRECATED> worldSettingsProvider,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>   resourceAllowList,
@@ -173,11 +178,27 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $update();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $update();
 
     MCNAPI void $onStorageChanged();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForLevelListCacheObserver();
+#endif
     // NOLINTEND
 };
 

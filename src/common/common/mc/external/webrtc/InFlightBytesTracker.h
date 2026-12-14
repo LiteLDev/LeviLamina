@@ -4,6 +4,10 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace webrtc { class DataSize; }
+namespace webrtc { struct NetworkRoute; }
+#endif
 namespace webrtc { struct PacketFeedback; }
 // clang-format on
 
@@ -17,32 +21,54 @@ public:
     // clang-format on
 
     // InFlightBytesTracker inner types define
-    struct NetworkRouteComparator {};
+    struct NetworkRouteComparator {
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator()(::webrtc::NetworkRoute const& a, ::webrtc::NetworkRoute const& b) const;
+#endif
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk2e246a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk7be817;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InFlightBytesTracker& operator=(InFlightBytesTracker const&);
-    InFlightBytesTracker(InFlightBytesTracker const&);
-    InFlightBytesTracker();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void RemoveInFlightPacketBytes(::webrtc::PacketFeedback const& packet);
-
+#if !defined(LL_PLAT_A)
     MCNAPI ~InFlightBytesTracker();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void AddInFlightPacketBytes(::webrtc::PacketFeedback const& packet);
+
+    MCNAPI ::webrtc::DataSize GetOutstandingData(::webrtc::NetworkRoute const& network_route) const;
+#endif
+
+    MCNAPI void RemoveInFlightPacketBytes(::webrtc::PacketFeedback const& packet);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    InFlightBytesTracker& operator=(InFlightBytesTracker const&);
+    InFlightBytesTracker();
+    InFlightBytesTracker(InFlightBytesTracker const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

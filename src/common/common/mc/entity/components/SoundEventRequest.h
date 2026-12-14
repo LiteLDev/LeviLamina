@@ -9,6 +9,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Block;
+#endif
 class StrictEntityContext;
 struct ActorDataFlagComponent;
 struct ActorDefinitionIdentifier;
@@ -27,74 +30,6 @@ public:
     // clang-format on
 
     // SoundEventRequest inner types define
-    struct ActorLocationData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 8> mUnk5be6b0;
-        ::ll::UntypedStorage<4, 4> mUnk68bc8c;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ActorLocationData& operator=(ActorLocationData const&);
-        ActorLocationData(ActorLocationData const&);
-        ActorLocationData();
-    };
-
-    struct PlainData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 176> mUnk2dde30;
-        ::ll::UntypedStorage<8, 8>   mUnk1e75b0;
-        ::ll::UntypedStorage<4, 4>   mUnk7d8120;
-        ::ll::UntypedStorage<4, 4>   mUnk36ff99;
-        ::ll::UntypedStorage<1, 1>   mUnk9a24f2;
-        ::ll::UntypedStorage<1, 1>   mUnkad3962;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        PlainData& operator=(PlainData const&);
-        PlainData(PlainData const&);
-        PlainData();
-    };
-
-    struct SoundData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkdd15c3;
-        ::ll::UntypedStorage<4, 4> mUnkff6589;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SoundData& operator=(SoundData const&);
-        SoundData(SoundData const&);
-        SoundData();
-    };
-
-    struct SynchronizedPlainData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 176> mUnka6339b;
-        ::ll::UntypedStorage<8, 8>   mUnkfb0b6a;
-        ::ll::UntypedStorage<4, 4>   mUnka2b904;
-        ::ll::UntypedStorage<4, 4>   mUnka2d7c8;
-        ::ll::UntypedStorage<1, 1>   mUnkf05fad;
-        ::ll::UntypedStorage<1, 1>   mUnk53aaf0;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SynchronizedPlainData& operator=(SynchronizedPlainData const&);
-        SynchronizedPlainData(SynchronizedPlainData const&);
-        SynchronizedPlainData();
-    };
-
     using PositionVariant = ::std::variant<::Vec3, ::SoundEventRequest::ActorLocationData>;
 
     using SoundDataVariant = ::std::variant<
@@ -102,19 +37,139 @@ public:
         ::SoundEventRequest::SoundData,
         ::SoundEventRequest::SynchronizedPlainData>;
 
+    struct ActorLocationData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<4, 8> mUnkb9bd0e;
+        ::ll::UntypedStorage<4, 4> mUnka89b2e;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ActorLocationData& operator=(ActorLocationData const&);
+        ActorLocationData();
+#endif
+        // NOLINTEND
+    };
+
+    struct PlainData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(176, 136)> mUnk9c12a7;
+        ::ll::UntypedStorage<8, 8>                       mUnkd52aff;
+        ::ll::UntypedStorage<4, 4>                       mUnk40d7f7;
+        ::ll::UntypedStorage<4, 4>                       mUnk953890;
+        ::ll::UntypedStorage<1, 1>                       mUnk9a24f2;
+        ::ll::UntypedStorage<1, 1>                       mUnkad3962;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~PlainData();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        PlainData& operator=(PlainData const&);
+        PlainData();
+#endif
+
+#if defined(LL_PLAT_A)
+        PlainData& operator=(PlainData const&);
+        PlainData();
+        PlainData(PlainData const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct SoundData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<4, 4> mUnke1e7db;
+        ::ll::UntypedStorage<4, 4> mUnkc8276b;
+        // NOLINTEND
+    };
+
+    struct SynchronizedPlainData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(176, 136)> mUnk664be0;
+        ::ll::UntypedStorage<8, 8>                       mUnk8d1187;
+        ::ll::UntypedStorage<4, 4>                       mUnkc44deb;
+        ::ll::UntypedStorage<4, 4>                       mUnk4211cf;
+        ::ll::UntypedStorage<1, 1>                       mUnkf05fad;
+        ::ll::UntypedStorage<1, 1>                       mUnk53aaf0;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~SynchronizedPlainData();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        SynchronizedPlainData& operator=(SynchronizedPlainData const&);
+        SynchronizedPlainData();
+#endif
+
+#if defined(LL_PLAT_A)
+        SynchronizedPlainData& operator=(SynchronizedPlainData const&);
+        SynchronizedPlainData();
+        SynchronizedPlainData(SynchronizedPlainData const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mEvent;
-    ::ll::TypedStorage<
-        8,
-        208,
-        ::std::variant<
-            ::SoundEventRequest::PlainData,
-            ::SoundEventRequest::SoundData,
-            ::SoundEventRequest::SynchronizedPlainData>>
-                                                                                              mData;
-    ::ll::TypedStorage<4, 16, ::std::variant<::Vec3, ::SoundEventRequest::ActorLocationData>> mPosition;
+    ::SharedTypes::Legacy::LevelSoundEvent mEvent;
+    ::std::variant<
+        ::SoundEventRequest::PlainData,
+        ::SoundEventRequest::SoundData,
+        ::SoundEventRequest::SynchronizedPlainData>
+                                                                   mData;
+    ::std::variant<::Vec3, ::SoundEventRequest::ActorLocationData> mPosition;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~SoundEventRequest();
+#endif
     // NOLINTEND
 
 public:
@@ -126,7 +181,8 @@ public:
         ::ActorUniqueID                        actorId,
         ::DimensionType                        dimension,
         ::SharedTypes::Legacy::LevelSoundEvent type,
-        ::Vec3 const&                          pos,
+        ::StrictEntityContext const&           entity,
+        ::SharedTypes::Legacy::ActorLocation   location,
         int                                    data,
         bool                                   isGlobal
     );
@@ -137,11 +193,32 @@ public:
         ::ActorUniqueID                        actorId,
         ::DimensionType                        dimension,
         ::SharedTypes::Legacy::LevelSoundEvent type,
-        ::StrictEntityContext const&           entity,
-        ::SharedTypes::Legacy::ActorLocation   location,
+        ::Vec3 const&                          pos,
         int                                    data,
         bool                                   isGlobal
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::SoundEventRequest> tryPlaySound(
+        ::ActorDataFlagComponent const&        actorData,
+        ::SharedTypes::Legacy::LevelSoundEvent type,
+        ::StrictEntityContext const&           entity,
+        ::SharedTypes::Legacy::ActorLocation   location,
+        float                                  volume,
+        float                                  pitch
+    );
+
+    MCNAPI static ::std::optional<::SoundEventRequest> tryPlaySound(
+        ::ActorDataFlagComponent const&        actorFlags,
+        ::ActorDefinitionIdentifier const&     identifier,
+        ::ActorUniqueID                        actorId,
+        ::DimensionType                        dimension,
+        ::SharedTypes::Legacy::LevelSoundEvent type,
+        ::StrictEntityContext const&           entity,
+        ::SharedTypes::Legacy::ActorLocation   location,
+        ::Block const&                         block
+    );
+#endif
 
     MCNAPI static ::std::optional<::SoundEventRequest> tryPlaySound(
         ::ActorDataFlagComponent const&        actorFlags,
@@ -153,5 +230,13 @@ public:
         ::SharedTypes::Legacy::ActorLocation   location,
         int                                    data
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/world/item/components/IItemComponentLegacyFactoryData.h"
 #include "mc/world/level/block/BlockDescriptor.h"
 #include "mc/world/level/storage/AllExperiments.h"
@@ -18,26 +17,32 @@ struct PlanterItemComponentLegacyFactoryData : public ::IItemComponentLegacyFact
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<0>>      mBlock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mAllowedUseBlocks;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mBlock;
+    ::std::vector<::BlockDescriptor>               mAllowedUseBlocks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlanterItemComponentLegacyFactoryData& operator=(PlanterItemComponentLegacyFactoryData const&);
-    PlanterItemComponentLegacyFactoryData(PlanterItemComponentLegacyFactoryData const&);
-    PlanterItemComponentLegacyFactoryData();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlanterItemComponentLegacyFactoryData() /*override*/;
+    virtual ~PlanterItemComponentLegacyFactoryData() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ::PlanterItemComponentLegacyFactoryData& operator=(::PlanterItemComponentLegacyFactoryData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PlanterItemComponentLegacyFactoryData& operator=(PlanterItemComponentLegacyFactoryData const&);
+    PlanterItemComponentLegacyFactoryData();
+    PlanterItemComponentLegacyFactoryData(PlanterItemComponentLegacyFactoryData const&);
+#endif
     // NOLINTEND
 
 public:
@@ -53,7 +58,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -15,13 +15,37 @@ class PlanksBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::WoodType> mWoodType;
+    ::WoodType mWoodType;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::string buildDescriptionId(::Block const&) const /*override*/;
+
+    virtual ~PlanksBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PlanksBlock(::std::string const& nameId, int id, ::WoodType woodType);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PlanksBlock(::std::string const& nameId, int id, ::WoodType woodType);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlanksBlock();
     // NOLINTEND
 
 public:
@@ -31,11 +55,17 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::WoodType woodType);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string $buildDescriptionId(::Block const&) const;
-
-
     // NOLINTEND
 
 public:

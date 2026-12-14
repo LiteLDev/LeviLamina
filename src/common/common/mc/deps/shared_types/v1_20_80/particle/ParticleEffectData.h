@@ -20,32 +20,40 @@ struct ParticleEffectData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 112, ::SharedTypes::v1_20_80::ParticleEffectDescription> mDescription;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_20_80::ParticleEffectComponents>   mComponents;
-    ::ll::TypedStorage<8, 24, ::std::optional<::std::map<::std::string, ::SharedTypes::v1_20_80::ParticleCurve>>>
-        mCurves;
-    ::ll::TypedStorage<8, 24, ::std::optional<::std::map<::std::string, ::SharedTypes::v1_20_80::ParticleEventNode>>>
-        mEvents;
+    ::SharedTypes::v1_20_80::ParticleEffectDescription                                     mDescription;
+    ::SharedTypes::v1_20_80::ParticleEffectComponents                                      mComponents;
+    ::std::optional<::std::map<::std::string, ::SharedTypes::v1_20_80::ParticleCurve>>     mCurves;
+    ::std::optional<::std::map<::std::string, ::SharedTypes::v1_20_80::ParticleEventNode>> mEvents;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ParticleEffectData();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI ParticleEffectData(::SharedTypes::v1_20_80::ParticleEffectData&&);
-#endif
-
     MCNAPI ParticleEffectData(::SharedTypes::v1_20_80::ParticleEffectData const&);
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ParticleEffectData();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_20_80::ParticleEffectData& operator=(::SharedTypes::v1_20_80::ParticleEffectData const&);
 
     MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleEffectData const&) const;
+#endif
 
-    MCAPI ~ParticleEffectData();
+#if defined(LL_PLAT_C)
+    MCNAPI ParticleEffectData(::SharedTypes::v1_20_80::ParticleEffectData&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_20_80::ParticleEffectData& operator=(::SharedTypes::v1_20_80::ParticleEffectData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ParticleEffectData& operator=(ParticleEffectData const&);
+#endif
     // NOLINTEND
 
 public:
@@ -63,17 +71,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::ParticleEffectData&&);
-#endif
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleEffectData const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::ParticleEffectData const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleEffectData&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

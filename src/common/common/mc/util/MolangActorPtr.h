@@ -7,10 +7,22 @@
 class Actor;
 // clang-format on
 
-struct MolangActorPtr {
+struct MolangActorPtr : public ::ll::IndirectReturn<MolangActorPtr> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor*> mActor;
+    ::Actor* mActor;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MolangActorPtr(::Actor*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MolangActorPtr();
     // NOLINTEND
 };

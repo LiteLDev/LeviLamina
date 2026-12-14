@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/application/app_extensions/AppExtensionsNonOwner.h"
+#include "mc/deps/application/app_extensions/IAppExtensionsNonOwner.h"
+#include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/world/module/IGameModuleShared.h"
 
 // auto generated forward declare list
@@ -24,6 +27,8 @@ public:
 
     virtual void
     registerServerInstanceHandler(::ServerInstanceEventCoordinator& serverInstanceCoordinator) /*override*/;
+
+    virtual ~VanillaGameModuleDedicatedServer() /*override*/ = default;
     // NOLINTEND
 
 public:

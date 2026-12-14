@@ -34,21 +34,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        minLimitPerlinNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        maxLimitPerlinNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        mainPerlinNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinSimplexNoise>> surfaceNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        scaleNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        depthNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinNoise>>        forestNoise;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinSimplexNoise>> mMaterialAdjNoise;
-    ::ll::TypedStorage<1, 1, ::BeardKernel>                           mBeardKernel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BiomeSource>>        mBiomeSource;
+    ::std::unique_ptr<::PerlinNoise>        minLimitPerlinNoise;
+    ::std::unique_ptr<::PerlinNoise>        maxLimitPerlinNoise;
+    ::std::unique_ptr<::PerlinNoise>        mainPerlinNoise;
+    ::std::unique_ptr<::PerlinSimplexNoise> surfaceNoise;
+    ::std::unique_ptr<::PerlinNoise>        scaleNoise;
+    ::std::unique_ptr<::PerlinNoise>        depthNoise;
+    ::std::unique_ptr<::PerlinNoise>        forestNoise;
+    ::std::unique_ptr<::PerlinSimplexNoise> mMaterialAdjNoise;
+    ::BeardKernel                           mBeardKernel;
+    ::std::unique_ptr<::BiomeSource>        mBiomeSource;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OverworldGenerator2d();
 
 public:
     // virtual functions
@@ -82,6 +78,8 @@ public:
 
     virtual ::std::optional<::XoroshiroPositionalRandomFactory> getXoroshiroPositionalRandomFactory() const
         /*override*/;
+
+    virtual ~OverworldGenerator2d() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -94,9 +92,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OverworldGenerator2d();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Dimension& dimension, uint seed, bool isLegacyWorld, ::Biome const* biomeOverride);
+    MCNAPI void* $constructor(::Dimension& dimension, uint seed, bool isLegacyWorld, ::Biome const* biomeOverride);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -129,7 +141,15 @@ public:
     );
 
     MCNAPI ::std::optional<::XoroshiroPositionalRandomFactory> $getXoroshiroPositionalRandomFactory() const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIPreliminarySurfaceProvider();
+#endif
     // NOLINTEND
 };

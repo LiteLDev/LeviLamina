@@ -19,13 +19,13 @@ class ContainerInteractionStateMachine {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::Node>                                                     mCurrentNode;
-    ::ll::TypedStorage<4, 4, ::NodeId>                                                     mCurrentNodeId;
-    ::ll::TypedStorage<4, 4, ::NodeId>                                                     mDefaultNodeId;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::Node>>                           mNodes;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::std::vector<::ButtonEdge>>>      mButtonEdges;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::std::vector<::PointerHeldEdge>>> mPointerHeldEdges;
-    ::ll::TypedStorage<4, 4, ::NodeId>                                                     mNodeChangeRequest;
+    ::Node                                                      mCurrentNode;
+    ::NodeId                                                    mCurrentNodeId;
+    ::NodeId                                                    mDefaultNodeId;
+    ::std::unordered_map<int, ::Node>                           mNodes;
+    ::std::unordered_map<int, ::std::vector<::ButtonEdge>>      mButtonEdges;
+    ::std::unordered_map<int, ::std::vector<::PointerHeldEdge>> mPointerHeldEdges;
+    ::NodeId                                                    mNodeChangeRequest;
     // NOLINTEND
 
 public:
@@ -33,21 +33,23 @@ public:
     // NOLINTBEGIN
     MCNAPI ContainerInteractionStateMachine();
 
+    MCNAPI ~ContainerInteractionStateMachine();
+
     MCNAPI ::ui::ViewRequest
     _changeState(::NodeId target, uint buttonId, ::std::string const& collectionName, int collectionIndex);
-
-    MCNAPI void addEdge(
-        ::NodeId                                                                  source,
-        ::NodeId                                                                  target,
-        ::std::function<bool(uint, ::ButtonEventType, ::std::string const&, int)> requirement,
-        int                                                                       priority
-    );
 
     MCNAPI void addEdge(
         ::NodeId                                                                              source,
         ::NodeId                                                                              target,
         ::std::function<bool(::PointerHeldScreenEventData const&, ::std::string const&, int)> requirement,
         int                                                                                   priority
+    );
+
+    MCNAPI void addEdge(
+        ::NodeId                                                                  source,
+        ::NodeId                                                                  target,
+        ::std::function<bool(uint, ::ButtonEventType, ::std::string const&, int)> requirement,
+        int                                                                       priority
     );
 
     MCNAPI void addNode(
@@ -57,6 +59,13 @@ public:
         bool                                                                defaultNode
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    forceNodeChange(::NodeId target, uint buttonId, ::std::string const& collectionName, int collectionIndex);
+
+    MCNAPI ::NodeId getCurrentNodeId() const;
+#endif
+
     MCNAPI ::ui::ViewRequest receiveEvent(
         ::PointerHeldScreenEventData const& pointerHeldEvent,
         ::std::string const&                collectionName,
@@ -65,11 +74,23 @@ public:
 
     MCNAPI ::ui::ViewRequest
     receiveEvent(uint buttonId, ::ButtonEventType buttonType, ::std::string const& collectionName, int collectionIndex);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void requestNodeChange(::NodeId id);
+
+    MCNAPI ::ui::ViewRequest resetToDefault(::std::string const& collectionName, int collectionIndex);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

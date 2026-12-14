@@ -8,6 +8,7 @@ namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 namespace ControlScheme {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void bindControlSchemeType(::cereal::ReflectionCtx& ctx);

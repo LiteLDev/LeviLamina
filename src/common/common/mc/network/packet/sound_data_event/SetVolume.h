@@ -8,7 +8,7 @@ struct SetVolume {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mVolume;
+    float mVolume;
     // NOLINTEND
 };
 

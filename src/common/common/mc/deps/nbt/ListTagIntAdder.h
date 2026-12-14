@@ -11,12 +11,22 @@ class ListTagIntAdder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ListTag>> mTag;
+    ::std::unique_ptr<::ListTag> mTag;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::ListTagIntAdder& operator()(int i);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ListTagIntAdder() = default;
+
+    explicit ListTagIntAdder(::std::unique_ptr<::ListTag>);
+
+    explicit ListTagIntAdder(int);
     // NOLINTEND
 };

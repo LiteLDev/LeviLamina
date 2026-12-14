@@ -14,9 +14,9 @@ namespace OreUI::Detail {
 class IProperty {
 public:
     // IProperty inner types define
-    using NameType = char const* const;
-
     using ListenerSignature = ::std::function<void()>;
+
+    using NameType = char const* const;
 
 public:
     // virtual functions
@@ -30,6 +30,20 @@ public:
     virtual ::Bedrock::PubSub::Subscription setObserver(::std::function<void()> const& observer) = 0;
 
     virtual void updateParent(::OreUI::Detail::IPropertyObject* parent) = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IProperty() = default;
+
+    IProperty(::OreUI::Detail::IProperty const&) = default;
+
+    IProperty(::OreUI::Detail::IProperty&&) = default;
+
+    ::OreUI::Detail::IProperty& operator=(::OreUI::Detail::IProperty const&) = default;
+
+    ::OreUI::Detail::IProperty& operator=(::OreUI::Detail::IProperty&&) = default;
     // NOLINTEND
 };
 

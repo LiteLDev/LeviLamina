@@ -4,15 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
-#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupData.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/ResultSensorEntryDefinition.h"
 #include "mc/deps/shared_types/v1_26_20/actor/brain/SensorResponseDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
-struct WorldBlockPosition;
-namespace SharedTypes::Brain { struct EntityRef; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -28,27 +25,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
-        mFoundEntityMemory;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>>
-        mSearchPosMemory;
-    ::ll::TypedStorage<8, 72, ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition>>
-        mSuccessResponse;
-    ::ll::TypedStorage<8, 72, ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition>>
-                                                                         mFailureResponse;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mTargetFilters;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                    mSearchRange;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>                                           mFoundEntityMemory;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>                                           mSearchPosMemory;
+    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition> mSuccessResponse;
+    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition> mFailureResponse;
+    ::SharedTypes::v1_21_20::FilterGroupData                                                 mTargetFilters;
+    ::Vec3                                                                                   mSearchRange;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FindNearestEntitySensorEntryDefinition();
 
 public:
     // member functions
@@ -57,13 +40,19 @@ public:
         ::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntitySensorEntryDefinition const&
     );
 
-    MCNAPI ::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntitySensorEntryDefinition&
-    operator=(::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntitySensorEntryDefinition&&);
+    MCNAPI ~FindNearestEntitySensorEntryDefinition();
 
     MCNAPI ::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntitySensorEntryDefinition&
     operator=(::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntitySensorEntryDefinition const&);
 
-    MCNAPI ~FindNearestEntitySensorEntryDefinition();
+    MCNAPI ::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntitySensorEntryDefinition&
+    operator=(::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntitySensorEntryDefinition&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI FindNearestEntitySensorEntryDefinition(
+        ::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntitySensorEntryDefinition&&
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -75,6 +64,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& FAILURE_RESPONSE_NAME();
 
     MCNAPI static ::std::string_view const& FOUND_ENTITY_MEMORY_NAME();
@@ -88,18 +78,24 @@ public:
     MCNAPI static ::std::string_view const& TARGET_FILTERS();
 
     MCNAPI static ::std::string_view const& TYPE_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntitySensorEntryDefinition const&);
+    MCNAPI void*
+    $constructor(::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntitySensorEntryDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::Brain::MemorySensors::FindNearestEntitySensorEntryDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

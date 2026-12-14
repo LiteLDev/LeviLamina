@@ -3,11 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/BaseMoveToBlockGoal.h"
+#include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
+#include "mc/world/level/BlockPos.h"
 
 // auto generated forward declare list
 // clang-format off
-class BlockPos;
 class BlockSource;
 class Item;
 class Mob;
@@ -18,16 +21,12 @@ class FertilizeFarmBlockGoal : public ::BaseMoveToBlockGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mNextFertilizeStartTick;
-    ::ll::TypedStorage<4, 4, int>    mMaxFertilizerUsage;
-    ::ll::TypedStorage<4, 4, int>    mSearchCooldownMaximumTicks;
-    ::ll::TypedStorage<4, 4, int>    mInventoryFertilizerIndex;
-    ::ll::TypedStorage<4, 4, int>    mTimesFertilized;
+    uint64 mNextFertilizeStartTick;
+    int    mMaxFertilizerUsage;
+    int    mSearchCooldownMaximumTicks;
+    int    mInventoryFertilizerIndex;
+    int    mTimesFertilized;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FertilizeFarmBlockGoal();
 
 public:
     // virtual functions
@@ -45,6 +44,8 @@ public:
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
 
     virtual bool isValidTarget(::BlockSource& region, ::BlockPos const& pos) /*override*/;
+
+    virtual ~FertilizeFarmBlockGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -56,9 +57,21 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FertilizeFarmBlockGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FertilizeFarmBlockGoal();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
@@ -77,8 +90,6 @@ public:
     MCNAPI void $appendDebugInfo(::std::string& str) const;
 
     MCNAPI bool $isValidTarget(::BlockSource& region, ::BlockPos const& pos);
-
-
     // NOLINTEND
 
 public:

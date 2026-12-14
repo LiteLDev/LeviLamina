@@ -16,18 +16,12 @@ struct ActorAcquiredItemEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor&>                mActor;
-    ::ll::TypedStorage<8, 128, ::ItemInstance const>  mItem;
-    ::ll::TypedStorage<4, 4, int>                     mAmountAcquired;
-    ::ll::TypedStorage<4, 4, ::ItemAcquisitionMethod> mAcquireMethod;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>        mSecondaryActorContext;
+    ::Actor&                mActor;
+    ::ItemInstance const    mItem;
+    int                     mAmountAcquired;
+    ::ItemAcquisitionMethod mAcquireMethod;
+    ::WeakEntityRef         mSecondaryActorContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorAcquiredItemEvent& operator=(ActorAcquiredItemEvent const&);
-    ActorAcquiredItemEvent(ActorAcquiredItemEvent const&);
-    ActorAcquiredItemEvent();
 
 public:
     // member functions
@@ -36,8 +30,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorAcquiredItemEvent& operator=(ActorAcquiredItemEvent const&);
+    ActorAcquiredItemEvent();
+    ActorAcquiredItemEvent(ActorAcquiredItemEvent const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

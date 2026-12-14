@@ -2,20 +2,26 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock::Http { class Request; }
 namespace Bedrock::Http { class Response; }
+#if !defined(LL_PLAT_A)
 namespace Bedrock::Http { struct WebServiceError; }
+#endif
 namespace Bedrock::Threading { struct DelayableTaskGroup; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
 // clang-format on
 
 namespace Bedrock::Http {
 
 class IWebService {
+public:
+    // IWebService inner types define
+#if !defined(LL_PLAT_A)
+    using Error = ::Bedrock::Http::WebServiceError;
+#endif
+
 public:
     // virtual functions
     // NOLINTBEGIN

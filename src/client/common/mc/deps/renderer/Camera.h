@@ -12,33 +12,73 @@ class Camera {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::MatrixStack> viewMatrixStack;
-    ::ll::TypedStorage<8, 64, ::MatrixStack> worldMatrixStack;
-    ::ll::TypedStorage<8, 64, ::MatrixStack> projectionMatrixStack;
-    ::ll::TypedStorage<4, 64, ::glm::mat4x4> mInverseViewMatrix;
-    ::ll::TypedStorage<4, 12, ::glm::vec3>   mRight;
-    ::ll::TypedStorage<4, 12, ::glm::vec3>   mUp;
-    ::ll::TypedStorage<4, 12, ::glm::vec3>   mForward;
-    ::ll::TypedStorage<4, 12, ::glm::vec3>   mPosition;
-    ::ll::TypedStorage<4, 4, float>          mAspectRatio;
-    ::ll::TypedStorage<4, 4, float>          mFov;
-    ::ll::TypedStorage<4, 4, float>          mZNear;
-    ::ll::TypedStorage<4, 4, float>          mZFar;
-    ::ll::TypedStorage<4, 192, ::Frustum>    mFrustum;
+    ::MatrixStack viewMatrixStack;
+    ::MatrixStack worldMatrixStack;
+    ::MatrixStack projectionMatrixStack;
+    ::glm::mat4x4 mInverseViewMatrix;
+    ::glm::vec3   mRight;
+    ::glm::vec3   mUp;
+    ::glm::vec3   mForward;
+    ::glm::vec3   mPosition;
+    float         mAspectRatio;
+    float         mFov;
+    float         mZNear;
+    float         mZFar;
+    ::Frustum     mFrustum;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void updateViewMatrixDependencies();
-
     MCNAPI ~Camera();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::glm::vec3 const& getForwardVector() const;
+
+    MCNAPI ::Frustum const& getFrustum() const;
+
+    MCNAPI ::glm::vec3 const& getPosition() const;
+
+    MCNAPI ::glm::mat4x4 getProjectionMatrix() const;
+
+    MCNAPI ::glm::vec3 const& getRightVector() const;
+
+    MCNAPI ::glm::vec3 const& getUpVector() const;
+
+    MCNAPI ::glm::mat4x4 getViewProjectionMatrix() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void updateViewMatrixDependencies();
+
+#if defined(LL_PLAT_A)
+    MCNAPI Camera();
+
+    MCNAPI Camera(::mce::Camera const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    Camera& operator=(Camera const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::mce::Camera const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

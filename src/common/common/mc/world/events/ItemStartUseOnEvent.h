@@ -11,10 +11,26 @@ struct ItemStartUseOnEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ItemInstance> mItemInstance;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mActor;
-    ::ll::TypedStorage<1, 1, uchar>            mFace;
-    ::ll::TypedStorage<4, 12, ::BlockPos>      mBlockPosition;
-    ::ll::TypedStorage<4, 12, ::BlockPos>      mBuildBlockPosition;
+    ::ItemInstance  mItemInstance;
+    ::WeakEntityRef mActor;
+    uchar           mFace;
+    ::BlockPos      mBlockPosition;
+    ::BlockPos      mBuildBlockPosition;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ItemStartUseOnEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

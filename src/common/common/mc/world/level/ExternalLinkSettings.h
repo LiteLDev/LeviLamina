@@ -6,26 +6,45 @@ struct ExternalLinkSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> url;
-    ::ll::TypedStorage<8, 32, ::std::string> displayName;
+    ::std::string url;
+    ::std::string displayName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExternalLinkSettings& operator=(ExternalLinkSettings const&);
-    ExternalLinkSettings();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ExternalLinkSettings(::ExternalLinkSettings const&);
 
     MCNAPI ::ExternalLinkSettings& operator=(::ExternalLinkSettings&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ExternalLinkSettings();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ExternalLinkSettings& operator=(ExternalLinkSettings const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ExternalLinkSettings const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ExternalLinkSettings const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

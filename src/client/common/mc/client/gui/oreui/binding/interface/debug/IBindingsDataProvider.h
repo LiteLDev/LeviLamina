@@ -25,6 +25,20 @@ public:
 
     virtual ::std::vector<::std::string> const& getUpdatedFacets() const = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IBindingsDataProvider() = default;
+
+    IBindingsDataProvider(::OreUI::Debug::IBindingsDataProvider const&) = default;
+
+    IBindingsDataProvider(::OreUI::Debug::IBindingsDataProvider&&) = default;
+
+    ::OreUI::Debug::IBindingsDataProvider& operator=(::OreUI::Debug::IBindingsDataProvider const&) = default;
+
+    ::OreUI::Debug::IBindingsDataProvider& operator=(::OreUI::Debug::IBindingsDataProvider&&) = default;
+    // NOLINTEND
 };
 
 } // namespace OreUI::Debug

@@ -13,7 +13,9 @@
 // clang-format off
 class ClientInstanceScreenModel;
 class ImmersiveReaderObserver;
+#if defined(LL_PLAT_C)
 class ImmersiveReaderToken;
+#endif
 // clang-format on
 
 class ImmersiveReaderScreenController : public ::ClientInstanceScreenController {
@@ -22,14 +24,6 @@ public:
     enum class ImmersiveReaderErrorType : schar {
         WebviewFailure  = 0,
         IdentityFailure = 1,
-    };
-
-    enum class ImmersiveReaderStatusCodes : schar {
-        StatusError   = -1,
-        LaunchFailure = 0,
-        RetryFailure  = 1,
-        Launched      = 2,
-        Loaded        = 3,
     };
 
     enum class ImmersiveReaderStage : schar {
@@ -41,25 +35,29 @@ public:
         Error         = 5,
     };
 
+    enum class ImmersiveReaderStatusCodes : schar {
+        StatusError   = -1,
+        LaunchFailure = 0,
+        RetryFailure  = 1,
+        Launched      = 2,
+        Loaded        = 3,
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mReaderText;
-    ::ll::TypedStorage<1, 1, ::ImmersiveReaderScreenController::ImmersiveReaderErrorType> mErrorType;
-    ::ll::TypedStorage<1, 1, bool>                                                        mErrorCausedRefresh;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                               mTaskGroup;
-    ::ll::TypedStorage<1, 1, ::ImmersiveReaderScreenController::ImmersiveReaderStage>     mImmersiveReaderStage;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ImmersiveReaderObserver>>                mObserver;
+    ::std::string                                               mReaderText;
+    ::ImmersiveReaderScreenController::ImmersiveReaderErrorType mErrorType;
+    bool                                                        mErrorCausedRefresh;
+    ::TaskGroup                                                 mTaskGroup;
+    ::ImmersiveReaderScreenController::ImmersiveReaderStage     mImmersiveReaderStage;
+    ::std::unique_ptr<::ImmersiveReaderObserver>                mObserver;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ImmersiveReaderScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ImmersiveReaderScreenController() /*override*/ = default;
+    virtual ~ImmersiveReaderScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag handleGameEventNotification(::ui::GameEventNotification notification) /*override*/;
 
@@ -78,15 +76,29 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ImmersiveReaderScreenController();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::unique_ptr<::ImmersiveReaderToken>& mReaderToken();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::std::string readerText);
+    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::std::string readerText);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -97,5 +109,15 @@ public:
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI ::ui::SceneType $getSceneType() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

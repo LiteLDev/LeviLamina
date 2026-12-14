@@ -15,36 +15,27 @@ namespace Telemetry::Legacy {
 
 class LegacyEventingListener : public ::Social::Events::AggregationEventListener {
 public:
-    // LegacyEventingListener inner types declare
-    // clang-format off
-    struct TELEMETRY_ENDPOINT;
-    // clang-format on
-
-    // LegacyEventingListener inner types define
-    struct TELEMETRY_ENDPOINT {};
-
-public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnkcdd796;
-    ::ll::UntypedStorage<8, 80> mUnkcc75ad;
-    ::ll::UntypedStorage<8, 8>  mUnk3f4db1;
-    ::ll::UntypedStorage<8, 24> mUnk1cf268;
-    ::ll::UntypedStorage<8, 8>  mUnk53c684;
-    ::ll::UntypedStorage<8, 32> mUnk14b661;
-    ::ll::UntypedStorage<8, 32> mUnk7d22a2;
+    ::ll::UntypedStorage<1, 1>                                       mUnk5f52f1;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnk4fdaa2;
+    ::ll::UntypedStorage<8, 8>                                       mUnkcca72d;
+    ::ll::UntypedStorage<8, 24>                                      mUnk8f2881;
+    ::ll::UntypedStorage<8, 8>                                       mUnk9f00f2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnk2c088d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mUnk7e4b47;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacyEventingListener& operator=(LegacyEventingListener const&);
-    LegacyEventingListener(LegacyEventingListener const&);
-    LegacyEventingListener();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual ~LegacyEventingListener() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ~LegacyEventingListener() /*override*/ = default;
+#endif
 
     virtual void sendEvent(::Social::Events::Event const& event) /*override*/;
 
@@ -58,9 +49,27 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI explicit LegacyEventingListener(::Core::Path logFileName);
 
     MCNAPI bool _sendBatch();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit LegacyEventingListener(::Core::Path logFileName);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LegacyEventingListener& operator=(LegacyEventingListener const&);
+    LegacyEventingListener();
+    LegacyEventingListener(LegacyEventingListener const&);
     // NOLINTEND
 
 public:
@@ -72,12 +81,23 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Core::Path logFileName);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Core::Path logFileName);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void $sendEvent(::Social::Events::Event const& event);
 
     MCNAPI int $getEventTagsFilter() const;
@@ -85,8 +105,7 @@ public:
     MCNAPI bool $_checkAgainstEventAllowlist(::Social::Events::Event const& event) const;
 
     MCNAPI void $_flushEventQueue();
-
-
+#endif
     // NOLINTEND
 };
 

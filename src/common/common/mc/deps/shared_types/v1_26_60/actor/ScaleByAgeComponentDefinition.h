@@ -13,8 +13,8 @@ struct ScaleByAgeComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mStartScale;
-    ::ll::TypedStorage<4, 4, float> mEndScale;
+    float mStartScale;
+    float mEndScale;
     // NOLINTEND
 
 public:
@@ -26,7 +26,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static float const& DEFAULT_END_SCALE();
+
+    MCNAPI static float const& DEFAULT_START_SCALE();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

@@ -13,8 +13,11 @@
 namespace webrtc { class OpenSSLSessionCache; }
 namespace webrtc { class SSLCertificateVerifier; }
 namespace webrtc { class SSLIdentity; }
-namespace webrtc { class Socket; }
 namespace webrtc { class SocketAddress; }
+struct ssl_ctx_st;
+struct ssl_session_st;
+struct ssl_st;
+struct x509_store_ctx_st;
 // clang-format on
 
 namespace webrtc {
@@ -27,12 +30,12 @@ public:
     // clang-format on
 
     // OpenSSLAdapter inner types define
-    enum class SSLState : int {
-        None       = 0,
-        Wait       = 1,
-        Connecting = 2,
-        Connected  = 3,
-        Error      = 4,
+    enum class SSLState : LL_PLATVAL_CA(int, uint){
+        SSL_NONE       = 0,
+        SSL_WAIT       = 1,
+        SSL_CONNECTING = 2,
+        SSL_CONNECTED  = 3,
+        SSL_ERROR      = 4,
     };
 
     class EarlyExitCatcher {
@@ -40,60 +43,80 @@ public:
         // member variables
         // NOLINTBEGIN
         ::ll::UntypedStorage<1, 1> mUnk4c6bef;
-        ::ll::UntypedStorage<8, 8> mUnk625a4e;
+        ::ll::UntypedStorage<8, 8> mUnk625596;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        EarlyExitCatcher& operator=(EarlyExitCatcher const&);
-        EarlyExitCatcher(EarlyExitCatcher const&);
-        EarlyExitCatcher();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI explicit EarlyExitCatcher(::webrtc::OpenSSLAdapter& adapter_ptr);
+#endif
+
         MCNAPI ~EarlyExitCatcher();
+
+#if defined(LL_PLAT_A)
+        MCNAPI void disable();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        explicit EarlyExitCatcher(::webrtc::OpenSSLAdapter& adapter_ptr);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        EarlyExitCatcher& operator=(EarlyExitCatcher const&);
+        EarlyExitCatcher();
+        EarlyExitCatcher(EarlyExitCatcher const&);
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::webrtc::OpenSSLAdapter& adapter_ptr);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk39814c;
-    ::ll::UntypedStorage<8, 8>  mUnk535b93;
-    ::ll::UntypedStorage<4, 4>  mUnk6f8221;
-    ::ll::UntypedStorage<8, 8>  mUnk6de02b;
-    ::ll::UntypedStorage<4, 4>  mUnk383f17;
-    ::ll::UntypedStorage<1, 1>  mUnk3be605;
-    ::ll::UntypedStorage<1, 1>  mUnkd53e1d;
-    ::ll::UntypedStorage<8, 24> mUnk8dea19;
-    ::ll::UntypedStorage<8, 8>  mUnkbb6627;
-    ::ll::UntypedStorage<8, 8>  mUnk60b23d;
-    ::ll::UntypedStorage<8, 32> mUnk69923b;
-    ::ll::UntypedStorage<4, 4>  mUnk4493d9;
-    ::ll::UntypedStorage<1, 1>  mUnk8f8f48;
-    ::ll::UntypedStorage<8, 24> mUnk40ab31;
-    ::ll::UntypedStorage<8, 24> mUnk82971a;
-    ::ll::UntypedStorage<1, 1>  mUnk26bbc8;
-    ::ll::UntypedStorage<8, 8>  mUnk771e71;
+    ::ll::UntypedStorage<8, 8>                     mUnkcf31b0;
+    ::ll::UntypedStorage<8, 8>                     mUnkf39730;
+    ::ll::UntypedStorage<4, 4>                     mUnk8d6d2b;
+    ::ll::UntypedStorage<8, 8>                     mUnk67328e;
+    ::ll::UntypedStorage<4, 4>                     mUnkc16335;
+    ::ll::UntypedStorage<1, 1>                     mUnk3be605;
+    ::ll::UntypedStorage<1, 1>                     mUnkd53e1d;
+    ::ll::UntypedStorage<8, 24>                    mUnka20184;
+    ::ll::UntypedStorage<8, 8>                     mUnk6e1c16;
+    ::ll::UntypedStorage<8, 8>                     mUnk9f5258;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk54010b;
+    ::ll::UntypedStorage<4, 4>                     mUnk467d6f;
+    ::ll::UntypedStorage<1, 1>                     mUnk8f8f48;
+    ::ll::UntypedStorage<8, 24>                    mUnk605235;
+    ::ll::UntypedStorage<8, 24>                    mUnk65228f;
+    ::ll::UntypedStorage<1, 1>                     mUnk26bbc8;
+    ::ll::UntypedStorage<8, 8>                     mUnkec53ad;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OpenSSLAdapter& operator=(OpenSSLAdapter const&);
-    OpenSSLAdapter(OpenSSLAdapter const&);
-    OpenSSLAdapter();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OpenSSLAdapter() /*override*/ = default;
+    virtual ~OpenSSLAdapter() /*override*/;
 
     virtual void SetIgnoreBadCert(bool ignore) /*override*/;
 
@@ -137,6 +160,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI OpenSSLAdapter(
+        ::webrtc::Socket*                 socket,
+        ::webrtc::OpenSSLSessionCache*    ssl_session_cache,
+        ::webrtc::SSLCertificateVerifier* ssl_cert_verifier
+    );
+
     MCNAPI int BeginSSL();
 
     MCNAPI void Cleanup();
@@ -147,16 +176,30 @@ public:
 
     MCNAPI void Error(::std::string_view context, int err, bool signal);
 
-    MCNAPI OpenSSLAdapter(
-        ::webrtc::Socket*                 socket,
-        ::webrtc::OpenSSLSessionCache*    ssl_session_cache,
-        ::webrtc::SSLCertificateVerifier* ssl_cert_verifier
-    );
+#if defined(LL_PLAT_A)
+    MCNAPI void OnTimeout();
+
+    MCNAPI bool SSLPostConnectionCheck(::ssl_st* ssl, ::std::string_view host);
+
+    MCNAPI int SSLVerifyInternal(int previous_status, ::ssl_st* ssl, ::x509_store_ctx_st* store);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OpenSSLAdapter& operator=(OpenSSLAdapter const&);
+    OpenSSLAdapter();
+    OpenSSLAdapter(OpenSSLAdapter const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool CleanupSSL();
+#endif
+
     MCNAPI static ::ssl_ctx_st* CreateContext(::webrtc::SSLMode mode, bool enable_cache);
 
     MCNAPI static bool InitializeSSL();
@@ -171,11 +214,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Socket*                 socket,
         ::webrtc::OpenSSLSessionCache*    ssl_session_cache,
         ::webrtc::SSLCertificateVerifier* ssl_cert_verifier
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -218,16 +269,20 @@ public:
     MCNAPI void $OnWriteEvent(::webrtc::Socket* socket);
 
     MCNAPI void $OnCloseEvent(::webrtc::Socket* socket, int err);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForHasSlots();
+    MCNAPI static void** $vftableForhas_slots();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForSocket();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

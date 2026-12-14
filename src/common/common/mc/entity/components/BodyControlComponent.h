@@ -11,6 +11,6 @@ class BodyControlComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BodyControl>> mBodyControl;
+    ::std::unique_ptr<::BodyControl> mBodyControl;
     // NOLINTEND
 };

@@ -9,7 +9,15 @@ struct RopePoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mOldPos;
-    ::ll::TypedStorage<4, 12, ::Vec3> mToNewPos;
+    ::Vec3 mOldPos;
+    ::Vec3 mToNewPos;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RopePoint() = default;
+
+    explicit RopePoint(::Vec3 const&);
     // NOLINTEND
 };

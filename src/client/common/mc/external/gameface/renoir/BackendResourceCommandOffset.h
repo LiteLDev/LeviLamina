@@ -4,19 +4,18 @@
 
 namespace renoir {
 
-struct BackendResourceCommandOffset {
+#if defined(LL_PLAT_C)
+struct BackendResourceCommandOffset
+#else
+struct alignas(8) BackendResourceCommandOffset
+#endif
+{
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk18b5de;
-    ::ll::UntypedStorage<4, 4> mUnk4833b2;
+    ::ll::UntypedStorage<4, 4> mUnka0f674;
+    ::ll::UntypedStorage<4, 4> mUnk5f4520;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BackendResourceCommandOffset& operator=(BackendResourceCommandOffset const&);
-    BackendResourceCommandOffset(BackendResourceCommandOffset const&);
-    BackendResourceCommandOffset();
 };
 
 } // namespace renoir

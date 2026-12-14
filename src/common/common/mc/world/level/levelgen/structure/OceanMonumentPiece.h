@@ -18,13 +18,9 @@ class OceanMonumentPiece : public ::StructurePiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                 mDoFill;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::RoomDefinition>> mRoomDefinition;
+    bool                                mDoFill;
+    ::std::shared_ptr<::RoomDefinition> mRoomDefinition;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OceanMonumentPiece();
 
 public:
     // virtual functions
@@ -38,6 +34,8 @@ public:
     virtual int getWorldX(int x, int z) /*override*/;
 
     virtual void addHardcodedSpawnAreas(::LevelChunk& chunk) const /*override*/;
+
+    virtual ~OceanMonumentPiece() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -59,19 +57,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OceanMonumentPiece() = default;
+
+    explicit OceanMonumentPiece(int);
+
+    OceanMonumentPiece(int&, ::BoundingBox&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static int const& mLeftWingIndex();
 
     MCNAPI static int const& mPenthouseIndex();
 
     MCNAPI static int const& mRightWingIndex();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         int                                 genDepth,
         int&                                orientation,
         ::std::shared_ptr<::RoomDefinition> roomDefinition,
@@ -79,6 +89,14 @@ public:
         int                                 roomHeight,
         int                                 roomDepth
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -91,7 +109,13 @@ public:
     MCNAPI int $getWorldX(int x, int z);
 
     MCNAPI void $addHardcodedSpawnAreas(::LevelChunk& chunk) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

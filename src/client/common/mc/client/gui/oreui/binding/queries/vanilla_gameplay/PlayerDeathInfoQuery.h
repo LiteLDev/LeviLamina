@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,20 +17,16 @@ class PlayerDeathInfoQuery : public ::OreUI::QueryBase<::OreUI::PlayerDeathInfoQ
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance const&>                          mClient;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mDeathInfo;
+    ::IClientInstance const&                         mClient;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mDeathInfo;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerDeathInfoQuery& operator=(PlayerDeathInfoQuery const&);
-    PlayerDeathInfoQuery(PlayerDeathInfoQuery const&);
-    PlayerDeathInfoQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void update(double) /*override*/;
+
+    virtual ~PlayerDeathInfoQuery() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -41,9 +36,25 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerDeathInfoQuery& operator=(PlayerDeathInfoQuery const&);
+    PlayerDeathInfoQuery();
+    PlayerDeathInfoQuery(PlayerDeathInfoQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -55,9 +66,15 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForIQuery();
+#endif
 
     MCNAPI static void** $vftableForPropertyObject();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

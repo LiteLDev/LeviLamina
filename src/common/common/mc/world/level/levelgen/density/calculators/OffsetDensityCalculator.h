@@ -7,24 +7,44 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class DensityAllocator;
 class DensityCalculators;
 class DensityVolume;
+#endif
 // clang-format on
 
 class OffsetDensityCalculator : public ::IDensityCalculator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ushort const> mInput;
-    ::ll::TypedStorage<4, 4, float const>  mOffset;
+#if !defined(LL_PLAT_A)
+    ushort const mInput;
+    float const  mOffset;
+#endif
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~OffsetDensityCalculator() /*override*/ = default;
 
     virtual void fill(::DensityVolume&, ::DensityAllocator&, ::DensityCalculators const&) const /*override*/;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    OffsetDensityCalculator(ushort, float);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OffsetDensityCalculator();
     // NOLINTEND
 };

@@ -14,22 +14,50 @@ struct BiomeNoiseGradientSurfaceData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>>                            mNonReplaceableBlocks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SerializedNoiseBlockSpecifier>> mGradientBlockRanges;
-    ::ll::TypedStorage<8, 64, ::SharedTypes::v1_26_30::NoiseDescriptor>       mNoiseDescriptor;
+    ::std::vector<uint>                            mNonReplaceableBlocks;
+    ::std::vector<::SerializedNoiseBlockSpecifier> mGradientBlockRanges;
+    ::SharedTypes::v1_26_30::NoiseDescriptor       mNoiseDescriptor;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~BiomeNoiseGradientSurfaceData();
+
     MCNAPI bool operator==(::BiomeNoiseGradientSurfaceData const& other) const;
 
-    MCNAPI ~BiomeNoiseGradientSurfaceData();
+#if defined(LL_PLAT_A)
+    MCNAPI BiomeNoiseGradientSurfaceData(::BiomeNoiseGradientSurfaceData const&);
+
+    MCNAPI ::BiomeNoiseGradientSurfaceData& operator=(::BiomeNoiseGradientSurfaceData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BiomeNoiseGradientSurfaceData() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    BiomeNoiseGradientSurfaceData& operator=(BiomeNoiseGradientSurfaceData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BiomeNoiseGradientSurfaceData const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

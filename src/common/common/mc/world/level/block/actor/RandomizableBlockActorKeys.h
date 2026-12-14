@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace RandomizableBlockActorKeys {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::string const& LOOT_TABLE();

@@ -6,6 +6,14 @@ struct CurrentStructureFeaturePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mCurrentStructureFeature;
+    ::std::string mCurrentStructureFeature;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CurrentStructureFeaturePacketPayload() = default;
+
+    explicit CurrentStructureFeaturePacketPayload(::std::string);
     // NOLINTEND
 };

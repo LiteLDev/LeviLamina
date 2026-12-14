@@ -4,18 +4,12 @@
 
 namespace webrtc {
 
-class ScopedTaskSafetyDetached {
+class ScopedTaskSafetyDetached : public ::ll::IndirectReturn<ScopedTaskSafetyDetached> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkd5b706;
+    ::ll::UntypedStorage<8, 8> mUnk51983f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScopedTaskSafetyDetached& operator=(ScopedTaskSafetyDetached const&);
-    ScopedTaskSafetyDetached(ScopedTaskSafetyDetached const&);
-    ScopedTaskSafetyDetached();
 
 public:
     // member functions
@@ -24,9 +18,28 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScopedTaskSafetyDetached() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScopedTaskSafetyDetached& operator=(ScopedTaskSafetyDetached const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScopedTaskSafetyDetached& operator=(ScopedTaskSafetyDetached const&);
+    ScopedTaskSafetyDetached(ScopedTaskSafetyDetached const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

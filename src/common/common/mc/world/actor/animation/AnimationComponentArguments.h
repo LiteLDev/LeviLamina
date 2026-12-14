@@ -14,13 +14,16 @@ struct AnimationComponentArguments {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::AnimationComponentGroupType> mAnimationComponentGroup;
-    ::ll::TypedStorage<8, 8, ::AnimationComponentID const&> mOwnerUUID;
+    ::AnimationComponentGroupType mAnimationComponentGroup;
+    ::AnimationComponentID const& mOwnerUUID;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     AnimationComponentArguments& operator=(AnimationComponentArguments const&);
-    AnimationComponentArguments(AnimationComponentArguments const&);
     AnimationComponentArguments();
+#endif
+    // NOLINTEND
 };

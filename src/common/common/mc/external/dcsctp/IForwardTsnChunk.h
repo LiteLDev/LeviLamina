@@ -4,11 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/external/dcsctp/AnyForwardTsnChunk.h"
+#include "mc/external/dcsctp/Chunk.h"
 #include "mc/external/dcsctp/TLVTrait.h"
 #include "mc/external/webrtc/ArrayView.h"
+#include "mc/external/webrtc/StrongAlias.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace dcsctp { class TSNTag; }
 namespace dcsctp { struct IForwardTsnChunkConfig; }
 // clang-format on
 
@@ -27,6 +30,21 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IForwardTsnChunk(
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>              new_cumulative_tsn,
+        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream> skipped_streams
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IForwardTsnChunk();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::dcsctp::IForwardTsnChunk> Parse(::webrtc::ArrayView<uchar const> data);
@@ -35,7 +53,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -44,8 +64,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

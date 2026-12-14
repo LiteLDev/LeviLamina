@@ -8,7 +8,9 @@
 // auto generated forward declare list
 // clang-format off
 class StoreCatalogItem;
+#if defined(LL_PLAT_C)
 class WorldTemplatePackManifest;
+#endif
 // clang-format on
 
 namespace World {
@@ -17,37 +19,53 @@ struct OwnedWorldTemplateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                     mLocalId;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mMarketplaceId;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mAcquiredDate;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mThumbnailPath;
-    ::ll::TypedStorage<1, 1, bool>                               mIsLocked;
-    ::ll::TypedStorage<1, 1, bool>                               mIsInstalled;
-    ::ll::TypedStorage<1, 1, bool>                               mIsPremium;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mCreator;
+    ::std::string                     mLocalId;
+    ::std::string                     mMarketplaceId;
+    ::std::string                     mName;
+    ::std::string                     mAcquiredDate;
+    ::Core::PathBuffer<::std::string> mThumbnailPath;
+    bool                              mIsLocked;
+    bool                              mIsInstalled;
+    bool                              mIsPremium;
+    ::std::string                     mCreator;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OwnedWorldTemplateData(OwnedWorldTemplateData const&);
-    OwnedWorldTemplateData();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~OwnedWorldTemplateData();
+
     MCNAPI ::std::string const& getCreator() const;
 
+#if defined(LL_PLAT_C)
     MCNAPI ::World::OwnedWorldTemplateData& operator=(::World::OwnedWorldTemplateData const&);
+#endif
 
-    MCNAPI ~OwnedWorldTemplateData();
+#if defined(LL_PLAT_A)
+    MCNAPI OwnedWorldTemplateData(::World::OwnedWorldTemplateData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    OwnedWorldTemplateData();
+    OwnedWorldTemplateData(OwnedWorldTemplateData const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    OwnedWorldTemplateData& operator=(OwnedWorldTemplateData const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::string
     _formatPackKeyword(::std::string const& rawName, ::WorldTemplatePackManifest const& manifest);
+#endif
 
     MCNAPI static ::World::OwnedWorldTemplateData fromStoreCatalogItem(::StoreCatalogItem const& itemData);
     // NOLINTEND
@@ -55,13 +73,27 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> DEFAULT_UNKNOWN_ID();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[8]> DEFAULT_UNKNOWN_ID();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::World::OwnedWorldTemplateData const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

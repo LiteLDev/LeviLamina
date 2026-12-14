@@ -6,5 +6,5 @@ enum class ServerTextEvent : uchar {
     PlayerSleeping    = 0,
     PlayerConnection  = 1,
     PlayerChangedSkin = 2,
-    Count             = 3,
+    _Count            = 3,
 };

@@ -24,21 +24,21 @@ class SocialInvitesQuery : public ::OreUI::QueryBase<::OreUI::SocialInvitesQuery
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 5064, ::std::optional<::std::variant<::OreUI::PartyReceivedInviteObject>>> mTopInviteProperty;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::InviteManager>>                            mInviteManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mTopInviteChangedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mInviterProfileSubscription;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::ProfileSystem>>                 mProfileSystem;
-    ::ll::TypedStorage<8, 8, ::World::WorldPlayerListTracker&>                            mWorldPlayerListTracker;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>>      mPartyProvider;
+    ::std::optional<::std::variant<::OreUI::PartyReceivedInviteObject>> mTopInviteProperty;
+    ::std::shared_ptr<::Social::InviteManager>                          mInviteManager;
+    ::Bedrock::PubSub::Subscription                                     mTopInviteChangedSubscription;
+    ::Bedrock::PubSub::Subscription                                     mInviterProfileSubscription;
+    ::std::shared_ptr<::Social::ProfileSystem>                          mProfileSystem;
+    ::World::WorldPlayerListTracker&                                    mWorldPlayerListTracker;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>          mResourceAllowList;
+    ::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>               mPartyProvider;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SocialInvitesQuery& operator=(SocialInvitesQuery const&);
-    SocialInvitesQuery(SocialInvitesQuery const&);
-    SocialInvitesQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SocialInvitesQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -49,9 +49,35 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SocialInvitesQuery& operator=(SocialInvitesQuery const&);
+    SocialInvitesQuery();
+    SocialInvitesQuery(SocialInvitesQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

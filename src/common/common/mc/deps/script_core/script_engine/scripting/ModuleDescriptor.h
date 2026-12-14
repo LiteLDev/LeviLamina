@@ -8,40 +8,56 @@ struct ModuleDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk8e16be;
-    ::ll::UntypedStorage<8, 16> mUnk456b76;
-    ::ll::UntypedStorage<8, 40> mUnk27e2ca;
-    ::ll::UntypedStorage<1, 1>  mUnka437da;
-    ::ll::UntypedStorage<1, 1>  mUnk8656a2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkb5b242;
+    ::ll::UntypedStorage<8, 16>                    mUnk54ac0c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkf5c200;
+    ::ll::UntypedStorage<1, 1>                     mUnka437da;
+    ::ll::UntypedStorage<1, 1>                     mUnk8656a2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ModuleDescriptor& operator=(ModuleDescriptor const&);
-    ModuleDescriptor();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ModuleDescriptor(::Scripting::ModuleDescriptor const&);
-
-    MCNAPI ::Scripting::ModuleDescriptor& operator=(::Scripting::ModuleDescriptor&&);
-
-    MCNAPI ::std::string toString() const;
+#endif
 
     MCNAPI ~ModuleDescriptor();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Scripting::ModuleDescriptor& operator=(::Scripting::ModuleDescriptor&&);
+#endif
+
+    MCNAPI ::std::string toString() const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ModuleDescriptor& operator=(ModuleDescriptor const&);
+    ModuleDescriptor();
+#endif
+
+#if defined(LL_PLAT_A)
+    ModuleDescriptor& operator=(ModuleDescriptor const&);
+    ModuleDescriptor();
+    ModuleDescriptor(ModuleDescriptor const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Scripting::ModuleDescriptor const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Scripting::ModuleDescriptor const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

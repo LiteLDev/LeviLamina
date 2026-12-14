@@ -5,10 +5,18 @@
 // auto generated inclusion list
 #include "mc/options/EducationEditionOffer.h"
 
-class EducationEditionOfferValue {
+class EducationEditionOfferValue : public ::ll::IndirectReturn<EducationEditionOfferValue> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::EducationEditionOffer> mValue;
+    ::EducationEditionOffer mValue;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EducationEditionOfferValue() = default;
+
+    explicit EducationEditionOfferValue(::EducationEditionOffer);
     // NOLINTEND
 };

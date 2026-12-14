@@ -6,7 +6,19 @@ struct MouseButtonBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> buttonName;
-    ::ll::TypedStorage<4, 4, int>            buttonNum;
+    ::std::string buttonName;
+    int           buttonNum;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MouseButtonBinding(::std::string const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MouseButtonBinding();
     // NOLINTEND
 };

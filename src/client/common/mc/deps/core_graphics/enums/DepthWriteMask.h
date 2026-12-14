@@ -4,6 +4,9 @@
 
 namespace mce {
 
-enum class DepthWriteMask : uchar {};
+enum class DepthWriteMask : uchar {
+    DepthWriteMaskNone = 0,
+    DepthWriteMaskAll  = 1,
+};
 
 }

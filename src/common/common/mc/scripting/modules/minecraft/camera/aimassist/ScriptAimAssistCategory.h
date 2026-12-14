@@ -2,15 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
-
 // auto generated forward declare list
 // clang-format off
 class ServerLevel;
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct EngineError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
 namespace SharedTypes::v1_21_50 { struct CameraAimAssistCategoryDefinition; }
 // clang-format on
 
@@ -20,8 +18,8 @@ class ScriptAimAssistCategory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::ServerLevel*>> mLevel;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mName;
+    ::gsl::not_null<::ServerLevel*> mLevel;
+    ::std::string                   mName;
     // NOLINTEND
 
 public:
@@ -42,6 +40,18 @@ public:
 
     MCNAPI ::Scripting::Result<::std::unordered_map<::std::string, int>, ::Scripting::EngineError>
     getEntityTypeFamilyPriorities() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptAimAssistCategory(::gsl::not_null<::ServerLevel*>, ::std::string);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptAimAssistCategory();
     // NOLINTEND
 
 public:

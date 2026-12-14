@@ -5,19 +5,50 @@
 // auto generated inclusion list
 #include "mc/deps/shared_types/v1_26_20/block/components/DeprecatedBaseTrigger.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_26_20::BlockDefinition {
 
 struct DeprecatedRandomTickingComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 88, ::SharedTypes::v1_26_20::BlockDefinition::DeprecatedBaseTrigger> mOnTimeDown;
+    ::SharedTypes::v1_26_20::BlockDefinition::DeprecatedBaseTrigger mOnTimeDown;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~DeprecatedRandomTickingComponent();
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string_view const& NameId();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -24,22 +24,23 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::ActorUniqueID,
-            ::std::optional<::Vec3>,
-            ::PlayerLocationReceiver::ActorUniqueIDCompare,
-            ::std::vector<::ActorUniqueID>,
-            ::std::vector<::std::optional<::Vec3>>>>
+    ::brstd::flat_map<
+        ::ActorUniqueID,
+        ::std::optional<::Vec3>,
+        ::PlayerLocationReceiver::ActorUniqueIDCompare,
+        ::std::vector<::ActorUniqueID>,
+        ::std::vector<::std::optional<::Vec3>>>
         mCurrentPlayerLocationData;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void hideAllPlayers();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void hidePlayer(::ActorUniqueID const& id);
 
     MCNAPI void updatePlayer(::ActorUniqueID const& id, ::Vec3 const& pos);

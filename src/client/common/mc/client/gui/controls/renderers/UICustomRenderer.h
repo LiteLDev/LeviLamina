@@ -22,13 +22,19 @@ class UICustomRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mPropagatedAlpha;
+    float mPropagatedAlpha;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    virtual ~UICustomRenderer();
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ~UICustomRenderer() = default;
+#endif
 
     virtual void preRenderSetup(::UIRenderContext& renderContext);
 
@@ -60,9 +66,41 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void setPropagatedAlpha(float a);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UICustomRenderer() = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static float getZOffset(int zOrder);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void $preRenderSetup(::UIRenderContext& renderContext);
+#endif
 
     MCNAPI bool $update(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene);
 
@@ -88,6 +126,8 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

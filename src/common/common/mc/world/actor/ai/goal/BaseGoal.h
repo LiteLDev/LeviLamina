@@ -13,9 +13,9 @@ class BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
-    ::ll::TypedStorage<4, 4, int>            mRequiredControlFlags;
-    ::ll::TypedStorage<2, 2, ushort>         mTypeId;
+    ::std::string mName;
+    int           mRequiredControlFlags;
+    ushort        mTypeId;
     // NOLINTEND
 
 public:
@@ -45,9 +45,45 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BaseGoal(::std::string name, ::GoalId const& goalId);
+
+    MCNAPI int getRequiredControlFlags() const;
+
+    MCNAPI void setRequiredControlFlags(int requiredControlFlags);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BaseGoal() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    BaseGoal();
+#endif
+
+#if !defined(LL_PLAT_A)
+    BaseGoal(::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -68,8 +104,6 @@ public:
     MCNAPI void $onPlayerDimensionChanged(::Player* player, ::DimensionType fromDimension, ::DimensionType toDimension);
 
     MCNAPI ::GoalId $getGoalId() const;
-
-
     // NOLINTEND
 
 public:

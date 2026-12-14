@@ -9,10 +9,22 @@ struct EmulatedScreenSize {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int const>              w;
-    ::ll::TypedStorage<4, 4, int const>              h;
-    ::ll::TypedStorage<4, 4, ::UIScalingRules const> scalingRules;
-    ::ll::TypedStorage<8, 32, ::std::string const>   desc;
-    ::ll::TypedStorage<4, 4, int const>              dpi;
+    int const              w;
+    int const              h;
+    ::UIScalingRules const scalingRules;
+    ::std::string const    desc;
+    int const              dpi;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EmulatedScreenSize(int const, int const, int const, ::UIScalingRules const, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EmulatedScreenSize();
     // NOLINTEND
 };

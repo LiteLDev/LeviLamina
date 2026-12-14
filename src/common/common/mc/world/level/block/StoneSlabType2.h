@@ -11,5 +11,5 @@ enum class StoneSlabType2 : int {
     MossyCobblestone = 5,
     SmoothSandstone  = 6,
     RedNetherBrick   = 7,
-    Count            = 8,
+    _count           = 8,
 };

@@ -11,43 +11,59 @@ class InMemoryWritableFile : public ::leveldb::WritableFile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkeee101;
+    ::ll::UntypedStorage<8, 16> mUnk689b22;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InMemoryWritableFile& operator=(InMemoryWritableFile const&);
-    InMemoryWritableFile(InMemoryWritableFile const&);
-    InMemoryWritableFile();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InMemoryWritableFile() /*override*/ = default;
+    virtual ~InMemoryWritableFile();
 
-    virtual ::leveldb::Status Append(::leveldb::Slice const& data) /*override*/;
+    virtual ::leveldb::Status Append(::leveldb::Slice const& data);
 
-    virtual ::leveldb::Status Close() /*override*/;
+    virtual ::leveldb::Status Close();
 
-    virtual ::leveldb::Status Flush() /*override*/;
+    virtual ::leveldb::Status Flush();
 
-    virtual ::leveldb::Status Sync() /*override*/;
+    virtual ::leveldb::Status Sync();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI explicit InMemoryWritableFile(::std::shared_ptr<::InMemoryFile> file);
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    explicit InMemoryWritableFile(::std::shared_ptr<::InMemoryFile> file);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InMemoryWritableFile& operator=(InMemoryWritableFile const&);
+    InMemoryWritableFile();
+    InMemoryWritableFile(InMemoryWritableFile const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::shared_ptr<::InMemoryFile> file);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::std::shared_ptr<::InMemoryFile> file);
 #endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -60,13 +76,13 @@ public:
     MCNAPI ::leveldb::Status $Flush();
 
     MCNAPI ::leveldb::Status $Sync();
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

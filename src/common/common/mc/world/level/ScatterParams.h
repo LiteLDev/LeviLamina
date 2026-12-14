@@ -17,10 +17,10 @@
 class IRandom;
 class Random;
 class RenderParams;
-struct BiomeScatterParamData;
-struct BiomeStringList;
 namespace SharedTypes::v1_21_10 { struct CoordinateRangeData; }
 namespace SharedTypes::v1_21_10 { struct ScatterParamsData; }
+struct BiomeScatterParamData;
+struct BiomeStringList;
 // clang-format on
 
 class ScatterParams {
@@ -42,9 +42,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::ExpressionNode> mChancePercent;
-        ::ll::TypedStorage<4, 4, int>               mNumerator;
-        ::ll::TypedStorage<4, 4, int>               mDenominator;
+        ::ExpressionNode mChancePercent;
+        int              mNumerator;
+        int              mDenominator;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~ChanceInformation();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -52,26 +68,26 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::ExpressionNode>                               mMinOrSingleValue;
-        ::ll::TypedStorage<8, 16, ::ExpressionNode>                               mMax;
-        ::ll::TypedStorage<4, 4, uint>                                            mGridStepSize;
-        ::ll::TypedStorage<4, 4, uint>                                            mGridOffset;
-        ::ll::TypedStorage<4, 4, ::SharedTypes::v1_21_10::RandomDistributionType> mDistribution;
-        ::ll::TypedStorage<4, 12, ::std::optional<::IntRange>>                    mFastPathRange;
+        ::ExpressionNode                                mMinOrSingleValue;
+        ::ExpressionNode                                mMax;
+        uint                                            mGridStepSize;
+        uint                                            mGridOffset;
+        ::SharedTypes::v1_21_10::RandomDistributionType mDistribution;
+        ::std::optional<::IntRange>                     mFastPathRange;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI int _eval(int evaluatedMin, int evaluatedMax, uint& stepIndex, ::Random& random) const;
-
         MCNAPI ~CoordinateRange();
+
+        MCNAPI int _eval(int evaluatedMin, int evaluatedMax, uint& stepIndex, ::Random& random) const;
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -79,40 +95,58 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::RenderParams&>        mMolangParams;
-        ::ll::TypedStorage<8, 8, ::Random&>              mRandom;
-        ::ll::TypedStorage<8, 8, ::ScatterParams const&> mScatterParams;
-        ::ll::TypedStorage<4, 12, ::BlockPos>            mOrigin;
-        ::ll::TypedStorage<4, 4, uint>                   mIterations;
+        ::RenderParams&        mMolangParams;
+        ::Random&              mRandom;
+        ::ScatterParams const& mScatterParams;
+        ::BlockPos             mOrigin;
+        uint                   mIterations;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool empty();
+
+        MCNAPI ::BlockPos nextPos();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ScatteredPositions(::ScatterParams const&, ::RenderParams&, ::Random&);
+
+        ScatteredPositions(::ScatterParams::ScatteredPositions const&) = default;
+
+        ScatteredPositions(::ScatterParams::ScatteredPositions&&) = default;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         ScatteredPositions& operator=(ScatteredPositions const&);
-        ScatteredPositions(ScatteredPositions const&);
         ScatteredPositions();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 168, ::ScatterParams::CoordinateRange[3]>              mCoordinateRanges;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_21_10::CoordinateEvaluationOrder> mEvalOrder;
-    ::ll::TypedStorage<8, 24, ::ScatterParams::ChanceInformation>                mScatterChance;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                                  mIterations;
+    ::ScatterParams::CoordinateRange                   mCoordinateRanges[3];
+    ::SharedTypes::v1_21_10::CoordinateEvaluationOrder mEvalOrder;
+    ::ScatterParams::ChanceInformation                 mScatterChance;
+    ::ExpressionNode                                   mIterations;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScatterParams& operator=(ScatterParams const&);
-    ScatterParams();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ScatterParams(::ScatterParams const&);
+
     MCNAPI ScatterParams(::ScatterParams&&);
 
-    MCNAPI ScatterParams(::ScatterParams const&);
+    MCNAPI ~ScatterParams();
 
     MCNAPI void fillFromData(
         ::SharedTypes::v1_21_10::ScatterParamsData const& data,
@@ -123,12 +157,19 @@ public:
     MCNAPI void
     readSerializedScatterParamData(::BiomeScatterParamData const& data, ::BiomeStringList const& stringList);
 
-    MCAPI ::ScatterParams::ScatteredPositions
-    scatter(::RenderParams& molangParams, ::BlockPos const& pos, ::Random& random) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ScatterParams::ScatteredPositions scatter(
+        ::RenderParams&   molangParams,
+        ::BlockPos const& pos,
+        ::Random&         random
+    ) const;
 
     MCNAPI void serializeScatterParamData(::BiomeScatterParamData& data, ::BiomeStringList& stringList) const;
+    // NOLINTEND
 
-    MCNAPI ~ScatterParams();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScatterParams& operator=(ScatterParams const&);
     // NOLINTEND
 
 public:
@@ -157,14 +198,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScatterParams&&);
+    MCNAPI void* $constructor(::ScatterParams const&);
 
-    MCNAPI void* $ctor(::ScatterParams const&);
+    MCNAPI void* $constructor(::ScatterParams&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

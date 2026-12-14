@@ -28,18 +28,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>            mSourceContainerTypes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>            mDestinationContainerTypes;
-    ::ll::TypedStorage<4, 4, uint>                                         mMaxStackSize;
-    ::ll::TypedStorage<4, 4, float>                                        mInteractionTime;
-    ::ll::TypedStorage<1, 1, bool>                                         mAllowSimultaneousInteraction;
-    ::ll::TypedStorage<4, 4, ::TransportItemsGoalSettings::SearchStrategy> mSearchStrategy;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                       mSearchDistance;
-    ::ll::TypedStorage<4, 4, uint>                                         mMaxVisitedContainers;
-    ::ll::TypedStorage<4, 4, uint>                                         mIdleCooldown;
-    ::ll::TypedStorage<4, 4, ::TransportItemsGoalSettings::PlaceStrategy>  mPlaceStrategy;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>>             mAllowedItems;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>>             mDisallowedItems;
+    ::std::vector<::BlockDescriptor>             mSourceContainerTypes;
+    ::std::vector<::BlockDescriptor>             mDestinationContainerTypes;
+    uint                                         mMaxStackSize;
+    float                                        mInteractionTime;
+    bool                                         mAllowSimultaneousInteraction;
+    ::TransportItemsGoalSettings::SearchStrategy mSearchStrategy;
+    ::Vec2                                       mSearchDistance;
+    uint                                         mMaxVisitedContainers;
+    uint                                         mIdleCooldown;
+    ::TransportItemsGoalSettings::PlaceStrategy  mPlaceStrategy;
+    ::std::vector<::ItemDescriptor>              mAllowedItems;
+    ::std::vector<::ItemDescriptor>              mDisallowedItems;
     // NOLINTEND
 
 public:
@@ -51,6 +51,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

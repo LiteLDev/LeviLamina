@@ -9,8 +9,14 @@ struct GoatVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mShouldBowHead;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mGoatHasRightHorn;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mGoatHasLeftHorn;
+    ::MolangVariableIndex mShouldBowHead;
+    ::MolangVariableIndex mGoatHasRightHorn;
+    ::MolangVariableIndex mGoatHasLeftHorn;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GoatVariableIndexComponent() = default;
     // NOLINTEND
 };

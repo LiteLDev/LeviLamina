@@ -6,6 +6,6 @@ struct OverlappingControlsEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> overlappingControlsExist;
+    bool overlappingControlsExist;
     // NOLINTEND
 };

@@ -18,8 +18,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::LabTablePacketPayload::Type> mType;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                   mPos;
-    ::ll::TypedStorage<1, 1, ::LabTableReactionType>        mReaction;
+    ::LabTablePacketPayload::Type mType;
+    ::BlockPos                    mPos;
+    ::LabTableReactionType        mReaction;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LabTablePacketPayload() = default;
+
+    LabTablePacketPayload(::BlockPos const&, ::LabTableReactionType);
+
+    LabTablePacketPayload(::LabTablePacketPayload::Type, ::BlockPos const&);
     // NOLINTEND
 };

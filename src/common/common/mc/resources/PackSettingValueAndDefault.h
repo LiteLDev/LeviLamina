@@ -6,15 +6,9 @@ struct PackSettingValueAndDefault {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnk6f43ab;
-    ::ll::UntypedStorage<8, 40> mUnkd3052a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk696222;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk62f7fa;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackSettingValueAndDefault& operator=(PackSettingValueAndDefault const&);
-    PackSettingValueAndDefault(PackSettingValueAndDefault const&);
-    PackSettingValueAndDefault();
 
 public:
     // member functions
@@ -23,8 +17,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackSettingValueAndDefault& operator=(PackSettingValueAndDefault const&);
+    PackSettingValueAndDefault();
+    PackSettingValueAndDefault(PackSettingValueAndDefault const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

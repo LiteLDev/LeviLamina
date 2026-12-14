@@ -22,16 +22,12 @@ class PlayerLimboActorManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ActorUniqueID, ::std::vector<::std::unique_ptr<::CompoundTag>>>>
-                                                                                   mOwnedActorsDimensionTransferLimbo;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::LevelStorage> const> mLevelStorage;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ActorManager>>       mActorManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ActorFactory> const> mActorFactory;
+    ::std::unordered_map<::ActorUniqueID, ::std::vector<::std::unique_ptr<::CompoundTag>>>
+                                                        mOwnedActorsDimensionTransferLimbo;
+    ::Bedrock::NotNullNonOwnerPtr<::LevelStorage> const mLevelStorage;
+    ::Bedrock::NotNullNonOwnerPtr<::ActorManager>       mActorManager;
+    ::Bedrock::NotNullNonOwnerPtr<::ActorFactory> const mActorFactory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerLimboActorManager();
 
 public:
     // member functions
@@ -41,6 +37,8 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::ActorManager> actorManager,
         ::Bedrock::NotNullNonOwnerPtr<::ActorFactory> actorFactory
     );
+
+    MCNAPI ~PlayerLimboActorManager();
 
     MCNAPI void clearOwnedEntityLimboForPlayer(::ActorUniqueID playerId);
 
@@ -54,8 +52,12 @@ public:
     );
 
     MCNAPI void transferActorToOwnedEntityLimbo(::ActorUniqueID playerUniqueID, ::Actor& actor);
+    // NOLINTEND
 
-    MCNAPI ~PlayerLimboActorManager();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerLimboActorManager();
     // NOLINTEND
 
 public:
@@ -67,7 +69,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::LevelStorage> levelStorage,
         ::Bedrock::NotNullNonOwnerPtr<::ActorManager> actorManager,
         ::Bedrock::NotNullNonOwnerPtr<::ActorFactory> actorFactory
@@ -77,6 +79,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

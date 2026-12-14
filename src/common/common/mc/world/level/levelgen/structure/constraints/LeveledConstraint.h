@@ -17,18 +17,14 @@ class LeveledConstraint : public ::IStructureConstraint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                        mMaxSteepness;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>> mFoundationOffsets;
+    int                       mMaxSteepness;
+    ::std::vector<::BlockPos> mFoundationOffsets;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LeveledConstraint();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LeveledConstraint() /*override*/ = default;
+    virtual ~LeveledConstraint() /*override*/;
 
     virtual bool isSatisfied(
         ::IBlockWorldGenAPI const& target,
@@ -45,9 +41,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LeveledConstraint();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::StructureTemplate& structure, int groundLevel);
+    MCNAPI void* $constructor(::StructureTemplate& structure, int groundLevel);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -59,7 +67,13 @@ public:
         ::Rotation const&          structureRot,
         ::BlockPos const&          centeringOffset
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

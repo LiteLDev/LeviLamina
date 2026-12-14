@@ -8,14 +8,26 @@ struct PackDownloadErrorDataBindings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                mStorageSpaceNeeded;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mPackTitles;
+    ::std::string                mStorageSpaceNeeded;
+    ::std::vector<::std::string> mPackTitles;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::std::vector<::std::string> const& getPackTitles() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~PackDownloadErrorDataBindings();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

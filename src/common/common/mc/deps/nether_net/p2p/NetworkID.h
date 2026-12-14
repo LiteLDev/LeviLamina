@@ -8,7 +8,29 @@ struct NetworkID {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mValue;
+    uint64 mValue;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit NetworkID(::std::string const&);
+
+    explicit NetworkID(uint64);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkID();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::NetherNet::P2P::NetworkID CreateRandom();
+#endif
     // NOLINTEND
 };
 

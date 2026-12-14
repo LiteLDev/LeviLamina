@@ -4,6 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/BedrockLoadContext.h"
+#include "mc/molang/MolangVersion.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace CerealHelpers { class FileReferenceLoader; }
+namespace cereal { struct ReflectionCtx; }
+// clang-format on
 
 namespace CerealHelpers {
 
@@ -11,29 +18,44 @@ class FileReferenceLoadContext : public ::BedrockLoadContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk6e26f3;
-    ::ll::UntypedStorage<8, 8>  mUnkf1bca8;
+    ::ll::UntypedStorage<8, 16> mUnke53a14;
+    ::ll::UntypedStorage<8, 8>  mUnk7208ad;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileReferenceLoadContext& operator=(FileReferenceLoadContext const&);
-    FileReferenceLoadContext(FileReferenceLoadContext const&);
-    FileReferenceLoadContext();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~FileReferenceLoadContext();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FileReferenceLoadContext(::MolangVersion, ::CerealHelpers::FileReferenceLoader&&, ::cereal::ReflectionCtx const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    FileReferenceLoadContext& operator=(FileReferenceLoadContext const&);
+    FileReferenceLoadContext();
+#endif
+
+#if !defined(LL_PLAT_S)
+    FileReferenceLoadContext& operator=(FileReferenceLoadContext const&);
+    FileReferenceLoadContext();
+    FileReferenceLoadContext(FileReferenceLoadContext const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

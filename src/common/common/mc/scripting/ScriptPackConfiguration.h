@@ -14,33 +14,48 @@ class ScriptPackConfiguration {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::Json::Value>> mPackVariables;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::string>> mPackSecrets;
-    ::ll::TypedStorage<8, 96, ::ScriptPackPermissions>                            mPackPermisions;
+    ::std::unordered_map<::std::string, ::Json::Value> mPackVariables;
+    ::std::unordered_map<::std::string, ::std::string> mPackSecrets;
+    ::ScriptPackPermissions                            mPackPermisions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPackConfiguration& operator=(ScriptPackConfiguration const&);
-    ScriptPackConfiguration();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptPackConfiguration(::ScriptPackConfiguration const&);
+#endif
 
     MCNAPI ~ScriptPackConfiguration();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptPackPermissions& getPermissions();
+
+    MCNAPI ::ScriptPackPermissions const& getPermissions() const;
+
+    MCNAPI ::std::unordered_map<::std::string, ::std::string> const& getSecrets() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptPackConfiguration& operator=(ScriptPackConfiguration const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptPackConfiguration const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptPackConfiguration const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

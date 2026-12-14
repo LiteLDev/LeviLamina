@@ -7,6 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class ItemStack;
 // clang-format on
 
@@ -16,8 +17,20 @@ struct ScriptActorItemPickupAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mActor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>>               mItems;
+    ::ScriptModuleMinecraft::ScriptActorData mActor;
+    ::std::vector<::ItemStack>               mItems;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptActorItemPickupAfterEventIntermediateData(::Actor const&, ::ItemStack);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptActorItemPickupAfterEventIntermediateData();
     // NOLINTEND
 };
 

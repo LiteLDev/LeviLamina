@@ -25,37 +25,25 @@ struct WorldPlayerInfoBindings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                          mId;
-    ::ll::TypedStorage<8, 32, ::std::string>                           mIdString;
-    ::ll::TypedStorage<8, 16, ::mce::UUID>                             mPlayerUUID;
-    ::ll::TypedStorage<8, 32, ::std::string>                           mXUID;
-    ::ll::TypedStorage<8, 32, ::std::string>                           mPlatformOnlineId;
-    ::ll::TypedStorage<8, 32, ::std::string>                           mPlayerName;
-    ::ll::TypedStorage<8, 176, ::OreUI::AllowListProfileImage>         mProfileImage;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>                  mPlatformImage;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>         mProfileSubscription;
-    ::ll::TypedStorage<1, 2, ::std::optional<::PlayerPermissionLevel>> mPermissionLevel;
-    ::ll::TypedStorage<1, 1, ::OreUI::ConnectionType>                  mConnectionType;
-    ::ll::TypedStorage<4, 4, ::BuildPlatform>                          mPlatform;
-    ::ll::TypedStorage<1, 1, bool>                                     mIsHost;
+    ::ActorUniqueID                          mId;
+    ::std::string                            mIdString;
+    ::mce::UUID                              mPlayerUUID;
+    ::std::string                            mXUID;
+    ::std::string                            mPlatformOnlineId;
+    ::std::string                            mPlayerName;
+    ::OreUI::AllowListProfileImage           mProfileImage;
+    ::OreUI::AllowListPath                   mPlatformImage;
+    ::Bedrock::PubSub::Subscription          mProfileSubscription;
+    ::std::optional<::PlayerPermissionLevel> mPermissionLevel;
+    ::OreUI::ConnectionType                  mConnectionType;
+    ::BuildPlatform                          mPlatform;
+    bool                                     mIsHost;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldPlayerInfoBindings& operator=(WorldPlayerInfoBindings const&);
-    WorldPlayerInfoBindings();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI WorldPlayerInfoBindings(::OreUI::WorldPlayerInfoBindings const& data);
-
-    MCNAPI WorldPlayerInfoBindings(
-        ::mce::UUID                              uuid,
-        ::PlayerListEntry const*                 playerDetails,
-        ::std::optional<::PlayerPermissionLevel> playerPermissionLevel
-    );
-
+#if defined(LL_PLAT_C)
     MCNAPI WorldPlayerInfoBindings(
         ::mce::UUID                              uuid,
         ::LocalPlayer const*                     localPlayer,
@@ -64,22 +52,60 @@ public:
         bool                                     isHost,
         ::BuildPlatform                          platform
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI WorldPlayerInfoBindings(
+        ::mce::UUID const                        uuid,
+        ::LocalPlayer const*                     localPlayer,
+        ::std::shared_ptr<::Social::User>        user,
+        ::std::optional<::PlayerPermissionLevel> playerPermissionLevel,
+        bool                                     isHost,
+        ::BuildPlatform                          platform
+    );
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI WorldPlayerInfoBindings(
+        ::mce::UUID                              uuid,
+        ::PlayerListEntry const*                 playerDetails,
+        ::std::optional<::PlayerPermissionLevel> playerPermissionLevel
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI WorldPlayerInfoBindings(
+        ::mce::UUID const                        uuid,
+        ::PlayerListEntry const*                 playerDetails,
+        ::std::optional<::PlayerPermissionLevel> playerPermissionLevel
+    );
+#endif
+
+    MCNAPI WorldPlayerInfoBindings(::OreUI::WorldPlayerInfoBindings const& data);
 
     MCNAPI ~WorldPlayerInfoBindings();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getActiveProfileImage() const;
+
+    MCNAPI ::OreUI::ConnectionType getConnectionType() const;
+
+    MCNAPI bool hasAnyProfileId() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldPlayerInfoBindings& operator=(WorldPlayerInfoBindings const&);
+    WorldPlayerInfoBindings();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::WorldPlayerInfoBindings const& data);
-
-    MCNAPI void* $ctor(
-        ::mce::UUID                              uuid,
-        ::PlayerListEntry const*                 playerDetails,
-        ::std::optional<::PlayerPermissionLevel> playerPermissionLevel
-    );
-
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::mce::UUID                              uuid,
         ::LocalPlayer const*                     localPlayer,
         ::std::shared_ptr<::Social::User>        user,
@@ -87,12 +113,42 @@ public:
         bool                                     isHost,
         ::BuildPlatform                          platform
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::mce::UUID const                        uuid,
+        ::LocalPlayer const*                     localPlayer,
+        ::std::shared_ptr<::Social::User>        user,
+        ::std::optional<::PlayerPermissionLevel> playerPermissionLevel,
+        bool                                     isHost,
+        ::BuildPlatform                          platform
+    );
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::mce::UUID                              uuid,
+        ::PlayerListEntry const*                 playerDetails,
+        ::std::optional<::PlayerPermissionLevel> playerPermissionLevel
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::mce::UUID const                        uuid,
+        ::PlayerListEntry const*                 playerDetails,
+        ::std::optional<::PlayerPermissionLevel> playerPermissionLevel
+    );
+#endif
+
+    MCNAPI void* $constructor(::OreUI::WorldPlayerInfoBindings const& data);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

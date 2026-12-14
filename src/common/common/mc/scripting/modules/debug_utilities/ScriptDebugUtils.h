@@ -2,20 +2,38 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleDebugUtilities { struct ScriptPluginStats; }
 namespace ScriptModuleDebugUtilities { struct ScriptRuntimeStats; }
 namespace Scripting { class DependencyLocator; }
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
 // clang-format on
 
 namespace ScriptModuleDebugUtilities {
 
 class ScriptDebugUtils {
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptDebugUtils() = default;
+
+    ScriptDebugUtils(::ScriptModuleDebugUtilities::ScriptDebugUtils&&) = default;
+
+    ::ScriptModuleDebugUtilities::ScriptDebugUtils&
+    operator=(::ScriptModuleDebugUtilities::ScriptDebugUtils&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptDebugUtils& operator=(ScriptDebugUtils const&);
+    ScriptDebugUtils(ScriptDebugUtils const&);
+#endif
+    // NOLINTEND
+
 public:
     // static functions
     // NOLINTBEGIN

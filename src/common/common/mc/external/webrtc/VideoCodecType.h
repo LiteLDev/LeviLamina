@@ -4,13 +4,13 @@
 
 namespace webrtc {
 
-enum class VideoCodecType : int {
-    KVideoCodecGeneric = 0,
-    KVideoCodecVP8     = 1,
-    KVideoCodecVP9     = 2,
-    KVideoCodecAV1     = 3,
-    KVideoCodecH264    = 4,
-    KVideoCodecH265    = 5,
+enum class VideoCodecType : LL_PLATVAL_CA(int, uint){
+    kVideoCodecGeneric = 0,
+    kVideoCodecVP8     = 1,
+    kVideoCodecVP9     = 2,
+    kVideoCodecAV1     = 3,
+    kVideoCodecH264    = 4,
+    kVideoCodecH265    = 5,
 };
 
 }

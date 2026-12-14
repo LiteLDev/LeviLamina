@@ -6,13 +6,7 @@ struct unz_global_info_s {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk3e4333;
-    ::ll::UntypedStorage<4, 4> mUnk7dd069;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(4, 8), LL_PLATVAL_CA(4, 8)> LL_PLATVAL_CA(mUnk7a9f55, mUnkb72e84);
+    ::ll::UntypedStorage<LL_PLATVAL_CA(4, 8), LL_PLATVAL_CA(4, 8)> LL_PLATVAL_CA(mUnk692576, mUnkbb4515);
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    unz_global_info_s& operator=(unz_global_info_s const&);
-    unz_global_info_s(unz_global_info_s const&);
-    unz_global_info_s();
 };

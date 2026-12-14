@@ -17,9 +17,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::DimensionType>                               mFromId;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                               mToId;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>                      mExplicitTarget;
-    ::ll::TypedStorage<4, 4, ::ActorDimensionTransferRequest::TargetPolicy> mTargetPolicy;
+    ::DimensionType                               mFromId;
+    ::DimensionType                               mToId;
+    ::std::optional<::Vec3>                       mExplicitTarget;
+    ::ActorDimensionTransferRequest::TargetPolicy mTargetPolicy;
     // NOLINTEND
 };

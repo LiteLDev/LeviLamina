@@ -8,13 +8,9 @@ struct VoiceMediaSendInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkf0e3b2;
-    ::ll::UntypedStorage<8, 16> mUnk7c7839;
+    ::ll::UntypedStorage<8, 24>                    mUnke0c21d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk93563c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VoiceMediaSendInfo& operator=(VoiceMediaSendInfo const&);
 
 public:
     // member functions
@@ -27,17 +23,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VoiceMediaSendInfo& operator=(VoiceMediaSendInfo const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::VoiceMediaSendInfo const&);
+    MCNAPI void* $constructor(::webrtc::VoiceMediaSendInfo const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

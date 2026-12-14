@@ -4,12 +4,22 @@
 
 namespace bx {
 
-class HandleAlloc {
+class HandleAlloc : public ::ll::IndirectReturn<HandleAlloc> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ushort> m_numHandles;
-    ::ll::TypedStorage<2, 2, ushort> m_maxHandles;
+    ushort m_numHandles;
+    ushort m_maxHandles;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    HandleAlloc() = default;
+
+    explicit HandleAlloc(ushort);
+
+    ~HandleAlloc() = default;
     // NOLINTEND
 };
 

@@ -11,27 +11,23 @@
 class BlockPos;
 class ClientInstanceScreenModel;
 class Player;
+namespace Json { class Value; }
 struct ActorUniqueID;
 struct TextEditScreenEventData;
-namespace Json { class Value; }
 // clang-format on
 
 class JigsawEditorScreenController : public ::BlockScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                 mTextBoxEditing;
-    ::ll::TypedStorage<8, 144, ::JigsawEditorData> mTempData;
+    bool               mTextBoxEditing;
+    ::JigsawEditorData mTempData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JigsawEditorScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~JigsawEditorScreenController() /*override*/ = default;
+    virtual ~JigsawEditorScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
     // NOLINTEND
@@ -39,35 +35,75 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI JigsawEditorScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&,
         ::BlockPos const& pos,
         ::ActorUniqueID   uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI JigsawEditorScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const&     pos,
+        ::ActorUniqueID const uniqueId
+    );
+#endif
 
     MCNAPI ::std::string _getTextEditValue(::TextEditScreenEventData& textEditEvent) const;
 
     MCNAPI void _registerBindings();
 
     MCNAPI void _registerEventHandlers();
+
+#if defined(LL_PLAT_A)
+    MCNAPI int _getTextEditValueAsInt(::TextEditScreenEventData& textEditEvent) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JigsawEditorScreenController();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static int _getTextEditValueAsInt(::TextEditScreenEventData& textEditEvent);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&,
         ::BlockPos const& pos,
         ::ActorUniqueID   uniqueId
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const&     pos,
+        ::ActorUniqueID const uniqueId
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -79,8 +115,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

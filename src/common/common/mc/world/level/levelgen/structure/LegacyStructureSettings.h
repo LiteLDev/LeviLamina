@@ -30,64 +30,130 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64> mGroupIndex;
-        ::ll::TypedStorage<8, 8, uint64> mBlockIndex;
+        uint64 mGroupIndex;
+        uint64 mBlockIndex;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                             mIntegrity;
-    ::ll::TypedStorage<4, 4, uint>                                                              mSeed;
-    ::ll::TypedStorage<1, 1, ::Projection>                                                      mProjection;
-    ::ll::TypedStorage<1, 1, ::Mirror>                                                          mMirror;
-    ::ll::TypedStorage<1, 1, ::Rotation>                                                        mRotation;
-    ::ll::TypedStorage<1, 1, bool>                                                              mIgnoreStructureBlocks;
-    ::ll::TypedStorage<1, 1, bool>                                                              mIgnoreJigsawBlocks;
-    ::ll::TypedStorage<1, 1, bool>                                                              mWaterBelowSeaLevel;
-    ::ll::TypedStorage<8, 8, ::Block const*>                                                    mIgnoreBlock;
-    ::ll::TypedStorage<8, 8, ::ChunkPos>                                                        mChunkPos;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                       mRefPos;
-    ::ll::TypedStorage<4, 24, ::BoundingBox>                                                    mBoundingBox;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uchar, uchar>>                               mSwapAuxValues;
-    ::ll::TypedStorage<8, 8, ::std::vector<::std::unique_ptr<::StructurePoolBlockRule>> const*> mBlockRules;
-    ::ll::TypedStorage<8, 8, ::std::vector<::std::unique_ptr<::StructurePoolBlockTagRule>> const*> mBlockTagRules;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::vector<::std::reference_wrapper<::HashedString const>>>>
-                                                                                                  mGroupedBlockIds;
-    ::ll::TypedStorage<8, 16, ::std::map<::HashedString, ::LegacyStructureSettings::IndexedName>> mIndexedNames;
+    float                                                                        mIntegrity;
+    uint                                                                         mSeed;
+    ::Projection                                                                 mProjection;
+    ::Mirror                                                                     mMirror;
+    ::Rotation                                                                   mRotation;
+    bool                                                                         mIgnoreStructureBlocks;
+    bool                                                                         mIgnoreJigsawBlocks;
+    bool                                                                         mWaterBelowSeaLevel;
+    ::Block const*                                                               mIgnoreBlock;
+    ::ChunkPos                                                                   mChunkPos;
+    ::BlockPos                                                                   mRefPos;
+    ::BoundingBox                                                                mBoundingBox;
+    ::std::unordered_map<uchar, uchar>                                           mSwapAuxValues;
+    ::std::vector<::std::unique_ptr<::StructurePoolBlockRule>> const*            mBlockRules;
+    ::std::vector<::std::unique_ptr<::StructurePoolBlockTagRule>> const*         mBlockTagRules;
+    ::std::vector<::std::vector<::std::reference_wrapper<::HashedString const>>> mGroupedBlockIds;
+    ::std::map<::HashedString, ::LegacyStructureSettings::IndexedName>           mIndexedNames;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacyStructureSettings(LegacyStructureSettings const&);
-    LegacyStructureSettings();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI LegacyStructureSettings(
+#if defined(LL_PLAT_A)
+    MCNAPI LegacyStructureSettings();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) LegacyStructureSettings(::Mirror mirror, ::Rotation rotation, ::Block const* ignoreBlock, ::BoundingBox const& boundingBox);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~LegacyStructureSettings();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void addSwapAuxValue(int oldvariation, int variation);
+
+    MCNAPI ::BoundingBox const& getBoundingBox();
+
+    MCNAPI ::Mirror const& getMirror() const;
+
+    MCNAPI ::BlockPos const& getRefPos() const;
+
+    MCNAPI ::Rotation const& getRotation() const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI ::LegacyStructureSettings& operator=(::LegacyStructureSettings const& rhs);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void placeWaterBelowSeaLevel(bool water);
+
+    MCNAPI void setBlockRules(::std::vector<::std::unique_ptr<::StructurePoolBlockRule>> const* blockRules);
+
+    MCNAPI void setBlockTagRules(::std::vector<::std::unique_ptr<::StructurePoolBlockTagRule>> const* blockTagRules);
+
+    MCNAPI void setBoundingBox(::BoundingBox const& boundingBox);
+
+    MCNAPI void setIgnoreBlock(::Block const* ignoreBlock);
+
+    MCNAPI void setIntegrity(float integrity);
+
+    MCNAPI void setMirror(::Mirror mirror);
+
+    MCNAPI void setProjection(::Projection const projection);
+
+    MCNAPI void setRefPos(::BlockPos const& refPos);
+
+    MCNAPI void setRotation(::Rotation rotation);
+
+    MCNAPI void setSeed(uint seed);
+
+    MCNAPI LegacyStructureSettings(::LegacyStructureSettings const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LegacyStructureSettings() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    ::LegacyStructureSettings& operator=(::LegacyStructureSettings const& rhs) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LegacyStructureSettings(LegacyStructureSettings const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::Mirror             mirror,
         ::Rotation           rotation,
         ::Block const*       ignoreBlock,
         ::BoundingBox const& boundingBox
     );
 
-    MCAPI ::LegacyStructureSettings& operator=(::LegacyStructureSettings const& rhs);
-
-    MCAPI ~LegacyStructureSettings();
-    // NOLINTEND
-
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-    MCAPI void*
-    $ctor(::Mirror mirror, ::Rotation rotation, ::Block const* ignoreBlock, ::BoundingBox const& boundingBox);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::LegacyStructureSettings const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

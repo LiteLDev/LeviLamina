@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/server/commands/Command.h"
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -22,13 +24,21 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::EditorAllowListCommand::Action> mAction;
+    ::EditorAllowListCommand::Action mAction;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const&, ::CommandOutput& output) const /*override*/;
+
+    virtual ~EditorAllowListCommand() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EditorAllowListCommand() = default;
     // NOLINTEND
 
 public:

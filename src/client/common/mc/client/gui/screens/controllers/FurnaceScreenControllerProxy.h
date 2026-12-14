@@ -10,17 +10,13 @@ class FurnaceScreenControllerProxy : public ::ScreenControllerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 256, ::FurnaceScreenControllerProxyCallbacks const> mCallbacks;
+    ::FurnaceScreenControllerProxyCallbacks const mCallbacks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FurnaceScreenControllerProxy();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FurnaceScreenControllerProxy() /*override*/ = default;
+    virtual ~FurnaceScreenControllerProxy() /*override*/;
     // NOLINTEND
 
 public:
@@ -30,9 +26,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FurnaceScreenControllerProxy();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::FurnaceScreenControllerProxyCallbacks callbacks);
+    MCNAPI void* $constructor(::FurnaceScreenControllerProxyCallbacks callbacks);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

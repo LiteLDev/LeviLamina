@@ -14,16 +14,19 @@ struct JigsawBlockMetadataCacheHandle {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_21_80::JigsawBlockMetadata const&> mMetadata;
-    ::ll::TypedStorage<8, 8, ::JigsawStructureUtils::MetadataCache&>              mCache;
-    ::ll::TypedStorage<8, 8, uint64>                                              mIndex;
+    ::SharedTypes::v1_21_80::JigsawBlockMetadata const& mMetadata;
+    ::JigsawStructureUtils::MetadataCache&              mCache;
+    uint64                                              mIndex;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JigsawBlockMetadataCacheHandle& operator=(JigsawBlockMetadataCacheHandle const&);
-    JigsawBlockMetadataCacheHandle(JigsawBlockMetadataCacheHandle const&);
     JigsawBlockMetadataCacheHandle();
+#endif
+    // NOLINTEND
 };
 
 } // namespace JigsawStructureUtils

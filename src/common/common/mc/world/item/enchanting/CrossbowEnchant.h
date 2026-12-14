@@ -18,6 +18,8 @@ public:
     virtual bool isCompatibleWith(::Enchant::Type type) const /*override*/;
 
     virtual bool _isValidEnchantmentTypeForCategory(::Enchant::Type type) const /*override*/;
+
+    virtual ~CrossbowEnchant() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -33,12 +35,18 @@ public:
 
     MCNAPI int $getMaxCost(int level) const;
 
-    MCAPI int $getMaxLevel() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getMaxLevel() const;
 
     MCNAPI bool $isCompatibleWith(::Enchant::Type type) const;
 
     MCNAPI bool $_isValidEnchantmentTypeForCategory(::Enchant::Type type) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

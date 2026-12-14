@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/ActorBlockBase.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,23 +13,21 @@ class Block;
 class BlockActor;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class GetCollisionShapeInterface;
 class HashedString;
 class IConstBlockSource;
 class ItemInstance;
 class Player;
 class Vec3;
-struct ResourceDropsContext;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
+struct ResourceDropsContext;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class ItemFrameBlock : public ::ActorBlock {
-public:
-    // prevent constructor by default
-    ItemFrameBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -80,6 +76,8 @@ public:
     virtual void
     spawnAfterBreak(::BlockSource& region, ::Block const&, ::BlockPos const& pos, ::ResourceDropsContext const&) const
         /*override*/;
+
+    virtual ~ItemFrameBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -91,19 +89,31 @@ public:
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
-    MCAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _checkAchievements(::Player& player, ::BlockPos const& currentPos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemFrameBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void _checkAchievements(::Player& player, ::BlockPos const& currentPos);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -134,7 +144,7 @@ public:
 
     MCNAPI ::Block const* $playerWillDestroy(::Player& player, ::BlockPos const& pos, ::Block const& block) const;
 
-    MCAPI bool $attack(::Player* player, ::BlockPos const& pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $attack(::Player* player, ::BlockPos const& pos) const;
 
     MCNAPI bool $getIgnoresDestroyPermissions(::Actor& entity, ::BlockPos const& pos) const;
 
@@ -155,8 +165,6 @@ public:
 
     MCNAPI void
     $spawnAfterBreak(::BlockSource& region, ::Block const&, ::BlockPos const& pos, ::ResourceDropsContext const&) const;
-
-
     // NOLINTEND
 
 public:

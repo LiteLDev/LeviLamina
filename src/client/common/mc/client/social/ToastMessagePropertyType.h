@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 namespace ToastMessagePropertyType {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::std::string const& ButtonText();
@@ -28,6 +29,8 @@ MCNAPI ::std::string const& ProfileTextureVisible();
 MCNAPI ::std::string const& ProgressBarVisible();
 
 MCNAPI ::std::string const& Source();
+
+MCNAPI ::std::string const& ToastData();
 
 MCNAPI ::std::string const& ToastTextureVisible();
 // NOLINTEND

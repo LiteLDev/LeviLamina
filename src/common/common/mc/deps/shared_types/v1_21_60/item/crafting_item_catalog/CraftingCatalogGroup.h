@@ -4,10 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/v1_21_60/item/crafting_item_catalog/CraftingCatalogGroupIdentifier.h"
-#include "mc/deps/shared_types/v1_21_60/item/crafting_item_catalog/CraftingCatalogItem.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace SharedTypes::v1_21_60 { struct CraftingCatalogItem; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -17,9 +17,16 @@ struct CraftingCatalogGroup {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::std::optional<::SharedTypes::v1_21_60::CraftingCatalogGroupIdentifier>>
-                                                                                           mGroupIdentifier;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_60::CraftingCatalogItem>> mItems;
+    ::std::optional<::SharedTypes::v1_21_60::CraftingCatalogGroupIdentifier> mGroupIdentifier;
+    ::std::vector<::SharedTypes::v1_21_60::CraftingCatalogItem>              mItems;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_21_60::CraftingCatalogGroup const&) const;
+#endif
     // NOLINTEND
 
 public:

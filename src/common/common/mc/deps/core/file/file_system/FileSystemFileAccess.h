@@ -27,14 +27,14 @@ public:
         // virtual functions
         // NOLINTBEGIN
         virtual uint64 fread(void* buffer, uint64 size, uint64 count, void* file) const /*override*/;
+
+        virtual ~FileSystemFileReadAccess() /*override*/ = default;
         // NOLINTEND
 
     public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI uint64 $fread(void* buffer, uint64 size, uint64 count, void* file) const;
-
-
         // NOLINTEND
 
     public:
@@ -49,14 +49,14 @@ public:
         // virtual functions
         // NOLINTBEGIN
         virtual uint64 fwrite(void const* buffer, uint64 size, uint64 count, void* file) /*override*/;
+
+        virtual ~FileSystemFileWriteAccess() /*override*/ = default;
         // NOLINTEND
 
     public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI uint64 $fwrite(void const* buffer, uint64 size, uint64 count, void* file);
-
-
         // NOLINTEND
 
     public:
@@ -69,25 +69,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd7988c;
-    ::ll::UntypedStorage<8, 8> mUnkfe4141;
-    ::ll::UntypedStorage<8, 8> mUnk1845b8;
+    ::ll::UntypedStorage<4, 4> mUnkaaab51;
+    ::ll::UntypedStorage<8, 8> mUnkd00b96;
+    ::ll::UntypedStorage<8, 8> mUnka3e7a0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileSystemFileAccess& operator=(FileSystemFileAccess const&);
-    FileSystemFileAccess(FileSystemFileAccess const&);
-    FileSystemFileAccess();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    virtual ~FileSystemFileAccess() /*override*/ = default;
-#else // LL_PLAT_C
     virtual ~FileSystemFileAccess() /*override*/;
-#endif
 
     virtual void* fopen(::Core::PathView filePath, ::std::string const& mode) /*override*/;
 
@@ -111,17 +101,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileSystemFileAccess& operator=(FileSystemFileAccess const&);
+    FileSystemFileAccess();
+    FileSystemFileAccess(FileSystemFileAccess const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::FileSystemMode mode);
+    MCNAPI void* $constructor(::FileSystemMode mode);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
-#endif
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -140,8 +136,6 @@ public:
     MCNAPI ::IFileWriteAccess* $getWriteInterface();
 
     MCNAPI void $unload();
-
-
     // NOLINTEND
 
 public:

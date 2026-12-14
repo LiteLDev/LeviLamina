@@ -17,7 +17,7 @@ class DeferredSubscriptionHubBase : public ::Bedrock::PubSub::DeferredSubscripti
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::PubSub::DeferredSubscription>> mSubscriptions;
+    ::std::vector<::Bedrock::PubSub::DeferredSubscription> mSubscriptions;
     // NOLINTEND
 
 public:
@@ -45,7 +45,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -64,8 +64,6 @@ public:
     MCNAPI bool $empty() const;
 
     MCNAPI void $_join(::Bedrock::PubSub::DeferredSubscription&& subscription);
-
-
     // NOLINTEND
 
 public:

@@ -16,14 +16,14 @@ class ScriptDiagnosticsModuleFactory : public ::Scripting::GenericModuleBindingF
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk820941;
+    ::ll::UntypedStorage<8, 24> mUnk9f6a1e;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptDiagnosticsModuleFactory& operator=(ScriptDiagnosticsModuleFactory const&);
-    ScriptDiagnosticsModuleFactory(ScriptDiagnosticsModuleFactory const&);
-    ScriptDiagnosticsModuleFactory();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScriptDiagnosticsModuleFactory() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -31,6 +31,18 @@ public:
     MCNAPI explicit ScriptDiagnosticsModuleFactory(
         ::Bedrock::NonOwnerPointer<::ScriptPackConfigurationManager> packConfigManager
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _addVersions();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptDiagnosticsModuleFactory& operator=(ScriptDiagnosticsModuleFactory const&);
+    ScriptDiagnosticsModuleFactory();
+    ScriptDiagnosticsModuleFactory(ScriptDiagnosticsModuleFactory const&);
     // NOLINTEND
 
 public:
@@ -42,6 +54,22 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NonOwnerPointer<::ScriptPackConfigurationManager> packConfigManager);
+    MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::ScriptPackConfigurationManager> packConfigManager);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

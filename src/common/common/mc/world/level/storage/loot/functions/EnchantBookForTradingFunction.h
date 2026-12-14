@@ -9,6 +9,7 @@
 // clang-format off
 class EnchantmentInstance;
 class ItemStackBase;
+class LootItemCondition;
 class LootTableContext;
 class Random;
 struct Trade;
@@ -26,20 +27,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mEnchantmentName;
-        ::ll::TypedStorage<4, 4, int>            mMinLevel;
-        ::ll::TypedStorage<4, 4, int>            mMaxLevel;
+        ::std::string mEnchantmentName;
+        int           mMinLevel;
+        int           mMaxLevel;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                                mBaseCost;
-    ::ll::TypedStorage<4, 4, int>                                                                mRandomBaseCost;
-    ::ll::TypedStorage<4, 4, int>                                                                mRandomPerLevelCost;
-    ::ll::TypedStorage<4, 4, int>                                                                mPerLevelCost;
-    ::ll::TypedStorage<8, 24, ::std::vector<::EnchantBookForTradingFunction::EnchantmentOption>> mEnchantmentOptions;
+    int                                                               mBaseCost;
+    int                                                               mRandomBaseCost;
+    int                                                               mRandomPerLevelCost;
+    int                                                               mPerLevelCost;
+    ::std::vector<::EnchantBookForTradingFunction::EnchantmentOption> mEnchantmentOptions;
     // NOLINTEND
 
 public:
@@ -51,12 +52,34 @@ public:
 
     virtual int
     applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext&, ::Trade const&) /*override*/;
+
+    virtual ~EnchantBookForTradingFunction() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::std::optional<::EnchantmentInstance> _trySelectEnchantmentFromOptions(::Random& random) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit EnchantBookForTradingFunction(::std::vector<::std::unique_ptr<::LootItemCondition>>&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EnchantBookForTradingFunction();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -67,7 +90,13 @@ public:
     MCNAPI void $applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext&);
 
     MCNAPI int $applyPreVersion(::ItemStackBase& item, ::Random& random, ::LootTableContext&, ::Trade const&);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

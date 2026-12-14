@@ -6,6 +6,6 @@ struct ClientInputHandlerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::std::string()>> mGetCurrentInputMapping;
+    ::std::function<::std::string()> mGetCurrentInputMapping;
     // NOLINTEND
 };

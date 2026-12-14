@@ -23,13 +23,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::IRequestAction::RequestActionType> mActionType;
+    ::IRequestAction::RequestActionType mActionType;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IRequestAction() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IRequestAction();
+#endif
 
     virtual void execute(::ServerLevel& level, ::Dimension& dimension) = 0;
 
@@ -39,10 +45,68 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit IRequestAction(::IRequestAction::RequestActionType const& actionType);
+
+    MCNAPI ::IRequestAction::RequestActionType getActionType() const;
+
+    MCNAPI bool operator!=(::IRequestAction const& action) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit IRequestAction(::IRequestAction::RequestActionType const& actionType);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IRequestAction();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isValidTag(::CompoundTag const& tag);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IRequestAction::RequestActionType const& actionType);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $serialize(::CompoundTag& tag);
 
+    MCNAPI bool $operator_eq(::IRequestAction const& action) const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

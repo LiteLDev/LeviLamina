@@ -19,14 +19,8 @@ class UnresolvableAddressCause : public ::dcsctp::Parameter,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk874d2e;
+    ::ll::UntypedStorage<8, 24> mUnk684947;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UnresolvableAddressCause& operator=(UnresolvableAddressCause const&);
-    UnresolvableAddressCause(UnresolvableAddressCause const&);
-    UnresolvableAddressCause();
 
 public:
     // virtual functions
@@ -39,9 +33,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit UnresolvableAddressCause(::webrtc::ArrayView<uchar const>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UnresolvableAddressCause& operator=(UnresolvableAddressCause const&);
+    UnresolvableAddressCause();
+    UnresolvableAddressCause(UnresolvableAddressCause const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::dcsctp::UnresolvableAddressCause> Parse(::webrtc::ArrayView<uchar const> data);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -50,8 +66,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

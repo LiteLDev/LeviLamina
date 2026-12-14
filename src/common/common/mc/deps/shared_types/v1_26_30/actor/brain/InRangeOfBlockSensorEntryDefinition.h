@@ -3,12 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/BaseSensorEntryDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
-struct WorldBlockPosition;
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -20,18 +18,12 @@ struct InRangeOfBlockSensorEntryDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>
-                                             mTargetPositionMemory;
-    ::ll::TypedStorage<8, 32, ::std::string> mInRangeEventName;
-    ::ll::TypedStorage<8, 32, ::std::string> mOutOfRangeEventName;
-    ::ll::TypedStorage<4, 4, int>            mSearchRange;
-    ::ll::TypedStorage<4, 4, int>            mSearchHeight;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mTargetPositionMemory;
+    ::std::string                                  mInRangeEventName;
+    ::std::string                                  mOutOfRangeEventName;
+    int                                            mSearchRange;
+    int                                            mSearchHeight;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InRangeOfBlockSensorEntryDefinition& operator=(InRangeOfBlockSensorEntryDefinition const&);
-    InRangeOfBlockSensorEntryDefinition();
 
 public:
     // member functions
@@ -40,13 +32,27 @@ public:
         ::SharedTypes::v1_26_30::Brain::MemorySensors::InRangeOfBlockSensorEntryDefinition const&
     );
 
+    MCNAPI ~InRangeOfBlockSensorEntryDefinition();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::InRangeOfBlockSensorEntryDefinition&
     operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::InRangeOfBlockSensorEntryDefinition&&);
+#endif
 
     MCNAPI bool
     operator==(::SharedTypes::v1_26_30::Brain::MemorySensors::InRangeOfBlockSensorEntryDefinition const&) const;
 
-    MCNAPI ~InRangeOfBlockSensorEntryDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI InRangeOfBlockSensorEntryDefinition(
+        ::SharedTypes::v1_26_30::Brain::MemorySensors::InRangeOfBlockSensorEntryDefinition&&
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InRangeOfBlockSensorEntryDefinition& operator=(InRangeOfBlockSensorEntryDefinition const&);
     // NOLINTEND
 
 public:
@@ -58,19 +64,26 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& TYPE_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::Brain::MemorySensors::InRangeOfBlockSensorEntryDefinition const&);
+    MCNAPI void*
+    $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::InRangeOfBlockSensorEntryDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::InRangeOfBlockSensorEntryDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -14,19 +14,15 @@ class RatingPromptController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string const> mTitleId;
-    ::ll::TypedStorage<8, 32, ::std::string const> mImage;
-    ::ll::TypedStorage<8, 32, ::std::string const> mButtonName;
+    ::std::string const mTitleId;
+    ::std::string const mImage;
+    ::std::string const mButtonName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RatingPromptController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RatingPromptController() /*override*/ = default;
+    virtual ~RatingPromptController() /*override*/;
     // NOLINTEND
 
 public:
@@ -41,13 +37,35 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RatingPromptController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::std::string const&                      titleId,
         ::std::string const&                      image,
         ::std::string const&                      buttonName
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

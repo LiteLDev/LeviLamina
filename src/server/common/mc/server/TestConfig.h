@@ -6,23 +6,31 @@ class TestConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk9d6546;
-    ::ll::UntypedStorage<4, 4>  mUnk5d82e6;
+    ::ll::UntypedStorage<4, 4>  mUnk4f8a50;
+    ::ll::UntypedStorage<4, 4>  mUnkcbac23;
     ::ll::UntypedStorage<1, 1>  mUnk1524f2;
-    ::ll::UntypedStorage<4, 4>  mUnkddc2c8;
-    ::ll::UntypedStorage<8, 24> mUnk7be769;
-    ::ll::UntypedStorage<4, 4>  mUnka31c3c;
+    ::ll::UntypedStorage<4, 4>  mUnkecf0a6;
+    ::ll::UntypedStorage<8, 24> mUnk864c10;
+    ::ll::UntypedStorage<4, 4>  mUnk46d536;
     ::ll::UntypedStorage<1, 1>  mUnk9988fe;
     ::ll::UntypedStorage<1, 1>  mUnkce1c9d;
     ::ll::UntypedStorage<1, 1>  mUnk5a5683;
-    ::ll::UntypedStorage<8, 32> mUnkd000c7;
-    ::ll::UntypedStorage<8, 32> mUnk82f329;
+    ::ll::UntypedStorage<8, 32> mUnkd9b6fe;
+    ::ll::UntypedStorage<8, 32> mUnk3935b5;
     ::ll::UntypedStorage<1, 1>  mUnk36c632;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TestConfig() = default;
+
+    explicit TestConfig(::std::string const&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     TestConfig& operator=(TestConfig const&);
-    TestConfig(TestConfig const&);
-    TestConfig();
+    // NOLINTEND
 };

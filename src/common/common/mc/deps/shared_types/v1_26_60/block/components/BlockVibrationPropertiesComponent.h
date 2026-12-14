@@ -8,18 +8,22 @@ struct BlockVibrationPropertiesComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCanDampen;
-    ::ll::TypedStorage<1, 1, bool> mCanOcclude;
+    bool mCanDampen;
+    bool mCanOcclude;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& DampenVibrationsId();
+#endif
 
     MCNAPI static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& OccludeVibrationsId();
+#endif
     // NOLINTEND
 };
 

@@ -3,14 +3,27 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/scripting/modules/minecraft/Listener.h"
+#endif
 #include "mc/world/actor/ActorInitializationMethod.h"
-#include "mc/world/events/ActorEventListener.h"
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+class ActorEventListener;
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { class IScriptWorldAfterEvents; }
+namespace ScriptModuleMinecraft { class ScriptV010Events; }
+namespace ScriptModuleMinecraft { class ScriptWorldAfterEvents; }
+namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils { struct Listener; }
+namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
+#endif
 struct ActorAcquiredItemEvent;
 struct ActorAddEffectEvent;
 struct ActorAttackEvent;
@@ -25,7 +38,6 @@ struct ActorUpgradeEndedEvent;
 struct MountTamingEvent;
 struct ProjectileHitEvent;
 struct TamingEvent;
-namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils { struct Listener; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -34,8 +46,7 @@ class ScriptActorGlobalEventListener : public ::EventListenerDispatcher<::ActorE
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener>>
-        mListeners;
+    ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener> mListeners;
     // NOLINTEND
 
 public:
@@ -61,55 +72,110 @@ public:
 
     virtual ::EventResult onEvent(::ActorAcquiredItemEvent const& eventData) /*override*/;
 
+#if defined(LL_PLAT_A)
+    virtual ::EventResult onActorSneakChanged(::Actor& actor, bool isSneaking) /*override*/;
+#endif
+
     virtual ::EventResult onEvent(::ProjectileHitEvent const& projectileHitEvent) /*override*/;
 
     virtual ::EventResult onEvent(::ActorRemovedEvent const& actorRemovedEvent) /*override*/;
+
+#if defined(LL_PLAT_A)
+    virtual ::EventResult onActorCreated(::Actor& actor, ::ActorInitializationMethod initializationMethod) /*override*/;
+#endif
 
     virtual ::EventResult onEvent(::MountTamingEvent const& eventData) /*override*/;
 
     virtual ::EventResult onEvent(::TamingEvent const& eventData) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::EventResult onActorSneakChanged(::Actor& actor, bool isSneaking) /*override*/;
 
     virtual ::EventResult onActorCreated(::Actor& actor, ::ActorInitializationMethod initializationMethod) /*override*/;
+#endif
+
+    virtual ~ScriptActorGlobalEventListener() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void registerListener(
+        ::Scripting::WeakLifetimeScope const&                                     scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptV010Events> handle
+    );
+
+    MCNAPI void registerListener(
+        ::Scripting::WeakLifetimeScope const&                                           scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldAfterEvents> handle
+    );
+
+    MCNAPI void
+    unregisterListener(::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldAfterEvents> handle);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI ::EventResult $onEvent(::ActorAddEffectEvent const& eventData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onEvent(::ActorAddEffectEvent const& eventData);
 
-    MCNAPI ::EventResult $onEvent(::ActorDefinitionEndedEvent const& eventData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onEvent(::ActorDefinitionEndedEvent const& eventData);
 
     MCNAPI ::EventResult $onEvent(::ActorUpgradeEndedEvent const& eventData);
 
-    MCNAPI ::EventResult $onEvent(::ActorHealEvent const& eventData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onEvent(::ActorHealEvent const& eventData);
 
-    MCNAPI ::EventResult $onEvent(::ActorHurtEvent const& eventData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onEvent(::ActorHurtEvent const& eventData);
 
-    MCNAPI ::EventResult $onEvent(::ActorDiedEvent const& eventData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onEvent(::ActorDiedEvent const& eventData);
 
-    MCNAPI ::EventResult $onEvent(::ActorAttackEvent const& eventData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onEvent(::ActorAttackEvent const& eventData);
 
-    MCNAPI ::EventResult $onEvent(::ActorHealthChangedEvent const& eventData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onEvent(::ActorHealthChangedEvent const& eventData);
 
-    MCNAPI ::EventResult $onEvent(::ActorDroppedItemEvent const& eventData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onEvent(::ActorDroppedItemEvent const& eventData);
 
-    MCNAPI ::EventResult $onEvent(::ActorAcquiredItemEvent const& eventData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onEvent(::ActorAcquiredItemEvent const& eventData);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::EventResult $onActorSneakChanged(::Actor& actor, bool isSneaking);
+#endif
 
     MCNAPI ::EventResult $onEvent(::ProjectileHitEvent const& projectileHitEvent);
 
-    MCNAPI ::EventResult $onEvent(::ActorRemovedEvent const& actorRemovedEvent);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::EventResult $onEvent(::ActorRemovedEvent const& actorRemovedEvent);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::EventResult $onActorCreated(::Actor& actor, ::ActorInitializationMethod initializationMethod);
+#endif
 
     MCNAPI ::EventResult $onEvent(::MountTamingEvent const& eventData);
 
     MCNAPI ::EventResult $onEvent(::TamingEvent const& eventData);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::EventResult $onActorSneakChanged(::Actor& actor, bool isSneaking);
 
-    MCNAPI ::EventResult $onActorCreated(::Actor& actor, ::ActorInitializationMethod initializationMethod);
+    MCAPI ::EventResult $onActorCreated(::Actor& actor, ::ActorInitializationMethod initializationMethod);
+#endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

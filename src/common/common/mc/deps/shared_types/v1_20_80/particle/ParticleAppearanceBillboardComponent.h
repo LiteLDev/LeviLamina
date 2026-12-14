@@ -6,6 +6,9 @@
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/shared_types/legacy/ExpressionNode.h"
 #include "mc/deps/shared_types/v1_20_80/particle/DirectionSettings.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/shared_types/v1_20_80/particle/FlipBook.h"
+#endif
 #include "mc/deps/shared_types/v1_20_80/particle/ParticleEffectComponent.h"
 #include "mc/deps/shared_types/v1_20_80/particle/UV.h"
 
@@ -20,38 +23,43 @@ struct ParticleAppearanceBillboardComponent : public ::SharedTypes::v1_20_80::Pa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::std::array<::SharedTypes::Legacy::ExpressionNode, 2>>       mSizeExpr;
-    ::ll::TypedStorage<8, 56, ::std::optional<::HashedString>>                              mFacing;
-    ::ll::TypedStorage<8, 168, ::std::optional<::SharedTypes::v1_20_80::DirectionSettings>> mDirection;
-    ::ll::TypedStorage<8, 392, ::std::optional<::SharedTypes::v1_20_80::UV>>                mUV;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 2>      mSizeExpr;
+    ::std::optional<::HashedString>                             mFacing;
+    ::std::optional<::SharedTypes::v1_20_80::DirectionSettings> mDirection;
+    ::std::optional<::SharedTypes::v1_20_80::UV>                mUV;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ParticleAppearanceBillboardComponent();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+#if !defined(LL_PLAT_C)
+    virtual ~ParticleAppearanceBillboardComponent() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_C)
+    virtual ~ParticleAppearanceBillboardComponent() /*override*/;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI ParticleAppearanceBillboardComponent(::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent const&) const;
 
-    MCNAPI ::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent&
-    operator=(::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent&&);
+    MCNAPI ParticleAppearanceBillboardComponent(::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent const&);
 
     MCNAPI ::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent&
     operator=(::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent const&) const;
+    MCNAPI ::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent&
+    operator=(::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ParticleAppearanceBillboardComponent(::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent&&);
 #endif
     // NOLINTEND
 
@@ -70,16 +78,20 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleAppearanceBillboardComponent&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -87,14 +99,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

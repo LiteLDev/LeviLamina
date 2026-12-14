@@ -9,8 +9,8 @@ struct ActorHealthChangedEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mEntity;
-    ::ll::TypedStorage<4, 4, float>            mOldValue;
-    ::ll::TypedStorage<4, 4, float>            mNewValue;
+    ::WeakEntityRef mEntity;
+    float           mOldValue;
+    float           mNewValue;
     // NOLINTEND
 };

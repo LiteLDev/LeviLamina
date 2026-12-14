@@ -14,20 +14,14 @@ struct VersionRequestedBy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnk143185;
-    ::ll::UntypedStorage<8, 40> mUnkf3415b;
-    ::ll::UntypedStorage<8, 96> mUnk460b40;
-    ::ll::UntypedStorage<1, 1>  mUnk135d43;
-    ::ll::UntypedStorage<1, 1>  mUnk7590a2;
-    ::ll::UntypedStorage<1, 1>  mUnk39326b;
-    ::ll::UntypedStorage<1, 1>  mUnk490f0f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkb33ea7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk781365;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 80)> mUnk259f89;
+    ::ll::UntypedStorage<1, 1>                     mUnk135d43;
+    ::ll::UntypedStorage<1, 1>                     mUnk7590a2;
+    ::ll::UntypedStorage<1, 1>                     mUnk39326b;
+    ::ll::UntypedStorage<1, 1>                     mUnk490f0f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VersionRequestedBy& operator=(VersionRequestedBy const&);
-    VersionRequestedBy(VersionRequestedBy const&);
-    VersionRequestedBy();
 
 public:
     // member functions
@@ -44,9 +38,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VersionRequestedBy& operator=(VersionRequestedBy const&);
+    VersionRequestedBy();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Scripting::Version          version_,
         ::Scripting::Version          originalVersion,
         ::Scripting::ModuleDescriptor by_,

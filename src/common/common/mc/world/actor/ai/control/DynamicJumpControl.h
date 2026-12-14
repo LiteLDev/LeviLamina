@@ -35,6 +35,32 @@ public:
     virtual void setJumpType(::JumpControlComponent& parent, ::JumpType type) /*override*/;
 
     virtual void resetSpeedModifier(::JumpControlComponent const& parent, ::Mob& mob) /*override*/;
+
+    virtual ~DynamicJumpControl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DynamicJumpControl();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DynamicJumpControl() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,8 +82,6 @@ public:
     MCNAPI void $setJumpType(::JumpControlComponent& parent, ::JumpType type);
 
     MCNAPI void $resetSpeedModifier(::JumpControlComponent const& parent, ::Mob& mob);
-
-
     // NOLINTEND
 
 public:

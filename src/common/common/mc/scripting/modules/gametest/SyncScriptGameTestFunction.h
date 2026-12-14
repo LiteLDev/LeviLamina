@@ -3,14 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
-#include "mc/deps/script_core/script_engine/scripting/Closure.h"
 #include "mc/scripting/modules/gametest/BaseScriptGameTestFunction.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleGameTest { class ScriptGameTestHelper; }
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0, typename... T1> class Closure; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 namespace gametest { class BaseGameTestHelper; }
 namespace gametest { class IGameTestFunctionContext; }
 namespace gametest { class IGameTestFunctionRunResult; }
@@ -22,22 +22,16 @@ class SyncScriptGameTestFunction : public ::ScriptModuleGameTest::BaseScriptGame
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        112,
-        ::Scripting::Closure<void(::Scripting::TypedObjectHandle<::ScriptModuleGameTest::ScriptGameTestHelper>)>>
-        mFunction;
+    ::ll::UntypedStorage<8, 112> mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SyncScriptGameTestFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::unique_ptr<::gametest::IGameTestFunctionRunResult>
     run(::gametest::BaseGameTestHelper&, ::gametest::IGameTestFunctionContext& fnContext) const /*override*/;
+
+    virtual ~SyncScriptGameTestFunction() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -52,9 +46,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SyncScriptGameTestFunction();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Scripting::WeakLifetimeScope scope,
         ::Scripting::Closure<void(::Scripting::TypedObjectHandle<::ScriptModuleGameTest::ScriptGameTestHelper>)>
                              functionHandle,
@@ -63,12 +63,18 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::gametest::IGameTestFunctionRunResult>
     $run(::gametest::BaseGameTestHelper&, ::gametest::IGameTestFunctionContext& fnContext) const;
-
-
     // NOLINTEND
 
 public:

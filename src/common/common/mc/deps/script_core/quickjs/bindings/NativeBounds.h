@@ -8,15 +8,18 @@ struct NativeBounds {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk846180;
-    ::ll::UntypedStorage<8, 8> mUnk815803;
+    ::ll::UntypedStorage<8, 8> mUnk6a6f4b;
+    ::ll::UntypedStorage<8, 8> mUnkd0fc2c;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     NativeBounds& operator=(NativeBounds const&);
-    NativeBounds(NativeBounds const&);
     NativeBounds();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Scripting::QuickJS

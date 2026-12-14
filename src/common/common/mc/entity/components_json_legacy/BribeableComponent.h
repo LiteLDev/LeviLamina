@@ -20,21 +20,55 @@ class BribeableComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BribeableDefinition const*> mStaticData;
-    ::ll::TypedStorage<4, 4, int>                          mBribeTimer;
-    ::ll::TypedStorage<4, 4, int>                          mBribeCooldown;
-    ::ll::TypedStorage<4, 4, int>                          mBribeCooldownTime;
+    ::BribeableDefinition const* mStaticData;
+    int                          mBribeTimer;
+    int                          mBribeCooldown;
+    int                          mBribeCooldownTime;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BribeableComponent();
+#endif
+
     MCNAPI bool _canBribe(::ItemStack const& item);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
+#endif
+
     MCNAPI bool clientBribeCheck(::Actor& owner);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int& getBribeCooldown();
+
+    MCNAPI int& getBribeTimer();
+#endif
 
     MCNAPI ::Interaction getInteraction(::Actor& owner, ::Player& player, ::HandSlot handSlot);
 
     MCNAPI void readAdditionalSaveData(::Actor& owner, ::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void resetBribe(::Actor& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BribeableComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

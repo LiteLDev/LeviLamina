@@ -24,12 +24,6 @@ public:
     // clang-format on
 
     // EduShareLinkScreenController inner types define
-    enum class UriResourceValidationStatus : int {
-        Empty   = 0,
-        Invalid = 1,
-        Valid   = 2,
-    };
-
     enum class ScreenState : int {
         None        = 0,
         Simple      = 1,
@@ -37,40 +31,44 @@ public:
         AddResource = 3,
     };
 
+    enum class UriResourceValidationStatus : int {
+        Empty   = 0,
+        Invalid = 1,
+        Valid   = 2,
+    };
+
     struct EduShareLinkCapabilities {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mShareLinkIgnored;
-        ::ll::TypedStorage<1, 1, bool> mShareToTeams;
-        ::ll::TypedStorage<1, 1, bool> mCanAssignResources;
-        ::ll::TypedStorage<1, 1, bool> mIsEducator;
+        bool mShareLinkIgnored;
+        bool mShareToTeams;
+        bool mCanAssignResources;
+        bool mIsEducator;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 4, ::EduShareLinkScreenController::EduShareLinkCapabilities> mCapabilities;
-    ::ll::TypedStorage<8, 32, ::std::string>                                           mSourceScreen;
-    ::ll::TypedStorage<8, 32, ::std::string>                                           mSourcePrefix;
-    ::ll::TypedStorage<4, 4, ::EduShareLinkScreenController::ScreenState>              mScreenState;
-    ::ll::TypedStorage<8, 104, ::EduShareLinkItem>                                     mItem;
-    ::ll::TypedStorage<8, 72, ::std::optional<::EduSharedUriResource>>                 mOriginalAdditionalUriResource;
-    ::ll::TypedStorage<8, 72, ::std::optional<::EduSharedUriResource>>                 mAdditionalUriResource;
-    ::ll::TypedStorage<8, 64, ::EduSharedUriResource>                                  mEditAdditionalUriResource;
-    ::ll::TypedStorage<4, 4, ::EduShareLinkScreenController::UriResourceValidationStatus> mUriResourceValidationStatus;
-    ::ll::TypedStorage<8, 32, ::std::string> mAdditionalUriResourceUriErrorMessage;
+    ::EduShareLinkScreenController::EduShareLinkCapabilities    mCapabilities;
+    ::std::string                                               mSourceScreen;
+    ::std::string                                               mSourcePrefix;
+    ::EduShareLinkScreenController::ScreenState                 mScreenState;
+    ::EduShareLinkItem                                          mItem;
+    ::std::optional<::EduSharedUriResource>                     mOriginalAdditionalUriResource;
+    ::std::optional<::EduSharedUriResource>                     mAdditionalUriResource;
+    ::EduSharedUriResource                                      mEditAdditionalUriResource;
+    ::EduShareLinkScreenController::UriResourceValidationStatus mUriResourceValidationStatus;
+    ::std::string                                               mAdditionalUriResourceUriErrorMessage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduShareLinkScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
+
+    virtual ~EduShareLinkScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -105,9 +103,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduShareLinkScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LibraryItem const&                     item,
         ::std::optional<::EduSharedUriResource>  resource
@@ -115,8 +119,26 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

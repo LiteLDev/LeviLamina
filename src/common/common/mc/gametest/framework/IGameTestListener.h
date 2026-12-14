@@ -13,23 +13,21 @@ class IGameTestListener {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IGameTestListener() = default;
-
-#ifdef LL_PLAT_S
-    virtual void onTestStructureLoaded(::gametest::BaseGameTestInstance& testInstance);
-#else // LL_PLAT_C
-    virtual void onTestStructureLoaded(::gametest::BaseGameTestInstance& test);
 #endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IGameTestListener();
+#endif
+
+    virtual void onTestStructureLoaded(::gametest::BaseGameTestInstance& testInstance);
 
     virtual void onTestPassed(::gametest::BaseGameTestInstance& testInstance);
 
     virtual void onTestFailed(::gametest::BaseGameTestInstance& testInstance);
 
-#ifdef LL_PLAT_S
     virtual void onTestStarted(::gametest::BaseGameTestInstance& testInstance);
-#else // LL_PLAT_C
-    virtual void onTestStarted(::gametest::BaseGameTestInstance&);
-#endif
 
     virtual void onTestRetryStarted(::gametest::BaseGameTestInstance&);
 
@@ -37,29 +35,27 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
     MCNAPI void $onTestStructureLoaded(::gametest::BaseGameTestInstance& testInstance);
-#else // LL_PLAT_C
-    MCNAPI void $onTestStructureLoaded(::gametest::BaseGameTestInstance& test);
-#endif
 
     MCNAPI void $onTestPassed(::gametest::BaseGameTestInstance& testInstance);
 
     MCNAPI void $onTestFailed(::gametest::BaseGameTestInstance& testInstance);
 
-#ifdef LL_PLAT_S
     MCNAPI void $onTestStarted(::gametest::BaseGameTestInstance& testInstance);
-#else // LL_PLAT_C
-    MCNAPI void $onTestStarted(::gametest::BaseGameTestInstance&);
-#endif
 
     MCNAPI void $onTestRetryStarted(::gametest::BaseGameTestInstance&);
 
     MCNAPI void $onTestRetryFinished(::gametest::BaseGameTestInstance&);
-
-
     // NOLINTEND
 };
 

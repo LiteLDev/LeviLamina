@@ -3,16 +3,45 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#endif
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/shared_types/legacy/ContainerType.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/containers/ContainerEnumName.h"
+#include "mc/world/containers/FullContainerName.h"
+#include "mc/world/containers/IContainerTransfer.h"
+#endif
 #include "mc/world/containers/SlotData.h"
 #include "mc/world/containers/managers/controllers/ContainerManagerController.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/containers/managers/controllers/ContainerSplitControl.h"
+#endif
 #include "mc/world/containers/managers/controllers/ItemResultPreview.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/inventory/network/ContainerScreenContext.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
+#include "mc/world/inventory/simulation/AutoPlaceTarget.h"
+#endif
 #include "mc/world/inventory/simulation/ContainerScreenRequestActionType.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/inventory/simulation/ContainerScreenSimulation.h"
+#include "mc/world/inventory/simulation/ContainerScreenValidation.h"
+#include "mc/world/inventory/simulation/ContainerSimulationSplitStack.h"
+#include "mc/world/inventory/simulation/ContainerValidationSlotData.h"
+#include "mc/world/item/ItemInstance.h"
+#include "mc/world/item/ItemStackBase.h"
+#include "mc/world/level/BlockPos.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class ItemInstance;
 class ItemStackBase;
+#endif
 class StonecutterContainerManagerModel;
 struct AutoPlaceItem;
 struct AutoPlaceResult;
@@ -27,23 +56,22 @@ class StonecutterContainerManagerController : public ::ContainerManagerControlle
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::StonecutterContainerManagerModel>> mStonecutterContainerManagerModel;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                     mSelectedStoneIndexNotifier;
-    ::ll::TypedStorage<8, 40, ::SlotData const>                                    mCreatedItemOutputSlot;
-    ::ll::TypedStorage<8, 136, ::ItemResultPreview>                                mResultPreview;
+    ::std::weak_ptr<::StonecutterContainerManagerModel> mStonecutterContainerManagerModel;
+    ::Bedrock::PubSub::Subscription                     mSelectedStoneIndexNotifier;
+    ::SlotData const                                    mCreatedItemOutputSlot;
+    ::ItemResultPreview                                 mResultPreview;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    StonecutterContainerManagerController();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~StonecutterContainerManagerController() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~StonecutterContainerManagerController() /*override*/;
+#endif
 
     virtual void postInit(::std::weak_ptr<::ContainerManagerController> self) /*override*/;
 
@@ -85,7 +113,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit StonecutterContainerManagerController(
         ::std::weak_ptr<::StonecutterContainerManagerModel> containerManagerModel
     );
@@ -104,20 +132,50 @@ public:
 
     MCNAPI bool hasInputItem() const;
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isSelectedStonePattern(int collectionIndex) const;
+
+    MCNAPI void setSelectedStone(int collectionIndex);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit StonecutterContainerManagerController(
+        ::std::weak_ptr<::StonecutterContainerManagerModel> containerManagerModel
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StonecutterContainerManagerController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::weak_ptr<::StonecutterContainerManagerModel> containerManagerModel);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::weak_ptr<::StonecutterContainerManagerModel> containerManagerModel);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $postInit(::std::weak_ptr<::ContainerManagerController> self);
 
     MCNAPI bool $isOutputSlot(::std::string const& collectionName) const;
@@ -154,7 +212,13 @@ public:
         ::ItemStackRequestScope&             requestScope
     );
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

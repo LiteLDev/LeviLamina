@@ -11,6 +11,14 @@ struct ContainerRegistryCleanupPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::FullContainerName>> mRemovedContainers;
+    ::std::vector<::FullContainerName> mRemovedContainers;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerRegistryCleanupPacketPayload() = default;
+
+    explicit ContainerRegistryCleanupPacketPayload(::std::vector<::FullContainerName> const&);
     // NOLINTEND
 };

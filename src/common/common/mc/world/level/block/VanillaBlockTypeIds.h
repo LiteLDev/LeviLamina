@@ -8,6 +8,7 @@ class HashedString;
 // clang-format on
 
 namespace VanillaBlockTypeIds {
+
 // static variables
 // NOLINTBEGIN
 MCNAPI ::HashedString const& AcaciaButton();
@@ -24,7 +25,7 @@ MCNAPI ::HashedString const& AcaciaHangingSign();
 
 MCNAPI ::HashedString const& AcaciaLeaves();
 
-MCAPI ::HashedString const& AcaciaLog();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& AcaciaLog();
 
 MCNAPI ::HashedString const& AcaciaPlanks();
 
@@ -34,13 +35,13 @@ MCNAPI ::HashedString const& AcaciaSapling();
 
 MCNAPI ::HashedString const& AcaciaShelf();
 
-MCAPI ::HashedString const& AcaciaSlab();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& AcaciaSlab();
 
 MCNAPI ::HashedString const& AcaciaStairs();
 
 MCNAPI ::HashedString const& AcaciaStandingSign();
 
-MCAPI ::HashedString const& AcaciaTrapdoor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& AcaciaTrapdoor();
 
 MCNAPI ::HashedString const& AcaciaWallSign();
 
@@ -50,13 +51,13 @@ MCNAPI ::HashedString const& ActivatorRail();
 
 MCNAPI ::HashedString const& Allium();
 
-MCAPI ::HashedString const& Allow();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Allow();
 
 MCNAPI ::HashedString const& AmethystBlock();
 
 MCNAPI ::HashedString const& AmethystCluster();
 
-MCAPI ::HashedString const& AncientDebris();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& AncientDebris();
 
 MCNAPI ::HashedString const& Andesite();
 
@@ -68,7 +69,7 @@ MCNAPI ::HashedString const& AndesiteStairs();
 
 MCNAPI ::HashedString const& AndesiteWall();
 
-MCAPI ::HashedString const& Anvil();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Anvil();
 
 MCNAPI ::HashedString const& Azalea();
 
@@ -110,19 +111,19 @@ MCNAPI ::HashedString const& BambooSapling();
 
 MCNAPI ::HashedString const& BambooShelf();
 
-MCAPI ::HashedString const& BambooSlab();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& BambooSlab();
 
 MCNAPI ::HashedString const& BambooStairs();
 
 MCNAPI ::HashedString const& BambooStandingSign();
 
-MCAPI ::HashedString const& BambooTrapdoor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& BambooTrapdoor();
 
 MCNAPI ::HashedString const& BambooWallSign();
 
 MCNAPI ::HashedString const& Barrel();
 
-MCAPI ::HashedString const& Barrier();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Barrier();
 
 MCNAPI ::HashedString const& Basalt();
 
@@ -130,17 +131,17 @@ MCNAPI ::HashedString const& Beacon();
 
 MCNAPI ::HashedString const& Bed();
 
-MCAPI ::HashedString const& Bedrock();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Bedrock();
 
-MCAPI ::HashedString const& BeeNest();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& BeeNest();
 
-MCAPI ::HashedString const& Beehive();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Beehive();
 
 MCNAPI ::HashedString const& Beetroot();
 
 MCNAPI ::HashedString const& Bell();
 
-MCAPI ::HashedString const& BigDripleaf();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& BigDripleaf();
 
 MCNAPI ::HashedString const& BirchButton();
 
@@ -156,7 +157,7 @@ MCNAPI ::HashedString const& BirchHangingSign();
 
 MCNAPI ::HashedString const& BirchLeaves();
 
-MCAPI ::HashedString const& BirchLog();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& BirchLog();
 
 MCNAPI ::HashedString const& BirchPlanks();
 
@@ -166,13 +167,13 @@ MCNAPI ::HashedString const& BirchSapling();
 
 MCNAPI ::HashedString const& BirchShelf();
 
-MCAPI ::HashedString const& BirchSlab();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& BirchSlab();
 
 MCNAPI ::HashedString const& BirchStairs();
 
 MCNAPI ::HashedString const& BirchStandingSign();
 
-MCAPI ::HashedString const& BirchTrapdoor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& BirchTrapdoor();
 
 MCNAPI ::HashedString const& BirchWallSign();
 
@@ -242,7 +243,7 @@ MCNAPI ::HashedString const& BoneBlock();
 
 MCNAPI ::HashedString const& Bookshelf();
 
-MCAPI ::HashedString const& BorderBlock();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& BorderBlock();
 
 MCNAPI ::HashedString const& BrainCoral();
 
@@ -316,7 +317,7 @@ MCNAPI ::HashedString const& CalibratedSculkSensor();
 
 MCNAPI ::HashedString const& Camera();
 
-MCAPI ::HashedString const& CampFire();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& CampFire();
 
 MCNAPI ::HashedString const& Candle();
 
@@ -336,7 +337,7 @@ MCNAPI ::HashedString const& CaveVinesBodyWithBerries();
 
 MCNAPI ::HashedString const& CaveVinesHeadWithBerries();
 
-MCAPI ::HashedString const& ChainCommandBlock();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& ChainCommandBlock();
 
 MCNAPI ::HashedString const& Chalkboard();
 
@@ -356,7 +357,7 @@ MCNAPI ::HashedString const& CherryHangingSign();
 
 MCNAPI ::HashedString const& CherryLeaves();
 
-MCAPI ::HashedString const& CherryLog();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& CherryLog();
 
 MCNAPI ::HashedString const& CherryPlanks();
 
@@ -366,19 +367,19 @@ MCNAPI ::HashedString const& CherrySapling();
 
 MCNAPI ::HashedString const& CherryShelf();
 
-MCAPI ::HashedString const& CherrySlab();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& CherrySlab();
 
 MCNAPI ::HashedString const& CherryStairs();
 
 MCNAPI ::HashedString const& CherryStandingSign();
 
-MCAPI ::HashedString const& CherryTrapdoor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& CherryTrapdoor();
 
 MCNAPI ::HashedString const& CherryWallSign();
 
 MCNAPI ::HashedString const& CherryWood();
 
-MCAPI ::HashedString const& Chest();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Chest();
 
 MCNAPI ::HashedString const& ChippedAnvil();
 
@@ -442,7 +443,7 @@ MCNAPI ::HashedString const& ClosedEyeblossom();
 
 MCNAPI ::HashedString const& CoalBlock();
 
-MCAPI ::HashedString const& CoalOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& CoalOre();
 
 MCNAPI ::HashedString const& CoarseDirt();
 
@@ -474,9 +475,9 @@ MCNAPI ::HashedString const& ColoredTorchPurple();
 
 MCNAPI ::HashedString const& ColoredTorchRed();
 
-MCAPI ::HashedString const& CommandBlock();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& CommandBlock();
 
-MCAPI ::HashedString const& Composter();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Composter();
 
 MCNAPI ::HashedString const& CompoundCreator();
 
@@ -500,7 +501,7 @@ MCNAPI ::HashedString const& CopperGrate();
 
 MCNAPI ::HashedString const& CopperLantern();
 
-MCAPI ::HashedString const& CopperOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& CopperOre();
 
 MCNAPI ::HashedString const& CopperTorch();
 
@@ -552,19 +553,19 @@ MCNAPI ::HashedString const& CrimsonRoots();
 
 MCNAPI ::HashedString const& CrimsonShelf();
 
-MCAPI ::HashedString const& CrimsonSlab();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& CrimsonSlab();
 
 MCNAPI ::HashedString const& CrimsonStairs();
 
 MCNAPI ::HashedString const& CrimsonStandingSign();
 
-MCAPI ::HashedString const& CrimsonStem();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& CrimsonStem();
 
-MCAPI ::HashedString const& CrimsonTrapdoor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& CrimsonTrapdoor();
 
 MCNAPI ::HashedString const& CrimsonWallSign();
 
-MCAPI ::HashedString const& CryingObsidian();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& CryingObsidian();
 
 MCNAPI ::HashedString const& CutCopper();
 
@@ -622,7 +623,7 @@ MCNAPI ::HashedString const& DarkOakFenceGate();
 
 MCNAPI ::HashedString const& DarkOakLeaves();
 
-MCAPI ::HashedString const& DarkOakLog();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DarkOakLog();
 
 MCNAPI ::HashedString const& DarkOakPlanks();
 
@@ -632,11 +633,11 @@ MCNAPI ::HashedString const& DarkOakSapling();
 
 MCNAPI ::HashedString const& DarkOakShelf();
 
-MCAPI ::HashedString const& DarkOakSlab();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DarkOakSlab();
 
 MCNAPI ::HashedString const& DarkOakStairs();
 
-MCAPI ::HashedString const& DarkOakTrapdoor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DarkOakTrapdoor();
 
 MCNAPI ::HashedString const& DarkOakWood();
 
@@ -714,21 +715,21 @@ MCNAPI ::HashedString const& DeepslateBrickWall();
 
 MCNAPI ::HashedString const& DeepslateBricks();
 
-MCAPI ::HashedString const& DeepslateCoalOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DeepslateCoalOre();
 
-MCAPI ::HashedString const& DeepslateCopperOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DeepslateCopperOre();
 
-MCAPI ::HashedString const& DeepslateDiamondOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DeepslateDiamondOre();
 
-MCAPI ::HashedString const& DeepslateEmeraldOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DeepslateEmeraldOre();
 
-MCAPI ::HashedString const& DeepslateGoldOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DeepslateGoldOre();
 
-MCAPI ::HashedString const& DeepslateIronOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DeepslateIronOre();
 
-MCAPI ::HashedString const& DeepslateLapisOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DeepslateLapisOre();
 
-MCAPI ::HashedString const& DeepslateRedstoneOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DeepslateRedstoneOre();
 
 MCNAPI ::HashedString const& DeepslateTileDoubleSlab();
 
@@ -740,7 +741,7 @@ MCNAPI ::HashedString const& DeepslateTileWall();
 
 MCNAPI ::HashedString const& DeepslateTiles();
 
-MCAPI ::HashedString const& Deny();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Deny();
 
 MCNAPI ::HashedString const& DeprecatedAnvil();
 
@@ -752,7 +753,7 @@ MCNAPI ::HashedString const& DetectorRail();
 
 MCNAPI ::HashedString const& DiamondBlock();
 
-MCAPI ::HashedString const& DiamondOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DiamondOre();
 
 MCNAPI ::HashedString const& Diorite();
 
@@ -774,7 +775,7 @@ MCNAPI ::HashedString const& Dispenser();
 
 MCNAPI ::HashedString const& DoubleCutCopperSlab();
 
-MCAPI ::HashedString const& DragonEgg();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& DragonEgg();
 
 MCNAPI ::HashedString const& DragonHead();
 
@@ -792,7 +793,7 @@ MCNAPI ::std::array<::HashedString const, 119> const& Elements();
 
 MCNAPI ::HashedString const& EmeraldBlock();
 
-MCAPI ::HashedString const& EmeraldOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& EmeraldOre();
 
 MCNAPI ::HashedString const& EnchantingTable();
 
@@ -800,15 +801,15 @@ MCNAPI ::HashedString const& EndBrickStairs();
 
 MCNAPI ::HashedString const& EndBricks();
 
-MCAPI ::HashedString const& EndGateway();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& EndGateway();
 
-MCAPI ::HashedString const& EndPortal();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& EndPortal();
 
-MCAPI ::HashedString const& EndPortalFrame();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& EndPortalFrame();
 
 MCNAPI ::HashedString const& EndRod();
 
-MCAPI ::HashedString const& EndStone();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& EndStone();
 
 MCNAPI ::HashedString const& EndStoneBrickDoubleSlab();
 
@@ -880,7 +881,7 @@ MCNAPI ::HashedString const& FlowingWater();
 
 MCNAPI ::HashedString const& FrogSpawn();
 
-MCAPI ::HashedString const& FrostedIce();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& FrostedIce();
 
 MCNAPI ::HashedString const& Furnace();
 
@@ -896,11 +897,11 @@ MCNAPI ::HashedString const& GlowLichen();
 
 MCNAPI ::HashedString const& GlowingObsidian();
 
-MCAPI ::HashedString const& Glowstone();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Glowstone();
 
 MCNAPI ::HashedString const& GoldBlock();
 
-MCAPI ::HashedString const& GoldOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& GoldOre();
 
 MCNAPI ::HashedString const& GoldenDandelion();
 
@@ -1086,21 +1087,21 @@ MCNAPI ::HashedString const& InfoUpdate2();
 
 MCNAPI ::HashedString const& InvisibleBedrock();
 
-MCAPI ::HashedString const& IronBars();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& IronBars();
 
 MCNAPI ::HashedString const& IronBlock();
 
-MCAPI ::HashedString const& IronChain();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& IronChain();
 
 MCNAPI ::HashedString const& IronDoor();
 
-MCAPI ::HashedString const& IronOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& IronOre();
 
 MCNAPI ::HashedString const& IronTrapdoor();
 
 MCNAPI ::HashedString const& ItemFrame();
 
-MCAPI ::HashedString const& Jigsaw();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Jigsaw();
 
 MCNAPI ::HashedString const& Jukebox();
 
@@ -1118,7 +1119,7 @@ MCNAPI ::HashedString const& JungleHangingSign();
 
 MCNAPI ::HashedString const& JungleLeaves();
 
-MCAPI ::HashedString const& JungleLog();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& JungleLog();
 
 MCNAPI ::HashedString const& JunglePlanks();
 
@@ -1128,13 +1129,13 @@ MCNAPI ::HashedString const& JungleSapling();
 
 MCNAPI ::HashedString const& JungleShelf();
 
-MCAPI ::HashedString const& JungleSlab();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& JungleSlab();
 
 MCNAPI ::HashedString const& JungleStairs();
 
 MCNAPI ::HashedString const& JungleStandingSign();
 
-MCAPI ::HashedString const& JungleTrapdoor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& JungleTrapdoor();
 
 MCNAPI ::HashedString const& JungleWallSign();
 
@@ -1150,7 +1151,7 @@ MCNAPI ::HashedString const& Lantern();
 
 MCNAPI ::HashedString const& LapisBlock();
 
-MCAPI ::HashedString const& LapisOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& LapisOre();
 
 MCNAPI ::HashedString const& LargeAmethystBud();
 
@@ -1272,7 +1273,7 @@ MCNAPI ::HashedString const& LimeWool();
 
 MCNAPI ::HashedString const& LitBlastFurnace();
 
-MCAPI ::HashedString const& LitDeepslateRedstoneOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& LitDeepslateRedstoneOre();
 
 MCNAPI ::HashedString const& LitFurnace();
 
@@ -1280,7 +1281,7 @@ MCNAPI ::HashedString const& LitPumpkin();
 
 MCNAPI ::HashedString const& LitRedstoneLamp();
 
-MCAPI ::HashedString const& LitRedstoneOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& LitRedstoneOre();
 
 MCNAPI ::HashedString const& LitSmoker();
 
@@ -1326,7 +1327,7 @@ MCNAPI ::HashedString const& MangroveHangingSign();
 
 MCNAPI ::HashedString const& MangroveLeaves();
 
-MCAPI ::HashedString const& MangroveLog();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& MangroveLog();
 
 MCNAPI ::HashedString const& MangrovePlanks();
 
@@ -1338,13 +1339,13 @@ MCNAPI ::HashedString const& MangroveRoots();
 
 MCNAPI ::HashedString const& MangroveShelf();
 
-MCAPI ::HashedString const& MangroveSlab();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& MangroveSlab();
 
 MCNAPI ::HashedString const& MangroveStairs();
 
 MCNAPI ::HashedString const& MangroveStandingSign();
 
-MCAPI ::HashedString const& MangroveTrapdoor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& MangroveTrapdoor();
 
 MCNAPI ::HashedString const& MangroveWallSign();
 
@@ -1416,7 +1417,7 @@ MCNAPI ::HashedString const& NetherBrickStairs();
 
 MCNAPI ::HashedString const& NetherBrickWall();
 
-MCAPI ::HashedString const& NetherGoldOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& NetherGoldOre();
 
 MCNAPI ::HashedString const& NetherReactor();
 
@@ -1446,7 +1447,7 @@ MCNAPI ::HashedString const& OakHangingSign();
 
 MCNAPI ::HashedString const& OakLeaves();
 
-MCAPI ::HashedString const& OakLog();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& OakLog();
 
 MCNAPI ::HashedString const& OakPlanks();
 
@@ -1454,7 +1455,7 @@ MCNAPI ::HashedString const& OakSapling();
 
 MCNAPI ::HashedString const& OakShelf();
 
-MCAPI ::HashedString const& OakSlab();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& OakSlab();
 
 MCNAPI ::HashedString const& OakStairs();
 
@@ -1462,7 +1463,7 @@ MCNAPI ::HashedString const& OakWood();
 
 MCNAPI ::HashedString const& Observer();
 
-MCAPI ::HashedString const& Obsidian();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Obsidian();
 
 MCNAPI ::HashedString const& OchreFroglight();
 
@@ -1612,7 +1613,7 @@ MCNAPI ::HashedString const& PinkWool();
 
 MCNAPI ::HashedString const& Piston();
 
-MCAPI ::HashedString const& PistonArmCollision();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& PistonArmCollision();
 
 MCNAPI ::HashedString const& PitcherCrop();
 
@@ -1750,13 +1751,13 @@ MCNAPI ::HashedString const& PoplarWood();
 
 MCNAPI ::HashedString const& Poppy();
 
-MCAPI ::HashedString const& Portal();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Portal();
 
 MCNAPI ::HashedString const& Potatoes();
 
 MCNAPI ::HashedString const& PotentSulfur();
 
-MCAPI ::HashedString const& PowderSnow();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& PowderSnow();
 
 MCNAPI ::HashedString const& PoweredComparator();
 
@@ -1822,7 +1823,7 @@ MCNAPI ::HashedString const& QuartzBricks();
 
 MCNAPI ::HashedString const& QuartzDoubleSlab();
 
-MCAPI ::HashedString const& QuartzOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& QuartzOre();
 
 MCNAPI ::HashedString const& QuartzPillar();
 
@@ -1894,7 +1895,7 @@ MCNAPI ::HashedString const& RedstoneBlock();
 
 MCNAPI ::HashedString const& RedstoneLamp();
 
-MCAPI ::HashedString const& RedstoneOre();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& RedstoneOre();
 
 MCNAPI ::HashedString const& RedstoneTorch();
 
@@ -1902,9 +1903,9 @@ MCNAPI ::HashedString const& RedstoneWire();
 
 MCNAPI ::HashedString const& Reeds();
 
-MCAPI ::HashedString const& ReinforcedDeepslate();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& ReinforcedDeepslate();
 
-MCAPI ::HashedString const& RepeatingCommandBlock();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& RepeatingCommandBlock();
 
 MCNAPI ::HashedString const& Reserved6();
 
@@ -1922,7 +1923,7 @@ MCNAPI ::HashedString const& ResinBricks();
 
 MCNAPI ::HashedString const& ResinClump();
 
-MCAPI ::HashedString const& RespawnAnchor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& RespawnAnchor();
 
 MCNAPI ::HashedString const& RoseBush();
 
@@ -1938,7 +1939,7 @@ MCNAPI ::HashedString const& SandstoneStairs();
 
 MCNAPI ::HashedString const& SandstoneWall();
 
-MCAPI ::HashedString const& Scaffolding();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Scaffolding();
 
 MCNAPI ::HashedString const& Sculk();
 
@@ -1946,7 +1947,7 @@ MCNAPI ::HashedString const& SculkCatalyst();
 
 MCNAPI ::HashedString const& SculkSensor();
 
-MCAPI ::HashedString const& SculkShrieker();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& SculkShrieker();
 
 MCNAPI ::HashedString const& SculkVein();
 
@@ -1955,6 +1956,10 @@ MCNAPI ::HashedString const& SeaLantern();
 MCNAPI ::HashedString const& SeaPickle();
 
 MCNAPI ::HashedString const& Seagrass();
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::HashedString const& ShelfMushroom();
+#endif
 
 MCNAPI ::HashedString const& ShortDryGrass();
 
@@ -1970,7 +1975,7 @@ MCNAPI ::HashedString const& SlimeBlock();
 
 MCNAPI ::HashedString const& SmallAmethystBud();
 
-MCAPI ::HashedString const& SmallDripleaf();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& SmallDripleaf();
 
 MCNAPI ::HashedString const& SmithingTable();
 
@@ -2008,13 +2013,13 @@ MCNAPI ::HashedString const& SmoothStoneDoubleSlab();
 
 MCNAPI ::HashedString const& SmoothStoneSlab();
 
-MCAPI ::HashedString const& SnifferEgg();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& SnifferEgg();
 
 MCNAPI ::HashedString const& Snow();
 
 MCNAPI ::HashedString const& SnowLayer();
 
-MCAPI ::HashedString const& SoulCampfire();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& SoulCampfire();
 
 MCNAPI ::HashedString const& SoulFire();
 
@@ -2040,11 +2045,11 @@ MCNAPI ::HashedString const& SpruceFence();
 
 MCNAPI ::HashedString const& SpruceFenceGate();
 
-MCAPI ::HashedString const& SpruceHangingSign();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& SpruceHangingSign();
 
 MCNAPI ::HashedString const& SpruceLeaves();
 
-MCAPI ::HashedString const& SpruceLog();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& SpruceLog();
 
 MCNAPI ::HashedString const& SprucePlanks();
 
@@ -2054,15 +2059,15 @@ MCNAPI ::HashedString const& SpruceSapling();
 
 MCNAPI ::HashedString const& SpruceShelf();
 
-MCAPI ::HashedString const& SpruceSlab();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& SpruceSlab();
 
 MCNAPI ::HashedString const& SpruceStairs();
 
-MCAPI ::HashedString const& SpruceStandingSign();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& SpruceStandingSign();
 
-MCAPI ::HashedString const& SpruceTrapdoor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& SpruceTrapdoor();
 
-MCAPI ::HashedString const& SpruceWallSign();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& SpruceWallSign();
 
 MCNAPI ::HashedString const& SpruceWood();
 
@@ -2072,7 +2077,7 @@ MCNAPI ::HashedString const& StandingSign();
 
 MCNAPI ::HashedString const& StickyPiston();
 
-MCAPI ::HashedString const& StickyPistonArmCollision();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& StickyPistonArmCollision();
 
 MCNAPI ::HashedString const& Stone();
 
@@ -2148,9 +2153,9 @@ MCNAPI ::HashedString const& StrippedWarpedHyphae();
 
 MCNAPI ::HashedString const& StrippedWarpedStem();
 
-MCAPI ::HashedString const& StructureBlock();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& StructureBlock();
 
-MCAPI ::HashedString const& StructureVoid();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& StructureVoid();
 
 MCNAPI ::HashedString const& Sulfur();
 
@@ -2198,7 +2203,7 @@ MCNAPI ::HashedString const& Torchflower();
 
 MCNAPI ::HashedString const& TorchflowerCrop();
 
-MCAPI ::HashedString const& Trapdoor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& Trapdoor();
 
 MCNAPI ::HashedString const& TrappedChest();
 
@@ -2288,15 +2293,15 @@ MCNAPI ::HashedString const& WarpedRoots();
 
 MCNAPI ::HashedString const& WarpedShelf();
 
-MCAPI ::HashedString const& WarpedSlab();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& WarpedSlab();
 
 MCNAPI ::HashedString const& WarpedStairs();
 
 MCNAPI ::HashedString const& WarpedStandingSign();
 
-MCAPI ::HashedString const& WarpedStem();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& WarpedStem();
 
-MCAPI ::HashedString const& WarpedTrapdoor();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& WarpedTrapdoor();
 
 MCNAPI ::HashedString const& WarpedWallSign();
 

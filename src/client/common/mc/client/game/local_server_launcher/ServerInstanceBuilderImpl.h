@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/game/local_server_launcher/IServerInstanceBuilder.h"
-#include "mc/client/game/local_server_launcher/ServerDependencies.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
 #include "mc/world/level/ForceBlockNetworkIdsAreHashes.h"
@@ -18,13 +17,14 @@ class LevelStorage;
 class ResourcePackManager;
 class Scheduler;
 class ServerInstance;
+namespace Core { class FileStorageArea; }
+namespace Editor { struct EditorInitParams; }
+namespace LocalServerLauncher::Impl { struct ServerDependencies; }
+namespace ServerInitialization { class IServerInitializer; }
+namespace ServerInitialization { struct ServerInitResult; }
 struct NetworkSettingOptions;
 struct PlayerMovementSettings;
 struct ScriptSettings;
-namespace Core { class FileStorageArea; }
-namespace Editor { struct EditorInitParams; }
-namespace ServerInitialization { class IServerInitializer; }
-namespace ServerInitialization { struct ServerInitResult; }
 // clang-format on
 
 namespace LocalServerLauncher::Impl {
@@ -33,7 +33,7 @@ class ServerInstanceBuilderImpl : public ::LocalServerLauncher::IServerInstanceB
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 344, ::LocalServerLauncher::Impl::ServerDependencies> mDependencies;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(352, 344)> mDependencies;
     // NOLINTEND
 
 public:
@@ -61,6 +61,28 @@ public:
         ::ForceBlockNetworkIdsAreHashes                                              blockNetworkIdsAreHashes,
         ::std::unique_ptr<::Editor::EditorInitParams>                                editorInitParams
     ) /*override*/;
+
+    virtual ~ServerInstanceBuilderImpl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ServerInstanceBuilderImpl(::LocalServerLauncher::Impl::ServerDependencies&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerInstanceBuilderImpl();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

@@ -18,19 +18,13 @@ class RTCRemoteOutboundRtpStreamStats : public ::webrtc::RTCSentRtpStreamStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnk5b7a72;
-    ::ll::UntypedStorage<8, 16> mUnkd6052a;
-    ::ll::UntypedStorage<8, 16> mUnk713468;
-    ::ll::UntypedStorage<8, 16> mUnkf2664f;
-    ::ll::UntypedStorage<8, 16> mUnkb8caaf;
-    ::ll::UntypedStorage<8, 16> mUnkd65b2f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk63b4ef;
+    ::ll::UntypedStorage<8, 16>                    mUnkda4915;
+    ::ll::UntypedStorage<8, 16>                    mUnk6a26f7;
+    ::ll::UntypedStorage<8, 16>                    mUnk29ad8a;
+    ::ll::UntypedStorage<8, 16>                    mUnk8231c1;
+    ::ll::UntypedStorage<8, 16>                    mUnkb4b6c5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTCRemoteOutboundRtpStreamStats& operator=(RTCRemoteOutboundRtpStreamStats const&);
-    RTCRemoteOutboundRtpStreamStats(RTCRemoteOutboundRtpStreamStats const&);
-    RTCRemoteOutboundRtpStreamStats();
 
 public:
     // virtual functions
@@ -51,6 +45,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTCRemoteOutboundRtpStreamStats& operator=(RTCRemoteOutboundRtpStreamStats const&);
+    RTCRemoteOutboundRtpStreamStats();
+    RTCRemoteOutboundRtpStreamStats(RTCRemoteOutboundRtpStreamStats const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> kType();
@@ -59,13 +61,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string id, ::webrtc::Timestamp timestamp);
+    MCNAPI void* $constructor(::std::string id, ::webrtc::Timestamp timestamp);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -76,8 +78,6 @@ public:
     MCNAPI ::std::unique_ptr<::webrtc::RTCStats> $copy() const;
 
     MCNAPI char const* $type() const;
-
-
     // NOLINTEND
 
 public:

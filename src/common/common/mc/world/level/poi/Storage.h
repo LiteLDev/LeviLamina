@@ -25,28 +25,30 @@ struct Storage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::entt::dense_map<::Poi::RegionId, ::std::unique_ptr<::Poi::Region>>> mRegions;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::Poi::RegionId>>                                mDirtyRegions;
-    ::ll::TypedStorage<2, 6, ::br::worldgen::WorldGenContext>                                       mWorldContext;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                                         mRegionMutex;
-    ::ll::TypedStorage<8, 64, ::Poi::StorageInfo>                                                   mInfo;
-    ::ll::TypedStorage<8, 128, ::cereal::ReflectionCtx>                                             mCtx;
-    ::ll::TypedStorage<8, 64, ::Poi::FileStorage>                                                   mBackingStorage;
-    ::ll::TypedStorage<8, 8, ::Poi::Registry const*>                                                mRegistry;
+    ::entt::dense_map<::Poi::RegionId, ::std::unique_ptr<::Poi::Region>> mRegions;
+    ::std::unordered_set<::Poi::RegionId>                                mDirtyRegions;
+    ::br::worldgen::WorldGenContext                                      mWorldContext;
+    ::std::mutex                                                         mRegionMutex;
+    ::Poi::StorageInfo                                                   mInfo;
+    ::cereal::ReflectionCtx                                              mCtx;
+    ::Poi::FileStorage                                                   mBackingStorage;
+    ::Poi::Registry const*                                               mRegistry;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~Storage();
+
     MCNAPI ::Poi::Chunk* get(::BlockPos pos) const;
 
     MCNAPI ::Poi::Chunk& getOrCreate(::BlockPos pos);
 
     MCNAPI void swap(::Poi::Storage& other);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void tick(::LevelStorage& storage);
-
-    MCNAPI ~Storage();
+#endif
     // NOLINTEND
 
 public:
@@ -59,7 +61,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

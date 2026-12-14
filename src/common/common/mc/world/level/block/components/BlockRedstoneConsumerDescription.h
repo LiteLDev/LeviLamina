@@ -9,18 +9,19 @@
 // clang-format off
 class BlockComponentStorage;
 namespace cereal { struct ReflectionCtx; }
+struct BlockRedstoneConsumerConstructionOptions;
 // clang-format on
 
 class BlockRedstoneConsumerDescription : public ::BlockComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, schar> mMinPower;
-    ::ll::TypedStorage<1, 1, bool>  mPropagatePower;
-    ::ll::TypedStorage<1, 1, bool>  mConsumePowerAnyDirection;
-    ::ll::TypedStorage<1, 1, bool>  mAcceptSameDirection;
-    ::ll::TypedStorage<1, 1, bool>  mAcceptHalfPulse;
-    ::ll::TypedStorage<1, 1, bool>  mIgnoreFirstUpdate;
+    schar mMinPower;
+    bool  mPropagatePower;
+    bool  mConsumePowerAnyDirection;
+    bool  mAcceptSameDirection;
+    bool  mAcceptHalfPulse;
+    bool  mIgnoreFirstUpdate;
     // NOLINTEND
 
 public:
@@ -31,6 +32,26 @@ public:
     virtual void initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const /*override*/;
 
     virtual void initializeComponent(::BlockComponentStorage& blockComponentStorage) const /*override*/;
+
+    virtual ~BlockRedstoneConsumerDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BlockRedstoneConsumerDescription(::BlockRedstoneConsumerConstructionOptions constructionOptions);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockRedstoneConsumerDescription() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit BlockRedstoneConsumerDescription(::BlockRedstoneConsumerConstructionOptions constructionOptions);
+#endif
     // NOLINTEND
 
 public:
@@ -46,6 +67,14 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockRedstoneConsumerConstructionOptions constructionOptions);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string const& $getName() const;
@@ -53,8 +82,6 @@ public:
     MCNAPI void $initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const;
 
     MCNAPI void $initializeComponent(::BlockComponentStorage& blockComponentStorage) const;
-
-
     // NOLINTEND
 
 public:

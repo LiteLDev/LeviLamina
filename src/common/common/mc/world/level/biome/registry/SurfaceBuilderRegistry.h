@@ -14,12 +14,18 @@ class SurfaceBuilderRegistry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<::SurfaceBuilderType, ::std::unique_ptr<::ISurfaceBuilder>>> mSurfaceBuilders;
+    ::std::map<::SurfaceBuilderType, ::std::unique_ptr<::ISurfaceBuilder>> mSurfaceBuilders;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void forEachSurfaceBuilder(::std::function<bool(::ISurfaceBuilder&)> callback) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ~SurfaceBuilderRegistry() = default;
     // NOLINTEND
 };

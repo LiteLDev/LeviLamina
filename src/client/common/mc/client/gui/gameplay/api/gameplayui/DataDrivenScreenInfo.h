@@ -8,21 +8,25 @@ struct DataDrivenScreenInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>        screenId;
-    ::ll::TypedStorage<4, 4, uint>                  formId;
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>> dataInstanceId;
+    ::std::string         screenId;
+    uint                  formId;
+    ::std::optional<uint> dataInstanceId;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ~DataDrivenScreenInfo();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

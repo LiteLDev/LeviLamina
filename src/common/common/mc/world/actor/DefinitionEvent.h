@@ -11,30 +11,28 @@
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct DefinitionModifier;
 namespace SharedTypes::v1_26_20::BlockDefinition { struct DeprecatedDefinitionEvent; }
+struct DefinitionModifier;
 // clang-format on
 
 class DefinitionEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                             mProbability;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                 mCondition;
-    ::ll::TypedStorage<4, 4, ::DefinitionEventType>             mType;
-    ::ll::TypedStorage<8, 56, ::DefinitionTrigger>              mTrigger;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DefinitionEvent>> mChildren;
-    ::ll::TypedStorage<8, 24, ::EventResponseCollection>        mResponses;
+    float                            mProbability;
+    ::ExpressionNode                 mCondition;
+    ::DefinitionEventType            mType;
+    ::DefinitionTrigger              mTrigger;
+    ::std::vector<::DefinitionEvent> mChildren;
+    ::EventResponseCollection        mResponses;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DefinitionEvent();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI DefinitionEvent(::DefinitionEvent const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) DefinitionEvent(::DefinitionEvent const&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~DefinitionEvent();
 
     MCNAPI void evaluateEvent(::RenderParams& params, ::std::vector<::DefinitionModifier>& modifications) const;
 
@@ -43,20 +41,28 @@ public:
 
     MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent getSharedType() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::DefinitionEvent& operator=(::DefinitionEvent const&);
+#endif
+    // NOLINTEND
 
-    MCAPI ~DefinitionEvent();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    DefinitionEvent& operator=(DefinitionEvent const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::DefinitionEvent const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::DefinitionEvent const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

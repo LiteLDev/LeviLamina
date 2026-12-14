@@ -19,20 +19,23 @@ class ScreenRenderBatch {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::RenderControlMetadata>> mRenderControls;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ComponentRenderBatch>>  mRenderBatches;
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::reverse_iterator<
-            ::std::_Vector_iterator<::std::_Vector_val<::std::_Simple_types<::ComponentRenderBatch>>>>>
-                                                                            mEndValidRenderBatches;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint64, ::TextureState>> mTextureStates;
+    ::std::vector<::RenderControlMetadata> mRenderControls;
+    ::std::vector<::ComponentRenderBatch>  mRenderBatches;
+#if defined(LL_PLAT_C)
+    ::std::reverse_iterator<::std::_Vector_iterator<::std::_Vector_val<::std::_Simple_types<::ComponentRenderBatch>>>>
+        mEndValidRenderBatches;
+#endif
+#if defined(LL_PLAT_A)
+    ::std::reverse_iterator<::std::__wrap_iter<::ComponentRenderBatch*>> mEndValidRenderBatches;
+#endif
+    ::std::unordered_map<uint64, ::TextureState> mTextureStates;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScreenRenderBatch();
+
     MCNAPI bool _addRenderControl(
         ::UIControl&                control,
         ::BatchClippingState const& batchClippingState,
@@ -56,6 +59,12 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScreenRenderBatch() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::BatchKey createBatchKey(
@@ -71,5 +80,11 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::unordered_map<::std::string, ::std::pair<int, int>>& GRID_DIMENSIONS();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

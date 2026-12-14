@@ -26,11 +26,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier>> mMaterial;
-        ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                      mNorthSlopes;
-        ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                      mSouthSlopes;
-        ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                      mWestSlopes;
-        ::ll::TypedStorage<1, 2, ::std::optional<bool>>                                      mEastSlopes;
+        ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier> mMaterial;
+        ::std::optional<bool>                                    mNorthSlopes;
+        ::std::optional<bool>                                    mSouthSlopes;
+        ::std::optional<bool>                                    mWestSlopes;
+        ::std::optional<bool>                                    mEastSlopes;
         // NOLINTEND
 
     public:
@@ -45,23 +45,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mEnabled;
+        bool mEnabled;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        120,
-        ::std::optional<::SharedTypes::v1_20_60::MountainParametersBiomeJsonComponent::SteepMaterial>>
+    ::std::optional<::SharedTypes::v1_20_60::MountainParametersBiomeJsonComponent::SteepMaterial>
         mSteepMaterialAdjustment;
-    ::ll::TypedStorage<
-        1,
-        2,
-        ::std::optional<::SharedTypes::v1_20_60::MountainParametersBiomeJsonComponent::TopSlideSettings>>
-        mTopSlide;
+    ::std::optional<::SharedTypes::v1_20_60::MountainParametersBiomeJsonComponent::TopSlideSettings> mTopSlide;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~MountainParametersBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -74,6 +73,14 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> SCHEMA_NAME();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

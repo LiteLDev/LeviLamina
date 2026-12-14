@@ -3,9 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/InstancedThreadLocalValue.h"
+#include "mc/deps/core/threading/MPSCQueue.h"
 #include "mc/deps/core/utility/pub_sub/ConnectPosition.h"
 #include "mc/deps/core/utility/pub_sub/DeferredSubscriptionHub.h"
+#include "mc/deps/core/utility/pub_sub/DeferredSubscriptionHubBase.h"
 #include "mc/deps/core/utility/pub_sub/PriorityDeferredSubscriptionHub.h"
 #include "mc/platform/brstd/move_only_function.h"
 
@@ -15,7 +16,7 @@ class RecursiveFIFODeferredSubscriptionHub : public ::Bedrock::PubSub::PriorityD
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::Bedrock::Threading::InstancedThreadLocalValue<int>> mCurrentPriority;
+    ::ll::UntypedStorage<4, 4> mCurrentPriority;
     // NOLINTEND
 
 public:

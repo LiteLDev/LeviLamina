@@ -14,13 +14,11 @@ struct ActorDefinitionIdentifier;
 
 class WaterAnimal : public ::Mob {
 public:
-    // prevent constructor by default
-    WaterAnimal();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool checkSpawnRules(bool) /*override*/;
+
+    virtual ~WaterAnimal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -36,9 +34,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WaterAnimal();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -49,8 +53,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $checkSpawnRules(bool);
-
-
     // NOLINTEND
 
 public:

@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/ecs/EntityId.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/PositionTrackingId.h"
@@ -12,6 +12,10 @@
 // auto generated forward declare list
 // clang-format off
 class CompoundTag;
+#if defined(LL_PLAT_A)
+class EntityContext;
+#endif
+class EntityId;
 namespace PositionTrackingDB { class OperationBase; }
 namespace PositionTrackingDB { class PositionTrackingDBServer; }
 // clang-format on
@@ -22,7 +26,7 @@ class TrackingRecord {
 public:
     // TrackingRecord inner types define
     enum class RecordStatus : uchar {
-        Ok            = 0,
+        OK            = 0,
         PendingUpdate = 1,
         Deleted       = 2,
     };
@@ -30,13 +34,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PositionTrackingId>                                                   mId;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                            mPosition;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                                                        mDimensionType;
-    ::ll::TypedStorage<1, 1, ::PositionTrackingDB::TrackingRecord::RecordStatus>                     mStatus;
-    ::ll::TypedStorage<1, 1, bool>                                                                   mDirty;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::PositionTrackingDB::OperationBase>>> mPendingOperations;
-    ::ll::TypedStorage<8, 32, ::OwnerPtr<::EntityId>>                                                mEntity;
+    ::PositionTrackingId                                                  mId;
+    ::BlockPos                                                            mPosition;
+    ::DimensionType                                                       mDimensionType;
+    ::PositionTrackingDB::TrackingRecord::RecordStatus                    mStatus;
+    bool                                                                  mDirty;
+    ::std::vector<::std::unique_ptr<::PositionTrackingDB::OperationBase>> mPendingOperations;
+    ::OwnerPtr<::EntityId>                                                mEntity;
     // NOLINTEND
 
 public:
@@ -47,13 +51,41 @@ public:
         ::std::unique_ptr<::PositionTrackingDB::OperationBase>          newTransaction
     );
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void deserialize(::CompoundTag const& tag);
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::DimensionType const& getDimensionType() const;
+
+    MCNAPI ::EntityContext& getEntity();
+
+    MCNAPI ::BlockPos const& getPosition() const;
+
+    MCNAPI ::PositionTrackingDB::TrackingRecord::RecordStatus const getStatus() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool processPendingTransactions(::std::weak_ptr<::PositionTrackingDB::PositionTrackingDBServer> parent);
+#endif
 
     MCNAPI ::CompoundTag serialize() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TrackingRecord() = default;
+
+    TrackingRecord(::PositionTrackingDB::TrackingRecord const&) = default;
+
+    TrackingRecord(::PositionTrackingDB::TrackingRecord&&) = default;
+
+    TrackingRecord(::PositionTrackingId const&, ::BlockPos const&, ::DimensionType const&);
+
+    ::PositionTrackingDB::TrackingRecord& operator=(::PositionTrackingDB::TrackingRecord const&) = default;
+
+    ::PositionTrackingDB::TrackingRecord& operator=(::PositionTrackingDB::TrackingRecord&&) = default;
     // NOLINTEND
 };
 

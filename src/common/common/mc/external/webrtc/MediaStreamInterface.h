@@ -5,12 +5,12 @@
 // auto generated inclusion list
 #include "mc/external/webrtc/NotifierInterface.h"
 #include "mc/external/webrtc/RefCountInterface.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class AudioTrackInterface; }
 namespace webrtc { class VideoTrackInterface; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -37,13 +37,21 @@ public:
 
     virtual bool RemoveTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface> a1);
 
+#if !defined(LL_PLAT_A)
     virtual ~MediaStreamInterface() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~MediaStreamInterface() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -56,8 +64,6 @@ public:
     MCNAPI bool $RemoveTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface> a1);
 
     MCNAPI bool $RemoveTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface> a1);
-
-
     // NOLINTEND
 };
 

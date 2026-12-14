@@ -14,7 +14,7 @@ class MolangVersionMapping {
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI static ::SemVersion getSemVersion(::MolangVersion molangVersion);
 #endif
 

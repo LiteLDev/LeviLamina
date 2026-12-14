@@ -10,8 +10,26 @@ class MovementEffect {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>               mStartTick;
-    ::ll::TypedStorage<4, 4, ::EffectDuration>     mDuration;
-    ::ll::TypedStorage<4, 4, ::MovementEffectType> mType;
+    uint64               mStartTick;
+    ::EffectDuration     mDuration;
+    ::MovementEffectType mType;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MovementEffect() = default;
+
+    MovementEffect(::MovementEffect const&) = default;
+
+    MovementEffect(::MovementEffect&&) = default;
+
+    explicit MovementEffect(::MovementEffectType);
+
+    MovementEffect(::MovementEffectType, ::EffectDuration);
+
+    ::MovementEffect& operator=(::MovementEffect const&) = default;
+
+    ::MovementEffect& operator=(::MovementEffect&&) = default;
     // NOLINTEND
 };

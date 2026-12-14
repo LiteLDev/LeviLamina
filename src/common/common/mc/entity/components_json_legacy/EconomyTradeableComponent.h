@@ -16,52 +16,56 @@ class Interaction;
 class MerchantRecipeList;
 class Player;
 class UpdateTradePacket;
+namespace SharedTypes::v1_26_60 { struct EconomyTradeableComponentDefinition; }
 struct Tick;
 struct TradeTable;
-namespace SharedTypes::v1_26_60 { struct EconomyTradeableComponentDefinition; }
 // clang-format on
 
 class EconomyTradeableComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                         mLastTradingPlayer;
-    ::ll::TypedStorage<4, 4, int>                                     mUpdateMerchantTimer;
-    ::ll::TypedStorage<1, 1, bool>                                    mAddRecipeOnUpdate;
-    ::ll::TypedStorage<4, 4, int>                                     mRiches;
-    ::ll::TypedStorage<8, 8, ::Actor&>                                mOwner;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::MerchantRecipeList>> mOffers;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mDisplayName;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mTradeTablePath;
-    ::ll::TypedStorage<1, 1, bool>                                    mUseNewTradeScreen;
-    ::ll::TypedStorage<4, 4, int>                                     mHeroDemandDiscount;
-    ::ll::TypedStorage<4, 8, ::IntRange>                              mCuredDiscount;
-    ::ll::TypedStorage<4, 8, ::IntRange>                              mMaxCuredDiscount;
-    ::ll::TypedStorage<4, 4, int>                                     mNearbyCuredDiscount;
-    ::ll::TypedStorage<4, 4, int>                                     mMaxNearbyCuredDiscount;
-    ::ll::TypedStorage<1, 1, bool>                                    mPersistTrades;
-    ::ll::TypedStorage<1, 1, bool>                                    mConvertTradesEconomy;
-    ::ll::TypedStorage<1, 1, bool>                                    mShowTradeScreen;
-    ::ll::TypedStorage<1, 1, bool>                                    mUseLegacyPrices;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mGeneratedTablePath;
-    ::ll::TypedStorage<1, 1, bool>                                    mConvertedFromVillagerV1;
-    ::ll::TypedStorage<4, 4, int>                                     mDiscountDegradationTimeStamp;
+    ::ActorUniqueID                         mLastTradingPlayer;
+    int                                     mUpdateMerchantTimer;
+    bool                                    mAddRecipeOnUpdate;
+    int                                     mRiches;
+    ::Actor&                                mOwner;
+    ::std::unique_ptr<::MerchantRecipeList> mOffers;
+    ::std::string                           mDisplayName;
+    ::std::string                           mTradeTablePath;
+    bool                                    mUseNewTradeScreen;
+    int                                     mHeroDemandDiscount;
+    ::IntRange                              mCuredDiscount;
+    ::IntRange                              mMaxCuredDiscount;
+    int                                     mNearbyCuredDiscount;
+    int                                     mMaxNearbyCuredDiscount;
+    bool                                    mPersistTrades;
+    bool                                    mConvertTradesEconomy;
+    bool                                    mShowTradeScreen;
+    bool                                    mUseLegacyPrices;
+    ::std::string                           mGeneratedTablePath;
+    bool                                    mConvertedFromVillagerV1;
+    int                                     mDiscountDegradationTimeStamp;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EconomyTradeableComponent& operator=(EconomyTradeableComponent const&);
-    EconomyTradeableComponent(EconomyTradeableComponent const&);
-    EconomyTradeableComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit EconomyTradeableComponent(::Actor& owner);
 
-    MCAPI bool _generateTrades();
+#if !defined(LL_PLAT_A)
+    MCNAPI ~EconomyTradeableComponent();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool _generateTrades();
 
     MCNAPI ::TradeTable* _getTradeTable();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _setMaxTradeTier(int const tradeTier);
+
+    MCNAPI void _setTradeTier(int const tradeTier);
+#endif
 
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
 
@@ -71,17 +75,29 @@ public:
 
     MCNAPI ::IntRange getCurrentCuredDiscount() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getDisplayName() const;
+#endif
+
     MCNAPI ::Interaction getInteraction(::Player& player);
 
-    MCAPI ::MerchantRecipeList* getOffers();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MerchantRecipeList* getOffers();
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getRiches() const;
+#endif
 
     MCNAPI uint getTradeExpForCurrentLevel() const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::vector<uint> getTradeExpRequirements() const;
 #endif
 
     MCNAPI uint getTradeTier() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void handleHaggleAudioCue(bool canPlayValidHaggleSound);
+#endif
 
     MCNAPI bool hasSupplyRemaining() const;
 
@@ -91,25 +107,43 @@ public:
 
     MCNAPI ::std::string const& loadDisplayName();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void loadOffersFromTag(::CompoundTag const* tag);
+#endif
+
     MCNAPI void matchExpAndTier();
 
     MCNAPI void newServerAiStep();
 
-    MCAPI void notifyTrade(int recipeIndex, int numTrades);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void notifyTrade(int recipeIndex, int numTrades);
 
     MCNAPI void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI void reloadComponent();
 
-    MCAPI void resupplyTrades();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void resupplyTrades();
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void setCurrentTradeExp(int const currentTradeExp);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setDataFromPacket(::UpdateTradePacket const& packet);
 #endif
 
     MCNAPI void setNearbyCuredDiscount(int discount);
 
     MCNAPI void setOffers(::MerchantRecipeList& offers);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setRiches(int riches);
+
+    MCNAPI bool shouldConvertTrades() const;
+
+    MCNAPI bool shouldPersistTrades() const;
+
+    MCNAPI bool showTradeScreen();
+#endif
 
     MCNAPI void tickDiscountDegradationTimer(::Tick currentTick);
 
@@ -118,19 +152,42 @@ public:
     MCNAPI void tryIncrementNearbyCuredDiscount();
 
     MCNAPI void tryToTransferOldOffers(::MerchantRecipeList* oldOffers);
+    // NOLINTEND
 
-    MCNAPI ~EconomyTradeableComponent();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EconomyTradeableComponent& operator=(EconomyTradeableComponent const&);
+    EconomyTradeableComponent();
+    EconomyTradeableComponent(EconomyTradeableComponent const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    EconomyTradeableComponent& operator=(EconomyTradeableComponent const&);
+    EconomyTradeableComponent();
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isUseNewTradeScreen(::Actor const& owner);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Actor& owner);
+    MCNAPI void* $constructor(::Actor& owner);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

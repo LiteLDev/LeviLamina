@@ -16,9 +16,9 @@ struct SplitPacketChannel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                           lastUpdateTime;
-    ::ll::TypedStorage<8, 24, ::RakNet::SortedSplittedPackets> splitPacketList;
-    ::ll::TypedStorage<8, 8, ::RakNet::InternalPacket*>        firstPacket;
+    uint64                          lastUpdateTime;
+    ::RakNet::SortedSplittedPackets splitPacketList;
+    ::RakNet::InternalPacket*       firstPacket;
     // NOLINTEND
 };
 

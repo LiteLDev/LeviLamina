@@ -18,7 +18,7 @@ struct AppendLoot : public ::br::worldgen::processors::BlockEntity::ModifierType
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mLootTable;
+    ::std::string mLootTable;
     // NOLINTEND
 
 public:
@@ -28,6 +28,8 @@ public:
         /*override*/;
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
+
+    virtual ~AppendLoot() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -37,13 +39,19 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::CompoundTag> $apply(::IRandom& random, ::CompoundTag const* existingTag) const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

@@ -8,15 +8,18 @@ struct VerboseCameraList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk2cd4dc;
-    ::ll::UntypedStorage<8, 24> mUnk342555;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkbf183f;
+    ::ll::UntypedStorage<8, 24>                    mUnk90f75a;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     VerboseCameraList& operator=(VerboseCameraList const&);
-    VerboseCameraList(VerboseCameraList const&);
     VerboseCameraList();
+#endif
+    // NOLINTEND
 };
 
 } // namespace CameraPresetsInternals

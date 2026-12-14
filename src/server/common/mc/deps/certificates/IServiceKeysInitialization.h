@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/platform/brstd/future.h"
 
 // auto generated forward declare list
 // clang-format off
 class MinecraftServiceKeyManager;
+namespace brstd { template <typename T0> class future; }
 // clang-format on
 
 class IServiceKeysInitialization {

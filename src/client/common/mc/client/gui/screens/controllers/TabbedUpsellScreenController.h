@@ -16,17 +16,13 @@ class TabbedUpsellScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::TabbedUpsellScreenDefaultTab> mActiveTabIndex;
+    ::TabbedUpsellScreenDefaultTab mActiveTabIndex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TabbedUpsellScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TabbedUpsellScreenController() /*override*/ = default;
+    virtual ~TabbedUpsellScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -38,12 +34,28 @@ public:
     // NOLINTBEGIN
     MCNAPI
     TabbedUpsellScreenController(::std::shared_ptr<::MinecraftScreenModel> model, ::TabbedUpsellScreenDefaultTab tab);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string _getActiveTab() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TabbedUpsellScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model, ::TabbedUpsellScreenDefaultTab tab);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model, ::TabbedUpsellScreenDefaultTab tab);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -59,6 +71,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

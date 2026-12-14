@@ -18,21 +18,25 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 288, ::MinecraftCamera::CameraComponent>               mFrozenCamera;
-    ::ll::TypedStorage<4, 4, ::MinecraftCamera::DebugCameraComponent::InputMode> mInputMode;
-    ::ll::TypedStorage<1, 1, bool>                                               mDebugDrawGameCamera;
+    ::MinecraftCamera::CameraComponent                 mFrozenCamera;
+    ::MinecraftCamera::DebugCameraComponent::InputMode mInputMode;
+    bool                                               mDebugDrawGameCamera;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI ~DebugCameraComponent();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

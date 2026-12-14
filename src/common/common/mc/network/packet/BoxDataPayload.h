@@ -9,6 +9,6 @@ struct BoxDataPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mBoxBound;
+    ::Vec3 mBoxBound;
     // NOLINTEND
 };

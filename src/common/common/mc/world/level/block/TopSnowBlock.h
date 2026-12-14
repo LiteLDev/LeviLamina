@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockSupportType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FallingBlock.h"
 
 // auto generated forward declare list
@@ -15,31 +15,30 @@ class BaseGameVersion;
 class Block;
 class BlockPos;
 class BlockSource;
-class BlockType;
 class Experiments;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
+#if defined(LL_PLAT_A)
+class ItemInstance;
+#endif
 class Player;
 class Random;
 class Vec3;
-struct ActorBlockSyncMessage;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRandomTickEvent; }
 namespace mce { class Color; }
+struct ActorBlockSyncMessage;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class TopSnowBlock : public ::FallingBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mUsePartialHeight;
-    ::ll::TypedStorage<1, 1, bool> mAllowFallOnPlace;
+    bool mUsePartialHeight;
+    bool mAllowFallOnPlace;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TopSnowBlock();
 
 public:
     // virtual functions
@@ -116,6 +115,8 @@ public:
         /*override*/;
 
     virtual void _addHardCodedBlockComponents(::Experiments const&) /*override*/;
+
+    virtual ~TopSnowBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -124,6 +125,10 @@ public:
     MCNAPI TopSnowBlock(::std::string const& nameId, int id, bool usePartialHeight, bool allowFallOnPlace);
 
     MCNAPI bool _canBeBuiltOver(::BlockSource const& region, ::BlockPos const& pos, ::BlockType const* newBlock) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemInstance getResourceItemFromFalling() const;
+#endif
 
     MCNAPI bool melt(::BlockSource& region, ::BlockPos const& pos, int meltHeight) const;
 
@@ -137,8 +142,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TopSnowBlock();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Block const&
+    buildSnowBlock(::BlockSource& region, ::BlockPos const& pos, int height, bool additive);
+
+    MCNAPI static ::Block const& getCoveredBlock(::BlockSource const& region, ::BlockPos const& pos);
+#endif
+
     MCNAPI static ::Block const&
     getSnowBlockToBuild(::BlockSource const& region, ::BlockPos const& pos, int height, bool additive);
     // NOLINTEND
@@ -154,7 +172,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, bool usePartialHeight, bool allowFallOnPlace);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool usePartialHeight, bool allowFallOnPlace);
     // NOLINTEND
 
 public:
@@ -232,8 +250,6 @@ public:
     $startFalling(::BlockSource& region, ::BlockPos const& pos, ::Block const& oldBlock, bool creative) const;
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const&);
-
-
     // NOLINTEND
 
 public:

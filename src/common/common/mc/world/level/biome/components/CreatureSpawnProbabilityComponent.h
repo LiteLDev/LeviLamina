@@ -9,7 +9,13 @@ struct CreatureSpawnProbabilityComponent : public ::BiomeComponentBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mProbability;
+    float mProbability;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CreatureSpawnProbabilityComponent() /*override*/ = default;
     // NOLINTEND
 
 public:

@@ -17,11 +17,11 @@ class GlideMoveControl : public ::MoveControl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>   mSpeed;
-    ::ll::TypedStorage<4, 4, float>   mStartSpeed;
-    ::ll::TypedStorage<4, 4, float>   mSpeedWhenTurning;
-    ::ll::TypedStorage<4, 12, ::Vec3> mCurrentWantedPos;
-    ::ll::TypedStorage<4, 4, int>     mNumberOfFrontalCollisions;
+    float  mSpeed;
+    float  mStartSpeed;
+    float  mSpeedWhenTurning;
+    ::Vec3 mCurrentWantedPos;
+    int    mNumberOfFrontalCollisions;
     // NOLINTEND
 
 public:
@@ -33,6 +33,32 @@ public:
     ) /*override*/;
 
     virtual void tick(::MoveControlComponent& parent, ::Mob& mob) /*override*/;
+
+    virtual ~GlideMoveControl() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GlideMoveControl();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GlideMoveControl() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
@@ -42,8 +68,6 @@ public:
     $initializeInternal(::Mob& mob, ::SharedTypes::v1_26_60::MoveControlComponentDefinition const* description);
 
     MCNAPI void $tick(::MoveControlComponent& parent, ::Mob& mob);
-
-
     // NOLINTEND
 
 public:

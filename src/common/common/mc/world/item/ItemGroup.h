@@ -9,36 +9,53 @@ class ItemGroup {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::ItemInstance>     mItemTemplate;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>> mStackSize;
+    ::ItemInstance       mItemTemplate;
+    ::std::optional<int> mStackSize;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ItemGroup();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit ItemGroup(::ItemInstance const& itemInstance);
 
-    MCAPI ItemGroup(::ItemInstance const& itemInstance, int count);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ItemGroup(::ItemInstance const& itemInstance, int count);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getCount() const;
+
+    MCNAPI ::ItemInstance const& getItemInstance() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::ItemInstance getItemInstanceCopy() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEmpty() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemGroup() = default;
+
+#if defined(LL_PLAT_S)
+    explicit ItemGroup(::ItemInstance const& itemInstance);
+
+    ItemGroup(::ItemInstance const& itemInstance, int count);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::ItemInstance const& itemInstance);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::ItemInstance const& itemInstance);
 
-    MCAPI void* $ctor(::ItemInstance const& itemInstance, int count);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ItemInstance const& itemInstance, int count);
 #endif
     // NOLINTEND
 };

@@ -15,15 +15,17 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptLocationOutOfWorldBoundsError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptLocationOutOfWorldBoundsError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptLocationOutOfWorldBoundsError(::Vec3 const& pos);
 
     MCNAPI ScriptLocationOutOfWorldBoundsError(::std::string const& details, ::Vec3 const& pos);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptLocationOutOfWorldBoundsError();
     // NOLINTEND
 
 public:
@@ -35,9 +37,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Vec3 const& pos);
+    MCNAPI void* $constructor(::Vec3 const& pos);
 
-    MCNAPI void* $ctor(::std::string const& details, ::Vec3 const& pos);
+    MCNAPI void* $constructor(::std::string const& details, ::Vec3 const& pos);
     // NOLINTEND
 };
 

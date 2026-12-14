@@ -9,6 +9,6 @@ struct ShulkerPeekAmountComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::InterpolationPair> mPeekAmount;
+    ::InterpolationPair mPeekAmount;
     // NOLINTEND
 };

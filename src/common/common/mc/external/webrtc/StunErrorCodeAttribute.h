@@ -18,21 +18,15 @@ class StunErrorCodeAttribute : public ::webrtc::StunAttribute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnkca1f15;
-    ::ll::UntypedStorage<1, 1>  mUnk6c9277;
-    ::ll::UntypedStorage<8, 32> mUnk9e7789;
+    ::ll::UntypedStorage<1, 1>                     mUnk4566cc;
+    ::ll::UntypedStorage<1, 1>                     mUnk400556;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkfab4ed;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StunErrorCodeAttribute& operator=(StunErrorCodeAttribute const&);
-    StunErrorCodeAttribute(StunErrorCodeAttribute const&);
-    StunErrorCodeAttribute();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StunErrorCodeAttribute() /*override*/ = default;
+    virtual ~StunErrorCodeAttribute() /*override*/;
 
     virtual ::webrtc::StunAttributeValueType value_type() const /*override*/;
 
@@ -44,15 +38,61 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI StunErrorCodeAttribute(ushort type, int code, ::std::string const& reason);
+
+    MCNAPI StunErrorCodeAttribute(ushort type, ushort length);
+#endif
+
     MCNAPI void SetCode(int code);
 
     MCNAPI void SetReason(::std::string const& reason);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int code() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StunErrorCodeAttribute(ushort type, int code, ::std::string const& reason);
+
+    StunErrorCodeAttribute(ushort type, ushort length);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StunErrorCodeAttribute& operator=(StunErrorCodeAttribute const&);
+    StunErrorCodeAttribute();
+    StunErrorCodeAttribute(StunErrorCodeAttribute const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ushort const& MIN_SIZE();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(ushort type, int code, ::std::string const& reason);
+
+    MCNAPI void* $constructor(ushort type, ushort length);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -63,8 +103,6 @@ public:
     MCNAPI bool $Read(::webrtc::ByteBufferReader* buf);
 
     MCNAPI bool $Write(::webrtc::ByteBufferWriter* buf) const;
-
-
     // NOLINTEND
 
 public:

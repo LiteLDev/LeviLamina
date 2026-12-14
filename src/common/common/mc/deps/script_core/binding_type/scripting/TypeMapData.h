@@ -19,43 +19,62 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk3735b5;
-        ::ll::UntypedStorage<8, 32> mUnk677d72;
-        ::ll::UntypedStorage<8, 24> mUnkd9ce6c;
-        ::ll::UntypedStorage<8, 24> mUnkd8b88b;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk39d84d;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6b8db8;
+        ::ll::UntypedStorage<8, 24>                    mUnk3726ac;
+        ::ll::UntypedStorage<8, 24>                    mUnk18a046;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Mapping& operator=(Mapping const&);
-        Mapping(Mapping const&);
-        Mapping();
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI ~Mapping();
+
+#if defined(LL_PLAT_A)
+        MCNAPI Mapping(::Scripting::TypeMapData::Mapping const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Mapping() = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Mapping& operator=(Mapping const&);
+        Mapping(Mapping const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        Mapping& operator=(Mapping const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::Scripting::TypeMapData::Mapping const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk6495ca;
-    ::ll::UntypedStorage<8, 24> mUnk20f3b5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk3be693;
+    ::ll::UntypedStorage<8, 24>                    mUnk766f14;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TypeMapData& operator=(TypeMapData const&);
-    TypeMapData(TypeMapData const&);
-    TypeMapData();
 
 public:
     // member functions
@@ -64,9 +83,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TypeMapData() = default;
+
+    TypeMapData(::std::string, ::std::vector<::Scripting::TypeMapData::Mapping>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TypeMapData& operator=(TypeMapData const&);
+    TypeMapData(TypeMapData const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

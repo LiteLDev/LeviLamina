@@ -17,13 +17,13 @@ class RealmsWorldEditorWorldDetailsCommandsFacet
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Realms::RealmsWorldEditor>> mRealmsWorldEditor;
+    ::std::weak_ptr<::Realms::RealmsWorldEditor> mRealmsWorldEditor;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsWorldEditorWorldDetailsCommandsFacet() /*override*/ = default;
+    virtual ~RealmsWorldEditorWorldDetailsCommandsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -31,6 +31,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit RealmsWorldEditorWorldDetailsCommandsFacet(
+        ::std::weak_ptr<::Realms::RealmsWorldEditor> worldEditor
+    );
+#endif
+
     MCNAPI void saveRealmDetails(::std::string const& realmId) const;
 
     MCNAPI void setRealmCheatsEnabled(bool cheatsEnabled) const;
@@ -53,9 +59,43 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit RealmsWorldEditorWorldDetailsCommandsFacet(::std::weak_ptr<::Realms::RealmsWorldEditor> worldEditor);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsWorldEditorWorldDetailsCommandsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[46]> NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::weak_ptr<::Realms::RealmsWorldEditor> worldEditor);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

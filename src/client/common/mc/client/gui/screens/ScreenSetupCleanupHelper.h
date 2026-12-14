@@ -9,6 +9,7 @@ class ScreenContext;
 // clang-format on
 
 namespace ScreenSetupCleanupHelper {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void setupForStandardUIDrawing(::ScreenContext& screenContext, ::IClientInstance& client);

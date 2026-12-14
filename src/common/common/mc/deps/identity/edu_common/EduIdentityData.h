@@ -6,15 +6,40 @@ struct EduIdentityData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnk90f184;
-    ::ll::UntypedStorage<1, 1>  mUnkb528a4;
-    ::ll::UntypedStorage<8, 80> mUnk250984;
-    ::ll::UntypedStorage<8, 32> mUnk45a3b6;
+    ::ll::UntypedStorage<1, 1>                     mUnk90f184;
+    ::ll::UntypedStorage<1, 1>                     mUnk9f1a43;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 64)> mUnk6a6578;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk347328;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~EduIdentityData();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     EduIdentityData& operator=(EduIdentityData const&);
-    EduIdentityData(EduIdentityData const&);
     EduIdentityData();
+#endif
+
+#if defined(LL_PLAT_A)
+    EduIdentityData& operator=(EduIdentityData const&);
+    EduIdentityData();
+    EduIdentityData(EduIdentityData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/animal/Animal.h"
 
 // auto generated forward declare list
@@ -15,15 +16,13 @@ struct ActorDefinitionIdentifier;
 
 class Cat : public ::Animal {
 public:
-    // prevent constructor by default
-    Cat();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual void onTame() /*override*/;
 
     virtual ::SharedTypes::Legacy::LevelSoundEvent getAmbientSound() const /*override*/;
+
+    virtual ~Cat() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -36,9 +35,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Cat();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -51,8 +56,6 @@ public:
     MCNAPI void $onTame();
 
     MCNAPI ::SharedTypes::Legacy::LevelSoundEvent $getAmbientSound() const;
-
-
     // NOLINTEND
 
 public:

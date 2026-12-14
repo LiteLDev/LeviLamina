@@ -13,7 +13,7 @@ struct Shape {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_110::Box>> mBoxes;
+    ::std::vector<::SharedTypes::v1_21_110::Box> mBoxes;
     // NOLINTEND
 };
 

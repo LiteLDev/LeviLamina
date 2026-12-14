@@ -14,8 +14,8 @@ struct LiveViewCollection {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUI::ILiveViewCollectionPublisher>> mPublisher;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::ILiveViewCollectionConsumer>>   mConsumer;
+    ::std::shared_ptr<::OreUI::ILiveViewCollectionPublisher> mPublisher;
+    ::std::unique_ptr<::OreUI::ILiveViewCollectionConsumer>  mConsumer;
     // NOLINTEND
 
 public:
@@ -27,7 +27,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

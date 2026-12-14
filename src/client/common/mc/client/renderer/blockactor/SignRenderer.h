@@ -19,26 +19,22 @@ class BlockSource;
 class IVanillaRenderBlockActorComponent;
 class Model;
 class ScreenContext;
-struct BlockActorRenderData;
 namespace mce { class TextureGroup; }
 namespace mce { struct ClientTexture; }
 namespace mce::framebuilder { struct CustomSurfaceShaderMetadata; }
+struct BlockActorRenderData;
 // clang-format on
 
 class SignRenderer : public ::BlockActorRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 320, ::ActorTextureInfo>                                   mSignTex;
-    ::ll::TypedStorage<8, 16, ::std::map<::SignBlock::SignType, ::ActorTextureInfo>> mTextureMap;
-    ::ll::TypedStorage<8, 1488, ::SignModel>                                         mSignModel;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                    mGlowSignTextMaterial;
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr>                                    mSignTextMaterial;
+    ::ActorTextureInfo                                    mSignTex;
+    ::std::map<::SignBlock::SignType, ::ActorTextureInfo> mTextureMap;
+    ::SignModel                                           mSignModel;
+    ::mce::MaterialPtr                                    mGlowSignTextMaterial;
+    ::mce::MaterialPtr                                    mSignTextMaterial;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SignRenderer();
 
 public:
     // virtual functions
@@ -53,12 +49,14 @@ public:
     virtual float _zTextOffset() const;
 
     virtual int _getSignWidth() const;
+
+    virtual ~SignRenderer() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit SignRenderer(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) explicit SignRenderer(::std::shared_ptr<::mce::TextureGroup> textureGroup);
 
     MCNAPI void _renderSign(
         ::BaseActorRenderContext&                               renderContext,
@@ -86,22 +84,45 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SignRenderer();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::std::shared_ptr<::mce::TextureGroup> textureGroup);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::BaseActorRenderContext& renderContext, ::BlockActorRenderData& blockEntityRenderData);
 
-    MCFOLD float $_getScaleFactor() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) float $_getScaleFactor() const;
 
-    MCFOLD float $_yTextOffset() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) float $_yTextOffset() const;
 
-    MCAPI float $_zTextOffset() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) float $_zTextOffset() const;
 
-    MCFOLD int $_getSignWidth() const;
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) int $_getSignWidth() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

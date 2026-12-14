@@ -8,73 +8,67 @@
 #include "mc/client/world/level/fog/FogVolumetricDensitySetting.h"
 #include "mc/client/world/level/fog/FogVolumetricHenyeyGreensteinGSetting.h"
 #include "mc/deps/core/string/HashedString.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 
 // auto generated forward declare list
 // clang-format off
 class SemVersion;
-struct FogDistanceSetting;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct FogDistanceSetting;
 // clang-format on
 
 struct FogDefinition {
 public:
     // FogDefinition inner types define
-    enum class DistanceSettingType : int {
-        Air        = 0,
-        Weather    = 1,
-        Water      = 2,
-        Lava       = 3,
-        LavaResist = 4,
-        PowderSnow = 5,
+    enum class CoefficientSettingType : int {
+        AIR   = 0,
+        WATER = 1,
+        CLOUD = 2,
     };
 
     enum class DensitySettingType : int {
-        Air        = 0,
-        Weather    = 1,
-        Water      = 2,
-        Lava       = 3,
-        LavaResist = 4,
+        AIR         = 0,
+        WEATHER     = 1,
+        WATER       = 2,
+        LAVA        = 3,
+        LAVA_RESIST = 4,
     };
 
-    enum class CoefficientSettingType : int {
-        Air   = 0,
-        Water = 1,
-        Cloud = 2,
+    enum class DistanceSettingType : int {
+        AIR         = 0,
+        WEATHER     = 1,
+        WATER       = 2,
+        LAVA        = 3,
+        LAVA_RESIST = 4,
+        POWDER_SNOW = 5,
     };
 
     enum class HenyeyGreensteinGSettingType : int {
-        Air   = 0,
-        Water = 1,
+        AIR   = 0,
+        WATER = 1,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                                     mIdentifier;
-    ::ll::TypedStorage<4, 76, ::std::optional<::FogSetting>>                      mDistanceAirSetting;
-    ::ll::TypedStorage<4, 76, ::std::optional<::FogSetting>>                      mDistanceWeatherSetting;
-    ::ll::TypedStorage<4, 76, ::std::optional<::FogSetting>>                      mDistanceWaterSetting;
-    ::ll::TypedStorage<4, 76, ::std::optional<::FogSetting>>                      mDistanceLavaSetting;
-    ::ll::TypedStorage<4, 76, ::std::optional<::FogSetting>>                      mDistanceLavaResistanceSetting;
-    ::ll::TypedStorage<4, 76, ::std::optional<::FogSetting>>                      mDistancePowderSnowSetting;
-    ::ll::TypedStorage<8, 112, ::std::optional<::FogVolumetricDensitySetting>>    mVolumeDensityAirSetting;
-    ::ll::TypedStorage<8, 112, ::std::optional<::FogVolumetricDensitySetting>>    mVolumeDensityWeatherSetting;
-    ::ll::TypedStorage<8, 112, ::std::optional<::FogVolumetricDensitySetting>>    mVolumeDensityWaterSetting;
-    ::ll::TypedStorage<8, 112, ::std::optional<::FogVolumetricDensitySetting>>    mVolumeDensityLavaSetting;
-    ::ll::TypedStorage<8, 112, ::std::optional<::FogVolumetricDensitySetting>>    mVolumeDensityLavaResistanceSetting;
-    ::ll::TypedStorage<8, 72, ::std::optional<::FogVolumetricCoefficientSetting>> mVolumeCoefficientAirSetting;
-    ::ll::TypedStorage<8, 72, ::std::optional<::FogVolumetricCoefficientSetting>> mVolumeCoefficientWaterSetting;
-    ::ll::TypedStorage<8, 72, ::std::optional<::FogVolumetricCoefficientSetting>> mVolumeCoefficientCloudSetting;
-    ::ll::TypedStorage<8, 40, ::std::optional<::FogVolumetricHenyeyGreensteinGSetting>>
-        mVolumeHenyeyGreensteinGAirSetting;
-    ::ll::TypedStorage<8, 40, ::std::optional<::FogVolumetricHenyeyGreensteinGSetting>>
-        mVolumeHenyeyGreensteinGWaterSetting;
+    ::HashedString                                           mIdentifier;
+    ::std::optional<::FogSetting>                            mDistanceAirSetting;
+    ::std::optional<::FogSetting>                            mDistanceWeatherSetting;
+    ::std::optional<::FogSetting>                            mDistanceWaterSetting;
+    ::std::optional<::FogSetting>                            mDistanceLavaSetting;
+    ::std::optional<::FogSetting>                            mDistanceLavaResistanceSetting;
+    ::std::optional<::FogSetting>                            mDistancePowderSnowSetting;
+    ::std::optional<::FogVolumetricDensitySetting>           mVolumeDensityAirSetting;
+    ::std::optional<::FogVolumetricDensitySetting>           mVolumeDensityWeatherSetting;
+    ::std::optional<::FogVolumetricDensitySetting>           mVolumeDensityWaterSetting;
+    ::std::optional<::FogVolumetricDensitySetting>           mVolumeDensityLavaSetting;
+    ::std::optional<::FogVolumetricDensitySetting>           mVolumeDensityLavaResistanceSetting;
+    ::std::optional<::FogVolumetricCoefficientSetting>       mVolumeCoefficientAirSetting;
+    ::std::optional<::FogVolumetricCoefficientSetting>       mVolumeCoefficientWaterSetting;
+    ::std::optional<::FogVolumetricCoefficientSetting>       mVolumeCoefficientCloudSetting;
+    ::std::optional<::FogVolumetricHenyeyGreensteinGSetting> mVolumeHenyeyGreensteinGAirSetting;
+    ::std::optional<::FogVolumetricHenyeyGreensteinGSetting> mVolumeHenyeyGreensteinGWaterSetting;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FogDefinition();
 
 public:
     // member functions
@@ -100,6 +94,27 @@ public:
     );
 
     MCNAPI ~FogDefinition();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string getNamespace() const;
+
+    MCNAPI ::FogDefinition& operator=(::FogDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FogDefinition() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    FogDefinition& operator=(FogDefinition const&);
+    FogDefinition(FogDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -107,6 +122,17 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::FogDefinition>>
     _buildFogDefinitionSchema_common(::SemVersion version);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::FogDefinition>>
+    buildFogDefinitionSchema_v1_16_100();
+
+    MCNAPI static ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::FogDefinition>>
+    buildFogDefinitionSchema_v1_21_0();
+
+    MCNAPI static ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::FogDefinition>>
+    buildFogDefinitionSchema_v1_21_90();
+#endif
     // NOLINTEND
 
 public:
@@ -114,22 +140,29 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::FogDistanceSetting const& DEFAULT_DISTANCE_AIR_SETTING();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::FogDistanceSetting const& DEFAULT_DISTANCE_LAVA_RESISTANCE_SETTING();
 
     MCNAPI static ::FogDistanceSetting const& DEFAULT_DISTANCE_LAVA_SETTING();
+#endif
 
     MCNAPI static ::FogDistanceSetting const& DEFAULT_DISTANCE_NETHER_AIR_SETTING();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::FogDistanceSetting const& DEFAULT_DISTANCE_POWDER_SNOW_SETTING();
+#endif
 
     MCNAPI static ::FogDistanceSetting const& DEFAULT_DISTANCE_WATER_SETTING();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::FogDistanceSetting const& DEFAULT_DISTANCE_WEATHER_SETTING();
 
     MCNAPI static ::FogSetting const& DEFAULT_FOG_AIR_SETTING();
+#endif
 
     MCNAPI static ::FogDefinition const& DEFAULT_FOG_DEFINITION();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::FogSetting const& DEFAULT_FOG_LAVA_RESISTANCE_SETTING();
 
     MCNAPI static ::FogSetting const& DEFAULT_FOG_LAVA_SETTING();
@@ -151,20 +184,23 @@ public:
     MCNAPI static ::FogVolumetricHenyeyGreensteinGSetting const& DEFAULT_VOLUME_HENYEY_GREENSTEIN_G_AIR_SETTING();
 
     MCNAPI static ::FogVolumetricHenyeyGreensteinGSetting const& DEFAULT_VOLUME_HENYEY_GREENSTEIN_G_WATER_SETTING();
+#endif
 
     MCNAPI static ::FogDefinition const& DEFERRED_DEFAULT_FOG_DEFINITION();
 
+#if defined(LL_PLAT_C)
     MCNAPI static ::FogVolumetricDensitySetting const& DEFERRED_DEFAULT_VOLUME_DENSITY_AIR_SETTING();
 
     MCNAPI static ::FogVolumetricDensitySetting const& DEFERRED_DEFAULT_VOLUME_DENSITY_WATER_SETTING();
 
     MCNAPI static ::FogVolumetricDensitySetting const& DEFERRED_DEFAULT_VOLUME_DENSITY_WEATHER_SETTING();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::HashedString                                           identifier,
         ::std::optional<::FogSetting>                            distanceAir,
         ::std::optional<::FogSetting>                            distanceWeather,
@@ -188,6 +224,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

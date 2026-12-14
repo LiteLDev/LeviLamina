@@ -14,24 +14,18 @@ class HashedString;
 class ItemStackBase;
 class Level;
 class RenderParams;
-struct ItemTier;
 namespace Bedrock::Safety { class RedactableString; }
+struct ItemTier;
 // clang-format on
 
 class DiggerItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ItemTier const&>     mTier;
-    ::ll::TypedStorage<8, 8, ::HashedString const&> mBlockDestructionTag;
-    ::ll::TypedStorage<4, 4, int>                   mAttackDamage;
+    ::ItemTier const&     mTier;
+    ::HashedString const& mBlockDestructionTag;
+    int                   mAttackDamage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DiggerItem& operator=(DiggerItem const&);
-    DiggerItem(DiggerItem const&);
-    DiggerItem();
 
 public:
     // virtual functions
@@ -53,7 +47,7 @@ public:
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
-    ) const /*override*/;
+    ) const;
 
     virtual bool canDestroySpecial(::Block const& block) const /*override*/;
 
@@ -66,6 +60,58 @@ public:
     virtual ::std::string getEfficiencyHoverText(::ItemStackBase const& stack) const;
 
     virtual ::std::string_view getEfficiencyLocalization() const;
+
+    virtual ~DiggerItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DiggerItem(
+        ::std::string const&  name,
+        short                 id,
+        int                   attackDamage,
+        ::ItemTier const&     tier,
+        ::HashedString const& blockDestructionTag
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DiggerItem(
+        ::std::string const&  name,
+        short                 id,
+        int                   attackDamage,
+        ::ItemTier const&     tier,
+        ::HashedString const& blockDestructionTag
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DiggerItem& operator=(DiggerItem const&);
+    DiggerItem();
+    DiggerItem(DiggerItem const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string const&  name,
+        short                 id,
+        int                   attackDamage,
+        ::ItemTier const&     tier,
+        ::HashedString const& blockDestructionTag
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -77,20 +123,22 @@ public:
 
     MCNAPI int $getEnchantValue() const;
 
-    MCAPI bool $isValidRepairItem(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isValidRepairItem(
         ::ItemStackBase const&,
         ::ItemStackBase const&   repairItem,
         ::BaseGameVersion const& baseGameVersion
     ) const;
 
-    MCAPI void $appendFormattedHovertext(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
 
-    MCAPI bool $canDestroySpecial(::Block const& block) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canDestroySpecial(::Block const& block) const;
 
     MCNAPI float $getDestroySpeed(::ItemStackBase const& item, ::Block const& block) const;
 
@@ -100,8 +148,6 @@ public:
     MCNAPI ::std::string $getEfficiencyHoverText(::ItemStackBase const& stack) const;
 
     MCNAPI ::std::string_view $getEfficiencyLocalization() const;
-
-
     // NOLINTEND
 
 public:

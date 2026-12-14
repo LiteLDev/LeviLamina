@@ -16,8 +16,16 @@ struct ScriptEaseOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>        mEasingTime;
-    ::ll::TypedStorage<4, 8, ::std::optional<::EasingType>> mEasingType;
+    ::std::optional<float>        mEasingTime;
+    ::std::optional<::EasingType> mEasingType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptEaseOptions const& other) const;
+#endif
     // NOLINTEND
 
 public:

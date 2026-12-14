@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/BidirectionalUnorderedMap.h"
 #include "mc/world/level/block/states/BlockState.h"
 
 // auto generated forward declare list
@@ -16,18 +15,36 @@ class CustomBlockStateVariant : public ::BlockState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ListTag>>               mEnumValues;
-    ::ll::TypedStorage<8, 128, ::BidirectionalUnorderedMap<int, uint64>> mHashIndexMap;
+    ::std::unique_ptr<::ListTag>                    mEnumValues;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 80)> mHashIndexMap;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CustomBlockStateVariant() /*override*/ = default;
+    virtual ~CustomBlockStateVariant() /*override*/;
 
     virtual ::std::unique_ptr<::Tag> _toNBT(int val) const /*override*/;
 
     virtual ::std::optional<int> _fromNBT(::Tag const& tag) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CustomBlockStateVariant(uint64, ::std::string const&, ::ListTag const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CustomBlockStateVariant();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -36,7 +53,13 @@ public:
     MCNAPI ::std::unique_ptr<::Tag> $_toNBT(int val) const;
 
     MCNAPI ::std::optional<int> $_fromNBT(::Tag const& tag) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

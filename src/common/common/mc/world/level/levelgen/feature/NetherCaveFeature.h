@@ -22,8 +22,8 @@ class NetherCaveFeature : public ::CaveFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3 const> EMPTY_VEC;
-    ::ll::TypedStorage<4, 4, int const>     HELL_CAVE_COUNT_BASE_FACTOR;
+    ::Vec3 const EMPTY_VEC;
+    int const    HELL_CAVE_COUNT_BASE_FACTOR;
     // NOLINTEND
 
 public:
@@ -67,6 +67,8 @@ public:
         ::RenderParams&                                                     renderParams,
         ::std::vector<::CaveFeature::CachedMetaData::CarveEllipsoidParams>& carveParamsOperations
     ) const /*override*/;
+
+    virtual ~NetherCaveFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -110,7 +112,13 @@ public:
         ::RenderParams&                                                     renderParams,
         ::std::vector<::CaveFeature::CachedMetaData::CarveEllipsoidParams>& carveParamsOperations
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

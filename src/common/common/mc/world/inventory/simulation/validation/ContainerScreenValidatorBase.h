@@ -19,7 +19,7 @@ class ContainerScreenValidatorBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::ContainerEnumName>> mValidContainerEnumNames;
+    ::std::unordered_set<::ContainerEnumName> mValidContainerEnumNames;
     // NOLINTEND
 
 public:
@@ -41,9 +41,15 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerScreenValidatorBase() = default;
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -60,8 +66,6 @@ public:
         ::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs,
         uchar const                                         numCrafts
     );
-
-
     // NOLINTEND
 
 public:

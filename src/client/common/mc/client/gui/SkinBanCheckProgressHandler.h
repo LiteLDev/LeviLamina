@@ -3,7 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/ProgressAnimation.h"
+#endif
 #include "mc/client/gui/ProgressHandler.h"
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/ProgressHandlerType.h"
+#endif
 #include "mc/world/actor/player/LoadingState.h"
 
 // auto generated forward declare list
@@ -26,8 +32,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SkinBanCheckProgressHandler::State>    mState;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mInitTime;
+    ::SkinBanCheckProgressHandler::State    mState;
+    ::std::chrono::steady_clock::time_point mInitTime;
     // NOLINTEND
 
 public:
@@ -48,6 +54,32 @@ public:
     virtual ::std::string getTitleText() const /*override*/;
 
     virtual ::std::string getName() const /*override*/;
+
+    virtual ~SkinBanCheckProgressHandler() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SkinBanCheckProgressHandler();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    SkinBanCheckProgressHandler() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

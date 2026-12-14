@@ -7,14 +7,54 @@
 #include "mc/client/gui/oreui/binding/queries/menus/layout/ExperiencePreviewObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/LocalizedStringObject.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock::Services::layout::model { struct ExperienceFab; }
+namespace OreUI::Detail { class IPropertyObject; }
+// clang-format on
+
 namespace OreUI {
 
 class ExperienceFabObject : public ::OreUI::PropertyObject<::OreUI::ExperienceFabObject> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 2192, ::OreUI::ExperiencePreviewObject> mExperience;
-    ::ll::TypedStorage<8, 440, ::OreUI::LocalizedStringObject>    mTitle;
+    ::OreUI::ExperiencePreviewObject mExperience;
+    ::OreUI::LocalizedStringObject   mTitle;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ExperienceFabObject() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ExperienceFabObject(::OreUI::Detail::IPropertyObject*, ::Bedrock::Services::layout::model::ExperienceFab const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExperienceFabObject();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

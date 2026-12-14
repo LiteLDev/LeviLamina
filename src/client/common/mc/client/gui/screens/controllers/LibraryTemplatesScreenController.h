@@ -16,17 +16,13 @@ class LibraryTemplatesScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::LibraryCollection>> mCollection;
+    ::std::shared_ptr<::LibraryCollection> mCollection;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LibraryTemplatesScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LibraryTemplatesScreenController() /*override*/ = default;
+    virtual ~LibraryTemplatesScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
     // NOLINTEND
@@ -42,15 +38,40 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LibraryTemplatesScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::std::shared_ptr<::MainMenuScreenModel> model, ::std::shared_ptr<::LibraryCollection> collection, uint64);
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::MainMenuScreenModel> model,
+        ::std::shared_ptr<::LibraryCollection>   collection,
+        uint64
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

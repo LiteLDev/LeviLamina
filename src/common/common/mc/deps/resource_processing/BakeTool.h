@@ -2,16 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/platform/Result.h"
-
 // auto generated forward declare list
 // clang-format off
 class SemVersionConstant;
+#if defined(LL_PLAT_S)
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+#endif
 namespace Bedrock::Resources { struct BakeConfig; }
+#if defined(LL_PLAT_S)
 namespace Bedrock::Resources::Archive { class Builder; }
 namespace Core { class Path; }
 namespace Core { class PathView; }
+#endif
 // clang-format on
 
 namespace Bedrock::Resources {
@@ -20,22 +22,16 @@ class BakeTool {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 168>  mUnke09763;
-    ::ll::UntypedStorage<8, 64>   mUnkea5474;
-    ::ll::UntypedStorage<8, 2856> mUnk25863d;
-    ::ll::UntypedStorage<8, 72>   mUnka320e0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(168, 120)>                      mUnk52005a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                        mUnk75d584;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(2856, 2688)> mUnk38ca76;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 64)>                        mUnkccbb79;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BakeTool& operator=(BakeTool const&);
-    BakeTool(BakeTool const&);
-    BakeTool();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI explicit BakeTool(::Bedrock::Resources::BakeConfig config);
 
     MCNAPI int bake();
@@ -106,9 +102,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    explicit BakeTool(::Bedrock::Resources::BakeConfig config);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BakeTool& operator=(BakeTool const&);
+    BakeTool();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI static ::SemVersionConstant const& BRPAK_PACK_OPTIMIZATION_VERSION();
 #endif
 
@@ -118,8 +129,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor(::Bedrock::Resources::BakeConfig config);
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Bedrock::Resources::BakeConfig config);
 #endif
     // NOLINTEND
 };

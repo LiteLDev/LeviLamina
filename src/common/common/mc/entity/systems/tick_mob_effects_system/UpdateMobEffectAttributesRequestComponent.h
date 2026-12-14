@@ -8,7 +8,7 @@ struct UpdateMobEffectAttributesRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<int>> mEffectIndices;
+    ::std::vector<int> mEffectIndices;
     // NOLINTEND
 };
 

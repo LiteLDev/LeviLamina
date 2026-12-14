@@ -11,6 +11,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace OreUI::Debug { struct QueryInformation; }
+#endif
 namespace OreUI::Detail { class Binder; }
 namespace OreUI::Detail { class IHandlerFactory; }
 namespace OreUI::Detail { class IQuery; }
@@ -22,28 +25,27 @@ class QueryRegistry : public ::OreUI::Detail::IBindable {
 public:
     // QueryRegistry inner types declare
     // clang-format off
-    class QueryTemplate;
-    class LiveQuery;
     struct DirtyQuery;
+    class LiveQuery;
+    class QueryTemplate;
     // clang-format on
 
     // QueryRegistry inner types define
-    class QueryTemplate {
-    public:
-        // QueryTemplate inner types define
-        using FactoryPtr = ::std::unique_ptr<::OreUI::Detail::IHandlerFactory>;
+    using QueryPtr = ::std::unique_ptr<::OreUI::Detail::IQuery>;
 
+    struct DirtyQuery {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Detail::IHandlerFactory>> mHandlerFactory;
-        ::ll::TypedStorage<8, 8, void*>                                               mHandle;
-        // NOLINTEND
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCAPI void bind(::std::string const& queryName, ::OreUI::Detail::Binder const& binder);
+        ::OreUI::Detail::IdType id;
+        int                     rank;
+        ::std::reference_wrapper<::brstd::flat_map<
+            ::OreUI::Detail::IdType,
+            ::OreUI::Detail::QueryRegistry::LiveQuery,
+            ::std::less<::OreUI::Detail::IdType>,
+            ::std::vector<::OreUI::Detail::IdType>,
+            ::std::vector<::OreUI::Detail::QueryRegistry::LiveQuery>>>
+            container;
         // NOLINTEND
     };
 
@@ -59,26 +61,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::OreUI::Detail::IdType>                                mId;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Detail::IQuery>>             mQuery;
-        ::ll::TypedStorage<8, 8, ::OreUI::Detail::QueryRegistry*>                        mRegistry;
-        ::ll::TypedStorage<4, 4, int>                                                    mRank;
-        ::ll::TypedStorage<1, 1, ::OreUI::ECapabilities>                                 mCapabilities;
-        ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                       mToken;
-        ::ll::TypedStorage<4, 4, ::OreUI::Detail::QueryRegistry::LiveQuery::EQueryState> mState;
+        ::OreUI::Detail::IdType                                mId;
+        ::std::unique_ptr<::OreUI::Detail::IQuery>             mQuery;
+        ::OreUI::Detail::QueryRegistry*                        mRegistry;
+        int                                                    mRank;
+        ::OreUI::ECapabilities                                 mCapabilities;
+        ::Bedrock::PubSub::Subscription                        mToken;
+        ::OreUI::Detail::QueryRegistry::LiveQuery::EQueryState mState;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        LiveQuery& operator=(LiveQuery const&);
-        LiveQuery(LiveQuery const&);
-        LiveQuery();
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI LiveQuery(::OreUI::Detail::QueryRegistry::LiveQuery&& other);
-
+#if defined(LL_PLAT_C)
         MCNAPI LiveQuery(
             ::OreUI::Detail::Binder const&             binder,
             ::OreUI::Detail::IdType const&             id,
@@ -87,18 +82,46 @@ public:
             ::OreUI::Detail::QueryRegistry*            registry,
             int                                        rank
         );
+#endif
 
-        MCNAPI ::OreUI::Detail::QueryRegistry::LiveQuery& operator=(::OreUI::Detail::QueryRegistry::LiveQuery&& other);
+#if defined(LL_PLAT_A)
+        MCNAPI LiveQuery(
+            ::OreUI::Detail::Binder const&             binder,
+            ::OreUI::Detail::IdType const&             id,
+            ::OreUI::ECapabilities const               capabilities,
+            ::std::unique_ptr<::OreUI::Detail::IQuery> query,
+            ::OreUI::Detail::QueryRegistry*            registry,
+            int const                                  rank
+        );
+#endif
+
+        MCNAPI LiveQuery(::OreUI::Detail::QueryRegistry::LiveQuery&& other);
 
         MCNAPI ~LiveQuery();
+
+        MCNAPI ::OreUI::Detail::QueryRegistry::LiveQuery& operator=(::OreUI::Detail::QueryRegistry::LiveQuery&& other);
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        LiveQuery(::OreUI::Detail::QueryRegistry::LiveQuery const&) = default;
+
+        ::OreUI::Detail::QueryRegistry::LiveQuery&
+        operator=(::OreUI::Detail::QueryRegistry::LiveQuery const&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        LiveQuery();
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::OreUI::Detail::QueryRegistry::LiveQuery&& other);
-
-        MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(
             ::OreUI::Detail::Binder const&             binder,
             ::OreUI::Detail::IdType const&             id,
             ::OreUI::ECapabilities                     capabilities,
@@ -106,67 +129,98 @@ public:
             ::OreUI::Detail::QueryRegistry*            registry,
             int                                        rank
         );
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(
+            ::OreUI::Detail::Binder const&             binder,
+            ::OreUI::Detail::IdType const&             id,
+            ::OreUI::ECapabilities const               capabilities,
+            ::std::unique_ptr<::OreUI::Detail::IQuery> query,
+            ::OreUI::Detail::QueryRegistry*            registry,
+            int const                                  rank
+        );
+#endif
+
+        MCNAPI void* $constructor(::OreUI::Detail::QueryRegistry::LiveQuery&& other);
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
-    struct DirtyQuery {
+    class QueryTemplate {
+    public:
+        // QueryTemplate inner types define
+        using FactoryPtr = ::std::unique_ptr<::OreUI::Detail::IHandlerFactory>;
+
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::OreUI::Detail::IdType> id;
-        ::ll::TypedStorage<4, 4, int>                     rank;
-        ::ll::TypedStorage<
-            8,
-            8,
-            ::std::reference_wrapper<::brstd::flat_map<
-                ::OreUI::Detail::IdType,
-                ::OreUI::Detail::QueryRegistry::LiveQuery,
-                ::std::less<::OreUI::Detail::IdType>,
-                ::std::vector<::OreUI::Detail::IdType>,
-                ::std::vector<::OreUI::Detail::QueryRegistry::LiveQuery>>>>
-            container;
+        ::std::unique_ptr<::OreUI::Detail::IHandlerFactory> mHandlerFactory;
+        void*                                               mHandle;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCAPI void bind(::std::string const& queryName, ::OreUI::Detail::Binder const& binder);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        QueryTemplate(::OreUI::Detail::QueryRegistry::QueryTemplate const&) = default;
+
+        QueryTemplate(::OreUI::Detail::QueryRegistry::QueryTemplate&&) = default;
+
+        explicit QueryTemplate(::std::unique_ptr<::OreUI::Detail::IHandlerFactory>);
+
+        ~QueryTemplate() = default;
+
+        ::OreUI::Detail::QueryRegistry::QueryTemplate&
+        operator=(::OreUI::Detail::QueryRegistry::QueryTemplate const&) = default;
+
+        ::OreUI::Detail::QueryRegistry::QueryTemplate&
+        operator=(::OreUI::Detail::QueryRegistry::QueryTemplate&&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        QueryTemplate();
         // NOLINTEND
     };
-
-    using QueryPtr = ::std::unique_ptr<::OreUI::Detail::IQuery>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::OreUI::Detail::Binder>> mBinder;
-    ::ll::TypedStorage<8, 8, void*>                                             mDestroyHandle;
-    ::ll::TypedStorage<1, 1, bool>                                              mPurgeQueries;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::OreUI::Detail::QueryRegistry::QueryTemplate>>
-        mQueryTemplates;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::OreUI::Detail::IdType,
-            ::OreUI::Detail::QueryRegistry::LiveQuery,
-            ::std::less<::OreUI::Detail::IdType>,
-            ::std::vector<::OreUI::Detail::IdType>,
-            ::std::vector<::OreUI::Detail::QueryRegistry::LiveQuery>>>
+    ::std::reference_wrapper<::OreUI::Detail::Binder>                                  mBinder;
+    void*                                                                              mDestroyHandle;
+    bool                                                                               mPurgeQueries;
+    ::std::unordered_map<::std::string, ::OreUI::Detail::QueryRegistry::QueryTemplate> mQueryTemplates;
+    ::brstd::flat_map<
+        ::OreUI::Detail::IdType,
+        ::OreUI::Detail::QueryRegistry::LiveQuery,
+        ::std::less<::OreUI::Detail::IdType>,
+        ::std::vector<::OreUI::Detail::IdType>,
+        ::std::vector<::OreUI::Detail::QueryRegistry::LiveQuery>>
         mReactiveQueries;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::OreUI::Detail::IdType,
-            ::OreUI::Detail::QueryRegistry::LiveQuery,
-            ::std::less<::OreUI::Detail::IdType>,
-            ::std::vector<::OreUI::Detail::IdType>,
-            ::std::vector<::OreUI::Detail::QueryRegistry::LiveQuery>>>
-                                                                                         mDynamicQueries;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::Detail::QueryRegistry::DirtyQuery>> mDirtyQueries;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::Detail::QueryRegistry::LiveQuery>>  mAdditionQueue;
-    ::ll::TypedStorage<1, 1, bool>                                                       mIterating;
+    ::brstd::flat_map<
+        ::OreUI::Detail::IdType,
+        ::OreUI::Detail::QueryRegistry::LiveQuery,
+        ::std::less<::OreUI::Detail::IdType>,
+        ::std::vector<::OreUI::Detail::IdType>,
+        ::std::vector<::OreUI::Detail::QueryRegistry::LiveQuery>>
+                                                              mDynamicQueries;
+    ::std::vector<::OreUI::Detail::QueryRegistry::DirtyQuery> mDirtyQueries;
+    ::std::vector<::OreUI::Detail::QueryRegistry::LiveQuery>  mAdditionQueue;
+    bool                                                      mIterating;
     // NOLINTEND
 
 public:
@@ -186,18 +240,53 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void _createQuery(
         ::OreUI::Detail::IdType const&             id,
         ::OreUI::ECapabilities                     capabilities,
         ::std::unique_ptr<::OreUI::Detail::IQuery> query,
         int                                        rank
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _createQuery(
+        ::OreUI::Detail::IdType const&             id,
+        ::OreUI::ECapabilities const               capabilities,
+        ::std::unique_ptr<::OreUI::Detail::IQuery> query,
+        int const                                  rank
+    );
+
+    MCNAPI void _onQueryChanged(::OreUI::Detail::QueryRegistry::LiveQuery const* query);
+
+    MCNAPI ::std::vector<::OreUI::Debug::QueryInformation> getQueryInformation() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit QueryRegistry(::OreUI::Detail::Binder&);
+
+    QueryRegistry(::OreUI::Detail::QueryRegistry const&) = default;
+
+    QueryRegistry(::OreUI::Detail::QueryRegistry&&) = default;
+
+    ::OreUI::Detail::QueryRegistry& operator=(::OreUI::Detail::QueryRegistry const&) = default;
+
+    ::OreUI::Detail::QueryRegistry& operator=(::OreUI::Detail::QueryRegistry&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    QueryRegistry();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -210,6 +299,14 @@ public:
     MCNAPI void $onBindingsReleased();
 
     MCNAPI void $update(double const time);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

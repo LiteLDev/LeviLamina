@@ -9,8 +9,8 @@ struct PackContentItemListPosition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PackListType> mListType;
-    ::ll::TypedStorage<4, 4, int>            mSubpackIndex;
-    ::ll::TypedStorage<8, 8, uint64>         mPosition;
+    ::PackListType mListType;
+    int            mSubpackIndex;
+    uint64         mPosition;
     // NOLINTEND
 };

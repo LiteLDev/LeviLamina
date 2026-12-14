@@ -14,19 +14,26 @@ class CongestionControlHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 72> mUnke5dece;
-    ::ll::UntypedStorage<8, 72> mUnkaa1b40;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<8, 72> mUnk5646c2;
+    ::ll::UntypedStorage<8, 72> mUnk10f2ab;
     ::ll::UntypedStorage<1, 1>  mUnk42e9c0;
     ::ll::UntypedStorage<1, 1>  mUnk9786bc;
     ::ll::UntypedStorage<8, 8>  mUnk8ff9ea;
-    ::ll::UntypedStorage<1, 1>  mUnkcf6552;
+    ::ll::UntypedStorage<1, 1>  mUnk62b6fd;
+#else
+    union {
+        struct {
+            ::ll::UntypedStorage<8, 72> mUnk5646c2;
+            ::ll::UntypedStorage<8, 72> mUnk10f2ab;
+            ::ll::UntypedStorage<1, 1>  mUnk42e9c0;
+            ::ll::UntypedStorage<1, 1>  mUnk9786bc;
+            ::ll::UntypedStorage<8, 8>  mUnk8ff9ea;
+        };
+        ::ll::UntypedStorage<1, 1> mUnk62b6fd;
+    };
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CongestionControlHandler& operator=(CongestionControlHandler const&);
-    CongestionControlHandler(CongestionControlHandler const&);
-    CongestionControlHandler();
 
 public:
     // member functions
@@ -38,6 +45,20 @@ public:
     MCNAPI void SetPacerQueue(::webrtc::TimeDelta expected_queue_time);
 
     MCNAPI void SetTargetRate(::webrtc::TargetTransferRate new_target_rate);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CongestionControlHandler() = default;
+
+    CongestionControlHandler(::webrtc::CongestionControlHandler const&) = default;
+
+    ::webrtc::CongestionControlHandler& operator=(::webrtc::CongestionControlHandler const&) = default;
+
+#if defined(LL_PLAT_A)
+    ~CongestionControlHandler() = default;
+#endif
     // NOLINTEND
 };
 

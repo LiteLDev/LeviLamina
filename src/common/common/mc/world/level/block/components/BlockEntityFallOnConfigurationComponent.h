@@ -6,6 +6,6 @@ class BlockEntityFallOnConfigurationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mMinimumFallDistance;
+    float mMinimumFallDistance;
     // NOLINTEND
 };

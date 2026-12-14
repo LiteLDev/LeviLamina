@@ -3,15 +3,24 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/world/Direction.h"
+#endif
 #include "mc/world/level/levelgen/structure/BoundingBox.h"
 #include "mc/world/level/levelgen/structure/StructurePieceType.h"
 
 // auto generated forward declare list
 // clang-format off
 class Block;
+#if defined(LL_PLAT_A)
+class BlockPos;
+#endif
 class BlockSelector;
 class BlockSource;
 class LevelChunk;
+#if defined(LL_PLAT_A)
+class PieceWeight;
+#endif
 class Random;
 // clang-format on
 
@@ -19,10 +28,10 @@ class StructurePiece {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 24, ::BoundingBox>           mBoundingBox;
-    ::ll::TypedStorage<4, 4, int>                      mOrientation;
-    ::ll::TypedStorage<4, 4, int>                      mGenDepth;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>> mTerrainAdjustmentToken;
+    ::BoundingBox           mBoundingBox;
+    int                     mOrientation;
+    int                     mGenDepth;
+    ::std::shared_ptr<bool> mTerrainAdjustmentToken;
     // NOLINTEND
 
 public:
@@ -76,6 +85,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockPos _getWorldPos(int x, int y, int z);
+
+    MCNAPI void addTerrainAdjustmentToken(::std::shared_ptr<bool> token);
+
+    MCNAPI void
+    generateAirBox(::BlockSource& region, ::BoundingBox const& chunkBB, int x0, int y0, int z0, int x1, int y1, int z1);
+#endif
+
     MCNAPI void generateBox(
         ::BlockSource&         region,
         ::BoundingBox const&   chunkBB,
@@ -122,9 +140,34 @@ public:
 
     MCNAPI ::Block const& getBlock(::BlockSource& region, int x, int y, int z, ::BoundingBox const& chunkBB);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Direction::Type getOrientation() const;
+#endif
+
     MCNAPI ushort getOrientationData(::Block const* block, ushort data);
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getWorldY(int y);
+
+    MCNAPI bool isAboveGround(int x0, int y1, int z, ::BlockSource& region);
+
+    MCNAPI bool isAir(::BlockSource& region, int x, int y, int z, ::BoundingBox const& chunkBB);
+#endif
+
     MCNAPI bool isReplaceableBlock(::Block const& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void maybeGenerateBlock(
+        ::BlockSource&       region,
+        ::BoundingBox const& chunkBB,
+        ::Random&            random,
+        float                probability,
+        int                  x,
+        int                  y,
+        int                  z,
+        ::Block const&       block
+    );
+#endif
 
     MCNAPI void maybeGenerateBlockIfNotFloating(
         ::BlockSource&       region,
@@ -139,9 +182,32 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit StructurePiece(int depth);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructurePiece();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::StructurePiece*
+    findCollisionPiece(::std::vector<::std::unique_ptr<::StructurePiece>> const& pieces, ::BoundingBox const& box);
+
+    MCNAPI static int getTotalWeight(::std::vector<::PieceWeight> const& pieceWeights);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
@@ -149,29 +215,32 @@ public:
     // NOLINTBEGIN
     MCNAPI void $moveBoundingBox(int dx, int dy, int dz);
 
-    MCFOLD ::StructurePieceType $getType() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::StructurePieceType $getType() const;
 
-    MCFOLD void $addChildren(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $addChildren(
         ::StructurePiece&                                   startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random
     );
 
-    MCFOLD void $postProcessMobsAt(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $postProcessMobsAt(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
 
-    MCAPI bool $isInInvalidLocation(::BlockSource& region, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isInInvalidLocation(::BlockSource& region, ::BoundingBox const& chunkBB);
 
-    MCAPI int $getWorldX(int x, int z);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getWorldX(int x, int z);
 
-    MCAPI int $getWorldZ(int x, int z);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getWorldZ(int x, int z);
 
-    MCAPI void
-    $placeBlock(::BlockSource& region, ::Block const& block, int x, int y, int z, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $placeBlock(::BlockSource& region, ::Block const& block, int x, int y, int z, ::BoundingBox const& chunkBB);
 
-    MCFOLD bool
-    $canBeReplaced(::BlockSource& region, int const x, int const y, int const z, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    bool $canBeReplaced(::BlockSource& region, int const x, int const y, int const z, ::BoundingBox const& chunkBB);
 
-    MCAPI void $generateBox(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $generateBox(
         ::BlockSource&       region,
         ::BoundingBox const& chunkBB,
         int                  x0,
@@ -185,9 +254,7 @@ public:
         bool                 skipAir
     );
 
-    MCFOLD void $addHardcodedSpawnAreas(::LevelChunk& chunk) const;
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $addHardcodedSpawnAreas(::LevelChunk& chunk) const;
     // NOLINTEND
 
 public:

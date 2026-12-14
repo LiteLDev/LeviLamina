@@ -16,18 +16,68 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                mUsername;
-        ::ll::TypedStorage<8, 32, ::std::string>                mPassword;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mUrls;
+        ::std::string                mUsername;
+        ::std::string                mPassword;
+        ::std::vector<::std::string> mUrls;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI TurnAuthServer(::JsonRpc::TurnConfigResult::TurnAuthServer const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        TurnAuthServer& operator=(TurnAuthServer const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::JsonRpc::TurnConfigResult::TurnAuthServer const&);
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                         mExpiration;
-    ::ll::TypedStorage<8, 24, ::std::vector<::JsonRpc::TurnConfigResult::TurnAuthServer>> mServers;
+    int                                                        mExpiration;
+    ::std::vector<::JsonRpc::TurnConfigResult::TurnAuthServer> mServers;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~TurnConfigResult();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
+
+} // namespace JsonRpc
+
+namespace JsonRpc {
+
+// free functions
+// NOLINTBEGIN
+MCNAPI bool
+operator==(::JsonRpc::TurnConfigResult::TurnAuthServer const&, ::JsonRpc::TurnConfigResult::TurnAuthServer const&);
+// NOLINTEND
 
 } // namespace JsonRpc

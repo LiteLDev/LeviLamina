@@ -4,11 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/queries/menus/realms/RealmsServerSettingsSliderData.h"
-#include "mc/client/network/realms/RealmsServerMode.h"
-#include "mc/client/network/realms/RealmsTier.h"
-#include "mc/client/realms/FetchingRealmsServerSettingsState.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -24,25 +20,21 @@ class RealmsServerSettingsQuery : public ::OreUI::QueryBase<::OreUI::RealmsServe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsServerSettingsManager>>
-        mRealmsServerSettingsManager;
-    ::ll::TypedStorage<
-        8,
-        176,
-        ::OreUI::Property<::Realms::FetchingRealmsServerSettingsState, ::Realms::FetchingRealmsServerSettingsState>>
-        mFetchingRealmsServerSettingsState;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::RealmsServerMode, ::Realms::RealmsServerMode>>
-                                                                                              mRealmsServerMode;
-    ::ll::TypedStorage<8, 944, ::OreUI::RealmsServerSettingsSliderData>                       mRealmsPlayerCount;
-    ::ll::TypedStorage<8, 944, ::OreUI::RealmsServerSettingsSliderData>                       mRealmsRenderDistance;
-    ::ll::TypedStorage<8, 944, ::OreUI::RealmsServerSettingsSliderData>                       mRealmsSimDistance;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Realms::RealmsTier, ::Realms::RealmsTier>> mRealmsTier;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mRealmsServerModeChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsServerSettingsManager> mRealmsServerSettingsManager;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                     mFetchingRealmsServerSettingsState;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                     mRealmsServerMode;
+    ::OreUI::RealmsServerSettingsSliderData                              mRealmsPlayerCount;
+    ::OreUI::RealmsServerSettingsSliderData                              mRealmsRenderDistance;
+    ::OreUI::RealmsServerSettingsSliderData                              mRealmsSimDistance;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                     mRealmsTier;
+    ::Bedrock::PubSub::Subscription                                      mRealmsServerModeChangedSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RealmsServerSettingsQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RealmsServerSettingsQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -53,15 +45,45 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsServerSettingsQuery();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[26]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

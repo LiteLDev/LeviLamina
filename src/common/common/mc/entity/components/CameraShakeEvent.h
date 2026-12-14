@@ -6,7 +6,7 @@ struct CameraShakeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mIntensity;
-    ::ll::TypedStorage<4, 4, float> mDuration;
+    float mIntensity;
+    float mDuration;
     // NOLINTEND
 };

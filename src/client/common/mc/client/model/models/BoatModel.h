@@ -20,19 +20,15 @@ class BoatModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBottom;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mBack;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mFront;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mLeft;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mRight;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mLeftPaddle;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mRightPaddle;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mBottom;
+    ::ModelPart        mBack;
+    ::ModelPart        mFront;
+    ::ModelPart        mLeft;
+    ::ModelPart        mRight;
+    ::ModelPart        mLeftPaddle;
+    ::ModelPart        mRightPaddle;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BoatModel();
 
 public:
     // virtual functions
@@ -58,7 +54,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit BoatModel(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BoatModel(::GeometryPtr const source);
+#endif
 
     MCNAPI void _animatePaddle(
         ::ModelPart&        paddle,
@@ -71,15 +73,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BoatModel();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GeometryPtr source);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GeometryPtr const source);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

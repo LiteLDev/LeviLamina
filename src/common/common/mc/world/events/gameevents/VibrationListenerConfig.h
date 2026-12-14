@@ -15,7 +15,13 @@ class VibrationListenerConfig {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~VibrationListenerConfig() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~VibrationListenerConfig();
+#endif
 
     virtual void
     onSignalReceive(::BlockSource&, ::BlockPos const&, ::GameEvent const&, ::Actor*, float, uint, ::Actor*) = 0;
@@ -31,6 +37,14 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $isValidVibration(::GameEvent const& gameEvent);
@@ -38,7 +52,5 @@ public:
     MCNAPI void $onSerializableDataChanged(::BlockSource& region);
 
     MCNAPI bool $canReceiveOnlyIfAdjacentChunksAreTicking() const;
-
-
     // NOLINTEND
 };

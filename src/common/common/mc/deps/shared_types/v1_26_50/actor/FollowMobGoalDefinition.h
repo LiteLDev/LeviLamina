@@ -12,19 +12,37 @@ struct FollowMobGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                      mSpeedMultiplier;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                     mStopDistance;
-    ::ll::TypedStorage<4, 4, int>                                        mSearchRange;
-    ::ll::TypedStorage<1, 1, bool>                                       mUseHomePositionRestriction;
-    ::ll::TypedStorage<8, 32, ::std::string>                             mPreferredActorType;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilters;
-    ::ll::TypedStorage<1, 1, bool>                                       mAbortNavigationOnStop;
+    float                                    mSpeedMultiplier;
+    ::std::optional<float>                   mStopDistance;
+    int                                      mSearchRange;
+    bool                                     mUseHomePositionRestriction;
+    ::std::string                            mPreferredActorType;
+    ::SharedTypes::v1_21_20::FilterGroupData mFilters;
+    bool                                     mAbortNavigationOnStop;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~FollowMobGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

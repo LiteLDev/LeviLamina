@@ -12,21 +12,16 @@ class TaskGroup;
 namespace Bedrock::Http { class Request; }
 namespace Bedrock::Http { class Response; }
 namespace Core { class Path; }
+namespace Util::Url { struct ComponentsView; }
 // clang-format on
 
 class AzureFileStorageEndpoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 160> mUnk5e7675;
-    ::ll::UntypedStorage<8, 24>  mUnke8f937;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(160, 120)> mUnke427c8;
+    ::ll::UntypedStorage<8, 24>                      mUnk9ffcd7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AzureFileStorageEndpoint& operator=(AzureFileStorageEndpoint const&);
-    AzureFileStorageEndpoint(AzureFileStorageEndpoint const&);
-    AzureFileStorageEndpoint();
 
 public:
     // virtual functions
@@ -43,5 +38,23 @@ public:
 
     virtual void
     downloadSingleFile(::Core::Path const&, ::AzureFileDownloader&, ::std::function<void(::DownloaderResult)>) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AzureFileStorageEndpoint(::AzureFileStorageEndpoint const&) = default;
+
+    AzureFileStorageEndpoint(
+        ::Util::Url::ComponentsView const&,
+        ::std::vector<::std::pair<::std::string, ::std::string>>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AzureFileStorageEndpoint& operator=(AzureFileStorageEndpoint const&);
+    AzureFileStorageEndpoint();
     // NOLINTEND
 };

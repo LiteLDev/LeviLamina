@@ -5,18 +5,39 @@
 // auto generated inclusion list
 #include "mc/deps/nbt/CompoundTag.h"
 
+// auto generated forward declare list
+// clang-format off
+class IDataInput;
+// clang-format on
+
 class LevelChunkMetaData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::CompoundTag> mMetaData;
-    ::ll::TypedStorage<8, 8, uint64>         mCurrentHash;
-    ::ll::TypedStorage<1, 1, bool>           mHashNeedsRecomputing;
+    ::CompoundTag mMetaData;
+    uint64        mCurrentHash;
+    bool          mHashNeedsRecomputing;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void _recomputeHash() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LevelChunkMetaData() = default;
+
+    explicit LevelChunkMetaData(::IDataInput&);
+
+    LevelChunkMetaData(::LevelChunkMetaData const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelChunkMetaData& operator=(LevelChunkMetaData const&);
     // NOLINTEND
 };

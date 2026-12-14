@@ -10,7 +10,7 @@ struct ShulkerBounds {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mDepenetrationMagnitude;
-    ::ll::TypedStorage<4, 24, ::AABB> mAABB;
+    ::Vec3 mDepenetrationMagnitude;
+    ::AABB mAABB;
     // NOLINTEND
 };

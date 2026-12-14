@@ -40,39 +40,37 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            32,
-            ::SharedTypes::v1_21_40::ClientBiomeJsonDocument::ClientBiomeJsonObject::ClientBiomeDescription>
-            mDescription;
-        ::ll::TypedStorage<8, 16, ::SharedTypes::v1_21_70::ClientBiomeJsonDocument::ClientBiomeJsonObject::ComponentMap>
-            mComponents;
+        ::SharedTypes::v1_21_40::ClientBiomeJsonDocument::ClientBiomeJsonObject::ClientBiomeDescription mDescription;
+        ::SharedTypes::v1_21_70::ClientBiomeJsonDocument::ClientBiomeJsonObject::ComponentMap           mComponents;
         // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-    public:
-        // prevent constructor by default
-        ClientBiomeJsonObject(ClientBiomeJsonObject const&);
-        ClientBiomeJsonObject();
-
-#endif
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
+        MCNAPI ~ClientBiomeJsonObject();
+#endif
+
+#if defined(LL_PLAT_C)
         MCNAPI ::SharedTypes::v1_21_70::ClientBiomeJsonDocument::ClientBiomeJsonObject&
         operator=(::SharedTypes::v1_21_70::ClientBiomeJsonDocument::ClientBiomeJsonObject const&);
+#endif
+        // NOLINTEND
 
-        MCNAPI ~ClientBiomeJsonObject();
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        ClientBiomeJsonObject();
+        ClientBiomeJsonObject(ClientBiomeJsonObject const&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -80,29 +78,30 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::SharedTypes::v1_21_70::ClientBiomeJsonDocument::ClientBiomeJsonObject>
-                                             mClientBiomeJsonObject;
-    ::ll::TypedStorage<8, 32, ::std::string> mFormatVersion;
+    ::SharedTypes::v1_21_70::ClientBiomeJsonDocument::ClientBiomeJsonObject mClientBiomeJsonObject;
+    ::std::string                                                           mFormatVersion;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ClientBiomeJsonDocument& operator=(ClientBiomeJsonDocument const&);
-    ClientBiomeJsonDocument();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ClientBiomeJsonDocument(::SharedTypes::v1_21_70::ClientBiomeJsonDocument const&);
 
+    MCNAPI ~ClientBiomeJsonDocument();
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::SharedTypes::v1_21_70::ClientBiomeJsonDocument&
     operator=(::SharedTypes::v1_21_70::ClientBiomeJsonDocument&&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~ClientBiomeJsonDocument();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    ClientBiomeJsonDocument& operator=(ClientBiomeJsonDocument const&);
 #endif
     // NOLINTEND
 
@@ -115,16 +114,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_21_70::ClientBiomeJsonDocument const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_70::ClientBiomeJsonDocument const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

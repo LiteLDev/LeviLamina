@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/StablePriorityQueue.h"
 #include "mc/util/Rotation.h"
 #include "mc/world/level/ChunkPos.h"
 #include "mc/world/level/block/BlockVolume.h"
@@ -41,39 +40,27 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int const> mMaxDepth;
-    ::ll::TypedStorage<4, 4, int const> mGlobalContextSize;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<::std::unique_ptr<::PoolElementStructurePiece>(
-            ::StructurePoolElement const&,
-            ::BlockPos const&,
-            ::Rotation const&,
-            int,
-            ::JigsawJunction&,
-            ::BoundingBox const&,
-            ::BlockPos const&
-        )> const>
-                                                                                  mFactory;
-    ::ll::TypedStorage<8, 8, ::std::vector<::std::unique_ptr<::StructurePiece>>&> mPieceList;
-    ::ll::TypedStorage<8, 8, ::Random&>                                           mRandom;
-    ::ll::TypedStorage<8, 8, ::JigsawStructureRegistry const&>                    mPools;
-    ::ll::TypedStorage<8, 8, ::Dimension&>                                        mDimension;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ChunkPos, ::std::unique_ptr<::std::vector<short>>>>
-                                                                                           mChunkHeightCache;
-    ::ll::TypedStorage<8, 40, ::StablePriorityQueue<::std::function<void()>, ::std::less>> mPlacingQueue;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::std::vector<::BoundingBox>, ::std::vector<::BoundingBox>>>>
-                                                             mContextStack;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Block const*>> mBlockBuffer;
-    ::ll::TypedStorage<8, 40, ::BlockVolume>                 mBlockBufferBox;
+    int const                                                                              mMaxDepth;
+    int const                                                                              mGlobalContextSize;
+    ::std::function<::std::unique_ptr<::PoolElementStructurePiece>(
+        ::StructurePoolElement const&,
+        ::BlockPos const&,
+        ::Rotation const&,
+        int,
+        ::JigsawJunction&,
+        ::BoundingBox const&,
+        ::BlockPos const&
+    )> const                                                                               mFactory;
+    ::std::vector<::std::unique_ptr<::StructurePiece>>&                                    mPieceList;
+    ::Random&                                                                              mRandom;
+    ::JigsawStructureRegistry const&                                                       mPools;
+    ::Dimension&                                                                           mDimension;
+    ::std::unordered_map<::ChunkPos, ::std::unique_ptr<::std::vector<short>>>              mChunkHeightCache;
+    ::ll::UntypedStorage<8, 40>                                                            mPlacingQueue;
+    ::std::vector<::std::pair<::std::vector<::BoundingBox>, ::std::vector<::BoundingBox>>> mContextStack;
+    ::std::vector<::Block const*>                                                          mBlockBuffer;
+    ::BlockVolume                                                                          mBlockBufferBox;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JigsawPlacement& operator=(JigsawPlacement const&);
-    JigsawPlacement(JigsawPlacement const&);
-    JigsawPlacement();
 
 public:
     // member functions
@@ -105,7 +92,8 @@ public:
         ::PoolAliasBinding::PoolAliasLookup const& poolAliasLookup
     );
 
-    MCAPI bool _tryPlacingPiece(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _tryPlacingPiece(
         ::PoolElementStructurePiece const&         sourcePiece,
         ::BoundingBox const&                       sourceBB,
         ::JigsawBlockInfo const&                   sourceJigsaw,
@@ -116,19 +104,39 @@ public:
         ::PoolAliasBinding::PoolAliasLookup const& poolAliasLookup
     );
 
-    MCAPI void addPieces(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void addPieces(
         ::StructurePoolElement const&              initialElement,
         ::BlockPos const&                          startPosition,
         ::Rotation const&                          rotation,
         ::std::string_view                         startAnchorName,
         ::PoolAliasBinding::PoolAliasLookup const& poolAliasLookup
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~JigsawPlacement();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    JigsawPlacement& operator=(JigsawPlacement const&);
+    JigsawPlacement();
+#endif
+
+#if defined(LL_PLAT_A)
+    JigsawPlacement& operator=(JigsawPlacement const&);
+    JigsawPlacement();
+    JigsawPlacement(JigsawPlacement const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         uint64                                              maxDepth,
         uint64                                              globalContextSize,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieceList,
@@ -145,5 +153,13 @@ public:
         ::JigsawStructureRegistry const&                    pools,
         ::Dimension&                                        dimension
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

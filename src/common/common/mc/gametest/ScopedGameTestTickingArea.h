@@ -13,23 +13,19 @@ class ScopedGameTestTickingArea {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkb32f30;
-    ::ll::UntypedStorage<8, 8>  mUnk5eb88c;
-    ::ll::UntypedStorage<4, 24> mUnkc921a0;
-    ::ll::UntypedStorage<8, 32> mUnk4e4001;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc1c9ff;
+    ::ll::UntypedStorage<8, 8>                     mUnk33dd36;
+    ::ll::UntypedStorage<4, 24>                    mUnk3db71a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka76006;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScopedGameTestTickingArea& operator=(ScopedGameTestTickingArea const&);
-    ScopedGameTestTickingArea(ScopedGameTestTickingArea const&);
-    ScopedGameTestTickingArea();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI
     ScopedGameTestTickingArea(::Dimension& dimension, ::BoundingBox const& bounds, ::std::string const& structureName);
+
+    MCNAPI ~ScopedGameTestTickingArea();
 
     MCNAPI void _createTickingArea();
 
@@ -38,8 +34,14 @@ public:
     MCNAPI bool areChunksLoaded();
 
     MCNAPI ::std::shared_ptr<::ITickingArea> getTickingArea() const;
+    // NOLINTEND
 
-    MCNAPI ~ScopedGameTestTickingArea();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScopedGameTestTickingArea& operator=(ScopedGameTestTickingArea const&);
+    ScopedGameTestTickingArea();
+    ScopedGameTestTickingArea(ScopedGameTestTickingArea const&);
     // NOLINTEND
 
 public:
@@ -51,12 +53,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Dimension& dimension, ::BoundingBox const& bounds, ::std::string const& structureName);
+    MCNAPI void* $constructor(::Dimension& dimension, ::BoundingBox const& bounds, ::std::string const& structureName);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

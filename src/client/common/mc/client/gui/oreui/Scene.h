@@ -7,6 +7,7 @@
 #include "mc/client/gui/SceneType.h"
 #include "mc/client/gui/oreui/SceneState.h"
 #include "mc/client/gui/oreui/interface/IScene.h"
+#include "mc/client/gui/oreui/interface/RouteMode.h"
 #include "mc/client/gui/oreui/interface/ViewId.h"
 #include "mc/client/gui/screens/AbstractScene.h"
 #include "mc/client/renderer/screen/EyeRenderingModeBit.h"
@@ -28,16 +29,17 @@ class MinecraftUIFrameUpdateContext;
 class RectangleArea;
 class ScreenContext;
 class TaskGroup;
+namespace OreUI { class IView; }
+namespace OreUI { class IViewProvider; }
+namespace OreUI { class RouteModeInputHandler; }
+namespace OreUI { class Router; }
+namespace OreUI { class RouterLocation; }
+namespace OreUI::Debug { class ISceneDataProvider; }
 struct FrameRenderObject;
 struct PointerLocationEventData;
 struct ScreenSizeData;
 struct TextCharEventData;
 struct TouchPadTouchEventData;
-namespace OreUI { class IView; }
-namespace OreUI { class IViewProvider; }
-namespace OreUI { class RouteModeInputHandler; }
-namespace OreUI { class RouterLocation; }
-namespace OreUI::Debug { class ISceneDataProvider; }
 // clang-format on
 
 namespace OreUI {
@@ -46,26 +48,25 @@ class Scene : public ::AbstractScene, public ::OreUI::IScene {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::OreUI::ViewId const>                                          mViewId;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IViewProvider>>         mViewProvider;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::OreUI::IView>>                    mView;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                                       mOnLoadFailedCallback;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                 mCurrentRoute;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::RouteModeInputHandler>> mRouteModeInputHandler;
-    ::ll::TypedStorage<1, 1, ::OreUI::SceneState>                                            mState;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnRouteChangedSubscription;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                      mGamepadCursorPosition;
-    ::ll::TypedStorage<2, 2, short>                            mCurrentPointerPositionX;
-    ::ll::TypedStorage<2, 2, short>                            mCurrentPointerPositionY;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::AbstractScreenSetupCleanupStrategy>>>
-                                                                       mScreenSetupCleanup;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::AbstractSceneProxy>> mProxy;
+    ::OreUI::ViewId const                                                    mViewId;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IViewProvider>                    mViewProvider;
+    ::Bedrock::NonOwnerPointer<::OreUI::IView>                               mView;
+    ::std::function<void()>                                                  mOnLoadFailedCallback;
+    ::std::string                                                            mCurrentRoute;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::RouteModeInputHandler>            mRouteModeInputHandler;
+    ::OreUI::SceneState                                                      mState;
+    ::Bedrock::PubSub::Subscription                                          mOnRouteChangedSubscription;
+    ::glm::vec2                                                              mGamepadCursorPosition;
+    short                                                                    mCurrentPointerPositionX;
+    short                                                                    mCurrentPointerPositionY;
+    ::gsl::not_null<::std::unique_ptr<::AbstractScreenSetupCleanupStrategy>> mScreenSetupCleanup;
+    ::std::shared_ptr<::AbstractSceneProxy>                                  mProxy;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Scene() /*override*/ = default;
+    virtual ~Scene() /*override*/;
 
     virtual void onCreation() /*override*/;
 
@@ -265,6 +266,42 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Scene(::OreUI::Scene const&) = default;
+
+    Scene(::OreUI::Scene&&) = default;
+
+    Scene(
+        ::OreUI::ViewId,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IViewProvider>,
+        ::OreUI::Router&,
+        ::OreUI::RouteMode,
+        ::std::function<void()>,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::RouteModeInputHandler>,
+        ::std::unique_ptr<::AbstractScreenSetupCleanupStrategy>
+    );
+
+    ::OreUI::Scene& operator=(::OreUI::Scene const&) = default;
+
+    ::OreUI::Scene& operator=(::OreUI::Scene&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Scene();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onCreation();
@@ -303,7 +340,7 @@ public:
 
     MCNAPI void $prepareFrame(::ScreenContext&);
 
-    MCAPI void $render(::ScreenContext& screenContext, ::FrameRenderObject const&);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $render(::ScreenContext& screenContext, ::FrameRenderObject const&);
 
     MCNAPI void $postRenderUpdate(::ScreenContext&);
 
@@ -419,7 +456,7 @@ public:
 
     MCNAPI bool $canBeTransitioned() const;
 
-    MCAPI void $onScreenExit(bool, bool, ::std::shared_ptr<::AbstractScene>);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onScreenExit(bool, bool, ::std::shared_ptr<::AbstractScene>);
 
     MCNAPI void $onScreenEntrance(bool, bool);
 
@@ -452,6 +489,16 @@ public:
     MCNAPI void $onReusedViewReleased();
 
     MCNAPI bool $isInputEnabled() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForIScene();
+#endif
     // NOLINTEND
 };
 

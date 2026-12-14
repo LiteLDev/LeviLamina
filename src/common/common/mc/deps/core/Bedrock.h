@@ -4,22 +4,60 @@
 
 // auto generated forward declare list
 // clang-format off
-namespace Bedrock { class DeviceIdManager; }
-namespace Bedrock { struct ChunkScoringContext; }
+#if !defined(LL_PLAT_S)
 class IClientInstance;
+#endif
+namespace Bedrock { class DeviceIdManager; }
+#if !defined(LL_PLAT_S)
+namespace Bedrock { struct ChunkScoringContext; }
+#endif
+#if defined(LL_PLAT_A)
+namespace google_breakpad { class ExceptionHandler; }
+#endif
 // clang-format on
 
 namespace Bedrock {
+
 // functions
 // NOLINTBEGIN
-#ifdef LL_PLAT_S
 MCNAPI ::std::unique_ptr<::Bedrock::DeviceIdManager> _createDefaultDeviceIdManager();
+
+#if !defined(LL_PLAT_S)
+MCNAPI ::Bedrock::ChunkScoringContext makeChunkScoringContext(::IClientInstance const& client);
 #endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
 MCNAPI void initializeGameCoreCrashProcessing();
+#endif
 
-MCNAPI ::Bedrock::ChunkScoringContext makeChunkScoringContext(::IClientInstance const& client);
+#if defined(LL_PLAT_A)
+MCNAPI ::std::string
+formatTime(::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>> const& unitlessTime);
+
+MCNAPI ::google_breakpad::ExceptionHandler* configureBreakpad();
+
+MCNAPI void initializeAndroidCrashProcessing();
+
+MCNAPI void handleAndroidPiracyCheckResults(
+    ::std::string const& appRecognitionVerdict,
+    ::std::string const& deviceIntegrity,
+    ::std::string const& appLicensingVerdict
+);
+
+MCNAPI ::std::string formatTimeToFourDigits(::std::chrono::nanoseconds duration);
+
+MCNAPI ::std::string formatTimeToFourDigits(::std::chrono::milliseconds duration);
+
+MCNAPI int strtoint32(char const* str, char** endptr, int base);
+
+MCNAPI uint strtouint32(char const* str, char** endptr, int base);
+#endif
+// NOLINTEND
+
+// static variables
+// NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+MCNAPI ::std::add_lvalue_reference_t<char const[15]> SESSION_CRASH_SUFFIX();
 #endif
 // NOLINTEND
 

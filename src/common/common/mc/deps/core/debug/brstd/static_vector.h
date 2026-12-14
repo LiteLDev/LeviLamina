@@ -4,7 +4,7 @@
 
 namespace brstd {
 
-template <typename T0, int T1>
+template <typename T0, uint64 T1>
 class static_vector {};
 
 } // namespace brstd

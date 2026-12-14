@@ -27,15 +27,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::unique_ptr<::StructureTemplatePool>>>
-                                                                      mJigsawPoolLookupMap;
-    ::ll::TypedStorage<8, 152, ::JigsawStructureBlockRulesRegistry>   mJigsawBlockRulesRegistry;
-    ::ll::TypedStorage<8, 88, ::JigsawStructureBlockTagRulesRegistry> mJigsawBlockTagRulesRegistry;
-    ::ll::TypedStorage<8, 88, ::JigsawStructureActorRulesRegistry>    mJigsawActorRulesRegistry;
-    ::ll::TypedStorage<8, 64, ::JigsawStructureElementRegistry>       mJigsawElementRegistry;
-    ::ll::TypedStorage<8, 168, ::br::worldgen::StructureRegistry>     mStructureRegistry;
-    ::ll::TypedStorage<8, 72, ::br::worldgen::StructureSetRegistry>   mStructureSetRegistry;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SharedTypes::v1_21_20::JigsawStructureData>> mJigsawStructureData;
+    ::std::unordered_map<::std::string, ::std::unique_ptr<::StructureTemplatePool>> mJigsawPoolLookupMap;
+    ::JigsawStructureBlockRulesRegistry                                             mJigsawBlockRulesRegistry;
+    ::JigsawStructureBlockTagRulesRegistry                                          mJigsawBlockTagRulesRegistry;
+    ::JigsawStructureActorRulesRegistry                                             mJigsawActorRulesRegistry;
+    ::JigsawStructureElementRegistry                                                mJigsawElementRegistry;
+    ::br::worldgen::StructureRegistry                                               mStructureRegistry;
+    ::br::worldgen::StructureSetRegistry                                            mStructureSetRegistry;
+    ::std::unique_ptr<::SharedTypes::v1_21_20::JigsawStructureData>                 mJigsawStructureData;
     // NOLINTEND
 
 public:
@@ -43,26 +42,56 @@ public:
     // NOLINTBEGIN
     MCNAPI JigsawStructureRegistry();
 
-    MCAPI void initialize(
+    MCNAPI ~JigsawStructureRegistry();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::JigsawStructureActorRulesRegistry& getJigsawStructureActorRulesRegistry();
+
+    MCNAPI ::JigsawStructureBlockRulesRegistry& getJigsawStructureBlockRulesRegistry();
+
+    MCNAPI ::JigsawStructureBlockTagRulesRegistry& getJigsawStructureBlockTagRulesRegistry();
+
+    MCNAPI ::SharedTypes::v1_21_20::JigsawStructureData const* getJigsawStructureData() const;
+
+    MCNAPI ::JigsawStructureElementRegistry& getJigsawStructureElementRegistry();
+
+    MCNAPI ::JigsawStructureElementRegistry const& getJigsawStructureElementRegistry() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void initialize(
         ::StructureSpawnRegistry&   structureSpawnRegistry,
         ::BaseGameVersion const&    baseGameVersion,
         ::IWorldRegistriesProvider& registries
     );
 
-    MCAPI void registerPool(::std::unique_ptr<::StructureTemplatePool>&& pool);
+#if defined(LL_PLAT_A)
+    MCNAPI ::StructureTemplatePool const* lookupByName(::std::string const& name) const;
+#endif
 
-    MCNAPI ~JigsawStructureRegistry();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void registerPool(::std::unique_ptr<::StructureTemplatePool>&& pool);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    setJigsawStructureData(::std::unique_ptr<::SharedTypes::v1_21_20::JigsawStructureData>&& jigsawStructureData);
+
+    MCNAPI ::br::worldgen::StructureRegistry& structureRegistry();
+
+    MCNAPI ::br::worldgen::StructureRegistry const& structureRegistry() const;
+
+    MCNAPI ::br::worldgen::StructureSetRegistry& structureSetRegistry();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

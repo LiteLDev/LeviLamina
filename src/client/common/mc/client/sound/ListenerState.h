@@ -9,9 +9,9 @@ struct ListenerState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPosition;
-    ::ll::TypedStorage<4, 12, ::Vec3> mVelocity;
-    ::ll::TypedStorage<4, 12, ::Vec3> mForward;
-    ::ll::TypedStorage<4, 12, ::Vec3> mUp;
+    ::Vec3 mPosition;
+    ::Vec3 mVelocity;
+    ::Vec3 mForward;
+    ::Vec3 mUp;
     // NOLINTEND
 };

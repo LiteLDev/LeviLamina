@@ -3,7 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/comprehensive/ParticleType.h"
+#include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
+#include "mc/world/actor/Mob.h"
+#include "mc/world/actor/monster/Monster.h"
 #include "mc/world/actor/monster/Slime.h"
 
 // auto generated forward declare list
@@ -15,10 +19,6 @@ struct VariantParameterList;
 // clang-format on
 
 class SulfurCube : public ::Slime {
-public:
-    // prevent constructor by default
-    SulfurCube();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -38,6 +38,8 @@ public:
     virtual bool _shouldPlayJumpSound() const /*override*/;
 
     virtual bool _shouldPlayLandSound() const /*override*/;
+
+    virtual ~SulfurCube() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -51,9 +53,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SulfurCube();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -78,7 +86,13 @@ public:
     MCNAPI bool $_shouldPlayJumpSound() const;
 
     MCNAPI bool $_shouldPlayLandSound() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

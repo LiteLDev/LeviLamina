@@ -11,51 +11,54 @@ struct RenderDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                   mMaterials;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                   mTextures;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                   mGeometry;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                   mAnimations;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                   mParticleEffects;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>                   mSoundEffects;
-    ::ll::TypedStorage<8, 72, ::SharedTypes::Beta::AtomicClientEntity::ScriptDescription> mScripts;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                               mRenderControllers;
+    ::std::map<::std::string, ::std::string>                   mMaterials;
+    ::std::map<::std::string, ::std::string>                   mTextures;
+    ::std::map<::std::string, ::std::string>                   mGeometry;
+    ::std::map<::std::string, ::std::string>                   mAnimations;
+    ::std::map<::std::string, ::std::string>                   mParticleEffects;
+    ::std::map<::std::string, ::std::string>                   mSoundEffects;
+    ::SharedTypes::Beta::AtomicClientEntity::ScriptDescription mScripts;
+    ::std::vector<::std::string>                               mRenderControllers;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    RenderDescription& operator=(RenderDescription const&);
-    RenderDescription(RenderDescription const&);
-    RenderDescription();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI RenderDescription(::SharedTypes::Beta::AtomicClientEntity::RenderDescription&&);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI ~RenderDescription();
 
     MCNAPI ::SharedTypes::Beta::AtomicClientEntity::RenderDescription&
     operator=(::SharedTypes::Beta::AtomicClientEntity::RenderDescription&&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~RenderDescription();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    RenderDescription& operator=(RenderDescription const&);
+    RenderDescription();
+    RenderDescription(RenderDescription const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::Beta::AtomicClientEntity::RenderDescription&&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::SharedTypes::Beta::AtomicClientEntity::RenderDescription&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -8,6 +8,7 @@ class Actor;
 // clang-format on
 
 namespace OfferFlowerTickUtility {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void offerFlower(bool offerFlower, ::Actor& actor, int maxOfferFlowerTicks);

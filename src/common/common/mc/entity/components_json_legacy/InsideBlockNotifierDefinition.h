@@ -2,20 +2,32 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class EntityContext;
+#endif
 class InsideBlockEventMap;
+#if defined(LL_PLAT_A)
+class InsideBlockNotifierComponent;
+#endif
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 class InsideBlockNotifierDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::InsideBlockEventMap>> mBlockList;
+    ::std::vector<::InsideBlockEventMap> mBlockList;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void initialize(::EntityContext&, ::InsideBlockNotifierComponent& component) const;
+#endif
     // NOLINTEND
 
 public:

@@ -16,7 +16,7 @@ class DyePowderItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ItemColor> mColor;
+    ::ItemColor mColor;
     // NOLINTEND
 
 public:
@@ -32,6 +32,38 @@ public:
     virtual ::ItemColor getItemColor() const /*override*/;
 
     virtual bool isValidAuxValue(int auxValue) const /*override*/;
+
+    virtual ~DyePowderItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DyePowderItem(::std::string const& name, int id, ::ItemColor color);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DyePowderItem(::std::string const& name, int id, ::ItemColor color);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DyePowderItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, ::ItemColor color);
+#endif
     // NOLINTEND
 
 public:
@@ -46,8 +78,6 @@ public:
     MCNAPI ::ItemColor $getItemColor() const;
 
     MCNAPI bool $isValidAuxValue(int auxValue) const;
-
-
     // NOLINTEND
 
 public:

@@ -15,19 +15,13 @@ class RakTcpProxy : public ::TcpProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk30bf73;
+    ::ll::UntypedStorage<8, 8> mUnk13ff70;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RakTcpProxy& operator=(RakTcpProxy const&);
-    RakTcpProxy(RakTcpProxy const&);
-    RakTcpProxy();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RakTcpProxy() /*override*/ = default;
+    virtual ~RakTcpProxy() /*override*/;
 
     virtual bool start(ushort port, ushort maxIncomming, ushort maxOutgoing) /*override*/;
 
@@ -48,6 +42,43 @@ public:
     virtual ::RakNet::SystemAddress nextFailedConnectionAttempt() /*override*/;
 
     virtual ::RakNet::SystemAddress nextLostConnection() /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RakTcpProxy();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RakTcpProxy() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RakTcpProxy& operator=(RakTcpProxy const&);
+    RakTcpProxy(RakTcpProxy const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -72,7 +103,13 @@ public:
     MCNAPI ::RakNet::SystemAddress $nextFailedConnectionAttempt();
 
     MCNAPI ::RakNet::SystemAddress $nextLostConnection();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -17,35 +17,27 @@ class LinkedAssetValidator;
 class NetworkIdentifier;
 class PacketSender;
 class ResourcePackManager;
-struct CameraAimAssistDataRegistryDirtyComponent;
 namespace SharedTypes::v1_21_120 { struct CameraAimAssistPresetDefinition; }
 namespace SharedTypes::v1_21_50 { struct CameraAimAssistCategoryDefinition; }
 namespace cereal { struct ReflectionCtx; }
+struct CameraAimAssistDataRegistryDirtyComponent;
 // clang-format on
 
 class CameraAimAssistDataRegistryComponent : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition>>
-        mPresets;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::HashedString, ::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition>>
-                                                    mCategories;
-    ::ll::TypedStorage<8, 80, ::std::mutex>         mRegistriesLock;
-    ::ll::TypedStorage<8, 8, ::IMinecraftEventing&> mEventing;
+    ::std::unordered_map<::HashedString, ::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition>  mPresets;
+    ::std::unordered_map<::HashedString, ::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition> mCategories;
+    ::std::mutex                                                                                     mRegistriesLock;
+    ::IMinecraftEventing&                                                                            mEventing;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    CameraAimAssistDataRegistryComponent& operator=(CameraAimAssistDataRegistryComponent const&);
-    CameraAimAssistDataRegistryComponent(CameraAimAssistDataRegistryComponent const&);
-    CameraAimAssistDataRegistryComponent();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~CameraAimAssistDataRegistryComponent() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -58,12 +50,31 @@ public:
     MCNAPI ::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition const&
     addPreset(::EntityContext& levelEntity, ::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition&& preset);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unordered_map<::HashedString, ::SharedTypes::v1_21_50::CameraAimAssistCategoryDefinition> const&
+    getCategories() const;
+
+    MCNAPI ::std::unordered_map<::HashedString, ::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition> const&
+    getPresets() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void loadJsonFilesForServer(
         ::EntityContext&                                   levelEntity,
         ::cereal::ReflectionCtx const&                     ctx,
         ::ResourcePackManager const&                       resourcePackManager,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void loadJsonFilesForServer(
+        ::EntityContext&                                         levelEntity,
+        ::cereal::ReflectionCtx const&                           ctx,
+        ::ResourcePackManager const&                             resourcePackManager,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator
+    );
+#endif
 
     MCNAPI ::CameraAimAssistPresetsPacket makePresetsPacketFromFullRegistry() const;
 
@@ -88,18 +99,40 @@ public:
         ::CameraAimAssistRegistryComponent&                aimAssistRegistry,
         ::PacketSender&                                    packetSender
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _validatePresetCategorySetting(::std::string const& categoryId) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CameraAimAssistDataRegistryComponent& operator=(CameraAimAssistDataRegistryComponent const&);
+    CameraAimAssistDataRegistryComponent();
+    CameraAimAssistDataRegistryComponent(CameraAimAssistDataRegistryComponent const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _validatePresetCategorySetting(::std::string const& categoryId);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::IMinecraftEventing& eventing);
+    MCNAPI void* $constructor(::IMinecraftEventing& eventing);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

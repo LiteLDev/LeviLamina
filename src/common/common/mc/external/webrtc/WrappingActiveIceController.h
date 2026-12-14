@@ -24,25 +24,19 @@ class WrappingActiveIceController : public ::webrtc::ActiveIceControllerInterfac
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk35383e;
-    ::ll::UntypedStorage<8, 8> mUnk17eeff;
+    ::ll::UntypedStorage<8, 8> mUnkc6f79e;
+    ::ll::UntypedStorage<8, 8> mUnka23efc;
     ::ll::UntypedStorage<1, 1> mUnk99d796;
     ::ll::UntypedStorage<1, 1> mUnk384766;
-    ::ll::UntypedStorage<8, 8> mUnkc6421c;
-    ::ll::UntypedStorage<8, 8> mUnk91baec;
-    ::ll::UntypedStorage<8, 8> mUnkd63068;
+    ::ll::UntypedStorage<8, 8> mUnke4705d;
+    ::ll::UntypedStorage<8, 8> mUnk25b978;
+    ::ll::UntypedStorage<8, 8> mUnk2f3ba3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WrappingActiveIceController& operator=(WrappingActiveIceController const&);
-    WrappingActiveIceController(WrappingActiveIceController const&);
-    WrappingActiveIceController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WrappingActiveIceController() /*override*/ = default;
+    virtual ~WrappingActiveIceController() /*override*/;
 
     virtual void SetIceConfig(::webrtc::IceConfig const& config) /*override*/;
 
@@ -75,18 +69,69 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WrappingActiveIceController(
+        ::webrtc::IceAgentInterface*                        ice_agent,
+        ::std::unique_ptr<::webrtc::IceControllerInterface> wrapped
+    );
+#endif
+
+    MCNAPI WrappingActiveIceController(
+        ::webrtc::IceAgentInterface*              ice_agent,
+        ::webrtc::IceControllerFactoryInterface*  wrapped_factory,
+        ::webrtc::IceControllerFactoryArgs const& wrapped_factory_args
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void HandlePingResult(::webrtc::IceControllerInterface::PingResult result);
+#endif
+
     MCNAPI void HandleSwitchResult(
         ::webrtc::IceSwitchReason                      reason_for_switch,
         ::webrtc::IceControllerInterface::SwitchResult result
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void MaybeStartPinging();
+
+    MCNAPI void PruneConnections();
+#endif
 
     MCNAPI void SelectAndPingConnection();
 
     MCNAPI void SortAndSwitchToBestConnection(::webrtc::IceSwitchReason reason);
 
     MCNAPI void UpdateStateOnConnectionsResorted();
+    // NOLINTEND
 
-    MCNAPI WrappingActiveIceController(
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    WrappingActiveIceController(
+        ::webrtc::IceAgentInterface*                        ice_agent,
+        ::std::unique_ptr<::webrtc::IceControllerInterface> wrapped
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WrappingActiveIceController& operator=(WrappingActiveIceController const&);
+    WrappingActiveIceController();
+    WrappingActiveIceController(WrappingActiveIceController const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::webrtc::IceAgentInterface* ice_agent, ::std::unique_ptr<::webrtc::IceControllerInterface> wrapped);
+#endif
+
+    MCNAPI void* $constructor(
         ::webrtc::IceAgentInterface*              ice_agent,
         ::webrtc::IceControllerFactoryInterface*  wrapped_factory,
         ::webrtc::IceControllerFactoryArgs const& wrapped_factory_args
@@ -94,13 +139,11 @@ public:
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::webrtc::IceAgentInterface*              ice_agent,
-        ::webrtc::IceControllerFactoryInterface*  wrapped_factory,
-        ::webrtc::IceControllerFactoryArgs const& wrapped_factory_args
-    );
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -131,8 +174,6 @@ public:
     MCNAPI bool $OnImmediateSwitchRequest(::webrtc::IceSwitchReason reason, ::webrtc::Connection const* selected);
 
     MCNAPI ::webrtc::Connection const* $FindNextPingableConnection();
-
-
     // NOLINTEND
 
 public:

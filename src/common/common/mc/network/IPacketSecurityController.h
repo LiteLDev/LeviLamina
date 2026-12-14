@@ -7,12 +7,12 @@
 #include "mc/network/MinecraftPacketIds.h"
 #include "mc/network/PacketGroupDefinition.h"
 #include "mc/network/PacketViolationResponse.h"
-#include "mc/platform/ErrorInfo.h"
 
 // auto generated forward declare list
 // clang-format off
 class NetworkIdentifier;
 namespace Bedrock { struct ImplCtor; }
+namespace Bedrock { template <typename T0> struct ErrorInfo; }
 // clang-format on
 
 class IPacketSecurityController
@@ -37,6 +37,6 @@ public:
     virtual void
     reloadPacketLimitConfig(::std::shared_ptr<::PacketGroupDefinition::PacketGroupBuilder> packetGroupBuilder) = 0;
 
-    virtual ~IPacketSecurityController() /*override*/ = default;
+    virtual ~IPacketSecurityController() = default;
     // NOLINTEND
 };

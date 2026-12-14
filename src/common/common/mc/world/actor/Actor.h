@@ -3,10 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/common/SubClientId.h"
+#endif
 #include "mc/deps/core/math/Color.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/string/HashedString.h"
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/deps/ecs/gamerefs_entity/EntityContext.h"
 #include "mc/deps/game_refs/StackRefResult.h"
 #include "mc/deps/game_refs/WeakRef.h"
@@ -19,7 +21,9 @@
 #include "mc/deps/shared_types/v1_26_20/block/MaterialType.h"
 #include "mc/input/NewInteractionModel.h"
 #include "mc/legacy/ActorUniqueID.h"
+#if !defined(LL_PLAT_S)
 #include "mc/platform/brstd/bitset.h"
+#endif
 #include "mc/platform/brstd/flat_map.h"
 #include "mc/server/commands/CommandPermissionLevel.h"
 #include "mc/util/MolangVariableMap.h"
@@ -27,6 +31,9 @@
 #include "mc/world/actor/ActorCategory.h"
 #include "mc/world/actor/ActorDefinitionPtr.h"
 #include "mc/world/actor/ActorEvent.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/actor/ActorFlags.h"
+#endif
 #include "mc/world/actor/ActorInitializationMethod.h"
 #include "mc/world/actor/ActorResetRule.h"
 #include "mc/world/actor/ActorSwingSource.h"
@@ -38,6 +45,9 @@
 #include "mc/world/actor/SpawnRuleEnum.h"
 #include "mc/world/actor/SynchedActorDataEntityWrapper.h"
 #include "mc/world/actor/animation/AnimationComponentGroupType.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/effect/MobEffectIds.h"
+#endif
 #include "mc/world/item/HandSlot.h"
 #include "mc/world/item/ItemUseMethod.h"
 #include "mc/world/level/ShapeType.h"
@@ -52,6 +62,9 @@ class ActorDefinitionDescriptor;
 class ActorDefinitionDiffList;
 class ActorDefinitionGroup;
 class ActorHurtResult;
+#if defined(LL_PLAT_A)
+class ActorOwnerComponent;
+#endif
 class ActorRuntimeID;
 class AnimationComponent;
 class Attribute;
@@ -67,20 +80,30 @@ class Dimension;
 class DynamicProperties;
 class EntityRegistry;
 class FishingHook;
+#if defined(LL_PLAT_A)
+class GameEvent;
+#endif
 class GetCollisionShapeInterface;
 class IConstBlockSource;
 class ILevel;
+class IOptionsReader;
 class Interaction;
 class ItemActor;
 class ItemDescriptor;
 class ItemStack;
 class ItemStackBase;
+#if defined(LL_PLAT_A)
+class Level;
+#endif
 class LootTable;
 class Matrix;
 class MerchantRecipeList;
 class Mob;
 class MobEffect;
 class MobEffectInstance;
+#if defined(LL_PLAT_A)
+class ModelPartLocator;
+#endif
 class Packet;
 class Player;
 class Random;
@@ -92,147 +115,157 @@ class StrictEntityContext;
 class UpdateEquipPacket;
 class UpdateTradePacket;
 class Vec2;
+namespace Bedrock::Safety { class RedactableString; }
+namespace MovementDataExtractionUtility { class SnapshotAccessor; }
+#if defined(LL_PLAT_A)
+namespace VehicleUtils { struct VehicleRootInfo; }
+struct AABBShapeComponent;
+#endif
 struct ActorDefinitionIdentifier;
 struct ActorLink;
+#if defined(LL_PLAT_A)
+struct ActorRotationComponent;
+#endif
 struct BoneCacheKey;
 struct DimensionType;
 struct DistanceSortedActor;
+#if !defined(LL_PLAT_S)
 struct DynamicRenderOffsetComponent;
+#endif
 struct EquipmentTable;
 struct HurtParameters;
+#if !defined(LL_PLAT_S)
 struct InterpolationPair;
+#endif
 struct MutableAttributeWithContext;
 struct SoundEventIdentifier;
+#if !defined(LL_PLAT_S)
 struct StateVectorComponent;
-namespace Bedrock::Safety { class RedactableString; }
-namespace MovementDataExtractionUtility { class SnapshotAccessor; }
-class IOptionsReader;
+#endif
+#if defined(LL_PLAT_A)
+struct ValidMutableAttributeWithContext;
+struct VariantParameterListConst;
+#endif
+template <typename T0> class optional_ref;
 // clang-format on
 
 class Actor {
 public:
     // Actor inner types define
+#if !defined(LL_PLAT_A)
     using EntityBlockCollisionCallback =
         ::std::function<void(::BlockSource&, ::Block const&, ::BlockPos const&, ::Actor&)>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::EntityContext>                               mEntityContext;
-    ::ll::TypedStorage<8, 80, ::VariantParameterList>                        mInitParams;
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mCustomInitEventName;
-    ::ll::TypedStorage<1, 1, ::ActorInitializationMethod>                    mInitMethod;
-    ::ll::TypedStorage<1, 1, bool>                                           mForceInitMethodToSpawnOnReload;
-    ::ll::TypedStorage<1, 1, bool>                                           mAdded;
-    ::ll::TypedStorage<8, 8, ::ActorDefinitionGroup*>                        mDefinitions;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorDefinitionDescriptor>> mCurrentDescription;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::RopeSystem>>               mLeashRopeSystem;
-    ::ll::TypedStorage<8, 32, ::std::string>                                 mAlias;
-    ::ll::TypedStorage<4, 68, ::std::optional<::glm::mat4x4>>                mPreviousRenderTransform;
-    ::ll::TypedStorage<4, 4, int>                                            mLastHurtByPlayerTime;
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::BoneCacheKey,
-            ::Matrix,
-            ::std::less<::BoneCacheKey>,
-            ::std::vector<::BoneCacheKey>,
-            ::std::vector<::Matrix>>>
-                                                                           mPreviousBoneMatrices;
-    ::ll::TypedStorage<8, 48, ::SynchedActorDataEntityWrapper>             mEntityData;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SpatialActorNetworkData>> mNetworkData;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                      mSentDelta;
-    ::ll::TypedStorage<4, 4, float>                                        mScale;
-    ::ll::TypedStorage<4, 4, float>                                        mScalePrev;
-    ::ll::TypedStorage<1, 1, bool>                                         mIgnoreLighting;
-    ::ll::TypedStorage<1, 1, bool>                                         mFilterLighting;
-    ::ll::TypedStorage<4, 4, float>                                        mStepSoundVolume;
-    ::ll::TypedStorage<4, 4, float>                                        mStepSoundPitch;
-    ::ll::TypedStorage<8, 8, ::AABB*>                                      mLastHitBB;
-    ::ll::TypedStorage<8, 8, uint64>                                       mNameTagHash;
-    ::ll::TypedStorage<4, 4, float>                                        mShadowOffset;
-    ::ll::TypedStorage<4, 4, float>                                        mPushThrough;
-    ::ll::TypedStorage<4, 4, int>                                          mTickCount;
-    ::ll::TypedStorage<4, 4, int>                                          mInvulnerableTime;
-    ::ll::TypedStorage<4, 4, int>                                          mLastHealth;
-    ::ll::TypedStorage<1, 1, bool>                                         mInvulnerable;
-    ::ll::TypedStorage<4, 4, int>                                          mFlameTexFrameIndex;
-    ::ll::TypedStorage<4, 4, float>                                        mFlameFrameIncrementTime;
-    ::ll::TypedStorage<1, 1, bool>                                         mAlwaysFireImmune;
-    ::ll::TypedStorage<1, 1, bool>                                         mInheritRotationWhenRiding;
-    ::ll::TypedStorage<1, 1, bool>                                         mForcedLoading;
-    ::ll::TypedStorage<1, 1, bool>                                         mHighlightedThisFrame;
-    ::ll::TypedStorage<1, 1, bool>                                         mInitialized;
-    ::ll::TypedStorage<1, 1, bool>                                         mProcessedOnChunkDiscard;
-    ::ll::TypedStorage<4, 4, float>                                        mSoundVolume;
-    ::ll::TypedStorage<4, 4, int>                                          mShakeTime;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                              mLegacyUniqueID;
-    ::ll::TypedStorage<8, 16, ::WeakRef<::Dimension>>                      mDimension;
-    ::ll::TypedStorage<8, 8, ::ILevel*>                                    mLevel;
-    ::ll::TypedStorage<8, 48, ::HashedString>                              mActorRendererId;
-    ::ll::TypedStorage<4, 4, ::ActorCategory>                              mCategories;
-    ::ll::TypedStorage<4, 4, ::ActorVersion>                               mVersion;
-    ::ll::TypedStorage<8, 24, ::BuiltInActorComponents>                    mBuiltInComponents;
-    ::ll::TypedStorage<8, 48, ::HashedString> mActorRendererIdThatAnimationComponentWasInitializedWith;
-    ::ll::TypedStorage<1, 1, bool>            mChanged;
-    ::ll::TypedStorage<1, 1, bool>            mRemoved;
-    ::ll::TypedStorage<1, 1, bool>            mMovedToLimbo;
-    ::ll::TypedStorage<1, 1, bool>            mMovedToUnloadedChunk;
-    ::ll::TypedStorage<1, 1, bool>            mBlocksBuilding;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::AnimationComponent>>     mAnimationComponent;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::AnimationComponent>>     mUIAnimationComponent;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                              mTargetId;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                              mInLovePartner;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompoundTag>>             mPersistingTradeOffers;
-    ::ll::TypedStorage<4, 4, int>                                          mPersistingTradeRiches;
-    ::ll::TypedStorage<1, 1, bool>                                         mPersistingTrade;
-    ::ll::TypedStorage<1, 1, bool>                                         mEffectsDirty;
-    ::ll::TypedStorage<1, 1, bool>                                         mLootDropped;
-    ::ll::TypedStorage<1, 1, bool>                                         mLoadedFromNBTThisFrame;
-    ::ll::TypedStorage<4, 16, ::mce::Color>                                mHurtColor;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActorDefinitionDiffList>> mDefinitionList;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CompoundTag>>             mLoadedActorPropertyTag;
-    ::ll::TypedStorage<8, 16, ::ActorDefinitionPtr>                        mActorDefinitionPtr;
-    ::ll::TypedStorage<8, 32, ::std::string>                               mFilteredNameTag;
-    ::ll::TypedStorage<8, 24, ::ActorTerrainInterlockData>                 mTerrainInterlockData;
-    ::ll::TypedStorage<1, 1, bool>                                         mWasHurtThisTick;
-    ::ll::TypedStorage<1, 1, bool>                                         mWasHurtLastTick;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                              mLastHurtMobId;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                              mLastHurtByMobId;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                              mLastHurtByPlayerId;
-    ::ll::TypedStorage<8, 8, uint64>                                       mLastHurtTimestamp;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorDamageCause>      mLastHurtCause;
-    ::ll::TypedStorage<4, 4, float>                                        mLastHurt;
-    ::ll::TypedStorage<4, 4, int>                                          mLastHurtMobTimestamp;
-    ::ll::TypedStorage<4, 4, int>                                          mLastHurtByMobTime;
-    ::ll::TypedStorage<4, 4, int>                                          mLastHurtByMobTimestamp;
-    ::ll::TypedStorage<1, 1, bool>                                         mIsPredictableProjectile;
-    ::ll::TypedStorage<1, 1, bool>                                         mIsRenderingInUI;
-#ifdef LL_PLAT_C
-    ::ll::TypedStorage<1, 1, bool> mIsOnScreen;
-    ::ll::TypedStorage<1, 1, bool> mUpdateBonesAndEffects;
+    ::EntityContext                                mEntityContext;
+    ::VariantParameterList                         mInitParams;
+    ::std::string                                  mCustomInitEventName;
+    ::ActorInitializationMethod                    mInitMethod;
+    bool                                           mForceInitMethodToSpawnOnReload;
+    bool                                           mAdded;
+    ::ActorDefinitionGroup*                        mDefinitions;
+    ::std::unique_ptr<::ActorDefinitionDescriptor> mCurrentDescription;
+    ::std::shared_ptr<::RopeSystem>                mLeashRopeSystem;
+    ::std::string                                  mAlias;
+    ::std::optional<::glm::mat4x4>                 mPreviousRenderTransform;
+    int                                            mLastHurtByPlayerTime;
+    ::brstd::flat_map<
+        ::BoneCacheKey,
+        ::Matrix,
+        ::std::less<::BoneCacheKey>,
+        ::std::vector<::BoneCacheKey>,
+        ::std::vector<::Matrix>>
+                                                 mPreviousBoneMatrices;
+    ::SynchedActorDataEntityWrapper              mEntityData;
+    ::std::unique_ptr<::SpatialActorNetworkData> mNetworkData;
+    ::Vec3                                       mSentDelta;
+    float                                        mScale;
+    float                                        mScalePrev;
+    bool                                         mIgnoreLighting;
+    bool                                         mFilterLighting;
+    float                                        mStepSoundVolume;
+    float                                        mStepSoundPitch;
+    ::AABB*                                      mLastHitBB;
+    uint64                                       mNameTagHash;
+    float                                        mShadowOffset;
+    float                                        mPushThrough;
+    int                                          mTickCount;
+    int                                          mInvulnerableTime;
+    int                                          mLastHealth;
+    bool                                         mInvulnerable;
+    int                                          mFlameTexFrameIndex;
+    float                                        mFlameFrameIncrementTime;
+    bool                                         mAlwaysFireImmune;
+    bool                                         mInheritRotationWhenRiding;
+    bool                                         mForcedLoading;
+    bool                                         mHighlightedThisFrame;
+    bool                                         mInitialized;
+    bool                                         mProcessedOnChunkDiscard;
+    float                                        mSoundVolume;
+    int                                          mShakeTime;
+    ::ActorUniqueID                              mLegacyUniqueID;
+    ::WeakRef<::Dimension>                       mDimension;
+    ::ILevel*                                    mLevel;
+    ::HashedString                               mActorRendererId;
+    ::ActorCategory                              mCategories;
+    ::ActorVersion                               mVersion;
+    ::BuiltInActorComponents                     mBuiltInComponents;
+    ::HashedString                               mActorRendererIdThatAnimationComponentWasInitializedWith;
+    bool                                         mChanged;
+    bool                                         mRemoved;
+    bool                                         mMovedToLimbo;
+    bool                                         mMovedToUnloadedChunk;
+    bool                                         mBlocksBuilding;
+    ::std::shared_ptr<::AnimationComponent>      mAnimationComponent;
+    ::std::shared_ptr<::AnimationComponent>      mUIAnimationComponent;
+    ::ActorUniqueID                              mTargetId;
+    ::ActorUniqueID                              mInLovePartner;
+    ::std::unique_ptr<::CompoundTag>             mPersistingTradeOffers;
+    int                                          mPersistingTradeRiches;
+    bool                                         mPersistingTrade;
+    bool                                         mEffectsDirty;
+    bool                                         mLootDropped;
+    bool                                         mLoadedFromNBTThisFrame;
+    ::mce::Color                                 mHurtColor;
+    ::std::unique_ptr<::ActorDefinitionDiffList> mDefinitionList;
+    ::std::unique_ptr<::CompoundTag>             mLoadedActorPropertyTag;
+    ::ActorDefinitionPtr                         mActorDefinitionPtr;
+    ::std::string                                mFilteredNameTag;
+    ::ActorTerrainInterlockData                  mTerrainInterlockData;
+    bool                                         mWasHurtThisTick;
+    bool                                         mWasHurtLastTick;
+    ::ActorUniqueID                              mLastHurtMobId;
+    ::ActorUniqueID                              mLastHurtByMobId;
+    ::ActorUniqueID                              mLastHurtByPlayerId;
+    uint64                                       mLastHurtTimestamp;
+    ::SharedTypes::Legacy::ActorDamageCause      mLastHurtCause;
+    float                                        mLastHurt;
+    int                                          mLastHurtMobTimestamp;
+    int                                          mLastHurtByMobTime;
+    int                                          mLastHurtByMobTimestamp;
+    bool                                         mIsPredictableProjectile;
+    bool                                         mIsRenderingInUI;
+#if !defined(LL_PLAT_S)
+    bool mIsOnScreen;
+    bool mUpdateBonesAndEffects;
 #endif
-    ::ll::TypedStorage<1, 1, bool>                             mUpdateEffects;
-    ::ll::TypedStorage<1, 1, bool>                             mCanPickupItems;
-    ::ll::TypedStorage<1, 1, bool>                             mHasSetCanPickupItems;
-    ::ll::TypedStorage<1, 1, bool>                             mChainedDamageEffects;
-    ::ll::TypedStorage<4, 4, int>                              mAffectedByWaterBottleTicksToEffect;
-    ::ll::TypedStorage<4, 4, ::SpawnRuleEnum>                  mSpawnRulesEnum;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ActionQueue>> mActionQueue;
-    ::ll::TypedStorage<8, 56, ::MolangVariableMap>             mMolangVariables;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                  mFishingHookID;
+    bool                             mUpdateEffects;
+    bool                             mCanPickupItems;
+    bool                             mHasSetCanPickupItems;
+    bool                             mChainedDamageEffects;
+    int                              mAffectedByWaterBottleTicksToEffect;
+    ::SpawnRuleEnum                  mSpawnRulesEnum;
+    ::std::unique_ptr<::ActionQueue> mActionQueue;
+    ::MolangVariableMap              mMolangVariables;
+    ::ActorUniqueID                  mFishingHookID;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Actor();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual bool hasComponent(::HashedString const& name) const;
-
     virtual void outOfWorld();
 
     virtual void reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params);
@@ -246,6 +279,8 @@ public:
     virtual void _serverInitItemStackIds();
 
     virtual void _doInitialMove();
+
+    virtual bool hasComponent(::HashedString const& name) const;
 
     virtual ~Actor();
 
@@ -408,11 +443,7 @@ public:
 
     virtual void changeDimension(::DimensionType toId);
 
-#ifdef LL_PLAT_S
-    virtual void changeDimension(::ChangeDimensionPacket const&);
-#else // LL_PLAT_C
     virtual void changeDimension(::ChangeDimensionPacket const& packet);
-#endif
 
     virtual ::ActorUniqueID getControllingPlayer() const;
 
@@ -516,13 +547,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI Actor(::ILevel& level, ::EntityContext& entityContext);
-
     MCNAPI Actor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+
+    MCNAPI Actor(::ILevel& level, ::EntityContext& entityContext);
 
     MCNAPI ::BuiltInActorComponents _addActorBuiltInComponents();
 
@@ -530,14 +561,24 @@ public:
 
     MCNAPI bool _applyPendingPropertyChanges();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::ItemActor const* _drop(::ItemStack const& item, bool randomly);
+#endif
 
-    MCFOLD ::std::vector<::MobEffectInstance>& _getAllEffectsNonConst();
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemActor const* _drop(::ItemStack const& item, bool const randomly);
+#endif
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::vector<::MobEffectInstance>& _getAllEffectsNonConst();
 
     MCNAPI ::AnimationComponent& _getAnimationComponent(
         ::std::shared_ptr<::AnimationComponent>& animationComponent,
         ::AnimationComponentGroupType            group
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _initAliasProperties();
+#endif
 
     MCNAPI void _initializeMaxAutoStep(float maxAutoStep);
 
@@ -545,55 +586,113 @@ public:
 
     MCNAPI void _notifyMobEffectsOnHurt(::ActorDamageSource const& source, float damage);
 
-    MCNAPI void _refreshAABB();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _refreshAABB();
 
-    MCAPI void _sendDirtyActorData();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _sendDirtyActorData();
 
     MCNAPI void _setActorTypeId(::ActorType type);
 
     MCNAPI void _setDimensionTransitionComponent(::DimensionType fromId, ::DimensionType toId, int portalCooldown);
 
-    MCNAPI void _setHandContainerItem(::ItemStack const& item, ::HandSlot handSlot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _setHandContainerItem(::ItemStack const& item, ::HandSlot handSlot);
 
-    MCAPI void _setPos(::Vec3 const& pos);
+#if defined(LL_PLAT_A)
+    MCNAPI void _setHeightOffset(float const heightOffset);
+
+    MCNAPI void _setLevelPtr(::ILevel* level);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _setPos(::Vec3 const& pos);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _setPosPrev(::Vec3 const& posPrev);
+#endif
 
     MCNAPI void _setupServerAnimationComponent();
 
     MCNAPI void _updateComposition(bool reload);
 
-    MCAPI void addEffect(::MobEffectInstance const& effect);
+#if defined(LL_PLAT_A)
+    MCNAPI void addCategory(::ActorCategory const& category);
 
-    MCAPI bool addTag(::std::string const& tag);
+    MCNAPI void addDefinitionGroup(::std::string const& name);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void addEffect(::MobEffectInstance const& effect);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool addTag(::std::string const& tag);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void applyImpulse(::Vec3 const& impulse);
+#endif
 
     MCNAPI void applyOnBornPropertyChanges();
 
     MCNAPI void buildDebugGroupInfo(::std::string& out) const;
 
-    MCAPI void burn(int damage, bool inFire);
+#if defined(LL_PLAT_A)
+    MCNAPI ::Vec3 buildForward() const;
+#endif
 
-    MCAPI bool canAttack(::Actor const& entity) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void burn(int damage, bool inFire);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canAttack(::Actor const& entity) const;
 
     MCNAPI bool canBeginOrContinueClimbingLadder() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool canCurrentlySwim() const;
+
+    MCNAPI bool canDescendBlockBelowByCrouching() const;
+
+    MCNAPI bool canFly() const;
+#endif
+
     MCNAPI bool canMate(::Actor const& partner) const;
 
-    MCAPI bool canReceiveMobEffectsFromGameplay() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canReceiveMobEffectsFromGameplay() const;
 
-    MCAPI bool canSee(::Vec3 const& targetPos, ::ShapeType obstructionType) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool canSee(::Actor const& target, ::ShapeType obstructionType) const;
 
-    MCAPI bool canSeeDaylight() const;
+    MCNAPI bool canSee(
+        ::Actor const&                       target,
+        ::SharedTypes::Legacy::ActorLocation targetLocationPart,
+        ::ShapeType                          obstructionType
+    ) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canSee(::Vec3 const& targetPos, ::ShapeType obstructionType) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool canSeeDaylight() const;
 
     MCNAPI void celebrateHunt(int duration, bool special);
 
-    MCAPI void checkFallDamage(float ya, bool onGround, bool recheckLiquid);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void checkFallDamage(float ya, bool onGround, bool recheckLiquid);
 
-    MCAPI void chorusFruitTeleport(::Vec3 const& range);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void chorusFruitTeleport(::Vec3 const& range);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void clearFishingHookID();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI bool closerThan(::Actor const& e, float distance) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool closerThan(::Actor const& e, float const distance) const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI bool closerThan(::Actor const& e, float distanceXZ, float distanceY) const;
+#endif
 
-    MCAPI void consumeItem(::ItemActor& itemActor, int count);
+#if defined(LL_PLAT_A)
+    MCNAPI bool closerThan(::Actor const& e, float const distanceXZ, float const distanceY) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void consumeItem(::ItemActor& itemActor, int count);
 
     MCNAPI ::UpdateEquipPacket createUpdateEquipPacket(int containerID);
 
@@ -603,318 +702,776 @@ public:
 
     MCNAPI float distanceSqrToBlockPosCenter(::BlockPos const& pos) const;
 
-    MCAPI float distanceTo(::Actor const& e) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float distanceTo(::Actor const& e) const;
 
-    MCAPI void dropTowards(::ItemStack const& item, ::Vec3 towards);
+#if defined(LL_PLAT_A)
+    MCNAPI float distanceTo(::Vec3 const& pos) const;
 
-    MCAPI void equip(::EquipmentTable const& equipmentTable);
+    MCNAPI float distanceToSqr(::Actor const& e) const;
 
-    MCAPI void equip(::std::string const& lootTableFilePath);
+    MCNAPI float distanceToSqr(::Vec3 const& pos) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void dropTowards(::ItemStack const& item, ::Vec3 towards);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void enableAutoSendPosRot(bool enable);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void equip(::std::string const& lootTableFilePath);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void equip(::EquipmentTable const& equipmentTable);
 
     MCNAPI void equipFromEquipmentDefinition();
 
     MCNAPI float evaluateSeatRotation(::RideableComponent const& rideable, bool useVehicleRenderParams);
 
-#ifdef LL_PLAT_S
-    MCAPI bool executeEvent(::std::string const& name, ::VariantParameterList const& list);
+#if !defined(LL_PLAT_C)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool executeEvent(::std::string const& name, ::VariantParameterList const& list);
 #endif
 
-    MCAPI void exitVehicle(bool exitFromPassenger, bool actorIsBeingDestroyed, bool wasEjectedByActivatorRail);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void exitVehicle(bool exitFromPassenger, bool actorIsBeingDestroyed, bool wasEjectedByActivatorRail);
 
     MCNAPI ::FishingHook* fetchFishingHook();
 
-    MCAPI ::std::vector<::DistanceSortedActor> fetchNearbyActorsSorted(::Vec3 const& distance, ::ActorType actorTypeId);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::DistanceSortedActor> fetchNearbyActorsSorted(::Vec3 const& distance);
+#endif
 
-#ifdef LL_PLAT_C
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::DistanceSortedActor> fetchNearbyActorsSorted(
+        ::Vec3 const& distance,
+        ::ActorType   actorTypeId
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::AABB const& getAABB() const;
+
+    MCNAPI ::Vec2 const& getAABBDim() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI int getActiveEffectCount() const;
 #endif
 
-    MCAPI ::ActorDefinitionIdentifier const& getActorIdentifier() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorDefinitionIdentifier const& getActorIdentifier() const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Matrix getActorToWorldTransform(float frameAlpha, bool useActorRotation, ::Vec3 const& offset) const;
 #endif
 
-    MCFOLD ::std::vector<::MobEffectInstance> const& getAllEffects() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::vector<::MobEffectInstance> const& getAllEffects() const;
 
-    MCAPI ::Vec3 getAttachPos(::SharedTypes::Legacy::ActorLocation location, float alpha) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemStack const& getArmor(::SharedTypes::Legacy::ArmorSlot slot) const;
 
-    MCAPI ::AttributeInstanceConstRef getAttribute(::Attribute const& attribute) const;
-
-    MCAPI ::gsl::not_null<::BaseAttributeMap const*> getAttributes() const;
-
-#ifdef LL_PLAT_C
-    MCAPI ::gsl::not_null<::BaseAttributeMap*> getAttributes();
+    MCNAPI ::Vec3 getAttachPos(::SharedTypes::Legacy::ActorLocation location) const;
 #endif
 
-    MCAPI ::BlockPos getBlockPosCurrentlyStandingOn(::Actor const* actor) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Vec3 getAttachPos(::SharedTypes::Legacy::ActorLocation location, float alpha) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::AttributeInstanceConstRef getAttribute(::Attribute const& attribute) const;
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::gsl::not_null<::BaseAttributeMap*> getAttributes();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::gsl::not_null<::BaseAttributeMap const*> getAttributes() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockPos getBlockPosCurrentlyStandingOn(::Actor const* actor) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockPos getBlockTarget() const;
+
+    MCNAPI float getBrightness(float a) const;
+
+    MCNAPI bool getCanPickupItems() const;
+#endif
 
     MCNAPI ::ItemStack const& getCarriedItemInSlotPreferredBy(::ItemStack const& item) const;
 
-    MCAPI int getChestSlots() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Vec3 getCenter(float a) const;
+
+    MCNAPI ::Vec3 getCenteredPosition() const;
+
+    MCNAPI bool getChainedDamageEffects() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getChestSlots() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool getCollidableMob() const;
+#endif
 
     MCNAPI float getCurrentSwimAmount() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool getDamageNearbyMobs() const;
+
+    MCNAPI ::ActorDefinitionDiffList* getDiffListNonConst();
+#endif
+
     MCAPI ::Dimension& getDimension() const;
 
-    MCFOLD ::BlockSource& getDimensionBlockSource() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockSource& getDimensionBlockSource() const;
 
-    MCFOLD ::BlockSource const& getDimensionBlockSourceConst() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockSource const& getDimensionBlockSourceConst() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Dimension const& getDimensionConst() const;
+#endif
 
     MCAPI ::DimensionType getDimensionId() const;
 
-    MCAPI ::MobEffectInstance const* getEffect(::MobEffect const& effect) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MobEffectInstance const* getEffect(::MobEffect const& effect) const;
 
-    MCAPI ::MobEffectInstance const* getEffect(uint effectId) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::MobEffectInstance const* getEffect(::MobEffectIds effectId) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MobEffectInstance const* getEffect(uint effectId) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::SynchedActorDataEntityWrapper& getEntityData();
+
+    MCNAPI ::SynchedActorDataEntityWrapper const& getEntityData() const;
+
+    MCNAPI ::StackRefResult<::EntityRegistry> getEntityRegistry();
+
+    MCNAPI ::ActorTerrainInterlockData& getEntityTerrainInterlockData();
+#endif
 
     MCAPI ::ActorType getEntityTypeId() const;
 
-    MCAPI int getEquipSlots() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getEquipSlots() const;
 
-    MCAPI int getEquipmentCount() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getEquipmentCount() const;
 
-    MCAPI ::SharedTypes::Legacy::EquipmentSlot getEquipmentSlotForItem(::ItemStack const& item) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::Legacy::EquipmentSlot getEquipmentSlotForItem(
+        ::ItemStack const& item
+    ) const;
 
-    MCAPI ::Vec3 getEyePos() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemStack const& getEquippedSlot(::SharedTypes::Legacy::EquipmentSlot slot) const;
+#endif
 
-    MCAPI float getFallDistance() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Vec3 getEyePos() const;
 
-#ifdef LL_PLAT_C
-    MCAPI ::std::string getFilteredNameTag() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float getFallDistance() const;
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getFilteredNameTag() const;
 #endif
 
     MCNAPI bool getFirstAvailableSeatPos(::Actor& potentialPassenger, ::Vec3& result) const;
 
-    MCAPI ::Actor* getFirstPassenger() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* getFirstPassenger() const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCAPI int getHealth() const;
+
+    MCNAPI ::mce::Color const& getHurtColor() const;
+
+    MCNAPI int getHurtDir() const;
+
+    MCNAPI int getHurtTime() const;
+
+    MCNAPI ::ILevel& getILevel();
+
+    MCNAPI ::ILevel const& getILevel() const;
+
+    MCNAPI ::ActorInitializationMethod getInitializationMethod() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::Block const* getInsideBlock() const;
 #endif
 
-    MCAPI ::Vec3 getInterpolatedPosition(float a) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Vec3 getInterpolatedPosition(float a) const;
 
     MCNAPI ::Vec3 getInterpolatedRidingPosition(float a) const;
 
-    MCAPI int getInventorySize() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Vec2 getInterpolatedRotation(float a) const;
+#endif
 
-    MCAPI ::ItemStack const& getItemInHandSlot(::HandSlot slot) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getInventorySize() const;
 
-    MCAPI ::ActorUniqueID getLeashHolder() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool getIsExperienceDropEnabled() const;
+#endif
 
-    MCAPI uint64 getLevelTimeStamp() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack const& getItemInHandSlot(::HandSlot slot) const;
 
-    MCAPI ::std::vector<::ActorLink> getLinks() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Mob* getLastHurtByMob();
 
-    MCAPI ::LootTable* getLootTable();
+    MCNAPI ::ActorUniqueID getLastHurtByMobID() const;
 
-    MCAPI int getMarkVariant() const;
+    MCNAPI int getLastHurtByMobTime();
 
-    MCAPI float getMaxAutoStep() const;
+    MCNAPI int getLastHurtByMobTimestamp();
 
-#ifdef LL_PLAT_C
+    MCNAPI ::Player* getLastHurtByPlayer();
+
+    MCNAPI ::ActorUniqueID getLastHurtByPlayerID() const;
+
+    MCNAPI ::SharedTypes::Legacy::ActorDamageCause getLastHurtCause() const;
+
+    MCNAPI float getLastHurtDamage() const;
+
+    MCNAPI ::Mob* getLastHurtMob();
+
+    MCNAPI int getLastHurtMobTimestamp();
+
+    MCNAPI uint64 getLastHurtTimestamp() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorUniqueID getLeashHolder() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Level& getLevel();
+
+    MCNAPI ::Level const& getLevel() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) uint64 getLevelTimeStamp() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getLimitedLifetimeTicks() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::ActorLink> getLinks() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ModelPartLocator const* getLocator(::HashedString const& locatorName);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::LootTable* getLootTable();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getMarkVariant() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float getMaxAutoStep() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getMaxHealth() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI int64 getMetadataId() const;
 #endif
 
-    MCAPI ::MutableAttributeWithContext getMutableAttribute(::Attribute const& attribute);
+#if defined(LL_PLAT_A)
+    MCNAPI ::MolangVariableMap& getMolangVariables();
+#endif
 
-    MCAPI ::std::string const& getNameTag() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MutableAttributeWithContext getMutableAttribute(::Attribute const& attribute);
 
-    MCAPI int getOnDeathExperience();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string const& getNameTag() const;
 
-    MCAPI ::DynamicProperties& getOrAddDynamicProperties();
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 getNameTagAsHash() const;
+
+    MCNAPI float getNameplateRenderDistanceMax() const;
+
+    MCNAPI ::ItemStack const& getOffhandSlot() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getOnDeathExperience();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::DynamicProperties& getOrAddDynamicProperties();
 
     MCAPI ::ActorUniqueID const& getOrCreateUniqueID() const;
 
-    MCAPI ::Mob* getOwner() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Mob* getOwner() const;
 
-    MCAPI ::ActorUniqueID const getOwnerId() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorUniqueID const getOwnerId() const;
 
-    MCAPI int getPassengerIndex(::Actor const& passenger) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getPassengerIndex(::Actor const& passenger) const;
 
-    MCAPI ::Player* getPlayerOwner() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::CompoundTag> getPersistingTradeOffers();
 
-    MCAPI ::Random& getRandom() const;
+    MCNAPI int getPersistingTradeRiches();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Player* getPlayerOwner() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Vec3 const& getPosDelta() const;
+
+    MCNAPI ::Vec3& getPosDeltaNonConst();
+
+    MCNAPI ::Vec3 const& getPosPrev() const;
+
+    MCAPI ::Vec3 const& getPosition() const;
+
+    MCNAPI float getRadius() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Random& getRandom() const;
 
     MCNAPI ::Bedrock::Safety::RedactableString getRedactableNameTag() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorUniqueID getRenderLeashHolder();
+
+    MCNAPI ::RenderParams& getRenderParams();
+#endif
+
     MCNAPI float getRidingHeight() const;
 
-    MCAPI ::ActorRuntimeID getRuntimeID() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Vec2 const& getRotation() const;
+
+    MCNAPI ::Vec2 const& getRotationPrev() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorRuntimeID getRuntimeID() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI float getScaleFactor(float a) const;
+
+    MCNAPI ::std::string const& getScoreTag() const;
+
+    MCNAPI int getShakeTime() const;
+
+    MCNAPI int getSkinID() const;
+
+    MCNAPI ::SpatialActorNetworkData& getSpatialNetworkData();
+
+    MCNAPI float getSpeedInMetersPerSecond() const;
+
+    MCNAPI ::Vec3 getSpeedVectorInMetersPerSecond() const;
+
+    MCNAPI bool getStatusFlag(::ActorFlags flag) const;
+#endif
 
     MCNAPI int getStrength() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getStrengthMax() const;
+
+    MCNAPI int getStructuralIntegrity() const;
+
+    MCNAPI ::SubClientId getSubClientId() const;
+#endif
+
     MCNAPI float getSwimAmount(float a) const;
 
-    MCAPI ::std::vector<::std::string> const getTags() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::string> const getTags() const;
 
-    MCAPI ::MerchantRecipeList* getTradeOffers();
+#if defined(LL_PLAT_A)
+    MCNAPI ::Actor* getTarget() const;
 
-    MCAPI int getVariant() const;
+    MCNAPI ::ActorUniqueID getTargetId() const;
 
-    MCAPI ::Actor* getVehicle() const;
+    MCNAPI bool getTradeInterest() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MerchantRecipeList* getTradeOffers();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Player* getTradingPlayer() const;
+
+    MCNAPI bool getUIRendering() const;
+
+    MCNAPI ::ValidMutableAttributeWithContext getValidMutableAttribute(::Attribute const& attribute);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getVariant() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* getVehicle() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::VehicleUtils::VehicleRootInfo getVehicleRoot() const;
+#endif
 
     MCNAPI ::ActorRuntimeID getVehicleRuntimeID() const;
 
-    MCAPI ::Vec3 getViewVector(float a) const;
+#if defined(LL_PLAT_A)
+    MCNAPI float getVerticalSpeedInMetersPerSecond() const;
+#endif
 
-    MCFOLD float getYHeadRot() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Vec3 getViewVector(float a) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::Vec2 getViewVector2(float a) const;
+#endif
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) float getYHeadRot() const;
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::InterpolationPair getYHeadRotationsNewOld() const;
 #endif
 
-    MCAPI void handleFallDamage(float fallDistance, float multiplier, ::ActorDamageSource source);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void handleFallDamage(float fallDistance, float multiplier, ::ActorDamageSource source);
 
     MCNAPI void handleLeftoverFallDamage(float damage, ::ActorDamageSource source);
 
-    MCAPI bool hasAnyEffects() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasAnyEffects() const;
 
-    MCAPI bool hasDimension() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasBeenHurtByMobInLastTicks(int numberOfTicks) const;
 
-    MCAPI bool hasFamily(::HashedString const& family) const;
+    MCAPI bool hasCategory(::ActorCategory categories) const;
 
-    MCAPI bool hasPassenger() const;
+    MCNAPI bool hasDefinitionGroup(::std::string const& name) const;
+#endif
 
-    MCAPI bool hasPlayerPassenger() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasDimension() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasEffect(::MobEffect const& effect) const;
+
+    MCNAPI bool hasEffect(::MobEffectIds effectId) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasFamily(::HashedString const& family) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasFilteredNameTag() const;
+
+    MCNAPI bool hasFishingHook() const;
+
+    MCNAPI bool hasLevel() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasPassenger() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasPersistingTrade() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasPlayerPassenger() const;
 
     MCNAPI bool hasPriorityAmmunition() const;
 
-    MCAPI bool hasRuntimeID() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasRuntimeID() const;
 
-    MCAPI bool hasSaddle() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasSaddle() const;
 
-    MCAPI bool hasTag(::std::string const& tag) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasTag(::std::string const& tag) const;
 
-    MCAPI bool hasTags() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasTags() const;
 
-    MCAPI bool hasType(::ActorType types) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasTeleported() const;
 
-    MCAPI bool hasUniqueID() const;
+    MCNAPI bool hasTotemEquipped() const;
+#endif
 
-    MCAPI void heal(int heal);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasType(::ActorType types) const;
 
-    MCAPI ::ActorHurtResult
-    hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasUniqueID() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void heal(int heal);
+
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::ActorHurtResult hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
 
     MCNAPI bool inDownwardFlowingLiquid() const;
 
     MCNAPI void initParams(::RenderParams& params);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void initParams(::VariantParameterList& params);
+
+    MCNAPI void initParams(::VariantParameterListConst& params) const;
+
+    MCNAPI bool intersects(::Vec3 const& pos1, ::Vec3 const& pos2) const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool isActorLocationInMaterial(
         ::SharedTypes::Legacy::ActorLocation  actorLocation,
         ::SharedTypes::v1_26_20::MaterialType type
     ) const;
+#endif
 
-    MCAPI bool isAdventure() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool isActorLocationInMaterial(
+        ::SharedTypes::Legacy::ActorLocation const  actorLocation,
+        ::SharedTypes::v1_26_20::MaterialType const type
+    ) const;
+#endif
 
-    MCAPI bool isAngry() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isAdventure() const;
 
-    MCAPI bool isBaby() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool isAffectedByWaterBottle() const;
+#endif
 
-    MCAPI bool isCreative() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isAngry() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isAttackableGamemode() const;
+
+    MCNAPI bool isAutonomous() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isBaby() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isBreakingObstruction() const;
+
+    MCNAPI bool isBribed() const;
+
+    MCNAPI bool isCharged() const;
+
+    MCNAPI bool isChested() const;
+
+    MCNAPI bool isClientSide() const;
+
+    MCNAPI bool isClimbing() const;
+
+    MCNAPI bool isControlledByLocalInstance() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isCreative() const;
 
     MCNAPI bool isDancing() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isDead() const;
+
+    MCNAPI bool isDoorBreaker() const;
+#endif
+
     MCNAPI bool isDoorOpener() const;
 
-    MCAPI bool isImmersedInWater() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool isGlobal() const;
+
+    MCNAPI bool isIgnited() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isImmersedInWater() const;
 
     MCNAPI bool isInClouds() const;
 
-    MCAPI bool isInLove() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool isInContactWithWater() const;
+
+    MCNAPI bool isInLava() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isInLove() const;
 
     MCNAPI bool isInPrecipitation() const;
 
-    MCAPI bool isInRain() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isInRain() const;
 
-    MCAPI bool isInSnow() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool isInScaffolding() const;
+#endif
 
-    MCAPI bool isInThunderstorm() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isInSnow() const;
 
-    MCAPI bool isInWater() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isInThunderstorm() const;
 
-    MCAPI bool isInWaterOrRain() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isInWater() const;
 
-    MCAPI bool isInsidePortal() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isInWaterOrRain() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isInWorld() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isInsidePortal() const;
 
     MCNAPI bool isInvertedHealAndHarm() const;
 
-    MCAPI bool isJumping() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isJumping() const;
 
     MCNAPI bool isLayingDown() const;
 
-    MCAPI bool isLeashed() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isLeashed() const;
 
-    MCAPI bool isLocalPlayer() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isLocalPlayer() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isMovedToLimbo() const;
+
+    MCNAPI bool isMovedToUnloadedChunk() const;
+
+    MCNAPI bool isMoving() const;
+
+    MCNAPI bool isNameplateDepthTested() const;
+#endif
 
     MCNAPI bool isOrphan() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isOutOfControl() const;
+
+    MCNAPI bool isOverScaffolding() const;
+#endif
+
     MCNAPI bool isOverWater() const;
 
-    MCAPI bool isPassenger(::Actor const& passenger) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool isPacified() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isPassenger(::Actor const& passenger) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isPassenger(::ActorUniqueID const& id) const;
+
+    MCNAPI bool isPersistent() const;
+#endif
 
     MCAPI bool isPlayer() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool isPlayingDead() const;
+
+    MCNAPI bool isPowered() const;
+
+    MCNAPI bool isRemotePlayer() const;
+
+    MCNAPI bool isRemoved() const;
+#endif
+
     MCNAPI bool isResting() const;
 
-    MCAPI bool isRiding(::Actor* targetVehicle) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool isRiding() const;
+#endif
 
-    MCAPI bool isSilent() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isRiding(::Actor* targetVehicle) const;
 
-    MCAPI bool isSitting() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool isSheared() const;
+#endif
 
-    MCAPI bool isSpectator() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isSilent() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isSitting() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isSneaking() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isSpectator() const;
 
     MCNAPI bool isStanding() const;
 
-    MCAPI bool isSurvival() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isSurvival() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isSwimmer() const;
+#endif
 
     MCNAPI bool isSwimming() const;
 
-    MCAPI bool isTame() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isTame() const;
 
-    MCAPI bool isTrading() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool isTickingEntity() const;
+#endif
 
-    MCAPI bool isType(::ActorType type) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isTrading() const;
 
-    MCAPI bool isUnderLiquid(::SharedTypes::v1_26_20::MaterialType type) const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool isTrusting() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isType(::ActorType type) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isUnderLiquid(::SharedTypes::v1_26_20::MaterialType type) const;
 
     MCNAPI bool isUseNewTradeScreen() const;
 
-    MCAPI bool isWearingLeatherArmor() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool isWalker() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isWearingLeatherArmor() const;
 
     MCNAPI bool isWorldBuilder() const;
 
     MCNAPI void killed(::Actor& entity);
 
-    MCNAPI void lerpTo(::Vec3 const& pos, ::Vec2 const& rot, int steps);
-
     MCNAPI void lerpTo(::Vec3 const& pos, ::Vec2 const& rot, float headYaw, int steps);
+
+    MCNAPI void lerpTo(::Vec3 const& pos, ::Vec2 const& rot, int steps);
 
     MCNAPI void
     loadLinks(::CompoundTag const& entityTag, ::std::vector<::ActorLink>& links, ::DataLoadHelper& dataLoadHelper);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorUniqueID const& lovePartnerId() const;
+
+    MCNAPI void markHurt();
+#endif
+
     MCNAPI void migrateUniqueID(::ActorUniqueID id);
 
-    MCAPI void move(::Vec3 const& posDelta);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void move(::Vec3 const& posDelta);
 
-    MCAPI void moveTo(::Vec3 const& pos, ::Vec2 const& rot);
+#if defined(LL_PLAT_A)
+    MCNAPI void moveRelative(float xa, float ya, float za, float speed);
+#endif
 
-    MCAPI bool onClimbableBlock() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void moveTo(::Vec3 const& pos, ::Vec2 const& rot);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void onAffectedByWaterBottle();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool onClimbableBlock() const;
 
     MCNAPI void onEffectUpdated(::MobEffectInstance& effect);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void onOrphan();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void onSynchedFlagUpdate(::brstd::bitset<131, uint64> const& changedFlags);
 #endif
 
-    MCAPI void pickUpItem(::ItemActor& itemActor, int count);
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator!=(::Actor const& rhs) const;
 
-    MCAPI void playSound(
+    MCNAPI bool operator==(::Actor const& rhs) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void pickUpItem(::ItemActor& itemActor, int count);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void playSound(
         ::IConstBlockSource const&             region,
         ::SharedTypes::Legacy::LevelSoundEvent type,
         ::Vec3 const&                          pos,
         int                                    data
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void playSound(::SharedTypes::Legacy::LevelSoundEvent type, ::Vec3 const& pos, int data);
+
+    MCNAPI void playSynchronizedSound(
+        ::SharedTypes::Legacy::LevelSoundEvent type,
+        ::Vec3 const&                          pos,
+        ::Block const&                         block,
+        bool                                   isGlobal,
+        ::std::optional<::Vec3> const&         fireAtPosition
+    );
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void playSynchronizedSound(
+        ::SharedTypes::Legacy::LevelSoundEvent type,
+        ::Vec3 const&                          pos,
+        int                                    data,
+        bool                                   isGlobal,
+        ::std::optional<::Vec3> const&
     );
 
     MCNAPI void playSynchronizedSound(
@@ -925,19 +1482,15 @@ public:
         ::Player*                     primaryLocalPlayer
     );
 
-    MCAPI void playSynchronizedSound(
-        ::SharedTypes::Legacy::LevelSoundEvent type,
-        ::Vec3 const&                          pos,
-        int                                    data,
-        bool                                   isGlobal,
-        ::std::optional<::Vec3> const&
-    );
-
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void positionAllPassengers();
 #endif
 
-    MCAPI void positionPassenger(::Actor& passenger);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void positionPassenger(::Actor& passenger);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void postGameEvent(::GameEvent const& gameEvent, ::Vec3 const& originPos, ::Block const* affectedBlock);
+#endif
 
     MCNAPI void postSplashGameEvent();
 
@@ -945,112 +1498,301 @@ public:
 
     MCNAPI void pushBackActionEventToActionQueue(::ActionEvent actionEvent);
 
-    MCNAPI void pushOutOfBlocks(::Vec3 const& vec);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void pushOutOfBlocks(::Vec3 const& vec);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void queueBBUpdateFromDefinition();
+
+    MCNAPI void queueBBUpdateFromValue(::Vec2 const& value);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void refreshComponents();
 #endif
 
     MCNAPI void reload();
 
-    MCAPI void removeAllEffects();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void removeAllEffects();
 
-    MCAPI void removeAllPassengers(bool actorIsBeingDestroyed, bool exitFromPassenger);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void removeAllPassengers(bool actorIsBeingDestroyed, bool exitFromPassenger);
 
-    MCAPI void removeEffect(int effectId);
+#if defined(LL_PLAT_A)
+    MCNAPI void removeCategory(::ActorCategory const& category);
+#endif
 
-    MCAPI bool removeTag(::std::string const& tag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void removeEffect(int effectId);
 
-    MCAPI bool save(::CompoundTag& entityTag) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void removePersistingTrade();
+#endif
 
-    MCAPI void setActorRendererId(::HashedString actorRendererId);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool removeTag(::std::string const& tag);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool save(::CompoundTag& entityTag) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void savePersistingTrade(::std::unique_ptr<::CompoundTag> offersTag, int riches);
+
+    MCNAPI void serializationSetHealth(int newHealth);
+
+    MCNAPI void setAABB(::AABB const& aabb);
+
+    MCNAPI void setAABBDim(::Vec2 const& dim);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setActorRendererId(::HashedString actorRendererId);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setAutonomous(bool g);
+#endif
 
     MCNAPI void setBaseDefinition(::ActorDefinitionIdentifier const& sourceId, bool clearDefs, bool update);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setBlockTarget(::BlockPos const& target);
+
+    MCNAPI void setBreakingObstruction(bool breaking);
+
+    MCNAPI void setCanFly(bool value);
+
+    MCNAPI void setChainedDamageEffects(bool active);
+
+    MCNAPI void setChanged();
+
+    MCNAPI void setCharged(bool value);
+
+    MCNAPI void setClimbing(bool value);
+
+    MCNAPI void setDancing(bool dancing);
+#endif
+
     MCNAPI void setDead(bool isDead);
 
-    MCAPI void setDimension(::WeakRef<::Dimension> weakDimension);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setDimension(::WeakRef<::Dimension> weakDimension);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void setDoorBreaker(bool breaker);
+
+    MCNAPI void setDoorOpener(bool opener);
+
+    MCNAPI void setEnchanted(bool value);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setEquipFromPacket(::UpdateEquipPacket const& packet);
 #endif
 
-    MCAPI void setFallDistance(float distance);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setFallDistance(float distance);
 
-    MCAPI void setInLove(::Actor* lovePartner);
+#if defined(LL_PLAT_A)
+    MCNAPI void setFilteredNameTag(::std::string const& filteredName);
 
-    MCAPI void setInvisible(bool value);
+    MCNAPI void setFishingHookID(::ActorUniqueID newUniqueID);
+
+    MCNAPI void setGlobal(bool g);
+
+    MCNAPI void setHurtDir(int hurtDir);
+
+    MCNAPI void setHurtTime(int hurtTime);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setInLove(::Actor* lovePartner);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setInterpolation();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setInvisible(bool value);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setIsExperienceDropEnabled(bool const isExperienceDropEnabled);
+
+    MCNAPI void setItemInHandSlot(::HandSlot slot, ::ItemStack const& item);
+
+    MCNAPI void setJumping(bool jump);
+
+    MCNAPI void setLastHitBB(::Vec3 const& pos, ::Vec3 const& radius);
+#endif
 
     MCNAPI void setLastHurtByMob(::Mob* mob);
 
-    MCAPI void setLastHurtByPlayer(::Player* player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setLastHurtByPlayer(::Player* player);
 
-    MCAPI void setLeashHolder(::ActorUniqueID leashHolder);
+#if defined(LL_PLAT_A)
+    MCNAPI void setLastHurtMob(::Mob const& target);
 
-    MCAPI void setLimitedLifetimeTicks(int lifetimeTicks);
+    MCNAPI void setLayingDown(bool value);
+#endif
 
-    MCAPI void setNameTag(::std::string const& name);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setLeashHolder(::ActorUniqueID leashHolder);
 
-#ifdef LL_PLAT_C
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setLimitedLifetimeTicks(int lifetimeTicks);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setMarkVariant(int value);
+
+    MCNAPI void setMovedToLimbo(bool moveToLimbo);
+
+    MCNAPI void setMovedToUnloadedChunk(bool movedToUnloadedChunk);
+
+    MCNAPI void setMoving(bool value);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setNameTag(::std::string const& name);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setNameTagVisible(bool visible);
+
+    MCNAPI void setNameplateDepthTested(bool value);
+
+    MCNAPI void setNameplateRenderDistanceMax(float distanceMax);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setOffersFromPacket(::UpdateTradePacket const& packet);
 #endif
 
-    MCAPI void setPersistent();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setPersistent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setPos(::Vec3 const& pos);
+
+    MCNAPI void setPosDelta(::Vec3 const& posDelta);
+
+    MCNAPI void setPosDirectLegacy(::Vec3 const& pos);
+
+    MCNAPI void setPosPrev(::Vec3 const& posPrev);
+
+    MCNAPI void setPrevPosRotSetThisTick(bool value);
+
+    MCNAPI void setPreviousPosRot();
+#endif
 
     MCNAPI void setRedactableNameTag(::Bedrock::Safety::RedactableString const& name);
 
-#ifdef LL_PLAT_C
-    MCAPI void setRotationWrapped(::Vec2 const& rot);
+#if defined(LL_PLAT_A)
+    MCNAPI void setResting(bool value);
+
+    MCNAPI void setRotationDirectly(::Vec2 const& rot);
+
+    MCNAPI void setRotationPrev(::Vec2 const& rotation);
+
+    MCNAPI void setRotationPrevX(float rotX);
+
+    MCNAPI void setRotationPrevY(float rotY);
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setRotationWrapped(::Vec2 const& rot);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setRotationX(float rotX);
+
+    MCNAPI void setRotationY(float rotY);
 #endif
 
     MCNAPI void setRuntimeID(::ActorRuntimeID id);
 
-    MCAPI void setScoreTag(::std::string const& score);
+#if defined(LL_PLAT_A)
+    MCNAPI void setSaddle(bool saddled);
 
-    MCAPI void setStrength(int strength);
+    MCNAPI void setScared(bool status);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setScoreTag(::std::string const& score);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setShakeTime(int time);
+
+    MCNAPI void setSkinID(int value);
+
+    MCNAPI void setStatusFlag(::ActorFlags flag, bool value);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setStrength(int strength);
 
     MCNAPI void setStrengthMax(int strength);
 
-#ifdef LL_PLAT_C
-    MCAPI void setTradingPlayer(::Player* player);
+#if defined(LL_PLAT_A)
+    MCNAPI void setStructuralIntegrity(int damage);
+
+    MCNAPI void setSwimmer(bool swimmer);
+
+    MCNAPI void setTempted(bool tempted);
+
+    MCNAPI void setTradeInterest(bool interested);
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setTradingPlayer(::Player* player);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setUIRendering(bool isInUI);
 #endif
 
     MCNAPI void setUniqueID(::ActorUniqueID id);
 
-    MCAPI void setYHeadRot(float yHeadRot);
+#if defined(LL_PLAT_A)
+    MCNAPI void setUpdateEffects(bool updateEffects);
 
-    MCAPI void setYHeadRotations(float yHeadRot, float oldYHeadRot);
+    MCNAPI void setVariant(int value);
+
+    MCNAPI void setVelocity(::Vec3 const& vel);
+
+    MCNAPI void setWalker(bool isWalker);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setYHeadRot(float yHeadRot);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setYHeadRotations(float yHeadRot, float oldYHeadRot);
 
     MCNAPI bool shouldOrphan(::BlockSource& source);
 
-    MCAPI bool shouldTick() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldRender() const;
+#endif
 
-    MCAPI ::ItemActor* spawnAtLocation(::ItemStack const& item, float yOffs);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool shouldTick() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldUpdateEffects() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemActor* spawnAtLocation(::ItemStack const& item, float yOffs);
 
     MCNAPI void spawnTrailBubbles();
 
-    MCAPI void
-    stopRiding(bool exitFromPassenger, bool actorIsBeingDestroyed, bool switchingVehicles, bool isBeingTeleported);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void stopRiding(bool exitFromPassenger, bool actorIsBeingDestroyed, bool switchingVehicles, bool isBeingTeleported);
 
-    MCAPI void synchronousSetSize(float w, float h);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void synchronousSetSize(float w, float h);
 
-    MCAPI void teleportPassengersTo(::Vec3 const& pos, int cause, int entityType);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void teleportPassengersTo(::Vec3 const& pos, int cause, int entityType);
 
     MCNAPI void thawFreezeEffect();
 
-    MCAPI bool tick(::BlockSource& region);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool tick(::BlockSource& region);
 
     MCNAPI void transferTickingArea(::Dimension const& toDimension);
 
     MCNAPI void triggerActorRemovedEvent();
 
-    MCAPI ::std::vector<::ItemDescriptor> const* tryGetEquippableSlotAllowedItems(int slotNumber) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::ItemDescriptor> const* tryGetEquippableSlotAllowedItems(
+        int slotNumber
+    ) const;
 
     MCNAPI ::std::optional<int> tryGetEquippableSlotForItem(::ItemDescriptor item) const;
 
-    MCAPI bool tryTeleportTo(::Vec3 const& pos, bool landOnBlock, bool avoidLiquid, int cause, int entityType);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool tryTeleportTo(::Vec3 const& pos, bool landOnBlock, bool avoidLiquid, int cause, int entityType);
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_A)
+    MCNAPI void updateAnimationComponentOnServer();
+#endif
+
+#if !defined(LL_PLAT_C)
     MCNAPI void updateDescription();
 #endif
 
@@ -1060,22 +1802,115 @@ public:
 
     MCNAPI void updateInvisibilityStatus();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void updateMolangVariables(::RenderParams& renderParams);
+#endif
+
     MCNAPI void updateWaterState();
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool wasHurt();
+
+    MCNAPI bool wasLastHitByPlayer();
+#endif
+
     MCNAPI void wobble();
+
+#if defined(LL_PLAT_A)
+    MCNAPI float getCameraDistance();
+
+    MCNAPI bool getIsOnScreen() const;
+
+    MCNAPI void setCameraDistance(float cameraDistance);
+
+    MCNAPI void setIsOnScreen(bool isOnScreen);
+
+    MCNAPI void setUpdateBonesAndEffects(bool updateBonesAndEffects);
+
+    MCNAPI bool shouldAddEntityToRenderQueue() const;
+
+    MCNAPI bool shouldUpdateBonesAndEffects() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Actor(::Actor const&) = default;
+
+    Actor(::Actor&&) = default;
+
+    ::Actor& operator=(::Actor const&) = default;
+
+    ::Actor& operator=(::Actor&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Actor();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void _moveRelative(::Vec3& posDelta, float yRotDegrees, float xa, float ya, float za, float speed);
+
+    MCNAPI static ::Vec3 buildForward(::Vec2 rotation);
+
+    MCNAPI static int getActiveEffectCount(::std::vector<::MobEffectInstance> const& effects);
+
+    MCNAPI static ::BlockPos getBlockPosCurrentlyStandingOn(
+        ::Vec3 const&                                      pos,
+        ::AABB const&                                      aabb,
+        ::IConstBlockSource const&                         region,
+        ::optional_ref<::GetCollisionShapeInterface const> other
+    );
+
+    MCNAPI static ::BlockPos getBlockPosCurrentlyStandingOn(
+        ::Vec3 const&                                      pos,
+        ::AABB const&                                      aabb,
+        ::IConstBlockSource const&                         region,
+        float const                                        ignoreGapBelow,
+        ::optional_ref<::GetCollisionShapeInterface const> other
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::vector<::BlockPos> getBlocksCurrentlyStandingOn(
         ::AABB const&                                      aabb,
         ::IConstBlockSource const&                         region,
         float                                              ignoreGapBelow,
         ::optional_ref<::GetCollisionShapeInterface const> other
     );
+#endif
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::vector<::BlockPos> getBlocksCurrentlyStandingOn(
+        ::AABB const&                                      aabb,
+        ::IConstBlockSource const&                         region,
+        float const                                        ignoreGapBelow,
+        ::optional_ref<::GetCollisionShapeInterface const> other
+    );
+
+    MCNAPI static ::Vec3 getCenter(
+        float                         a,
+        ::AABBShapeComponent const&   aabbShapeComponent,
+        ::StateVectorComponent const& stateVectorComponent,
+        float                         heightOffset
+    );
+
+    MCNAPI static ::MobEffectInstance const*
+    getEffect(::std::vector<::MobEffectInstance> const& effects, ::MobEffect const& effect);
+
+    MCNAPI static ::MobEffectInstance const*
+    getEffect(::std::vector<::MobEffectInstance> const& effects, uint effectId);
+
+    MCNAPI static ::Vec3 getInterpolatedPosition(float a, ::StateVectorComponent const& stateVectorComponent);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI static ::Vec3 getInterpolatedPosition(
         float                                 a,
         ::StateVectorComponent const&         stateVectorComponent,
@@ -1083,16 +1918,57 @@ public:
     );
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static ::AABB getLiquidAABB(::AABB const& aabb, ::SharedTypes::v1_26_20::MaterialType const liquidType);
+
+    MCNAPI static float getLiquidFlowStrength(::SharedTypes::v1_26_20::MaterialType const liquidType);
+
+    MCNAPI static ::Vec3 getViewVector(::Vec2 const& prevRot, ::Vec2 const& rot, float a);
+
+    MCNAPI static ::Vec3 getViewVector(::ActorRotationComponent const& actorRotation, float a);
+
+    MCNAPI static bool isImmobile(::EntityContext const& entity);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI static bool isInLiquid(
         ::SharedTypes::v1_26_20::MaterialType liquidType,
         ::IConstBlockSource const&            region,
         ::AABB const&                         mainAABB,
         ::std::vector<::AABB> const&          subAABBs
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isInLiquid(
+        ::SharedTypes::v1_26_20::MaterialType const liquidType,
+        ::IConstBlockSource const&                  region,
+        ::AABB const&                               mainAABB,
+        ::std::vector<::AABB> const&                subAABBs
+    );
+
+    MCNAPI static ::Actor const* tryGetFromComponent(::ActorOwnerComponent const& component, bool includeRemoved);
+
+    MCNAPI static ::Actor* tryGetFromComponent(::ActorOwnerComponent& component, bool includeRemoved);
+
+    MCNAPI static ::Actor const* tryGetFromEntity(::EntityContext const& entity, bool const includeRemoved);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI static ::Actor* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCAPI static ::Actor* tryGetFromEntity(::EntityContext& entity, bool const includeRemoved);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI static ::Actor* tryGetFromEntity(::StackRefResult<::EntityContext> entity, bool includeRemoved);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Actor* tryGetFromEntity(::StackRefResult<::EntityContext> entity, bool const includeRemoved);
+#endif
 
     MCNAPI static ::Actor*
     tryGetFromEntity(::StrictEntityContext const& entity, ::EntityRegistry& registry, bool includeRemoved);
@@ -1101,33 +1977,32 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ILevel& level, ::EntityContext& entityContext);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+
+    MCNAPI void* $constructor(::ILevel& level, ::EntityContext& entityContext);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $hasComponent(::HashedString const& name) const;
-
-    MCAPI void $outOfWorld();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $outOfWorld();
 
     MCNAPI void $reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params);
 
     MCNAPI void $reloadHardcodedClient(::ActorInitializationMethod method);
 
-    MCAPI void $initializeComponents(::ActorInitializationMethod method, ::VariantParameterList const& params);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $initializeComponents(::ActorInitializationMethod method, ::VariantParameterList const& params);
 
     MCNAPI void $reloadComponents(::ActorInitializationMethod, ::VariantParameterList const&);
 
@@ -1135,11 +2010,13 @@ public:
 
     MCNAPI void $_doInitialMove();
 
+    MCNAPI bool $hasComponent(::HashedString const& name) const;
+
     MCNAPI void $resetUserPos(::ActorResetRule resetRule);
 
     MCNAPI ::ActorType $getOwnerEntityType();
 
-    MCAPI void $remove();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $remove();
 
     MCNAPI ::Vec3 $getFiringPos() const;
 
@@ -1159,22 +2036,22 @@ public:
 
     MCNAPI bool $canDisableShield();
 
-    MCAPI void
-    $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
 
-    MCAPI void $lerpMotion(::Vec3 const& delta);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $lerpMotion(::Vec3 const& delta);
 
     MCNAPI ::std::unique_ptr<::Packet> $tryCreateAddActorPacket();
 
-    MCAPI void $normalTick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $normalTick();
 
-    MCAPI void $baseTick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $baseTick();
 
     MCNAPI void $passengerTick();
 
-    MCAPI bool $startRiding(::Actor& vehicle, bool forceRiding);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $startRiding(::Actor& vehicle, bool forceRiding);
 
-    MCAPI void $addPassenger(::Actor& passenger);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $addPassenger(::Actor& passenger);
 
     MCNAPI ::std::string $getExitTip(::std::string const& kind, ::InputMode mode, ::NewInteractionModel scheme) const;
 
@@ -1186,7 +2063,7 @@ public:
 
     MCNAPI ::mce::Color $getNameTagTextColor() const;
 
-    MCAPI float $getShadowRadius() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float $getShadowRadius() const;
 
     MCNAPI ::Vec3 $getHeadLookVector(float a) const;
 
@@ -1212,17 +2089,20 @@ public:
 
     MCNAPI bool $isAlive() const;
 
-    MCAPI bool $isOnFire() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isOnFire() const;
 
     MCNAPI bool $isSurfaceMob() const;
 
     MCNAPI bool $isTargetable() const;
 
-    MCAPI void $setTarget(::Actor* entity);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setTarget(::Actor* entity);
 
     MCNAPI bool $isValidTarget(::Actor* attacker) const;
 
-    MCAPI ::ActorHurtResult $attack(::Actor& target, ::SharedTypes::Legacy::ActorDamageCause const& cause);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorHurtResult $attack(
+        ::Actor&                                       target,
+        ::SharedTypes::Legacy::ActorDamageCause const& cause
+    );
 
     MCNAPI void $performRangedAttack(::Actor& target, float);
 
@@ -1250,7 +2130,7 @@ public:
 
     MCNAPI ::ActorHurtResult $doFireHurt(int amount);
 
-    MCAPI void $onLightningHit();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $onLightningHit();
 
     MCNAPI void $feed(int itemId);
 
@@ -1258,9 +2138,9 @@ public:
 
     MCNAPI ::HashedString const& $getActorRendererId() const;
 
-    MCAPI void $despawn();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $despawn();
 
-    MCAPI void $setArmor(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setArmor(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item);
 
     MCNAPI ::ArmorMaterialType $getArmorMaterialTypeInSlot(::SharedTypes::Legacy::ArmorSlot slot) const;
 
@@ -1270,7 +2150,7 @@ public:
 
     MCNAPI void $setEquippedSlot(::SharedTypes::Legacy::EquipmentSlot slot, ::ItemStack const& item);
 
-    MCAPI void $setCarriedItem(::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setCarriedItem(::ItemStack const& item);
 
     MCNAPI ::ItemStack const& $getCarriedItem() const;
 
@@ -1280,7 +2160,7 @@ public:
 
     MCNAPI bool $consumeTotem();
 
-    MCAPI bool $load(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $load(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI ::HashedString const& $queryEntityRenderer() const;
 
@@ -1292,23 +2172,20 @@ public:
 
     MCNAPI bool $canChangeDimensionsUsingPortal() const;
 
-    MCAPI void $changeDimension(::DimensionType toId);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $changeDimension(::DimensionType toId);
 
-#ifdef LL_PLAT_S
-    MCNAPI void $changeDimension(::ChangeDimensionPacket const&);
-#else // LL_PLAT_C
     MCNAPI void $changeDimension(::ChangeDimensionPacket const& packet);
-#endif
 
     MCNAPI ::ActorUniqueID $getControllingPlayer() const;
 
-    MCAPI float $causeFallDamageToActor(float distance, float multiplier, ::ActorDamageSource source);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    float $causeFallDamageToActor(float distance, float multiplier, ::ActorDamageSource source);
 
     MCNAPI void $onSynchedDataUpdate(int dataId);
 
-    MCAPI bool $canAddPassenger(::Actor& passenger) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canAddPassenger(::Actor& passenger) const;
 
-    MCFOLD bool $canPickupItem(::ItemStack const& item) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canPickupItem(::ItemStack const& item) const;
 
     MCNAPI bool $canBePulledIntoVehicle() const;
 
@@ -1328,11 +2205,11 @@ public:
 
     MCNAPI int $getDeathTime() const;
 
-    MCAPI bool $canBeAffected(uint id) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canBeAffected(uint id) const;
 
     MCNAPI bool $canBeAffectedByArrow(::MobEffectInstance const& effect) const;
 
-    MCAPI void $onEffectRemoved(::MobEffectInstance& effect);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $onEffectRemoved(::MobEffectInstance& effect);
 
     MCNAPI bool $canObstructSpawningAndBlockPlacement() const;
 
@@ -1342,7 +2219,7 @@ public:
 
     MCNAPI bool $swing(::ActorSwingSource swingSource, ::HandSlot handSlot);
 
-    MCAPI void $useItem(::ItemStackBase& item, ::ItemUseMethod itemUseMethod, bool consumeItem);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $useItem(::ItemStackBase& item, ::ItemUseMethod itemUseMethod, bool consumeItem);
 
     MCNAPI void $getDebugText(::std::vector<::std::string>& outputInfo);
 
@@ -1352,9 +2229,12 @@ public:
 
     MCNAPI bool $add(::ItemStack& item);
 
-    MCAPI bool $drop(::ItemStack const& item, bool const randomly);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $drop(::ItemStack const& item, bool const randomly);
 
-    MCAPI ::Interaction $getInteraction(::Player& player, ::Vec3 const& location, ::HandSlot handSlot);
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::Interaction $getInteraction(::Player& player, ::Vec3 const& location, ::HandSlot handSlot);
 
     MCNAPI bool $canDestroyBlock(::Block const& block) const;
 
@@ -1362,9 +2242,9 @@ public:
 
     MCNAPI void $renderDebugServerState(::IOptionsReader const& options);
 
-    MCAPI void $kill();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $kill();
 
-    MCAPI void $die(::ActorDamageSource const& source);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $die(::ActorDamageSource const& source);
 
     MCNAPI bool $shouldDropDeathLoot() const;
 
@@ -1391,13 +2271,21 @@ public:
 
     MCNAPI bool $_shouldProvideFeedbackOnArmorSet(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item) const;
 
-    MCNAPI ::ActorHurtResult
-    $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::ActorHurtResult $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
 
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI void $addAdditionalSaveData(::CompoundTag& tag) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

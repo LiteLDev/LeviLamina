@@ -4,6 +4,6 @@
 
 namespace bgfx {
 
-struct RenderNative {};
+struct alignas(64) RenderNative {};
 
 } // namespace bgfx

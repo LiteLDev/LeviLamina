@@ -20,9 +20,15 @@ public:
 
     virtual ::webrtc::VoiceEngineInterface& voice() = 0;
 
+#if defined(LL_PLAT_A)
+    virtual ::webrtc::VideoEngineInterface& video() = 0;
+#endif
+
     virtual ::webrtc::VoiceEngineInterface const& voice() const = 0;
 
+#if !defined(LL_PLAT_A)
     virtual ::webrtc::VideoEngineInterface& video() = 0;
+#endif
 
     virtual ::webrtc::VideoEngineInterface const& video() const = 0;
     // NOLINTEND

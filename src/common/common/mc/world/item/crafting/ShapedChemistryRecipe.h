@@ -12,6 +12,12 @@ namespace mce { class UUID; }
 
 class ShapedChemistryRecipe : public ::ShapedRecipe {
 public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ShapedChemistryRecipe() /*override*/ = default;
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::mce::UUID const& ID();
@@ -20,6 +26,6 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

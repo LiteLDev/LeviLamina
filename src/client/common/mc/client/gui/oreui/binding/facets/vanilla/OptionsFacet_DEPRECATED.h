@@ -18,19 +18,15 @@ class OptionsFacet_DEPRECATED : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Op
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OptionRegistry>>            mOptions;
-    ::ll::TypedStorage<1, 1, bool>                                            mIsDirty;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::PubSub::Subscription>> mOptionSubscriptions;
+    ::std::shared_ptr<::OptionRegistry>            mOptions;
+    bool                                           mIsDirty;
+    ::std::vector<::Bedrock::PubSub::Subscription> mOptionSubscriptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OptionsFacet_DEPRECATED();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OptionsFacet_DEPRECATED() /*override*/ = default;
+    virtual ~OptionsFacet_DEPRECATED() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -70,15 +66,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OptionsFacet_DEPRECATED();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[16]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::OptionRegistry> options);
+    MCNAPI void* $constructor(::std::shared_ptr<::OptionRegistry> options);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

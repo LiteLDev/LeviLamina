@@ -8,37 +8,48 @@ class JsonRpcRequestBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk3b1c48;
-    ::ll::UntypedStorage<8, 32> mUnka984db;
-    ::ll::UntypedStorage<8, 32> mUnkb26ed1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk5d3425;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk13df57;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk14649c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JsonRpcRequestBase();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI JsonRpcRequestBase(::JsonRpc::JsonRpcRequestBase const&);
 
-    MCNAPI ::JsonRpc::JsonRpcRequestBase& operator=(::JsonRpc::JsonRpcRequestBase&&);
+    MCNAPI ~JsonRpcRequestBase();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::JsonRpc::JsonRpcRequestBase& operator=(::JsonRpc::JsonRpcRequestBase const&);
 
-    MCNAPI ~JsonRpcRequestBase();
+    MCNAPI ::JsonRpc::JsonRpcRequestBase& operator=(::JsonRpc::JsonRpcRequestBase&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    JsonRpcRequestBase();
+#endif
+
+#if defined(LL_PLAT_A)
+    JsonRpcRequestBase& operator=(JsonRpcRequestBase const&);
+    JsonRpcRequestBase();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::JsonRpc::JsonRpcRequestBase const&);
+    MCNAPI void* $constructor(::JsonRpc::JsonRpcRequestBase const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

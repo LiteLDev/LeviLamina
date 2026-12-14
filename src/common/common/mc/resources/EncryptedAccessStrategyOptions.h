@@ -6,18 +6,12 @@ struct EncryptedAccessStrategyOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk7c5425;
-    ::ll::UntypedStorage<8, 8>  mUnk83f2ae;
-    ::ll::UntypedStorage<8, 24> mUnk2fbcb5;
+    ::ll::UntypedStorage<8, 8>  mUnkdcdcf7;
+    ::ll::UntypedStorage<8, 8>  mUnkfcbc2b;
+    ::ll::UntypedStorage<8, 24> mUnke77020;
     ::ll::UntypedStorage<1, 1>  mUnk366833;
-    ::ll::UntypedStorage<8, 8>  mUnk4ef6f3;
+    ::ll::UntypedStorage<8, 8>  mUnk1861c4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EncryptedAccessStrategyOptions& operator=(EncryptedAccessStrategyOptions const&);
-    EncryptedAccessStrategyOptions(EncryptedAccessStrategyOptions const&);
-    EncryptedAccessStrategyOptions();
 
 public:
     // member functions
@@ -26,8 +20,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EncryptedAccessStrategyOptions& operator=(EncryptedAccessStrategyOptions const&);
+    EncryptedAccessStrategyOptions();
+    EncryptedAccessStrategyOptions(EncryptedAccessStrategyOptions const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

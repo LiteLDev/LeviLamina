@@ -25,12 +25,6 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    PacketLogger& operator=(PacketLogger const&);
-    PacketLogger(PacketLogger const&);
-    PacketLogger();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~PacketLogger() /*override*/ = default;
@@ -100,6 +94,19 @@ public:
     virtual void AddToLog(char const*);
 
     virtual char const* UserIDTOString(uchar);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PacketLogger() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PacketLogger& operator=(PacketLogger const&);
+    PacketLogger(PacketLogger const&);
     // NOLINTEND
 };
 

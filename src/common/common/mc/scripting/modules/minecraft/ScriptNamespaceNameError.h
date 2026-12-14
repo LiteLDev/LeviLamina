@@ -4,13 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/script_core/runtime/scripting/BaseError.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Scripting { struct EngineError; }
 namespace Scripting { struct EnumBinding; }
 namespace Scripting { struct ErrorBinding; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -27,12 +27,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptNamespaceNameError::Reason> mReason;
+    ::ScriptModuleMinecraft::ScriptNamespaceNameError::Reason mReason;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptNamespaceNameError();
 
 public:
     // member functions
@@ -42,6 +38,12 @@ public:
         ::std::string const&                                      message,
         ::ScriptModuleMinecraft::ScriptNamespaceNameError::Reason reason
     );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptNamespaceNameError();
     // NOLINTEND
 
 public:
@@ -58,7 +60,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                                      name,
         ::std::string const&                                      message,
         ::ScriptModuleMinecraft::ScriptNamespaceNameError::Reason reason

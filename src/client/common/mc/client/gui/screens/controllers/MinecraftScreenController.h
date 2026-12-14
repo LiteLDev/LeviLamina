@@ -12,6 +12,9 @@
 #include "mc/client/gui/screens/controllers/SafeZoneBuffer.h"
 #include "mc/client/gui/screens/controllers/ScreenExitBehavior.h"
 #include "mc/client/gui/screens/controllers/UpdateSliderProgressMode.h"
+#if defined(LL_PLAT_A)
+#include "mc/client/network/NetworkFilter.h"
+#endif
 #include "mc/client/social/UserPlatformConnectionResult.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/input/InputMode.h"
@@ -22,12 +25,16 @@
 // auto generated forward declare list
 // clang-format off
 class DropdownScreenController;
+#if defined(LL_PLAT_A)
+class FilePickerSettings;
+class ItemInstance;
+#endif
 class MinecraftScreenModel;
 class UIPropertyBag;
-struct ModalScreenData;
-struct PDFOptions;
 namespace Core { class Path; }
 namespace Social { struct MultiIdentitySigninResult; }
+struct ModalScreenData;
+struct PDFOptions;
 // clang-format on
 
 class MinecraftScreenController : public ::ScreenController,
@@ -40,20 +47,7 @@ public:
     // clang-format on
 
     // MinecraftScreenController inner types define
-    struct LeaveScreenInfo {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>           mShouldLeave;
-        ::ll::TypedStorage<8, 32, ::std::string> mExpectedScreenName;
-        // NOLINTEND
-    };
-
     using BooleanOptionGetter = ::std::function<bool()>;
-
-    using IntegerOptionGetter = ::std::function<int()>;
-
-    using IntegerOptionSetter = ::std::function<void(int)>;
 
     using CollectionBooleanOptionGetter = ::std::function<bool(int)>;
 
@@ -61,39 +55,48 @@ public:
 
     using CollectionIntegerOptionSetter = ::std::function<void(int, int)>;
 
-    using StepSliderOptionLabeller = ::std::function<::std::string(int)>;
-
-    using IntValuesVectorGetter = ::std::function<::std::vector<int>()>;
-
-    using StringOptionGetter = ::std::function<::std::string()>;
-
-    using ProgressSliderOptionLabeller = ::std::function<::std::string(::std::string const&, float, bool)>;
-
     using FloatOptionGetter = ::std::function<float()>;
 
     using FloatOptionSetter = ::std::function<void(float)>;
 
+    using IntValuesVectorGetter = ::std::function<::std::vector<int>()>;
+
+    using IntegerOptionGetter = ::std::function<int()>;
+
+    using IntegerOptionSetter = ::std::function<void(int)>;
+
+    using ProgressSliderOptionLabeller = ::std::function<::std::string(::std::string const&, float, bool)>;
+
+    using StepSliderOptionLabeller = ::std::function<::std::string(int)>;
+
+    using StringOptionGetter = ::std::function<::std::string()>;
+
+    struct LeaveScreenInfo {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        bool          mShouldLeave;
+        ::std::string mExpectedScreenName;
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MinecraftScreenModel>>                mMinecraftScreenModel;
-    ::ll::TypedStorage<4, 4, ::ScreenExitBehavior>                                      mExitBehavior;
-    ::ll::TypedStorage<4, 4, ::InputMode>                                               mInputMode;
-    ::ll::TypedStorage<4, 4, ::InputMode>                                               mPreviousInputMode;
-    ::ll::TypedStorage<1, 1, bool>                                                      mPlayerDied;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::ModalScreenButtonId)>>             mModalDialogResultCallback;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mTTSTitle;
-    ::ll::TypedStorage<8, 32, ::std::string>                                            mTTSDialogMessage;
-    ::ll::TypedStorage<8, 40, ::MinecraftScreenController::LeaveScreenInfo>             mLeaveScreen;
-    ::ll::TypedStorage<1, 1, bool>                                                      mRayTracingActive;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::vector<bool>>> mDropDownActive;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, int>>                 mStepSliderValues;
-    ::ll::TypedStorage<1, 1, bool>                                                      mIsShowErrorScreenInProgress;
+    ::std::shared_ptr<::MinecraftScreenModel>                mMinecraftScreenModel;
+    ::ScreenExitBehavior                                     mExitBehavior;
+    ::InputMode                                              mInputMode;
+    ::InputMode                                              mPreviousInputMode;
+    bool                                                     mPlayerDied;
+    ::std::function<void(::ModalScreenButtonId)>             mModalDialogResultCallback;
+    ::std::string                                            mTTSTitle;
+    ::std::string                                            mTTSDialogMessage;
+    ::MinecraftScreenController::LeaveScreenInfo             mLeaveScreen;
+    bool                                                     mRayTracingActive;
+    ::std::unordered_map<::std::string, ::std::vector<bool>> mDropDownActive;
+    ::std::unordered_map<::std::string, int>                 mStepSliderValues;
+    bool                                                     mIsShowErrorScreenInProgress;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftScreenController();
 
 public:
     // virtual functions
@@ -170,11 +173,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI MinecraftScreenController(
-        ::std::shared_ptr<::MinecraftScreenModel> model,
-        ::ScreenExitBehavior                      exitBehavior,
-        bool                                      usesErrorPopupInfo
-    );
+    LL_PLATVAL_SC(MCNAPI, MCAPI) MinecraftScreenController(::std::shared_ptr<::MinecraftScreenModel> model, ::ScreenExitBehavior exitBehavior, bool usesErrorPopupInfo);
 
     MCNAPI void _attemptAddFriends(::std::function<void()> callback);
 
@@ -188,10 +187,17 @@ public:
 
     MCNAPI bool _checkRealmCreatePermissions();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _closeJsonDefinedControlPopup(::std::string const& factory, ::std::string const& name);
+#endif
+
     MCNAPI void _closeModalDialog();
 
-    MCNAPI void
-    _displayCustomModalPopup(::ModalScreenData const& modalData, ::std::function<void(::ModalScreenButtonId)> callback);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _displayCustomModalPopup(
+        ::ModalScreenData const&                     modalData,
+        ::std::function<void(::ModalScreenButtonId)> callback
+    );
 
     MCNAPI void _displayJsonDefinedControlPopup(
         ::UIPropertyBag const& popupBag,
@@ -226,8 +232,14 @@ public:
 
     MCNAPI void _gateRealmsWhenCrossPlatformIsDisabled(::std::function<void()> callback);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::NetworkFilter _getNetworkFilter() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI int
     _getStepSliderValue(::std::function<int()> getValue, ::std::string const& valueBindingName, bool continuousUpdate);
+#endif
 
     MCNAPI void _handleSignInFailure(
         ::Social::MultiIdentitySigninResult const&                 signInResult,
@@ -237,7 +249,10 @@ public:
 
     MCNAPI bool _isApprovedLink(::std::string const& hyperlink) const;
 
-    MCAPI ::ui::ViewRequest _onModalEventReceived(::ModalScreenButtonId modalResult, bool buttonClosesModal);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::ViewRequest _onModalEventReceived(
+        ::ModalScreenButtonId modalResult,
+        bool                  buttonClosesModal
+    );
 
     MCNAPI void
     _promptEduSwitchAccounts(bool showModal, ::std::string const& buttonName, ::LastClickedSource lastClickedSource);
@@ -246,6 +261,10 @@ public:
 
     MCNAPI ::std::string const
     _retrieveBindingValueFromPropertyBag(::std::string const& bindingName, ::UIPropertyBag& propertyBag) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _setExitBehavior(::ScreenExitBehavior exitBehavior);
+#endif
 
     MCNAPI void _showLiveMultiplayerModal();
 
@@ -258,6 +277,12 @@ public:
     MCNAPI bool _tryNavigateToXblUpsellScreen();
 
     MCNAPI bool _tryShowSuspendWarningModal(::std::function<void()> onConfirm);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _usingGamepadBehavior() const;
+
+    MCNAPI void closeJsonDefinedControlPopup(::std::string const& factory, ::std::string const& name);
+#endif
 
     MCNAPI void displayJsonDefinedControlPopup(
         ::std::string const& controlId,
@@ -272,6 +297,16 @@ public:
     exportWorld(::std::string const& levelId, ::std::string const& levelName, ::FileArchiver::ExportType type);
 
     MCNAPI void gateOnPlatformSignInForStoreAccess(::std::function<void()> callback);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::InputMode getInputMode() const;
+
+    MCNAPI bool isRayTracingEnabled() const;
+
+    MCNAPI bool isUsingGamepadBehavior() const;
+
+    MCNAPI bool launchUri(::std::string const& hyperLink);
+#endif
 
     MCNAPI ::ui::ViewRequest promptSignIn(
         ::Social::IdentitySignInTrigger                            signInTrigger,
@@ -293,10 +328,14 @@ public:
     );
 
     MCNAPI void setUpCallbacksForDropdownOption(
-        ::OptionID                                      optionID,
         ::std::string const&                            dropdownName,
+        ::std::string const&                            dropdownToggleLabelBindingName,
         ::std::unordered_map<::std::string, int> const& nameValuePairs,
-        ::std::unordered_map<int, ::std::string> const& valueLabelPairs
+        ::std::unordered_map<int, ::std::string> const& valueLabelPairs,
+        ::std::string const&                            enabledBindingName,
+        ::std::function<bool()>                         isEnabled,
+        ::std::function<int()>                          getValue,
+        ::std::function<void(int)>                      setValue
     );
 
     MCNAPI void setUpCallbacksForDropdownOption(
@@ -309,22 +348,10 @@ public:
     );
 
     MCNAPI void setUpCallbacksForDropdownOption(
+        ::OptionID                                      optionID,
         ::std::string const&                            dropdownName,
-        ::std::string const&                            dropdownToggleLabelBindingName,
         ::std::unordered_map<::std::string, int> const& nameValuePairs,
-        ::std::unordered_map<int, ::std::string> const& valueLabelPairs,
-        ::std::string const&                            enabledBindingName,
-        ::std::function<bool()>                         isEnabled,
-        ::std::function<int()>                          getValue,
-        ::std::function<void(int)>                      setValue
-    );
-
-    MCNAPI void setUpCallbacksForFloatOption(
-        ::OptionID                                                        optionID,
-        ::std::string const&                                              sliderName,
-        ::std::string const&                                              optionFormat,
-        ::std::function<::std::string(::std::string const&, float, bool)> valueLabeller,
-        ::UpdateSliderProgressMode                                        updateProgressMode
+        ::std::unordered_map<int, ::std::string> const& valueLabelPairs
     );
 
     MCNAPI void setUpCallbacksForFloatOption(
@@ -339,6 +366,14 @@ public:
         ::std::function<void(float)>                                      setValue,
         ::std::function<float()>                                          getMin,
         ::std::function<float()>                                          getMax,
+        ::std::string const&                                              optionFormat,
+        ::std::function<::std::string(::std::string const&, float, bool)> valueLabeller,
+        ::UpdateSliderProgressMode                                        updateProgressMode
+    );
+
+    MCNAPI void setUpCallbacksForFloatOption(
+        ::OptionID                                                        optionID,
+        ::std::string const&                                              sliderName,
         ::std::string const&                                              optionFormat,
         ::std::function<::std::string(::std::string const&, float, bool)> valueLabeller,
         ::UpdateSliderProgressMode                                        updateProgressMode
@@ -361,13 +396,6 @@ public:
     );
 
     MCNAPI void setUpCallbacksForStepOption(
-        ::OptionID                          optionID,
-        ::std::string const&                sliderName,
-        ::std::function<::std::string(int)> valueLabeller,
-        bool                                continuousUpdate
-    );
-
-    MCNAPI void setUpCallbacksForStepOption(
         ::std::string const&                  sliderName,
         ::std::string const&                  valueBindingName,
         ::std::string const&                  enabledBindingName,
@@ -384,15 +412,44 @@ public:
         ::OptionID                            sliderOptionID
     );
 
+    MCNAPI void setUpCallbacksForStepOption(
+        ::OptionID                          optionID,
+        ::std::string const&                sliderName,
+        ::std::function<::std::string(int)> valueLabeller,
+        bool                                continuousUpdate
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void showPickFileDialog(::std::shared_ptr<::FilePickerSettings> settings);
+
+    MCNAPI void showPlayerProfile(::std::string const& xuid, ::std::string const& platformId);
+#endif
+
     MCNAPI void showRemoteStorageErrorModal(::Core::Path const& storageDirectory);
 
     MCNAPI ::ui::ViewRequest showSignIn();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftScreenController();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string const& getControllerSliderOptionTitle();
+#endif
+
     MCNAPI static ::ModalScreenData getProfanityModalData();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::OptionID const getSliderOptionID();
+
+    MCNAPI static int packItemInstance(::ItemInstance const& item);
+#endif
     // NOLINTEND
 
 public:
@@ -411,14 +468,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void*
-    $ctor(::std::shared_ptr<::MinecraftScreenModel> model, ::ScreenExitBehavior exitBehavior, bool usesErrorPopupInfo);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
+        ::std::shared_ptr<::MinecraftScreenModel> model,
+        ::ScreenExitBehavior                      exitBehavior,
+        bool                                      usesErrorPopupInfo
+    );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -442,7 +503,8 @@ public:
 
     MCNAPI void $onOpen();
 
-    MCAPI bool $bind(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool $bind(
         ::std::string const& collectionName,
         uint                 collectionNameHash,
         int                  collectionIndex,
@@ -452,7 +514,8 @@ public:
         ::UIPropertyBag&     bag
     );
 
-    MCAPI bool $bind(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool $bind(
         ::std::string const& bindingName,
         uint                 bindingNameHash,
         ::std::string const& bindingNameOverride,
@@ -489,5 +552,15 @@ public:
     $promptConnect(bool signInOnSuccess, ::std::function<void(::Social::UserPlatformConnectionResult)> signInCallback);
 
     MCNAPI void $_onInputModeChanged();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

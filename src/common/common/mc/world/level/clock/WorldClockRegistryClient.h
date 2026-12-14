@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#if defined(LL_PLAT_C)
 #include "mc/network/packet/SyncWorldClocksPacketPayload.h"
+#endif
 #include "mc/world/level/clock/WorldClockRegistry.h"
 
 // auto generated forward declare list
@@ -12,20 +14,22 @@
 class LevelData;
 class LevelEventCoordinator;
 class PacketSender;
+#if defined(LL_PLAT_A)
+class SyncWorldClocksPacket;
+#endif
 // clang-format on
 
 class WorldClockRegistryClient : public ::WorldClockRegistry {
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    WorldClockRegistryClient();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~WorldClockRegistryClient() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~WorldClockRegistryClient() /*override*/;
+#endif
 
     virtual void tick(::PacketSender&, ::LevelData const& levelData) /*override*/;
     // NOLINTEND
@@ -33,9 +37,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI explicit WorldClockRegistryClient(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> eventCoordinator);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI explicit WorldClockRegistryClient(
+        ::Bedrock::NonOwnerPointer<::LevelEventCoordinator> const eventCoordinator
+    );
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void _addTimeMarker(::SyncWorldClocksPacketPayload::AddTimeMarkerData const& data);
 
     MCNAPI void _initializeRegistry(::SyncWorldClocksPacketPayload::InitializeRegistryData const& data);
@@ -44,23 +56,59 @@ public:
 
     MCNAPI void _syncWorldClocksState(::SyncWorldClocksPacketPayload::SyncStateData const& data);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void handleSyncWorldClocks(::SyncWorldClocksPacket const& packet);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit WorldClockRegistryClient(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> const eventCoordinator);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldClockRegistryClient();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> eventCoordinator);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> eventCoordinator);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> const eventCoordinator);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void $tick(::PacketSender&, ::LevelData const& levelData);
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

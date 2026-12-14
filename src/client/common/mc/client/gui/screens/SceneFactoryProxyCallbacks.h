@@ -19,31 +19,41 @@ struct SceneFactoryProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>()>> mCreateAddEditExternalServerScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>(::LevelSummary const&)>>
-                                                                                     mCreateEditWorldScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>()>> mCreateHowToPlayScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>(::CraftingType)>>
-                                                                                     mCreateInventoryScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>()>> mCreateNewRealmScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>()>> mCreateNXSignInScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>(::SettingsTabIndex)>>
-        mCreateOptionsScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>(::PlayScreenDefaultTab)>>
-                                                                                         mCreatePlayScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>(bool)>> mCreateStartMenuScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>(::StoreDataDrivenScreenParams const&)>>
-                                                                                           mCreateStoreHomeScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>()>>       mCreatePauseScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>()>>       mCreateWorldTemplateScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>()>>       mCreateWorldUpsellScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>()>>       mCreateChatScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>()>>       mCreatePortfolioScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>()>>       mCreateDeathScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>()>>       mCreateCreditsScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>()>>       mCreateGlobalPauseScreen;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::MainMenuScreenModel>()>> mCreateMainMenuScreenModel;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>(uint, ::std::string const&)>>
-        mCreateServerForm;
+    ::std::function<::std::shared_ptr<::AbstractScene>()>                       mCreateAddEditExternalServerScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>(::LevelSummary const&)>  mCreateEditWorldScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>()>                       mCreateHowToPlayScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>(::CraftingType)>         mCreateInventoryScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>()>                       mCreateNewRealmScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>()>                       mCreateNXSignInScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>(::SettingsTabIndex)>     mCreateOptionsScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>(::PlayScreenDefaultTab)> mCreatePlayScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>(bool)>                   mCreateStartMenuScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>(::StoreDataDrivenScreenParams const&)> mCreateStoreHomeScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>()>                                     mCreatePauseScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>()>                           mCreateWorldTemplateScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>()>                           mCreateWorldUpsellScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>()>                           mCreateChatScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>()>                           mCreatePortfolioScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>()>                           mCreateDeathScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>()>                           mCreateCreditsScreen;
+    ::std::function<::std::shared_ptr<::AbstractScene>()>                           mCreateGlobalPauseScreen;
+    ::std::function<::std::shared_ptr<::MainMenuScreenModel>()>                     mCreateMainMenuScreenModel;
+    ::std::function<::std::shared_ptr<::AbstractScene>(uint, ::std::string const&)> mCreateServerForm;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~SceneFactoryProxyCallbacks();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

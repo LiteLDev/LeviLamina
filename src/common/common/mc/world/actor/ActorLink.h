@@ -14,11 +14,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ActorLinkType> type;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> A;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> B;
-    ::ll::TypedStorage<1, 1, bool>            mImmediate;
-    ::ll::TypedStorage<1, 1, bool>            mPassengerInitiated;
-    ::ll::TypedStorage<4, 4, float>           mVehicleAngularVelocity;
+    ::ActorLinkType type;
+    ::ActorUniqueID A;
+    ::ActorUniqueID B;
+    bool            mImmediate;
+    bool            mPassengerInitiated;
+    float           mVehicleAngularVelocity;
     // NOLINTEND
 };

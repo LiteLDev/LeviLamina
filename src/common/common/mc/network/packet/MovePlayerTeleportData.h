@@ -6,7 +6,7 @@ struct MovePlayerTeleportData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mCause;
-    ::ll::TypedStorage<4, 4, int> mSourceEntityType;
+    int mCause;
+    int mSourceEntityType;
     // NOLINTEND
 };

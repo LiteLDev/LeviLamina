@@ -9,27 +9,25 @@ class Level;
 class Mob;
 class OnHitSubcomponent;
 class Vec3;
-struct ActorDefinitionIdentifier;
 namespace Json { class Value; }
 namespace SharedTypes::v1_26_50 { struct OnHitCommandsStorage; }
+struct ActorDefinitionIdentifier;
 // clang-format on
 
-class ProjectileFactory {
+class ProjectileFactory : public ::ll::IndirectReturn<ProjectileFactory> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Level&> mLevel;
+    ::Level& mLevel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ProjectileFactory& operator=(ProjectileFactory const&);
-    ProjectileFactory(ProjectileFactory const&);
-    ProjectileFactory();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ProjectileFactory(::Level& level);
+#endif
+
     MCNAPI ::Actor* shootProjectileFromDefinition(
         ::ActorDefinitionIdentifier const& identifier,
         ::Mob*                             owner,
@@ -40,6 +38,21 @@ public:
         bool                               overrideSpawnPosition,
         ::Vec3                             spawnPosition
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ProjectileFactory(::Level& level);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ProjectileFactory& operator=(ProjectileFactory const&);
+    ProjectileFactory();
     // NOLINTEND
 
 public:
@@ -73,5 +86,13 @@ public:
         ::std::string_view,
         ::std::function<::std::unique_ptr<::OnHitSubcomponent>(::entt::meta_any const&)>>&
     mSubcomponentMap();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Level& level);
+#endif
     // NOLINTEND
 };

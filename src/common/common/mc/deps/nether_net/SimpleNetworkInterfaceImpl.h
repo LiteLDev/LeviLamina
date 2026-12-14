@@ -10,7 +10,6 @@
 #include "mc/deps/nether_net/INetherNetTransportInterface.h"
 #include "mc/deps/nether_net/ISignalingEventHandler.h"
 #include "mc/deps/nether_net/SignalingChannelId.h"
-#include "mc/deps/nether_net/utils/ErrorOr.h"
 #include "mc/external/webrtc/PeerConnectionInterface.h"
 
 // auto generated forward declare list
@@ -27,6 +26,7 @@ namespace NetherNet { struct NetworkID; }
 namespace NetherNet { struct SessionState; }
 namespace NetherNet { struct StunRelayServer; }
 namespace NetherNet { struct TransportConfiguration; }
+namespace NetherNet { template <typename T0, typename T1> struct ErrorOr; }
 namespace NetherNet::LanEvents { struct DiscoveryRequest; }
 namespace NetherNet::LanEvents { struct DiscoveryResponse; }
 namespace NetherNet::LanEvents { struct MessageReceived; }
@@ -42,33 +42,27 @@ class SimpleNetworkInterfaceImpl : public ::NetherNet::ContextProxy,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>   mUnka9f77d;
-    ::ll::UntypedStorage<8, 8>   mUnk960909;
-    ::ll::UntypedStorage<8, 24>  mUnk17a828;
-    ::ll::UntypedStorage<8, 8>   mUnk407f9c;
-    ::ll::UntypedStorage<8, 8>   mUnkb5d73e;
-    ::ll::UntypedStorage<8, 80>  mUnka71ac8;
-    ::ll::UntypedStorage<8, 80>  mUnk56d4d8;
-    ::ll::UntypedStorage<8, 416> mUnkcf1ee0;
-    ::ll::UntypedStorage<1, 1>   mUnk2d030b;
-    ::ll::UntypedStorage<1, 1>   mUnk28957f;
-    ::ll::UntypedStorage<8, 16>  mUnk6e9a1e;
-    ::ll::UntypedStorage<8, 16>  mUnkd76d91;
-    ::ll::UntypedStorage<8, 16>  mUnk9e7ad4;
-    ::ll::UntypedStorage<8, 8>   mUnka1effb;
-    ::ll::UntypedStorage<8, 8>   mUnk51d62d;
+    ::ll::UntypedStorage<4, 4>                                       mUnk64c7e0;
+    ::ll::UntypedStorage<8, 8>                                       mUnk64b1a4;
+    ::ll::UntypedStorage<8, 24>                                      mUnk48229e;
+    ::ll::UntypedStorage<8, 8>                                       mUnk7d411a;
+    ::ll::UntypedStorage<8, 8>                                       mUnkb052f0;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnk1425ec;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(80, 40)> mUnk5a178f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(416, 408)>                 mUnk5fa2a7;
+    ::ll::UntypedStorage<1, 1>                                       mUnkfba5d2;
+    ::ll::UntypedStorage<1, 1>                                       mUnk379cb9;
+    ::ll::UntypedStorage<8, 16>                                      mUnka65f01;
+    ::ll::UntypedStorage<8, 16>                                      mUnkc8df77;
+    ::ll::UntypedStorage<8, 16>                                      mUnk7f0a44;
+    ::ll::UntypedStorage<8, 8>                                       mUnk79fd91;
+    ::ll::UntypedStorage<8, 8>                                       mUnkd1d7f2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SimpleNetworkInterfaceImpl& operator=(SimpleNetworkInterfaceImpl const&);
-    SimpleNetworkInterfaceImpl(SimpleNetworkInterfaceImpl const&);
-    SimpleNetworkInterfaceImpl();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SimpleNetworkInterfaceImpl() /*override*/ = default;
+    virtual ~SimpleNetworkInterfaceImpl() /*override*/;
 
     virtual bool SendPacket(
         ::NetherNet::NetworkID remoteId,
@@ -145,17 +139,30 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::webrtc::PeerConnectionInterface::RTCConfiguration GetRTCConfig(::NetherNet::NetworkID peerId) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SimpleNetworkInterfaceImpl(::NetherNet::ContextProxy const& ctx, ::NetherNet::NetworkID const& networkID, ::NetherNet::TransportConfiguration const& configuration);
 
-    MCAPI void Initialize(::NetherNet::INetherNetTransportInterfaceCallbacks* pCallbacks);
+#if defined(LL_PLAT_A)
+    MCNAPI void Finalize();
+#endif
 
-    MCAPI void ReceiveFromSignalingChannel(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::webrtc::PeerConnectionInterface::RTCConfiguration GetRTCConfig(
+        ::NetherNet::NetworkID peerId
+    ) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void Initialize(::NetherNet::INetherNetTransportInterfaceCallbacks* pCallbacks);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void PeriodicUpdateOnSignalThread();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void ReceiveFromSignalingChannel(
         ::NetherNet::NetworkID          from,
         ::std::string_view              message,
         ::NetherNet::SignalingChannelId sourceChannel
     );
 
-    MCAPI ::NetherNet::ErrorOr<void, ::NetherNet::ESessionError> SendToSignalingChannel(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::NetherNet::ErrorOr<void, ::NetherNet::ESessionError> SendToSignalingChannel(
         ::NetherNet::NetworkID networkIDTo,
         ::std::variant<
             ::NetherNet::ConnectRequest,
@@ -164,8 +171,21 @@ public:
             ::NetherNet::CandidateAdd> const&            signal,
         ::std::optional<::NetherNet::SignalingChannelId> preference
     );
+    // NOLINTEND
 
-    MCAPI SimpleNetworkInterfaceImpl(
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SimpleNetworkInterfaceImpl& operator=(SimpleNetworkInterfaceImpl const&);
+    SimpleNetworkInterfaceImpl();
+    SimpleNetworkInterfaceImpl(SimpleNetworkInterfaceImpl const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::NetherNet::ContextProxy const&           ctx,
         ::NetherNet::NetworkID const&              networkID,
         ::NetherNet::TransportConfiguration const& configuration
@@ -173,13 +193,9 @@ public:
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // destructor thunk
     // NOLINTBEGIN
-    MCAPI void* $ctor(
-        ::NetherNet::ContextProxy const&           ctx,
-        ::NetherNet::NetworkID const&              networkID,
-        ::NetherNet::TransportConfiguration const& configuration
-    );
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -197,27 +213,32 @@ public:
     MCNAPI bool
     $ReadPacket(::NetherNet::NetworkID remoteId, uint64 connectionId, void* pubDest, uint cbDest, uint* pcbMessageSize);
 
-    MCAPI bool $OpenSessionWithUser(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $OpenSessionWithUser(
         ::NetherNet::NetworkID                                      networkIDRemote,
         ::std::shared_ptr<::NetherNet::IIdentityAssertionGenerator> identityGenerator
     );
 
     MCNAPI void $SetIdentityGenerator(::std::shared_ptr<::NetherNet::IIdentityAssertionGenerator> identityGenerator);
 
-    MCAPI bool $CloseSessionWithUser(::NetherNet::NetworkID networkIDRemote, uint64 connectionId);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $CloseSessionWithUser(::NetherNet::NetworkID networkIDRemote, uint64 connectionId);
 
-    MCAPI bool $GetSessionState(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $GetSessionState(
         ::NetherNet::NetworkID     networkIDRemote,
         uint64                     connectionId,
         ::NetherNet::SessionState* pConnectionState
     );
 
-    MCAPI void
-    $SetSignalingInterface(::std::shared_ptr<::NetherNet::ISignalingInterface> const& pWebRTCSignalingInterface);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $SetSignalingInterface(::std::shared_ptr<::NetherNet::ISignalingInterface> const& pWebRTCSignalingInterface);
 
-    MCAPI void $SetRelayConfig(::std::vector<::NetherNet::StunRelayServer> const& config);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $SetRelayConfig(::std::vector<::NetherNet::StunRelayServer> const& config);
 
-    MCAPI ::Bedrock::PubSub::Subscription $RegisterEventHandler(::NetherNet::ISignalingEventHandler* handler);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::PubSub::Subscription $RegisterEventHandler(
+        ::NetherNet::ISignalingEventHandler* handler
+    );
 
     MCNAPI ::Bedrock::PubSub::Subscription $RegisterEventHandler(::NetherNet::ILanEventHandler* handler);
 
@@ -235,19 +256,31 @@ public:
 
     MCNAPI void $DisableLANSignaling();
 
-    MCAPI void $EnableTrickleIce();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $EnableTrickleIce();
 
-    MCAPI void $DisableTrickleIce();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $DisableTrickleIce();
 
-    MCAPI void $OnSignalingEvent(::NetherNet::SignalingEvents::MessageReceived const& event);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $OnSignalingEvent(::NetherNet::SignalingEvents::MessageReceived const& event);
 
     MCNAPI void $OnLanEvent(::NetherNet::LanEvents::MessageReceived const& event);
 
     MCNAPI void $OnLanEvent(::NetherNet::LanEvents::DiscoveryRequest const& event);
 
     MCNAPI void $OnLanEvent(::NetherNet::LanEvents::DiscoveryResponse const& event);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForINetherNetTransportInterface();
+
+    MCNAPI static void** $vftableForILanEventHandler();
+
+    MCNAPI static void** $vftableForISignalingEventHandler();
+#endif
     // NOLINTEND
 };
 

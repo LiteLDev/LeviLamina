@@ -24,17 +24,18 @@ namespace GeometryAtlas {
 class CommandDispatcher {
 public:
     // CommandDispatcher inner types define
+#if defined(LL_PLAT_C)
     using DispatchFunction = ::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions;
+#endif
 
     using DispatchFunctionPointer = ::std::weak_ptr<::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint const> mId;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions> const>
-                                                                                                   mDispatcher;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::GeometryAtlas::TileHandleSharedState const> const> mShared;
+    uint const                                                                       mId;
+    ::std::weak_ptr<::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions> const mDispatcher;
+    ::std::weak_ptr<::GeometryAtlas::TileHandleSharedState const> const              mShared;
     // NOLINTEND
 
 public:
@@ -52,6 +53,33 @@ public:
             ::GeometryAtlas::PaperDollSetBodyRotationPayload,
             ::GeometryAtlas::InitializeCallbackPayload>&& command
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~CommandDispatcher();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CommandDispatcher(
+        ::GeometryAtlas::CommandDispatcherArgs&&,
+        ::std::weak_ptr<::GeometryAtlas::TileHandleSharedState const>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommandDispatcher();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

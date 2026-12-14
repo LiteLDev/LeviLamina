@@ -8,16 +8,19 @@ struct NaluInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnkc3a57c;
-    ::ll::UntypedStorage<4, 4> mUnk755a4f;
-    ::ll::UntypedStorage<4, 4> mUnkb94d40;
+    ::ll::UntypedStorage<1, 1> mUnk5da985;
+    ::ll::UntypedStorage<4, 4> mUnkdf3ada;
+    ::ll::UntypedStorage<4, 4> mUnk3c33f6;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     NaluInfo& operator=(NaluInfo const&);
-    NaluInfo(NaluInfo const&);
     NaluInfo();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

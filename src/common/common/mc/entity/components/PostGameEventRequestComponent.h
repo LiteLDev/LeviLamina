@@ -11,6 +11,6 @@ struct PostGameEventRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::reference_wrapper<::GameEvent const>>> mGameEvents;
+    ::std::vector<::std::reference_wrapper<::GameEvent const>> mGameEvents;
     // NOLINTEND
 };

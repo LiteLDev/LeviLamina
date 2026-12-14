@@ -35,7 +35,5 @@ public:
     MCNAPI ::EventResult $onScoreboardIdentityRemoved(::ScoreboardId const& id);
 
     MCNAPI ::EventResult $onScoreChanged(::ScoreboardId const& id, ::std::string const& objective, int score);
-
-
     // NOLINTEND
 };

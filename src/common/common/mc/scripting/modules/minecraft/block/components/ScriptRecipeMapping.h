@@ -11,8 +11,8 @@ struct ScriptRecipeMapping {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mRecipeCraftingTag;
-    ::ll::TypedStorage<4, 4, uint>            mRecipeInputSlot;
+    ::HashedString mRecipeCraftingTag;
+    uint           mRecipeInputSlot;
     // NOLINTEND
 };
 

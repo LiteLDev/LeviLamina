@@ -9,9 +9,21 @@ struct GameControllerStickToButtonBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::DirectionId>  directionId;
-    ::ll::TypedStorage<4, 4, int>            stickId;
-    ::ll::TypedStorage<8, 32, ::std::string> buttonName;
-    ::ll::TypedStorage<1, 1, bool>           exclusive;
+    ::DirectionId directionId;
+    int           stickId;
+    ::std::string buttonName;
+    bool          exclusive;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GameControllerStickToButtonBinding(::DirectionId, int, ::std::string const&, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameControllerStickToButtonBinding();
     // NOLINTEND
 };

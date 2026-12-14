@@ -4,46 +4,47 @@
 
 namespace OS {
 
-class WaitTimer {
+class WaitTimer : public ::ll::IndirectReturn<WaitTimer> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk19a2df;
+    ::ll::UntypedStorage<8, 8> mUnkee330f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WaitTimer& operator=(WaitTimer const&);
-    WaitTimer(WaitTimer const&);
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI WaitTimer();
+
+    MCNAPI ~WaitTimer();
+
     MCNAPI void Cancel();
 
     MCNAPI uint64 GetAbsoluteTime(uint msFromNow);
 
-    MCNAPI long Initialize(void* context, void (*callback)(void*));
+    MCNAPI int Initialize(void* context, void (*callback)(void*));
 
     MCNAPI void Start(uint64 absoluteTime);
 
     MCNAPI void Terminate();
+    // NOLINTEND
 
-    MCNAPI WaitTimer();
-
-    MCNAPI ~WaitTimer();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WaitTimer& operator=(WaitTimer const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -23,10 +23,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, char const*>                mGroup;
-        ::ll::TypedStorage<8, 8, char const*>                mName;
-        ::ll::TypedStorage<1, 1, bool>                       mIsClient;
-        ::ll::TypedStorage<8, 8, ::std::chrono::nanoseconds> mElapsed;
+        char const*                mGroup;
+        char const*                mName;
+        bool                       mIsClient;
+        ::std::chrono::nanoseconds mElapsed;
         // NOLINTEND
     };
 
@@ -52,8 +52,8 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::TypedStorage<8, 24, ::TimeAccumulator> mTimeAccumulator;
-            ::ll::TypedStorage<8, 48, ::AverageTracker>  mAverageTracker;
+            ::TimeAccumulator mTimeAccumulator;
+            ::AverageTracker  mAverageTracker;
             // NOLINTEND
         };
 
@@ -61,18 +61,52 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::TypedStorage<8, 32, ::std::string>                        mName;
-            ::ll::TypedStorage<1, 1, bool>                                  bUseAverageTracker;
-            ::ll::TypedStorage<8, 72, ::ImguiProfiler::RecordGroup::Record> mClient;
-            ::ll::TypedStorage<8, 72, ::ImguiProfiler::RecordGroup::Record> mServer;
+            ::std::string                        mName;
+            bool                                 bUseAverageTracker;
+            ::ImguiProfiler::RecordGroup::Record mClient;
+            ::ImguiProfiler::RecordGroup::Record mServer;
+            // NOLINTEND
+
+        public:
+            // member functions
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI FullStackRecord(::ImguiProfiler::RecordGroup::FullStackRecord const&);
+
+            MCNAPI ~FullStackRecord();
+#endif
+            // NOLINTEND
+
+        public:
+            // prevent constructor by default
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            FullStackRecord& operator=(FullStackRecord const&);
+#endif
+            // NOLINTEND
+
+        public:
+            // constructor thunks
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI void* $constructor(::ImguiProfiler::RecordGroup::FullStackRecord const&);
+#endif
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+            MCNAPI void $destructor();
+#endif
             // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::ImguiProfiler::RecordGroup::FullStackRecord>> mRecords;
-        ::ll::TypedStorage<4, 4, ::ImguiProfiler::RecordGroup::SortType>                        mSortType;
+        ::std::vector<::ImguiProfiler::RecordGroup::FullStackRecord> mRecords;
+        ::ImguiProfiler::RecordGroup::SortType                       mSortType;
         // NOLINTEND
 
     public:
@@ -94,24 +128,70 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::TypedStorage<8, 8, char const*> mGroup;
-            ::ll::TypedStorage<8, 8, char const*> mName;
+            char const* mGroup;
+            char const* mName;
+            // NOLINTEND
+
+        public:
+            // special member functions without symbols
+            // NOLINTBEGIN
+            Signature(char const*, char const*);
+            // NOLINTEND
+
+        public:
+            // prevent constructor by default
+            // NOLINTBEGIN
+            Signature();
             // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, char const*>                             mGroup;
-        ::ll::TypedStorage<8, 8, char const*>                             mName;
-        ::ll::TypedStorage<1, 1, bool>                                    mIsClient;
-        ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mStart;
+        char const*                             mGroup;
+        char const*                             mName;
+        bool                                    mIsClient;
+        ::std::chrono::steady_clock::time_point mStart;
         // NOLINTEND
 
     public:
         // virtual functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+        virtual ~Timer();
+#endif
+
+#if defined(LL_PLAT_C)
         virtual ~Timer() = default;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Timer(char const*, char const*, bool);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Timer();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -119,13 +199,53 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mHasAddedRecord;
+        bool mHasAddedRecord;
+        // NOLINTEND
+
+    public:
+        // virtual functions
+        // NOLINTBEGIN
+        virtual ~ManualTimer() /*override*/ = default;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ManualTimer(char const* group, char const* name, bool isClient);
+
+        MCNAPI void mark();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ManualTimer(char const* group, char const* name, bool isClient);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ManualTimer();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(char const* group, char const* name, bool isClient);
+#endif
         // NOLINTEND
 
     public:
         // vftables
         // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
         MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -137,9 +257,39 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ScopedTimer(char const* group, char const* name, bool isClient);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ScopedTimer(char const* group, char const* name, bool isClient);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        ScopedTimer();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(char const* group, char const* name, bool isClient);
+#endif
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
 
     public:
@@ -152,35 +302,55 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::ImguiProfiler::RecordGroup>> mRecordGroups;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                            mRecordGroupMutex;
+    ::std::map<::std::string, ::ImguiProfiler::RecordGroup> mRecordGroups;
+    ::std::mutex                                            mRecordGroupMutex;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    virtual ~ImguiProfiler() /*override*/;
+#endif
+
+#if !defined(LL_PLAT_S)
     virtual ~ImguiProfiler() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI ImguiProfiler();
 #endif
 
     MCNAPI ::TimeAccumulator
     getTimeAccumulator(::std::string const& group, ::std::string const& name, bool isClientSide);
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_A)
+    MCNAPI void reset();
+#endif
+
+#if defined(LL_PLAT_S)
     MCNAPI void update();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    ImguiProfiler() = default;
 #endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void addRecord(::ImguiProfiler::Record&& record);
+#endif
     // NOLINTEND
 
 public:
@@ -188,7 +358,9 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::vector<::ImguiProfiler::Record>& sPendingRecords();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static int& sProduceRecords();
+#endif
 
     MCNAPI static ::std::mutex& sRecordMutex();
     // NOLINTEND
@@ -196,8 +368,24 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor();
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI static void** $vftable();
 #endif
     // NOLINTEND
 };

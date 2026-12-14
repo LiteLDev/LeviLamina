@@ -17,17 +17,13 @@ class UnburiedConstraint : public ::IStructureConstraint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>> mCeilingOffsets;
+    ::std::vector<::BlockPos> mCeilingOffsets;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UnburiedConstraint();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UnburiedConstraint() /*override*/ = default;
+    virtual ~UnburiedConstraint() /*override*/;
 
     virtual bool isSatisfied(
         ::IBlockWorldGenAPI const& target,
@@ -44,9 +40,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UnburiedConstraint();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::StructureTemplate& structure);
+    MCNAPI void* $constructor(::StructureTemplate& structure);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -58,7 +66,13 @@ public:
         ::Rotation const&          structureRot,
         ::BlockPos const&          centeringOffset
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

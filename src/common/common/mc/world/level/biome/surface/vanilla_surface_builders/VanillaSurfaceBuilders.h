@@ -8,6 +8,7 @@ class Block;
 // clang-format on
 
 namespace VanillaSurfaceBuilders {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Block const& getBlockOrUnknown(::Block const* block);

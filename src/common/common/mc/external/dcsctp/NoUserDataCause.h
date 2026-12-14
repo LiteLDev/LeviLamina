@@ -9,7 +9,9 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace dcsctp { class TSNTag; }
 namespace dcsctp { struct NoUserDataCauseConfig; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
@@ -18,14 +20,8 @@ class NoUserDataCause : public ::dcsctp::Parameter, public ::dcsctp::TLVTrait<::
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk102b43;
+    ::ll::UntypedStorage<4, 4> mUnk9d98ec;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NoUserDataCause& operator=(NoUserDataCause const&);
-    NoUserDataCause(NoUserDataCause const&);
-    NoUserDataCause();
 
 public:
     // virtual functions
@@ -35,6 +31,20 @@ public:
     virtual ::std::string ToString() const /*override*/;
 
     virtual ~NoUserDataCause() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit NoUserDataCause(::webrtc::StrongAlias<::dcsctp::TSNTag, uint>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NoUserDataCause& operator=(NoUserDataCause const&);
+    NoUserDataCause();
+    NoUserDataCause(NoUserDataCause const&);
     // NOLINTEND
 
 public:
@@ -49,8 +59,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

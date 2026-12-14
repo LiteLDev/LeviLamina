@@ -8,7 +8,7 @@ struct QuadIndices {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::array<uint64, 4>> mIndices;
+    ::std::array<uint64, 4> mIndices;
     // NOLINTEND
 };
 

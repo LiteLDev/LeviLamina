@@ -14,8 +14,8 @@ struct ActorItemCooldownsComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::ItemCooldown>> mItemCooldowns;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::HashedString>> mVanillaItemCooldowns;
+    ::std::unordered_map<::HashedString, ::ItemCooldown> mItemCooldowns;
+    ::std::unordered_map<::HashedString, ::HashedString> mVanillaItemCooldowns;
     // NOLINTEND
 
 public:
@@ -23,10 +23,34 @@ public:
     // NOLINTBEGIN
     MCNAPI int getItemCooldownLeft(::HashedString const& category) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI int getItemCooldownLeft(uint64 const categoryHash) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI float getItemCooldownProgress(::HashedString const& category) const;
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getMaxItemCooldownLeft() const;
+
+    MCNAPI bool isItemOnCooldown(::HashedString const& category) const;
+#endif
+
     MCNAPI ::std::string startItemCooldown(::HashedString const& category, int tickDuration);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void tickCooldowns();
+
+    MCNAPI ~ActorItemCooldownsComponent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

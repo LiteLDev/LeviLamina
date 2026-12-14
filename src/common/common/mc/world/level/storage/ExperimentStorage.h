@@ -10,35 +10,66 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::vector<bool>> mExperimentData;
-    ::ll::TypedStorage<8, 32, ::std::vector<bool>> mDeprecatedData;
-    ::ll::TypedStorage<1, 1, bool>                 mExperimentsEverToggled;
+    ::std::vector<bool> mExperimentData;
+    ::std::vector<bool> mDeprecatedData;
+    bool                mExperimentsEverToggled;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExperimentStorage& operator=(ExperimentStorage const&);
-    ExperimentStorage();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ExperimentStorage(::ExperimentStorage const&);
-
-    MCNAPI ::ExperimentStorage& operator=(::ExperimentStorage&&);
+#endif
 
     MCNAPI ~ExperimentStorage();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isAnyToggleEnabled() const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ExperimentStorage& operator=(::ExperimentStorage&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool sameActiveExperimentsAreEnabled(::ExperimentStorage const& other) const;
+
+    MCNAPI bool wereAnyExperimentsEverToggled() const;
+
+    MCNAPI ::ExperimentStorage& operator=(::ExperimentStorage const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ExperimentStorage() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ExperimentStorage& operator=(ExperimentStorage const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ExperimentStorage(ExperimentStorage const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ExperimentStorage const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ExperimentStorage const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

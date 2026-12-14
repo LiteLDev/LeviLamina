@@ -29,12 +29,15 @@ public:
     virtual bool canItemMoveToContainer(::ItemStackBase const& item) const /*override*/;
 
     virtual int getContainerOffset(::ContainerScreenContext const& screenContext) const /*override*/;
+
+    virtual ~OffhandContainerValidation() /*override*/ = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $isItemAllowedInSlot(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int const                       slot,
         ::ItemStackBase const&          item,
@@ -48,8 +51,6 @@ public:
     MCNAPI bool $canItemMoveToContainer(::ItemStackBase const& item) const;
 
     MCNAPI int $getContainerOffset(::ContainerScreenContext const& screenContext) const;
-
-
     // NOLINTEND
 
 public:

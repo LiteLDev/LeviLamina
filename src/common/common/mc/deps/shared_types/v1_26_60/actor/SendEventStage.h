@@ -2,32 +2,68 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_26_60 {
 
 struct SendEventStage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>          mBaseDelay;
-    ::ll::TypedStorage<8, 32, ::std::string> mEvent;
-    ::ll::TypedStorage<8, 32, ::std::string> mSoundEvent;
+    float         mBaseDelay;
+    ::std::string mEvent;
+    ::std::string mSoundEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SendEventStage& operator=(SendEventStage const&);
-    SendEventStage();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI SendEventStage(::SharedTypes::v1_26_60::SendEventStage const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_26_60::SendEventStage const&) const;
+
+    MCNAPI ~SendEventStage();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SendEventStage& operator=(SendEventStage const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_60::SendEventStage const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_60::SendEventStage const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

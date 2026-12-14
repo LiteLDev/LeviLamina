@@ -11,11 +11,16 @@ class EntityContext;
 // clang-format on
 
 namespace ActorPermission {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::GameType getUnmappedGameType(::EntityContext const& provider);
 
 MCNAPI void setUnmappedGameType(::EntityContext& provider, ::GameType gameType);
+
+#if defined(LL_PLAT_A)
+MCNAPI void initialize(::EntityContext& provider);
+#endif
 // NOLINTEND
 
 } // namespace ActorPermission

@@ -8,7 +8,7 @@ struct RemoveMobEffectsRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<int>> mEffectIds;
+    ::std::vector<int> mEffectIds;
     // NOLINTEND
 };
 

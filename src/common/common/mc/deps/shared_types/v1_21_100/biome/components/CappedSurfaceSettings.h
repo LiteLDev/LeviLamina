@@ -11,45 +11,41 @@ struct CappedSurfaceSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_20_60::BlockSpecifier>>    mFloorMaterials;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_20_60::BlockSpecifier>>    mCeilingMaterials;
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier>                   mSeaMaterial;
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_20_60::BlockSpecifier>                   mFoundationMaterial;
-    ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier>> mBeachMaterial;
+    ::std::vector<::SharedTypes::v1_20_60::BlockSpecifier>   mFloorMaterials;
+    ::std::vector<::SharedTypes::v1_20_60::BlockSpecifier>   mCeilingMaterials;
+    ::SharedTypes::v1_20_60::BlockSpecifier                  mSeaMaterial;
+    ::SharedTypes::v1_20_60::BlockSpecifier                  mFoundationMaterial;
+    ::std::optional<::SharedTypes::v1_20_60::BlockSpecifier> mBeachMaterial;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CappedSurfaceSettings();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI CappedSurfaceSettings(::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings&&);
-
     MCNAPI CappedSurfaceSettings(::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings const&);
 
-    MCNAPI ::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings&
-    operator=(::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings&&);
+    MCNAPI CappedSurfaceSettings(::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings&&);
+
+    MCNAPI ~CappedSurfaceSettings();
 
     MCNAPI ::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings&
     operator=(::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings const&);
 
-    MCNAPI ~CappedSurfaceSettings();
+    MCNAPI ::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings&
+    operator=(::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings&&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_100::SurfaceBuilder::CappedSurfaceSettings&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

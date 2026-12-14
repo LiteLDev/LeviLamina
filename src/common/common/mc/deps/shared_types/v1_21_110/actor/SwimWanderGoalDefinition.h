@@ -16,10 +16,10 @@ struct SwimWanderGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mInterval;
-    ::ll::TypedStorage<4, 4, float> mLookAheadDistance;
-    ::ll::TypedStorage<4, 4, float> mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float> mWanderTime;
+    float mInterval;
+    float mLookAheadDistance;
+    float mSpeedMultiplier;
+    float mWanderTime;
     // NOLINTEND
 
 public:
@@ -31,7 +31,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

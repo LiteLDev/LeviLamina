@@ -9,15 +9,23 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnked7ee7;
-    ::ll::UntypedStorage<4, 4> mUnkfd5689;
+    ::ll::UntypedStorage<4, 4> mUnkefd456;
     ::ll::UntypedStorage<1, 1> mUnke74291;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OutputOptions() = default;
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     OutputOptions& operator=(OutputOptions const&);
-    OutputOptions(OutputOptions const&);
-    OutputOptions();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Bedrock::JSONObject

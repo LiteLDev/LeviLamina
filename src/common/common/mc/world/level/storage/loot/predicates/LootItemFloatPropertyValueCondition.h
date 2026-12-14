@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/string/HashedString.h"
 #include "mc/world/level/storage/loot/predicates/LootItemCondition.h"
 #include "mc/world/level/storage/loot/predicates/LootItemPropertyValueCondition.h"
 
 // auto generated forward declare list
 // clang-format off
-class LootItemCondition;
 class PropertyComponent;
 namespace Json { class Value; }
 // clang-format on
@@ -17,14 +17,8 @@ class LootItemFloatPropertyValueCondition : public ::LootItemPropertyValueCondit
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk5013f9;
+    ::ll::UntypedStorage<4, 4> mUnk1e9d63;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LootItemFloatPropertyValueCondition& operator=(LootItemFloatPropertyValueCondition const&);
-    LootItemFloatPropertyValueCondition(LootItemFloatPropertyValueCondition const&);
-    LootItemFloatPropertyValueCondition();
 
 public:
     // virtual functions
@@ -32,6 +26,22 @@ public:
     virtual ::LootItemCondition::ConditionType getConditionType() const /*override*/;
 
     virtual bool _hasPropertyValue(::PropertyComponent const& component) const /*override*/;
+
+    virtual ~LootItemFloatPropertyValueCondition() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LootItemFloatPropertyValueCondition(::HashedString, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LootItemFloatPropertyValueCondition& operator=(LootItemFloatPropertyValueCondition const&);
+    LootItemFloatPropertyValueCondition();
+    LootItemFloatPropertyValueCondition(LootItemFloatPropertyValueCondition const&);
     // NOLINTEND
 
 public:
@@ -46,7 +56,13 @@ public:
     MCNAPI ::LootItemCondition::ConditionType $getConditionType() const;
 
     MCNAPI bool $_hasPropertyValue(::PropertyComponent const& component) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

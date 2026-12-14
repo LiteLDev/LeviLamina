@@ -4,12 +4,12 @@
 
 namespace RuleDebugOverride {
 
-class BooleanOverride {
+class BooleanOverride : public ::ll::IndirectReturn<BooleanOverride> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsOverriden;
-    ::ll::TypedStorage<1, 1, bool> mValue;
+    bool mIsOverriden;
+    bool mValue;
     // NOLINTEND
 };
 

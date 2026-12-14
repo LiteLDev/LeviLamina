@@ -8,7 +8,19 @@ struct ScriptMessageReceiveEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mMessageId;
+    ::std::string mMessageId;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptMessageReceiveEventFilterData(::std::string);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptMessageReceiveEventFilterData();
     // NOLINTEND
 };
 

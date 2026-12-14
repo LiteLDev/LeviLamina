@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/item/DiggerItem.h"
+#include "mc/world/item/Item.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -12,13 +13,11 @@ struct ItemTier;
 
 class HoeItem : public ::DiggerItem {
 public:
-    // prevent constructor by default
-    HoeItem();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual int getEnchantSlot() const /*override*/;
+
+    virtual ~HoeItem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -28,22 +27,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HoeItem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, int id, ::ItemTier const& tier);
+    MCNAPI void* $constructor(::std::string const& name, int id, ::ItemTier const& tier);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI int $getEnchantSlot() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCAPI static void** $vftable();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void** $vftable();
     // NOLINTEND
 };

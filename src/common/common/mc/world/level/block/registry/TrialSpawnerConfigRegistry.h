@@ -11,7 +11,7 @@ class TrialSpawnerConfigRegistry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::TrialSpawnerConfig>> mAliasesToConfig;
+    ::std::unordered_map<::std::string, ::TrialSpawnerConfig> mAliasesToConfig;
     // NOLINTEND
 
 public:
@@ -25,6 +25,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };

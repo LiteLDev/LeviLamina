@@ -12,19 +12,13 @@ struct UseKineticWeaponGoalDefinition : public ::SharedTypes::v1_21_120::MeleeAt
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                     mApproachDistance;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mRepositionDistance;
-    ::ll::TypedStorage<4, 4, float>                     mRepositionSpeedMultiplier;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mCooldownDistance;
-    ::ll::TypedStorage<4, 4, float>                     mCooldownSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float>                     mWeaponReachMultiplier;
-    ::ll::TypedStorage<4, 4, float>                     mWeaponMinSpeedMultiplier;
-    // NOLINTEND
-
-public:
-    // static variables
-    // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+    float                     mApproachDistance;
+    ::SharedTypes::FloatRange mRepositionDistance;
+    float                     mRepositionSpeedMultiplier;
+    ::SharedTypes::FloatRange mCooldownDistance;
+    float                     mCooldownSpeedMultiplier;
+    float                     mWeaponReachMultiplier;
+    float                     mWeaponMinSpeedMultiplier;
     // NOLINTEND
 };
 

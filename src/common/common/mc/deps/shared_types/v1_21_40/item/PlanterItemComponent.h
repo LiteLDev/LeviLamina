@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/BlockDescriptor.h"
-#include "mc/deps/shared_types/util/Reference.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,24 +17,35 @@ struct PlanterItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Reference<0>>                           mBlock;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::BlockDescriptor>> mUseOn;
-    ::ll::TypedStorage<1, 1, bool>                                                   mReplaceBlockItem;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>        mBlock;
+    ::std::vector<::SharedTypes::Legacy::BlockDescriptor> mUseOn;
+    bool                                                  mReplaceBlockItem;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlanterItemComponent& operator=(PlanterItemComponent const&);
-    PlanterItemComponent();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI PlanterItemComponent(::SharedTypes::v1_21_40::PlanterItemComponent const&);
-
-    MCNAPI ::SharedTypes::v1_21_40::PlanterItemComponent& operator=(::SharedTypes::v1_21_40::PlanterItemComponent&&);
+#endif
 
     MCNAPI ~PlanterItemComponent();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_40::PlanterItemComponent& operator=(::SharedTypes::v1_21_40::PlanterItemComponent&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_21_40::PlanterItemComponent const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PlanterItemComponent& operator=(PlanterItemComponent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -52,19 +62,23 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_40::PlanterItemComponent const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_40::PlanterItemComponent const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

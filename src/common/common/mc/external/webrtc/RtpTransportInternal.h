@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/external/sigslot/has_slots.h"
-#include "mc/external/sigslot/single_threaded.h"
 #include "mc/external/webrtc/Socket.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace sigslot { class single_threaded; }
 namespace webrtc { class CopyOnWriteBuffer; }
 namespace webrtc { class RtpDemuxerCriteria; }
 namespace webrtc { class RtpPacketSinkInterface; }
@@ -22,19 +22,13 @@ class RtpTransportInternal : public ::sigslot::has_slots<::sigslot::single_threa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk3ed5db;
-    ::ll::UntypedStorage<8, 32> mUnk7ee9ad;
-    ::ll::UntypedStorage<8, 32> mUnke96161;
-    ::ll::UntypedStorage<8, 32> mUnkf54653;
-    ::ll::UntypedStorage<8, 32> mUnk26d9e7;
-    ::ll::UntypedStorage<8, 32> mUnk39cfb9;
+    ::ll::UntypedStorage<8, 32>                    mUnk11af88;
+    ::ll::UntypedStorage<8, 32>                    mUnk777bfb;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 32> mUnka1e6c4;
+    ::ll::UntypedStorage<8, 32>                    mUnk8f6a3c;
+    ::ll::UntypedStorage<8, 32>                    mUnk5f1b4a;
+    ::ll::UntypedStorage<8, 32>                    mUnk9e4e69;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpTransportInternal& operator=(RtpTransportInternal const&);
-    RtpTransportInternal(RtpTransportInternal const&);
-    RtpTransportInternal();
 
 public:
     // virtual functions
@@ -78,9 +72,40 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RtpTransportInternal();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RtpTransportInternal& operator=(RtpTransportInternal const&);
+    RtpTransportInternal();
+    RtpTransportInternal(RtpTransportInternal const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    RtpTransportInternal& operator=(RtpTransportInternal const&);
+    RtpTransportInternal(RtpTransportInternal const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

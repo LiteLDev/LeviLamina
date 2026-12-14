@@ -8,6 +8,7 @@ namespace Scripting { struct EnumBinding; }
 // clang-format on
 
 namespace gametest {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Scripting::EnumBinding bindGameTestCompletedErrorReason();

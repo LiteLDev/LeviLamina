@@ -3,19 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
+#if defined(LL_PLAT_S)
 #include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/AddRemove.h"
-#include "mc/deps/ecs/strict/EntityFactoryT.h"
 #include "mc/deps/ecs/strict/EntityModifier.h"
-#include "mc/deps/ecs/strict/Filter.h"
-#include "mc/deps/ecs/strict/GlobalRead.h"
-#include "mc/deps/ecs/strict/GlobalWrite.h"
-#include "mc/deps/ecs/strict/IStrictTickingSystem.h"
-#include "mc/deps/ecs/strict/Include.h"
-#include "mc/deps/ecs/strict/Read.h"
-#include "mc/deps/ecs/strict/StrictExecutionContext.h"
-#include "mc/deps/ecs/strict/Write.h"
+#include "mc/deps/ecs/strict/OptionalGlobal.h"
+#include "mc/deps/ecs/systems/ISystem.h"
+#endif
+#include "mc/deps/ecs/systems/ITickingSystem.h"
 #include "mc/entity/utilities/GetAttachPositionViews.h"
 #include "mc/entity/utilities/ViewEachWithBlockSourceArgs.h"
 
@@ -37,25 +31,25 @@ struct StateVectorComponent;
 struct SynchedActorDataComponent;
 struct VanillaOffsetComponent;
 struct VehicleComponent;
+template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+#if !defined(LL_PLAT_S)
+template <typename T0, typename... T1> class ViewT;
+#endif
+template <typename T0> class Optional;
+#if !defined(LL_PLAT_S)
+template <typename... T0> class EntityModifier;
+#endif
+template <typename... T0> struct AddRemove;
+template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Filter;
+template <typename... T0> struct GlobalRead;
+template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
+template <typename... T0> struct Read;
+template <typename... T0> struct Write;
 // clang-format on
 
-class MobSuffocationSystemImpl
-: public ::IStrictTickingSystem<::StrictExecutionContext<
-      ::Filter<::MobFlagComponent, ::ActorMovementTickNeededComponent, ::PlayerComponent, ::PassengerComponent>,
-      ::Read<
-          ::StateVectorComponent,
-          ::AABBShapeComponent,
-          ::SynchedActorDataComponent,
-          ::OffsetsComponent,
-          ::VehicleComponent,
-          ::ActorRotationComponent,
-          ::VanillaOffsetComponent,
-          ::PassengerRenderingRidingOffsetComponent>,
-      ::Write<::ActorInWallDetectionComponent>,
-      ::AddRemove<::MobIsSuffocatingFlagComponent>,
-      ::GlobalRead<>,
-      ::GlobalWrite<>,
-      ::EntityFactoryT<>>> {
+class MobSuffocationSystemImpl : public ::ITickingSystem {
 public:
     // MobSuffocationSystemImpl inner types declare
     // clang-format off
@@ -67,36 +61,84 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            96,
-            ::ViewT<
-                ::StrictEntityContext,
-                ::Include<::ActorMovementTickNeededComponent, ::MobFlagComponent>,
-                ::ActorInWallDetectionComponent const,
-                ::StateVectorComponent const,
-                ::AABBShapeComponent const,
-                ::SynchedActorDataComponent const,
-                ::OffsetsComponent const,
-                ::Optional<::VehicleComponent const>>>
-                                                                 mMainView;
-        ::ll::TypedStorage<8, 32, ::ViewEachWithBlockSourceArgs> mBlockSource;
-        ::ll::TypedStorage<8, 480, ::GetAttachPositionViews>     mAttachViews;
-        ::ll::TypedStorage<8, 56, ::ViewT<::StrictEntityContext, ::Include<::PlayerComponent, ::PassengerComponent>>>
-                                                                                    mPlayerPassengers;
-        ::ll::TypedStorage<8, 8, ::EntityModifier<::MobIsSuffocatingFlagComponent>> mModifier;
+        ::ll::UntypedStorage<8, 96>   mMainView;
+        ::ViewEachWithBlockSourceArgs mBlockSource;
+        ::GetAttachPositionViews      mAttachViews;
+        ::ll::UntypedStorage<8, 56>   mPlayerPassengers;
+        ::ll::UntypedStorage<8, 8>    mModifier;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        explicit Views(
+            ::StrictExecutionContext<
+                ::Filter<
+                    ::MobFlagComponent,
+                    ::ActorMovementTickNeededComponent,
+                    ::PlayerComponent,
+                    ::PassengerComponent>,
+                ::Read<
+                    ::StateVectorComponent,
+                    ::AABBShapeComponent,
+                    ::SynchedActorDataComponent,
+                    ::OffsetsComponent,
+                    ::VehicleComponent,
+                    ::ActorRotationComponent,
+                    ::VanillaOffsetComponent,
+                    ::PassengerRenderingRidingOffsetComponent>,
+                ::Write<::ActorInWallDetectionComponent>,
+                ::AddRemove<::MobIsSuffocatingFlagComponent>,
+                ::GlobalRead<>,
+                ::GlobalWrite<>,
+                ::EntityFactoryT<>>&
+        );
+#endif
+
+#if defined(LL_PLAT_A)
+        explicit Views(
+            ::StrictExecutionContext<
+                ::Filter<
+                    ::MobFlagComponent,
+                    ::ActorMovementTickNeededComponent,
+                    ::PlayerComponent,
+                    ::PassengerComponent>,
+                ::Read<
+                    ::StateVectorComponent,
+                    ::AABBShapeComponent,
+                    ::SynchedActorDataComponent,
+                    ::OffsetsComponent,
+                    ::VehicleComponent,
+                    ::ActorRotationComponent,
+                    ::VanillaOffsetComponent,
+                    ::PassengerRenderingRidingOffsetComponent>,
+                ::Write<::ActorInWallDetectionComponent>,
+                ::AddRemove<::MobIsSuffocatingFlagComponent>,
+                ::GlobalRead<>,
+                ::GlobalWrite<>,
+                ::EntityFactoryT<>>&
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Views();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 680, ::std::optional<::MobSuffocationSystemImpl::Views>> mViews;
+    ::std::optional<::MobSuffocationSystemImpl::Views> mViews;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<::MobFlagComponent, ::ActorMovementTickNeededComponent, ::PlayerComponent, ::PassengerComponent>,
@@ -115,6 +157,30 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& executionContext
     ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void tick(
+        ::StrictExecutionContext<
+            ::Filter<::MobFlagComponent, ::ActorMovementTickNeededComponent, ::PlayerComponent, ::PassengerComponent>,
+            ::Read<
+                ::StateVectorComponent,
+                ::AABBShapeComponent,
+                ::SynchedActorDataComponent,
+                ::OffsetsComponent,
+                ::VehicleComponent,
+                ::ActorRotationComponent,
+                ::VanillaOffsetComponent,
+                ::PassengerRenderingRidingOffsetComponent>,
+            ::Write<::ActorInWallDetectionComponent>,
+            ::AddRemove<::MobIsSuffocatingFlagComponent>,
+            ::GlobalRead<>,
+            ::GlobalWrite<>,
+            ::EntityFactoryT<>>& executionContext
+    ) /*override*/;
+#endif
+
+    virtual ~MobSuffocationSystemImpl() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -138,6 +204,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<::MobFlagComponent, ::ActorMovementTickNeededComponent, ::PlayerComponent, ::PassengerComponent>,
@@ -156,8 +223,28 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& executionContext
     );
+#endif
 
-
+#if defined(LL_PLAT_A)
+    MCNAPI void $tick(
+        ::StrictExecutionContext<
+            ::Filter<::MobFlagComponent, ::ActorMovementTickNeededComponent, ::PlayerComponent, ::PassengerComponent>,
+            ::Read<
+                ::StateVectorComponent,
+                ::AABBShapeComponent,
+                ::SynchedActorDataComponent,
+                ::OffsetsComponent,
+                ::VehicleComponent,
+                ::ActorRotationComponent,
+                ::VanillaOffsetComponent,
+                ::PassengerRenderingRidingOffsetComponent>,
+            ::Write<::ActorInWallDetectionComponent>,
+            ::AddRemove<::MobIsSuffocatingFlagComponent>,
+            ::GlobalRead<>,
+            ::GlobalWrite<>,
+            ::EntityFactoryT<>>& executionContext
+    );
+#endif
     // NOLINTEND
 
 public:

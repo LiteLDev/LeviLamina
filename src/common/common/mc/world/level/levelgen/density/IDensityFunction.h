@@ -12,7 +12,7 @@ class IDensityFunction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
+    ::std::string mName;
     // NOLINTEND
 
 public:

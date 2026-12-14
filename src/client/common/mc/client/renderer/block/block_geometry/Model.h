@@ -16,13 +16,29 @@ struct Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::GameVersion>                                      mVersion;
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                      mParent;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockGeometry::Element>>            mElements;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::string>> mTextureMap;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                       mTextureList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                       mTextureStack;
+    ::GameVersion                                      mVersion;
+    ::std::string                                      mName;
+    ::std::string                                      mParent;
+    ::std::vector<::BlockGeometry::Element>            mElements;
+    ::std::unordered_map<::std::string, ::std::string> mTextureMap;
+    ::std::vector<::std::string>                       mTextureList;
+    ::std::vector<::std::string>                       mTextureStack;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~Model();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

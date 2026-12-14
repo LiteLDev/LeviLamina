@@ -7,6 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class AABB;
+#endif
 class BlockPos;
 class BlockSource;
 class BoundingBox;
@@ -17,6 +20,7 @@ class StructureTemplate;
 // clang-format on
 
 namespace gametest::StructureUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void AddCommandBlockAndButtonToStartTest(
@@ -57,6 +61,25 @@ MCNAPI ::StructureBlockActor* SpawnStructure(
     int,
     ::BlockSource& region
 );
+
+#if defined(LL_PLAT_A)
+MCNAPI ::BoundingBox GetBoundingBoxToClear(::BoundingBox const& structureBoundingBox);
+
+MCNAPI ::Rotation GetRotationForRotationSteps(int rotationSteps);
+
+MCNAPI ::BoundingBox GetStructureBoundingBox(::StructureBlockActor const& structureBlockActor);
+
+MCNAPI ::BoundingBox GetStructureBoundingBox(
+    ::std::string const& structureName,
+    ::Level&             level,
+    ::Rotation const&    rotation,
+    ::BlockPos           blockPos
+);
+
+MCNAPI ::AABB GetStructureBounds(::StructureBlockActor const& structureBlockActor);
+
+MCNAPI ::BlockPos GetStructureRelativePos(::StructureBlockActor const& structureBlockActor, ::BlockPos const& worldPos);
+#endif
 // NOLINTEND
 
 } // namespace gametest::StructureUtils

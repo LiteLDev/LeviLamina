@@ -7,22 +7,16 @@
 
 // auto generated forward declare list
 // clang-format off
-struct ResolveData;
 namespace Json { class Value; }
+struct ResolveData;
 // clang-format on
 
 class TextObjectLocalizedText : public ::ITextObject {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk617c6e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkd0081f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextObjectLocalizedText& operator=(TextObjectLocalizedText const&);
-    TextObjectLocalizedText(TextObjectLocalizedText const&);
-    TextObjectLocalizedText();
 
 public:
     // virtual functions
@@ -32,6 +26,48 @@ public:
     virtual ::Json::Value asJsonValue() const /*override*/;
 
     virtual ::Json::Value resolve(::ResolveData const& resolveData) const /*override*/;
+
+    virtual ~TextObjectLocalizedText() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit TextObjectLocalizedText(::std::string text);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit TextObjectLocalizedText(::std::string text);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextObjectLocalizedText& operator=(TextObjectLocalizedText const&);
+    TextObjectLocalizedText();
+    TextObjectLocalizedText(TextObjectLocalizedText const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string text);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -42,8 +78,6 @@ public:
     MCNAPI ::Json::Value $asJsonValue() const;
 
     MCNAPI ::Json::Value $resolve(::ResolveData const& resolveData) const;
-
-
     // NOLINTEND
 
 public:

@@ -3,29 +3,51 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/world/level/levelgen/density/DensityFunctionPtr.h"
+#endif
 #include "mc/world/level/levelgen/density/IDensityFunction.h"
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class DensityCalculators;
 class DensityFunctionRegistry;
+#endif
 // clang-format on
 
 class HeightMapDensityFunction : public ::IDensityFunction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::DensityFunctionPtr const> mInput;
-    ::ll::TypedStorage<4, 4, float const>                 mAboveDensity;
-    ::ll::TypedStorage<4, 4, float const>                 mBelowDensity;
+#if !defined(LL_PLAT_A)
+    ::DensityFunctionPtr const mInput;
+    float const                mAboveDensity;
+    float const                mBelowDensity;
+#endif
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~HeightMapDensityFunction() /*override*/ = default;
 
     virtual ushort addToCalculators(::DensityCalculators&, ::DensityFunctionRegistry const&) const /*override*/;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HeightMapDensityFunction(::DensityFunctionPtr, float, float);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HeightMapDensityFunction();
     // NOLINTEND
 };

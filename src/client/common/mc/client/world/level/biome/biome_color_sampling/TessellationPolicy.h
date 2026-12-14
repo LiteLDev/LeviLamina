@@ -17,7 +17,13 @@ class TessellationPolicy {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~TessellationPolicy() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~TessellationPolicy();
+#endif
 
     virtual ::mce::Color
     get(::Block const&          block,
@@ -26,6 +32,14 @@ public:
         ::BiomeTintCache const* biomeTintCache) const = 0;
 
     virtual ::mce::Color get(::Block const& block) const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

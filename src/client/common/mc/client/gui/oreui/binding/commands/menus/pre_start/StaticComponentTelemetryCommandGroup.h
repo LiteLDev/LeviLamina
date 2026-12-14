@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,16 +18,16 @@ class StaticComponentTelemetryCommandGroup
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OreUI::TelemetryManager&>                           mTelemetryManager;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>> mRecordStaticElementHoveredOrFocused;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>> mRecordStaticElementPressed;
+    ::OreUI::TelemetryManager&                                          mTelemetryManager;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mRecordStaticElementHoveredOrFocused;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mRecordStaticElementPressed;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    StaticComponentTelemetryCommandGroup& operator=(StaticComponentTelemetryCommandGroup const&);
-    StaticComponentTelemetryCommandGroup(StaticComponentTelemetryCommandGroup const&);
-    StaticComponentTelemetryCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~StaticComponentTelemetryCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -37,9 +36,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StaticComponentTelemetryCommandGroup& operator=(StaticComponentTelemetryCommandGroup const&);
+    StaticComponentTelemetryCommandGroup();
+    StaticComponentTelemetryCommandGroup(StaticComponentTelemetryCommandGroup const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

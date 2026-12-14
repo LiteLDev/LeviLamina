@@ -8,7 +8,7 @@ struct TagsProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mTagExpression;
+    ::std::string mTagExpression;
     // NOLINTEND
 };
 

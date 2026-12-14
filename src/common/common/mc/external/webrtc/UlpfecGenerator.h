@@ -29,42 +29,67 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 12> mUnk7c8da4;
-        ::ll::UntypedStorage<4, 12> mUnkcf99b6;
+        ::ll::UntypedStorage<4, 12> mUnk49ee5b;
+        ::ll::UntypedStorage<4, 12> mUnkcb4b06;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI Params();
+
+        MCNAPI Params(::webrtc::FecProtectionParams delta_params, ::webrtc::FecProtectionParams keyframe_params);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Params() = default;
+
+        Params(::webrtc::FecProtectionParams delta_params, ::webrtc::FecProtectionParams keyframe_params);
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         Params& operator=(Params const&);
-        Params(Params const&);
-        Params();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor();
+
+        MCNAPI void*
+        $constructor(::webrtc::FecProtectionParams delta_params, ::webrtc::FecProtectionParams keyframe_params);
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>  mUnk7db480;
-    ::ll::UntypedStorage<4, 4>   mUnkd4deb2;
-    ::ll::UntypedStorage<4, 4>   mUnk1bd645;
-    ::ll::UntypedStorage<4, 8>   mUnkb87449;
-    ::ll::UntypedStorage<8, 8>   mUnk989b2c;
-    ::ll::UntypedStorage<8, 16>  mUnke8e2bf;
-    ::ll::UntypedStorage<8, 216> mUnke7eec4;
-    ::ll::UntypedStorage<8, 16>  mUnkd38fdf;
-    ::ll::UntypedStorage<4, 4>   mUnk889ecb;
-    ::ll::UntypedStorage<4, 4>   mUnkd4aecc;
-    ::ll::UntypedStorage<4, 24>  mUnk5b0730;
-    ::ll::UntypedStorage<1, 1>   mUnke33ec6;
-    ::ll::UntypedStorage<8, 40>  mUnkbd83d5;
-    ::ll::UntypedStorage<4, 28>  mUnk27bfe8;
-    ::ll::UntypedStorage<8, 88>  mUnk7d51c4;
+    ::ll::UntypedStorage<8, 40>                                     mUnkadff97;
+    ::ll::UntypedStorage<4, 4>                                      mUnkc0429d;
+    ::ll::UntypedStorage<4, 4>                                      mUnk7892aa;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(4, 8), LL_PLATVAL_CA(8, 16)> mUnk47bc14;
+    ::ll::UntypedStorage<8, 8>                                      mUnk179d95;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                  mUnk847252;
+    ::ll::UntypedStorage<8, 216>                                    mUnk1dee10;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                  mUnkdb2411;
+    ::ll::UntypedStorage<4, 4>                                      mUnk6b7521;
+    ::ll::UntypedStorage<4, 4>                                      mUnk3fba63;
+    ::ll::UntypedStorage<4, 24>                                     mUnk93dfa3;
+    ::ll::UntypedStorage<1, 1>                                      mUnke33ec6;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), 40>                   mUnk6369ec;
+    ::ll::UntypedStorage<4, 28>                                     mUnkdc4523;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 96)>                  mUnk8c2ce6;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UlpfecGenerator& operator=(UlpfecGenerator const&);
-    UlpfecGenerator(UlpfecGenerator const&);
-    UlpfecGenerator();
 
 public:
     // virtual functions
@@ -94,25 +119,44 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void ResetState();
-
     MCNAPI UlpfecGenerator(::webrtc::Environment const& env, ::std::unique_ptr<::webrtc::ForwardErrorCorrection> fec);
 
     MCNAPI UlpfecGenerator(::webrtc::Environment const& env, int red_payload_type, int ulpfec_payload_type);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::webrtc::FecProtectionParams const& CurrentParams() const;
+
+    MCNAPI bool ExcessOverheadBelowMax() const;
+
+    MCNAPI bool MinimumMediaPacketsReached() const;
+
+    MCNAPI int Overhead() const;
+#endif
+
+    MCNAPI void ResetState();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UlpfecGenerator& operator=(UlpfecGenerator const&);
+    UlpfecGenerator();
+    UlpfecGenerator(UlpfecGenerator const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::Environment const& env, ::std::unique_ptr<::webrtc::ForwardErrorCorrection> fec);
+    MCNAPI void*
+    $constructor(::webrtc::Environment const& env, ::std::unique_ptr<::webrtc::ForwardErrorCorrection> fec);
 
-    MCNAPI void* $ctor(::webrtc::Environment const& env, int red_payload_type, int ulpfec_payload_type);
+    MCNAPI void* $constructor(::webrtc::Environment const& env, int red_payload_type, int ulpfec_payload_type);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -136,8 +180,6 @@ public:
     MCNAPI ::webrtc::DataRate $CurrentFecRate() const;
 
     MCNAPI ::std::optional<::webrtc::RtpState> $GetRtpState();
-
-
     // NOLINTEND
 
 public:

@@ -11,8 +11,8 @@ class ConnectError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                     mSessionId;
-    ::ll::TypedStorage<4, 4, ::NetherNet::ESessionError> mError;
+    uint64                     mSessionId;
+    ::NetherNet::ESessionError mError;
     // NOLINTEND
 };
 

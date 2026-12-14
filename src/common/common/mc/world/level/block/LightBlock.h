@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/block/BlockRenderLayer.h"
 #include "mc/world/level/block/BlockSupportType.h"
 #include "mc/world/level/block/BlockType.h"
@@ -17,20 +16,17 @@ class BlockPos;
 class BlockSource;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
-struct ActorBlockSyncMessage;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
+struct ActorBlockSyncMessage;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class LightBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString const> mNextLightLevel;
+    ::HashedString const mNextLightLevel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LightBlock();
 
 public:
     // virtual functions
@@ -72,6 +68,8 @@ public:
         ::BlockPos const&    pos,
         ::BlockType const&   newBlock
     ) const /*override*/;
+
+    virtual ~LightBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -83,9 +81,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LightBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::HashedString const& nextLightLevel);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::HashedString const& nextLightLevel);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -128,8 +140,6 @@ public:
         ::BlockPos const&    pos,
         ::BlockType const&   newBlock
     ) const;
-
-
     // NOLINTEND
 
 public:

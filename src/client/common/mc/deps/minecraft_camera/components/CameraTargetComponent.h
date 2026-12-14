@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec2.h"
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 
 // auto generated forward declare list
@@ -18,20 +19,20 @@ struct CameraTargetComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                        mIsOutOfRange;
-    ::ll::TypedStorage<1, 1, bool>                        mSnappedToTarget;
-    ::ll::TypedStorage<1, 1, bool>                        mFoundActor;
-    ::ll::TypedStorage<8, 8, int64>                       mTargetActorId;
-    ::ll::TypedStorage<4, 8, ::Vec2>                      mCurrentRotation;
-    ::ll::TypedStorage<4, 8, ::Vec2>                      mInitialRotation;
-    ::ll::TypedStorage<4, 8, ::Vec2>                      mVerticalRotationLimits;
-    ::ll::TypedStorage<4, 8, ::Vec2>                      mOffset2DRotation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                     mAverageRotLimitOrientation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                     mCurrentCameraOrientation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                     mInitialCameraOrientation;
-    ::ll::TypedStorage<4, 12, ::Vec3>                     mInitialTargetCenterOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3>                     mTargetCenterOffset;
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mTargetEntity;
+    bool                       mIsOutOfRange;
+    bool                       mSnappedToTarget;
+    bool                       mFoundActor;
+    int64                      mTargetActorId;
+    ::Vec2                     mCurrentRotation;
+    ::Vec2                     mInitialRotation;
+    ::Vec2                     mVerticalRotationLimits;
+    ::Vec2                     mOffset2DRotation;
+    ::Vec3                     mAverageRotLimitOrientation;
+    ::Vec3                     mCurrentCameraOrientation;
+    ::Vec3                     mInitialCameraOrientation;
+    ::Vec3                     mInitialTargetCenterOffset;
+    ::Vec3                     mTargetCenterOffset;
+    ::WeakRef<::EntityContext> mTargetEntity;
     // NOLINTEND
 };
 

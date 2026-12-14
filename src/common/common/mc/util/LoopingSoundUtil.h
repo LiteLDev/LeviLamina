@@ -8,6 +8,7 @@ class Actor;
 // clang-format on
 
 namespace LoopingSoundUtil {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void registerRidingLoopingSound(::Actor const& actor, uint64& soundHandle, ::std::string const& loopingSound);

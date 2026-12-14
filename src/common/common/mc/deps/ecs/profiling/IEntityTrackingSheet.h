@@ -9,13 +9,21 @@
 // auto generated forward declare list
 // clang-format off
 class EntityId;
-struct TickingSystemId;
+#if !defined(LL_PLAT_A)
 namespace Bedrock::Profiling { class PerfClock; }
+#endif
+struct TickingSystemId;
 // clang-format on
 
 namespace ECS::Profiling {
 
 class IEntityTrackingSheet {
+public:
+    // IEntityTrackingSheet inner types define
+#if !defined(LL_PLAT_A)
+    using Clock = ::Bedrock::Profiling::PerfClock;
+#endif
+
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -46,6 +54,12 @@ public:
         ::std::vector<
             ::Bedrock::small_vector<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>, 400>>>
     exportData() const = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IEntityTrackingSheet() = default;
     // NOLINTEND
 };
 

@@ -17,29 +17,23 @@ class TargetGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                          mMob;
-    ::ll::TypedStorage<1, 1, bool>                            mAttackOwner;
-    ::ll::TypedStorage<1, 1, bool>                            mMustReach;
-    ::ll::TypedStorage<1, 1, bool>                            mGlobalMustSee;
-    ::ll::TypedStorage<1, 1, bool>                            mTargetMustSee;
-    ::ll::TypedStorage<4, 4, int>                             mTargetMustSeeForgetTicks;
-    ::ll::TypedStorage<1, 1, bool>                            mFilterFailure;
-    ::ll::TypedStorage<4, 4, int>                             mFilterFailureTicks;
-    ::ll::TypedStorage<4, 4, int>                             mGlobalMustSeeForgetTicks;
-    ::ll::TypedStorage<4, 4, int>                             mPersistTargetTicks;
-    ::ll::TypedStorage<4, 4, int>                             mReachCache;
-    ::ll::TypedStorage<4, 4, int>                             mReachCacheTime;
-    ::ll::TypedStorage<4, 4, int>                             mUnseenTicks;
-    ::ll::TypedStorage<4, 4, float>                           mWithinDefault;
-    ::ll::TypedStorage<1, 1, bool>                            mReevaluateTarget;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MobDescriptor>> mTargetTypes;
+    ::Mob&                         mMob;
+    bool                           mAttackOwner;
+    bool                           mMustReach;
+    bool                           mGlobalMustSee;
+    bool                           mTargetMustSee;
+    int                            mTargetMustSeeForgetTicks;
+    bool                           mFilterFailure;
+    int                            mFilterFailureTicks;
+    int                            mGlobalMustSeeForgetTicks;
+    int                            mPersistTargetTicks;
+    int                            mReachCache;
+    int                            mReachCacheTime;
+    int                            mUnseenTicks;
+    float                          mWithinDefault;
+    bool                           mReevaluateTarget;
+    ::std::vector<::MobDescriptor> mTargetTypes;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TargetGoal& operator=(TargetGoal const&);
-    TargetGoal(TargetGoal const&);
-    TargetGoal();
 
 public:
     // virtual functions
@@ -64,12 +58,32 @@ public:
         ::MobDescriptor const** outDescriptorMatch
     );
 
+#if !defined(LL_PLAT_A)
     virtual ~TargetGoal() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~TargetGoal() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI TargetGoal(
+        ::Mob&          pathMob,
+        ::std::string   name,
+        ::GoalId const& goalId,
+        bool            mustSee,
+        int             mustSeeForgetTicks,
+        bool            mustReach,
+        float           withinDefault,
+        bool            attackOwner,
+        int             persistTargetTicks
+    );
+#endif
+
     MCNAPI TargetGoal(
         ::Mob&                                pathMob,
         ::std::string                         name,
@@ -85,16 +99,64 @@ public:
 
     MCNAPI bool _canAttack(::Actor* target, bool allowInvulnerable, ::MobDescriptor const** outDescriptorMatch);
 
-    MCNAPI bool _canReach(::Actor& target);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool _canReach(::Actor& target);
 
-    MCAPI bool
-    _matchesTargetTypes(::Mob* testMob, ::Actor* target, bool mustSee, ::MobDescriptor const** outDescriptorMatch);
+#if defined(LL_PLAT_A)
+    MCNAPI bool _canReachAfterDelay(::Actor& target);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _matchesTargetTypes(::Mob* testMob, ::Actor* target, bool mustSee, ::MobDescriptor const** outDescriptorMatch);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TargetGoal(::Mob&, bool, int, bool, float, bool, int);
+
+#if !defined(LL_PLAT_A)
+    TargetGoal(
+        ::Mob&          pathMob,
+        ::std::string   name,
+        ::GoalId const& goalId,
+        bool            mustSee,
+        int             mustSeeForgetTicks,
+        bool            mustReach,
+        float           withinDefault,
+        bool            attackOwner,
+        int             persistTargetTicks
+    );
+#endif
+
+    TargetGoal(::Mob&, ::std::vector<::MobDescriptor> const&, bool, int, bool, float, bool, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TargetGoal& operator=(TargetGoal const&);
+    TargetGoal();
+    TargetGoal(TargetGoal const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Mob&          pathMob,
+        ::std::string   name,
+        ::GoalId const& goalId,
+        bool            mustSee,
+        int             mustSeeForgetTicks,
+        bool            mustReach,
+        float           withinDefault,
+        bool            attackOwner,
+        int             persistTargetTicks
+    );
+#endif
+
+    MCNAPI void* $constructor(
         ::Mob&                                pathMob,
         ::std::string                         name,
         ::GoalId const&                       goalId,
@@ -111,7 +173,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -136,8 +198,6 @@ public:
         bool                    mustSee,
         ::MobDescriptor const** outDescriptorMatch
     );
-
-
     // NOLINTEND
 
 public:

@@ -21,21 +21,15 @@ class AdmireItemGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                 mMob;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mSoundEvent;
-    ::ll::TypedStorage<4, 8, ::FloatRange>                           mSoundIntervalRange;
-    ::ll::TypedStorage<8, 8, ::Tick>                                 mNextSoundEventTick;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>             mOnStartEvent;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>             mOnStopEvent;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                          mItemStackPicked;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>                       mItemOwner;
+    ::Mob&                                 mMob;
+    ::SharedTypes::Legacy::LevelSoundEvent mSoundEvent;
+    ::FloatRange                           mSoundIntervalRange;
+    ::Tick                                 mNextSoundEventTick;
+    ::ActorDefinitionTrigger               mOnStartEvent;
+    ::ActorDefinitionTrigger               mOnStopEvent;
+    ::ItemStack                            mItemStackPicked;
+    ::WeakEntityRef                        mItemOwner;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AdmireItemGoal& operator=(AdmireItemGoal const&);
-    AdmireItemGoal(AdmireItemGoal const&);
-    AdmireItemGoal();
 
 public:
     // virtual functions
@@ -51,6 +45,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~AdmireItemGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -60,9 +56,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit AdmireItemGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AdmireItemGoal& operator=(AdmireItemGoal const&);
+    AdmireItemGoal();
+    AdmireItemGoal(AdmireItemGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -79,8 +97,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

@@ -16,31 +16,25 @@ class BitrateEstimator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk8e9e4b;
-    ::ll::UntypedStorage<8, 96> mUnk2c6877;
-    ::ll::UntypedStorage<8, 96> mUnk43e25d;
-    ::ll::UntypedStorage<8, 80> mUnk34b00d;
-    ::ll::UntypedStorage<8, 80> mUnk2036c1;
-    ::ll::UntypedStorage<8, 80> mUnk3d7b0d;
-    ::ll::UntypedStorage<8, 80> mUnk3e5322;
-    ::ll::UntypedStorage<8, 80> mUnk6fa8cd;
-    ::ll::UntypedStorage<8, 80> mUnk6b2c33;
-    ::ll::UntypedStorage<8, 8>  mUnk52e947;
-    ::ll::UntypedStorage<8, 8>  mUnk53aace;
-    ::ll::UntypedStorage<4, 4>  mUnk275276;
-    ::ll::UntypedStorage<4, 4>  mUnk41b53e;
+    ::ll::UntypedStorage<4, 4>                     mUnkfc27c6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 80)> mUnk81c881;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 80)> mUnk117c51;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnka56670;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk3fccd9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnke9c077;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnka78c2e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk33c390;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk61735e;
+    ::ll::UntypedStorage<8, 8>                     mUnk52e947;
+    ::ll::UntypedStorage<8, 8>                     mUnk53aace;
+    ::ll::UntypedStorage<4, 4>                     mUnk9a4efd;
+    ::ll::UntypedStorage<4, 4>                     mUnk7aeb52;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BitrateEstimator& operator=(BitrateEstimator const&);
-    BitrateEstimator(BitrateEstimator const&);
-    BitrateEstimator();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BitrateEstimator() = default;
+    virtual ~BitrateEstimator();
 
     virtual void Update(::webrtc::Timestamp at_time, ::webrtc::DataSize amount, bool in_alr);
 
@@ -55,12 +49,32 @@ public:
     MCNAPI explicit BitrateEstimator(::webrtc::FieldTrialsView const* key_value_config);
 
     MCNAPI ::std::optional<::webrtc::DataRate> PeekRate() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI float UpdateWindow(int64 now_ms, int bytes, int rate_window_ms, bool* is_small_sample);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BitrateEstimator& operator=(BitrateEstimator const&);
+    BitrateEstimator();
+    BitrateEstimator(BitrateEstimator const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::FieldTrialsView const* key_value_config);
+    MCNAPI void* $constructor(::webrtc::FieldTrialsView const* key_value_config);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -71,8 +85,6 @@ public:
     MCNAPI ::std::optional<::webrtc::DataRate> $bitrate() const;
 
     MCNAPI void $ExpectFastRateChange();
-
-
     // NOLINTEND
 
 public:

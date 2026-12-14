@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,27 +17,21 @@ class CloudStorageInformationQuery : public ::OreUI::QueryBase<::OreUI::CloudSto
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Social::IUserManager&>                           mUserManager;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>           mLastUpdate;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                   mIsCloudStorageSupported;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<uint64, uint64>>               mStorageSize;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<uint64, uint64>>               mStorageUsed;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mStorageAvailableSize;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<float, float>>                 mStoragePercentage;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                   mIsStorageFull;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                   mIsStorageLow;
+    ::Social::IUserManager&                          mUserManager;
+    ::std::chrono::steady_clock::time_point          mLastUpdate;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsCloudStorageSupported;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mStorageSize;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mStorageUsed;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mStorageAvailableSize;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mStoragePercentage;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsStorageFull;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsStorageLow;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CloudStorageInformationQuery& operator=(CloudStorageInformationQuery const&);
-    CloudStorageInformationQuery(CloudStorageInformationQuery const&);
-    CloudStorageInformationQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CloudStorageInformationQuery() /*override*/ = default;
+    virtual ~CloudStorageInformationQuery() /*override*/;
 
     virtual void update(double) /*override*/;
     // NOLINTEND
@@ -52,15 +45,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CloudStorageInformationQuery& operator=(CloudStorageInformationQuery const&);
+    CloudStorageInformationQuery();
+    CloudStorageInformationQuery(CloudStorageInformationQuery const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $update(double);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

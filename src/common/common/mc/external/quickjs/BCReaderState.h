@@ -6,26 +6,29 @@ struct BCReaderState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk1a9462;
-    ::ll::UntypedStorage<8, 8> mUnk24ca5d;
-    ::ll::UntypedStorage<8, 8> mUnk50ab4d;
-    ::ll::UntypedStorage<8, 8> mUnk4121a2;
-    ::ll::UntypedStorage<4, 4> mUnk467924;
-    ::ll::UntypedStorage<4, 4> mUnk83065d;
-    ::ll::UntypedStorage<8, 8> mUnk4deabd;
-    ::ll::UntypedStorage<4, 4> mUnke7ebc7;
-    int                        mUnk38e70c : 8;
-    int                        mUnkc90e8d : 8;
-    int                        mUnk5da76d : 8;
-    int                        mUnk5592e7 : 8;
-    ::ll::UntypedStorage<8, 8> mUnkf479a7;
-    ::ll::UntypedStorage<4, 4> mUnk5b88bf;
-    ::ll::UntypedStorage<4, 4> mUnk3f6386;
+    ::ll::UntypedStorage<8, 8> mUnk2ad028;
+    ::ll::UntypedStorage<8, 8> mUnka02b46;
+    ::ll::UntypedStorage<8, 8> mUnkac905d;
+    ::ll::UntypedStorage<8, 8> mUnk7df3c2;
+    ::ll::UntypedStorage<4, 4> mUnk1060a8;
+    ::ll::UntypedStorage<4, 4> mUnk6b082b;
+    ::ll::UntypedStorage<8, 8> mUnk19b5de;
+    ::ll::UntypedStorage<4, 4> mUnk5a70e5;
+    int                        mUnk3058e5 : 8;
+    int                        mUnk2f5c7a : 8;
+    int                        mUnkd4feb0 : 8;
+    int                        mUnk9fd351 : 8;
+    ::ll::UntypedStorage<8, 8> mUnkb87009;
+    ::ll::UntypedStorage<4, 4> mUnk5e5d97;
+    ::ll::UntypedStorage<4, 4> mUnkfbdc73;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     BCReaderState& operator=(BCReaderState const&);
-    BCReaderState(BCReaderState const&);
     BCReaderState();
+#endif
+    // NOLINTEND
 };

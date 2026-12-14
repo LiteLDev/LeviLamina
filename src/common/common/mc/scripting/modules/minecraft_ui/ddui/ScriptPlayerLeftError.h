@@ -16,19 +16,32 @@ class ScriptPlayerLeftError : public ::Scripting::BaseError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkc9724f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk5c6241;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPlayerLeftError& operator=(ScriptPlayerLeftError const&);
-    ScriptPlayerLeftError(ScriptPlayerLeftError const&);
-    ScriptPlayerLeftError();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptPlayerLeftError(::std::string formId);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ScriptPlayerLeftError();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptPlayerLeftError& operator=(ScriptPlayerLeftError const&);
+    ScriptPlayerLeftError();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptPlayerLeftError& operator=(ScriptPlayerLeftError const&);
+    ScriptPlayerLeftError();
+    ScriptPlayerLeftError(ScriptPlayerLeftError const&);
+#endif
     // NOLINTEND
 
 public:
@@ -40,7 +53,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string formId);
+    MCNAPI void* $constructor(::std::string formId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

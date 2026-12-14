@@ -19,17 +19,11 @@ class StunBindingRequest : public ::webrtc::StunRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk1e7e52;
-    ::ll::UntypedStorage<8, 80> mUnkafac92;
-    ::ll::UntypedStorage<8, 8>  mUnk3fffff;
-    ::ll::UntypedStorage<1, 1>  mUnk13f392;
+    ::ll::UntypedStorage<8, 8>                     mUnkd3fb76;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkfe8d74;
+    ::ll::UntypedStorage<8, 8>                     mUnk33229f;
+    ::ll::UntypedStorage<1, 1>                     mUnk13f392;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StunBindingRequest& operator=(StunBindingRequest const&);
-    StunBindingRequest(StunBindingRequest const&);
-    StunBindingRequest();
 
 public:
     // virtual functions
@@ -59,14 +53,30 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StunBindingRequest& operator=(StunBindingRequest const&);
+    StunBindingRequest();
+    StunBindingRequest(StunBindingRequest const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::UDPPort*             port,
         ::webrtc::SocketAddress const& addr,
         ::webrtc::Timestamp            start_time,
         bool                           is_keepalive
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -81,8 +91,6 @@ public:
     MCNAPI void $OnErrorResponse(::webrtc::StunMessage* response);
 
     MCNAPI void $OnTimeout();
-
-
     // NOLINTEND
 
 public:

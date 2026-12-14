@@ -4,10 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/nether_net/lan/AesAdapter.h"
-#include "mc/deps/nether_net/utils/ErrorOr.h"
+#include "mc/external/sigslot/has_slots.h"
+#include "mc/external/webrtc/AsyncSocketAdapter.h"
+#include "mc/external/webrtc/Socket.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace NetherNet { template <typename T0, typename T1> struct ErrorOr; }
 namespace webrtc { class SocketAddress; }
 // clang-format on
 
@@ -17,14 +20,8 @@ class OpenSSLAesAdapter : public ::NetherNet::AesAdapter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkeafa02;
+    ::ll::UntypedStorage<8, 8> mUnk518820;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OpenSSLAesAdapter& operator=(OpenSSLAesAdapter const&);
-    OpenSSLAesAdapter(OpenSSLAesAdapter const&);
-    OpenSSLAesAdapter();
 
 public:
     // virtual functions
@@ -38,6 +35,30 @@ public:
     virtual int Recv(void* pv, uint64 cb, int64* timestamp) /*override*/;
 
     virtual int RecvFrom(void* pv, uint64 cb, ::webrtc::SocketAddress* paddr, int64* timestamp) /*override*/;
+
+    virtual ~OpenSSLAesAdapter() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit OpenSSLAesAdapter(::std::unique_ptr<::webrtc::Socket>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OpenSSLAesAdapter& operator=(OpenSSLAesAdapter const&);
+    OpenSSLAesAdapter();
+    OpenSSLAesAdapter(OpenSSLAesAdapter const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -52,8 +73,16 @@ public:
     MCNAPI int $Recv(void* pv, uint64 cb, int64* timestamp);
 
     MCNAPI int $RecvFrom(void* pv, uint64 cb, ::webrtc::SocketAddress* paddr, int64* timestamp);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForhas_slots();
+#endif
     // NOLINTEND
 };
 

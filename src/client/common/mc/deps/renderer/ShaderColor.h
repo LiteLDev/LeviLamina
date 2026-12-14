@@ -9,7 +9,15 @@ class ShaderColor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::mce::Color> color;
-    ::ll::TypedStorage<1, 1, bool>          dirty;
+    ::mce::Color color;
+    bool         dirty;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void setColor(::mce::Color const& color);
+#endif
     // NOLINTEND
 };

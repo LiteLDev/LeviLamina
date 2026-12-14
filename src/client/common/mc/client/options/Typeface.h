@@ -2,4 +2,8 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-enum class Typeface : int {};
+enum class Typeface : int {
+    Mojangles = 0,
+    NotoSans  = 1,
+    Count     = 2,
+};

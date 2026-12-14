@@ -13,6 +13,7 @@ namespace Json { class Value; }
 // clang-format on
 
 namespace JsonPackUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::pair<::Json::Value const, ::PackParseErrorType>
@@ -44,6 +45,17 @@ MCNAPI ::std::pair<::Json::Value const, ::PackParseErrorType> readValueAndReport
 );
 
 MCNAPI ::std::string stringizePath(::std::vector<::std::string> const& pathElements);
+
+#if defined(LL_PLAT_A)
+MCNAPI int readIntAndReport(
+    ::Json::Value const&          parent,
+    ::std::string const&          element,
+    ::std::vector<::std::string>& errorPath,
+    ::PackReport&                 report,
+    bool                          optional,
+    int                           defaultVal
+);
+#endif
 // NOLINTEND
 
 } // namespace JsonPackUtils

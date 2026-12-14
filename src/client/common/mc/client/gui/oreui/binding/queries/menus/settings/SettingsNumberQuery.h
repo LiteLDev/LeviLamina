@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/queries/menus/settings/CommonProperties.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -20,25 +19,20 @@ class SettingsNumberQuery : public ::OreUI::QueryBase<::OreUI::SettingsNumberQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Settings::IRegistry>> mSettingsRegistry;
-    ::ll::TypedStorage<8, 784, ::OreUI::CommonProperties>               mCommonProperties;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<double, double>>       mValue;
-    ::ll::TypedStorage<8, 208, ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>>
-                                                                                                    mValueText;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<double, double>>                                   mMin;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<double, double>>                                   mMax;
-    ::ll::TypedStorage<8, 184, ::OreUI::Property<::std::optional<double>, ::std::optional<double>>> mStep;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mSettingsChangedSubscription;
+    ::std::shared_ptr<::Settings::IRegistry>         mSettingsRegistry;
+    ::OreUI::CommonProperties                        mCommonProperties;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mValue;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mValueText;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mMin;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mMax;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(160, 184)> mStep;
+    ::Bedrock::PubSub::Subscription                  mSettingsChangedSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SettingsNumberQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SettingsNumberQuery() /*override*/ = default;
+    virtual ~SettingsNumberQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -50,9 +44,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SettingsNumberQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client, ::std::string const& id);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client, ::std::string const& id);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

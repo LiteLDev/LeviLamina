@@ -19,14 +19,8 @@ class UnrecognizedChunkTypeCause : public ::dcsctp::Parameter,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkffe25c;
+    ::ll::UntypedStorage<8, 24> mUnk3973f4;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UnrecognizedChunkTypeCause& operator=(UnrecognizedChunkTypeCause const&);
-    UnrecognizedChunkTypeCause(UnrecognizedChunkTypeCause const&);
-    UnrecognizedChunkTypeCause();
 
 public:
     // virtual functions
@@ -39,6 +33,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit UnrecognizedChunkTypeCause(::std::vector<uchar>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UnrecognizedChunkTypeCause& operator=(UnrecognizedChunkTypeCause const&);
+    UnrecognizedChunkTypeCause();
+    UnrecognizedChunkTypeCause(UnrecognizedChunkTypeCause const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::dcsctp::UnrecognizedChunkTypeCause> Parse(::webrtc::ArrayView<uchar const> data);
@@ -47,7 +55,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -56,8 +64,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

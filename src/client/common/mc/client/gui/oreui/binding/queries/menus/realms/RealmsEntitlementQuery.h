@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -20,18 +19,20 @@ class RealmsEntitlementQuery : public ::OreUI::QueryBase<::OreUI::RealmsEntitlem
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>             mExpirationDate;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>             mFriendlyId;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int64, int64>>                             mRealmId;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                               mIsActive;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>                               mIsValid;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Realms::IRealmsEntitlements>> mRealmsEntitlements;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                                 mTaskGroup;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>             mExpirationDate;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>             mFriendlyId;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>             mRealmId;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>             mIsActive;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>             mIsValid;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::IRealmsEntitlements> mRealmsEntitlements;
+    ::TaskGroup                                                  mTaskGroup;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    RealmsEntitlementQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~RealmsEntitlementQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -40,9 +41,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsEntitlementQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game, int64 realmId);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game, int64 realmId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

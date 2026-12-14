@@ -19,45 +19,77 @@ class FacetRegistry : public ::OreUI::IFacetRegistry {
 public:
     // FacetRegistry inner types declare
     // clang-format off
-    struct FacetPrototype;
     struct FacetEntry;
+    struct FacetPrototype;
     // clang-format on
 
     // FacetRegistry inner types define
-    struct FacetPrototype {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string const>                                         name;
-        ::ll::TypedStorage<8, 64, ::std::function<::std::unique_ptr<::OreUI::IFacet>()> const> constructor;
-        // NOLINTEND
-    };
-
     struct FacetEntry {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                     name;
-        ::ll::TypedStorage<8, 32, ::std::string>                     id;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::IFacet>> facet;
-        ::ll::TypedStorage<1, 1, bool>                               isSuspended;
+        ::std::string                      name;
+        ::std::string                      id;
+        ::std::unique_ptr<::OreUI::IFacet> facet;
+        bool                               isSuspended;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~FacetEntry();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct FacetPrototype {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string const                                         name;
+        ::std::function<::std::unique_ptr<::OreUI::IFacet>()> const constructor;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~FacetPrototype();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::OreUI::FacetRegistryLocation>                         mLocation;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                          mUpdatingFacets;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FacetRegistry::FacetPrototype>> mFacetPrototypes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FacetRegistry::FacetEntry>>     mFacets;
-    ::ll::TypedStorage<1, 1, bool>                                                   mIsActivationDisabled;
+    ::OreUI::FacetRegistryLocation                        mLocation;
+    ::std::vector<::std::string>                          mUpdatingFacets;
+    ::std::vector<::OreUI::FacetRegistry::FacetPrototype> mFacetPrototypes;
+    ::std::vector<::OreUI::FacetRegistry::FacetEntry>     mFacets;
+    bool                                                  mIsActivationDisabled;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FacetRegistry() /*override*/ = default;
+    virtual ~FacetRegistry() /*override*/;
 
     virtual void registerFacet(
         ::std::string const&                                         name,
@@ -87,12 +119,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FacetRegistry(::OreUI::FacetRegistryLocation);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FacetRegistry();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void
-    $registerFacet(::std::string const& name, ::std::function<::std::unique_ptr<::OreUI::IFacet>()> const& constructor);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $registerFacet(
+        ::std::string const&                                         name,
+        ::std::function<::std::unique_ptr<::OreUI::IFacet>()> const& constructor
+    );
 
-    MCAPI ::std::optional<::OreUI::IFacetRegistry::Error> $activateFacet(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::optional<::OreUI::IFacetRegistry::Error> $activateFacet(
         ::OreUI::FacetBinder&                                                                   binder,
         ::std::string const&                                                                    name,
         ::std::string const&                                                                    id,
@@ -111,6 +166,14 @@ public:
     MCNAPI ::std::vector<::std::string> const& $update(::OreUI::FacetBinder& binder);
 
     MCNAPI ::std::unordered_map<::std::string, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IFacet>> $getActiveFacets();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

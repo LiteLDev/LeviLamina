@@ -8,35 +8,45 @@ class StringBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk9fea8c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkbca843;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StringBuilder& operator=(StringBuilder const&);
-    StringBuilder(StringBuilder const&);
-    StringBuilder();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~StringBuilder();
+#endif
+
     MCNAPI ::webrtc::StringBuilder& AppendFormat(char const* fmt, ...);
 
     MCNAPI ::webrtc::StringBuilder& operator<<(int i);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::webrtc::StringBuilder& operator<<(uint i);
-
-    MCNAPI ::webrtc::StringBuilder& operator<<(ulong i);
+#endif
 
     MCNAPI ::webrtc::StringBuilder& operator<<(uint64 i);
+    // NOLINTEND
 
-    MCNAPI ~StringBuilder();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StringBuilder() = default;
+
+    explicit StringBuilder(::std::string_view);
+
+    StringBuilder(::webrtc::StringBuilder const&) = default;
+
+    ::webrtc::StringBuilder& operator=(::webrtc::StringBuilder const&) = default;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

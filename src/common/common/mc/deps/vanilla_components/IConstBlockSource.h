@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/deps/shared_types/v1_26_20/block/MaterialType.h"
 
 // auto generated forward declare list
@@ -17,9 +16,10 @@ class GetCollisionShapeInterface;
 class LevelChunk;
 class Material;
 class Vec3;
+namespace BlockSourceVisitor { struct CollisionShape; }
 struct Bounds;
 struct DimensionType;
-namespace BlockSourceVisitor { struct CollisionShape; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class IConstBlockSource {

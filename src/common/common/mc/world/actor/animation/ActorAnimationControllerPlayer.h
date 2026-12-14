@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/string/HashedString.h"
 #include "mc/world/actor/SkeletalHierarchyIndex.h"
 #include "mc/world/actor/animation/ActorAnimationControllerPtr.h"
 #include "mc/world/actor/animation/ActorAnimationPlayer.h"
@@ -16,30 +15,26 @@ class AnimationComponent;
 class ApplyAnimationContext;
 class BoneOrientation;
 class ExpressionNode;
+class HashedString;
 class RenderParams;
-struct AnimationVisitor;
 namespace Util { struct HashStringHashGreater; }
+struct AnimationVisitor;
 // clang-format on
 
 class ActorAnimationControllerPlayer : public ::ActorAnimationPlayer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::ActorAnimationControllerPtr> mAnimationControllerPtr;
-    ::ll::TypedStorage<4, 4, int>                            mCurrStateIndex;
-    ::ll::TypedStorage<4, 4, int>                            mLastStateIndex;
-    ::ll::TypedStorage<4, 4, int>                            mNextStateIndex;
-    ::ll::TypedStorage<4, 4, int>                            mBlendTransitionStateIndex;
-    ::ll::TypedStorage<4, 4, float>                          mBlendTransitionTime;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ActorAnimationControllerStatePlayer>>>
-        mAnimationControllerStatePlayers;
-    ::ll::TypedStorage<8, 8, ::std::unordered_map<::HashedString, ::HashedString> const*> mActorParticleEffectMap;
-    ::ll::TypedStorage<8, 8, ::std::unordered_map<::HashedString, ::std::string> const*>  mActorSoundEffectMap;
+    ::ActorAnimationControllerPtr                                           mAnimationControllerPtr;
+    int                                                                     mCurrStateIndex;
+    int                                                                     mLastStateIndex;
+    int                                                                     mNextStateIndex;
+    int                                                                     mBlendTransitionStateIndex;
+    float                                                                   mBlendTransitionTime;
+    ::std::vector<::std::shared_ptr<::ActorAnimationControllerStatePlayer>> mAnimationControllerStatePlayers;
+    ::std::unordered_map<::HashedString, ::HashedString> const*             mActorParticleEffectMap;
+    ::std::unordered_map<::HashedString, ::std::string> const*              mActorSoundEffectMap;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorAnimationControllerPlayer();
 
 public:
     // virtual functions
@@ -69,6 +64,8 @@ public:
     virtual ::HashedString const& getRawName() const /*override*/;
 
     virtual void visit(::AnimationVisitor&& dispatcher) /*override*/;
+
+    virtual ~ActorAnimationControllerPlayer() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -82,15 +79,43 @@ public:
         ::std::set<::HashedString, ::Util::HashStringHashGreater>& animationControllerNameStack
     );
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void applyStateAnimationToPose(
+        ::ApplyAnimationContext const&                                                    applyContext,
+        ::RenderParams&                                                                   renderParams,
+        ::std::unordered_map<::SkeletalHierarchyIndex, ::std::vector<::BoneOrientation>>& destBoneOrientationsMap,
+        float                                                                             blendWeight
+    );
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::ActorAnimationControllerStatePlayer>
     getStatePlayer(::HashedString const& stateName, ::AnimationComponent& animationComponent, bool createIfMissing);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setNextState(::HashedString const& stateName);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorAnimationControllerPlayer(::ActorAnimationControllerPlayer&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorAnimationControllerPlayer& operator=(ActorAnimationControllerPlayer const&);
+    ActorAnimationControllerPlayer();
+    ActorAnimationControllerPlayer(ActorAnimationControllerPlayer const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void blendViaShortestPath(
         ::std::unordered_map<::SkeletalHierarchyIndex, ::std::vector<::BoneOrientation>>& destBoneOrientationsMap,
         ::std::unordered_map<::SkeletalHierarchyIndex, ::std::vector<::BoneOrientation>> const&
@@ -100,12 +125,13 @@ public:
         float blendInWeight,
         float blendWeight
     );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::HashedString const&                                      friendlyName,
         ::ActorAnimationControllerPtr const&                       animationControllerPtr,
         ::AnimationComponent&                                      animationComponent,
@@ -115,9 +141,18 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $applyToPose(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $applyToPose(
         ::ApplyAnimationContext const&                                                    applyContext,
         ::RenderParams&                                                                   renderParams,
         ::std::unordered_map<::SkeletalHierarchyIndex, ::std::vector<::BoneOrientation>>& destBoneOrientationsMap,
@@ -140,7 +175,13 @@ public:
     MCNAPI ::HashedString const& $getRawName() const;
 
     MCNAPI void $visit(::AnimationVisitor&& dispatcher);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

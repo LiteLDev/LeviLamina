@@ -13,16 +13,18 @@ namespace br::spawn {
 struct LocalMobCapCalc {
 public:
     // LocalMobCapCalc inner types define
+#if !defined(LL_PLAT_A)
     using MobCounts = ::std::array<int, 8>;
 
     using PlayerList = ::std::vector<::Player const*>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockSource*>                                                      mRegion;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::tuple<int64, ::std::vector<::Player const*>>>> mPlayersNearChunk;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::tuple<::Player const*, ::std::array<int, 8>>>> mMobCounts;
+    ::BlockSource*                                                     mRegion;
+    ::std::vector<::std::tuple<int64, ::std::vector<::Player const*>>> mPlayersNearChunk;
+    ::std::vector<::std::tuple<::Player const*, ::std::array<int, 8>>> mMobCounts;
     // NOLINTEND
 };
 

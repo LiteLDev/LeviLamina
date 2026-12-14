@@ -2,11 +2,26 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+class Matrix;
+// clang-format on
+
 struct MolangMatrix {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 64, float[4][4]> mMatrix;
+    float mMatrix[4][4];
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MolangMatrix() = default;
+
+    explicit MolangMatrix(::Matrix const&);
+
+    explicit MolangMatrix(::glm::mat4x4 const&);
     // NOLINTEND
 
 public:

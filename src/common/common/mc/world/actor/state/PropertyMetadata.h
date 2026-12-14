@@ -20,10 +20,22 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                   mName;
-    ::ll::TypedStorage<1, 1, ::PropertyMetadata::ContainedType> mType;
-    ::ll::TypedStorage<8, 8, uint64>                            mOverallIndex;
-    ::ll::TypedStorage<8, 8, uint64>                            mTypeArrayIndex;
-    ::ll::TypedStorage<1, 1, bool>                              mClientSync;
+    ::HashedString                    mName;
+    ::PropertyMetadata::ContainedType mType;
+    uint64                            mOverallIndex;
+    uint64                            mTypeArrayIndex;
+    bool                              mClientSync;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PropertyMetadata(::HashedString const&, ::PropertyMetadata::ContainedType, uint64, uint64, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PropertyMetadata();
     // NOLINTEND
 };

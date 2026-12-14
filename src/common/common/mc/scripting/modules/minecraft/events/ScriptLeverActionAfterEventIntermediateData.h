@@ -9,6 +9,8 @@
 // auto generated forward declare list
 // clang-format off
 class Dimension;
+class Player;
+struct LeverActionEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -17,17 +19,24 @@ struct ScriptLeverActionAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Dimension&>                                                mDimension;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                 mPos;
-    ::ll::TypedStorage<8, 104, ::std::optional<::ScriptModuleMinecraft::ScriptActorData>> mPlayer;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsPowered;
+    ::Dimension&                                              mDimension;
+    ::BlockPos                                                mPos;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorData> mPlayer;
+    bool                                                      mIsPowered;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptLeverActionAfterEventIntermediateData(::LeverActionEvent const&, ::Player const*);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptLeverActionAfterEventIntermediateData& operator=(ScriptLeverActionAfterEventIntermediateData const&);
-    ScriptLeverActionAfterEventIntermediateData(ScriptLeverActionAfterEventIntermediateData const&);
     ScriptLeverActionAfterEventIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

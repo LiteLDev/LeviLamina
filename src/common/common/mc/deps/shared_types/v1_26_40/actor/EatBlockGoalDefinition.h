@@ -21,61 +21,86 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mEatBlock;
-        ::ll::TypedStorage<8, 32, ::std::string> mReplaceBlock;
+        ::std::string mEatBlock;
+        ::std::string mReplaceBlock;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        EatAndReplaceBlockPair& operator=(EatAndReplaceBlockPair const&);
-        EatAndReplaceBlockPair();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI EatAndReplaceBlockPair(::SharedTypes::v1_26_40::EatBlockGoalDefinition::EatAndReplaceBlockPair const&);
+#endif
 
         MCNAPI ~EatAndReplaceBlockPair();
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::SharedTypes::v1_26_40::EatBlockGoalDefinition::EatAndReplaceBlockPair const&) const;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        EatAndReplaceBlockPair& operator=(EatAndReplaceBlockPair const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::SharedTypes::v1_26_40::EatBlockGoalDefinition::EatAndReplaceBlockPair const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::SharedTypes::v1_26_40::EatBlockGoalDefinition::EatAndReplaceBlockPair const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                              mTimeUntilEat;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnEat;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode>             mSuccessChance;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_40::EatBlockGoalDefinition::EatAndReplaceBlockPair>>
-        mEatAndReplaceBlockPairs;
+    float                                                                                  mTimeUntilEat;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger                                       mOnEat;
+    ::SharedTypes::Legacy::ExpressionNode                                                  mSuccessChance;
+    ::std::vector<::SharedTypes::v1_26_40::EatBlockGoalDefinition::EatAndReplaceBlockPair> mEatAndReplaceBlockPairs;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EatBlockGoalDefinition& operator=(EatBlockGoalDefinition const&);
-    EatBlockGoalDefinition(EatBlockGoalDefinition const&);
-    EatBlockGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI EatBlockGoalDefinition(::SharedTypes::v1_26_40::EatBlockGoalDefinition&&);
+#endif
+
+    MCNAPI ~EatBlockGoalDefinition();
 
     MCNAPI ::SharedTypes::v1_26_40::EatBlockGoalDefinition&
     operator=(::SharedTypes::v1_26_40::EatBlockGoalDefinition&&);
 
-    MCNAPI ~EatBlockGoalDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI EatBlockGoalDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EatBlockGoalDefinition& operator=(EatBlockGoalDefinition const&);
+    EatBlockGoalDefinition();
+    EatBlockGoalDefinition(EatBlockGoalDefinition const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    EatBlockGoalDefinition& operator=(EatBlockGoalDefinition const&);
+    EatBlockGoalDefinition(EatBlockGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -84,19 +109,27 @@ public:
     MCNAPI static ::std::vector<::SharedTypes::v1_26_40::EatBlockGoalDefinition::EatAndReplaceBlockPair> const&
     DEFAULT_EAT_AND_REPLACE_BLOCK_PAIR();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_40::EatBlockGoalDefinition&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_40::EatBlockGoalDefinition&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

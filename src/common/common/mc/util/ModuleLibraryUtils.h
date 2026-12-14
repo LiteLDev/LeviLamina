@@ -8,6 +8,7 @@ class ResourcePackManager;
 // clang-format on
 
 namespace ModuleLibraryUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::optional<::std::string>

@@ -9,13 +9,29 @@ struct OverworldBlendRules {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockType const*> const> mBendableBlocks;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockType const*> const> mNoShiftUpBlocks;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockType const*> const> mNoShiftDownBlocks;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockType const*> const> mFloatingOnWaterBlocks;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockType const*> const> mRemoveFloatingBlocksList;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockType const*> const> mLavaBlocks;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockType const*> const> mNotUnderwaterBlocks;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::BlockType const*> const> mWaterBlocks;
+    ::std::unordered_set<::BlockType const*> const mBendableBlocks;
+    ::std::unordered_set<::BlockType const*> const mNoShiftUpBlocks;
+    ::std::unordered_set<::BlockType const*> const mNoShiftDownBlocks;
+    ::std::unordered_set<::BlockType const*> const mFloatingOnWaterBlocks;
+    ::std::unordered_set<::BlockType const*> const mRemoveFloatingBlocksList;
+    ::std::unordered_set<::BlockType const*> const mLavaBlocks;
+    ::std::unordered_set<::BlockType const*> const mNotUnderwaterBlocks;
+    ::std::unordered_set<::BlockType const*> const mWaterBlocks;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~OverworldBlendRules();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

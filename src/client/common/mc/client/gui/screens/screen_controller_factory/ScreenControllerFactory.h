@@ -15,6 +15,7 @@ struct StoreDataDrivenScreenParams;
 // clang-format on
 
 namespace ScreenControllerFactory {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::unique_ptr<::IScreenControllerFactory> createScreenControllerFactory(

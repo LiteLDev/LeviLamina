@@ -13,8 +13,8 @@ struct RedstoneConductivityComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mRedstoneConductor;
-    ::ll::TypedStorage<1, 1, bool> mAllowsWireToStepDown;
+    bool mRedstoneConductor;
+    bool mAllowsWireToStepDown;
     // NOLINTEND
 
 public:
@@ -26,11 +26,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& AllowsWireStepDownId();
+#endif
 
     MCNAPI static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& RedstoneConductorId();
+#endif
     // NOLINTEND
 };
 

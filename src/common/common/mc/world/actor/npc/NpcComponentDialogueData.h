@@ -4,21 +4,23 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/WeakEntityRef.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
+#include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/actor/npc/INpcDialogueData.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
-struct ActorUniqueID;
 namespace npc { struct ActionContainer; }
+struct ActorUniqueID;
 // clang-format on
 
 struct NpcComponentDialogueData : public ::INpcDialogueData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mOwner;
-    ::ll::TypedStorage<1, 1, bool>             mIsRemoteFire;
+    ::WeakEntityRef mOwner;
+    bool            mIsRemoteFire;
     // NOLINTEND
 
 public:
@@ -45,12 +47,54 @@ public:
     virtual ::Actor const* getActor() const /*override*/;
 
     virtual bool isRemoteFire() /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~NpcComponentDialogueData() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI NpcComponentDialogueData(::WeakEntityRef npc, bool isRemoteFire);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NpcComponentDialogueData(::WeakEntityRef npc, bool isRemoteFire);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NpcComponentDialogueData();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::WeakEntityRef npc, bool isRemoteFire);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string const& $getDialogueText() const;
 
     MCNAPI ::std::string const& $getRawDialogueText() const;
@@ -73,13 +117,13 @@ public:
 
     MCNAPI bool $isRemoteFire();
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -13,7 +13,15 @@ struct Tags {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mTags;
+    ::std::vector<::std::string> mTags;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~Tags();
+#endif
     // NOLINTEND
 
 public:
@@ -26,6 +34,14 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::string_view const& NameId();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

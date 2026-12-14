@@ -13,14 +13,30 @@ struct UIItemPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GeometryAtlas::IItemHandle>> mItem;
-    ::ll::TypedStorage<4, 4, float>                                            mX;
-    ::ll::TypedStorage<4, 4, float>                                            mY;
-    ::ll::TypedStorage<4, 4, float>                                            mLightMultiplier;
-    ::ll::TypedStorage<4, 4, float>                                            mAlphaMultiplier;
-    ::ll::TypedStorage<4, 4, float>                                            mScale;
-    ::ll::TypedStorage<4, 4, int>                                              mFrame;
-    ::ll::TypedStorage<1, 1, bool>                                             mAllowAnimation;
+    ::std::shared_ptr<::GeometryAtlas::IItemHandle> mItem;
+    float                                           mX;
+    float                                           mY;
+    float                                           mLightMultiplier;
+    float                                           mAlphaMultiplier;
+    float                                           mScale;
+    int                                             mFrame;
+    bool                                            mAllowAnimation;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~UIItemPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

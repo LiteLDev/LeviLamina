@@ -10,9 +10,13 @@ class BlockType;
 // clang-format on
 
 namespace VanillaBlockActorFactory {
+
 // functions
 // NOLINTBEGIN
-MCAPI ::std::shared_ptr<::BlockActor> createBlockActor(::BlockPos const& pos, ::BlockType const& block);
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::BlockActor> createBlockActor(
+    ::BlockPos const&  pos,
+    ::BlockType const& block
+);
 // NOLINTEND
 
 } // namespace VanillaBlockActorFactory

@@ -8,7 +8,7 @@ struct ParticleSoundEffectEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mEventName;
+    ::std::string mEventName;
     // NOLINTEND
 };
 

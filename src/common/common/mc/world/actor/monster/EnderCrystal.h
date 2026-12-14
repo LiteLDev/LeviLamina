@@ -10,6 +10,9 @@
 class ActorDamageSource;
 class ActorDefinitionGroup;
 class ActorHurtResult;
+#if defined(LL_PLAT_A)
+class BlockPos;
+#endif
 class CompoundTag;
 class DataLoadHelper;
 class EntityContext;
@@ -21,13 +24,8 @@ class EnderCrystal : public ::Actor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::EnderCrystal&, ::ActorDamageSource const&)>>
-        mCrystalDamagedCallback;
+    ::std::function<void(::EnderCrystal&, ::ActorDamageSource const&)> mCrystalDamagedCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EnderCrystal();
 
 public:
     // virtual functions
@@ -44,6 +42,8 @@ public:
 
     virtual ::ActorHurtResult
     _hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters) /*override*/;
+
+    virtual ~EnderCrystal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,17 +55,35 @@ public:
         ::EntityContext&                   entityContext
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setBeamTarget(::BlockPos const& target);
+#endif
+
     MCNAPI void setCrystalDamagedCallback(::std::function<void(::EnderCrystal&, ::ActorDamageSource const&)> onDamaged);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EnderCrystal();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -83,8 +101,6 @@ public:
 
     MCNAPI ::ActorHurtResult
     $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
-
-
     // NOLINTEND
 
 public:

@@ -19,47 +19,52 @@ class ScriptActorFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                           mMinLevel;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                           mMaxLevel;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                         mMinVerticalRotation;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                         mMaxVerticalRotation;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                         mMinHorizontalRotation;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                         mMaxHorizontalRotation;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                mType;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mFamilies;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mTags;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>                mName;
-    ::ll::TypedStorage<4, 8, ::std::optional<::GameType>>                    mGameMode;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mExcludeTypes;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mExcludeFamilies;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mExcludeTags;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::string>>> mExcludeNames;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::GameType>>>    mExcludeGameModes;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::ScriptModuleMinecraft::ScriptScoreTargetSelectorOption>>>
-        mScoreOptions;
-    ::ll::
-        TypedStorage<8, 32, ::std::optional<::std::vector<::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption>>>
-            mPropertyOptions;
+    ::std::optional<int>                                                                        mMinLevel;
+    ::std::optional<int>                                                                        mMaxLevel;
+    ::std::optional<float>                                                                      mMinVerticalRotation;
+    ::std::optional<float>                                                                      mMaxVerticalRotation;
+    ::std::optional<float>                                                                      mMinHorizontalRotation;
+    ::std::optional<float>                                                                      mMaxHorizontalRotation;
+    ::std::optional<::std::string>                                                              mType;
+    ::std::optional<::std::vector<::std::string>>                                               mFamilies;
+    ::std::optional<::std::vector<::std::string>>                                               mTags;
+    ::std::optional<::std::string>                                                              mName;
+    ::std::optional<::GameType>                                                                 mGameMode;
+    ::std::optional<::std::vector<::std::string>>                                               mExcludeTypes;
+    ::std::optional<::std::vector<::std::string>>                                               mExcludeFamilies;
+    ::std::optional<::std::vector<::std::string>>                                               mExcludeTags;
+    ::std::optional<::std::vector<::std::string>>                                               mExcludeNames;
+    ::std::optional<::std::vector<::GameType>>                                                  mExcludeGameModes;
+    ::std::optional<::std::vector<::ScriptModuleMinecraft::ScriptScoreTargetSelectorOption>>    mScoreOptions;
+    ::std::optional<::std::vector<::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption>> mPropertyOptions;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptActorFilter();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptActorFilter(::ScriptModuleMinecraft::ScriptActorFilter&&);
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptActorFilter();
+#endif
 
     MCNAPI ScriptActorFilter(::ScriptModuleMinecraft::ScriptActorFilter const&);
 
-    MCNAPI bool operator()(::Actor const& actor) const;
+    MCNAPI ScriptActorFilter(::ScriptModuleMinecraft::ScriptActorFilter&&);
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptActorFilter& operator=(::ScriptModuleMinecraft::ScriptActorFilter&&);
+    MCNAPI ~ScriptActorFilter();
+
+    MCNAPI bool operator()(::Actor const& actor) const;
 
     MCNAPI ::ScriptModuleMinecraft::ScriptActorFilter& operator=(::ScriptModuleMinecraft::ScriptActorFilter const&);
 
-    MCNAPI ~ScriptActorFilter();
+    MCNAPI ::ScriptModuleMinecraft::ScriptActorFilter& operator=(::ScriptModuleMinecraft::ScriptActorFilter&&);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptActorFilter() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -71,15 +76,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptActorFilter&&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptActorFilter const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptActorFilter const&);
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptActorFilter&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

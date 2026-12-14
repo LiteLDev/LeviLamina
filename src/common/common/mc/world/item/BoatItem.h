@@ -26,7 +26,7 @@ class BoatItem : public ::Item {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mWoodType;
+    int mWoodType;
     // NOLINTEND
 
 public:
@@ -56,6 +56,38 @@ public:
     ) const /*override*/;
 
     virtual ::ActorType _getActorType() const;
+
+    virtual ~BoatItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BoatItem(::std::string const& name, int id, int woodType);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BoatItem(::std::string const& name, int id, int woodType);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BoatItem();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, int woodType);
+#endif
     // NOLINTEND
 
 public:
@@ -72,7 +104,8 @@ public:
 
     MCNAPI bool $isStackedByData() const;
 
-    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
     MCNAPI ::InteractionResult $_useOn(
         ::ItemStack&  item,
@@ -84,8 +117,6 @@ public:
     ) const;
 
     MCNAPI ::ActorType $_getActorType() const;
-
-
     // NOLINTEND
 
 public:

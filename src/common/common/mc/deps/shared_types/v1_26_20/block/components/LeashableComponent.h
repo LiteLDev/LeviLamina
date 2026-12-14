@@ -16,7 +16,7 @@ struct LeashableComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mLeashKnotOffset;
+    ::Vec3 mLeashKnotOffset;
     // NOLINTEND
 
 public:
@@ -30,7 +30,9 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& OffsetId();
+#endif
     // NOLINTEND
 };
 

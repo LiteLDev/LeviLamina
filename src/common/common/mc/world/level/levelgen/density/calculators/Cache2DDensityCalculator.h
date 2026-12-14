@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/InstancedThreadLocal.h"
 #include "mc/world/level/levelgen/density/calculators/IDensityCalculator.h"
 
 // auto generated forward declare list
@@ -25,27 +24,21 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                   mPosX;
-        ::ll::TypedStorage<4, 4, int>                   mPosZ;
-        ::ll::TypedStorage<4, 4, int>                   mStepX;
-        ::ll::TypedStorage<4, 4, int>                   mStepZ;
-        ::ll::TypedStorage<2, 2, ushort>                mDimensionsX;
-        ::ll::TypedStorage<2, 2, ushort>                mDimensionsZ;
-        ::ll::TypedStorage<8, 24, ::std::vector<float>> mData;
+        int                  mPosX;
+        int                  mPosZ;
+        int                  mStepX;
+        int                  mStepZ;
+        ushort               mDimensionsX;
+        ushort               mDimensionsZ;
+        ::std::vector<float> mData;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ushort> mInput;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::Bedrock::Threading::InstancedThreadLocal<
-            ::std::optional<::Cache2DDensityCalculator::CachedVolume const>,
-            ::std::allocator<::std::optional<::Cache2DDensityCalculator::CachedVolume const>>>>
-        mLocalCachedVolume;
+    ushort                                                              mInput;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(168, 112)> mLocalCachedVolume;
     // NOLINTEND
 
 public:
@@ -54,5 +47,17 @@ public:
     virtual ~Cache2DDensityCalculator() /*override*/ = default;
 
     virtual void fill(::DensityVolume&, ::DensityAllocator&, ::DensityCalculators const&) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit Cache2DDensityCalculator(ushort);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Cache2DDensityCalculator();
     // NOLINTEND
 };

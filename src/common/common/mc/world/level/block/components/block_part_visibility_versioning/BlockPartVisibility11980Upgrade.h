@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/util/BlockCerealSchemaUpgrade.h"
+#include "mc/util/CerealSchemaUpgrade.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -28,6 +29,12 @@ public:
             ::rapidjson::CrtAllocator>&,
         ::SemVersion const&
     ) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockPartVisibility11980Upgrade() = default;
     // NOLINTEND
 };
 

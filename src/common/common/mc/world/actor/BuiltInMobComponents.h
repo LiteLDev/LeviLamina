@@ -14,9 +14,9 @@ struct BuiltInMobComponents {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::DeathTickingComponent*>>     mDeathTickingComponent;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::MobAnimationComponent*>>     mMobAnimationComponent;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::MobHurtTimeComponent*>>      mMobHurtTimeComponent;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::MobWalkAnimationComponent*>> mWalkAnimationComponent;
+    ::gsl::not_null<::DeathTickingComponent*>     mDeathTickingComponent;
+    ::gsl::not_null<::MobAnimationComponent*>     mMobAnimationComponent;
+    ::gsl::not_null<::MobHurtTimeComponent*>      mMobHurtTimeComponent;
+    ::gsl::not_null<::MobWalkAnimationComponent*> mWalkAnimationComponent;
     // NOLINTEND
 };

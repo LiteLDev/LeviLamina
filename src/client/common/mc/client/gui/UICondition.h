@@ -11,7 +11,7 @@ struct UICondition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>       controlName;
-    ::ll::TypedStorage<8, 8, ::Json::Value const*> condition;
+    ::std::string        controlName;
+    ::Json::Value const* condition;
     // NOLINTEND
 };

@@ -2,17 +2,34 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class SubChunkBlockPos {
+// auto generated forward declare list
+// clang-format off
+class ChunkBlockPos;
+// clang-format on
+
+class SubChunkBlockPos : public ::ll::IndirectReturn<SubChunkBlockPos> {
 public:
     // member variables
     // NOLINTBEGIN
     union {
         struct {
-            ::ll::TypedStorage<1, 1, uchar> x;
-            ::ll::TypedStorage<1, 1, uchar> y;
-            ::ll::TypedStorage<1, 1, uchar> z;
+            uchar x;
+            uchar y;
+            uchar z;
         };
-        ::ll::TypedStorage<4, 4, uint> packed;
+        uint packed;
     };
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SubChunkBlockPos() = default;
+
+    explicit SubChunkBlockPos(::ChunkBlockPos const&);
+
+    explicit SubChunkBlockPos(uchar);
+
+    SubChunkBlockPos(uchar, uchar, uchar);
     // NOLINTEND
 };

@@ -9,6 +9,7 @@ class GameEvent;
 // clang-format on
 
 namespace GameEventUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void requestDeferredPosting(::EntityContext& source, ::GameEvent const& gameEvent);

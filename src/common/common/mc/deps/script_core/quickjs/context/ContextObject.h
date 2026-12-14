@@ -2,15 +2,8 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
-
 // auto generated forward declare list
 // clang-format off
-struct JSContext;
-struct JSModuleDef;
-struct JSRuntime;
-struct JSValue;
 namespace Scripting { class IDependencyLoader; }
 namespace Scripting { class IPrinter; }
 namespace Scripting { class ResultAny; }
@@ -25,10 +18,15 @@ namespace Scripting { struct EnumBinding; }
 namespace Scripting { struct FunctionBinding; }
 namespace Scripting { struct ModuleBindingBundle; }
 namespace Scripting { struct PropertyBinding; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 namespace Scripting::QuickJS { class ContextUserData; }
 namespace Scripting::QuickJS { class ObjectInspector; }
 namespace Scripting::QuickJS { class RegisteredClass; }
 namespace Scripting::QuickJS { class RegisteredError; }
+struct JSContext;
+struct JSModuleDef;
+struct JSRuntime;
+struct JSValue;
 // clang-format on
 
 namespace Scripting::QuickJS {
@@ -51,44 +49,42 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 64> mUnkc8e476;
+        ::ll::UntypedStorage<8, 64> mUnk31cc20;
         ::ll::UntypedStorage<1, 1>  mUnkcaed09;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         UnhandledPromiseRejectionEntry& operator=(UnhandledPromiseRejectionEntry const&);
-        UnhandledPromiseRejectionEntry(UnhandledPromiseRejectionEntry const&);
         UnhandledPromiseRejectionEntry();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>   mUnk21a88e;
-    ::ll::UntypedStorage<8, 8>   mUnka4780b;
-    ::ll::UntypedStorage<8, 816> mUnka99eed;
-    ::ll::UntypedStorage<8, 144> mUnk3d7cec;
-    ::ll::UntypedStorage<8, 24>  mUnk5457d8;
-    ::ll::UntypedStorage<8, 8>   mUnkd8b07a;
-    ::ll::UntypedStorage<8, 8>   mUnk4cff01;
-    ::ll::UntypedStorage<8, 8>   mUnk8cc61a;
-    ::ll::UntypedStorage<8, 8>   mUnk270325;
-    ::ll::UntypedStorage<8, 8>   mUnk71fb76;
-    ::ll::UntypedStorage<8, 16>  mUnk182a63;
-    ::ll::UntypedStorage<8, 64>  mUnkd84617;
-    ::ll::UntypedStorage<8, 8>   mUnkfbf45f;
+    ::ll::UntypedStorage<1, 1>                     mUnkdd049b;
+    ::ll::UntypedStorage<8, 8>                     mUnkcdb5c9;
+    ::ll::UntypedStorage<8, 816>                   mUnkfa96be;
+    ::ll::UntypedStorage<8, 144>                   mUnkbb11e4;
+    ::ll::UntypedStorage<8, 24>                    mUnk2fb3c8;
+    ::ll::UntypedStorage<8, 8>                     mUnkd10cc9;
+    ::ll::UntypedStorage<8, 8>                     mUnk6f7b1a;
+    ::ll::UntypedStorage<8, 8>                     mUnk7984ba;
+    ::ll::UntypedStorage<8, 8>                     mUnk356a8b;
+    ::ll::UntypedStorage<8, 8>                     mUnk2c93a0;
+    ::ll::UntypedStorage<8, 16>                    mUnk2c08c9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk41839a;
+    ::ll::UntypedStorage<8, 8>                     mUnk68b2a8;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ContextObject& operator=(ContextObject const&);
-    ContextObject(ContextObject const&);
-    ContextObject();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ContextObject(
         ::Scripting::ContextId                                     contextId,
         ::JSContext*                                               jsContext,
@@ -101,6 +97,9 @@ public:
         ::JSRuntime*,
         ::Scripting::ContextConfig const& contextConfig
     );
+#endif
+
+    MCNAPI ~ContextObject();
 
     MCNAPI void _resolvePromise(::JSValue jsResolutionFunc, ::entt::meta_any& arg);
 
@@ -112,6 +111,33 @@ public:
     );
 
     MCNAPI void processUnhandledPromiseRejection();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ContextObject(
+        ::Scripting::ContextId                                     contextId,
+        ::JSContext*                                               jsContext,
+        ::Scripting::WeakLifetimeScope                             scope,
+        ::Scripting::ModuleBindingBundle&&                         bindings,
+        ::std::unique_ptr<::Scripting::ScriptObjectFactory>&&      factory,
+        ::std::unique_ptr<::Scripting::QuickJS::ObjectInspector>&& inspector,
+        ::Scripting::IPrinter*                                     printer,
+        ::Scripting::IDependencyLoader*                            loader,
+        ::JSRuntime*,
+        ::Scripting::ContextConfig const& contextConfig
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContextObject& operator=(ContextObject const&);
+    ContextObject();
+    ContextObject(ContextObject const&);
     // NOLINTEND
 
 public:
@@ -134,6 +160,7 @@ public:
         ::Scripting::ConstantFactory const&    constantCreator
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::JSValue _createConstructor(
         ::JSContext*         ctx,
         ::JSModuleDef*       jsModuleDef,
@@ -141,6 +168,7 @@ public:
         ::std::string const& name,
         uint                 jsClassId
     );
+#endif
 
     MCNAPI static ::std::unique_ptr<::Scripting::AnyAndJSValue> _createEnumReverseConstant(
         ::JSContext*                           ctx,
@@ -171,7 +199,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::Scripting::ContextId                                     contextId,
         ::JSContext*                                               jsContext,
         ::Scripting::WeakLifetimeScope                             scope,
@@ -183,6 +212,13 @@ public:
         ::JSRuntime*,
         ::Scripting::ContextConfig const& contextConfig
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

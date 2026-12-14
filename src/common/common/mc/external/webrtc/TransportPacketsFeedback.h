@@ -13,43 +13,51 @@ struct TransportPacketsFeedback {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkc96d46;
-    ::ll::UntypedStorage<8, 8>  mUnkafc205;
+    ::ll::UntypedStorage<8, 8>  mUnk4b8d87;
+    ::ll::UntypedStorage<8, 8>  mUnkc24572;
     ::ll::UntypedStorage<1, 1>  mUnk8435a1;
-    ::ll::UntypedStorage<8, 24> mUnk340868;
-    ::ll::UntypedStorage<8, 24> mUnke454ef;
+    ::ll::UntypedStorage<8, 24> mUnk4ec017;
+    ::ll::UntypedStorage<8, 24> mUnkc18f25;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TransportPacketsFeedback& operator=(TransportPacketsFeedback const&);
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::vector<::webrtc::PacketResult> ReceivedWithSendInfo() const;
-
-    MCNAPI ::std::vector<::webrtc::PacketResult> SortedByReceiveTime() const;
-
     MCNAPI TransportPacketsFeedback();
 
     MCNAPI TransportPacketsFeedback(::webrtc::TransportPacketsFeedback const&);
 
     MCNAPI ~TransportPacketsFeedback();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::webrtc::PacketResult> LostWithSendInfo() const;
+
+    MCNAPI ::std::vector<::webrtc::PacketResult> PacketsWithFeedback() const;
+#endif
+
+    MCNAPI ::std::vector<::webrtc::PacketResult> ReceivedWithSendInfo() const;
+
+    MCNAPI ::std::vector<::webrtc::PacketResult> SortedByReceiveTime() const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TransportPacketsFeedback& operator=(TransportPacketsFeedback const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::TransportPacketsFeedback const&);
+    MCNAPI void* $constructor(::webrtc::TransportPacketsFeedback const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

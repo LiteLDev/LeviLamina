@@ -14,7 +14,7 @@ struct GainedRaidOmenAtPositionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mPosition;
+    ::BlockPos mPosition;
     // NOLINTEND
 
 public:
@@ -23,5 +23,13 @@ public:
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
 
     MCNAPI void readAdditionalSaveData(::CompoundTag const& tag);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GainedRaidOmenAtPositionComponent() = default;
+
+    explicit GainedRaidOmenAtPositionComponent(::BlockPos const);
     // NOLINTEND
 };

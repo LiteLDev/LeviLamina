@@ -11,27 +11,51 @@ struct ComponentItemDataAll_Latest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 2304, ::ComponentItemData_v1_26_0>             mCerealData;
-    ::ll::TypedStorage<8, 264, ::SharedTypes::Legacy::ComponentItemData> mLegacyData;
-    ::ll::TypedStorage<8, 24, ::std::optional<::Json::Value>>            mEvents;
+    ::ComponentItemData_v1_26_0              mCerealData;
+    ::SharedTypes::Legacy::ComponentItemData mLegacyData;
+    ::std::optional<::Json::Value>           mEvents;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ComponentItemDataAll_Latest(ComponentItemDataAll_Latest const&);
-    ComponentItemDataAll_Latest();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ComponentItemDataAll_Latest(::ComponentItemDataAll_Latest&&);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::ComponentItemDataAll_Latest& operator=(::ComponentItemDataAll_Latest const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ComponentItemDataAll_Latest();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ComponentItemDataAll_Latest();
+    ComponentItemDataAll_Latest(ComponentItemDataAll_Latest const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ComponentItemDataAll_Latest& operator=(ComponentItemDataAll_Latest const&);
+    ComponentItemDataAll_Latest();
+    ComponentItemDataAll_Latest(ComponentItemDataAll_Latest const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ComponentItemDataAll_Latest&&);
+    MCNAPI void* $constructor(::ComponentItemDataAll_Latest&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

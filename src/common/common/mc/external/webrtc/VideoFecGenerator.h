@@ -16,8 +16,8 @@ class VideoFecGenerator {
 public:
     // VideoFecGenerator inner types define
     enum class FecType : int {
-        KFlexFec = 0,
-        KUlpFec  = 1,
+        kFlexFec = 0,
+        kUlpFec  = 1,
     };
 
 public:
@@ -43,6 +43,12 @@ public:
     virtual ::std::vector<::std::unique_ptr<::webrtc::RtpPacketToSend>> GetFecPackets() = 0;
 
     virtual ::std::optional<::webrtc::RtpState> GetRtpState() = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    VideoFecGenerator() = default;
     // NOLINTEND
 };
 

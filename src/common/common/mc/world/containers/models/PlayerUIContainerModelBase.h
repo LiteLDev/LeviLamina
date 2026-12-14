@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/containers/ContainerEnumName.h"
+#include "mc/world/containers/models/ContainerCategory.h"
 #include "mc/world/containers/models/ContainerModel.h"
 
 // auto generated forward declare list
@@ -17,19 +19,13 @@ class PlayerUIContainerModelBase : public ::ContainerModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Player&> mPlayer;
+    ::Player& mPlayer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerUIContainerModelBase& operator=(PlayerUIContainerModelBase const&);
-    PlayerUIContainerModelBase(PlayerUIContainerModelBase const&);
-    PlayerUIContainerModelBase();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerUIContainerModelBase() /*override*/ = default;
+    virtual ~PlayerUIContainerModelBase() /*override*/;
 
     virtual void postInit() /*override*/;
 
@@ -46,6 +42,55 @@ public:
     virtual void _onItemChanged(int modelSlot, ::ItemStack const& oldItem, ::ItemStack const& newItem) /*override*/;
 
     virtual ::Container* _getContainer() const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PlayerUIContainerModelBase(
+        ::ContainerEnumName containerName,
+        ::Player&           player,
+        int                 containerSize,
+        ::ContainerCategory category
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PlayerUIContainerModelBase(
+        ::ContainerEnumName containerName,
+        ::Player&           player,
+        int                 containerSize,
+        ::ContainerCategory category
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerUIContainerModelBase& operator=(PlayerUIContainerModelBase const&);
+    PlayerUIContainerModelBase();
+    PlayerUIContainerModelBase(PlayerUIContainerModelBase const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::ContainerEnumName containerName, ::Player& player, int containerSize, ::ContainerCategory category);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -66,8 +111,6 @@ public:
     MCNAPI void $_onItemChanged(int modelSlot, ::ItemStack const& oldItem, ::ItemStack const& newItem);
 
     MCNAPI ::Container* $_getContainer() const;
-
-
     // NOLINTEND
 
 public:

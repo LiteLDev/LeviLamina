@@ -11,24 +11,41 @@ struct PersonaCharacterHandle {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>         mSkinName;
-    ::ll::TypedStorage<1, 1, ::persona::ProfileType> mType;
+    ::std::string          mSkinName;
+    ::persona::ProfileType mType;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    PersonaCharacterHandle();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI PersonaCharacterHandle(::std::string const& skinName, ::persona::ProfileType type);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::persona::ProfileType getType() const;
+
+    MCNAPI void invalidate();
+
+    MCNAPI bool isValid() const;
+
+    MCNAPI bool operator!=(::persona::PersonaCharacterHandle const& handle) const;
+
+    MCNAPI bool operator==(::persona::PersonaCharacterHandle const& handle) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ~PersonaCharacterHandle();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PersonaCharacterHandle() = default;
+
+#if defined(LL_PLAT_S)
+    PersonaCharacterHandle(::std::string const& skinName, ::persona::ProfileType type);
 #endif
     // NOLINTEND
 
@@ -41,16 +58,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::string const& skinName, ::persona::ProfileType type);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::string const& skinName, ::persona::ProfileType type);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

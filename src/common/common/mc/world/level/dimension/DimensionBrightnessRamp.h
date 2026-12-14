@@ -6,13 +6,13 @@ class DimensionBrightnessRamp {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 64, float[16]> mBrightnessRamp;
+    float mBrightnessRamp[16];
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DimensionBrightnessRamp() = default;
+    virtual ~DimensionBrightnessRamp();
 
     virtual void buildBrightnessRamp();
 
@@ -20,13 +20,25 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI float getBrightnessRampValue(int const index) const;
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $buildBrightnessRamp();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $buildBrightnessRamp();
 
-    MCFOLD float $getBaseAmbientValue() const;
-
-
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) float $getBaseAmbientValue() const;
     // NOLINTEND
 
 public:

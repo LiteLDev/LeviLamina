@@ -28,41 +28,30 @@ class NetworkChunkPublisher {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ILevel&>                                          mLevel;
-    ::ll::TypedStorage<8, 8, ::ServerNetworkSystem*>                             mNetwork;
-    ::ll::TypedStorage<8, 176, ::NetworkIdentifier>                              mOwner;
-    ::ll::TypedStorage<8, 8, ::ClientBlobCache::Server::ActiveTransfersManager*> mClientCache;
-    ::ll::TypedStorage<1, 1, ::SubClientId>                                      mSubClientId;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                        mLastChunkUpdatePosition;
-    ::ll::TypedStorage<4, 4, uint>                                               mLastChunkUpdateRadius;
-    ::ll::TypedStorage<4, 4, uint>                                               mHandleForChunkBuildOrderUpdates;
-    ::ll::TypedStorage<4, 4, int>                                                mChunksSentSinceStart;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ChunkViewSource>>              mSource;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ChunkSource>>                  mNetworkChunkSource;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::gsl::span<::std::shared_ptr<::LevelChunk>>)>> mAddCallback;
-    ::ll::TypedStorage<8, 32, ::std::string> mCacheSerializeBuffer;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ChunkPositionAndDimension, ::std::weak_ptr<::LevelChunk>>>
-                                                                      mQueuedChunks;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mLastGenerationRequestQueued;
-    ::ll::TypedStorage<1, 1, bool>                                    mWaitingForServerChunks;
-    ::ll::TypedStorage<1, 1, bool>                                    mInitialSpawnDone;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::queue<::ClientGenerationRequestHandler, ::std::deque<::ClientGenerationRequestHandler>>>
-        mGenerationRequests;
+    ::ILevel&                                                                        mLevel;
+    ::ServerNetworkSystem*                                                           mNetwork;
+    ::NetworkIdentifier                                                              mOwner;
+    ::ClientBlobCache::Server::ActiveTransfersManager*                               mClientCache;
+    ::SubClientId                                                                    mSubClientId;
+    ::BlockPos                                                                       mLastChunkUpdatePosition;
+    uint                                                                             mLastChunkUpdateRadius;
+    uint                                                                             mHandleForChunkBuildOrderUpdates;
+    int                                                                              mChunksSentSinceStart;
+    ::std::shared_ptr<::ChunkViewSource>                                             mSource;
+    ::std::shared_ptr<::ChunkSource>                                                 mNetworkChunkSource;
+    ::std::function<void(::gsl::span<::std::shared_ptr<::LevelChunk>>)>              mAddCallback;
+    ::std::string                                                                    mCacheSerializeBuffer;
+    ::std::unordered_map<::ChunkPositionAndDimension, ::std::weak_ptr<::LevelChunk>> mQueuedChunks;
+    ::std::chrono::steady_clock::time_point                                          mLastGenerationRequestQueued;
+    bool                                                                             mWaitingForServerChunks;
+    bool                                                                             mInitialSpawnDone;
+    ::std::queue<::ClientGenerationRequestHandler, ::std::deque<::ClientGenerationRequestHandler>> mGenerationRequests;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkChunkPublisher& operator=(NetworkChunkPublisher const&);
-    NetworkChunkPublisher(NetworkChunkPublisher const&);
-    NetworkChunkPublisher();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NetworkChunkPublisher() = default;
+    virtual ~NetworkChunkPublisher();
     // NOLINTEND
 
 public:
@@ -70,7 +59,8 @@ public:
     // NOLINTBEGIN
     MCNAPI NetworkChunkPublisher(::ILevel& level, ::NetworkIdentifier const& owner, ::SubClientId subClientId);
 
-    MCAPI bool _sendQueuedChunk(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _sendQueuedChunk(
         ::ChunkPositionAndDimension const&          queuedChunk,
         ::ClientBlobCache::Server::TransferBuilder* cachedTransfer
     );
@@ -81,16 +71,23 @@ public:
         ::std::function<void(::VarIntDataOutput&)>&& serialize
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI void addChunksToQueue(::std::vector<::ChunkPos> const& chunkPositions, bool isBiomeUpdate);
+#endif
 
-    MCAPI void clearRegion();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void clearRegion();
 
     MCNAPI void destroyRegion();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void handleGenerationRequests();
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool is2DPositionRelevant(::BlockPos const& position) const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void moveRegion(
         ::BlockPos const& position,
         uint              blockRadius,
@@ -98,10 +95,11 @@ public:
         bool              notifyBroadcastSounds,
         float             minDistance
     );
+#endif
 
     MCNAPI void prepareRegion(::ChunkSource& mainChunkSource, ::ChunkPos const& center);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI void queueChunkGenerationRequests(
         ::ChunkPos                       moveCenter,
         int                              chunkRadius,
@@ -110,17 +108,46 @@ public:
     );
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void queueChunkGenerationRequests(
+        ::ChunkPos const                 moveCenter,
+        int const                        chunkRadius,
+        ::Vec3 const&                    direction,
+        ::std::vector<::ChunkPos> const& serverChunks
+    );
+
+    MCNAPI void resetInitialSpawn();
+#endif
+
     MCNAPI void sendQueuedChunks();
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void setClientsNetworkChunkSource(::std::shared_ptr<::ChunkSource> networkChunkSource);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setPlayerNetworkId(::NetworkIdentifier const& id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetworkChunkPublisher& operator=(NetworkChunkPublisher const&);
+    NetworkChunkPublisher();
+    NetworkChunkPublisher(NetworkChunkPublisher const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ILevel& level, ::NetworkIdentifier const& owner, ::SubClientId subClientId);
+    MCNAPI void* $constructor(::ILevel& level, ::NetworkIdentifier const& owner, ::SubClientId subClientId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

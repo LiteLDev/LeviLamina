@@ -8,8 +8,8 @@ struct MoveInDirectionIntent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::glm::vec3> mTarget;
-    ::ll::TypedStorage<1, 1, bool>         mAbsoluteSpace;
+    ::glm::vec3 mTarget;
+    bool        mAbsoluteSpace;
     // NOLINTEND
 };
 

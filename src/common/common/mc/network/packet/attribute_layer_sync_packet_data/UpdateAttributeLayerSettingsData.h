@@ -17,9 +17,9 @@ struct UpdateAttributeLayerSettingsData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                 mLayerName;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                mLayerDimensionId;
-    ::ll::TypedStorage<4, 12, ::EAS::AttributeLayerSettings> mAttributeLayerSettings;
+    ::std::string                 mLayerName;
+    ::DimensionType               mLayerDimensionId;
+    ::EAS::AttributeLayerSettings mAttributeLayerSettings;
     // NOLINTEND
 
 public:

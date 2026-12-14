@@ -28,30 +28,26 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> viewTargetProfile;
+        bool viewTargetProfile;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                   mDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                   mLoaded;
-    ::ll::TypedStorage<1, 1, ::OreUI::PlayerPrivacyFacet::PrivacyData>               mData;
-    ::ll::TypedStorage<8, 16, ::std::optional<::Social::XUID>>                       mXuid;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Social::XboxLiveUserPrivacy>>      mPrivacy;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>> mUserManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                       mPrivacySubscriber;
+    bool                                                  mDirty;
+    bool                                                  mLoaded;
+    ::OreUI::PlayerPrivacyFacet::PrivacyData              mData;
+    ::std::optional<::Social::XUID>                       mXuid;
+    ::std::shared_ptr<::Social::XboxLiveUserPrivacy>      mPrivacy;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> mUserManager;
+    ::Bedrock::PubSub::Subscription                       mPrivacySubscriber;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerPrivacyFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerPrivacyFacet() /*override*/ = default;
+    virtual ~PlayerPrivacyFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -59,7 +55,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit PlayerPrivacyFacet(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PlayerPrivacyFacet(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager);
+#endif
 
     MCNAPI ::OreUI::PlayerPrivacyFacet::PrivacyData const& getData();
 
@@ -69,15 +71,39 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerPrivacyFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[22]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

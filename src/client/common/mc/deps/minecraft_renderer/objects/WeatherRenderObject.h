@@ -23,27 +23,23 @@ public:
     // clang-format on
 
     // WeatherRenderObject inner types define
-    enum class PrecipitationType : int {
-        Rain       = 0,
-        Snow       = 1,
-        Plankton   = 2,
-        RedSpores  = 3,
-        BlueSpores = 4,
-        Ash        = 5,
-        WhiteAsh   = 6,
-        Count      = 7,
-    };
-
-    enum : int {
-        Count = 10,
+    enum class PrecipitationType : LL_PLATVAL_SC(uint, int){
+        PRECIPITATION_RAIN        = 0,
+        PRECIPITATION_SNOW        = 1,
+        PRECIPITATION_PLANKTON    = 2,
+        PRECIPITATION_RED_SPORES  = 3,
+        PRECIPITATION_BLUE_SPORES = 4,
+        PRECIPITATION_ASH         = 5,
+        PRECIPITATION_WHITE_ASH   = 6,
+        PRECIPITATION_COUNT       = 7,
     };
 
     struct PreviousPosition {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 16, ::glm::vec4> mPositionOffset;
-        ::ll::TypedStorage<4, 16, ::glm::vec4> mForward;
+        ::glm::vec4 mPositionOffset;
+        ::glm::vec4 mForward;
         // NOLINTEND
     };
 
@@ -51,14 +47,14 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float>        m_fSpeedScale;
-        ::ll::TypedStorage<4, 4, float>        m_fWindScale;
-        ::ll::TypedStorage<4, 12, ::glm::vec3> m_vWind;
-        ::ll::TypedStorage<4, 12, ::glm::vec3> m_vOffset;
-        ::ll::TypedStorage<4, 12, ::glm::vec3> m_vRandom;
-        ::ll::TypedStorage<4, 12, ::glm::vec3> m_vSnowOffset;
-        ::ll::TypedStorage<4, 12, ::glm::vec3> m_vRandomDir;
-        ::ll::TypedStorage<4, 4, int>          m_ParticleIndexOffset;
+        float       m_fSpeedScale;
+        float       m_fWindScale;
+        ::glm::vec3 m_vWind;
+        ::glm::vec3 m_vOffset;
+        ::glm::vec3 m_vRandom;
+        ::glm::vec3 m_vSnowOffset;
+        ::glm::vec3 m_vRandomDir;
+        int         m_ParticleIndexOffset;
         // NOLINTEND
     };
 
@@ -66,9 +62,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 72, ::WeatherRenderObject::RuntimeValues> t0;
-        ::ll::TypedStorage<4, 72, ::WeatherRenderObject::RuntimeValues> t;
-        ::ll::TypedStorage<1, 1, bool>                                  resetMotion;
+        ::WeatherRenderObject::RuntimeValues t0;
+        ::WeatherRenderObject::RuntimeValues t;
+        bool                                 resetMotion;
         // NOLINTEND
     };
 
@@ -76,47 +72,82 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> fSpeed;
-        ::ll::TypedStorage<4, 4, float> fLength;
-        ::ll::TypedStorage<4, 4, float> fWidth;
-        ::ll::TypedStorage<4, 4, float> fAlpha;
-        ::ll::TypedStorage<4, 4, float> fWindScale;
-        ::ll::TypedStorage<1, 1, bool>  bNormalizeWind;
-        ::ll::TypedStorage<4, 4, float> fGravityScale;
-        ::ll::TypedStorage<4, 4, float> fRandomDirScale;
-        ::ll::TypedStorage<4, 4, float> fDespawnProbability;
+        float fSpeed;
+        float fLength;
+        float fWidth;
+        float fAlpha;
+        float fWindScale;
+        bool  bNormalizeWind;
+        float fGravityScale;
+        float fRandomDirScale;
+        float fDespawnProbability;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::Mesh>>                             mParticleMesh;
-    ::ll::TypedStorage<8, 32, ::mce::TexturePtr>                                          mWeatherTexture;
-    ::ll::TypedStorage<8, 16, ::mce::ServerTexture>                                       mWeatherSnowOcclusionTexture;
-    ::ll::TypedStorage<8, 16, ::mce::ServerTexture>                                       mWeatherOcclusionTexture;
-    ::ll::TypedStorage<8, 16, ::mce::ServerTexture>                                       mBrightnessTexture;
-    ::ll::TypedStorage<4, 4, int>                                                         mOcclusionHeightOffset;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*>                                   mRainMat;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*>                                   mSnowMat;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*>                                   mPlanktonMat;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*>                                   mRedSporesMat;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*>                                   mBlueSporesMat;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*>                                   mAshMat;
-    ::ll::TypedStorage<8, 8, ::mce::MaterialPtr const*>                                   mWhiteAshMat;
-    ::ll::TypedStorage<4, 252, ::std::array<::WeatherRenderObject::WeatherParameters, 7>> mParams;
-    ::ll::TypedStorage<4, 10360, ::std::array<::std::array<::WeatherRenderObject::RenderRuntimeSettings, 10>, 7>>
-                                           mSettings;
-    ::ll::TypedStorage<4, 4, float>        mDensityRain;
-    ::ll::TypedStorage<4, 4, float>        mDensitySnow;
-    ::ll::TypedStorage<4, 4, float>        mDensityPlankton;
-    ::ll::TypedStorage<4, 4, float>        mDensityRedSpores;
-    ::ll::TypedStorage<4, 4, float>        mDensityBlueSpores;
-    ::ll::TypedStorage<4, 4, float>        mDensityAsh;
-    ::ll::TypedStorage<4, 4, float>        mDensityWhiteAsh;
-    ::ll::TypedStorage<4, 4, float>        mParticleBoxSize;
-    ::ll::TypedStorage<4, 4, float>        mLuminance;
-    ::ll::TypedStorage<4, 4, int>          mParticleCount;
-    ::ll::TypedStorage<4, 12, ::glm::vec3> mLastOcclusionBlock;
+    ::std::shared_ptr<::mce::Mesh>                                                  mParticleMesh;
+    ::mce::TexturePtr                                                               mWeatherTexture;
+    ::mce::ServerTexture                                                            mWeatherSnowOcclusionTexture;
+    ::mce::ServerTexture                                                            mWeatherOcclusionTexture;
+    ::mce::ServerTexture                                                            mBrightnessTexture;
+    int                                                                             mOcclusionHeightOffset;
+    ::mce::MaterialPtr const*                                                       mRainMat;
+    ::mce::MaterialPtr const*                                                       mSnowMat;
+    ::mce::MaterialPtr const*                                                       mPlanktonMat;
+    ::mce::MaterialPtr const*                                                       mRedSporesMat;
+    ::mce::MaterialPtr const*                                                       mBlueSporesMat;
+    ::mce::MaterialPtr const*                                                       mAshMat;
+    ::mce::MaterialPtr const*                                                       mWhiteAshMat;
+    ::std::array<::WeatherRenderObject::WeatherParameters, 7>                       mParams;
+    ::std::array<::std::array<::WeatherRenderObject::RenderRuntimeSettings, 10>, 7> mSettings;
+    float                                                                           mDensityRain;
+    float                                                                           mDensitySnow;
+    float                                                                           mDensityPlankton;
+    float                                                                           mDensityRedSpores;
+    float                                                                           mDensityBlueSpores;
+    float                                                                           mDensityAsh;
+    float                                                                           mDensityWhiteAsh;
+    float                                                                           mParticleBoxSize;
+    float                                                                           mLuminance;
+    int                                                                             mParticleCount;
+    ::glm::vec3                                                                     mLastOcclusionBlock;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WeatherRenderObject(::WeatherRenderObject&&);
+
+    MCNAPI ~WeatherRenderObject();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    WeatherRenderObject& operator=(WeatherRenderObject const&);
+    WeatherRenderObject();
+    WeatherRenderObject(WeatherRenderObject const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::WeatherRenderObject&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -14,6 +14,18 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptInvalidPotionDeliveryTypeError : public ::Scripting::BaseError {
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptInvalidPotionDeliveryTypeError(::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptInvalidPotionDeliveryTypeError();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ErrorBinding bind();

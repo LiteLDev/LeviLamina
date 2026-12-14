@@ -4,9 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,6 +13,8 @@ class WorldClock;
 namespace ScriptModuleMinecraft { class ScriptTimeMarker; }
 namespace ScriptModuleMinecraft { struct ScriptWorldClockTimeMarkerNotFoundError; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -33,8 +33,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::WorldClock*>>  mClock;
+    ::Scripting::WeakLifetimeScope mScope;
+    ::gsl::not_null<::WorldClock*> mClock;
     // NOLINTEND
 
 public:
@@ -52,6 +52,18 @@ public:
 
     MCNAPI ::Scripting::Result<void, ::ScriptModuleMinecraft::ScriptWorldClockTimeMarkerNotFoundError>
     skipTo(::std::variant<::ScriptModuleMinecraft::ScriptTimeMarker, ::std::string> const& timeMarkerOrName);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptWorldClock(::Scripting::WeakLifetimeScope const&, ::gsl::not_null<::WorldClock*>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptWorldClock();
     // NOLINTEND
 
 public:

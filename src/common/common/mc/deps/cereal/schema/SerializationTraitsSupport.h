@@ -11,14 +11,38 @@ struct SerializationTraitsSupport {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::cereal::SerializationTraits> mSerializationTraitsOverride;
-    ::ll::TypedStorage<1, 1, ::cereal::SerializationTraits> mSerializationTraits;
+    ::cereal::SerializationTraits mSerializationTraitsOverride;
+    ::cereal::SerializationTraits mSerializationTraits;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~SerializationTraitsSupport() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~SerializationTraitsSupport();
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::cereal::SerializationTraits serializationTraits() const;
+
+    MCNAPI void serializationTraitsOverride(::cereal::SerializationTraits traits);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

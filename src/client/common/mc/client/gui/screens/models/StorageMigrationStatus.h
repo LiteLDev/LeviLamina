@@ -10,16 +10,32 @@ struct StorageMigrationStatus {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>>      mCurrentFolderName;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mProgressMessage;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>         mLocationString;
-    ::ll::TypedStorage<4, 4, ::std::atomic<float>>                    mPercentComplete;
-    ::ll::TypedStorage<4, 4, ::std::atomic<uint>>                     mNumFilesCopied;
-    ::ll::TypedStorage<4, 4, ::std::atomic<uint>>                     mNumFilesTotal;
-    ::ll::TypedStorage<8, 8, ::std::atomic<uint64>>                   mBytesTransferred;
-    ::ll::TypedStorage<8, 8, ::std::atomic<uint64>>                   mBytesTotal;
-    ::ll::TypedStorage<4, 4, ::std::atomic<::StorageMigrationState>>  mState;
-    ::ll::TypedStorage<4, 4, ::std::atomic<int>>                      mErrorCode;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mStartTime;
+    ::Core::PathBuffer<::std::string>       mCurrentFolderName;
+    ::std::string                           mProgressMessage;
+    ::std::optional<::std::string>          mLocationString;
+    ::std::atomic<float>                    mPercentComplete;
+    ::std::atomic<uint>                     mNumFilesCopied;
+    ::std::atomic<uint>                     mNumFilesTotal;
+    ::std::atomic<uint64>                   mBytesTransferred;
+    ::std::atomic<uint64>                   mBytesTotal;
+    ::std::atomic<::StorageMigrationState>  mState;
+    ::std::atomic<int>                      mErrorCode;
+    ::std::chrono::steady_clock::time_point mStartTime;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~StorageMigrationStatus();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

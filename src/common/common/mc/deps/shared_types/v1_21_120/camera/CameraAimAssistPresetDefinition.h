@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/shared_types/util/Identifier.h"
 #include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_120/camera/CameraAimAssistPresetExclusionDefinition.h"
 
@@ -18,35 +17,33 @@ struct CameraAimAssistPresetDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::Identifier<5>>                                       mIdentifier;
-    ::ll::TypedStorage<8, 96, ::SharedTypes::v1_21_120::CameraAimAssistPresetExclusionDefinition> mExclusionSettings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Reference<10>>>                        mLiquidTargetingList;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::SharedTypes::Reference<10>, ::SharedTypes::Reference<6>>>
-                                                                            mItemSettings;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::Reference<6>>> mDefaultItemSettings;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::Reference<6>>> mHandSettings;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                        mIdentifier;
+    ::SharedTypes::v1_21_120::CameraAimAssistPresetExclusionDefinition    mExclusionSettings;
+    ::std::vector<::SharedTypes::Reference<(::SharedTypes::AssetType)10>> mLiquidTargetingList;
+    ::std::unordered_map<
+        ::SharedTypes::Reference<(::SharedTypes::AssetType)10>,
+        ::SharedTypes::Reference<(::SharedTypes::AssetType)6>>
+                                                   mItemSettings;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mDefaultItemSettings;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mHandSettings;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CameraAimAssistPresetDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI CameraAimAssistPresetDefinition(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition&&);
-
     MCNAPI CameraAimAssistPresetDefinition(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition const&);
 
-    MCNAPI ::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition&
-    operator=(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition&&);
+    MCNAPI CameraAimAssistPresetDefinition(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition&&);
+
+    MCNAPI ~CameraAimAssistPresetDefinition();
 
     MCNAPI ::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition&
     operator=(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition const& rhs) const;
+    MCNAPI ::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition&
+    operator=(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition&&);
 
-    MCNAPI ~CameraAimAssistPresetDefinition();
+    MCNAPI bool operator==(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition const& rhs) const;
     // NOLINTEND
 
 public:
@@ -58,15 +55,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_120::CameraAimAssistPresetDefinition&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

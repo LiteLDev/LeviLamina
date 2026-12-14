@@ -18,6 +18,9 @@ class StoreDataDrivenScreenController;
 class UIPropertyBag;
 struct CharacterSelectorData;
 struct LinksToStyle;
+#if defined(LL_PLAT_A)
+struct ToggleChangeEventData;
+#endif
 // clang-format on
 
 class CharacterSelectorModel : public ::Bedrock::EnableNonOwnerReferences {
@@ -38,14 +41,14 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mCurrentPage;
-        ::ll::TypedStorage<4, 4, int> mSubPage;
+        int mCurrentPage;
+        int mSubPage;
         // NOLINTEND
 
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual ~CharacterSelectorFTUEModel() = default;
+        virtual ~CharacterSelectorFTUEModel();
         // NOLINTEND
 
     public:
@@ -57,38 +60,52 @@ public:
 
         MCNAPI bool prevPage(::Bedrock::NotNullNonOwnerPtr<::MinecraftScreenController> screenController);
         // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        CharacterSelectorFTUEModel() = default;
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::MinecraftScreenController>> mScreenController;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::PersonaScreenModel>>        mPersonaScreenModel;
-    ::ll::TypedStorage<8, 8, ::LinksToStyle const&>                                       mClassicSkinLinksToStyle;
-    ::ll::TypedStorage<8, 8, ::LinksToStyle const&>                                       mPersonaLinksToStyle;
-    ::ll::TypedStorage<8, 40, ::ProfileEntryPromptManager>                                mEntryPromptManager;
-    ::ll::TypedStorage<4, 8, ::glm::ivec2>                                                mGridParams;
-    ::ll::TypedStorage<4, 4, uint>                                                        mPreviewIndex;
-    ::ll::TypedStorage<8, 2560, ::Random>                                                 mRandom;
-    ::ll::TypedStorage<4, 4, ::CharacterSelectorModel::AppearanceCreationType>            mAppearanceCreationType;
-    ::ll::TypedStorage<4, 4, ::CharacterSelectorVisibility>                               mCastModalVisibility;
-    ::ll::TypedStorage<8, 16, ::CharacterSelectorModel::CharacterSelectorFTUEModel>       mFTUEData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CharacterSelectorData>>                     mSectionContent;
-    ::ll::TypedStorage<1, 1, bool> mHasSeenLatestDefaultCharacterList;
-    ::ll::TypedStorage<1, 1, bool> mSelectedCharacterWasNotReady;
-    ::ll::TypedStorage<1, 1, bool> mFirstLoading;
+    ::Bedrock::NotNullNonOwnerPtr<::MinecraftScreenController> mScreenController;
+    ::Bedrock::NotNullNonOwnerPtr<::PersonaScreenModel>        mPersonaScreenModel;
+    ::LinksToStyle const&                                      mClassicSkinLinksToStyle;
+    ::LinksToStyle const&                                      mPersonaLinksToStyle;
+    ::ProfileEntryPromptManager                                mEntryPromptManager;
+    ::glm::ivec2                                               mGridParams;
+    uint                                                       mPreviewIndex;
+    ::Random                                                   mRandom;
+    ::CharacterSelectorModel::AppearanceCreationType           mAppearanceCreationType;
+    ::CharacterSelectorVisibility                              mCastModalVisibility;
+    ::CharacterSelectorModel::CharacterSelectorFTUEModel       mFTUEData;
+    ::std::vector<::CharacterSelectorData>                     mSectionContent;
+    bool                                                       mHasSeenLatestDefaultCharacterList;
+    bool                                                       mSelectedCharacterWasNotReady;
+    bool                                                       mFirstLoading;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CharacterSelectorModel& operator=(CharacterSelectorModel const&);
-    CharacterSelectorModel(CharacterSelectorModel const&);
-    CharacterSelectorModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CharacterSelectorModel() /*override*/ = default;
+    virtual ~CharacterSelectorModel() /*override*/;
     // NOLINTEND
 
 public:
@@ -115,23 +132,67 @@ public:
 
     MCNAPI void castRight(::StoreDataDrivenScreenController& controller);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void castSelect();
+#endif
+
     MCNAPI void closeCharacterSelectModal();
 
     MCNAPI void closeDialog(::StoreDataDrivenScreenController& controller);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void closeEditPersona();
+
+    MCNAPI void createSelectedPersona();
+#endif
+
     MCNAPI ::std::string getAppearanceName() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::glm::ivec2 getGridParams() const;
+
+    MCNAPI bool getIsFirstLoading() const;
+#endif
 
     MCNAPI ::std::string getPersonaConfirmText() const;
 
     MCNAPI ::std::string getPreviewImageFilePath(int index) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool getTypeToggleState(int index) const;
+
+    MCNAPI bool isCastCharacterScreenModalOpen() const;
+
+    MCNAPI bool isPreviewVisible(int index) const;
+
+    MCNAPI bool isSectionVisible(int index) const;
+
+    MCNAPI bool isSelectedCharacterReady() const;
+#endif
+
     MCNAPI void launchDifferenceInformationPopup();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void loadSkinBasedOnSelection(::UIPropertyBag const& bag);
+#endif
 
     MCNAPI void openCharacterSelectModal(::CharacterSelectorVisibility previewMode);
 
     MCNAPI void openDefaultSelector(::StoreDataDrivenScreenController& controller);
 
     MCNAPI void tick(::ui::DirtyFlag& dirtyFlags);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool toggleCreatePersonaChoice(::ToggleChangeEventData const& toggleData);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CharacterSelectorModel& operator=(CharacterSelectorModel const&);
+    CharacterSelectorModel();
+    CharacterSelectorModel(CharacterSelectorModel const&);
     // NOLINTEND
 
 public:
@@ -143,11 +204,25 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::MinecraftScreenController> screenController,
         ::Bedrock::NotNullNonOwnerPtr<::PersonaScreenModel>        screenModel,
         ::LinksToStyle const&                                      classicSkinLinksToStyle,
         ::LinksToStyle const&                                      personaLinksToStyle
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

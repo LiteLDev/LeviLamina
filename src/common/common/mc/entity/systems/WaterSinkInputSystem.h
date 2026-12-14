@@ -11,6 +11,7 @@ struct TickingSystemWithInfo;
 // clang-format on
 
 namespace WaterSinkInputSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::TickingSystemWithInfo createWaterSinkInputSystem();

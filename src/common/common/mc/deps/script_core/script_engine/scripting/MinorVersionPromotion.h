@@ -2,23 +2,23 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+namespace Scripting { struct ModuleDescriptor; }
+namespace Scripting { struct Version; }
+// clang-format on
+
 namespace Scripting {
 
 struct MinorVersionPromotion {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 96> mUnka26ca1;
-    ::ll::UntypedStorage<8, 96> mUnk3c4dad;
-    ::ll::UntypedStorage<8, 40> mUnk762736;
-    ::ll::UntypedStorage<8, 40> mUnk21cc95;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 80)> mUnkc04817;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 80)> mUnk5c8c9b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk9e2ae4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk44ad7d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinorVersionPromotion& operator=(MinorVersionPromotion const&);
-    MinorVersionPromotion(MinorVersionPromotion const&);
-    MinorVersionPromotion();
 
 public:
     // member functions
@@ -27,9 +27,28 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MinorVersionPromotion(
+        ::Scripting::ModuleDescriptor const&,
+        ::Scripting::ModuleDescriptor const&,
+        ::Scripting::Version const&,
+        ::Scripting::Version const&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinorVersionPromotion& operator=(MinorVersionPromotion const&);
+    MinorVersionPromotion();
+    MinorVersionPromotion(MinorVersionPromotion const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

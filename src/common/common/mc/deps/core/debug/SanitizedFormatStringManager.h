@@ -4,7 +4,7 @@
 
 namespace Bedrock {
 
-class SanitizedFormatStringManager {
+class SanitizedFormatStringManager : public ::ll::IndirectReturn<SanitizedFormatStringManager> {
 public:
     // member variables
     // NOLINTBEGIN
@@ -12,10 +12,18 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SanitizedFormatStringManager() = default;
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     SanitizedFormatStringManager& operator=(SanitizedFormatStringManager const&);
-    SanitizedFormatStringManager(SanitizedFormatStringManager const&);
-    SanitizedFormatStringManager();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Bedrock

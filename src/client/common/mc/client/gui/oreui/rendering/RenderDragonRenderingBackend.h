@@ -6,10 +6,6 @@
 #include "mc/client/gui/oreui/debug/FrameDebugData.h"
 #include "mc/client/gui/oreui/interface/IRenderingBackend.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/minecraft_renderer/framebuilder/GamefaceBatchDraw.h"
-#include "mc/deps/minecraft_renderer/framebuilder/GamefaceBatchDrawMesh.h"
-#include "mc/deps/minecraft_renderer/framebuilder/GamefacePipelineState.h"
-#include "mc/deps/minecraft_renderer/framebuilder/GamefaceRenderTarget.h"
 #include "mc/external/gameface/renoir/CBType.h"
 #include "mc/external/gameface/renoir/ConstantBufferObject.h"
 #include "mc/external/gameface/renoir/IndexBufferObject.h"
@@ -19,17 +15,14 @@
 #include "mc/external/gameface/renoir/ResourcesCommandsStage.h"
 #include "mc/external/gameface/renoir/VertexBufferObject.h"
 #include "mc/external/gameface/renoir/VertexType.h"
-#include "mc/external/render_dragon/mesh/VertexFormat.h"
-#include "mc/external/render_dragon/resources/ServerResourcePointer.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Gameface { class IRenderingBackendTextureStorage; }
 namespace Gameface { class TemporaryTextureHolder; }
-namespace OreUI { struct FrameDebugData; }
-namespace dragon { struct ResolvedIndexBufferResource; }
-namespace dragon { struct ResolvedVertexBufferResource; }
 namespace mce { class ShaderGroup; }
+namespace mce::framebuilder { struct GamefaceBatchDraw; }
+namespace mce::framebuilder { struct GamefacePipelineState; }
 namespace renoir { struct DepthStencilTexture; }
 namespace renoir { struct DepthStencilTextureObject; }
 namespace renoir { struct PipelineState; }
@@ -49,66 +42,24 @@ class RenderDragonRenderingBackend : public ::OreUI::IRenderingBackend {
 public:
     // RenderDragonRenderingBackend inner types declare
     // clang-format off
-    struct VertexBuffer;
+    struct ConstantBuffer;
     struct GetGamefaceStride;
     struct IndexBuffer;
-    struct ConstantBuffer;
+    struct VertexBuffer;
     // clang-format on
 
     // RenderDragonRenderingBackend inner types define
-    struct VertexBuffer {
-    public:
-        // VertexBuffer inner types declare
-        // clang-format off
-        struct DragonVertexBuffer;
-        struct DragonInstanceData;
-        // clang-format on
+    using BatchDraw = ::mce::framebuilder::GamefaceBatchDraw;
 
-        // VertexBuffer inner types define
-        struct DragonVertexBuffer {
-        public:
-            // member variables
-            // NOLINTBEGIN
-            ::ll::TypedStorage<8, 136, ::dragon::mesh::VertexFormat> dragonFormat;
-            ::ll::TypedStorage<8, 16, ::mce::ServerResourcePointer<::dragon::ResolvedVertexBufferResource>>
-                dragonVertexBuffer;
-            // NOLINTEND
-        };
+    using PipelineStateData = ::mce::framebuilder::GamefacePipelineState;
 
-        struct DragonInstanceData {
-        public:
-            // DragonInstanceData inner types define
-            using BufferConvert = void (*)(::std::vector<uchar> const&, ::std::vector<uchar>&, uint64);
-
-        public:
-            // member variables
-            // NOLINTBEGIN
-            ::ll::TypedStorage<
-                8,
-                8,
-                ::gsl::not_null<void (*)(::std::vector<uchar> const&, ::std::vector<uchar>&, uint64)>>
-                                                            mGamefaceToDragon;
-            ::ll::TypedStorage<8, 24, ::std::vector<uchar>> mDragonInstanceBuffer;
-            ::ll::TypedStorage<1, 1, uchar>                 mGamefaceStride;
-            // NOLINTEND
-        };
-
-        using DragonStorage = ::std::variant<
-            ::OreUI::RenderDragonRenderingBackend::VertexBuffer::DragonVertexBuffer,
-            ::OreUI::RenderDragonRenderingBackend::VertexBuffer::DragonInstanceData>;
-
+    struct ConstantBuffer {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>                  count;
-        ::ll::TypedStorage<8, 24, ::std::vector<uchar>> data;
-        ::ll::TypedStorage<
-            8,
-            160,
-            ::std::variant<
-                ::OreUI::RenderDragonRenderingBackend::VertexBuffer::DragonVertexBuffer,
-                ::OreUI::RenderDragonRenderingBackend::VertexBuffer::DragonInstanceData>>
-            mDragonStorage;
+        ::renoir::CBType type;
+        ::glm::vec4      data[128];
+        uint64           size;
         // NOLINTEND
     };
 
@@ -118,73 +69,120 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>                  count;
-        ::ll::TypedStorage<1, 1, uchar>                 mStride;
-        ::ll::TypedStorage<8, 24, ::std::vector<uchar>> data;
-        ::ll::TypedStorage<8, 16, ::mce::ServerResourcePointer<::dragon::ResolvedIndexBufferResource>>
-            dragonIndexBuffer;
+        uint                        count;
+        uchar                       mStride;
+        ::std::vector<uchar>        data;
+        ::ll::UntypedStorage<8, 16> dragonIndexBuffer;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~IndexBuffer();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
-    struct ConstantBuffer {
+    struct VertexBuffer {
+    public:
+        // VertexBuffer inner types declare
+        // clang-format off
+        struct DragonInstanceData;
+        struct DragonVertexBuffer;
+        // clang-format on
+
+        // VertexBuffer inner types define
+        using DragonStorage = ::std::variant<
+            ::OreUI::RenderDragonRenderingBackend::VertexBuffer::DragonVertexBuffer,
+            ::OreUI::RenderDragonRenderingBackend::VertexBuffer::DragonInstanceData>;
+
+        struct DragonInstanceData {
+        public:
+            // DragonInstanceData inner types define
+#if defined(LL_PLAT_C)
+            using BufferConvert = void (*)(::std::vector<uchar> const&, ::std::vector<uchar>&, uint64);
+#endif
+
+        public:
+            // member variables
+            // NOLINTBEGIN
+            ::gsl::not_null<void (*)(::std::vector<uchar> const&, ::std::vector<uchar>&, uint64)> mGamefaceToDragon;
+            ::std::vector<uchar>                                                                  mDragonInstanceBuffer;
+            uchar                                                                                 mGamefaceStride;
+            // NOLINTEND
+        };
+
+        struct DragonVertexBuffer {
+        public:
+            // member variables
+            // NOLINTBEGIN
+            ::ll::UntypedStorage<8, 136> dragonFormat;
+            ::ll::UntypedStorage<8, 16>  dragonVertexBuffer;
+            // NOLINTEND
+        };
+
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::renoir::CBType>    type;
-        ::ll::TypedStorage<4, 2048, ::glm::vec4[128]> data;
-        ::ll::TypedStorage<8, 8, uint64>              size;
+        uint                 count;
+        ::std::vector<uchar> data;
+        ::std::variant<
+            ::OreUI::RenderDragonRenderingBackend::VertexBuffer::DragonVertexBuffer,
+            ::OreUI::RenderDragonRenderingBackend::VertexBuffer::DragonInstanceData>
+            mDragonStorage;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~VertexBuffer();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
-
-    using PipelineStateData = ::mce::framebuilder::GamefacePipelineState;
-
-    using BatchDraw = ::mce::framebuilder::GamefaceBatchDraw;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::OreUI::FrameDebugData&> mFrameDebugData;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::renoir::PipelineStateObject, ::mce::framebuilder::GamefacePipelineState>>
-        mPipelineStates;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::renoir::VertexBufferObject, ::OreUI::RenderDragonRenderingBackend::VertexBuffer>>
-                                                                            mVertexBuffers;
-    ::ll::TypedStorage<4, 8, ::std::array<::renoir::VertexBufferObject, 2>> mCurrentVertexBuffers;
-    ::ll::TypedStorage<4, 4, int>                                           mNumVertexBuffersActive;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::renoir::IndexBufferObject, ::OreUI::RenderDragonRenderingBackend::IndexBuffer>>
-                                                          mIndexBuffers;
-    ::ll::TypedStorage<4, 4, ::renoir::IndexBufferObject> mCurrentIndexBuffer;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::renoir::ConstantBufferObject, ::OreUI::RenderDragonRenderingBackend::ConstantBuffer>>
-        mConstantBuffers;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::Gameface::IRenderingBackendTextureStorage>>> mTextures;
-    ::ll::TypedStorage<4, 36, ::mce::framebuilder::GamefacePipelineState>  mCurrentPipelineState;
-    ::ll::TypedStorage<8, 88, ::mce::framebuilder::GamefaceRenderTarget>   mCurrentRenderTarget;
-    ::ll::TypedStorage<1, 1, uchar>                                        mCurrentStencilRef;
-    ::ll::TypedStorage<8, 416, ::mce::framebuilder::GamefaceBatchDrawMesh> mMesh;
-    ::ll::TypedStorage<8, 24, ::mce::framebuilder::GamefaceBatchDraw>      mBatch;
+    ::OreUI::FrameDebugData&                                                                        mFrameDebugData;
+    ::std::unordered_map<::renoir::PipelineStateObject, ::mce::framebuilder::GamefacePipelineState> mPipelineStates;
+    ::std::unordered_map<::renoir::VertexBufferObject, ::OreUI::RenderDragonRenderingBackend::VertexBuffer>
+                                                  mVertexBuffers;
+    ::std::array<::renoir::VertexBufferObject, 2> mCurrentVertexBuffers;
+    int                                           mNumVertexBuffersActive;
+    ::std::unordered_map<::renoir::IndexBufferObject, ::OreUI::RenderDragonRenderingBackend::IndexBuffer> mIndexBuffers;
+    ::renoir::IndexBufferObject mCurrentIndexBuffer;
+    ::std::unordered_map<::renoir::ConstantBufferObject, ::OreUI::RenderDragonRenderingBackend::ConstantBuffer>
+                                                                                    mConstantBuffers;
+    ::gsl::not_null<::std::unique_ptr<::Gameface::IRenderingBackendTextureStorage>> mTextures;
+    ::ll::UntypedStorage<4, 36>                                                     mCurrentPipelineState;
+    ::ll::UntypedStorage<8, 88>                                                     mCurrentRenderTarget;
+    uchar                                                                           mCurrentStencilRef;
+    ::ll::UntypedStorage<8, 416>                                                    mMesh;
+    ::ll::UntypedStorage<8, 24>                                                     mBatch;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RenderDragonRenderingBackend& operator=(RenderDragonRenderingBackend const&);
-    RenderDragonRenderingBackend(RenderDragonRenderingBackend const&);
-    RenderDragonRenderingBackend();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RenderDragonRenderingBackend() /*override*/ = default;
+    virtual ~RenderDragonRenderingBackend() /*override*/;
 
     virtual void initializeStaticResources(::Bedrock::NonOwnerPointer<::mce::ShaderGroup> const&) /*override*/;
 
@@ -309,10 +307,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderDragonRenderingBackend& operator=(RenderDragonRenderingBackend const&);
+    RenderDragonRenderingBackend();
+    RenderDragonRenderingBackend(RenderDragonRenderingBackend const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::OreUI::FrameDebugData& frameDebugData, ::Gameface::TemporaryTextureHolder& temporaryTextureHolder);
+    $constructor(::OreUI::FrameDebugData& frameDebugData, ::Gameface::TemporaryTextureHolder& temporaryTextureHolder);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -415,6 +427,14 @@ public:
     );
 
     MCNAPI void $EndCommands();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

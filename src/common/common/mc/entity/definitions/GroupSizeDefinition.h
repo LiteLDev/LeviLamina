@@ -2,27 +2,28 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 class GroupSizeDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnkba22e3;
-    ::ll::UntypedStorage<8, 64> mUnka73a42;
+    ::ll::UntypedStorage<4, 4>  mUnk6a4ff4;
+    ::ll::UntypedStorage<8, 64> mUnk4d3f96;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     GroupSizeDefinition& operator=(GroupSizeDefinition const&);
-    GroupSizeDefinition(GroupSizeDefinition const&);
     GroupSizeDefinition();
+#endif
+    // NOLINTEND
 
 public:
     // static functions

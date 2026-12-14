@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,15 +17,15 @@ class AnimatedButtonCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Ani
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, ::std::string>> mReportRendered;
-    ::ll::TypedStorage<8, 8, ::PlayerMessagingService&>                            mPlayerMessagingService;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mReportRendered;
+    ::PlayerMessagingService&                                           mPlayerMessagingService;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    AnimatedButtonCommandGroup& operator=(AnimatedButtonCommandGroup const&);
-    AnimatedButtonCommandGroup(AnimatedButtonCommandGroup const&);
-    AnimatedButtonCommandGroup();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~AnimatedButtonCommandGroup() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -35,9 +34,33 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AnimatedButtonCommandGroup& operator=(AnimatedButtonCommandGroup const&);
+    AnimatedButtonCommandGroup();
+    AnimatedButtonCommandGroup(AnimatedButtonCommandGroup const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

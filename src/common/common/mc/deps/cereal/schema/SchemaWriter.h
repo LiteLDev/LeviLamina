@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/cereal/schema/SchemaRWType.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#endif
 #include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
 
 // auto generated forward declare list
@@ -43,7 +46,13 @@ public:
 
     virtual bool write(::std::string_view const value) = 0;
 
+#if !defined(LL_PLAT_A)
     virtual bool write(::gsl::span<uchar const> view) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool write(::gsl::span<uchar const>) = 0;
+#endif
 
     virtual void writeAdditionalData(bool value) = 0;
 

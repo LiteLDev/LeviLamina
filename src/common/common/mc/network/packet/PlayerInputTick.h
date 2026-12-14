@@ -11,22 +11,38 @@ struct PlayerInputTick {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mValue;
+    uint64 mValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerInputTick();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit PlayerInputTick(::EntityContext const& entity);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit PlayerInputTick(::EntityContext const& entity);
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit PlayerInputTick(uint64 value);
+
+    MCNAPI operator uint64() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerInputTick() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit PlayerInputTick(uint64 value);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::EntityContext const& entity);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::EntityContext const& entity);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(uint64 value);
+#endif
     // NOLINTEND
 };

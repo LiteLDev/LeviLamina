@@ -11,9 +11,9 @@ struct MovementEffectPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>     mRuntimeId;
-    ::ll::TypedStorage<4, 4, ::MovementEffectType> mEffectType;
-    ::ll::TypedStorage<4, 4, int>                  mEffectDuration;
-    ::ll::TypedStorage<8, 8, ::PlayerInputTick>    mTick;
+    ::ActorRuntimeID     mRuntimeId;
+    ::MovementEffectType mEffectType;
+    int                  mEffectDuration;
+    ::PlayerInputTick    mTick;
     // NOLINTEND
 };

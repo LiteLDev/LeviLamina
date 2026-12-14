@@ -8,8 +8,8 @@ struct WorldAgeFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mMin;
-    ::ll::TypedStorage<8, 8, uint64> mMax;
+    uint64 mMin;
+    uint64 mMax;
     // NOLINTEND
 };
 

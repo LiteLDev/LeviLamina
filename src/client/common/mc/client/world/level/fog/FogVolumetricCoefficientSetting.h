@@ -2,11 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/utility/Keyframes.h"
-
 // auto generated forward declare list
 // clang-format off
+namespace Core { template <typename T0, typename T1> struct Keyframes; }
 namespace SharedTypes { struct ColorNormRGB; }
 // clang-format on
 
@@ -14,13 +12,9 @@ struct FogVolumetricCoefficientSetting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::Keyframes<float, ::SharedTypes::ColorNormRGB>> mScattering;
-    ::ll::TypedStorage<8, 32, ::Core::Keyframes<float, ::SharedTypes::ColorNormRGB>> mAbsorption;
+    ::ll::UntypedStorage<8, 32> mScattering;
+    ::ll::UntypedStorage<8, 32> mAbsorption;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FogVolumetricCoefficientSetting();
 
 public:
     // member functions
@@ -29,20 +23,58 @@ public:
         ::Core::Keyframes<float, ::SharedTypes::ColorNormRGB> const& scattering,
         ::Core::Keyframes<float, ::SharedTypes::ColorNormRGB> const& absorption
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI FogVolumetricCoefficientSetting(::FogVolumetricCoefficientSetting const&);
+
+    MCNAPI FogVolumetricCoefficientSetting(::FogVolumetricCoefficientSetting&&);
+
+    MCNAPI ~FogVolumetricCoefficientSetting();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FogVolumetricCoefficientSetting() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    FogVolumetricCoefficientSetting& operator=(FogVolumetricCoefficientSetting const&);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::FogVolumetricCoefficientSetting const& ZERO_SETTING();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Core::Keyframes<float, ::SharedTypes::ColorNormRGB> const& scattering,
         ::Core::Keyframes<float, ::SharedTypes::ColorNormRGB> const& absorption
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::FogVolumetricCoefficientSetting const&);
+
+    MCNAPI void* $constructor(::FogVolumetricCoefficientSetting&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

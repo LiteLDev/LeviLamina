@@ -14,7 +14,7 @@ class CollectionItemComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mCollectionIndex;
+    int mCollectionIndex;
     // NOLINTEND
 
 public:
@@ -23,6 +23,42 @@ public:
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
     virtual void reset() /*override*/;
+
+    virtual ~CollectionItemComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit CollectionItemComponent(::UIControl& owner);
+
+    MCNAPI int getCollectionIndex() const;
+
+    MCNAPI void setCollectionIndex(int collectionIndex);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit CollectionItemComponent(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CollectionItemComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
     // NOLINTEND
 
 public:

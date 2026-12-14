@@ -13,8 +13,36 @@ struct DistanceEvents {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                          mDistanceInterval;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>> mEventName;
+    float                         mDistanceInterval;
+    ::std::vector<::HashedString> mEventName;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~DistanceEvents();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DistanceEvents(float, ::std::vector<::HashedString>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DistanceEvents();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

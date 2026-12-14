@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/external/webrtc/TransformedFrameCallback.h"
 #include "mc/external/webrtc/VideoCodecType.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,6 +17,7 @@ namespace webrtc { class TransformableFrameInterface; }
 namespace webrtc { struct FrameDependencyStructure; }
 namespace webrtc { struct RTPVideoHeader; }
 namespace webrtc { struct VideoLayersAllocation; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -26,19 +26,13 @@ class RTPSenderVideoFrameTransformerDelegate : public ::webrtc::TransformedFrame
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnk84f084;
-    ::ll::UntypedStorage<8, 8>  mUnke6cf5a;
-    ::ll::UntypedStorage<8, 8>  mUnk47aa09;
-    ::ll::UntypedStorage<4, 4>  mUnk1b8819;
-    ::ll::UntypedStorage<8, 8>  mUnk900129;
-    ::ll::UntypedStorage<1, 1>  mUnkbd23c2;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), 40> mUnk724d05;
+    ::ll::UntypedStorage<8, 8>                    mUnke8dec3;
+    ::ll::UntypedStorage<8, 8>                    mUnk73ef02;
+    ::ll::UntypedStorage<4, 4>                    mUnkdfe1b3;
+    ::ll::UntypedStorage<8, 8>                    mUnk891c00;
+    ::ll::UntypedStorage<1, 1>                    mUnkbd23c2;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTPSenderVideoFrameTransformerDelegate& operator=(RTPSenderVideoFrameTransformerDelegate const&);
-    RTPSenderVideoFrameTransformerDelegate(RTPSenderVideoFrameTransformerDelegate const&);
-    RTPSenderVideoFrameTransformerDelegate();
 
 public:
     // virtual functions
@@ -47,20 +41,20 @@ public:
 
     virtual void StartShortCircuiting() /*override*/;
 
-    virtual ~RTPSenderVideoFrameTransformerDelegate() /*override*/ = default;
+    virtual ~RTPSenderVideoFrameTransformerDelegate() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void Init();
-
     MCNAPI RTPSenderVideoFrameTransformerDelegate(
         ::webrtc::RTPVideoFrameSenderInterface*                      sender,
         ::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface> frame_transformer,
         uint                                                         ssrc,
         ::webrtc::TaskQueueFactory*                                  task_queue_factory
     );
+
+    MCNAPI void Init();
 
     MCNAPI void Reset();
 
@@ -82,9 +76,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTPSenderVideoFrameTransformerDelegate& operator=(RTPSenderVideoFrameTransformerDelegate const&);
+    RTPSenderVideoFrameTransformerDelegate();
+    RTPSenderVideoFrameTransformerDelegate(RTPSenderVideoFrameTransformerDelegate const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::RTPVideoFrameSenderInterface*                      sender,
         ::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface> frame_transformer,
         uint                                                         ssrc,
@@ -93,13 +95,19 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $OnTransformedFrame(::std::unique_ptr<::webrtc::TransformableFrameInterface> frame);
 
     MCNAPI void $StartShortCircuiting();
-
-
     // NOLINTEND
 
 public:

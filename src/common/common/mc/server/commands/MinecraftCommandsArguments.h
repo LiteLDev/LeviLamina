@@ -12,13 +12,16 @@ struct MinecraftCommandsArguments {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ICommandsContextProvider&>            mContext;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandRegistry>&&> mRegistry;
+    ::ICommandsContextProvider&            mContext;
+    ::std::unique_ptr<::CommandRegistry>&& mRegistry;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MinecraftCommandsArguments& operator=(MinecraftCommandsArguments const&);
-    MinecraftCommandsArguments(MinecraftCommandsArguments const&);
     MinecraftCommandsArguments();
+#endif
+    // NOLINTEND
 };

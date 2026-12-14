@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/controls/ButtonHandleResult.h"
+#if defined(LL_PLAT_A)
+#include "mc/client/gui/controls/ButtonMappingInputModeCondition.h"
+#include "mc/client/gui/controls/ButtonMappingType.h"
+#endif
 #include "mc/client/gui/controls/UIComponent.h"
 #include "mc/client/gui/screens/ScreenEventScope.h"
 #include "mc/deps/input/InputMode.h"
@@ -23,8 +27,8 @@ class InputComponent : public ::UIComponent {
 public:
     // InputComponent inner types declare
     // clang-format off
-    struct ScreenHoverButtonMapping;
     struct PressStats;
+    struct ScreenHoverButtonMapping;
     // clang-format on
 
     // InputComponent inner types define
@@ -33,49 +37,49 @@ public:
         Double = 1,
     };
 
-    struct ScreenHoverButtonMapping {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>               toButtonId;
-        ::ll::TypedStorage<1, 1, ::ScreenEventScope> scope;
-        // NOLINTEND
-    };
-
     struct PressStats {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                                     pressCount;
-        ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> lastPressTime;
-        ::ll::TypedStorage<4, 8, ::glm::vec2>                             position;
+        int                                     pressCount;
+        ::std::chrono::steady_clock::time_point lastPressTime;
+        ::glm::vec2                             position;
+        // NOLINTEND
+    };
+
+    struct ScreenHoverButtonMapping {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        uint               toButtonId;
+        ::ScreenEventScope scope;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScreenButtonMapping>>                      mButtonMappings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::InputComponent::ScreenHoverButtonMapping>> mHoverButtonMappings;
-    ::ll::TypedStorage<1, 1, ::ScreenEventScope>                                         mRemappingMappingScope;
-    ::ll::TypedStorage<1, 1, bool>                                                       mAlwaysHandlePointer;
-    ::ll::TypedStorage<1, 1, bool> mAlwaysHandleControllerDirection;
-    ::ll::TypedStorage<1, 1, bool> mHasRemappingMapping;
-    ::ll::TypedStorage<1, 1, bool> mAlwaysListensToInput;
-    ::ll::TypedStorage<1, 1, bool> mModal;
-    ::ll::TypedStorage<1, 1, bool> mInlineModal;
-    ::ll::TypedStorage<1, 1, bool> mIgnoreHoverChange;
-    ::ll::TypedStorage<1, 1, bool> mHoverEnabled;
-    ::ll::TypedStorage<1, 1, bool> mConsumeHoverEvents;
-    ::ll::TypedStorage<1, 1, bool> mPreventsTouchControl;
-    ::ll::TypedStorage<1, 1, bool> mGamepadDeflectionMode;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::InputComponent::PressStats>> mPressStats;
+    ::std::vector<::ScreenButtonMapping>                      mButtonMappings;
+    ::std::vector<::InputComponent::ScreenHoverButtonMapping> mHoverButtonMappings;
+    ::ScreenEventScope                                        mRemappingMappingScope;
+    bool                                                      mAlwaysHandlePointer;
+    bool                                                      mAlwaysHandleControllerDirection;
+    bool                                                      mHasRemappingMapping;
+    bool                                                      mAlwaysListensToInput;
+    bool                                                      mModal;
+    bool                                                      mInlineModal;
+    bool                                                      mIgnoreHoverChange;
+    bool                                                      mHoverEnabled;
+    bool                                                      mConsumeHoverEvents;
+    bool                                                      mPreventsTouchControl;
+    bool                                                      mGamepadDeflectionMode;
+    ::std::unordered_map<uint, ::InputComponent::PressStats>  mPressStats;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InputComponent() /*override*/ = default;
+    virtual ~InputComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -87,11 +91,27 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit InputComponent(::UIControl& owner);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::InputComponent::PressType
     _detectDoubleClick(uint buttonId, ::ButtonState state, ::glm::vec2 const& pointerPosition, bool isTTSTouchEnabled);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::InputComponent::PressType _detectDoubleClick(
+        uint               buttonId,
+        ::ButtonState      state,
+        ::glm::vec2 const& pointerPosition,
+        bool const         isTTSTouchEnabled
+    );
+#endif
 
     MCNAPI bool _getContentPanelHover(::glm::vec2 const& pointerPosition);
 
+#if defined(LL_PLAT_C)
     MCNAPI bool _sendButtonScreenEvent(
         ::ScreenInputContext&        context,
         ::ScreenButtonMapping const& buttonMapping,
@@ -101,6 +121,19 @@ public:
         ::UIAnimationController&     animationController,
         ::InputMode                  inputMode
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _sendButtonScreenEvent(
+        ::ScreenInputContext&        context,
+        ::ScreenButtonMapping const& buttonMapping,
+        ::ButtonState const          state,
+        ::glm::vec2 const&           pointerPosition,
+        ::VisualTree&                visualTree,
+        ::UIAnimationController&     animationController,
+        ::InputMode const            inputMode
+    );
+#endif
 
     MCNAPI bool _sendHoverScreenEvent(
         ::ScreenInputContext&    context,
@@ -112,6 +145,17 @@ public:
 
     MCNAPI bool _shouldHandleControllerDirection(::DirectionId directionId, ::glm::vec2 const& deltaPosition);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool _shouldHandleMapping(
+        ::ScreenButtonMapping const& buttonMapping,
+        ::InputComponent::PressType  interpretAsPressType,
+        uint                         buttonId,
+        ::ButtonState                state,
+        ::glm::vec2 const&           pointerPosition,
+        ::InputMode                  inputMode
+    );
+#endif
+
     MCNAPI bool _shouldHandlePressedMapping(
         ::ScreenButtonMapping const& buttonMapping,
         uint                         buttonId,
@@ -120,6 +164,49 @@ public:
         ::InputMode                  inputMode
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void addButtonMapping(
+        uint const                              fromButtonId,
+        uint const                              toButtonId,
+        ::ButtonMappingType const               mappingType,
+        ::ScreenEventScope const                scope,
+        bool const                              buttonUpRightOfFirstRefusal,
+        bool const                              handleSelect,
+        bool const                              handleDeselect,
+        bool const                              alternateInputScope,
+        bool const                              consumeEvent,
+        ::ButtonMappingInputModeCondition const inputModeCondition,
+        bool const                              ignoreInputScope
+    );
+
+    MCNAPI void addHoverButtonMapping(uint toButtonId, ::ScreenEventScope scope);
+
+    MCNAPI void addRemappingMapping(::ScreenEventScope scope);
+
+    MCNAPI bool canHandleDeselect(uint buttonId);
+
+    MCNAPI void cleanUpAllButtonStates();
+
+    MCNAPI void cleanUpButtonState(
+        uint               buttonId,
+        ::ButtonState      state,
+        ::glm::vec2 const& pointerPosition,
+        ::InputMode,
+        bool const isTTSTouchEnabled
+    );
+
+    MCNAPI bool getAlwaysListensToInput() const;
+
+    MCNAPI bool getGamepadDeflectionMode() const;
+
+    MCNAPI bool getInlineModal() const;
+
+    MCNAPI bool getModal() const;
+
+    MCNAPI bool getPreventsTouchControls() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCAPI ::ButtonHandleResult handleButtonEvent(
         ::VisualTree&            visualTree,
         ::UIAnimationController& animationController,
@@ -130,6 +217,20 @@ public:
         ::InputMode              inputMode,
         bool                     isTTSTouchEnabled
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ButtonHandleResult handleButtonEvent(
+        ::VisualTree&            visualTree,
+        ::UIAnimationController& animationController,
+        ::ScreenInputContext&    context,
+        uint                     buttonId,
+        ::ButtonState            state,
+        ::glm::vec2 const&       pointerPosition,
+        ::InputMode              inputMode,
+        bool const               isTTSTouchEnabled
+    );
+#endif
 
     MCNAPI bool handleControllerDirection(
         ::VisualTree&            visualTree,
@@ -148,6 +249,15 @@ public:
         bool                     alreadyHandled
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void handleInputModeChange(
+        ::VisualTree&            mVisualTree,
+        ::UIAnimationController& animationController,
+        ::ScreenInputContext&    context,
+        ::InputMode              newInputMode
+    );
+#endif
+
     MCNAPI bool handlePointerLocation(
         ::VisualTree&            visualTree,
         ::UIAnimationController& animationController,
@@ -158,6 +268,56 @@ public:
     );
 
     MCNAPI bool isWithinClipRegion(::glm::vec2 const& pointerPosition) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setAlwaysHandleControllerDirection(bool enabled);
+
+    MCNAPI void setAlwaysHandlePointer(bool enabled);
+
+    MCNAPI void setAlwaysListensToInput(bool const enabled);
+
+    MCNAPI void setConsumeHoverEvents(bool consumeHoverEvents);
+
+    MCNAPI void setGamepadDeflectionMode(bool enabled);
+
+    MCNAPI void setHoverEnabled(bool hoverEnabled);
+
+    MCNAPI void setIgnoreHoverChange(bool ignoreHoverChange);
+
+    MCNAPI void setInlineModal(bool inlineModal);
+
+    MCNAPI void setModal(bool modal);
+
+    MCNAPI void setPreventsTouchControls(bool enabled);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit InputComponent(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InputComponent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

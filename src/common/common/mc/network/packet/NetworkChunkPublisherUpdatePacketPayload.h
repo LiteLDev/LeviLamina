@@ -14,8 +14,16 @@ struct NetworkChunkPublisherUpdatePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                mPosition;
-    ::ll::TypedStorage<4, 4, uint>                       mRadius;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ChunkPos>> mServerBuiltChunks;
+    ::BlockPos                mPosition;
+    uint                      mRadius;
+    ::std::vector<::ChunkPos> mServerBuiltChunks;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NetworkChunkPublisherUpdatePacketPayload() = default;
+
+    NetworkChunkPublisherUpdatePacketPayload(::BlockPos const&, uint);
     // NOLINTEND
 };

@@ -24,95 +24,130 @@ class ScreenContext;
 class UIMeasureStrategy;
 class UIScene;
 class UITextureInfoPtr;
+namespace Core { class Path; }
+namespace mce { class TextureGroup; }
+namespace mce { class TexturePtr; }
+namespace mce { struct ClientTexture; }
 struct CaretMeasureData;
 struct MinecraftUIPersistentMeshItem;
 struct NinesliceInfo;
 struct OffscreenCaptureDescription;
 struct TextMeasureData;
-namespace Core { class Path; }
-namespace mce { class TextureGroup; }
-namespace mce { class TexturePtr; }
-namespace mce { struct ClientTexture; }
 // clang-format on
 
 class MinecraftUIRenderContext : public ::UIRenderContext {
 public:
     // MinecraftUIRenderContext inner types declare
     // clang-format off
-    struct TextItem;
     struct ImageItem;
+    struct TextItem;
     // clang-format on
 
     // MinecraftUIRenderContext inner types define
-    struct TextItem {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Font&>                                            mFont;
-        ::ll::TypedStorage<4, 16, ::RectangleArea>                                   mArea;
-        ::ll::TypedStorage<8, 40, ::std::variant<::std::string, ::std::string_view>> mText;
-        ::ll::TypedStorage<4, 16, ::mce::Color>                                      mColor;
-        ::ll::TypedStorage<4, 4, int>                                                mCaretLocation;
-        ::ll::TypedStorage<4, 4, float>                                              mFontScale;
-        ::ll::TypedStorage<4, 4, float>                                              mLinePadding;
-        ::ll::TypedStorage<4, 4, ::ui::TextAlignment>                                mAlignment;
-        ::ll::TypedStorage<1, 1, bool>                                               mShadow;
-        ::ll::TypedStorage<1, 1, bool>                                               mShowColorSymbol;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        TextItem& operator=(TextItem const&);
-        TextItem(TextItem const&);
-        TextItem();
-    };
+    using PersistentMeshItem = ::MinecraftUIPersistentMeshItem;
 
     struct ImageItem {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::mce::ClientTexture const&> mTexture;
-        ::ll::TypedStorage<4, 8, ::glm::vec2>                 mPosition;
-        ::ll::TypedStorage<4, 8, ::glm::vec2>                 mSize;
-        ::ll::TypedStorage<4, 8, ::glm::vec2>                 mUV;
-        ::ll::TypedStorage<4, 8, ::glm::vec2>                 mUVSize;
-        ::ll::TypedStorage<1, 1, bool>                        mColorCorrected;
+        ::mce::ClientTexture const& mTexture;
+        ::glm::vec2                 mPosition;
+        ::glm::vec2                 mSize;
+        ::glm::vec2                 mUV;
+        ::glm::vec2                 mUVSize;
+        bool                        mColorCorrected;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ImageItem(
+            ::mce::ClientTexture const&,
+            ::glm::vec2 const&,
+            ::glm::vec2 const&,
+            ::glm::vec2 const&,
+            ::glm::vec2 const&
+        );
+
+        ImageItem(
+            ::mce::ClientTexture const&,
+            ::glm::vec2 const&,
+            ::glm::vec2 const&,
+            ::glm::vec2 const&,
+            ::glm::vec2 const&,
+            bool const&
+        );
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         ImageItem& operator=(ImageItem const&);
-        ImageItem(ImageItem const&);
         ImageItem();
+        // NOLINTEND
     };
 
-    using PersistentMeshItem = ::MinecraftUIPersistentMeshItem;
+    struct TextItem {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::Font&                                           mFont;
+        ::RectangleArea                                   mArea;
+        ::std::variant<::std::string, ::std::string_view> mText;
+        ::mce::Color                                      mColor;
+        int                                               mCaretLocation;
+        float                                             mFontScale;
+        float                                             mLinePadding;
+        ::ui::TextAlignment                               mAlignment;
+        bool                                              mShadow;
+        bool                                              mShowColorSymbol;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        TextItem(
+            ::Font&,
+            ::RectangleArea const&,
+            ::std::variant<::std::string, ::std::string_view>,
+            ::mce::Color const&,
+            float,
+            bool,
+            float,
+            float,
+            bool,
+            int,
+            ::ui::TextAlignment
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        TextItem& operator=(TextItem const&);
+        TextItem();
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>                                                 mClient;
-    ::ll::TypedStorage<8, 8, ::ScreenContext&>                                                   mScreenContext;
-    ::ll::TypedStorage<8, 32, ::MinecraftUIMeasureStrategy>                                      mMeasureStrategy;
-    ::ll::TypedStorage<4, 4, float>                                                              mTextAlpha;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IUIRepository>>                    mUIRepository;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::TextureGroup>>                            mTextureGroup;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::mce::TextureGroup>>                mStoreCacheTextures;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MinecraftUIRenderContext::TextItem>>               mTextToDraw;
-    ::ll::TypedStorage<8, 24, ::std::vector<::MinecraftUIRenderContext::ImageItem>>              mImagesToDraw;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::MinecraftUIPersistentMeshItem>>> mPersistentMeshes;
-    ::ll::TypedStorage<1, 1, uchar>                                                              mStencilRef;
-    ::ll::TypedStorage<4, 4, int>                           mCurrentPersistentMeshItemIdx;
-    ::ll::TypedStorage<8, 80, ::FontHandle>                 mDebugTextFontHandle;
-    ::ll::TypedStorage<8, 8, ::UIScene const&>              mCurrentScene;
-    ::ll::TypedStorage<4, 20, ::std::optional<::glm::vec4>> mSavedOriginalClippingRectangle;
+    ::IClientInstance&                                                mClient;
+    ::ScreenContext&                                                  mScreenContext;
+    ::MinecraftUIMeasureStrategy                                      mMeasureStrategy;
+    float                                                             mTextAlpha;
+    ::Bedrock::NotNullNonOwnerPtr<::IUIRepository>                    mUIRepository;
+    ::std::shared_ptr<::mce::TextureGroup>                            mTextureGroup;
+    ::Bedrock::NotNullNonOwnerPtr<::mce::TextureGroup>                mStoreCacheTextures;
+    ::std::vector<::MinecraftUIRenderContext::TextItem>               mTextToDraw;
+    ::std::vector<::MinecraftUIRenderContext::ImageItem>              mImagesToDraw;
+    ::std::vector<::std::unique_ptr<::MinecraftUIPersistentMeshItem>> mPersistentMeshes;
+    uchar                                                             mStencilRef;
+    int                                                               mCurrentPersistentMeshItemIdx;
+    ::FontHandle                                                      mDebugTextFontHandle;
+    ::UIScene const&                                                  mCurrentScene;
+    ::std::optional<::glm::vec4>                                      mSavedOriginalClippingRectangle;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftUIRenderContext& operator=(MinecraftUIRenderContext const&);
-    MinecraftUIRenderContext(MinecraftUIRenderContext const&);
-    MinecraftUIRenderContext();
 
 public:
     // virtual functions
@@ -245,13 +280,28 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI
-    MinecraftUIRenderContext(::IClientInstance& client, ::ScreenContext& screenContext, ::UIScene const& currentScene);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) MinecraftUIRenderContext(::IClientInstance& client, ::ScreenContext& screenContext, ::UIScene const& currentScene);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScreenContext& getScreenContext();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftUIRenderContext& operator=(MinecraftUIRenderContext const&);
+    MinecraftUIRenderContext();
+    MinecraftUIRenderContext(MinecraftUIRenderContext const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void _beginSharedMeshBatch(::ComponentRenderBatch const& renderBatch, ::ScreenContext& screenContext);
+#endif
+
     MCNAPI static ::std::unique_ptr<::MinecraftUIPersistentMeshItem>
     _createPersistentMesh(::ComponentRenderBatch const& renderBatch, ::mce::TextureGroup& textureGroup);
 
@@ -266,13 +316,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::IClientInstance& client, ::ScreenContext& screenContext, ::UIScene const& currentScene);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(::IClientInstance& client, ::ScreenContext& screenContext, ::UIScene const& currentScene);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 
 public:
@@ -316,7 +367,7 @@ public:
         ::CaretMeasureData const& caretData
     );
 
-    MCAPI void $flushText(float deltaTime, ::std::optional<float> obfuscateSwitchTime);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $flushText(float deltaTime, ::std::optional<float> obfuscateSwitchTime);
 
     MCNAPI void $drawImage(
         ::mce::ClientTexture const& texture,
@@ -345,9 +396,9 @@ public:
 
     MCNAPI void $touchTexture(::ResourceLocation const& resourceLocation);
 
-    MCAPI void $beginSharedMeshBatch(::ComponentRenderBatch& renderBatch);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $beginSharedMeshBatch(::ComponentRenderBatch& renderBatch);
 
-    MCAPI void $endSharedMeshBatch(::ComponentRenderBatch& renderBatch);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $endSharedMeshBatch(::ComponentRenderBatch& renderBatch);
 
     MCNAPI void $reserveSharedMeshBatch(uint64 vertexCount);
 
@@ -394,5 +445,13 @@ public:
     MCNAPI bool $updateCustom(::gsl::not_null<::CustomRenderComponent*> customRenderer);
 
     MCNAPI void $renderCustom(::gsl::not_null<::CustomRenderComponent*> customRenderer, int pass);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

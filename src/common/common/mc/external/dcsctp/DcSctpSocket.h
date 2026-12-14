@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/external/dcsctp/DcSctpSocketInterface.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/dcsctp/ErrorKind.h"
+#endif
 #include "mc/external/dcsctp/ResetStreamsStatus.h"
 #include "mc/external/dcsctp/SctpImplementation.h"
 #include "mc/external/dcsctp/SctpPacket.h"
@@ -11,7 +14,6 @@
 #include "mc/external/dcsctp/SendStatus.h"
 #include "mc/external/dcsctp/SocketState.h"
 #include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/StrongAlias.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -21,7 +23,6 @@ namespace dcsctp { class DcSctpMessage; }
 namespace dcsctp { class DcSctpSocketCallbacks; }
 namespace dcsctp { class HandoverReadinessStatus; }
 namespace dcsctp { class PacketObserver; }
-namespace dcsctp { class SctpPacket; }
 namespace dcsctp { class StateCookie; }
 namespace dcsctp { class StreamIDTag; }
 namespace dcsctp { class StreamPriorityTag; }
@@ -36,6 +37,7 @@ namespace dcsctp { struct DcSctpSocketHandoverState; }
 namespace dcsctp { struct Metrics; }
 namespace dcsctp { struct SendOptions; }
 namespace webrtc { class TimeDelta; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
@@ -49,55 +51,43 @@ public:
 
     // DcSctpSocket inner types define
     enum class State : int {
-        KClosed           = 0,
-        KCookieWait       = 1,
-        KCookieEchoed     = 2,
-        KEstablished      = 3,
-        KShutdownPending  = 4,
-        KShutdownSent     = 5,
-        KShutdownReceived = 6,
-        KShutdownAckSent  = 7,
+        kClosed           = 0,
+        kCookieWait       = 1,
+        kCookieEchoed     = 2,
+        kEstablished      = 3,
+        kShutdownPending  = 4,
+        kShutdownSent     = 5,
+        kShutdownReceived = 6,
+        kShutdownAckSent  = 7,
     };
 
     struct ConnectParameters {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkbb01ad;
-        ::ll::UntypedStorage<4, 4> mUnkfabbf6;
+        ::ll::UntypedStorage<4, 4> mUnk1b5f7b;
+        ::ll::UntypedStorage<4, 4> mUnk6a1aff;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ConnectParameters& operator=(ConnectParameters const&);
-        ConnectParameters(ConnectParameters const&);
-        ConnectParameters();
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>  mUnk33c97a;
-    ::ll::UntypedStorage<8, 8>   mUnk485c94;
-    ::ll::UntypedStorage<8, 88>  mUnk62c28b;
-    ::ll::UntypedStorage<8, 192> mUnk1a131d;
-    ::ll::UntypedStorage<8, 48>  mUnkead560;
-    ::ll::UntypedStorage<8, 88>  mUnkd2281a;
-    ::ll::UntypedStorage<8, 8>   mUnk4e6a7a;
-    ::ll::UntypedStorage<8, 8>   mUnk9976a9;
-    ::ll::UntypedStorage<8, 8>   mUnkc73b8b;
-    ::ll::UntypedStorage<8, 72>  mUnk8f8604;
-    ::ll::UntypedStorage<8, 216> mUnk1c4c5d;
-    ::ll::UntypedStorage<4, 8>   mUnk245a5b;
-    ::ll::UntypedStorage<4, 4>   mUnk21a463;
-    ::ll::UntypedStorage<8, 8>   mUnk22d021;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                      mUnk457bbb;
+    ::ll::UntypedStorage<8, 8>                                          mUnk9e047e;
+    ::ll::UntypedStorage<8, 88>                                         mUnk64b8ea;
+    ::ll::UntypedStorage<8, 192>                                        mUnk206557;
+    ::ll::UntypedStorage<8, 48>                                         mUnk2cf338;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(88, 80)>   mUnkb36d09;
+    ::ll::UntypedStorage<8, 8>                                          mUnk52104e;
+    ::ll::UntypedStorage<8, 8>                                          mUnka78979;
+    ::ll::UntypedStorage<8, 8>                                          mUnk5e2228;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(72, 64)>   mUnk205956;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(216, 208)> mUnkda2f44;
+    ::ll::UntypedStorage<4, 8>                                          mUnk3186d2;
+    ::ll::UntypedStorage<4, 4>                                          mUnke7714b;
+    ::ll::UntypedStorage<8, 8>                                          mUnke5d703;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DcSctpSocket& operator=(DcSctpSocket const&);
-    DcSctpSocket(DcSctpSocket const&);
-    DcSctpSocket();
 
 public:
     // virtual functions
@@ -168,6 +158,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI DcSctpSocket(
+        ::std::string_view                          log_prefix,
+        ::dcsctp::DcSctpSocketCallbacks&            callbacks,
+        ::std::unique_ptr<::dcsctp::PacketObserver> packet_observer,
+        ::dcsctp::DcSctpOptions const&              options
+    );
+
     MCNAPI void CloseConnectionBecauseOfTooManyTransmissionErrors();
 
     MCNAPI void CreateTransmissionControlBlock(
@@ -180,43 +177,94 @@ public:
         ::webrtc::StrongAlias<::dcsctp::TieTagTag, uint64>        tie_tag
     );
 
-    MCNAPI DcSctpSocket(
-        ::std::string_view                          log_prefix,
-        ::dcsctp::DcSctpSocketCallbacks&            callbacks,
-        ::std::unique_ptr<::dcsctp::PacketObserver> packet_observer,
-        ::dcsctp::DcSctpOptions const&              options
-    );
+#if defined(LL_PLAT_A)
+    MCNAPI void DebugPrintOutgoing(::webrtc::ArrayView<uchar const> payload);
+#endif
 
     MCNAPI bool Dispatch(::dcsctp::CommonHeader const& header, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
 
     MCNAPI void HandleAbort(::dcsctp::CommonHeader const&, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void HandleCookieAck(::dcsctp::CommonHeader const&, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
+#endif
 
     MCNAPI void
     HandleCookieEcho(::dcsctp::CommonHeader const& header, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
 
     MCNAPI bool HandleCookieEchoWithTCB(::dcsctp::CommonHeader const& header, ::dcsctp::StateCookie const& cookie);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void HandleData(::dcsctp::CommonHeader const&, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
+#endif
+
     MCNAPI void HandleDataCommon(::dcsctp::AnyDataChunk& chunk);
 
     MCNAPI void HandleError(::dcsctp::CommonHeader const&, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    HandleForwardTsn(::dcsctp::CommonHeader const& header, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
+#endif
+
     MCNAPI void HandleForwardTsnCommon(::dcsctp::AnyForwardTsnChunk const& chunk);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    HandleHeartbeatAck(::dcsctp::CommonHeader const&, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
+
+    MCNAPI void
+    HandleHeartbeatRequest(::dcsctp::CommonHeader const&, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
+
+    MCNAPI void HandleIData(::dcsctp::CommonHeader const&, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
+
+    MCNAPI void
+    HandleIForwardTsn(::dcsctp::CommonHeader const& header, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
+#endif
 
     MCNAPI void HandleInit(::dcsctp::CommonHeader const&, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
 
     MCNAPI void HandleInitAck(::dcsctp::CommonHeader const&, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void HandleReconfig(::dcsctp::CommonHeader const&, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
+
+    MCNAPI void HandleSack(::dcsctp::CommonHeader const&, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
+
+    MCNAPI void
+    HandleShutdown(::dcsctp::CommonHeader const& header, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
+#endif
+
     MCNAPI void
     HandleShutdownAck(::dcsctp::CommonHeader const& header, ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void HandleShutdownComplete(
+        ::dcsctp::CommonHeader const&                header,
+        ::dcsctp::SctpPacket::ChunkDescriptor const& descriptor
+    );
+#endif
+
     MCNAPI bool HandleUnrecognizedChunk(::dcsctp::SctpPacket::ChunkDescriptor const& descriptor);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void InternalClose(::dcsctp::ErrorKind error, ::std::string_view message);
+#endif
 
     MCNAPI ::dcsctp::SendStatus
     InternalSend(::dcsctp::DcSctpMessage const& message, ::dcsctp::SendOptions const& send_options);
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsConsistent() const;
+#endif
+
     MCNAPI void MaybeDeliverMessages();
 
     MCNAPI void MaybeSendResetStreamsRequest();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void MaybeSendShutdownOnPacketReceived(::dcsctp::SctpPacket const& packet);
+#endif
 
     MCNAPI void MaybeSendShutdownOrAck();
 
@@ -236,18 +284,50 @@ public:
 
     MCNAPI void SendShutdownAck();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void SetState(::dcsctp::DcSctpSocket::State state, ::std::string_view reason);
+
+    MCNAPI bool ValidateHasTCB();
+#endif
+
     MCNAPI bool ValidatePacket(::dcsctp::SctpPacket const& packet);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string log_prefix() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DcSctpSocket(::dcsctp::DcSctpSocket const&) = default;
+
+    ::dcsctp::DcSctpSocket& operator=(::dcsctp::DcSctpSocket const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DcSctpSocket();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string_view                          log_prefix,
         ::dcsctp::DcSctpSocketCallbacks&            callbacks,
         ::std::unique_ptr<::dcsctp::PacketObserver> packet_observer,
         ::dcsctp::DcSctpOptions const&              options
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -305,8 +385,6 @@ public:
     MCNAPI ::std::optional<::dcsctp::DcSctpSocketHandoverState> $GetHandoverStateAndClose();
 
     MCNAPI ::dcsctp::SctpImplementation $peer_implementation() const;
-
-
     // NOLINTEND
 
 public:

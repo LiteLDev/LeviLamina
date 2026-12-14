@@ -6,14 +6,18 @@ class ResetCallbackObject {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCallbackReady;
+#if defined(LL_PLAT_C)
+    bool mCallbackReady;
+#endif
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~ResetCallbackObject() = default;
 
     virtual void resetCallback() = 0;
+#endif
     // NOLINTEND
 };

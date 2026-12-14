@@ -4,9 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/external/dcsctp/AnyForwardTsnChunk.h"
-#include "mc/external/dcsctp/UnwrappedSequenceNumber.h"
 #include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/StrongAlias.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,11 +14,20 @@ namespace dcsctp { class StreamIDTag; }
 namespace dcsctp { class TSNTag; }
 namespace dcsctp { struct Data; }
 namespace dcsctp { struct DcSctpSocketHandoverState; }
+namespace dcsctp { template <typename T0> class UnwrappedSequenceNumber; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
 
 class ReassemblyStreams {
+public:
+    // ReassemblyStreams inner types define
+    using OnAssembledMessage = ::std::function<void(
+        ::webrtc::ArrayView<::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> const>,
+        ::dcsctp::DcSctpMessage
+    )>;
+
 public:
     // virtual functions
     // NOLINTBEGIN

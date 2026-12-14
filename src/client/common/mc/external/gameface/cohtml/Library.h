@@ -3,16 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
 #include "mc/external/gameface/cohtml/WorkExecutionMode.h"
 #include "mc/external/gameface/cohtml/WorkType.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 namespace cohtml { class ScriptCompiler; }
 namespace cohtml { class System; }
 namespace cohtml { struct GPUMemoryInfo; }
 namespace cohtml { struct SystemSettings; }
 namespace cohtml { struct UserGPUMemoryInfo; }
+#endif
 // clang-format on
 
 namespace cohtml {
@@ -21,6 +25,7 @@ class Library {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~Library() = default;
 
     virtual ::cohtml::System* CreateSystem(::cohtml::SystemSettings const&) = 0;
@@ -44,6 +49,7 @@ public:
     virtual ::cohtml::UserGPUMemoryInfo* GetUserGPUMemoryStats() const = 0;
 
     virtual void ResetGPUMemoryTrackerPeaks() = 0;
+#endif
     // NOLINTEND
 };
 

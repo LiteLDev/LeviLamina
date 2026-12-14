@@ -3,15 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/external/sigslot/has_slots.h"
 #include "mc/external/webrtc/AsyncSocketAdapter.h"
 #include "mc/external/webrtc/SSLMode.h"
 #include "mc/external/webrtc/SSLRole.h"
+#include "mc/external/webrtc/Socket.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class SSLCertificateVerifier; }
 namespace webrtc { class SSLIdentity; }
-namespace webrtc { class Socket; }
 namespace webrtc { class SocketAddress; }
 // clang-format on
 
@@ -43,7 +44,21 @@ public:
 
     virtual ::webrtc::Socket* Accept(::webrtc::SocketAddress* paddr) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~SSLAdapter() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SSLAdapter(::webrtc::Socket* socket);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SSLAdapter();
     // NOLINTEND
 
 public:
@@ -55,7 +70,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -64,8 +81,6 @@ public:
     MCNAPI int $Listen(int backlog);
 
     MCNAPI ::webrtc::Socket* $Accept(::webrtc::SocketAddress* paddr);
-
-
     // NOLINTEND
 };
 

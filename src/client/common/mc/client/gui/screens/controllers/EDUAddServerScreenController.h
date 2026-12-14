@@ -18,19 +18,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string const&)>> mOnAddServer;
-    ::ll::TypedStorage<8, 32, ::std::string>                               mServerId;
-    ::ll::TypedStorage<1, 1, bool>                                         mShowServerIdTooltip;
+    ::std::function<void(::std::string const&)> mOnAddServer;
+    ::std::string                               mServerId;
+    bool                                        mShowServerIdTooltip;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduAddServerScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EduAddServerScreenController() /*override*/ = default;
+    virtual ~EduAddServerScreenController() /*override*/;
     // NOLINTEND
 
 public:
@@ -40,12 +36,42 @@ public:
         ::std::shared_ptr<::MinecraftScreenModel>   model,
         ::std::function<void(::std::string const&)> onAddServer
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerBindings();
+
+    MCNAPI void _registerEventHandlers();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduAddServerScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::std::shared_ptr<::MinecraftScreenModel> model, ::std::function<void(::std::string const&)> onAddServer);
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::MinecraftScreenModel>   model,
+        ::std::function<void(::std::string const&)> onAddServer
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

@@ -22,7 +22,7 @@ class ProtectedBlock : public ::br::worldgen::StructureProcessor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mCannotReplace;
+    ::HashedString mCannotReplace;
     // NOLINTEND
 
 public:
@@ -41,13 +41,19 @@ public:
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~ProtectedBlock() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ProtectedBlock() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -65,8 +71,6 @@ public:
     MCNAPI ::br::worldgen::StructureProcessorType $type() const;
 
     MCNAPI void $appendMetadataKey(::Util::XXHash& hash) const;
-
-
     // NOLINTEND
 
 public:

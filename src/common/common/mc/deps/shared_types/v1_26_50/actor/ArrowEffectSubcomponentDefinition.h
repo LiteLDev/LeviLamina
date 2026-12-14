@@ -11,13 +11,15 @@ struct ArrowEffectSubcomponentDefinition : public ::SharedTypes::v1_26_50::Proje
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mApplyEffectToBlockingTargets;
+    bool mApplyEffectToBlockingTargets;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::string_view const getName() const /*override*/;
+
+    virtual ~ArrowEffectSubcomponentDefinition() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -30,8 +32,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string_view const $getName() const;
-
-
     // NOLINTEND
 
 public:

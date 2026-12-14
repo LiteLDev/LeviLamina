@@ -4,7 +4,7 @@
 
 namespace OreUI::Detail {
 
-class IdType {
+class IdType : public ::ll::IndirectReturn<IdType> {
 public:
     // IdType inner types define
     using UnderlyingType = uint64;
@@ -12,7 +12,33 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64> mValue;
+    uint64 mValue;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IdType() = default;
+
+    IdType(::OreUI::Detail::IdType const&) = default;
+
+    IdType(::OreUI::Detail::IdType&&) = default;
+
+    explicit IdType(uint64 const);
+
+    ~IdType() = default;
+
+    ::OreUI::Detail::IdType& operator=(::OreUI::Detail::IdType const&) = default;
+
+    ::OreUI::Detail::IdType& operator=(::OreUI::Detail::IdType&&) = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::OreUI::Detail::IdType next();
+#endif
     // NOLINTEND
 };
 

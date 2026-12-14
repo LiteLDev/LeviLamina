@@ -12,14 +12,17 @@ struct ActorUpgradeStartedEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor&>                                  mActor;
-    ::ll::TypedStorage<8, 32, ::std::string const>                      mUpgrade;
-    ::ll::TypedStorage<8, 8, ::std::vector<::ActorDefinitionModifier>&> mDefinitionModifiers;
+    ::Actor&                                  mActor;
+    ::std::string const                       mUpgrade;
+    ::std::vector<::ActorDefinitionModifier>& mDefinitionModifiers;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ActorUpgradeStartedEvent& operator=(ActorUpgradeStartedEvent const&);
-    ActorUpgradeStartedEvent(ActorUpgradeStartedEvent const&);
     ActorUpgradeStartedEvent();
+#endif
+    // NOLINTEND
 };

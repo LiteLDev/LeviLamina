@@ -11,12 +11,28 @@ struct MeshResource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 608, ::mce::Mesh>                          mMeshData;
-    ::ll::TypedStorage<4, 4, ::SkeletalHierarchyIndex>               mSkeletalHierarchyIndex;
-    ::ll::TypedStorage<4, 4, uint>                                   mSkeletonOffset;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint64>>                 mBoneIndices;
-    ::ll::TypedStorage<8, 24, ::std::vector<ushort>>                 mPartVisibilityIndices;
-    ::ll::TypedStorage<4, 24, ::AABB>                                mAABB;
-    ::ll::TypedStorage<4, 16, ::std::pair<::glm::vec2, ::glm::vec2>> mUVAABB;
+    ::mce::Mesh                           mMeshData;
+    ::SkeletalHierarchyIndex              mSkeletalHierarchyIndex;
+    uint                                  mSkeletonOffset;
+    ::std::vector<uint64>                 mBoneIndices;
+    ::std::vector<ushort>                 mPartVisibilityIndices;
+    ::AABB                                mAABB;
+    ::std::pair<::glm::vec2, ::glm::vec2> mUVAABB;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~MeshResource();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

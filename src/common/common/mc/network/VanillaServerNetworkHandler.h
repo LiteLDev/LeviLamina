@@ -18,31 +18,70 @@ class VanillaServerNetworkHandler : public ::GameSpecificNetEventCallback {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler>> mBedrockHandler;
-    ::ll::TypedStorage<8, 8, ::ServerInstance&>                                      mServer;
+    ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler> mBedrockHandler;
+    ::ServerInstance&                                     mServer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VanillaServerNetworkHandler& operator=(VanillaServerNetworkHandler const&);
-    VanillaServerNetworkHandler(VanillaServerNetworkHandler const&);
-    VanillaServerNetworkHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~VanillaServerNetworkHandler() /*override*/ = default;
+    virtual ~VanillaServerNetworkHandler() /*override*/;
 
     virtual void
     handle(::NetworkIdentifier const& source, ::ResourcePackClientResponsePacket const& packet) /*override*/;
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI VanillaServerNetworkHandler(
+        ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler> bedrockHandler,
+        ::ServerInstance&                                     serverInstance
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    VanillaServerNetworkHandler(
+        ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler> bedrockHandler,
+        ::ServerInstance&                                     serverInstance
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VanillaServerNetworkHandler& operator=(VanillaServerNetworkHandler const&);
+    VanillaServerNetworkHandler();
+    VanillaServerNetworkHandler(VanillaServerNetworkHandler const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler> bedrockHandler,
+        ::ServerInstance&                                     serverInstance
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $handle(::NetworkIdentifier const& source, ::ResourcePackClientResponsePacket const& packet);
-
-
     // NOLINTEND
 
 public:

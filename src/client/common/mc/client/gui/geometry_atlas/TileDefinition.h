@@ -8,9 +8,9 @@ struct TileDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint> mID;
-    ::ll::TypedStorage<4, 4, int>  mWidth;
-    ::ll::TypedStorage<4, 4, int>  mHeight;
+    uint mID;
+    int  mWidth;
+    int  mHeight;
     // NOLINTEND
 };
 

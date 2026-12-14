@@ -6,14 +6,16 @@
 #include "mc/external/webrtc/PeerConnectionInterface.h"
 #include "mc/external/webrtc/PeerConnectionObserver.h"
 #include "mc/external/webrtc/RTCStatsCollectorCallback.h"
+#include "mc/external/webrtc/RefCountInterface.h"
 #include "mc/external/webrtc/RefCountedObject.h"
-#include "mc/external/webrtc/scoped_refptr.h"
+#include "mc/external/webrtc/RefCounter.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class DataChannelInterface; }
 namespace webrtc { class IceCandidate; }
 namespace webrtc { class RTCStatsReport; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace NetherNet {
@@ -23,18 +25,13 @@ class PeerConnectionObserver : public ::webrtc::RefCountedObject<::webrtc::RTCSt
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 128> mUnk6a5098;
-    ::ll::UntypedStorage<8, 128> mUnkcbbbae;
-    ::ll::UntypedStorage<8, 128> mUnk72f583;
-    ::ll::UntypedStorage<8, 128> mUnkc9aa5b;
-    ::ll::UntypedStorage<8, 128> mUnke6f099;
-    ::ll::UntypedStorage<8, 128> mUnk674fc0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mUnke21506;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mUnkd69294;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mUnkf965d5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mUnkf23a4b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mUnkc19695;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mUnk42e9d5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PeerConnectionObserver& operator=(PeerConnectionObserver const&);
-    PeerConnectionObserver(PeerConnectionObserver const&);
 
 public:
     // virtual functions
@@ -58,6 +55,8 @@ public:
         int                  errorCode,
         ::std::string const& errorMessage
     ) /*override*/;
+
+    virtual ~PeerConnectionObserver() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -67,9 +66,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PeerConnectionObserver& operator=(PeerConnectionObserver const&);
+    PeerConnectionObserver(PeerConnectionObserver const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -94,8 +108,16 @@ public:
         int                  errorCode,
         ::std::string const& errorMessage
     );
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForPeerConnectionObserver();
+#endif
     // NOLINTEND
 };
 

@@ -10,29 +10,24 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class FindUnderwaterTreasureGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>      mMob;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mDestination;
-    ::ll::TypedStorage<4, 12, ::Vec3>     mLastPos;
-    ::ll::TypedStorage<4, 4, int>         mBlocksCounter;
-    ::ll::TypedStorage<4, 4, int>         mBlocksToTravel;
-    ::ll::TypedStorage<4, 4, int>         mTimeToRecalcPath;
-    ::ll::TypedStorage<4, 4, int>         mFailedPathing;
-    ::ll::TypedStorage<4, 4, int>         mTotalFailedPathing;
-    ::ll::TypedStorage<4, 4, float>       mSpeed;
-    ::ll::TypedStorage<4, 4, int>         mSearchArea;
+    ::Mob&     mMob;
+    ::BlockPos mDestination;
+    ::Vec3     mLastPos;
+    int        mBlocksCounter;
+    int        mBlocksToTravel;
+    int        mTimeToRecalcPath;
+    int        mFailedPathing;
+    int        mTotalFailedPathing;
+    float      mSpeed;
+    int        mSearchArea;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FindUnderwaterTreasureGoal& operator=(FindUnderwaterTreasureGoal const&);
-    FindUnderwaterTreasureGoal(FindUnderwaterTreasureGoal const&);
-    FindUnderwaterTreasureGoal();
 
 public:
     // virtual functions
@@ -50,6 +45,42 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~FindUnderwaterTreasureGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FindUnderwaterTreasureGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FindUnderwaterTreasureGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    FindUnderwaterTreasureGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FindUnderwaterTreasureGoal& operator=(FindUnderwaterTreasureGoal const&);
+    FindUnderwaterTreasureGoal();
+    FindUnderwaterTreasureGoal(FindUnderwaterTreasureGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -68,8 +99,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

@@ -2,20 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-
 // auto generated forward declare list
 // clang-format off
-struct ScriptModuleStartupEvent;
-namespace ScriptModuleMinecraft { class ScriptBlockComponentRegistry; }
-namespace ScriptModuleMinecraft { class ScriptCustomCommandRegistry; }
-namespace ScriptModuleMinecraft { class ScriptDimensionRegistry; }
-namespace ScriptModuleMinecraft { class ScriptItemComponentRegistry; }
-namespace ScriptModuleMinecraft { class ScriptSpawnRulesRegistry; }
-namespace ScriptModuleMinecraft { class ScriptWorldClockRegistry; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+struct ScriptModuleStartupEvent;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -24,27 +15,13 @@ struct ScriptModuleStartupBeforeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::
-        TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockComponentRegistry>>
-            mBlockComponentRegistry;
-    ::ll::
-        TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemComponentRegistry>>
-            mItemComponentRegistry;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSpawnRulesRegistry>>
-        mSpawnRulesRegistry;
-    ::ll::
-        TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptCustomCommandRegistry>>
-            mCustomCommandRegistry;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimensionRegistry>>
-        mDimensionRegistry;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldClockRegistry>>
-        mWorldClockRegistry;
+    ::ll::UntypedStorage<8, 32> mBlockComponentRegistry;
+    ::ll::UntypedStorage<8, 32> mItemComponentRegistry;
+    ::ll::UntypedStorage<8, 32> mSpawnRulesRegistry;
+    ::ll::UntypedStorage<8, 32> mCustomCommandRegistry;
+    ::ll::UntypedStorage<8, 32> mDimensionRegistry;
+    ::ll::UntypedStorage<8, 32> mWorldClockRegistry;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptModuleStartupBeforeEvent& operator=(ScriptModuleStartupBeforeEvent const&);
-    ScriptModuleStartupBeforeEvent();
 
 public:
     // member functions
@@ -55,6 +32,17 @@ public:
         ::ScriptModuleStartupEvent const&     eventData,
         ::Scripting::WeakLifetimeScope const& scope
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptModuleStartupBeforeEvent(::ScriptModuleMinecraft::ScriptModuleStartupBeforeEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptModuleStartupBeforeEvent& operator=(ScriptModuleStartupBeforeEvent const&);
+    ScriptModuleStartupBeforeEvent();
     // NOLINTEND
 
 public:
@@ -66,9 +54,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptModuleStartupBeforeEvent const&);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptModuleStartupBeforeEvent const&);
 
-    MCNAPI void* $ctor(::ScriptModuleStartupEvent const& eventData, ::Scripting::WeakLifetimeScope const& scope);
+    MCNAPI void* $constructor(::ScriptModuleStartupEvent const& eventData, ::Scripting::WeakLifetimeScope const& scope);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptModuleStartupBeforeEvent&&);
+#endif
     // NOLINTEND
 };
 

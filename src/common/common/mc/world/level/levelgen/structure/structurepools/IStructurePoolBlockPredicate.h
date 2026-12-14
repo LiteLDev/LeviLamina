@@ -18,7 +18,13 @@ class IStructurePoolBlockPredicate {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~IStructurePoolBlockPredicate() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IStructurePoolBlockPredicate();
+#endif
 
     virtual bool test(::Block const& block, ::IRandom& random) const = 0;
 
@@ -34,12 +40,18 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $finalize(::BlockSource& region, ::IRandom& random);
 
     MCNAPI ::std::string $validate() const;
-
-
     // NOLINTEND
 };

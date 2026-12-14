@@ -4,13 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/external/dcsctp/SctpPacket.h"
-#include "mc/external/webrtc/StrongAlias.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { class DcSctpSocketCallbacks; }
 namespace dcsctp { class TSNTag; }
 namespace webrtc { class TimeDelta; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {

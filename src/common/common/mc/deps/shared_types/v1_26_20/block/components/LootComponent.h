@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/shared_types/util/FileReference.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace cereal { struct ReflectionCtx; }
@@ -16,7 +13,7 @@ struct LootComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::FileReference<17>> mLootTable;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mLootTable;
     // NOLINTEND
 
 public:

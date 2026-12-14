@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/commands/PlayerPermissionLevel.h"
 #include "mc/world/actor/player/Abilities.h"
 #include "mc/world/actor/player/AbilitiesIndex.h"
@@ -12,35 +15,29 @@
 
 // auto generated forward declare list
 // clang-format off
-class Ability;
+#if !defined(LL_PLAT_S)
 class CompoundTag;
+#endif
 // clang-format on
 
 class LayeredAbilities {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::PermissionsHandler>           mPermissions;
-    ::ll::TypedStorage<4, 1440, ::std::array<::Abilities, 6>> mLayers;
+    ::PermissionsHandler         mPermissions;
+    ::std::array<::Abilities, 6> mLayers;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    LayeredAbilities(LayeredAbilities const&);
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI LayeredAbilities();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) LayeredAbilities();
 
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_C)
     MCNAPI LayeredAbilities(::LayeredAbilities const& other);
 #endif
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void addSaveData(::CompoundTag& parentTag) const;
 
     MCNAPI void forEachAbility(
@@ -54,33 +51,77 @@ public:
         ::Ability::Options                                               requiredOptions
     ) const;
 
-#ifdef LL_PLAT_C
+    MCNAPI void forEachLayer(::std::function<void(::AbilitiesLayer, ::Abilities const&)> const& callback) const;
+
+#if !defined(LL_PLAT_S)
     MCNAPI void forEachLayer(::std::function<void(::AbilitiesLayer, ::Abilities&)> const& callback);
 #endif
 
-    MCNAPI void forEachLayer(::std::function<void(::AbilitiesLayer, ::Abilities const&)> const& callback) const;
-
     MCNAPI ::Ability const& getAbility(::AbilitiesIndex val) const;
 
-    MCAPI bool getBool(::AbilitiesIndex val) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::Ability& getAbility(::AbilitiesLayer layer, ::AbilitiesIndex val);
+#endif
 
-#ifdef LL_PLAT_C
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool getBool(::AbilitiesIndex val) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::pair<bool, ::AbilitiesLayer> getBoolWithLayer(::AbilitiesIndex val) const;
+
+    MCNAPI ::CommandPermissionLevel getCommandPermissions() const;
+
+    MCNAPI float getFloat(::AbilitiesIndex val) const;
+
+    MCNAPI ::std::pair<float, ::AbilitiesLayer> getFloatWithLayer(::AbilitiesIndex val) const;
+
+    MCNAPI ::Abilities& getLayer(::AbilitiesLayer layer);
+
+    MCNAPI ::Abilities const& getLayer(::AbilitiesLayer layer) const;
+
+    MCNAPI ::PlayerPermissionLevel getPlayerPermissions() const;
+
+    MCNAPI bool isOperator() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool loadSaveData(::CompoundTag const& parentTag);
 #endif
 
-    MCAPI ::LayeredAbilities& operator=(::LayeredAbilities const& rhs);
+#if defined(LL_PLAT_A)
+    MCNAPI void onSwitchToCustom();
 
-    MCAPI void setPlayerPermissions(::PlayerPermissionLevel permissions);
+    MCNAPI bool operator!=(::LayeredAbilities const& rhs) const;
+#endif
 
-#ifdef LL_PLAT_C
-    MCAPI ~LayeredAbilities();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::LayeredAbilities& operator=(::LayeredAbilities const& rhs);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setAbility(::AbilitiesIndex val, bool value);
+
+    MCNAPI void setAbility(::AbilitiesIndex val, float value);
+
+    MCNAPI void setCommandPermissions(::CommandPermissionLevel permissions);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setPlayerPermissions(::PlayerPermissionLevel permissions);
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~LayeredAbilities();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    LayeredAbilities(::LayeredAbilities const& other) = default;
 #endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::optional<::std::string> getDiff(::LayeredAbilities const& lhs, ::LayeredAbilities const& rhs);
 #endif
     // NOLINTEND
@@ -88,7 +129,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::string const& DIFF_LAYER_AT();
 #endif
     // NOLINTEND
@@ -96,18 +137,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor();
 
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor(::LayeredAbilities const& other);
+#if !defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::LayeredAbilities const& other);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCFOLD void $dtor();
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
 #endif
     // NOLINTEND
 };

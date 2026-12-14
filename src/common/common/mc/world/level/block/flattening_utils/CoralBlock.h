@@ -9,11 +9,14 @@
 // auto generated forward declare list
 // clang-format off
 class Block;
-struct ItemRegistryComplexAlias;
 namespace FlatteningUtils { struct Instance; }
+#if !defined(LL_PLAT_A)
+struct ItemRegistryComplexAlias;
+#endif
 // clang-format on
 
 namespace FlatteningUtils::CoralBlock {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::FlatteningUtils::Instance get();
@@ -24,7 +27,9 @@ MCNAPI ::std::vector<::BlockType::RemovedStateCollection::SplitBlock> getColorSp
 
 MCNAPI ::std::vector<::BlockType::RemovedStateCollection::SplitBlock> getDeadSplitStates(::CoralColor color);
 
+#if !defined(LL_PLAT_A)
 MCNAPI ::ItemRegistryComplexAlias getItemComplexAliasCallback();
+#endif
 // NOLINTEND
 
 } // namespace FlatteningUtils::CoralBlock

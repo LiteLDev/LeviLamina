@@ -6,8 +6,16 @@ struct StopSoundPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mName;
-    ::ll::TypedStorage<1, 1, bool>           mStopAll;
-    ::ll::TypedStorage<1, 1, bool>           mStopMusicLegacy;
+    ::std::string mName;
+    bool          mStopAll;
+    bool          mStopMusicLegacy;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StopSoundPacketPayload() = default;
+
+    StopSoundPacketPayload(::std::string const&, bool, bool);
     // NOLINTEND
 };

@@ -4,22 +4,25 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/FilterSubject.h"
-#include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/response/EventResponseBase.h"
+#endif
 #include "mc/world/response/EventResponse.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct EventResponseCollection;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct EventResponseCollection;
+template <typename T0, typename... T1> class Factory;
 // clang-format on
 
 class DieEventResponse : public ::EventResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::SharedTypes::Legacy::FilterSubject> mTarget;
+    ::SharedTypes::Legacy::FilterSubject mTarget;
     // NOLINTEND
 
 public:
@@ -33,6 +36,8 @@ public:
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::EventResponseCollection>>& root,
         ::Factory<::EventResponse> const&                                                                       factory
     ) const /*override*/;
+
+    virtual ~DieEventResponse() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -52,8 +57,6 @@ public:
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::EventResponseCollection>>& root,
         ::Factory<::EventResponse> const&                                                                       factory
     ) const;
-
-
     // NOLINTEND
 
 public:

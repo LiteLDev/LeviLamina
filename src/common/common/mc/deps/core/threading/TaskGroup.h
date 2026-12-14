@@ -3,119 +3,54 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/IBackgroundTaskOwner.h"
-#include "mc/deps/core/threading/SharedAsync.h"
 #include "mc/deps/core/threading/TaskGroupState.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/nether_net/ESessionError.h"
-#include "mc/deps/services/Discriminated.h"
-#include "mc/editor/services/playtest/SessionResult.h"
-#include "mc/network/services/signaling/ISignalingServiceConfigProvider.h"
-#include "mc/platform/ErrorInfo.h"
-#include "mc/platform/Result.h"
-#include "mc/platform/brstd/copyable_function.h"
 #include "mc/platform/brstd/move_only_function.h"
-#include "mc/platform/brstd/promise.h"
-#include "mc/platform/threading/UniqueLock.h"
-#include "mc/server/commands/edu/make_code_fileio/MakeCodeFileResult.h"
-#include "mc/world/level/FileArchiver.h"
 
 // auto generated forward declare list
 // clang-format off
 class BackgroundTaskBase;
-class EditorNetworkPacket;
-class Pack;
-class ResourcePack;
 class Scheduler;
 class TaskResult;
-class WebKey;
 class WorkerPool;
-class WorldPacksHistoryFile;
-struct AsyncJoinAllow;
-struct AsyncJoinDeny;
-struct MinecraftServiceKeyInfo;
-struct MinecraftServiceKeysMetadata;
-struct PackSourceLoadResult;
-struct SignalingClientConfiguration;
+namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace Bedrock::Threading { template <typename T0> class SharedAsync; }
+namespace Bedrock::Threading { template <typename T0> class UniqueLock; }
+namespace brstd { template <typename T0> class promise; }
 struct TaskStartInfo;
-namespace Bedrock::Http { class HeaderCollection; }
-namespace Bedrock::Http { class Request; }
-namespace Bedrock::Http { class Response; }
-namespace Bedrock::Http { struct Url; }
-namespace Bedrock::Services { struct AzureGetTokenHttpResponse; }
-namespace Bedrock::Services { struct EnvironmentQueryResponse; }
-namespace Bedrock::Services { struct ServiceError; }
-namespace Bedrock::Services::chat::model { struct BroadcastChatMessageResponseData; }
-namespace Bedrock::Services::chat::model { struct SignChatMessageResponseData; }
-namespace Bedrock::Services::discovery::model { struct EnvironmentQueryResponseData; }
-namespace Bedrock::Services::discovery::model { struct ManagedServiceEnvironmentMetadata; }
-namespace Bedrock::Services::entitlements::model { struct ConfirmRedeemCodeResponseData; }
-namespace Bedrock::Services::entitlements::model { struct PrepareRedeemCodePreviewResponseData; }
-namespace Bedrock::Services::gatherings::model { struct CheckPartyEligibilityResponseData; }
-namespace Bedrock::Services::gatherings::model { struct ExperiencePlayerCountResponseData; }
-namespace Bedrock::Services::gatherings::model { struct GetAllExperienceDiscoveryMetadataResponseData; }
-namespace Bedrock::Services::gatherings::model { struct JoinResponseData; }
-namespace Bedrock::Services::layout::model { struct BulkFabsResponseData; }
-namespace Bedrock::Services::layout::model { struct FabChildren; }
-namespace Bedrock::Services::layout::model { struct LayoutResponseData; }
-namespace Bedrock::Services::layout::model { struct PageableDataBase; }
-namespace Bedrock::Services::layout::model { struct PageableExperiences; }
-namespace Bedrock::Services::layout::model { struct PageableStandardMarketplaceItemPreview; }
-namespace Bedrock::Services::layout::model { struct PageableTiles; }
-namespace Bedrock::Services::layout::model { struct SessionConfig; }
-namespace Bedrock::Services::multiplayer::model { struct Party; }
-namespace Bedrock::Services::multiplayer::model { struct PartyInvite; }
-namespace Bedrock::Services::multiplayer::model { struct PartySummary; }
-namespace Bedrock::Threading { struct CachedAsyncRetry; }
-namespace Json { class Value; }
-namespace JsonRpc { class JsonRpcError; }
-namespace JsonRpc { class TurnConfigResult; }
-namespace MakeCodeFileIO { struct MakeCodeFileIOReadResult; }
-namespace PackCommand { struct PackCommandResult; }
-namespace RepositoryLoading { struct PackModifications; }
-namespace Safety { struct TextFilterResult; }
-namespace Social::Events { class Event; }
-namespace DedicatedServerInitialization { struct DedicatedServerInitResult; }
-namespace DedicatedServerInitialization { struct NetworkSystemDep; }
-namespace DedicatedServerInitialization { struct ServerInstanceDep; }
 // clang-format on
 
 class TaskGroup : public ::IBackgroundTaskOwner {
 public:
-    // TaskGroup inner types declare
-    // clang-format off
-    template<typename T0> class ThenableBase;
-    class unordered_map;
-    // clang-format on
-
     // TaskGroup inner types define
+#if !defined(LL_PLAT_S)
+    template <typename T0, typename T1>
+    struct TaskTraitsImpl {};
+#endif
+
+    template <typename T0>
+    class Thenable {};
+
     template <typename T0>
     class ThenableBase {};
-
-    class unordered_map {};
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::Scheduler>>  mScheduler;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::WorkerPool>> mWorkers;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mName;
-    ::ll::TypedStorage<1, 1, bool>                                      mCheckOwnerThread;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                             mLock;
-    ::ll::TypedStorage<4, 4, ::std::atomic<::TaskGroupState>>           mState;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BackgroundTaskBase>>  mTasks;
-    ::ll::TypedStorage<8, 8, uint64>                                    mTaskCount;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BackgroundTaskBase>>  mEnumCurr;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BackgroundTaskBase>>  mEnumNext;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<void>>        mResumeTaskHandle;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                             mResumeTaskMutex;
+    ::Bedrock::NonOwnerPointer<::Scheduler>  mScheduler;
+    ::Bedrock::NonOwnerPointer<::WorkerPool> mWorkers;
+    ::std::string                            mName;
+    bool                                     mCheckOwnerThread;
+    ::std::mutex                             mLock;
+    ::std::atomic<::TaskGroupState>          mState;
+    ::std::shared_ptr<::BackgroundTaskBase>  mTasks;
+    uint64                                   mTaskCount;
+    ::std::shared_ptr<::BackgroundTaskBase>  mEnumCurr;
+    ::std::shared_ptr<::BackgroundTaskBase>  mEnumNext;
+    ::ll::UntypedStorage<8, 16>              mResumeTaskHandle;
+    ::std::mutex                             mResumeTaskMutex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TaskGroup();
 
 public:
     // virtual functions
@@ -149,7 +84,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI TaskGroup(::WorkerPool& workers, ::Scheduler& context, ::std::string name);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) TaskGroup(::WorkerPool& workers, ::Scheduler& context, ::std::string name);
 
     MCNAPI void _doWorkUntil(::Bedrock::Threading::SharedAsync<void> task, ::brstd::promise<void>* workStarted);
 
@@ -158,17 +93,43 @@ public:
         ::std::function<void(::std::shared_ptr<::BackgroundTaskBase> const&)> callback
     );
 
-    MCAPI void _queueInternal(::std::shared_ptr<::BackgroundTaskBase> bgtask);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _queueInternal(::std::shared_ptr<::BackgroundTaskBase> bgtask);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI uint64 count() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void disableOwnerThreadChecks();
 #endif
 
     MCNAPI void flush(::std::function<void()> waitFn);
 
-    MCAPI bool isEmpty() const;
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 getMaxConcurrency() const;
+
+    MCNAPI ::std::string_view getName() const;
+
+    MCNAPI ::std::__thread_id getOwnerThreadID() const;
+
+    MCNAPI ::Scheduler& getScheduler();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isEmpty() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void kick(uint count);
+
+    MCNAPI void pause();
+#endif
 
     MCNAPI void resume();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TaskGroup();
     // NOLINTEND
 
 public:
@@ -187,13 +148,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::WorkerPool& workers, ::Scheduler& context, ::std::string name);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::WorkerPool& workers, ::Scheduler& context, ::std::string name);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -219,7 +180,13 @@ public:
     MCNAPI void $taskComplete(::gsl::not_null<::BackgroundTaskBase*> task);
 
     MCNAPI bool $_workerPoolIsAsync() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

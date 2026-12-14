@@ -2,5 +2,8 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-template <typename T0, int T1, int T2>
+// auto generated inclusion list
+#include "mc/world/level/chunk/sub_chunk_storage_unit/Type.h"
+
+template <typename T0, uint64 T1, ::SubChunkStorageUnit::Type T2>
 class SubChunkStoragePaletted {};

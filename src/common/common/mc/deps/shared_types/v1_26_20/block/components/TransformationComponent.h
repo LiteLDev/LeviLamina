@@ -16,11 +16,11 @@ struct TransformationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mTranslation;
-    ::ll::TypedStorage<4, 12, ::Vec3> mScale;
-    ::ll::TypedStorage<4, 12, ::Vec3> mScalePivot;
-    ::ll::TypedStorage<4, 12, ::Vec3> mRotation;
-    ::ll::TypedStorage<4, 12, ::Vec3> mRotationPivot;
+    ::Vec3 mTranslation;
+    ::Vec3 mScale;
+    ::Vec3 mScalePivot;
+    ::Vec3 mRotation;
+    ::Vec3 mRotationPivot;
     // NOLINTEND
 
 public:
@@ -40,6 +40,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& RotationId();
 
     MCNAPI static ::std::string_view const& RotationPivotId();
@@ -49,6 +50,7 @@ public:
     MCNAPI static ::std::string_view const& ScalePivotId();
 
     MCNAPI static ::std::string_view const& TranslationId();
+#endif
     // NOLINTEND
 };
 

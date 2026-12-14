@@ -9,6 +9,6 @@ struct ServerScriptInputPacketQueueComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::deque<::InputEntry>> mQueuedUpdates;
+    ::std::deque<::InputEntry> mQueuedUpdates;
     // NOLINTEND
 };

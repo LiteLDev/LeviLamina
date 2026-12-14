@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/client/gui/controls/AnimEvent.h"
+#endif
 #include "mc/client/gui/controls/AnimationTickResult.h"
 #include "mc/client/gui/controls/ComponentReceiveActionType.h"
 #include "mc/client/gui/controls/UIComponent.h"
@@ -17,8 +20,8 @@ class UIControl;
 class UIControlFactory;
 class UIResolvedDef;
 class VisualTree;
-struct ScreenEvent;
 namespace mce { struct TimeStep; }
+struct ScreenEvent;
 // clang-format on
 
 class UIAnimationComponent : public ::UIComponent {
@@ -29,37 +32,58 @@ public:
     // clang-format on
 
     // UIAnimationComponent inner types define
+    using AnimList = ::std::vector<::std::shared_ptr<::UIAnim>>;
+
+#if defined(LL_PLAT_C)
+    using AnimListIter = ::std::_Vector_iterator<::std::_Vector_val<::std::_Simple_types<::std::shared_ptr<::UIAnim>>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using AnimListIter = ::std::__wrap_iter<::std::shared_ptr<::UIAnim>*>;
+#endif
+
     struct NewAnimation {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::UIAnim>> newAnim;
-        ::ll::TypedStorage<4, 4, float>                        lastAnimDuration;
-        ::ll::TypedStorage<4, 4, float>                        lastAnimTime;
+        ::std::shared_ptr<::UIAnim> newAnim;
+        float                       lastAnimDuration;
+        float                       lastAnimTime;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~NewAnimation();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
-
-    using AnimList = ::std::vector<::std::shared_ptr<::UIAnim>>;
-
-    using AnimListIter = ::std::_Vector_iterator<::std::_Vector_val<::std::_Simple_types<::std::shared_ptr<::UIAnim>>>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIAnim>>> mAnimList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIAnim>>> mOriginalAnimList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScreenEvent>>               mNewScreenEvents;
-    ::ll::TypedStorage<1, 1, bool>                                        mTickAttached;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>     mCreatedTime;
-    ::ll::TypedStorage<1, 1, bool>                                        mRecievedFirstTick;
-    ::ll::TypedStorage<1, 1, bool>                                        mDisableFastForward;
-    ::ll::TypedStorage<4, 4, uint>                                        mResetId;
+    ::std::vector<::std::shared_ptr<::UIAnim>> mAnimList;
+    ::std::vector<::std::shared_ptr<::UIAnim>> mOriginalAnimList;
+    ::std::vector<::ScreenEvent>               mNewScreenEvents;
+    bool                                       mTickAttached;
+    ::std::chrono::steady_clock::time_point    mCreatedTime;
+    bool                                       mRecievedFirstTick;
+    bool                                       mDisableFastForward;
+    uint                                       mResetId;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UIAnimationComponent() /*override*/ = default;
+    virtual ~UIAnimationComponent() /*override*/;
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const /*override*/;
 
@@ -94,11 +118,39 @@ public:
 
     MCNAPI ::UIAnim* addAnimation(::std::string const& name, ::UIResolvedDef& def, ::UIControlFactory& factory);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void collectScreenEvents(::AnimEvent animEvent, ::std::vector<::ScreenEvent>& screenEvents);
+#endif
+
     MCNAPI void handleScreenEvent(::UIAnimationController& animationController, ::ScreenEvent const& screenEvent);
 
     MCNAPI bool hasAnimationWithEndEventId(uint id) const;
 
     MCNAPI bool hasAnimationWithPlayAndEndEventIds(uint playEventId, uint endEventId) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEventListener() const;
+
+    MCNAPI void updateProperties();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit UIAnimationComponent(::UIControl&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIAnimationComponent();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -114,5 +166,13 @@ public:
         ::UIAnimationController& animationController,
         ::ScreenEvent const&     screenEvent
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

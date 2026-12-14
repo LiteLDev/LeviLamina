@@ -9,6 +9,7 @@
 // clang-format off
 class LootItemFunction;
 class SetArmorTrimFunction;
+namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -18,19 +19,39 @@ class ScriptSetArmorTrimFunction : public ::ScriptModuleMinecraft::ScriptLootIte
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::SetArmorTrimFunction const&> mFunction;
+    ::SetArmorTrimFunction const& mFunction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSetArmorTrimFunction& operator=(ScriptSetArmorTrimFunction const&);
-    ScriptSetArmorTrimFunction(ScriptSetArmorTrimFunction const&);
-    ScriptSetArmorTrimFunction();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::LootItemFunction const& _getFunction() const /*override*/;
+
+    virtual ~ScriptSetArmorTrimFunction() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getMaterial() const;
+
+    MCNAPI ::std::string const& getPattern() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptSetArmorTrimFunction(::Scripting::WeakLifetimeScope const&, ::SetArmorTrimFunction&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSetArmorTrimFunction& operator=(ScriptSetArmorTrimFunction const&);
+    ScriptSetArmorTrimFunction();
+    ScriptSetArmorTrimFunction(ScriptSetArmorTrimFunction const&);
     // NOLINTEND
 
 public:
@@ -43,8 +64,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::LootItemFunction const& $_getFunction() const;
-
-
     // NOLINTEND
 
 public:

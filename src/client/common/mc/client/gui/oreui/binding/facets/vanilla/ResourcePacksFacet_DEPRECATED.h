@@ -33,17 +33,17 @@ class ILevelListCache;
 class IResourcePackRepository;
 class IStoreCatalogRepository;
 class MainMenuScreenModel;
-struct ContentItem;
-struct ContentViews;
-struct DlcValidationState;
-struct LevelSummary;
-struct PackContentItem;
 namespace OreUI { class IResourceAllowList; }
 namespace OreUI { class IResourceAwaiter; }
 namespace OreUI { class Router; }
 namespace OreUI { class WorldSettingsProvider_DEPRECATED; }
 namespace OreUI { struct FacetResourcePack; }
 namespace OreUI { struct PromptAction; }
+struct ContentItem;
+struct ContentViews;
+struct DlcValidationState;
+struct LevelSummary;
+struct PackContentItem;
 // clang-format on
 
 namespace OreUI {
@@ -53,37 +53,14 @@ public:
     // ResourcePacksFacet_DEPRECATED inner types declare
     // clang-format off
     struct FacetPromptDetails;
-    struct PackCollection;
-    struct PendingBehaviourPackRemoval;
     struct PackActivationRequest;
+    struct PackCollection;
     struct PackViewAndItem;
+    struct PendingBehaviourPackRemoval;
     struct SelectedPackState;
     // clang-format on
 
     // ResourcePacksFacet_DEPRECATED inner types define
-    enum class ResourcePacksFacetStatus : uchar {
-        Idle                     = 0,
-        CheckingResourcePacks    = 1,
-        StartDownload            = 2,
-        DownloadingResourcePacks = 3,
-        ActivateDownloadedPack   = 4,
-        WaitingForPrompt         = 5,
-    };
-
-    enum class PromptType : int {
-        NoInternet                             = 0,
-        NoInternetMissingOwnedWorldTemplateDlc = 1,
-        RequiredDependency                     = 2,
-        MissingDependency                      = 3,
-        NoStore                                = 4,
-        PerformanceIssues                      = 5,
-        ContentTierIncompatible                = 6,
-        UnspecifiedError                       = 7,
-        DownloadConfirmation                   = 8,
-        DataWarning                            = 9,
-        ActivationFailure                      = 10,
-    };
-
     enum class PromptActionType : int {
         GoBack              = 0,
         Ok                  = 1,
@@ -93,35 +70,53 @@ public:
         Count               = 5,
     };
 
+    enum class PromptType : int {
+        NoInternet                              = 0,
+        NoInternet_MissingOwnedWorldTemplateDlc = 1,
+        RequiredDependency                      = 2,
+        MissingDependency                       = 3,
+        NoStore                                 = 4,
+        PerformanceIssues                       = 5,
+        ContentTierIncompatible                 = 6,
+        UnspecifiedError                        = 7,
+        DownloadConfirmation                    = 8,
+        DataWarning                             = 9,
+        ActivationFailure                       = 10,
+    };
+
+    enum class ResourcePacksFacetStatus : uchar {
+        Idle                     = 0,
+        CheckingResourcePacks    = 1,
+        StartDownload            = 2,
+        DownloadingResourcePacks = 3,
+        ActivateDownloadedPack   = 4,
+        WaitingForPrompt         = 5,
+    };
+
+    using OnCompleteCallback = ::std::function<void()>;
+
     struct FacetPromptDetails {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mTitle;
-        ::ll::TypedStorage<8, 32, ::std::string> mBody;
+        ::std::string mTitle;
+        ::std::string mBody;
         // NOLINTEND
-    };
 
-    struct PackCollection {
     public:
-        // member variables
+        // member functions
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ContentType>                              mContentType;
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FacetResourcePack>> mActive;
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FacetResourcePack>> mGlobal;
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FacetResourcePack>> mAvailable;
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FacetResourcePack>> mRealms;
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::FacetResourcePack>> mUnowned;
+#if defined(LL_PLAT_A)
+        MCNAPI ~FacetPromptDetails();
+#endif
         // NOLINTEND
-    };
 
-    struct PendingBehaviourPackRemoval {
     public:
-        // member variables
+        // destructor thunk
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::PackContentItem const>>> mContentToMove;
-        ::ll::TypedStorage<4, 4, ::PackListType>                                             mToPackList;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PackContentItem const>>                mPackItem;
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -129,8 +124,37 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::OreUI::FacetResourcePackId> mPackId;
-        ::ll::TypedStorage<1, 1, bool>                          mForce;
+        ::OreUI::FacetResourcePackId mPackId;
+        bool                         mForce;
+        // NOLINTEND
+    };
+
+    struct PackCollection {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ContentType                             mContentType;
+        ::std::vector<::OreUI::FacetResourcePack> mActive;
+        ::std::vector<::OreUI::FacetResourcePack> mGlobal;
+        ::std::vector<::OreUI::FacetResourcePack> mAvailable;
+        ::std::vector<::OreUI::FacetResourcePack> mRealms;
+        ::std::vector<::OreUI::FacetResourcePack> mUnowned;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~PackCollection();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -138,8 +162,18 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ContentView*>                    mContentView;
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContentItem>> mContentItem;
+        ::ContentView*                   mContentView;
+        ::std::shared_ptr<::ContentItem> mContentItem;
+        // NOLINTEND
+    };
+
+    struct PendingBehaviourPackRemoval {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::vector<::std::shared_ptr<::PackContentItem const>> mContentToMove;
+        ::PackListType                                            mToPackList;
+        ::std::shared_ptr<::PackContentItem const>                mPackItem;
         // NOLINTEND
     };
 
@@ -147,83 +181,73 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::OreUI::FacetResourcePackId> mPackId;
-        ::ll::TypedStorage<4, 4, int>                           mSubpackIndex;
+        ::OreUI::FacetResourcePackId mPackId;
+        int                          mSubpackIndex;
         // NOLINTEND
     };
-
-    using OnCompleteCallback = ::std::function<void()>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                 mLastLevelId;
-    ::ll::TypedStorage<1, 1, bool>                                                           mPackActivationRequested;
-    ::ll::TypedStorage<1, 1, bool>                                                           mPackDeactivationRequested;
-    ::ll::TypedStorage<1, 1, bool>                                                           mShowPackSettingsRequested;
-    ::ll::TypedStorage<1, 1, bool>                                                           mUserHasConfirmedDownload;
-    ::ll::TypedStorage<1, 1, bool>                                                           mUserHasCancelledDownload;
-    ::ll::TypedStorage<8, 40, ::OreUI::ResourcePacksFacet_DEPRECATED::PackActivationRequest> mPackActivationRequest;
-    ::ll::TypedStorage<8, 32, ::OreUI::FacetResourcePackId>                                  mDeactivationPackId;
-    ::ll::TypedStorage<8, 32, ::OreUI::FacetResourcePackId>                                  mShowSettingsPackId;
-    ::ll::TypedStorage<8, 32, ::OreUI::FacetResourcePackId>                                  mLastActivatedPackId;
-    ::ll::TypedStorage<8, 32, ::OreUI::FacetResourcePackId>                                  mDownloadedPackId;
-    ::ll::TypedStorage<8, 32, ::OreUI::FacetResourcePackId>                                  mMarketplacePackId;
-    ::ll::TypedStorage<1, 1, ::OreUI::ResourcePacksFacet_DEPRECATED::ResourcePacksFacetStatus> mFacetStatus;
-    ::ll::TypedStorage<1, 1, ::OreUI::ResourcePacksFacet_DEPRECATED::ResourcePacksFacetStatus> mPreviousStatus;
-    ::ll::TypedStorage<8, 56, ::std::optional<::OreUI::ResourcePacksFacet_DEPRECATED::PendingBehaviourPackRemoval>>
-        mPendingPackMove;
-    ::ll::TypedStorage<8, 48, ::std::optional<::OreUI::ResourcePacksFacet_DEPRECATED::PackActivationRequest>>
-                                                                                       mPendingResourcePackActivation;
-    ::ll::TypedStorage<8, 128, ::OreUI::ResourcePacksFacet_DEPRECATED::PackCollection> mTexturePacks;
-    ::ll::TypedStorage<8, 128, ::OreUI::ResourcePacksFacet_DEPRECATED::PackCollection> mBehaviorPacks;
-    ::ll::TypedStorage<8, 128, ::OreUI::ResourcePacksFacet_DEPRECATED::PackCollection> mOldTexturePacks;
-    ::ll::TypedStorage<8, 128, ::OreUI::ResourcePacksFacet_DEPRECATED::PackCollection> mOldBehaviorPacks;
-    ::ll::TypedStorage<8, 8, ::IContentManager&>                                       mContentManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>>    mEntitlementManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>>   mContentTierManager;
-    ::ll::TypedStorage<8, 8, ::IResourcePackRepository&>                                    mResourcePackRepository;
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                            mLevelListCache;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUI::WorldSettingsProvider_DEPRECATED>> mWorldSettingsProvider;
-    ::ll::TypedStorage<8, 8, ::IDlcValidation&>                                             mDlcValidation;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IDlcBatcher>>                              mDlcBatcher;
-    ::ll::TypedStorage<8, 8, ::IContentAcquisition&>                                        mContentAcquisition;
-    ::ll::TypedStorage<8, 8, ::IStoreCatalogRepository&>                                    mStoreCatalogRepository;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>>             mClientInstance;
-    ::ll::TypedStorage<8, 8, ::OreUI::Router&>                                              mRouter;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MainMenuScreenModel>>                     mMainMenuScreenModel;
-    ::ll::TypedStorage<1, 1, bool>                                        mCatalogPackSourceInitialized;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>            mRefreshCatalogPackSourceSubscription;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                    mExistenceTracker;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IContentManagerContext>> mContentManagerContext;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IContentManagerContext>> mGlobalContentManagerContext;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContentViews>>          mTexturePackViews;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContentViews>>          mBehaviorPackViews;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::DlcValidationState>>    mDlcState;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DlcChecker>>             mDlcChecker;
-    ::ll::TypedStorage<8, 8, ::IDlcBatchModel*>                           mDlcBatchModel;
-    ::ll::TypedStorage<8, 64, ::OreUI::ResourcePacksFacet_DEPRECATED::FacetPromptDetails> mResourcePackToDownload;
-    ::ll::TypedStorage<8, 8, uint64>                                                      mDlcSizeToDownload;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                                    mOnDownloadCompleteCallback;
-    ::ll::TypedStorage<4, 4, float>                                                       mDownloadProgress;
-    ::ll::TypedStorage<4, 4, float>                                                       mImportProgress;
-    ::ll::TypedStorage<4, 8, ::std::optional<::OreUI::ResourcePacksFacet_DEPRECATED::PromptType>> mPromptType;
-    ::ll::TypedStorage<8, 136, ::OreUI::Prompt>                                                   mPrompt;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>>         mResourceAllowList;
-    ::ll::TypedStorage<1, 1, bool>                                                                mIsDirty;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::IResourceAwaiter>>                        mAwaiter;
+    ::std::string                                                                        mLastLevelId;
+    bool                                                                                 mPackActivationRequested;
+    bool                                                                                 mPackDeactivationRequested;
+    bool                                                                                 mShowPackSettingsRequested;
+    bool                                                                                 mUserHasConfirmedDownload;
+    bool                                                                                 mUserHasCancelledDownload;
+    ::OreUI::ResourcePacksFacet_DEPRECATED::PackActivationRequest                        mPackActivationRequest;
+    ::OreUI::FacetResourcePackId                                                         mDeactivationPackId;
+    ::OreUI::FacetResourcePackId                                                         mShowSettingsPackId;
+    ::OreUI::FacetResourcePackId                                                         mLastActivatedPackId;
+    ::OreUI::FacetResourcePackId                                                         mDownloadedPackId;
+    ::OreUI::FacetResourcePackId                                                         mMarketplacePackId;
+    ::OreUI::ResourcePacksFacet_DEPRECATED::ResourcePacksFacetStatus                     mFacetStatus;
+    ::OreUI::ResourcePacksFacet_DEPRECATED::ResourcePacksFacetStatus                     mPreviousStatus;
+    ::std::optional<::OreUI::ResourcePacksFacet_DEPRECATED::PendingBehaviourPackRemoval> mPendingPackMove;
+    ::std::optional<::OreUI::ResourcePacksFacet_DEPRECATED::PackActivationRequest>       mPendingResourcePackActivation;
+    ::OreUI::ResourcePacksFacet_DEPRECATED::PackCollection                               mTexturePacks;
+    ::OreUI::ResourcePacksFacet_DEPRECATED::PackCollection                               mBehaviorPacks;
+    ::OreUI::ResourcePacksFacet_DEPRECATED::PackCollection                               mOldTexturePacks;
+    ::OreUI::ResourcePacksFacet_DEPRECATED::PackCollection                               mOldBehaviorPacks;
+    ::IContentManager&                                                                   mContentManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>                                 mEntitlementManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>                           mContentTierManager;
+    ::IResourcePackRepository&                                                           mResourcePackRepository;
+    ::ILevelListCache&                                                                   mLevelListCache;
+    ::std::shared_ptr<::OreUI::WorldSettingsProvider_DEPRECATED>                         mWorldSettingsProvider;
+    ::IDlcValidation&                                                                    mDlcValidation;
+    ::std::unique_ptr<::IDlcBatcher>                                                     mDlcBatcher;
+    ::IContentAcquisition&                                                               mContentAcquisition;
+    ::IStoreCatalogRepository&                                                           mStoreCatalogRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>                                     mClientInstance;
+    ::OreUI::Router&                                                                     mRouter;
+    ::std::shared_ptr<::MainMenuScreenModel>                                             mMainMenuScreenModel;
+    bool                                                                                 mCatalogPackSourceInitialized;
+    ::Bedrock::PubSub::Subscription                                     mRefreshCatalogPackSourceSubscription;
+    ::std::shared_ptr<bool>                                             mExistenceTracker;
+    ::std::unique_ptr<::IContentManagerContext>                         mContentManagerContext;
+    ::std::unique_ptr<::IContentManagerContext>                         mGlobalContentManagerContext;
+    ::std::shared_ptr<::ContentViews>                                   mTexturePackViews;
+    ::std::shared_ptr<::ContentViews>                                   mBehaviorPackViews;
+    ::std::shared_ptr<::DlcValidationState>                             mDlcState;
+    ::std::unique_ptr<::DlcChecker>                                     mDlcChecker;
+    ::IDlcBatchModel*                                                   mDlcBatchModel;
+    ::OreUI::ResourcePacksFacet_DEPRECATED::FacetPromptDetails          mResourcePackToDownload;
+    uint64                                                              mDlcSizeToDownload;
+    ::std::function<void()>                                             mOnDownloadCompleteCallback;
+    float                                                               mDownloadProgress;
+    float                                                               mImportProgress;
+    ::std::optional<::OreUI::ResourcePacksFacet_DEPRECATED::PromptType> mPromptType;
+    ::OreUI::Prompt                                                     mPrompt;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>          mResourceAllowList;
+    bool                                                                mIsDirty;
+    ::std::unique_ptr<::OreUI::IResourceAwaiter>                        mAwaiter;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourcePacksFacet_DEPRECATED& operator=(ResourcePacksFacet_DEPRECATED const&);
-    ResourcePacksFacet_DEPRECATED(ResourcePacksFacet_DEPRECATED const&);
-    ResourcePacksFacet_DEPRECATED();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ResourcePacksFacet_DEPRECATED() /*override*/ = default;
+    virtual ~ResourcePacksFacet_DEPRECATED() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -251,7 +275,9 @@ public:
 
     MCNAPI ::std::unique_ptr<::ContentViews> _createContentViewsFor(::ContentType contentType, ::PackScope scope) const;
 
+#if defined(LL_PLAT_C)
     MCNAPI void _deactivatePack(::OreUI::FacetResourcePackId const& packId);
+#endif
 
     MCNAPI ::std::optional<::OreUI::ResourcePacksFacet_DEPRECATED::PackViewAndItem> _findPackVectorInView(
         ::OreUI::FacetResourcePackId const& fromPackId,
@@ -290,11 +316,15 @@ public:
 
     MCNAPI void _showPackSelectErrorPrompt(::PackSelectResult const& result);
 
+#if defined(LL_PLAT_C)
     MCNAPI void _showPackSettings(::OreUI::FacetResourcePackId const& packId);
+#endif
 
     MCNAPI void _showUnspecifiedErrorPrompt();
 
+#if defined(LL_PLAT_C)
     MCNAPI void _tryActivatePack(::OreUI::ResourcePacksFacet_DEPRECATED::PackActivationRequest request);
+#endif
 
     MCNAPI void _updateContentView(
         ::OreUI::ResourcePacksFacet_DEPRECATED::PackCollection& oldPackCollection,
@@ -348,6 +378,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourcePacksFacet_DEPRECATED& operator=(ResourcePacksFacet_DEPRECATED const&);
+    ResourcePacksFacet_DEPRECATED();
+    ResourcePacksFacet_DEPRECATED(ResourcePacksFacet_DEPRECATED const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::OreUI::PromptAction _getActionForActionType(
@@ -355,20 +393,28 @@ public:
         ::OreUI::PromptActionVariant                             variant
     );
 
+#if defined(LL_PLAT_C)
     MCNAPI static void
     _reserveMemoryUpfrontOnPackCollection(::OreUI::ResourcePacksFacet_DEPRECATED::PackCollection& packCollection);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[22]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::IContentManager&                                                contentManager,
         ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>              entitlementManager,
         ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const> const& contentTierManager,
@@ -386,9 +432,23 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -6,8 +6,8 @@ struct ResolvedFogVolumetricDensitySetting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mMaxDensity;
-    ::ll::TypedStorage<4, 4, float> mMaxDensityHeight;
-    ::ll::TypedStorage<4, 4, float> mZeroDensityHeight;
+    float mMaxDensity;
+    float mMaxDensityHeight;
+    float mZeroDensityHeight;
     // NOLINTEND
 };

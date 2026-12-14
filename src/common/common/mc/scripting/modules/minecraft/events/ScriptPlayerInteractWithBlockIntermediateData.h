@@ -11,6 +11,7 @@
 // auto generated forward declare list
 // clang-format off
 class BlockSource;
+class Player;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,21 +20,37 @@ struct ScriptPlayerInteractWithBlockIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayer;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                             mBeforeItemStack;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                             mAfterItemStack;
-    ::ll::TypedStorage<8, 8, ::BlockSource&>                            mBlockSource;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                   mBlockLocation;
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptFacing>     mBlockFace;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                   mFaceLocation;
-    ::ll::TypedStorage<1, 1, bool>                                      mIsFirstEvent;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayer;
+    ::ItemStack                              mBeforeItemStack;
+    ::ItemStack                              mAfterItemStack;
+    ::BlockSource&                           mBlockSource;
+    ::Vec3                                   mBlockLocation;
+    ::ScriptModuleMinecraft::ScriptFacing    mBlockFace;
+    ::Vec3                                   mFaceLocation;
+    bool                                     mIsFirstEvent;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerInteractWithBlockIntermediateData(
+        ::Player const&,
+        ::ItemStack const&,
+        ::ItemStack const&,
+        ::BlockSource&,
+        ::Vec3,
+        ::ScriptModuleMinecraft::ScriptFacing,
+        ::Vec3,
+        bool
+    );
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptPlayerInteractWithBlockIntermediateData& operator=(ScriptPlayerInteractWithBlockIntermediateData const&);
-    ScriptPlayerInteractWithBlockIntermediateData(ScriptPlayerInteractWithBlockIntermediateData const&);
     ScriptPlayerInteractWithBlockIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

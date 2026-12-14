@@ -15,11 +15,11 @@ struct SnapOnRailComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mSnapToPosition;
-    ::ll::TypedStorage<4, 12, ::Vec3>        mOriginalEntityPosition;
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlock;
-    ::ll::TypedStorage<4, 4, int>            mRailDirection;
-    ::ll::TypedStorage<1, 1, bool>           mShouldHaltTrack;
-    ::ll::TypedStorage<1, 1, bool>           mIsPowerTrack;
+    ::BlockPos     mSnapToPosition;
+    ::Vec3         mOriginalEntityPosition;
+    ::Block const* mBlock;
+    int            mRailDirection;
+    bool           mShouldHaltTrack;
+    bool           mIsPowerTrack;
     // NOLINTEND
 };

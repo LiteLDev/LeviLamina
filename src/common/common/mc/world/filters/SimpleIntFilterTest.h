@@ -7,22 +7,16 @@
 
 // auto generated forward declare list
 // clang-format off
-struct FilterInputs;
 namespace Json { class Value; }
+struct FilterInputs;
 // clang-format on
 
 class SimpleIntFilterTest : public ::FilterTest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk8e0558;
+    ::ll::UntypedStorage<4, 4> mUnkf99eb0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SimpleIntFilterTest& operator=(SimpleIntFilterTest const&);
-    SimpleIntFilterTest(SimpleIntFilterTest const&);
-    SimpleIntFilterTest();
 
 public:
     // virtual functions
@@ -35,6 +29,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SimpleIntFilterTest& operator=(SimpleIntFilterTest const&);
+    SimpleIntFilterTest();
+    SimpleIntFilterTest(SimpleIntFilterTest const&);
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $setup(::FilterTest::Definition const& definition, ::FilterInputs const& inputs);
@@ -42,7 +44,5 @@ public:
     MCNAPI ::std::optional<::std::variant<bool, int, float, ::std::string>> $getValue() const;
 
     MCNAPI ::Json::Value $_serializeValue() const;
-
-
     // NOLINTEND
 };

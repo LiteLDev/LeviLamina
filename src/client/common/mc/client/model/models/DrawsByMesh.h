@@ -12,7 +12,7 @@ class DrawsByMesh {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::Mesh*>                     mMesh;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DrawsByTexture>> mDrawsByTexture;
+    ::mce::Mesh*                    mMesh;
+    ::std::vector<::DrawsByTexture> mDrawsByTexture;
     // NOLINTEND
 };

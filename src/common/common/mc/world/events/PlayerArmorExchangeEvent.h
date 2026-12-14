@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/deps/shared_types/legacy/actor/ArmorSlot.h"
 #include "mc/world/events/PlayerArmorExchangeEventTriggeredLocation.h"
@@ -17,22 +18,22 @@ struct PlayerArmorExchangeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>>                 mPlayer;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ArmorSlot>            mArmorSlot;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                               mOldItem;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                               mItem;
-    ::ll::TypedStorage<4, 4, ::PlayerArmorExchangeEventTriggeredLocation> mTriggeredLocation;
+    ::WeakRef<::EntityContext>                  mPlayer;
+    ::SharedTypes::Legacy::ArmorSlot            mArmorSlot;
+    ::ItemStack                                 mOldItem;
+    ::ItemStack                                 mItem;
+    ::PlayerArmorExchangeEventTriggeredLocation mTriggeredLocation;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ~PlayerArmorExchangeEvent();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PlayerArmorExchangeEvent();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

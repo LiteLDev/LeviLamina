@@ -14,11 +14,11 @@ struct AnimationData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                                       mLargestSkeletonBoneCount;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AnimationRemappingInfo>>   mPerActorRemappingInfo;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SkinnedMeshRemappingData>> mRemappingData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PartVisibilityBoneSlice>>  mPartVisibilityBoneSlices;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PartVisibilityExpression>> mPartVisibilityExpressions;
-    ::ll::TypedStorage<8, 24, ::std::vector<ushort>>                     mPerRenderControllerPartVisibility;
+    uint                                      mLargestSkeletonBoneCount;
+    ::std::vector<::AnimationRemappingInfo>   mPerActorRemappingInfo;
+    ::std::vector<::SkinnedMeshRemappingData> mRemappingData;
+    ::std::vector<::PartVisibilityBoneSlice>  mPartVisibilityBoneSlices;
+    ::std::vector<::PartVisibilityExpression> mPartVisibilityExpressions;
+    ::std::vector<ushort>                     mPerRenderControllerPartVisibility;
     // NOLINTEND
 };

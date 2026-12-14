@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/ExpressionNode.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/v1_20_80/particle/DirectionType.h"
+#endif
 #include "mc/deps/shared_types/v1_20_80/particle/ParticleEffectComponent.h"
 #include "mc/deps/shared_types/v1_20_80/particle/ParticleEmitterDirection.h"
 
@@ -18,41 +21,38 @@ struct EmitterShapeSphereComponent : public ::SharedTypes::v1_20_80::ParticleEff
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 144, ::std::array<::SharedTypes::Legacy::ExpressionNode, 3>>             mOffsetExpr;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode>                               mRadiusExpr;
-    ::ll::TypedStorage<1, 1, bool>                                                                 mSurfaceOnly;
-    ::ll::TypedStorage<8, 168, ::std::optional<::SharedTypes::v1_20_80::ParticleEmitterDirection>> mDirection;
+    ::std::array<::SharedTypes::Legacy::ExpressionNode, 3>             mOffsetExpr;
+    ::SharedTypes::Legacy::ExpressionNode                              mRadiusExpr;
+    bool                                                               mSurfaceOnly;
+    ::std::optional<::SharedTypes::v1_20_80::ParticleEmitterDirection> mDirection;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    EmitterShapeSphereComponent();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
+
+    virtual ~EmitterShapeSphereComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI EmitterShapeSphereComponent(::SharedTypes::v1_20_80::EmitterShapeSphereComponent&&);
+    MCNAPI bool operator==(::SharedTypes::v1_20_80::EmitterShapeSphereComponent const&) const;
 
+#if !defined(LL_PLAT_S)
     MCNAPI EmitterShapeSphereComponent(::SharedTypes::v1_20_80::EmitterShapeSphereComponent const&);
 
-    MCNAPI ::SharedTypes::v1_20_80::EmitterShapeSphereComponent&
-    operator=(::SharedTypes::v1_20_80::EmitterShapeSphereComponent&&);
+    MCNAPI EmitterShapeSphereComponent(::SharedTypes::v1_20_80::EmitterShapeSphereComponent&&);
 
     MCNAPI ::SharedTypes::v1_20_80::EmitterShapeSphereComponent&
     operator=(::SharedTypes::v1_20_80::EmitterShapeSphereComponent const&);
 #endif
 
-    MCNAPI bool operator==(::SharedTypes::v1_20_80::EmitterShapeSphereComponent const&) const;
+#if defined(LL_PLAT_C)
+    MCNAPI ::SharedTypes::v1_20_80::EmitterShapeSphereComponent&
+    operator=(::SharedTypes::v1_20_80::EmitterShapeSphereComponent&&);
+#endif
     // NOLINTEND
 
 public:
@@ -64,18 +64,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::EmitterShapeSphereComponent&&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapeSphereComponent const&);
 
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::EmitterShapeSphereComponent const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapeSphereComponent&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
@@ -83,14 +83,14 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::HashedString const& $getIdentifier() const;
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

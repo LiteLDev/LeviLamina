@@ -2,7 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class AtlasTileCaptureDescription {
+// auto generated forward declare list
+// clang-format off
+namespace dragon::atlas { struct AtlasTileHandle; }
+// clang-format on
+
+class AtlasTileCaptureDescription : public ::ll::IndirectReturn<AtlasTileCaptureDescription> {
 public:
     // AtlasTileCaptureDescription inner types declare
     // clang-format off
@@ -15,31 +20,52 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::AtlasTileCaptureDescription::Impl>> mImpl;
+    ::std::unique_ptr<::AtlasTileCaptureDescription::Impl> mImpl;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AtlasTileCaptureDescription& operator=(AtlasTileCaptureDescription const&);
-    AtlasTileCaptureDescription();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI AtlasTileCaptureDescription(::AtlasTileCaptureDescription const& description);
 
-    MCAPI ~AtlasTileCaptureDescription();
+#if defined(LL_PLAT_A)
+    MCNAPI explicit AtlasTileCaptureDescription(::dragon::atlas::AtlasTileHandle const& tile);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~AtlasTileCaptureDescription();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::dragon::atlas::AtlasTileHandle const& get() const;
+
+    MCNAPI ::AtlasTileCaptureDescription& operator=(::AtlasTileCaptureDescription const& description);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AtlasTileCaptureDescription() = default;
+
+#if defined(LL_PLAT_C)
+    explicit AtlasTileCaptureDescription(::dragon::atlas::AtlasTileHandle const& tile);
+
+    ::AtlasTileCaptureDescription& operator=(::AtlasTileCaptureDescription const& description) = default;
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::AtlasTileCaptureDescription const& description);
+    MCNAPI void* $constructor(::AtlasTileCaptureDescription const& description);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::dragon::atlas::AtlasTileHandle const& tile);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

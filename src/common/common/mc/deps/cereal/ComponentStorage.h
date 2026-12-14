@@ -10,9 +10,15 @@ namespace cereal {
 class ComponentStorage {
 public:
     // ComponentStorage inner types define
+#if !defined(LL_PLAT_A)
     using KeyIterable = ::entt::iterable_adaptor<
         ::std::_Vector_const_iterator<::std::_Vector_val<::std::_Simple_types<::std::string>>>,
         ::std::_Vector_const_iterator<::std::_Vector_val<::std::_Simple_types<::std::string>>>>;
+#endif
+#if defined(LL_PLAT_A)
+    using KeyIterable =
+        ::entt::iterable_adaptor<::std::__wrap_iter<::std::string const*>, ::std::__wrap_iter<::std::string const*>>;
+#endif
 
     using StorageType = ::brstd::flat_map<
         ::std::string,
@@ -24,36 +30,48 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::std::string,
-            ::entt::meta_any,
-            ::std::less<void>,
-            ::std::vector<::std::string>,
-            ::std::vector<::entt::meta_any>>>
+    ::brstd::flat_map<
+        ::std::string,
+        ::entt::meta_any,
+        ::std::less<void>,
+        ::std::vector<::std::string>,
+        ::std::vector<::entt::meta_any>>
         mComponents;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI bool eraseComponent(::std::string_view name);
+    MCNAPI ~ComponentStorage();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool empty() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool eraseComponent(::std::string_view name);
 
     MCNAPI ::entt::meta_any getComponent(::std::string_view name);
 
-    MCAPI ::entt::meta_any getComponent(::std::string_view name) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::entt::meta_any getComponent(::std::string_view name) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasComponent(::std::string_view name) const;
+
+    MCNAPI ::entt::iterable_adaptor<::std::__wrap_iter<::std::string const*>, ::std::__wrap_iter<::std::string const*>>
+    keys() const;
+#endif
 
     MCNAPI bool operator==(::cereal::ComponentStorage const& other) const;
 
-    MCNAPI ~ComponentStorage();
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 size() const;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -18,20 +18,20 @@ class CommandOutput {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::CommandOutputType>                     mType;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandPropertyBag>> mBag;
-    ::ll::TypedStorage<8, 24, ::std::vector<::CommandOutputMessage>>  mMessages;
-    ::ll::TypedStorage<4, 4, uint>                                    mSuccessCount;
-    ::ll::TypedStorage<1, 1, bool>                                    mHasPlayerText;
+    ::CommandOutputType                     mType;
+    ::std::unique_ptr<::CommandPropertyBag> mBag;
+    ::std::vector<::CommandOutputMessage>   mMessages;
+    uint                                    mSuccessCount;
+    bool                                    mHasPlayerText;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommandOutput();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCAPI CommandOutput();
+#endif
+
     MCAPI CommandOutput(::CommandOutput const& rhs);
 
     MCAPI explicit CommandOutput(::CommandOutputType type);
@@ -42,13 +42,49 @@ public:
         ::CommandOutputMessageType                     type
     );
 
-    MCNAPI void addToResultList(::std::string const& key, ::std::string const& element);
-
     MCNAPI void addToResultList(::std::string const& key, ::Actor const& element);
 
-    MCAPI ::CommandOutput& operator=(::CommandOutput const& rhs);
+    MCNAPI void addToResultList(::std::string const& key, ::std::string const& element);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool empty() const;
+
+    MCAPI void error(::std::string_view msgId, ::std::vector<::CommandOutputParameter> const& params);
+
+    MCNAPI void forceOutput(::std::string_view msgId, ::std::vector<::CommandOutputParameter> const& params);
+
+    MCNAPI ::CommandPropertyBag const& getData() const;
+
+    MCNAPI ::std::vector<::CommandOutputMessage> const& getMessages() const;
+
+    MCNAPI uint getSuccessCount() const;
+
+    MCNAPI bool hasErrorMessage() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CommandOutput& operator=(::CommandOutput const& rhs);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::CommandOutput const& other) const;
+
+    MCNAPI void setHasPlayerText();
+
+    MCNAPI void success();
+#endif
 
     MCAPI void success(::std::string_view msgId, ::std::vector<::CommandOutputParameter> const& params);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool wantsData() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CommandOutput() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -56,14 +92,24 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::std::string> _mDataGetter(::CommandOutput const& payload);
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void _mDataSetter(::CommandOutput& payload, ::std::optional<::std::string> jsonString);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void _mDataSetter(::CommandOutput& payload, ::std::optional<::std::string> const jsonString);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::CommandOutput const& rhs);
+#if defined(LL_PLAT_A)
+    MCAPI void* $constructor();
+#endif
 
-    MCAPI void* $ctor(::CommandOutputType type);
+    MCAPI void* $constructor(::CommandOutput const& rhs);
+
+    MCAPI void* $constructor(::CommandOutputType type);
     // NOLINTEND
 };

@@ -3,25 +3,34 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
+#if !defined(LL_PLAT_A)
 #include "mc/scripting/modules/minecraft/components/GenericScriptActorComponentFactory.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class WeakEntityRef;
 namespace ScriptModuleMinecraft { class ScriptActorComponent; }
+#if !defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class ScriptNavigationHoverComponent; }
+#endif
 namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
 
+#if !defined(LL_PLAT_A)
 class ScriptNavigationHoverComponentFactory : public ::ScriptModuleMinecraft::GenericScriptActorComponentFactory<
-                                                  ::ScriptModuleMinecraft::ScriptNavigationHoverComponent> {
+                                                  ::ScriptModuleMinecraft::ScriptNavigationHoverComponent>
+#else
+class ScriptNavigationHoverComponentFactory
+#endif
+{
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptNavigationHoverComponentFactory() /*override*/ = default;
+    virtual ~ScriptNavigationHoverComponentFactory() /*override*/;
 
     virtual ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActorComponent> createComponent(
         ::WeakEntityRef                       entity,
@@ -33,14 +42,20 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActorComponent>
     $createComponent(::WeakEntityRef entity, ::Scripting::WeakLifetimeScope const& scope, ::std::string const& id);
 
     MCNAPI bool $hasComponent(::WeakEntityRef entity) const;
-
-
     // NOLINTEND
 };
 

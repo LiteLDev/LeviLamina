@@ -8,30 +8,39 @@ struct EduFetchTenantSettingsResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 72> mUnk3a593a;
-    ::ll::UntypedStorage<1, 2>  mUnk55888f;
-    ::ll::UntypedStorage<8, 16> mUnk2fc83d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 64)> mUnk87926a;
+    ::ll::UntypedStorage<1, 2>                     mUnk86edcf;
+    ::ll::UntypedStorage<8, 16>                    mUnk57f2d3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduFetchTenantSettingsResponse& operator=(EduFetchTenantSettingsResponse const&);
-    EduFetchTenantSettingsResponse(EduFetchTenantSettingsResponse const&);
-    EduFetchTenantSettingsResponse();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~EduFetchTenantSettingsResponse();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    EduFetchTenantSettingsResponse& operator=(EduFetchTenantSettingsResponse const&);
+    EduFetchTenantSettingsResponse();
+#endif
+
+#if !defined(LL_PLAT_S)
+    EduFetchTenantSettingsResponse& operator=(EduFetchTenantSettingsResponse const&);
+    EduFetchTenantSettingsResponse();
+    EduFetchTenantSettingsResponse(EduFetchTenantSettingsResponse const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

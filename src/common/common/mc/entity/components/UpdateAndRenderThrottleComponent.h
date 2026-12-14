@@ -6,7 +6,7 @@ class UpdateAndRenderThrottleComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCanUpdateAndRender;
-    ::ll::TypedStorage<1, 1, bool> mWasVisibleLastRender;
+    bool mCanUpdateAndRender;
+    bool mWasVisibleLastRender;
     // NOLINTEND
 };

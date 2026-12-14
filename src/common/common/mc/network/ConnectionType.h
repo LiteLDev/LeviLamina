@@ -11,8 +11,8 @@ enum class ConnectionType : short {
     IPv6                             = 2,
     WebSocketsWebRTCSignaling        = 3,
     LANWebRTCSignaling               = 4,
-    Nat                              = 5,
-    Upnp                             = 6,
+    NAT                              = 5,
+    UPNP                             = 6,
     WebSocketsWebRTCJsonRpcSignaling = 7,
     UnknownIP                        = 8,
 };

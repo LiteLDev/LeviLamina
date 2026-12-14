@@ -10,20 +10,32 @@ struct CreativeGroupInfoPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::CreativeItemCategory> mCreativeItemCategory;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mName;
-    ::ll::TypedStorage<8, 64, ::NetworkItemInstanceDescriptor>    mIcon;
+    ::SharedTypes::CreativeItemCategory mCreativeItemCategory;
+    ::std::string                       mName;
+    ::NetworkItemInstanceDescriptor     mIcon;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI ~CreativeGroupInfoPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CreativeGroupInfoPayload() = default;
+
+    CreativeGroupInfoPayload(::SharedTypes::CreativeItemCategory, ::std::string, ::NetworkItemInstanceDescriptor);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCAPI void $destructor();
+#endif
     // NOLINTEND
 };

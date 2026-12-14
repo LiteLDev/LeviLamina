@@ -5,10 +5,10 @@
 namespace DebugInfoUtility {
 
 enum class Modification : int {
-    Unchanged = 0,
-    Addition  = 1,
-    Edit      = 2,
-    Mixed     = 3,
+    UNCHANGED = 0,
+    ADDITION  = 1,
+    EDIT      = 2,
+    MIXED     = 3,
 };
 
 }

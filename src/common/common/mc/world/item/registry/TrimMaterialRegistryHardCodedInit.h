@@ -8,6 +8,7 @@ struct TrimMaterial;
 // clang-format on
 
 namespace TrimMaterialRegistryHardCodedInit {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::vector<::TrimMaterial> getMaterials();

@@ -16,13 +16,13 @@ class DataStoreSyncServer : public ::Bedrock::DDUI::DataStoreSync {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::std::set<::std::string>>> mUpdateableFromClient;
+    ::std::unordered_map<::std::string, ::std::set<::std::string>> mUpdateableFromClient;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DataStoreSyncServer() /*override*/ = default;
+    virtual ~DataStoreSyncServer() /*override*/;
 
     virtual void clear(::std::string const& dataStoreName, bool addToOutgoingChanges) /*override*/;
 
@@ -32,7 +32,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void applyUpdate(::Bedrock::DDUI::DataStoreUpdate const& change);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void applyUpdate(::Bedrock::DDUI::DataStoreUpdate const& change);
 
     MCAPI void setPropertyUpdateAllowed(
         ::std::string const& dataStoreName,
@@ -43,13 +43,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DataStoreSyncServer() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $clear(::std::string const& dataStoreName, bool addToOutgoingChanges);
 
     MCNAPI void $assertAppropriateThread() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

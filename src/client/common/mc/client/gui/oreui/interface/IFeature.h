@@ -23,6 +23,16 @@ public:
 
     virtual void registerIsEnabledChangedCallback(::Bedrock::PubSub::Subscription&, ::std::function<void(bool)>) = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IFeature() = default;
+
+    IFeature(::OreUI::IFeature const&) = default;
+
+    ::OreUI::IFeature& operator=(::OreUI::IFeature const&) = default;
+    // NOLINTEND
 };
 
 } // namespace OreUI

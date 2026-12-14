@@ -3,27 +3,32 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/rendering/IRenderingBackendTextureService.h"
 #include "mc/client/gui/oreui/rendering/IRenderingBackendTextureStorage.h"
+#if defined(LL_PLAT_A)
 #include "mc/deps/core/checked_resource_service/ClientResourcePointer.h"
 #include "mc/deps/minecraft_renderer/resources/ClientTexture.h"
+#endif
+#include "mc/deps/renderer/hal/interface/SamplerStateDescription.h"
 #include "mc/external/gameface/renoir/DepthStencilTextureObject.h"
 #include "mc/external/gameface/renoir/Sampler2DObject.h"
 #include "mc/external/gameface/renoir/Texture2DObject.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/render_dragon/resources/ResourcePointer.h"
 #include "mc/external/render_dragon/resources/TextureDescription.h"
-#include "mc/platform/brstd/function_ref.h"
-#include "mc/util/BackendRenderConfig.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
-namespace Gameface { class IRenderingBackendTextureService; }
 namespace Gameface { class TemporaryTextureHolder; }
 namespace Gameface { struct BackendTextureStorageDependencies; }
 namespace Gameface { struct VisitedRenderTarget; }
 namespace Gameface { struct VisitedSampler; }
 namespace Gameface { struct VisitedTexture; }
-namespace GeometryAtlas { class IAtlasTile; }
-namespace dragon { class ResolvedTextureResource; }
-namespace mce { struct SamplerStateDescription; }
+namespace brstd { template <typename T0, typename T1> class function_ref; }
+#if defined(LL_PLAT_C)
+namespace mce { struct ClientTexture; }
+#endif
 namespace renoir { struct DepthStencilTexture; }
 namespace renoir { struct Sampler2D; }
 namespace renoir { struct SetPSSamplersCmd; }
@@ -39,40 +44,17 @@ class TextureStorageImpl : public ::Gameface::IRenderingBackendTextureStorage {
 public:
     // TextureStorageImpl inner types declare
     // clang-format off
-    struct WrapUserTextureArgs;
     struct TextureStorage;
+    struct WrapUserTextureArgs;
     // clang-format on
 
     // TextureStorageImpl inner types define
-    struct WrapUserTextureArgs {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::renoir::Texture2D const&>       mDescription;
-        ::ll::TypedStorage<8, 8, ::renoir::Texture2DObject const&> mObject;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        WrapUserTextureArgs& operator=(WrapUserTextureArgs const&);
-        WrapUserTextureArgs(WrapUserTextureArgs const&);
-        WrapUserTextureArgs();
-    };
-
     struct TextureStorage {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            24,
-            ::std::variant<
-                ::std::monostate,
-                ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>,
-                ::mce::ClientTexture,
-                ::std::shared_ptr<::GeometryAtlas::IAtlasTile>>>
-                                                                mTexture;
-        ::ll::TypedStorage<8, 64, ::dragon::TextureDescription> mDesc;
+        ::ll::UntypedStorage<8, 24> mTexture;
+        ::ll::UntypedStorage<8, 64> mDesc;
         // NOLINTEND
 
     public:
@@ -84,38 +66,41 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
+        // NOLINTEND
+    };
+
+    struct WrapUserTextureArgs {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::renoir::Texture2D const&       mDescription;
+        ::renoir::Texture2DObject const& mObject;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        WrapUserTextureArgs& operator=(WrapUserTextureArgs const&);
+        WrapUserTextureArgs();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::renoir::Texture2DObject, ::Gameface::TextureStorageImpl::TextureStorage>>
-        mTextures;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::renoir::DepthStencilTextureObject, ::Gameface::TextureStorageImpl::TextureStorage>>
-        mDepthTextures;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::renoir::Sampler2DObject, ::mce::SamplerStateDescription>>
-                                                                          mSamplers;
-    ::ll::TypedStorage<4, 20, ::std::array<::renoir::Texture2DObject, 5>> mRequestedTextures;
-    ::ll::TypedStorage<4, 20, ::std::array<::renoir::Sampler2DObject, 5>> mRequestedSamplers;
-    ::ll::TypedStorage<8, 8, ::Gameface::TemporaryTextureHolder&>         mTemporaryTextureHolder;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::Gameface::IRenderingBackendTextureService>>>
-                                                                                 mTextureService;
-    ::ll::TypedStorage<1, 2, ::Gameface::RenderUtils::BackendRenderConfig const> mConfig;
+    ::std::unordered_map<::renoir::Texture2DObject, ::Gameface::TextureStorageImpl::TextureStorage> mTextures;
+    ::std::unordered_map<::renoir::DepthStencilTextureObject, ::Gameface::TextureStorageImpl::TextureStorage>
+                                                                                    mDepthTextures;
+    ::std::unordered_map<::renoir::Sampler2DObject, ::mce::SamplerStateDescription> mSamplers;
+    ::std::array<::renoir::Texture2DObject, 5>                                      mRequestedTextures;
+    ::std::array<::renoir::Sampler2DObject, 5>                                      mRequestedSamplers;
+    ::Gameface::TemporaryTextureHolder&                                             mTemporaryTextureHolder;
+    ::gsl::not_null<::std::unique_ptr<::Gameface::IRenderingBackendTextureService>> mTextureService;
+    ::ll::UntypedStorage<1, 2>                                                      mConfig;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextureStorageImpl& operator=(TextureStorageImpl const&);
-    TextureStorageImpl(TextureStorageImpl const&);
-    TextureStorageImpl();
 
 public:
     // virtual functions
@@ -161,12 +146,23 @@ public:
 
     virtual void destroySampler2D(::renoir::Sampler2DObject const object) /*override*/;
 
+#if defined(LL_PLAT_C)
     virtual void visitRenderTarget(
         ::renoir::SetRenderTargetCmd const& cmd,
         ::brstd::function_ref<
             void(::Gameface::VisitedRenderTarget const&) const,
             void(::Gameface::VisitedRenderTarget const&)> visitor
     ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void visitRenderTarget(
+        ::renoir::SetRenderTargetCmd const& cmd,
+        ::brstd::function_ref<
+            void(::Gameface::VisitedRenderTarget const&) const,
+            void(::Gameface::VisitedRenderTarget const&)> visitor
+    ) /*override*/;
+#endif
 
     virtual void
     setPSSamplers(::renoir::SetPSSamplersCmd const& cmd, ::renoir::Sampler2DObject const* samplers) /*override*/;
@@ -174,6 +170,7 @@ public:
     virtual void
     setPSTextures(::renoir::SetPSTexturesCmd const& cmd, ::renoir::Texture2DObject const* textures) /*override*/;
 
+#if defined(LL_PLAT_C)
     virtual void visitMeshTextures(
         ::brstd::function_ref<void(::Gameface::VisitedTexture const&) const, void(::Gameface::VisitedTexture const&)>
             visitor
@@ -183,18 +180,61 @@ public:
         ::brstd::function_ref<void(::Gameface::VisitedSampler const&) const, void(::Gameface::VisitedSampler const&)>
             visitor
     ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void visitMeshTextures(
+        ::brstd::function_ref<void(::Gameface::VisitedTexture const&) const, void(::Gameface::VisitedTexture const&)>
+            visitor
+    ) /*override*/;
+
+    virtual void visitMeshSamplers(
+        ::brstd::function_ref<void(::Gameface::VisitedSampler const&) const, void(::Gameface::VisitedSampler const&)>
+            visitor
+    ) /*override*/;
+#endif
+
+    virtual ~TextureStorageImpl() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit TextureStorageImpl(::Gameface::BackendTextureStorageDependencies&& deps);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit TextureStorageImpl(::Gameface::BackendTextureStorageDependencies&& deps);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextureStorageImpl& operator=(TextureStorageImpl const&);
+    TextureStorageImpl();
+    TextureStorageImpl(TextureStorageImpl const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Gameface::BackendTextureStorageDependencies&& deps);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Gameface::BackendTextureStorageDependencies&& deps);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -237,17 +277,29 @@ public:
 
     MCNAPI void $destroySampler2D(::renoir::Sampler2DObject const object);
 
+#if defined(LL_PLAT_C)
     MCNAPI void $visitRenderTarget(
         ::renoir::SetRenderTargetCmd const& cmd,
         ::brstd::function_ref<
             void(::Gameface::VisitedRenderTarget const&) const,
             void(::Gameface::VisitedRenderTarget const&)> visitor
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $visitRenderTarget(
+        ::renoir::SetRenderTargetCmd const& cmd,
+        ::brstd::function_ref<
+            void(::Gameface::VisitedRenderTarget const&) const,
+            void(::Gameface::VisitedRenderTarget const&)> visitor
+    );
+#endif
 
     MCNAPI void $setPSSamplers(::renoir::SetPSSamplersCmd const& cmd, ::renoir::Sampler2DObject const* samplers);
 
     MCNAPI void $setPSTextures(::renoir::SetPSTexturesCmd const& cmd, ::renoir::Texture2DObject const* textures);
 
+#if defined(LL_PLAT_C)
     MCNAPI void $visitMeshTextures(
         ::brstd::function_ref<void(::Gameface::VisitedTexture const&) const, void(::Gameface::VisitedTexture const&)>
             visitor
@@ -257,6 +309,19 @@ public:
         ::brstd::function_ref<void(::Gameface::VisitedSampler const&) const, void(::Gameface::VisitedSampler const&)>
             visitor
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $visitMeshTextures(
+        ::brstd::function_ref<void(::Gameface::VisitedTexture const&) const, void(::Gameface::VisitedTexture const&)>
+            visitor
+    );
+
+    MCNAPI void $visitMeshSamplers(
+        ::brstd::function_ref<void(::Gameface::VisitedSampler const&) const, void(::Gameface::VisitedSampler const&)>
+            visitor
+    );
+#endif
     // NOLINTEND
 
 public:

@@ -14,10 +14,16 @@ struct MesaSurfaceAttributes : public ::BiomeComponentBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mClayMaterial;
-    ::ll::TypedStorage<8, 8, ::Block const*> mHardClayMaterial;
-    ::ll::TypedStorage<1, 1, bool>           mBrycePillars;
-    ::ll::TypedStorage<1, 1, bool>           mHasForest;
+    ::Block const* mClayMaterial;
+    ::Block const* mHardClayMaterial;
+    bool           mBrycePillars;
+    bool           mHasForest;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~MesaSurfaceAttributes() /*override*/ = default;
     // NOLINTEND
 
 public:

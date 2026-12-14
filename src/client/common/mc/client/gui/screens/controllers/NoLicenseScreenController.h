@@ -13,13 +13,9 @@ class MinecraftScreenModel;
 
 class NoLicenseScreenController : public ::MinecraftScreenController {
 public:
-    // prevent constructor by default
-    NoLicenseScreenController();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~NoLicenseScreenController() /*override*/ = default;
+    virtual ~NoLicenseScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -33,9 +29,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NoLicenseScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MinecraftScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -49,8 +57,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

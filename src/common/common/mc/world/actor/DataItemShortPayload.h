@@ -6,6 +6,6 @@ struct DataItemShortPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, short> mValue;
+    short mValue;
     // NOLINTEND
 };

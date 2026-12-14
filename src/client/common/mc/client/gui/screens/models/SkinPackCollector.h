@@ -18,14 +18,14 @@ class SkinPackCollector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>> mExistenceTracker;
-    ::ll::TypedStorage<4, 4, int>                      mNumPacksCollected;
+    ::std::shared_ptr<bool> mExistenceTracker;
+    int                     mNumPacksCollected;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SkinPackCollector() = default;
+    virtual ~SkinPackCollector();
 
     virtual void start(bool allowed);
 
@@ -42,8 +42,30 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SkinPackCollector() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $start(bool allowed);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

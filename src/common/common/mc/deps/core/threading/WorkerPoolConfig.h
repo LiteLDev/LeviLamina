@@ -7,14 +7,17 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 8>  mUnkb40ef3;
-    ::ll::UntypedStorage<4, 4>  mUnk36a3d0;
-    ::ll::UntypedStorage<8, 16> mUnk8952ba;
-    ::ll::UntypedStorage<4, 8>  mUnkd55de7;
+    ::ll::UntypedStorage<4, 4>  mUnkab7149;
+    ::ll::UntypedStorage<8, 16> mUnk43a62e;
+    ::ll::UntypedStorage<4, 8>  mUnk50b6bf;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     WorkerPoolConfig& operator=(WorkerPoolConfig const&);
-    WorkerPoolConfig(WorkerPoolConfig const&);
     WorkerPoolConfig();
+#endif
+    // NOLINTEND
 };

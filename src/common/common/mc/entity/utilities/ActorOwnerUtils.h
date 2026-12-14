@@ -9,6 +9,7 @@ class EntityContext;
 // clang-format on
 
 namespace ActorOwnerUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::ActorOwnerComponent const* constActorOwnerComponentOrAssert(::EntityContext const& entity);

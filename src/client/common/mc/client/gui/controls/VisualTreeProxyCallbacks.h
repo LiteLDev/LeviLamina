@@ -12,16 +12,26 @@ struct VisualTreeProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<::std::vector<::std::shared_ptr<::UIControl>>(::std::function<bool(::ToggleComponent const&)>)>>
-                                                                           mGetVisibleControlsWith;
-    ::ll::TypedStorage<8, 64, ::std::function<bool(::std::string const&)>> mVisibleControlExistsWithName;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<::std::shared_ptr<::UIControl>(::std::function<bool(::UIControl const&)> const&)>>
+    ::std::function<::std::vector<::std::shared_ptr<::UIControl>>(::std::function<bool(::ToggleComponent const&)>)>
+                                                mGetVisibleControlsWith;
+    ::std::function<bool(::std::string const&)> mVisibleControlExistsWithName;
+    ::std::function<::std::shared_ptr<::UIControl>(::std::function<bool(::UIControl const&)> const&)>
         mGetFirstVisibleControl;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~VisualTreeProxyCallbacks();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

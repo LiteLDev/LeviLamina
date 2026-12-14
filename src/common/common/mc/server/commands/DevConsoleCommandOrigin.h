@@ -27,23 +27,22 @@ class DevConsoleCommandOrigin : public ::CommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>       mPlayerId;
-    ::ll::TypedStorage<8, 8, ::Level*>              mLevel;
-    ::ll::TypedStorage<8, 176, ::NetworkIdentifier> mSourceId;
-    ::ll::TypedStorage<1, 1, ::SubClientId>         mSourceSubId;
+    ::ActorUniqueID     mPlayerId;
+    ::Level*            mLevel;
+    ::NetworkIdentifier mSourceId;
+    ::SubClientId       mSourceSubId;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    DevConsoleCommandOrigin();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~DevConsoleCommandOrigin() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~DevConsoleCommandOrigin() /*override*/;
+#endif
 
     virtual ::std::string const& getRequestId() const /*override*/;
 
@@ -87,23 +86,57 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit DevConsoleCommandOrigin(::Player& player);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI DevConsoleCommandOrigin(::ActorUniqueID id, ::Level* level, ::NetworkIdentifier source, ::SubClientId sub);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit DevConsoleCommandOrigin(::Player& player);
+#endif
+
+#if !defined(LL_PLAT_A)
+    DevConsoleCommandOrigin(::ActorUniqueID id, ::Level* level, ::NetworkIdentifier source, ::SubClientId sub);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DevConsoleCommandOrigin();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::Player& player);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::Player& player);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ActorUniqueID id, ::Level* level, ::NetworkIdentifier source, ::SubClientId sub);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string const& $getRequestId() const;
 
     MCNAPI ::std::string $getName() const;
@@ -142,13 +175,13 @@ public:
 
     MCNAPI bool $requiresValidLevel() const;
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

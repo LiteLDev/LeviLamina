@@ -13,9 +13,9 @@ struct ScriptSpawnEntityOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>           mInitialPersistence;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>          mInitialRotation;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mSpawnEvent;
+    ::std::optional<bool>          mInitialPersistence;
+    ::std::optional<float>         mInitialRotation;
+    ::std::optional<::std::string> mSpawnEvent;
     // NOLINTEND
 
 public:

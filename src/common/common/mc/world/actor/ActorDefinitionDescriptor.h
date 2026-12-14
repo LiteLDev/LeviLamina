@@ -21,25 +21,9 @@
 class Actor;
 class ActorDefinitionEvent;
 class ActorDefinitionTrigger;
-struct ActorDefinitionAttribute;
-struct AttackDescription;
-struct BehaviorTreeDescription;
-struct BreakBlocksDescription;
-struct BreakDoorAnnotationDescription;
-struct CommandBlockDescription;
-struct ContainerDescription;
-struct DwellerDescription;
-struct IllagerBeastBlockedDescription;
-struct LegacyGoalDefinition;
-struct MobEffectChangeDescription;
-struct NavigationClimbDescription;
-struct NavigationFloatDescription;
-struct NavigationFlyDescription;
-struct NavigationGenericDescription;
-struct NavigationHoverDescription;
-struct NavigationSwimDescription;
-struct NavigationWalkDescription;
-struct VariantParameterList;
+#if defined(LL_PLAT_A)
+namespace Bedrock { template <typename T0> class small_vector_base; }
+#endif
 namespace SharedTypes::v1_21_100 { struct TickWorldDefinition; }
 namespace SharedTypes::v1_26_40 { struct BucketableComponentDefinition; }
 namespace SharedTypes::v1_26_40 { struct DynamicJumpControlComponentDefinition; }
@@ -67,78 +51,93 @@ namespace SharedTypes::v1_26_60 { struct StrengthComponentDefinition; }
 namespace SharedTypes::v1_26_60 { struct TeleportComponentDefinition; }
 namespace SharedTypes::v1_26_60 { struct TrailComponentDefinition; }
 namespace SharedTypes::v1_26_60 { struct TransformationComponentDefinition; }
+struct ActorDefinitionAttribute;
+#if defined(LL_PLAT_A)
+struct ActorDefinitionEventStackEntry;
+#endif
+struct AttackDescription;
+struct BehaviorTreeDescription;
+struct BreakBlocksDescription;
+struct BreakDoorAnnotationDescription;
+struct CommandBlockDescription;
+struct ContainerDescription;
+struct DwellerDescription;
+struct IllagerBeastBlockedDescription;
+struct LegacyGoalDefinition;
+struct MobEffectChangeDescription;
+struct NavigationClimbDescription;
+struct NavigationFloatDescription;
+struct NavigationFlyDescription;
+struct NavigationGenericDescription;
+struct NavigationHoverDescription;
+struct NavigationSwimDescription;
+struct NavigationWalkDescription;
+struct VariantParameterList;
 // clang-format on
 
 class ActorDefinitionDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::HashedString>>                        mComponentNames;
-    ::ll::TypedStorage<8, 40, ::IdentifierDescription>                                     mIdentifier;
-    ::ll::TypedStorage<8, 40, ::RuntimeIdentifierDescription>                              mRuntimeIdentifier;
-    ::ll::TypedStorage<8, 16, ::IsSpawnableDescription>                                    mIsSpawnable;
-    ::ll::TypedStorage<8, 16, ::IsSummonableDescription>                                   mIsSummonable;
-    ::ll::TypedStorage<8, 72, ::AnimationsDescription>                                     mAnimationsDescription;
-    ::ll::TypedStorage<8, 32, ::AnimationScriptsDescription>                               mAnimationScriptsDescription;
-    ::ll::TypedStorage<8, 24, ::ActorPropertiesDescription>                                mActorPropertiesDescription;
-    ::ll::TypedStorage<8, 32, ::ActorAliasDescription>                                     mActorAliasDescription;
-    ::ll::TypedStorage<8, 16, ::SpawnCategoryDescription>                                  mSpawnCategoryDescription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LegacyGoalDefinition>>                       mGoalDefinitions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionAttribute>>                   mAttributes;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::ActorDefinitionEvent>> mEventHandlers;
-    ::ll::TypedStorage<8, 72, ::DefinitionInstanceGroup>                                   mDefinitionGroup;
-    ::ll::TypedStorage<8, 144, ::GoalDefinitionInstanceGroup>                              mGoalDefinitionGroup;
-    ::ll::TypedStorage<8, 8, ::AttackDescription const*>                                   mAttack;
-    ::ll::TypedStorage<8, 8, ::MobEffectChangeDescription const*>                          mMobEffects;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::AmphibiousMoveControlComponentDefinition const*>
-                                                                                            mAmphibiousMoveControl;
-    ::ll::TypedStorage<8, 8, ::BehaviorTreeDescription const*>                              mBehavior;
-    ::ll::TypedStorage<8, 8, ::BreakBlocksDescription const*>                               mBreakBlocks;
-    ::ll::TypedStorage<8, 8, ::BreakDoorAnnotationDescription const*>                       mBreakDoorAnnotation;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_40::BucketableComponentDefinition const*> mBucketable;
-    ::ll::TypedStorage<8, 8, ::CommandBlockDescription const*>                              mCommandBlock;
-    ::ll::TypedStorage<8, 8, ::ContainerDescription const*>                                 mContainer;
-    ::ll::TypedStorage<8, 8, ::DwellerDescription const*>                                   mDweller;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::GenericMoveControlComponentDefinition const*> mGenericMoveControl;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::GlideMoveControlComponentDefinition const*>   mGlideMoveControl;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_40::HideComponentDefinition const*>               mHide;
-    ::ll::TypedStorage<8, 8, ::IllagerBeastBlockedDescription const*> mIllagerBeastBlocked;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_40::ManagedWanderingTraderComponentDefinition const*>
-        mManagedWanderingTrader;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::MoveControlBasicComponentDefinition const*>   mMoveControl;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::MoveControlDolphinComponentDefinition const*> mDolphinSwimControl;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::MoveControlFlyComponentDefinition const*>     mFlyControl;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::MoveControlSkipComponentDefinition const*>    mHopControl;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::MoveControlHoverComponentDefinition const*>   mHoverControl;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::MoveControlSwayComponentDefinition const*>    mSwimControl;
-    ::ll::TypedStorage<8, 8, ::NavigationClimbDescription const*>                              mWallClimberNavigation;
-    ::ll::TypedStorage<8, 8, ::NavigationFloatDescription const*>                              mFloatNavigation;
-    ::ll::TypedStorage<8, 8, ::NavigationFlyDescription const*>                                mFlyingNavigation;
-    ::ll::TypedStorage<8, 8, ::NavigationHoverDescription const*>                              mHoverNavigation;
-    ::ll::TypedStorage<8, 8, ::NavigationGenericDescription const*>                            mGenericNavigation;
-    ::ll::TypedStorage<8, 8, ::NavigationSwimDescription const*>                               mWaterboundNavigation;
-    ::ll::TypedStorage<8, 8, ::NavigationWalkDescription const*>                               mNavigation;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_40::PersistentComponentDefinition const*>    mPersistent;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_50::PreferredPathComponentDefinition const*> mPreferredPath;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_50::ProjectileComponentDefinition const*>    mProjectile;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::SlimeMoveControlComponentDefinition const*>   mSlimeMoveControl;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::StrengthComponentDefinition const*>           mStrength;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::TrailComponentDefinition const*>              mTrail;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::TeleportComponentDefinition const*>           mTeleport;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_21_100::TickWorldDefinition const*>                  mTickWorld;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_40::TradeResupplyComponentDefinition const*>      mTradeResupply;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_40::TrustComponentDefinition const*>              mTrust;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::EconomyTradeableComponentDefinition const*>   mEconomyTradeable;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_60::TransformationComponentDefinition const*>     mTransformation;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_40::DynamicJumpControlComponentDefinition const*> mDynamicJumpControl;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_40::JumpControlComponentDefinition const*>        mJumpControl;
-    ::ll::TypedStorage<8, 8, ::SharedTypes::v1_26_40::OpenDoorAnnotationComponentDefinition const*> mOpenDoorAnnotation;
+    ::std::unordered_set<::HashedString>                                      mComponentNames;
+    ::IdentifierDescription                                                   mIdentifier;
+    ::RuntimeIdentifierDescription                                            mRuntimeIdentifier;
+    ::IsSpawnableDescription                                                  mIsSpawnable;
+    ::IsSummonableDescription                                                 mIsSummonable;
+    ::AnimationsDescription                                                   mAnimationsDescription;
+    ::AnimationScriptsDescription                                             mAnimationScriptsDescription;
+    ::ActorPropertiesDescription                                              mActorPropertiesDescription;
+    ::ActorAliasDescription                                                   mActorAliasDescription;
+    ::SpawnCategoryDescription                                                mSpawnCategoryDescription;
+    ::std::vector<::LegacyGoalDefinition>                                     mGoalDefinitions;
+    ::std::vector<::ActorDefinitionAttribute>                                 mAttributes;
+    ::std::unordered_map<::std::string, ::ActorDefinitionEvent>               mEventHandlers;
+    ::DefinitionInstanceGroup                                                 mDefinitionGroup;
+    ::GoalDefinitionInstanceGroup                                             mGoalDefinitionGroup;
+    ::AttackDescription const*                                                mAttack;
+    ::MobEffectChangeDescription const*                                       mMobEffects;
+    ::SharedTypes::v1_26_60::AmphibiousMoveControlComponentDefinition const*  mAmphibiousMoveControl;
+    ::BehaviorTreeDescription const*                                          mBehavior;
+    ::BreakBlocksDescription const*                                           mBreakBlocks;
+    ::BreakDoorAnnotationDescription const*                                   mBreakDoorAnnotation;
+    ::SharedTypes::v1_26_40::BucketableComponentDefinition const*             mBucketable;
+    ::CommandBlockDescription const*                                          mCommandBlock;
+    ::ContainerDescription const*                                             mContainer;
+    ::DwellerDescription const*                                               mDweller;
+    ::SharedTypes::v1_26_60::GenericMoveControlComponentDefinition const*     mGenericMoveControl;
+    ::SharedTypes::v1_26_60::GlideMoveControlComponentDefinition const*       mGlideMoveControl;
+    ::SharedTypes::v1_26_40::HideComponentDefinition const*                   mHide;
+    ::IllagerBeastBlockedDescription const*                                   mIllagerBeastBlocked;
+    ::SharedTypes::v1_26_40::ManagedWanderingTraderComponentDefinition const* mManagedWanderingTrader;
+    ::SharedTypes::v1_26_60::MoveControlBasicComponentDefinition const*       mMoveControl;
+    ::SharedTypes::v1_26_60::MoveControlDolphinComponentDefinition const*     mDolphinSwimControl;
+    ::SharedTypes::v1_26_60::MoveControlFlyComponentDefinition const*         mFlyControl;
+    ::SharedTypes::v1_26_60::MoveControlSkipComponentDefinition const*        mHopControl;
+    ::SharedTypes::v1_26_60::MoveControlHoverComponentDefinition const*       mHoverControl;
+    ::SharedTypes::v1_26_60::MoveControlSwayComponentDefinition const*        mSwimControl;
+    ::NavigationClimbDescription const*                                       mWallClimberNavigation;
+    ::NavigationFloatDescription const*                                       mFloatNavigation;
+    ::NavigationFlyDescription const*                                         mFlyingNavigation;
+    ::NavigationHoverDescription const*                                       mHoverNavigation;
+    ::NavigationGenericDescription const*                                     mGenericNavigation;
+    ::NavigationSwimDescription const*                                        mWaterboundNavigation;
+    ::NavigationWalkDescription const*                                        mNavigation;
+    ::SharedTypes::v1_26_40::PersistentComponentDefinition const*             mPersistent;
+    ::SharedTypes::v1_26_50::PreferredPathComponentDefinition const*          mPreferredPath;
+    ::SharedTypes::v1_26_50::ProjectileComponentDefinition const*             mProjectile;
+    ::SharedTypes::v1_26_60::SlimeMoveControlComponentDefinition const*       mSlimeMoveControl;
+    ::SharedTypes::v1_26_60::StrengthComponentDefinition const*               mStrength;
+    ::SharedTypes::v1_26_60::TrailComponentDefinition const*                  mTrail;
+    ::SharedTypes::v1_26_60::TeleportComponentDefinition const*               mTeleport;
+    ::SharedTypes::v1_21_100::TickWorldDefinition const*                      mTickWorld;
+    ::SharedTypes::v1_26_40::TradeResupplyComponentDefinition const*          mTradeResupply;
+    ::SharedTypes::v1_26_40::TrustComponentDefinition const*                  mTrust;
+    ::SharedTypes::v1_26_60::EconomyTradeableComponentDefinition const*       mEconomyTradeable;
+    ::SharedTypes::v1_26_60::TransformationComponentDefinition const*         mTransformation;
+    ::SharedTypes::v1_26_40::DynamicJumpControlComponentDefinition const*     mDynamicJumpControl;
+    ::SharedTypes::v1_26_40::JumpControlComponentDefinition const*            mJumpControl;
+    ::SharedTypes::v1_26_40::OpenDoorAnnotationComponentDefinition const*     mOpenDoorAnnotation;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDefinitionDescriptor& operator=(ActorDefinitionDescriptor const&);
-    ActorDefinitionDescriptor(ActorDefinitionDescriptor const&);
 
 public:
     // member functions
@@ -147,48 +146,91 @@ public:
 
     MCNAPI ActorDefinitionDescriptor(::ActorDefinitionDescriptor&&);
 
+    MCNAPI ~ActorDefinitionDescriptor();
+
     MCNAPI ::ActorDefinitionDescriptor& combine(::ActorDefinitionDescriptor const& rhs);
 
     MCNAPI ::std::optional<::ActorDefinitionAttribute> findAttributeByName(::std::string const& attributeName) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI bool hasComponent(::HashedString const& name) const;
+#endif
 
-    MCNAPI ::ActorDefinitionDescriptor& operator=(::ActorDefinitionDescriptor&&);
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasJumpSubComponent();
+
+    MCNAPI bool hasMovementSubComponent();
+
+    MCNAPI bool hasNavigationSubComponent();
 #endif
 
     MCNAPI ::ActorDefinitionDescriptor& subtract(::ActorDefinitionDescriptor const& rhs);
 
-    MCNAPI ~ActorDefinitionDescriptor();
+#if !defined(LL_PLAT_S)
+    MCNAPI ::ActorDefinitionDescriptor& operator=(::ActorDefinitionDescriptor&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorDefinitionDescriptor& operator=(::ActorDefinitionDescriptor const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ActorDefinitionDescriptor& operator=(ActorDefinitionDescriptor const&);
+    ActorDefinitionDescriptor(ActorDefinitionDescriptor const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ActorDefinitionDescriptor(ActorDefinitionDescriptor const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static bool executeEvent(::Actor& entity, ::std::string const& name, ::VariantParameterList const& list);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool executeEvent(::Actor& entity, ::std::string const& name, ::VariantParameterList const& list);
 
-    MCAPI static bool
-    executeTrigger(::Actor& entity, ::ActorDefinitionTrigger const& trigger, ::VariantParameterList const& list);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool executeTrigger(
+        ::Actor&                        entity,
+        ::ActorDefinitionTrigger const& trigger,
+        ::VariantParameterList const&   list
+    );
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI static bool executeUpgrade(::Actor& entity, ::std::string const& name, ::VariantParameterList const& list);
 #endif
 
     MCNAPI static void
     forceExecuteTrigger(::Actor& entity, ::ActorDefinitionTrigger const& trigger, ::VariantParameterList const& list);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void forceExecuteTriggerChain(
+        ::Actor&                                                        entity,
+        ::ActorDefinitionTrigger const&                                 trigger,
+        ::Bedrock::small_vector_base<::ActorDefinitionEventStackEntry>& eventStack,
+        ::VariantParameterList const&                                   list
+    );
+
+    MCNAPI static bool hasEvent(::Actor const& entity, ::std::string const& name);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::ActorDefinitionDescriptor&&);
+    MCNAPI void* $constructor(::ActorDefinitionDescriptor&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

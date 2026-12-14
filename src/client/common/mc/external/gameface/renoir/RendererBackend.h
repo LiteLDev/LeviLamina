@@ -39,59 +39,68 @@ public:
     // clang-format on
 
     // RendererBackend inner types define
-    enum class GPUPerfTimingResult : int {
-        Ok         = 0,
-        Incomplete = 1,
-        Failed     = 2,
+    enum class GPUPerfTimingResult : LL_PLATVAL_SC(uint, int){
+        GPTR_Ok         = 0,
+        GPTR_Incomplete = 1,
+        GPTR_Failed     = 2,
     };
 
     struct BackendCommandsBuffer {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnk3037f7;
+        ::ll::UntypedStorage<8, 8> mUnka8b95a;
         ::ll::UntypedStorage<8, 8> mUnk62b09e;
-        ::ll::UntypedStorage<4, 4> mUnk92117d;
-        ::ll::UntypedStorage<4, 4> mUnk53c4d5;
+        ::ll::UntypedStorage<4, 4> mUnkee48d5;
+        ::ll::UntypedStorage<4, 4> mUnkb1b852;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         BackendCommandsBuffer& operator=(BackendCommandsBuffer const&);
-        BackendCommandsBuffer(BackendCommandsBuffer const&);
         BackendCommandsBuffer();
+#endif
+        // NOLINTEND
     };
 
     struct BackendResourceCommandsBuffer {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mUnkc0f4ee;
+        ::ll::UntypedStorage<8, 8> mUnkbeff8f;
         ::ll::UntypedStorage<8, 8> mUnkb1b5c9;
-        ::ll::UntypedStorage<4, 4> mUnk8bc8dc;
+        ::ll::UntypedStorage<4, 4> mUnkc093c2;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         BackendResourceCommandsBuffer& operator=(BackendResourceCommandsBuffer const&);
-        BackendResourceCommandsBuffer(BackendResourceCommandsBuffer const&);
         BackendResourceCommandsBuffer();
+#endif
+        // NOLINTEND
     };
 
     struct ConstantBufferUpdateData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 8> mUnkd277ca;
+        ::ll::UntypedStorage<8, 8> mUnkcb838e;
         ::ll::UntypedStorage<8, 8> mUnka765fd;
-        ::ll::UntypedStorage<4, 4> mUnk27394e;
+        ::ll::UntypedStorage<4, 4> mUnk4a449d;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         ConstantBufferUpdateData& operator=(ConstantBufferUpdateData const&);
-        ConstantBufferUpdateData(ConstantBufferUpdateData const&);
         ConstantBufferUpdateData();
+#endif
+        // NOLINTEND
     };
 
 public:

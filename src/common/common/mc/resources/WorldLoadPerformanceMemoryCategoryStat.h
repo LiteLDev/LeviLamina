@@ -15,9 +15,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     WorldLoadPerformanceMemoryCategoryStat& operator=(WorldLoadPerformanceMemoryCategoryStat const&);
-    WorldLoadPerformanceMemoryCategoryStat(WorldLoadPerformanceMemoryCategoryStat const&);
     WorldLoadPerformanceMemoryCategoryStat();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Bedrock::Resources

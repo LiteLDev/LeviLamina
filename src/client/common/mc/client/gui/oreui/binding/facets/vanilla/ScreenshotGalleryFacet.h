@@ -25,35 +25,31 @@ class ScreenshotGalleryFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Scr
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>>      mUserManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::DateManager const>>         mDateManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                            mDirtySubscriber;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                   mScreenshotGalleryChangedSubscriber;
-    ::ll::TypedStorage<1, 1, bool>                                               mIsDirty;
-    ::ll::TypedStorage<8, 32, ::std::string>                                     mXuid;
-    ::ll::TypedStorage<1, 1, bool>                                               mIsLoadGalleryInProgress;
-    ::ll::TypedStorage<4, 4, ::OreUI::ScreenshotGalleryFacetError>               mLoadGalleryError;
-    ::ll::TypedStorage<4, 4, int>                                                mActiveAddFeaturedOperations;
-    ::ll::TypedStorage<4, 4, int>                                                mActiveAddShowcasedOperations;
-    ::ll::TypedStorage<1, 1, bool>                                               mIsModifyShowcaseGalleryInProgress;
-    ::ll::TypedStorage<4, 4, ::OreUI::ScreenshotGalleryFacetError>               mModifyShowcaseGalleryError;
-    ::ll::TypedStorage<1, 1, bool>                                               mIsDeleteScreenshotsInProgress;
-    ::ll::TypedStorage<4, 4, ::OreUI::ScreenshotGalleryFacetError>               mDeleteScreenshotsError;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                     mTaskGroup;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Screenshots::ScreenshotGallery>> mScreenshotGallery;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::GalleryScreenshot>>         mDisplayableScreenshots;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath>                            mFeaturedScreenshot;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>      mUserManager;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         mDateManager;
+    ::Bedrock::PubSub::Subscription                            mDirtySubscriber;
+    ::Bedrock::PubSub::Subscription                            mScreenshotGalleryChangedSubscriber;
+    bool                                                       mIsDirty;
+    ::std::string                                              mXuid;
+    bool                                                       mIsLoadGalleryInProgress;
+    ::OreUI::ScreenshotGalleryFacetError                       mLoadGalleryError;
+    int                                                        mActiveAddFeaturedOperations;
+    int                                                        mActiveAddShowcasedOperations;
+    bool                                                       mIsModifyShowcaseGalleryInProgress;
+    ::OreUI::ScreenshotGalleryFacetError                       mModifyShowcaseGalleryError;
+    bool                                                       mIsDeleteScreenshotsInProgress;
+    ::OreUI::ScreenshotGalleryFacetError                       mDeleteScreenshotsError;
+    ::std::unique_ptr<::TaskGroup>                             mTaskGroup;
+    ::std::weak_ptr<::Screenshots::ScreenshotGallery>          mScreenshotGallery;
+    ::std::vector<::OreUI::GalleryScreenshot>                  mDisplayableScreenshots;
+    ::OreUI::AllowListPath                                     mFeaturedScreenshot;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScreenshotGalleryFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScreenshotGalleryFacet() /*override*/ = default;
+    virtual ~ScreenshotGalleryFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -115,15 +111,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenshotGalleryFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[26]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>      userManager,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager
@@ -131,9 +139,23 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

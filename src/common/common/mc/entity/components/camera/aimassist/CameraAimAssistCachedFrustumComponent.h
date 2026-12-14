@@ -10,13 +10,13 @@ struct CameraAimAssistCachedFrustumComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>     mDirection;
-    ::ll::TypedStorage<4, 12, ::Vec3>     mStart;
-    ::ll::TypedStorage<4, 12, ::Vec3>     mFarCenter;
-    ::ll::TypedStorage<4, 12, ::Vec3>     mLeft;
-    ::ll::TypedStorage<4, 12, ::Vec3>     mUp;
-    ::ll::TypedStorage<4, 4, float>       mLeftLength;
-    ::ll::TypedStorage<4, 4, float>       mUpLength;
-    ::ll::TypedStorage<4, 192, ::Frustum> mFrustum;
+    ::Vec3    mDirection;
+    ::Vec3    mStart;
+    ::Vec3    mFarCenter;
+    ::Vec3    mLeft;
+    ::Vec3    mUp;
+    float     mLeftLength;
+    float     mUpLength;
+    ::Frustum mFrustum;
     // NOLINTEND
 };

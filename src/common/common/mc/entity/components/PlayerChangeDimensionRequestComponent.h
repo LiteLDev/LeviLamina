@@ -16,7 +16,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::PlayerChangeDimensionRequestComponent::State> mState;
-    ::ll::TypedStorage<8, 48, ::ChangeDimensionRequest>                      mRequest;
+    ::PlayerChangeDimensionRequestComponent::State mState;
+    ::ChangeDimensionRequest                       mRequest;
     // NOLINTEND
 };

@@ -6,12 +6,15 @@
 // clang-format off
 class Attribute;
 class AttributeBuff;
+#if defined(LL_PLAT_A)
+class AttributeInstanceConstRef;
+#endif
 class AttributeInstanceDelegate;
 class AttributeInstanceHandle;
 class AttributeModifier;
 class TemporalAttributeBuff;
-struct AttributeModificationContext;
 namespace mce { class UUID; }
+struct AttributeModificationContext;
 // clang-format on
 
 class AttributeInstance {
@@ -22,33 +25,29 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Attribute const*>                              mAttribute;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AttributeModifier>>             mModifierList;
-    ::ll::TypedStorage<8, 24, ::std::vector<::TemporalAttributeBuff>>         mTemporalBuffs;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AttributeInstanceHandle>>       mListeners;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::AttributeInstanceDelegate>> mDelegate;
+    ::Attribute const*                             mAttribute;
+    ::std::vector<::AttributeModifier>             mModifierList;
+    ::std::vector<::TemporalAttributeBuff>         mTemporalBuffs;
+    ::std::vector<::AttributeInstanceHandle>       mListeners;
+    ::std::shared_ptr<::AttributeInstanceDelegate> mDelegate;
     union {
-        ::ll::TypedStorage<4, 12, float[3]> mDefaultValues;
+        float mDefaultValues[3];
         struct {
-            ::ll::TypedStorage<4, 4, float> mDefaultMinValue;
-            ::ll::TypedStorage<4, 4, float> mDefaultMaxValue;
-            ::ll::TypedStorage<4, 4, float> mDefaultValue;
+            float mDefaultMinValue;
+            float mDefaultMaxValue;
+            float mDefaultValue;
         };
     };
     union {
-        ::ll::TypedStorage<4, 12, float[3]> mCurrentValues;
+        float mCurrentValues[3];
         struct {
-            ::ll::TypedStorage<4, 4, float> mCurrentMinValue;
-            ::ll::TypedStorage<4, 4, float> mCurrentMaxValue;
-            ::ll::TypedStorage<4, 4, float> mCurrentValue;
+            float mCurrentMinValue;
+            float mCurrentMaxValue;
+            float mCurrentValue;
         };
     };
-    ::ll::TypedStorage<1, 1, bool> mValueChangedDuringTick;
+    bool mValueChangedDuringTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AttributeInstance();
 
 public:
     // virtual functions
@@ -61,51 +60,169 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AttributeInstance();
+
+    MCNAPI explicit AttributeInstance(::Attribute const* attribute);
+#endif
+
     MCNAPI AttributeInstance(::AttributeInstance const&);
 
     MCNAPI float _calculateValue();
 
     MCNAPI float _sanitizeValue(float value);
 
-    MCAPI ::std::optional<float> addBuff(::AttributeBuff const& buff, ::AttributeModificationContext context);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<float> addBuff(
+        ::AttributeBuff const&         buff,
+        ::AttributeModificationContext context
+    );
 
-    MCAPI void addModifier(::std::shared_ptr<::AttributeModifier> modifier, ::AttributeModificationContext context);
+#if defined(LL_PLAT_A)
+    MCNAPI void addModifier(::AttributeModifier const& modifier, ::AttributeModificationContext context);
+#endif
 
-    MCAPI ::std::vector<::AttributeModifier> getModifiers() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void addModifier(::std::shared_ptr<::AttributeModifier> modifier, ::AttributeModificationContext context);
 
-    MCAPI bool hasModifier(::AttributeModifier const& modifier) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void clearListenersAndDelegates();
 
+    MCNAPI ::Attribute const* getAttribute() const;
+
+    MCNAPI ::std::vector<::TemporalAttributeBuff> const& getBuffs() const;
+
+    MCNAPI float getCurrentValue() const;
+
+    MCNAPI float getDefaultValue(int operand) const;
+
+    MCNAPI ::AttributeInstanceHandle getHandle() const;
+
+    MCNAPI ::std::vector<::AttributeInstanceHandle> const& getListeners() const;
+
+    MCNAPI float getMaxValue() const;
+
+    MCNAPI float getMinValue() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::AttributeModifier> getModifiers() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasModifier(::AttributeModifier const& modifier) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasModifier(::mce::UUID const& id) const;
+
+    MCNAPI bool hasModifier(::std::shared_ptr<::AttributeModifier> modifier) const;
+
+    MCNAPI bool hasModifiers() const;
+
+    MCNAPI bool hasTemporalBuffs() const;
+
+    MCNAPI bool isValid() const;
+
+    MCNAPI void notify(int64 type, ::AttributeModificationContext context);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::AttributeInstance& operator=(::AttributeInstance const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void recalculateModifiers(::AttributeModificationContext context);
+
+    MCNAPI void registerListener(::AttributeInstanceConstRef listener);
+#endif
 
     MCNAPI void removeBuff(::AttributeBuff const& buff);
 
-    MCAPI bool removeModifier(::mce::UUID const& id, ::AttributeModificationContext context);
+#if defined(LL_PLAT_A)
+    MCNAPI void removeBuffs();
+#endif
 
     MCNAPI void removeModifier(::AttributeModifier const& modifier, ::AttributeModificationContext context);
 
-    MCAPI void removeModifiers(::AttributeModificationContext context);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool removeModifier(::mce::UUID const& id, ::AttributeModificationContext context);
 
-    MCAPI void updateModifier(::AttributeModifier const& takeOver, ::AttributeModificationContext context);
+#if defined(LL_PLAT_A)
+    MCNAPI void removeModifier(::std::shared_ptr<::AttributeModifier> modifier, ::AttributeModificationContext context);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void removeModifiers(::AttributeModificationContext context);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void resetToDefaultValue(::AttributeModificationContext context);
+
+    MCNAPI void resetToMaxValue(::AttributeModificationContext context);
+
+    MCNAPI void resetToMinValue(::AttributeModificationContext context);
+
+    MCNAPI void serializationSetCurrentValue(float currentValue);
+
+    MCNAPI void serializationSetRange(
+        float                           min,
+        float                           base,
+        float                           max,
+        float                           defaultMin,
+        float                           defaultMax,
+        ::AttributeModificationContext& context
+    );
+
+    MCNAPI void setCurrentValue(float value, ::AttributeModificationContext context);
+
+    MCNAPI void setDefaultValue(float defaultValue, int operand, ::AttributeModificationContext context);
+
+    MCNAPI void setDefaultValueOnly(float newDefaultValue, ::AttributeModificationContext context);
+
+    MCNAPI void setDelegate(::std::shared_ptr<::AttributeInstanceDelegate> delegate);
+
+    MCNAPI void setMaxValue(float max, ::AttributeModificationContext context);
+
+    MCNAPI void setRange(float min, float defaultValue, float max, ::AttributeModificationContext context);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void updateModifier(::AttributeModifier const& takeOver, ::AttributeModificationContext context);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AttributeInstance() = default;
+
+    explicit AttributeInstance(::Attribute const* attribute);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    AttributeInstance& operator=(AttributeInstance const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::AttributeInstance const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::Attribute const* attribute);
+#endif
+
+    MCNAPI void* $constructor(::AttributeInstance const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $tick(::AttributeModificationContext context);
-
-
     // NOLINTEND
 
 public:

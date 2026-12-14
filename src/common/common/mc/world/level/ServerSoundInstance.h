@@ -6,28 +6,22 @@
 // clang-format off
 class ServerSoundHandle;
 class ServerSoundInstanceManager;
-struct NetworkIdentifierWithSubId;
 namespace ServerSoundRuntime { struct Definition; }
+struct NetworkIdentifierWithSubId;
 // clang-format on
 
 class ServerSoundInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnk9cc9d1;
-    ::ll::UntypedStorage<8, 32>  mUnk1ca53f;
-    ::ll::UntypedStorage<8, 192> mUnk596b51;
-    ::ll::UntypedStorage<8, 24>  mUnk337e6c;
-    ::ll::UntypedStorage<4, 4>   mUnkabe83e;
-    ::ll::UntypedStorage<8, 16>  mUnk34c084;
-    ::ll::UntypedStorage<1, 1>   mUnk2dc8a9;
+    ::ll::UntypedStorage<8, 8>                     mUnk64fc48;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkfe1bf8;
+    ::ll::UntypedStorage<8, 192>                   mUnkc2d859;
+    ::ll::UntypedStorage<8, 24>                    mUnk85ceb2;
+    ::ll::UntypedStorage<4, 4>                     mUnkd0a968;
+    ::ll::UntypedStorage<8, 16>                    mUnk3ff128;
+    ::ll::UntypedStorage<1, 1>                     mUnk2dc8a9;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServerSoundInstance& operator=(ServerSoundInstance const&);
-    ServerSoundInstance(ServerSoundInstance const&);
-    ServerSoundInstance();
 
 public:
     // member functions
@@ -41,7 +35,29 @@ public:
         ::std::optional<::NetworkIdentifierWithSubId>             recipient
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ServerSoundInstance(::ServerSoundInstance&& other);
+#endif
+
+    MCNAPI ~ServerSoundInstance();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void fade(float duration, float targetVolume);
+
+    MCNAPI float getDuration() const;
+
+    MCNAPI ::std::string getId() const;
+#endif
+
     MCNAPI float getPlaybackPosition(::std::chrono::steady_clock::time_point now) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getSoundEventId() const;
+
+    MCNAPI bool hasDurationInfo() const;
+
+    MCNAPI bool isActive() const;
+#endif
 
     MCNAPI ::ServerSoundInstance& operator=(::ServerSoundInstance&& other);
 
@@ -56,14 +72,30 @@ public:
     MCNAPI void setVolume(float volume);
 
     MCNAPI void stop();
+    // NOLINTEND
 
-    MCNAPI ~ServerSoundInstance();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerSoundInstance(::ServerSoundInstance const&) = default;
+
+#if !defined(LL_PLAT_A)
+    ServerSoundInstance(::ServerSoundInstance&& other) = default;
+#endif
+
+    ::ServerSoundInstance& operator=(::ServerSoundInstance const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerSoundInstance();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ServerSoundHandle                                       handle,
         ::ServerSoundInstanceManager&                             manager,
         ::std::string                                             soundEventId,
@@ -71,11 +103,15 @@ public:
         int                                                       loopCount,
         ::std::optional<::NetworkIdentifierWithSubId>             recipient
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ServerSoundInstance&& other);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

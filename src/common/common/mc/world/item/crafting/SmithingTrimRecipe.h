@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/item/ItemInstance.h"
+#include "mc/world/item/ItemStackBase.h"
+#include "mc/world/item/crafting/Recipe.h"
 #include "mc/world/item/crafting/ShapelessRecipe.h"
 
 // auto generated forward declare list
@@ -10,7 +13,6 @@
 class CraftingContainer;
 class CraftingContext;
 class HashedString;
-class ItemInstance;
 class RecipeIngredient;
 namespace mce { class UUID; }
 // clang-format on
@@ -19,16 +21,9 @@ class SmithingTrimRecipe : public ::ShapelessRecipe {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemInstance>> mRuntimeResults;
+    ::std::vector<::ItemInstance> mRuntimeResults;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    SmithingTrimRecipe();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -39,12 +34,14 @@ public:
     assemble(::CraftingContainer& craftingContainer, ::CraftingContext& craftingContext) const /*override*/;
 
     virtual bool hasDataDrivenResult() const /*override*/;
+
+    virtual ~SmithingTrimRecipe() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI SmithingTrimRecipe(
         ::std::string const&      recipeId,
         ::RecipeIngredient const& templateIngredient,
@@ -53,19 +50,21 @@ public:
         ::HashedString const&     tag
     );
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::RecipeIngredient const& getAdditionIngredient() const;
+
+    MCNAPI ::RecipeIngredient const& getBaseIngredient() const;
+
+    MCNAPI ::RecipeIngredient const& getTemplateIngredient() const;
+#endif
     // NOLINTEND
 
 public:
-    // static variables
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCAPI static ::mce::UUID const& ID();
-    // NOLINTEND
-
-public:
-    // constructor thunks
-    // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    SmithingTrimRecipe(
         ::std::string const&      recipeId,
         ::RecipeIngredient const& templateIngredient,
         ::RecipeIngredient const& baseIngredient,
@@ -76,15 +75,58 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SmithingTrimRecipe();
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::mce::UUID const& ID();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
+        ::std::string const&      recipeId,
+        ::RecipeIngredient const& templateIngredient,
+        ::RecipeIngredient const& baseIngredient,
+        ::RecipeIngredient const& additionIngredient,
+        ::HashedString const&     tag
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $matches(::CraftingContainer const& craftingContainer, ::CraftingContext const& craftingContext) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $matches(::CraftingContainer const& craftingContainer, ::CraftingContext const& craftingContext) const;
 
-    MCAPI ::std::vector<::ItemInstance> const&
-    $assemble(::CraftingContainer& craftingContainer, ::CraftingContext& craftingContext) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::ItemInstance> const& $assemble(
+        ::CraftingContainer& craftingContainer,
+        ::CraftingContext&   craftingContext
+    ) const;
 
-    MCFOLD bool $hasDataDrivenResult() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $hasDataDrivenResult() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

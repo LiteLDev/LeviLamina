@@ -12,33 +12,48 @@ class ChemistryTableBlockActor;
 class ContainerScreenContext;
 class ItemStack;
 class ItemStackRequestAction;
+class ItemStackRequestActionHandler;
 // clang-format on
 
 class ScreenHandlerLabTable : public ::ScreenHandlerBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ContainerScreenContext const&> mScreenContext;
-    ::ll::TypedStorage<8, 8, ::ChemistryTableBlockActor*>     mChemistryTableBlockActor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>>     mConsumedInput;
+    ::ContainerScreenContext const& mScreenContext;
+    ::ChemistryTableBlockActor*     mChemistryTableBlockActor;
+    ::std::vector<::ItemStack>      mConsumedInput;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScreenHandlerLabTable& operator=(ScreenHandlerLabTable const&);
-    ScreenHandlerLabTable(ScreenHandlerLabTable const&);
-    ScreenHandlerLabTable();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScreenHandlerLabTable() /*override*/ = default;
+    virtual ~ScreenHandlerLabTable() /*override*/;
 
     virtual ::ItemStackNetResult handleAction(::ItemStackRequestAction const& requestAction) /*override*/;
 
     virtual ::ItemStackNetResult endRequest() /*override*/;
 
     virtual void postRequest(bool const wasSuccess) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScreenHandlerLabTable(::ContainerScreenContext const&, ::ItemStackRequestActionHandler&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenHandlerLabTable& operator=(ScreenHandlerLabTable const&);
+    ScreenHandlerLabTable();
+    ScreenHandlerLabTable(ScreenHandlerLabTable const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -49,8 +64,6 @@ public:
     MCNAPI ::ItemStackNetResult $endRequest();
 
     MCNAPI void $postRequest(bool const wasSuccess);
-
-
     // NOLINTEND
 
 public:

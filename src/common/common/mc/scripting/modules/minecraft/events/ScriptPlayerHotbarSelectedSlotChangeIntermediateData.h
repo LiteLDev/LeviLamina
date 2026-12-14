@@ -6,16 +6,33 @@
 #include "mc/scripting/modules/minecraft/actor/ScriptActorData.h"
 #include "mc/world/item/ItemStack.h"
 
+// auto generated forward declare list
+// clang-format off
+class Player;
+// clang-format on
+
 namespace ScriptModuleMinecraft {
 
 struct ScriptPlayerHotbarSelectedSlotChangeIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayer;
-    ::ll::TypedStorage<4, 4, int>                                       mPreviousSlotSelected;
-    ::ll::TypedStorage<4, 4, int>                                       mNewSlotSelected;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                             mItemStack;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayer;
+    int                                      mPreviousSlotSelected;
+    int                                      mNewSlotSelected;
+    ::ItemStack                              mItemStack;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerHotbarSelectedSlotChangeIntermediateData(::Player const&, int, int, ::ItemStack const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerHotbarSelectedSlotChangeIntermediateData();
     // NOLINTEND
 };
 

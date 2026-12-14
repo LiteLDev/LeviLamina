@@ -25,21 +25,15 @@ class PackResourceHandler : public ::Gameface::IResourceHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager const&>                                    mPackManager;
-    ::ll::TypedStorage<8, 8, ::Gameface::TemporaryTextureHolder&>                             mTemporaryTextureHolder;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository> const> mDataDrivenUIRepository;
+    ::ResourcePackManager const&                                   mPackManager;
+    ::Gameface::TemporaryTextureHolder&                            mTemporaryTextureHolder;
+    ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository> const mDataDrivenUIRepository;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PackResourceHandler& operator=(PackResourceHandler const&);
-    PackResourceHandler(PackResourceHandler const&);
-    PackResourceHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PackResourceHandler() /*override*/ = default;
+    virtual ~PackResourceHandler() /*override*/;
 
     virtual ::Gameface::ResourceHandlerStatus
     onResourceRequest(::Gameface::ResourceRequest const& request, ::Gameface::ResourceResponse& response) /*override*/;
@@ -55,10 +49,56 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PackResourceHandler(
+        ::ResourcePackManager const&                                   packManager,
+        ::Gameface::TemporaryTextureHolder&                            temporaryTextureHolder,
+        ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository> const dataDrivenUIRepository
+    );
+#endif
+
     MCNAPI ::std::optional<::ResourceLocation> _getAssetResourceLocationFromResourcePackManager(
         ::Gameface::ResourceRequest const&  request,
         ::std::optional<::mce::UUID> const& packId
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PackResourceHandler(
+        ::ResourcePackManager const&                                   packManager,
+        ::Gameface::TemporaryTextureHolder&                            temporaryTextureHolder,
+        ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository> const dataDrivenUIRepository
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackResourceHandler& operator=(PackResourceHandler const&);
+    PackResourceHandler();
+    PackResourceHandler(PackResourceHandler const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ResourcePackManager const&                                   packManager,
+        ::Gameface::TemporaryTextureHolder&                            temporaryTextureHolder,
+        ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository> const dataDrivenUIRepository
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

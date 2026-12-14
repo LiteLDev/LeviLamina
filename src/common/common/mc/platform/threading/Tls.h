@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/platform/NonCopyable.h"
 #include "mc/platform/brstd/bitset.h"
-#include "mc/platform/brstd/flat_set.h"
 
 namespace Bedrock::Threading::Detail {
 
@@ -17,48 +16,70 @@ public:
     // clang-format on
 
     // Tls inner types define
+    using Key = uint;
+
     struct Thread : public ::Bedrock::NonCopyable {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Bedrock::Threading::Detail::Tls*&> mTls;
-        ::ll::TypedStorage<8, 24, ::std::vector<void*>>               mValues;
+        ::Bedrock::Threading::Detail::Tls*& mTls;
+        ::std::vector<void*>                mValues;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Thread& operator=(Thread const&);
-        Thread(Thread const&);
-        Thread();
 
     public:
         // member functions
         // NOLINTBEGIN
         MCNAPI explicit Thread(::Bedrock::Threading::Detail::Tls*& tls);
+
+#if defined(LL_PLAT_A)
+        MCNAPI ~Thread();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ~Thread() = default;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Thread& operator=(Thread const&);
+        Thread();
+#endif
+
+#if defined(LL_PLAT_A)
+        Thread& operator=(Thread const&);
+        Thread();
+        Thread(Thread const&);
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::Bedrock::Threading::Detail::Tls*& tls);
+        MCNAPI void* $constructor(::Bedrock::Threading::Detail::Tls*& tls);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
-
-    using Key = uint;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                 mMutex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::brstd::bitset<1024, uint64>>> mSlots;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::brstd::flat_set<
-            ::Bedrock::Threading::Detail::Tls::Thread*,
-            ::std::less<::Bedrock::Threading::Detail::Tls::Thread*>,
-            ::std::vector<::Bedrock::Threading::Detail::Tls::Thread*>>>
-        mThreads;
+    ::std::mutex                                 mMutex;
+    ::std::vector<::brstd::bitset<1024, uint64>> mSlots;
+    ::ll::UntypedStorage<8, 24>                  mThreads;
     // NOLINTEND
 
 public:
@@ -66,9 +87,11 @@ public:
     // NOLINTBEGIN
     MCNAPI uint allocate();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void free(uint key);
 
     MCNAPI void registerThread(::Bedrock::Threading::Detail::Tls::Thread& thread);
+#endif
     // NOLINTEND
 };
 

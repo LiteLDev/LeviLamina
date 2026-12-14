@@ -16,15 +16,9 @@ class BinaryInput : public ::Puv::Input {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk8082bd;
-    ::ll::UntypedStorage<8, 16> mUnk4bb590;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk196399;
+    ::ll::UntypedStorage<8, 16>                    mUnk4babef;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BinaryInput& operator=(BinaryInput const&);
-    BinaryInput(BinaryInput const&);
-    BinaryInput();
 
 public:
     // virtual functions
@@ -33,13 +27,45 @@ public:
 
     virtual ::Puv::Input::Data data() const /*override*/;
 
-    virtual ~BinaryInput() /*override*/;
+    virtual ~BinaryInput() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BinaryInput(::std::string data);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit BinaryInput(::std::string data);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BinaryInput& operator=(BinaryInput const&);
+    BinaryInput();
+    BinaryInput(BinaryInput const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string data);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -48,8 +74,6 @@ public:
     MCNAPI ::SemVersion $version() const;
 
     MCNAPI ::Puv::Input::Data $data() const;
-
-
     // NOLINTEND
 
 public:

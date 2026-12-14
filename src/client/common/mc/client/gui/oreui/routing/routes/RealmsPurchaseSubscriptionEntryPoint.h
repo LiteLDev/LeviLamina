@@ -20,7 +20,7 @@ class RealmsPurchaseSubscriptionEntryPoint : public ::OreUI::IEntryPoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::RealmsAPI>> mRealmsAPI;
+    ::std::weak_ptr<::RealmsAPI> mRealmsAPI;
     // NOLINTEND
 
 public:
@@ -33,12 +33,58 @@ public:
         ::SceneFactory&,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const&
     ) const /*override*/;
+
+    virtual ~RealmsPurchaseSubscriptionEntryPoint() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit RealmsPurchaseSubscriptionEntryPoint(::std::weak_ptr<::RealmsAPI> realmsAPI);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit RealmsPurchaseSubscriptionEntryPoint(::std::weak_ptr<::RealmsAPI> realmsAPI);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPurchaseSubscriptionEntryPoint();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[30]> ROUTE();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::weak_ptr<::RealmsAPI> realmsAPI);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

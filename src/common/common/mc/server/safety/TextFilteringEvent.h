@@ -5,12 +5,12 @@
 namespace Safety {
 
 enum class TextFilteringEvent : int {
-    Muted                            = 0,
-    FloodingDetectedSuppressRequired = 1,
-    FloodingDetectedKickRequired     = 2,
-    TextProcessorOffline             = 3,
-    TextProcessorServiceUnreachable  = 4,
-    DisabledByPlayer                 = 5,
+    MUTED                               = 0,
+    FLOODING_DETECTED_SUPPRESS_REQUIRED = 1,
+    FLOODING_DETECTED_KICK_REQUIRED     = 2,
+    TEXT_PROCESSOR_OFFLINE              = 3,
+    TEXT_PROCESSOR_SERVICE_UNREACHABLE  = 4,
+    DISABLED_BY_PLAYER                  = 5,
 };
 
 }

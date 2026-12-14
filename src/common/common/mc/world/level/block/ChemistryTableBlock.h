@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/world/level/block/ActorBlockBase.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -13,6 +12,7 @@ class BaseGameVersion;
 class Block;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class HashedString;
 class Player;
 class Vec3;
@@ -40,12 +40,32 @@ public:
     virtual bool canBeUsedInCommands(::BaseGameVersion const& baseGameVersion) const /*override*/;
 
     virtual bool isInteractiveBlock() const /*override*/;
+
+    virtual ~ChemistryTableBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ChemistryTableBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChemistryTableBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChemistryTableBlock();
     // NOLINTEND
 
 public:
@@ -53,6 +73,14 @@ public:
     // NOLINTBEGIN
     MCNAPI static bool
     isUIValidForPlayer(::BlockPos const& pos, ::Player& player, float pickRange, ::HashedString const& expectedType);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -74,8 +102,6 @@ public:
     MCNAPI bool $canBeUsedInCommands(::BaseGameVersion const& baseGameVersion) const;
 
     MCNAPI bool $isInteractiveBlock() const;
-
-
     // NOLINTEND
 
 public:

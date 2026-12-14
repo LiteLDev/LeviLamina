@@ -3,12 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/WeightedChoices.h"
 #include "mc/world/actor/ActorComponentDescription.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/actor/Description.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
-class ActorDefinitionTrigger;
 struct DeserializeDataParams;
 // clang-format on
 
@@ -16,8 +17,8 @@ struct IllagerBeastBlockedDescription : public ::ActorComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeightedChoices<::ActorDefinitionTrigger>> mReactionChoices;
-    ::ll::TypedStorage<4, 4, float>                                        mKnockbackStrength;
+    ::ll::UntypedStorage<8, 24> mReactionChoices;
+    float                       mKnockbackStrength;
     // NOLINTEND
 
 public:
@@ -26,6 +27,16 @@ public:
     virtual char const* getJsonName() const /*override*/;
 
     virtual void deserializeData(::DeserializeDataParams deserializeDataParams) /*override*/;
+
+    virtual ~IllagerBeastBlockedDescription() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -34,8 +45,6 @@ public:
     MCNAPI char const* $getJsonName() const;
 
     MCNAPI void $deserializeData(::DeserializeDataParams deserializeDataParams);
-
-
     // NOLINTEND
 
 public:

@@ -19,16 +19,12 @@ class DelayedAttackGoal : public ::MeleeAttackGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                    mAttackDurationTicks;
-    ::ll::TypedStorage<4, 4, int>                                    mPostPathingTicks;
-    ::ll::TypedStorage<4, 4, int>                                    mHitDelayTicks;
-    ::ll::TypedStorage<4, 4, ::ActorFlags>                           mAttackFlag;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mSound;
+    int                                    mAttackDurationTicks;
+    int                                    mPostPathingTicks;
+    int                                    mHitDelayTicks;
+    ::ActorFlags                           mAttackFlag;
+    ::SharedTypes::Legacy::LevelSoundEvent mSound;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DelayedAttackGoal();
 
 public:
     // virtual functions
@@ -46,12 +42,26 @@ public:
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
 
     virtual int getAttackTicksResetValue() const /*override*/;
+
+    virtual ~DelayedAttackGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI DelayedAttackGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DelayedAttackGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DelayedAttackGoal();
     // NOLINTEND
 
 public:
@@ -69,7 +79,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
@@ -88,8 +98,6 @@ public:
     MCNAPI void $appendDebugInfo(::std::string& str) const;
 
     MCNAPI int $getAttackTicksResetValue() const;
-
-
     // NOLINTEND
 
 public:

@@ -18,27 +18,42 @@ class Hopper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                 mCooldownTime;
-    ::ll::TypedStorage<4, 4, int>                 mMoveCooldownTime;
-    ::ll::TypedStorage<1, 1, bool>                mTransferedFromChestMinecart;
-    ::ll::TypedStorage<1, 1, bool>                mIsEntity;
-    ::ll::TypedStorage<4, 4, int>                 mMoveItemSpeed;
-    ::ll::TypedStorage<8, 128, ::HopperCallbacks> mCallbacks;
+    int               mCooldownTime;
+    int               mMoveCooldownTime;
+    bool              mTransferedFromChestMinecart;
+    bool              mIsEntity;
+    int               mMoveItemSpeed;
+    ::HopperCallbacks mCallbacks;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::Container* _getContainerInBlock(::BlockSource& region, ::Vec3 const& pos);
+#if defined(LL_PLAT_A)
+    MCNAPI Hopper(int moveItemSpeed, bool isEntity);
 
-    MCNAPI ::std::vector<::Container*> _getContainersAt(::BlockSource& region, ::Vec3 const& pos);
+    MCNAPI ::Container* _getAttachedContainerInBlock(::BlockSource& region, ::Vec3 const& pos, int attachedFace);
 
-    MCAPI bool
-    _pushOutItems(::BlockSource& region, ::Container& fromContainer, ::Vec3 const& position, int attachedFace);
+    MCNAPI ::std::vector<::Container*>
+    _getAttachedContainers(::BlockSource& region, ::Vec3 const& pos, int attachedFace);
+#endif
 
-    MCAPI bool _tryAddItemsFromPos(::BlockSource& region, ::Container& toContainer, ::Vec3 const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Container* _getContainerInBlock(::BlockSource& region, ::Vec3 const& pos);
 
-    MCAPI bool _tryMoveInItem(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::Container*> _getContainersAt(::BlockSource& region, ::Vec3 const& pos);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::Container*> _getSourceContainers(::BlockSource& region, ::Vec3 const& pos);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _pushOutItems(::BlockSource& region, ::Container& fromContainer, ::Vec3 const& position, int attachedFace);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _tryAddItemsFromPos(::BlockSource& region, ::Container& toContainer, ::Vec3 const& pos);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _tryMoveInItem(
         ::BlockSource&                                                region,
         ::Container&                                                  container,
         ::std::optional<::std::reference_wrapper<::ItemActor>> const& itemActor,
@@ -48,7 +63,8 @@ public:
         int                                                           itemCount
     );
 
-    MCAPI bool _tryMoveItems(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _tryMoveItems(
         ::BlockSource& region,
         ::Container&   fromContainer,
         ::Vec3 const&  pos,
@@ -65,8 +81,54 @@ public:
         bool              canPushItems
     );
 
-    MCAPI bool _tryPullInItemsFromAboveContainer(::BlockSource& region, ::Container& toContainer, ::Vec3 const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _tryPullInItemsFromAboveContainer(::BlockSource& region, ::Container& toContainer, ::Vec3 const& pos);
 
-    MCAPI bool _tryPullInItemsFromWorld(::BlockSource& region, ::Container& toContainer, ::Vec3 const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _tryPullInItemsFromWorld(::BlockSource& region, ::Container& toContainer, ::Vec3 const& pos);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getCooldownTime() const;
+
+    MCNAPI bool isOnCooldown() const;
+
+    MCNAPI bool isOnMoveCooldown() const;
+
+    MCNAPI void setCooldownTime(int time);
+
+    MCNAPI void setMoveCooldownTime(int time);
+
+    MCNAPI ~Hopper();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Hopper(int moveItemSpeed, bool isEntity);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Hopper();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(int moveItemSpeed, bool isEntity);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

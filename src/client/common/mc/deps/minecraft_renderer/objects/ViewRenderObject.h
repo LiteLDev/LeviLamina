@@ -18,33 +18,66 @@ struct ViewRenderObject {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 140, ::ViewRenderData>                    mViewData;
-    ::ll::TypedStorage<1, 1, ::ClientRenderData>                    mClientData;
-    ::ll::TypedStorage<8, 80, ::CloudRenderObject>                  mCloudState;
-    ::ll::TypedStorage<8, 1280, ::ChunkRenderObjectCollection>      mChunksState;
-    ::ll::TypedStorage<8, 128, ::ActorShadowRenderObjectCollection> mEntityShadowsState;
-    ::ll::TypedStorage<8, 144, ::ParticleRenderObjectCollection>    mParticleState;
-    ::ll::TypedStorage<8, 312, ::SkyRenderObject>                   mSkyState;
-    ::ll::TypedStorage<8, 10824, ::WeatherRenderObject>             mWeatherState;
-    ::ll::TypedStorage<8, 72, ::CrackRenderObjectCollection>        mCrackState;
-    ::ll::TypedStorage<8, 40, ::NameTagRenderObjectCollection>      mNameTagState;
+    ::ViewRenderData                    mViewData;
+    ::ClientRenderData                  mClientData;
+    ::CloudRenderObject                 mCloudState;
+    ::ChunkRenderObjectCollection       mChunksState;
+    ::ActorShadowRenderObjectCollection mEntityShadowsState;
+    ::ParticleRenderObjectCollection    mParticleState;
+    ::SkyRenderObject                   mSkyState;
+    ::WeatherRenderObject               mWeatherState;
+    ::CrackRenderObjectCollection       mCrackState;
+    ::NameTagRenderObjectCollection     mNameTagState;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ViewRenderObject& operator=(ViewRenderObject const&);
-    ViewRenderObject(ViewRenderObject const&);
-    ViewRenderObject();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ViewRenderObject(::ViewRenderObject&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ViewRenderObject();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ViewRenderObject(
+        ::ViewRenderData&&,
+        ::ClientRenderData&&,
+        ::CloudRenderObject&&,
+        ::ChunkRenderObjectCollection&&,
+        ::ActorShadowRenderObjectCollection&&,
+        ::ParticleRenderObjectCollection&&,
+        ::SkyRenderObject&&,
+        ::WeatherRenderObject&&,
+        ::CrackRenderObjectCollection&&,
+        ::NameTagRenderObjectCollection&&
+    );
+
+    ViewRenderObject(::ViewRenderObject&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ViewRenderObject& operator=(ViewRenderObject const&);
+    ViewRenderObject();
+    ViewRenderObject(ViewRenderObject const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ViewRenderObject&&);
+    MCNAPI void* $constructor(::ViewRenderObject&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

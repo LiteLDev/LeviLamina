@@ -5,10 +5,10 @@
 namespace LiquidSplashRequest {
 
 enum class SplashType : int {
-    None       = 0,
-    Enter      = 1,
-    HeadEnters = 2,
-    HeadExits  = 3,
+    NONE        = 0,
+    ENTER       = 1,
+    HEAD_ENTERS = 2,
+    HEAD_EXITS  = 3,
 };
 
 }

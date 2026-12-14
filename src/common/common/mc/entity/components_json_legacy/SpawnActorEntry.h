@@ -9,8 +9,24 @@ struct SpawnActorEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 272, ::SpawnActorParameters> mParams;
-    ::ll::TypedStorage<4, 4, int>                      mSpawnTimer;
-    ::ll::TypedStorage<1, 1, bool>                     mStopSpawning;
+    ::SpawnActorParameters mParams;
+    int                    mSpawnTimer;
+    bool                   mStopSpawning;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~SpawnActorEntry();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

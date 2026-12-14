@@ -4,13 +4,13 @@
 
 namespace Bedrock::Threading {
 
-class SharedRecursiveMutexBase : public ::std::shared_mutex {
+class SharedRecursiveMutexBase : public LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::std::atomic<::std::thread::id>> mOwningThreadId;
-    ::ll::TypedStorage<4, 4, uint>                             mExclusiveLockCount;
-    ::ll::TypedStorage<8, 8, ::std::atomic<uint64>>            mSharedLockCount;
+    ::std::atomic<LL_PLATVAL_CA(::std::thread::id, ::std::__thread_id)> mOwningThreadId;
+    uint                                                                mExclusiveLockCount;
+    ::std::atomic<uint64>                                               mSharedLockCount;
     // NOLINTEND
 
 public:
@@ -18,11 +18,21 @@ public:
     // NOLINTBEGIN
     virtual ~SharedRecursiveMutexBase() = default;
 
+#if !defined(LL_PLAT_A)
     virtual bool _threadHoldsSharedLock(::std::thread::id) = 0;
 
     virtual bool _shouldLockForSharedAccess(::std::thread::id) = 0;
 
     virtual bool _shouldUnLockForSharedAccess(::std::thread::id) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool _threadHoldsSharedLock(::std::__thread_id) = 0;
+
+    virtual bool _shouldLockForSharedAccess(::std::__thread_id) = 0;
+
+    virtual bool _shouldUnLockForSharedAccess(::std::__thread_id) = 0;
+#endif
     // NOLINTEND
 };
 

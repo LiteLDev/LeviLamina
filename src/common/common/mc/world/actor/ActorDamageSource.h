@@ -11,21 +11,17 @@
 // clang-format off
 class Actor;
 class VersionedActorDamageCause;
-struct ActorUniqueID;
 namespace Scripting { struct Version; }
+struct ActorUniqueID;
 // clang-format on
 
 class ActorDamageSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ActorDamageCause> mCause;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mDeathMessageOverride;
+    ::SharedTypes::Legacy::ActorDamageCause mCause;
+    ::std::string                           mDeathMessageOverride;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorDamageSource();
 
 public:
     // virtual functions
@@ -79,10 +75,42 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ActorDamageSource(::SharedTypes::Legacy::ActorDamageCause cause, ::std::string deathMessageOverride);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ActorDamageSource(::SharedTypes::Legacy::ActorDamageCause cause, ::std::string deathMessageOverride);
 
-    MCAPI ::std::pair<::std::string, ::std::vector<::std::string>>
-    getDeathMessage(::std::string const& deadName, ::Actor* dead) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::Legacy::ActorDamageCause getCause() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::pair<::std::string, ::std::vector<::std::string>> getDeathMessage(
+        ::std::string const& deadName,
+        ::Actor*             dead
+    ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setCause(::SharedTypes::Legacy::ActorDamageCause cause);
+
+    MCNAPI void setDeathMessageOverride(::std::string const& deathMessageOverride);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorDamageSource(::ActorDamageSource const&) = default;
+
+    ActorDamageSource(::ActorDamageSource&&) = default;
+
+    ActorDamageSource(::std::string const&, ::std::string);
+
+    ::ActorDamageSource& operator=(::ActorDamageSource const&) = default;
+
+    ::ActorDamageSource& operator=(::ActorDamageSource&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorDamageSource();
     // NOLINTEND
 
 public:
@@ -96,68 +124,77 @@ public:
 
     MCNAPI static ::std::vector<::VersionedActorDamageCause> generateVersionedDamageCauseCommandEnum();
 
-    MCAPI static ::SharedTypes::Legacy::ActorDamageCause lookupCause(::std::string const& name);
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isDamageCausedByMob(::SharedTypes::Legacy::ActorDamageCause cause);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::SharedTypes::Legacy::ActorDamageCause lookupCause(::std::string const& name);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::string const& lookupCauseName(::SharedTypes::Legacy::ActorDamageCause cause);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::SharedTypes::Legacy::ActorDamageCause cause, ::std::string deathMessageOverride);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(::SharedTypes::Legacy::ActorDamageCause cause, ::std::string deathMessageOverride);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD bool $isEntitySource() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isEntitySource() const;
 
-    MCFOLD bool $isChildEntitySource() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isChildEntitySource() const;
 
-    MCFOLD bool $isBlockSource() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $isBlockSource() const;
 
-    MCAPI bool $isFire() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isFire() const;
 
-    MCAPI bool $isReducedByResistanceEffect() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isReducedByResistanceEffect() const;
 
-    MCAPI bool $isReducedByEnchantReduction() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isReducedByEnchantReduction() const;
 
-    MCAPI bool $isReducedByArmorReduction() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isReducedByArmorReduction() const;
 
-    MCAPI bool $isFallingBlockDamage() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isFallingBlockDamage() const;
 
-    MCAPI bool $isFallDamage() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isFallDamage() const;
 
-    MCFOLD bool $getIsCreative() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $getIsCreative() const;
 
-    MCFOLD bool $getIsWorldBuilder() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $getIsWorldBuilder() const;
 
-    MCFOLD ::ActorUniqueID $getEntityUniqueID() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::ActorUniqueID $getEntityUniqueID() const;
 
-    MCFOLD ::ActorType $getEntityType() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::ActorType $getEntityType() const;
 
-    MCFOLD ::ActorCategory $getEntityCategories() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::ActorCategory $getEntityCategories() const;
 
-    MCFOLD bool $getDamagingEntityIsCreative() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $getDamagingEntityIsCreative() const;
 
-    MCFOLD bool $getDamagingEntityIsWorldBuilder() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $getDamagingEntityIsWorldBuilder() const;
 
-    MCFOLD ::ActorUniqueID $getDamagingEntityUniqueID() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::ActorUniqueID $getDamagingEntityUniqueID() const;
 
-    MCFOLD ::ActorType $getDamagingEntityType() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::ActorType $getDamagingEntityType() const;
 
-    MCFOLD ::ActorCategory $getDamagingEntityCategories() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::ActorCategory $getDamagingEntityCategories() const;
 
-    MCAPI ::std::unique_ptr<::ActorDamageSource> $clone() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::ActorDamageSource> $clone() const;
 
-    MCAPI ::std::pair<::std::string, ::std::vector<::std::string>>
-    $_getDeathMessageInternal(::std::string const& deadName, ::Actor* dead) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::pair<::std::string, ::std::vector<::std::string>> $_getDeathMessageInternal(
+        ::std::string const& deadName,
+        ::Actor*             dead
+    ) const;
     // NOLINTEND
 
 public:

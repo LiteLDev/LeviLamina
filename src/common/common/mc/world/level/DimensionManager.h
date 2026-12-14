@@ -4,11 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Connector.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/game_refs/WeakRef.h"
-#include "mc/util/NameIdStore.h"
 #include "mc/world/level/IDimensionManagerConnector.h"
 #include "mc/world/level/dimension/DimensionDefinitionGroup.h"
 
@@ -19,42 +16,36 @@ class DimensionRegistry;
 class IDimensionFactory;
 class ILevelStorageManagerConnector;
 class LevelStorage;
+#if defined(LL_PLAT_A)
+class Random;
+#endif
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Util { template <typename T0> class NameIdStore; }
+#if defined(LL_PLAT_A)
+namespace brstd { template <typename T0, typename T1> class function_ref; }
+#endif
 struct DimensionIdType;
 struct DimensionType;
-namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class DimensionManager : public ::IDimensionManagerConnector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::Util::NameIdStore<::DimensionIdType>>>>
-                                                                                        mDimensionNameIdStore;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::DimensionRegistry>>>   mDimensionRegistry;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IDimensionFactory> const> mDimensionFactory;
-    ::ll::TypedStorage<8, 16, ::DimensionDefinitionGroup>                               mDimensionDefinitionGroup;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::DimensionManager&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mOnReadyForCustomDimensionRegistrationPublisher;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::Dimension&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-                                                               mOnNewDimensionCreatedPublisher;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnLevelStorageSaveSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnLevelStorageStartLeaveGameSubscription;
+    ::gsl::not_null<::std::unique_ptr<::Util::NameIdStore<::DimensionIdType>>> mDimensionNameIdStore;
+    ::gsl::not_null<::std::unique_ptr<::DimensionRegistry>>                    mDimensionRegistry;
+    ::Bedrock::NotNullNonOwnerPtr<::IDimensionFactory> const                   mDimensionFactory;
+    ::DimensionDefinitionGroup                                                 mDimensionDefinitionGroup;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnReadyForCustomDimensionRegistrationPublisher;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnNewDimensionCreatedPublisher;
+    ::Bedrock::PubSub::Subscription                 mOnLevelStorageSaveSubscription;
+    ::Bedrock::PubSub::Subscription                 mOnLevelStorageStartLeaveGameSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DimensionManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DimensionManager() = default;
+    virtual ~DimensionManager();
 
     virtual ::Bedrock::PubSub::Connector<void(::DimensionManager&)>&
     getOnReadyForCustomDimensionRegistrationConnector() /*override*/;
@@ -67,62 +58,154 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit DimensionManager(::Bedrock::NotNullNonOwnerPtr<::IDimensionFactory> dimensionFactory);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI DimensionManager(
         ::Bedrock::NotNullNonOwnerPtr<::IDimensionFactory> dimensionFactory,
         ::DimensionDefinitionGroup                         dimensionDefinitions
     );
 #endif
 
-    MCAPI void _registerCustomDimensionWithFactory(::std::string_view name, ::DimensionType type);
+#if defined(LL_PLAT_A)
+    MCNAPI bool _registerCustomDimensionWithAll(
+        ::std::string_view                                     name,
+        ::DimensionType const                                  type,
+        ::DimensionDefinitionGroup::DimensionDefinition const& jsonDef
+    );
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCAPI void _registerCustomDimensionWithFactory(::std::string_view name, ::DimensionType type);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerCustomDimensionWithFactory(::std::string_view name, ::DimensionType const type);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI bool _registerDimensionWithDimensionDefinitionGroup(
         ::std::string_view                                     name,
         ::DimensionDefinitionGroup::DimensionDefinition const& jsonDef
     );
+#endif
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void _registerFixedVanillaDimensionIds();
 #endif
 
-    MCNAPI void forEachDimension(::std::function<bool(::Dimension&)> callback);
+#if defined(LL_PLAT_A)
+    MCNAPI void clientRegisterCustomDimension(::std::string_view name, ::DimensionType const type);
+#endif
 
     MCNAPI void forEachDimension(::std::function<bool(::Dimension const&)> callback) const;
 
-    MCAPI ::WeakRef<::Dimension> getDimension(::DimensionType dimensionType) const;
+    MCNAPI void forEachDimension(::std::function<bool(::Dimension&)> callback);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void forEachDimensionType(::brstd::function_ref<void(::DimensionType)> callback) const;
+
+    MCNAPI ::WeakRef<::Dimension> getDimension(::std::string_view dimensionName) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::WeakRef<::Dimension> getDimension(::DimensionType dimensionType) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::DimensionDefinitionGroup::DimensionDefinition>
+    getDimensionDefinition(::std::string const& dimensionName) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::std::optional<::DimensionDefinitionGroup::DimensionDefinition>
     getDimensionDefinition(::DimensionType dimensionType) const;
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::DimensionDefinitionGroup::DimensionDefinition>
+    getDimensionDefinition(::DimensionType const dimensionType) const;
+
+    MCNAPI ::DimensionDefinitionGroup& getDimensionDefinitionGroup();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI ::std::string getDimensionIdentifier(::DimensionType type) const;
+#endif
 
-    MCAPI ::WeakRef<::Dimension> getOrCreateDimension(::std::string_view dimensionName);
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string getDimensionIdentifier(::DimensionType const type) const;
 
-    MCAPI ::WeakRef<::Dimension> getOrCreateDimension(::DimensionType dimensionType);
+    MCNAPI ::std::string getDimensionName(::DimensionType const type) const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::WeakRef<::Dimension> getOrCreateDimension(::std::string_view dimensionName);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::WeakRef<::Dimension> getOrCreateDimension(::DimensionType dimensionType);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::WeakRef<::Dimension> getRandomDimension(::Random& random);
+
+    MCNAPI bool hasDimensions() const;
+
+    MCNAPI bool isDimensionTypeActive(::DimensionType const type) const;
+
+    MCNAPI void registerCommandAutofill(::std::vector<::std::pair<::std::string, ::DimensionType>>& list) const;
+#endif
 
     MCNAPI void serverInitialize(
         ::ILevelStorageManagerConnector& levelStorageManagerConnector,
         ::DimensionDefinitionGroup       jsonDefinitionGroup
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void serverLoadDimensionNameIdStoreTable(::LevelStorage const& levelStorage);
+
+    MCNAPI ::std::optional<::DimensionType>
+    serverRegisterCustomDimension(::std::string_view name, ::DimensionDefinitionGroup::DimensionDefinition& jsonDef);
+#endif
+
     MCNAPI void serverSaveDimensionNameIdStoreTable(::LevelStorage& levelStorage) const;
 
-    MCAPI ::std::optional<::DimensionType> tryGetDimensionType(::std::string_view identifier) const;
+#if defined(LL_PLAT_A)
+    MCNAPI void shutdown();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::DimensionType> tryGetDimensionType(
+        ::std::string_view identifier
+    ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    DimensionManager(
+        ::Bedrock::NotNullNonOwnerPtr<::IDimensionFactory> dimensionFactory,
+        ::DimensionDefinitionGroup                         dimensionDefinitions
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DimensionManager();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::IDimensionFactory> dimensionFactory);
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::IDimensionFactory> dimensionFactory);
 
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IDimensionFactory> dimensionFactory,
         ::DimensionDefinitionGroup                         dimensionDefinitions
     );
 #endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -132,7 +215,13 @@ public:
     $getOnReadyForCustomDimensionRegistrationConnector();
 
     MCNAPI ::Bedrock::PubSub::Connector<void(::Dimension&)>& $getOnNewDimensionCreatedConnector();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

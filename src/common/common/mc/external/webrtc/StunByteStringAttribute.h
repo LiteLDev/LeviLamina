@@ -18,19 +18,13 @@ class StunByteStringAttribute : public ::webrtc::StunAttribute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk69d744;
+    ::ll::UntypedStorage<8, 8> mUnkc346aa;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StunByteStringAttribute& operator=(StunByteStringAttribute const&);
-    StunByteStringAttribute(StunByteStringAttribute const&);
-    StunByteStringAttribute();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StunByteStringAttribute() /*override*/ = default;
+    virtual ~StunByteStringAttribute() /*override*/;
 
     virtual ::webrtc::StunAttributeValueType value_type() const /*override*/;
 
@@ -42,27 +36,73 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::optional<::std::vector<uint>> GetUInt32Vector() const;
-
     MCNAPI explicit StunByteStringAttribute(ushort type);
 
     MCNAPI StunByteStringAttribute(ushort type, ::std::string_view str);
 
     MCNAPI StunByteStringAttribute(ushort type, ::std::vector<uint> const& values);
 
+#if defined(LL_PLAT_A)
+    MCNAPI StunByteStringAttribute(ushort type, ushort length);
+#endif
+
     MCNAPI StunByteStringAttribute(ushort type, void const* bytes, uint64 length);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void CopyBytes(::std::string_view bytes);
+
+    MCNAPI void CopyBytes(void const* bytes, uint64 length);
+
+    MCNAPI uchar GetByte(uint64 index) const;
+#endif
+
+    MCNAPI ::std::optional<::std::vector<uint>> GetUInt32Vector() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void SetByte(uint64 index, uchar value);
+
+    MCNAPI void SetBytes(uchar* bytes, uint64 length);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StunByteStringAttribute(ushort type, ushort length);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StunByteStringAttribute& operator=(StunByteStringAttribute const&);
+    StunByteStringAttribute();
+    StunByteStringAttribute(StunByteStringAttribute const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(ushort type);
+    MCNAPI void* $constructor(ushort type);
 
-    MCNAPI void* $ctor(ushort type, ::std::string_view str);
+    MCNAPI void* $constructor(ushort type, ::std::string_view str);
 
-    MCNAPI void* $ctor(ushort type, ::std::vector<uint> const& values);
+    MCNAPI void* $constructor(ushort type, ::std::vector<uint> const& values);
 
-    MCNAPI void* $ctor(ushort type, void const* bytes, uint64 length);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(ushort type, ushort length);
+#endif
+
+    MCNAPI void* $constructor(ushort type, void const* bytes, uint64 length);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -73,8 +113,6 @@ public:
     MCNAPI bool $Read(::webrtc::ByteBufferReader* buf);
 
     MCNAPI bool $Write(::webrtc::ByteBufferWriter* buf) const;
-
-
     // NOLINTEND
 
 public:

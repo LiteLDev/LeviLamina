@@ -7,14 +7,12 @@
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 #include "mc/scripting/modules/minecraft/events/ScriptBlockEvent.h"
 #include "mc/scripting/modules/minecraft/events/ScriptCustomComponentBeforeEvent.h"
-#include "mc/scripting/modules/minecraft/events/ScriptCustomComponentToExecute.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace BlockEvents { class BlockPlayerPlacingEvent; }
 namespace ScriptModuleMinecraft { class ScriptBlockCustomComponentInterface; }
-namespace ScriptModuleMinecraft { class ScriptBlockPermutation; }
-namespace ScriptModuleMinecraft { class ScriptPlayer; }
+namespace ScriptModuleMinecraft { template <typename T0, typename T1> class ScriptCustomComponentToExecute; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
@@ -27,22 +25,11 @@ struct ScriptBlockCustomComponentPlayerPlaceBeforeEvent
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCancel;
-    ::ll::TypedStorage<8, 32, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation>>
-                                                                    mPermutationToPlace;
-    ::ll::TypedStorage<4, 4, ::ScriptModuleMinecraft::ScriptFacing> mFace;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>>
-        mPlayer;
+    bool                                  mCancel;
+    ::ll::UntypedStorage<8, 32>           mPermutationToPlace;
+    ::ScriptModuleMinecraft::ScriptFacing mFace;
+    ::ll::UntypedStorage<8, 40>           mPlayer;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBlockCustomComponentPlayerPlaceBeforeEvent&
-    operator=(ScriptBlockCustomComponentPlayerPlaceBeforeEvent const&);
-    ScriptBlockCustomComponentPlayerPlaceBeforeEvent();
 
 public:
     // virtual functions
@@ -50,19 +37,35 @@ public:
     virtual void updateEngineEvent(::BlockEvents::BlockPlayerPlacingEvent& engineEvent) const /*override*/;
 
     virtual bool shouldCancel() const /*override*/;
+
+    virtual ~ScriptBlockCustomComponentPlayerPlaceBeforeEvent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptBlockCustomComponentPlayerPlaceBeforeEvent(
-        ::ScriptModuleMinecraft::ScriptBlockCustomComponentPlayerPlaceBeforeEvent const&
-    );
-
-    MCNAPI ScriptBlockCustomComponentPlayerPlaceBeforeEvent(
         ::BlockEvents::BlockPlayerPlacingEvent const& engineEvent,
         ::Scripting::WeakLifetimeScope const&         scope
     );
+
+    MCNAPI ScriptBlockCustomComponentPlayerPlaceBeforeEvent(
+        ::ScriptModuleMinecraft::ScriptBlockCustomComponentPlayerPlaceBeforeEvent const&
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptBlockCustomComponentPlayerPlaceBeforeEvent(
+        ::ScriptModuleMinecraft::ScriptBlockCustomComponentPlayerPlaceBeforeEvent&&
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockCustomComponentPlayerPlaceBeforeEvent&
+    operator=(ScriptBlockCustomComponentPlayerPlaceBeforeEvent const&);
+    ScriptBlockCustomComponentPlayerPlaceBeforeEvent();
     // NOLINTEND
 
 public:
@@ -79,10 +82,24 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptBlockCustomComponentPlayerPlaceBeforeEvent const&);
+    MCNAPI void* $constructor(
+        ::BlockEvents::BlockPlayerPlacingEvent const& engineEvent,
+        ::Scripting::WeakLifetimeScope const&         scope
+    );
 
-    MCNAPI void*
-    $ctor(::BlockEvents::BlockPlayerPlacingEvent const& engineEvent, ::Scripting::WeakLifetimeScope const& scope);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockCustomComponentPlayerPlaceBeforeEvent const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockCustomComponentPlayerPlaceBeforeEvent&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -91,8 +108,6 @@ public:
     MCNAPI void $updateEngineEvent(::BlockEvents::BlockPlayerPlacingEvent& engineEvent) const;
 
     MCNAPI bool $shouldCancel() const;
-
-
     // NOLINTEND
 
 public:

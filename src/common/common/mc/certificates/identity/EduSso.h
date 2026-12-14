@@ -7,15 +7,16 @@
 #include "mc/certificates/identity/IEduSsoStrategy.h"
 #include "mc/certificates/identity/SsoPromptMode.h"
 #include "mc/deps/identity/edu_common/EduResourceType.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
-struct AccessTokenInfo;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Identity { class IEduAuth; }
 namespace Identity { struct AuthError; }
 namespace Identity { struct AuthToken; }
+namespace Identity { struct ISettingStorageStrategy; }
 namespace Json { class Value; }
+struct AccessTokenInfo;
 // clang-format on
 
 namespace Identity::Strategies {
@@ -24,16 +25,10 @@ class EduSso : public ::Identity::IEduSsoStrategy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk43468d;
-    ::ll::UntypedStorage<8, 16> mUnked046a;
-    ::ll::UntypedStorage<8, 8>  mUnk965c33;
+    ::ll::UntypedStorage<8, 16> mUnkc2a2c4;
+    ::ll::UntypedStorage<8, 16> mUnke6c4da;
+    ::ll::UntypedStorage<8, 8>  mUnk8ed0de;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduSso& operator=(EduSso const&);
-    EduSso(EduSso const&);
-    EduSso();
 
 public:
     // virtual functions
@@ -79,12 +74,48 @@ public:
         ::std::function<void(::std::optional<::Bedrock::Result<::Identity::AuthToken, ::Identity::AuthError>>)>&&
             callback
     ) /*override*/;
+
+#if !defined(LL_PLAT_S)
+    virtual ~EduSso() /*override*/ = default;
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit EduSso(::Identity::ISettingStorageStrategy& settings);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit EduSso(::Identity::ISettingStorageStrategy& settings);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduSso& operator=(EduSso const&);
+    EduSso();
+    EduSso(EduSso const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Identity::ISettingStorageStrategy& settings);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Json::Value $clientConfig(::Json::Value const& loginResponse) const;
 
     MCNAPI ::Identity::_TokenRefreshState::Enum $refreshToken(
@@ -127,14 +158,14 @@ public:
             callback
     );
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

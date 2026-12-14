@@ -15,19 +15,19 @@ class ScreenHandlerBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ItemStackRequestActionHandler&> mRequestHandler;
+    ::ItemStackRequestActionHandler& mRequestHandler;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScreenHandlerBase& operator=(ScreenHandlerBase const&);
-    ScreenHandlerBase(ScreenHandlerBase const&);
-    ScreenHandlerBase();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ScreenHandlerBase() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ScreenHandlerBase();
+#endif
 
     virtual ::ItemStackNetResult handleAction(::ItemStackRequestAction const& requestAction);
 
@@ -39,6 +39,28 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScreenHandlerBase(::ItemStackRequestActionHandler&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenHandlerBase& operator=(ScreenHandlerBase const&);
+    ScreenHandlerBase();
+    ScreenHandlerBase(ScreenHandlerBase const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ItemStackNetResult $endRequest();
@@ -46,7 +68,5 @@ public:
     MCNAPI void $endRequestBatch();
 
     MCNAPI void $postRequest(bool const wasSuccess);
-
-
     // NOLINTEND
 };

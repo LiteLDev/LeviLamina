@@ -9,9 +9,15 @@ struct FoodItemComponentData_v1_20_30 {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>               mNutrition;
-    ::ll::TypedStorage<4, 4, float>             mSaturationModifier;
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor> mUsingConvertsTo;
-    ::ll::TypedStorage<1, 1, bool>              mCanAlwaysEat;
+    int              mNutrition;
+    float            mSaturationModifier;
+    ::ItemDescriptor mUsingConvertsTo;
+    bool             mCanAlwaysEat;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FoodItemComponentData_v1_20_30() = default;
     // NOLINTEND
 };

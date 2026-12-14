@@ -35,57 +35,60 @@ class DataLoadHelper;
 class EntityContext;
 class HashedString;
 class ILevel;
+class IOptionsReader;
 class ItemStack;
 class ListTag;
 class Player;
 class SaveContext;
+#if !defined(LL_PLAT_S)
 class SynchedActorDataWriter;
+#endif
 class Vec3;
+namespace mce { class UUID; }
 struct ActorDefinitionIdentifier;
 struct CalculateAttackDamageSettings;
+#if defined(LL_PLAT_A)
+struct Description;
+#endif
 struct DimensionType;
 struct HurtEffectsSettings;
 struct HurtParameters;
+#if !defined(LL_PLAT_S)
 struct InterpolationPair;
+#endif
 struct JumpPreventionResult;
 struct KnockbackParameters;
 struct LegacyGoalDefinition;
 struct VariantParameterList;
-namespace mce { class UUID; }
-class IOptionsReader;
 // clang-format on
 
 class Mob : public ::Actor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                       mHurtDir;
-    ::ll::TypedStorage<4, 4, float>                       mOTilt;
-    ::ll::TypedStorage<4, 4, float>                       mTilt;
-    ::ll::TypedStorage<8, 32, ::CompassSpriteCalculator>  mCompassSpriteCalc;
-    ::ll::TypedStorage<8, 32, ::CompassSpriteCalculator>  mRecoveryCompassSpriteCalc;
-    ::ll::TypedStorage<4, 12, ::ClockSpriteCalculator>    mClockSpriteCalc;
-    ::ll::TypedStorage<4, 4, float>                       mAttackAnim;
-    ::ll::TypedStorage<4, 4, int>                         mSwingTime;
-    ::ll::TypedStorage<8, 32, ::BuiltInMobComponents>     mBuiltInMobComponents;
-    ::ll::TypedStorage<4, 4, float>                       mMovementComponentCurrentSpeed;
-    ::ll::TypedStorage<1, 2, ::std::optional<::HandSlot>> mSwingingHand;
-    ::ll::TypedStorage<1, 1, bool>                        mSurfaceMob;
-    ::ll::TypedStorage<1, 1, bool>                        mNaturallySpawned;
-    ::ll::TypedStorage<1, 1, bool>                        mWantsToBeJockey;
-    ::ll::TypedStorage<1, 1, bool>                        mHasBoundOrigin;
-    ::ll::TypedStorage<1, 1, ::MobSpawnMethod>            mSpawnMethod;
-    ::ll::TypedStorage<1, 1, bool>                        mCreateAiOnReload;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>             mCaravanHead;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>             mCaravanTail;
-    ::ll::TypedStorage<4, 4, float>                       mOAttackAnim;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                 mBoundOrigin;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>             mTargetCaptainId;
+    float                       mHurtDir;
+    float                       mOTilt;
+    float                       mTilt;
+    ::CompassSpriteCalculator   mCompassSpriteCalc;
+    ::CompassSpriteCalculator   mRecoveryCompassSpriteCalc;
+    ::ClockSpriteCalculator     mClockSpriteCalc;
+    float                       mAttackAnim;
+    int                         mSwingTime;
+    ::BuiltInMobComponents      mBuiltInMobComponents;
+    float                       mMovementComponentCurrentSpeed;
+    ::std::optional<::HandSlot> mSwingingHand;
+    bool                        mSurfaceMob;
+    bool                        mNaturallySpawned;
+    bool                        mWantsToBeJockey;
+    bool                        mHasBoundOrigin;
+    ::MobSpawnMethod            mSpawnMethod;
+    bool                        mCreateAiOnReload;
+    ::ActorUniqueID             mCaravanHead;
+    ::ActorUniqueID             mCaravanTail;
+    float                       mOAttackAnim;
+    ::BlockPos                  mBoundOrigin;
+    ::ActorUniqueID             mTargetCaptainId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Mob();
 
 public:
     // virtual functions
@@ -273,16 +276,18 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI Mob(::ILevel& level, ::EntityContext& entityContext);
-
     MCNAPI
     Mob(::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext);
 
+    MCNAPI Mob(::ILevel& level, ::EntityContext& entityContext);
+
     MCNAPI ::BuiltInMobComponents _addBuiltInMobComponents();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _doSoulSpeedParticleEffect();
+#endif
 
     MCNAPI void _doSprintParticleEffect();
 
@@ -292,20 +297,37 @@ public:
 
     MCNAPI bool _isDoingMaceSmashAttack() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _logMobComponentInitializationError(
+        ::std::string const& typeName,
+        ::std::string const& existingName,
+        char const*          descriptionJsonName
+    );
+#endif
+
     MCNAPI void _processSoulSpeed();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void _updateSprintingState();
+#endif
 
-    MCAPI void
-    addSpeedModifier(::mce::UUID const& attributeID, ::std::string const& attributeName, float speedModifier);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void addSpeedModifier(::mce::UUID const& attributeID, ::std::string const& attributeName, float speedModifier);
 
     MCNAPI float calcMoveRelativeSpeed(::TravelType travelType);
 
-    MCAPI float calculateAttackDamage(::Actor const& target, ::CalculateAttackDamageSettings const& settings) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    float calculateAttackDamage(::Actor const& target, ::CalculateAttackDamageSettings const& settings) const;
 
-    MCAPI ::std::optional<float> checkTotemDeathProtection(::ActorDamageSource const& killingDamage);
+#if defined(LL_PLAT_A)
+    MCNAPI bool checkForPostHitDamageImmunity(float damageDifference, ::ActorDamageSource const& source);
+#endif
 
-    MCAPI void clearMainHandSlot();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<float> checkTotemDeathProtection(
+        ::ActorDamageSource const& killingDamage
+    );
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void clearMainHandSlot();
 
     MCNAPI void containerChanged(int iSlot);
 
@@ -315,29 +337,66 @@ public:
 
     MCNAPI void emitJumpPreventedEvent(::BlockPos const& pos);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::vector<int> getAllArmorID() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI float getArmorCoverPercentage() const;
 #endif
 
     MCNAPI int getArmorTypeHash();
 
+#if defined(LL_PLAT_A)
+    MCNAPI float getAttackAnim(::HandSlot handSlot, float a) const;
+
+    MCNAPI int getBaseSwingDuration(::HandSlot handSlot) const;
+
+    MCNAPI ::BlockPos getBoundOrigin() const;
+
+    MCNAPI ::ActorUniqueID getCaravanHead() const;
+#endif
+
     MCNAPI int getCarriedItemKnockbackBonus() const;
 
-    MCAPI float getDamageAfterArmorReduction(::ActorDamageSource const& source, float damage) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    float getDamageAfterArmorReduction(::ActorDamageSource const& source, float damage) const;
 
     MCNAPI float getDamageAfterDamageSensorComponentAdjustments(::ActorDamageSource const& source, float damage);
 
+#if defined(LL_PLAT_A)
+    MCNAPI float getDamageAfterPostHitDamageImmunityReduction(::ActorDamageSource const& source, float damage) const;
+
+    MCNAPI float getDamageAfterResistanceEffect(::ActorDamageSource const& source, float damage) const;
+
+    MCNAPI ::SharedTypes::Legacy::ActorDamageCause getDamageCause() const;
+
+    MCNAPI int getEatCounter() const;
+
+    MCNAPI float getExpectedFallDamage(float distance, float multiplier) const;
+
+    MCNAPI int getGlidingTicks() const;
+
+    MCNAPI int getItemIconAnimationFrame(::ItemStack const& item);
+
+    MCNAPI ::ItemStack const& getItemSlot(::SharedTypes::Legacy::EquipmentSlot slot) const;
+#endif
+
     MCNAPI float getJumpEffectAmplifierValue();
 
-    MCAPI float getJumpMultiplier();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float getJumpMultiplier();
 
     MCNAPI ::JumpPreventionResult getJumpPrevention();
 
-    MCAPI int getModifiedSwingDuration(::HandSlot handSlot) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getModifiedSwingDuration(::HandSlot handSlot) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI float getMovementComponentCurrentSpeed() const;
+#endif
 
     MCNAPI int getNoActionTime() const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI float getPassengerLockedBodyRot() const;
 
     MCNAPI float getPassengerRotLimit() const;
@@ -345,101 +404,189 @@ public:
 
     MCNAPI ::SharedTypes::Legacy::LevelSoundEvent getSpawnSound() const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI float getSwimSpeedMultiplier() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ActorUniqueID getTargetCaptain() const;
 #endif
 
     MCNAPI int getToughnessValue() const;
 
     MCNAPI ::TravelType getTravelType();
 
-    MCAPI float getYBodyRotation() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) float getYBodyRotation() const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::InterpolationPair getYBodyRotationsNewOld() const;
 #endif
 
-    MCAPI void hurtArmor(::ActorDamageSource const& source, int damage);
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasBoundOrigin() const;
 
-    MCAPI bool isAbleToMove() const;
+    MCNAPI bool hasCaravanTail() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void hurtArmor(::ActorDamageSource const& source, int damage);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isAbleToMove() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isEating() const;
+
+    MCNAPI bool isGliding() const;
+
+    MCNAPI bool isLayingEgg() const;
+
+    MCNAPI bool isPregnant() const;
+
+    MCNAPI bool isSprinting() const;
+#endif
 
     MCNAPI bool isTransitioningSitting() const;
 
     MCNAPI void joinCaravan(::Mob* head);
 
-    MCAPI void jumpFromGround();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void jumpFromGround();
 
     MCNAPI void leaveCaravan();
 
-    MCAPI void lookAt(::Actor* lookAt, float yMax, float xMax);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void lookAt(::Actor* lookAt, float yMax, float xMax);
 
     MCNAPI void onPlayerDimensionChanged(::Player* player, ::DimensionType fromDimension, ::DimensionType toDimension);
 
-    MCAPI void resetAttributes();
+#if defined(LL_PLAT_A)
+    MCNAPI void removeSpeedModifier(::mce::UUID const& attributeID);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void resetAttributes();
 
     MCNAPI void resetNoActionTime();
 
     MCNAPI ::std::unique_ptr<::ListTag> saveOffhand(::SaveContext const& saveContext) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI void sendArmorDamageSlot(::SharedTypes::Legacy::ArmorSlot slot);
+
+    MCNAPI void sendArmorSlot(::SharedTypes::Legacy::ArmorSlot slot);
+
+    MCNAPI void setDeathTime(int ticks);
+
+    MCNAPI void setEatCounter(int value);
+
+    MCNAPI void setEating(bool value);
+
+    MCNAPI void setIsLayingEgg(bool layingEgg);
+
+    MCNAPI void setIsPregnant(bool pregnant);
+#endif
+
     MCNAPI void setJumpTicks(int ticks);
 
-    MCAPI void setSpeedModifier(float speed);
+#if defined(LL_PLAT_A)
+    MCNAPI void setMovementComponentCurrentSpeed(float movementComponentCurrentSpeed);
 
-    MCAPI void setYBodyRotation(float rotation);
+    MCNAPI void setNaturallySpawned(bool naturallySpawned);
 
-    MCAPI void setYBodyRotations(float rotation, float oldRotation);
+    MCNAPI void setSpawnMethod(::MobSpawnMethod const method);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setSpeedModifier(float speed);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setSurfaceMob(bool isSurfaceMob);
+
+    MCNAPI void setTargetCaptain(::ActorUniqueID id);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setYBodyRotation(float rotation);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setYBodyRotations(float rotation, float oldRotation);
 
     MCNAPI bool shouldApplyWaterGravity();
 
     MCNAPI void snapToYBodyRot(float yBodyRot);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void snapToYHeadRot(float yHeadRot);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void tickMobEffectsVisuals();
+#endif
 
-    MCAPI void updateEquipment();
+#if defined(LL_PLAT_A)
+    MCNAPI void tryProcessSoulSpeed();
 
-    MCNAPI void updateGlidingDurability();
+    MCNAPI void tryUpdateAI();
+
+    MCNAPI void updateAttackAnim();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void updateEquipment();
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void updateGlidingDurability();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Mob();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static char const* _getDescriptionJsonName(::Description const* description);
+#endif
+
     MCNAPI static void _registerMobAttributes(::BaseAttributeMap& attributes);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void setSprinting(::BaseAttributeMap& attributes, ::SynchedActorDataWriter data, bool shouldSprint);
 #endif
 
+#if !defined(LL_PLAT_A)
     MCAPI static ::Mob* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Mob* tryGetFromEntity(::EntityContext& entity, bool const includeRemoved);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ILevel& level, ::EntityContext& entityContext);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
     );
+
+    MCNAPI void* $constructor(::ILevel& level, ::EntityContext& entityContext);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $initializeComponents(::ActorInitializationMethod method, ::VariantParameterList const& params);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $initializeComponents(::ActorInitializationMethod method, ::VariantParameterList const& params);
 
     MCNAPI void $reloadHardcodedClient(::ActorInitializationMethod method);
 
     MCNAPI void $reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params);
 
-    MCAPI void $knockback(::Actor* source, float damage, float xd, float zd, ::KnockbackParameters const& parameters);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $knockback(::Actor* source, float damage, float xd, float zd, ::KnockbackParameters const& parameters);
 
     MCNAPI void $kill();
 
@@ -457,7 +604,7 @@ public:
 
     MCNAPI bool $isBlocking() const;
 
-    MCAPI void $setSprinting(bool shouldSprint);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setSprinting(bool shouldSprint);
 
     MCNAPI bool $canBePulledIntoVehicle() const;
 
@@ -467,9 +614,9 @@ public:
 
     MCNAPI float $getYawSpeedInDegreesPerSecond() const;
 
-    MCAPI void $normalTick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $normalTick();
 
-    MCAPI void $baseTick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $baseTick();
 
     MCNAPI void $hurtEffects(::ActorDamageSource const& source, float damage, ::HurtEffectsSettings const& settings);
 
@@ -477,17 +624,17 @@ public:
 
     MCNAPI ::ActorHurtResult $doFireHurt(int amount);
 
-    MCAPI void $aiStep();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $aiStep();
 
-    MCAPI void $pushActors();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $pushActors();
 
-    MCAPI bool $checkSpawnRules(bool fromSpawner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
 
-    MCAPI bool $checkSpawnObstruction() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnObstruction() const;
 
-    MCAPI void $addPassenger(::Actor& newPassenger);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $addPassenger(::Actor& newPassenger);
 
-    MCAPI bool $startRiding(::Actor& vehicle, bool forceRiding);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $startRiding(::Actor& vehicle, bool forceRiding);
 
     MCNAPI void $handleEntityEvent(::ActorEvent id, int data);
 
@@ -505,13 +652,19 @@ public:
 
     MCNAPI void $blockedByShield(::ActorDamageSource const& source, ::Actor& blocker);
 
-    MCAPI void $setTarget(::Actor* target);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setTarget(::Actor* target);
 
-    MCAPI ::ActorHurtResult $attack(::Actor& target, ::SharedTypes::Legacy::ActorDamageCause const& cause);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorHurtResult $attack(
+        ::Actor&                                       target,
+        ::SharedTypes::Legacy::ActorDamageCause const& cause
+    );
 
     MCNAPI bool $isAlliedTo(::Mob* other);
 
-    MCAPI ::ActorHurtResult $doHurtTarget(::Actor* target, ::SharedTypes::Legacy::ActorDamageCause const& cause);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorHurtResult $doHurtTarget(
+        ::Actor*                                       target,
+        ::SharedTypes::Legacy::ActorDamageCause const& cause
+    );
 
     MCNAPI ::SharedTypes::Legacy::ActorDamageCause $getBlockDamageCause(::Block const& block) const;
 
@@ -519,7 +672,8 @@ public:
 
     MCNAPI int $getArmorValue() const;
 
-    MCAPI void $hurtArmorSlots(::ActorDamageSource const& source, int damage, ::std::bitset<5> const hurtSlots);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $hurtArmorSlots(::ActorDamageSource const& source, int damage, ::std::bitset<5> const hurtSlots);
 
     MCNAPI void $setDamagedArmor(::SharedTypes::Legacy::ArmorSlot slot, ::ItemStack const& item);
 
@@ -539,9 +693,9 @@ public:
 
     MCNAPI int $getDeathTime() const;
 
-    MCAPI void $dropEquipmentOnDeath(::ActorDamageSource const& source);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $dropEquipmentOnDeath(::ActorDamageSource const& source);
 
-    MCAPI void $dropEquipmentOnDeath();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $dropEquipmentOnDeath();
 
     MCNAPI void $clearVanishEnchantedItemsOnDeath();
 
@@ -557,22 +711,23 @@ public:
 
     MCNAPI bool $isSurfaceMob() const;
 
-    MCAPI float $getDamageAfterEnchantReduction(::ActorDamageSource const& source, float damage) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    float $getDamageAfterEnchantReduction(::ActorDamageSource const& source, float damage) const;
 
     MCNAPI bool $createAIGoals();
 
-    MCFOLD void $onBorn(::Actor&, ::Actor&);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $onBorn(::Actor&, ::Actor&);
 
-    MCAPI bool $setItemSlot(::SharedTypes::Legacy::EquipmentSlot slot, ::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $setItemSlot(::SharedTypes::Legacy::EquipmentSlot slot, ::ItemStack const& item);
 
     MCNAPI void $setTransitioningSitting(bool value);
 
     MCNAPI bool $hasComponent(::HashedString const& name) const;
 
-    MCAPI bool $canChangeDimensionsUsingPortal() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canChangeDimensionsUsingPortal() const;
 
-    MCAPI void
-    $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $teleportTo(::Vec3 const& pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity);
 
     MCNAPI float $_getWalkTargetValue(::BlockPos const& pos);
 
@@ -580,7 +735,8 @@ public:
 
     MCNAPI bool $canPowerJump() const;
 
-    MCAPI void $setEquippedSlot(::SharedTypes::Legacy::EquipmentSlot slot, ::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $setEquippedSlot(::SharedTypes::Legacy::EquipmentSlot slot, ::ItemStack const& item);
 
     MCNAPI void $renderDebugServerState(::IOptionsReader const& options);
 
@@ -590,20 +746,21 @@ public:
 
     MCNAPI ::std::unique_ptr<::BodyControl> $initBodyControl();
 
-    MCAPI float $causeFallDamageToActor(float distance, float multiplier, ::ActorDamageSource source);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    float $causeFallDamageToActor(float distance, float multiplier, ::ActorDamageSource source);
 
     MCNAPI void $outOfWorld();
 
-    MCAPI ::ActorHurtResult
-    $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::ActorHurtResult $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
 
-    MCNAPI void $newServerAiStep();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $newServerAiStep();
 
     MCNAPI void $_doInitialMove();
 
     MCNAPI ::AABB $_getAdjustedAABBForSpawnCheck(::AABB const& aabb, ::Vec3 const& mobPos) const;
-
-
     // NOLINTEND
 
 public:

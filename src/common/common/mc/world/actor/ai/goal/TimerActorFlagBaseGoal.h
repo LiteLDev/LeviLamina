@@ -19,21 +19,15 @@ class TimerActorFlagBaseGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                             mMob;
-    ::ll::TypedStorage<4, 4, ::ActorFlags>                                       mActorFlag;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnStartEvent;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnEndEvent;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                         mDurationRangeTicks;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                         mCooldownRangeTicks;
-    ::ll::TypedStorage<8, 8, ::Tick>                                             mCooldownEndTick;
-    ::ll::TypedStorage<8, 8, ::Tick>                                             mGoalEndTick;
+    ::Mob&                                           mMob;
+    ::ActorFlags                                     mActorFlag;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnStartEvent;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnEndEvent;
+    ::IntRange                                       mDurationRangeTicks;
+    ::IntRange                                       mCooldownRangeTicks;
+    ::Tick                                           mCooldownEndTick;
+    ::Tick                                           mGoalEndTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TimerActorFlagBaseGoal& operator=(TimerActorFlagBaseGoal const&);
-    TimerActorFlagBaseGoal(TimerActorFlagBaseGoal const&);
-    TimerActorFlagBaseGoal();
 
 public:
     // virtual functions
@@ -49,6 +43,8 @@ public:
     virtual void stop() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~TimerActorFlagBaseGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -58,9 +54,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TimerActorFlagBaseGoal(::Mob&, ::ActorFlags);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TimerActorFlagBaseGoal& operator=(TimerActorFlagBaseGoal const&);
+    TimerActorFlagBaseGoal();
+    TimerActorFlagBaseGoal(TimerActorFlagBaseGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId, ::ActorFlags actorFlag);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId, ::ActorFlags actorFlag);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -77,7 +95,13 @@ public:
     MCNAPI void $stop();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

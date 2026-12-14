@@ -16,13 +16,43 @@ struct ScriptBookPageContentError : public ::ScriptModuleMinecraft::ScriptBookEr
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mPageIndex;
+    int mPageIndex;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptBookPageContentError(::ScriptModuleMinecraft::ScriptBookError::Reason reason, int pageIndex);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBookPageContentError(::ScriptModuleMinecraft::ScriptBookError::Reason reason, int pageIndex);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBookPageContentError();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ErrorBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBookError::Reason reason, int pageIndex);
+#endif
     // NOLINTEND
 };
 

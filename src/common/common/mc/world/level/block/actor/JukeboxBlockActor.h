@@ -12,6 +12,7 @@
 // clang-format off
 class Actor;
 class BlockActorDataPacket;
+class BlockPos;
 class BlockSource;
 class CompoundTag;
 class Container;
@@ -25,13 +26,13 @@ class JukeboxBlockActor : public ::RandomizableBlockActorContainer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 152, ::ItemStack>                            mRecord;
-    ::ll::TypedStorage<4, 4, int>                                      mCount;
-    ::ll::TypedStorage<1, 1, bool>                                     mRecordingFinished;
-    ::ll::TypedStorage<4, 4, int>                                      mTicksPlaying;
-    ::ll::TypedStorage<1, 1, bool>                                     mPostBlockChangeGameEvent;
-    ::ll::TypedStorage<8, 296, ::std::optional<::ServerSoundInstance>> mServerSoundInstance;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>         mOnChunkDiscardedSubscription;
+    ::ItemStack                            mRecord;
+    int                                    mCount;
+    bool                                   mRecordingFinished;
+    int                                    mTicksPlaying;
+    bool                                   mPostBlockChangeGameEvent;
+    ::std::optional<::ServerSoundInstance> mServerSoundInstance;
+    ::Bedrock::PubSub::Subscription        mOnChunkDiscardedSubscription;
     // NOLINTEND
 
 public:
@@ -74,18 +75,64 @@ public:
     virtual ::std::unique_ptr<::BlockActorDataPacket> _getUpdatePacket(::BlockSource&) /*override*/;
 
     virtual void _onUpdatePacket(::CompoundTag const& data, ::BlockSource& region) /*override*/;
+
+    virtual ~JukeboxBlockActor() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void _startRecordSound(::BlockSource& region, ::MusicDiscPlaybackInfo const& playback);
+#if defined(LL_PLAT_A)
+    MCNAPI explicit JukeboxBlockActor(::BlockPos const& pos);
+#endif
 
-    MCAPI void setRecord(::ItemStack const& record, bool startPlaying);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _startRecordSound(::BlockSource& region, ::MusicDiscPlaybackInfo const& playback);
 
-    MCAPI void startPlayingRecord(::BlockSource& region);
+#if defined(LL_PLAT_A)
+    MCNAPI void ejectRecord(::BlockSource& region);
 
-    MCAPI void stopPlayingRecord(::BlockSource& region);
+    MCNAPI ::ItemStack const& getRecord() const;
+
+    MCNAPI bool hasRecord() const;
+
+    MCNAPI bool isRecordPlaying() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setRecord(::ItemStack const& record, bool startPlaying);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void startPlayingRecord(::BlockSource& region);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void stopPlayingRecord(::BlockSource& region);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit JukeboxBlockActor(::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JukeboxBlockActor();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -93,7 +140,8 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $save(::CompoundTag& tag, ::SaveContext const& saveContext) const;
 
-    MCAPI void $load(::ILevel& level, ::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $load(::ILevel& level, ::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI void $tick(::BlockSource& region);
 
@@ -125,21 +173,25 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
-
     MCNAPI static void** $vftable();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForBlockActor();
+#endif
 
     MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
 
-    MCNAPI static void** $vftableForBlockActor();
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
 
     MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForContainer();
+#endif
     // NOLINTEND
 };

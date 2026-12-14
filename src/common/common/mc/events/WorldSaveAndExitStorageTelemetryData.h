@@ -14,7 +14,10 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     WorldSaveAndExitStorageTelemetryData& operator=(WorldSaveAndExitStorageTelemetryData const&);
-    WorldSaveAndExitStorageTelemetryData(WorldSaveAndExitStorageTelemetryData const&);
     WorldSaveAndExitStorageTelemetryData();
+#endif
+    // NOLINTEND
 };

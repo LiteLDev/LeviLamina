@@ -3,14 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
-#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 #include "mc/client/services/catalog/store_filter/FilterSectionType.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace OreUI { class SearchFilterToggleObject; }
+namespace OreUI::Detail { class IPropertyObject; }
 // clang-format on
 
 namespace OreUI {
@@ -19,15 +17,49 @@ class SearchFilterCollectionObject : public ::OreUI::PropertyObject<::OreUI::Sea
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mPrefix;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::StoreFilter::FilterSectionType, ::StoreFilter::FilterSectionType>>
-                                                              mSectionType;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>> mIsSingleSelect;
-    ::ll::TypedStorage<
-        8,
-        120,
-        ::OreUI::PropertyVector<::OreUI::SearchFilterToggleObject, ::OreUI::SearchFilterToggleObject>>
-        mToggles;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mPrefix;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mSectionType;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsSingleSelect;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mToggles;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SearchFilterCollectionObject() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SearchFilterCollectionObject(
+        ::OreUI::Detail::IPropertyObject*,
+        ::std::string const&,
+        ::StoreFilter::FilterSectionType const,
+        bool const
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SearchFilterCollectionObject();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

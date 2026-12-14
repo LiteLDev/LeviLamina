@@ -18,18 +18,49 @@ struct Proxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>                                   mGeometryName;
-    ::ll::TypedStorage<8, 48, ::HashedString>                                   mCullingName;
-    ::ll::TypedStorage<8, 48, ::HashedString>                                   mCullingShapeName;
-    ::ll::TypedStorage<8, 48, ::HashedString>                                   mCullingLayer;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::ExpressionNode>>      mBoneVisibilities;
-    ::ll::TypedStorage<8, 24, ::std::variant<bool, ::std::set<::HashedString>>> mUVsLocked;
-    ::ll::TypedStorage<4, 52, ::BlockRendererDescription>                       mRenderer;
-    ::ll::TypedStorage<
-        8,
-        104,
-        ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping>>
+    ::HashedString                                   mGeometryName;
+    ::HashedString                                   mCullingName;
+    ::HashedString                                   mCullingShapeName;
+    ::HashedString                                   mCullingLayer;
+    ::std::map<::std::string, ::ExpressionNode>      mBoneVisibilities;
+    ::std::variant<bool, ::std::set<::HashedString>> mUVsLocked;
+    ::BlockRendererDescription                       mRenderer;
+    ::std::optional<::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping>
         mNWayVisualRotation;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI Proxy(::BlockGeometrySerializer::Proxy const&);
+
+    MCNAPI ~Proxy();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    Proxy& operator=(Proxy const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockGeometrySerializer::Proxy const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

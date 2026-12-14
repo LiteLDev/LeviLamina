@@ -17,19 +17,13 @@ class OcelotSitOnBlockGoal : public ::BaseMoveToBlockGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&> mMob;
+    ::Mob& mMob;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OcelotSitOnBlockGoal& operator=(OcelotSitOnBlockGoal const&);
-    OcelotSitOnBlockGoal(OcelotSitOnBlockGoal const&);
-    OcelotSitOnBlockGoal();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OcelotSitOnBlockGoal() /*override*/ = default;
+    virtual ~OcelotSitOnBlockGoal() /*override*/;
 
     virtual bool canUse() /*override*/;
 
@@ -53,9 +47,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit OcelotSitOnBlockGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OcelotSitOnBlockGoal& operator=(OcelotSitOnBlockGoal const&);
+    OcelotSitOnBlockGoal();
+    OcelotSitOnBlockGoal(OcelotSitOnBlockGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -74,8 +88,6 @@ public:
     MCNAPI bool $isValidTarget(::BlockSource& region, ::BlockPos const& pos);
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

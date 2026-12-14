@@ -14,13 +14,19 @@ struct ScriptPluginStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleDebugUtilities::ScriptPluginDetails>> mPlugins;
+    ::std::vector<::ScriptModuleDebugUtilities::ScriptPluginDetails> mPlugins;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~ScriptPluginStats();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPluginStats() = default;
     // NOLINTEND
 
 public:
@@ -32,7 +38,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

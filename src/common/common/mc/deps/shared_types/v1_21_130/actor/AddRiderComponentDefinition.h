@@ -21,32 +21,46 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mEntityType;
-        ::ll::TypedStorage<8, 32, ::std::string> mSpawnEvent;
+        ::std::string mEntityType;
+        ::std::string mSpawnEvent;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::SharedTypes::v1_21_130::AddRiderComponentDefinition::RiderData const&) const;
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_130::AddRiderComponentDefinition::RiderData>> mRiders;
-    ::ll::TypedStorage<8, 32, ::std::string> mEntityType;
-    ::ll::TypedStorage<8, 32, ::std::string> mSpawnEvent;
+    ::std::vector<::SharedTypes::v1_21_130::AddRiderComponentDefinition::RiderData> mRiders;
+    ::std::string                                                                   mEntityType;
+    ::std::string                                                                   mSpawnEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AddRiderComponentDefinition& operator=(AddRiderComponentDefinition const&);
-    AddRiderComponentDefinition(AddRiderComponentDefinition const&);
-    AddRiderComponentDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~AddRiderComponentDefinition();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_130::AddRiderComponentDefinition&
     operator=(::SharedTypes::v1_21_130::AddRiderComponentDefinition&&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~AddRiderComponentDefinition();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AddRiderComponentDefinition& operator=(AddRiderComponentDefinition const&);
+    AddRiderComponentDefinition();
+    AddRiderComponentDefinition(AddRiderComponentDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -58,13 +72,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -16,7 +16,7 @@ struct OpenDoorGoalDefinition : public ::SharedTypes::v1_26_30::DoorInteractGoal
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mCloseDoorAfter;
+    bool mCloseDoorAfter;
     // NOLINTEND
 
 public:
@@ -28,7 +28,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

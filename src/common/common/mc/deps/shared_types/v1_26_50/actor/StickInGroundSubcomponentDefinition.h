@@ -11,13 +11,15 @@ struct StickInGroundSubcomponentDefinition : public ::SharedTypes::v1_26_50::Pro
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mShakeTime;
+    float mShakeTime;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::string_view const getName() const /*override*/;
+
+    virtual ~StickInGroundSubcomponentDefinition() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -30,8 +32,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string_view const $getName() const;
-
-
     // NOLINTEND
 
 public:

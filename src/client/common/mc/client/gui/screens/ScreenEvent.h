@@ -11,10 +11,18 @@ struct ScreenEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ScreenEventType>      type;
-    ::ll::TypedStorage<8, 40, ::ScreenEventData>     data;
-    ::ll::TypedStorage<1, 1, ::ScreenEventScope>     scope;
-    ::ll::TypedStorage<1, 1, bool>                   localEvent;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<void>> lifetimeCheck;
+    ::ScreenEventType     type;
+    ::ScreenEventData     data;
+    ::ScreenEventScope    scope;
+    bool                  localEvent;
+    ::std::weak_ptr<void> lifetimeCheck;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScreenEvent() = default;
+
+    explicit ScreenEvent(::ScreenEventType);
     // NOLINTEND
 };

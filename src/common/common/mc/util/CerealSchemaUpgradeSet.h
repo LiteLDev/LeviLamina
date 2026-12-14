@@ -11,26 +11,28 @@ class CerealSchemaUpgradeSet {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnke8490a;
+    ::ll::UntypedStorage<8, 24> mUnk35fdfd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CerealSchemaUpgradeSet& operator=(CerealSchemaUpgradeSet const&);
-    CerealSchemaUpgradeSet(CerealSchemaUpgradeSet const&);
-    CerealSchemaUpgradeSet();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool forEach(::std::function<bool(::std::shared_ptr<::CerealSchemaUpgrade>)> functor);
-
     MCNAPI ~CerealSchemaUpgradeSet();
+
+    MCNAPI bool forEach(::std::function<bool(::std::shared_ptr<::CerealSchemaUpgrade>)> functor);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CerealSchemaUpgradeSet& operator=(CerealSchemaUpgradeSet const&);
+    CerealSchemaUpgradeSet();
+    CerealSchemaUpgradeSet(CerealSchemaUpgradeSet const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

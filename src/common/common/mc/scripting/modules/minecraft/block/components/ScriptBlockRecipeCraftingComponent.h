@@ -7,7 +7,14 @@
 
 // auto generated forward declare list
 // clang-format off
+class BlockPos;
+class BlockSource;
 namespace ScriptModuleMinecraft { struct ScriptRecipeCraftingContextConfig; }
+namespace Scripting { class WeakLifetimeScope; }
+#if defined(LL_PLAT_A)
+namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -16,11 +23,68 @@ class ScriptBlockRecipeCraftingComponent : public ::ScriptModuleMinecraft::BaseS
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::gsl::not_null<::std::shared_ptr<::ScriptModuleMinecraft::ScriptRecipeCraftingContextConfig const>>>
+    ::gsl::not_null<::std::shared_ptr<::ScriptModuleMinecraft::ScriptRecipeCraftingContextConfig const>>
         mCraftingContextConfig;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScriptBlockRecipeCraftingComponent() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBlockRecipeCraftingComponent(
+        ::BlockSource&,
+        ::BlockPos,
+        ::Scripting::WeakLifetimeScope const&,
+        ::std::string const&,
+        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptRecipeCraftingContextConfig const>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBlockRecipeCraftingComponent();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::ClassBinding bind();
+
+    MCNAPI static ::std::optional<
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockRecipeCraftingComponent>>
+    tryCreate(::BlockSource& region, ::BlockPos position, ::Scripting::WeakLifetimeScope const& scope);
+#endif
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static char const*& ComponentId();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

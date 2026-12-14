@@ -10,7 +10,37 @@ struct MolangVariableSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>                   mIndex;
-    ::ll::TypedStorage<4, 4, ::MolangVariableSetting_AccessSpecifier> mAccessSpecifier;
+    ::MolangVariableIndex                   mIndex;
+    ::MolangVariableSetting_AccessSpecifier mAccessSpecifier;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MolangVariableSettings(::MolangVariableIndex index, ::MolangVariableSetting_AccessSpecifier accessSpecifier);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MolangVariableSettings(::MolangVariableIndex index, ::MolangVariableSetting_AccessSpecifier accessSpecifier);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MolangVariableSettings();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::MolangVariableIndex index, ::MolangVariableSetting_AccessSpecifier accessSpecifier);
+#endif
     // NOLINTEND
 };

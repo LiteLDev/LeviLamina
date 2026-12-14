@@ -15,8 +15,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, uint>           mFrameRate;
-        ::ll::TypedStorage<8, 32, ::std::string> mFilePrefix;
+        uint          mFrameRate;
+        ::std::string mFilePrefix;
         // NOLINTEND
     };
 
@@ -25,12 +25,21 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
+    ::std::variant<
+        ::PlayerVideoCapturePacketPayload::StartVideoCapture,
+        ::PlayerVideoCapturePacketPayload::StopVideoCapture>
+        mParams;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerVideoCapturePacketPayload() = default;
+
+    explicit PlayerVideoCapturePacketPayload(
         ::std::variant<
             ::PlayerVideoCapturePacketPayload::StartVideoCapture,
-            ::PlayerVideoCapturePacketPayload::StopVideoCapture>>
-        mParams;
+            ::PlayerVideoCapturePacketPayload::StopVideoCapture>&&
+    );
     // NOLINTEND
 };

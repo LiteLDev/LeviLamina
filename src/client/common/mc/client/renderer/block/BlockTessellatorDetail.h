@@ -11,14 +11,15 @@ class Block;
 class BlockPos;
 class BlockTessellator;
 class Tessellator;
-struct TextureUVCoordinateSet;
 namespace DeclarativeBlockTessellation { struct Cube; }
+struct TextureUVCoordinateSet;
 // clang-format on
 
 class BlockTessellatorDetail {
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static bool _tessellateDeclarative(
         ::BlockTessellator&                                     bt,
         ::Tessellator&                                          tessellator,
@@ -28,5 +29,18 @@ public:
         ::TextureUVCoordinateSet const*                         optionalOverrideTexture,
         ::Facing::Rotation const                                applyRotation
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool _tessellateDeclarative(
+        ::BlockTessellator&                                     bt,
+        ::Tessellator&                                          tessellator,
+        ::Block const&                                          block,
+        ::BlockPos const&                                       p,
+        ::gsl::span<::DeclarativeBlockTessellation::Cube const> cubes,
+        ::TextureUVCoordinateSet const*                         optionalOverrideTexture,
+        ::Facing::Rotation const                                applyRotation
+    );
+#endif
     // NOLINTEND
 };

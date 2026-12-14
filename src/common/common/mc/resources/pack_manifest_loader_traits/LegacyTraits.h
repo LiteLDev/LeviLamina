@@ -18,6 +18,15 @@ namespace PackManifestLoaderTraits {
 
 struct LegacyTraits {
 public:
+    // LegacyTraits inner types define
+    using LegacyParseArgs = ::std::
+        tuple<::I18n*, ::PackManifest*, ::PackReport*, ::SubpackInfoCollection*, ::PackCapabilityRegistry const*>;
+
+#if !defined(LL_PLAT_A)
+    using Slices = ::std::tuple<::SharedTypes::v3_0_0::PackManifestDefinition::PackManifestDocument>;
+#endif
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::SharedTypes::v3_0_0::PackManifestDefinition::PackManifestDocument legacyParseFn(

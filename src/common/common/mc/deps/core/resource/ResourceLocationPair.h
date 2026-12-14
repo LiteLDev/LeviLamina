@@ -10,50 +10,82 @@ class ResourceLocationPair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::ResourceLocation> mResourceLocation;
-    ::ll::TypedStorage<8, 48, ::PackIdVersion>    mPackId;
-    ::ll::TypedStorage<4, 4, int>                 mPackPosition;
+    ::ResourceLocation mResourceLocation;
+    ::PackIdVersion    mPackId;
+    int                mPackPosition;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ResourceLocationPair& operator=(ResourceLocationPair const&);
-    ResourceLocationPair();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI ResourceLocationPair(::ResourceLocationPair&&);
+#if defined(LL_PLAT_A)
+    MCNAPI ResourceLocationPair();
+#endif
 
+#if !defined(LL_PLAT_S)
+    MCNAPI ResourceLocationPair(::ResourceLocation const& location, ::PackIdVersion const& packId, int packPosition);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator<(::ResourceLocationPair const& rhs) const;
+
+    MCNAPI bool operator==(::ResourceLocationPair const& rhs) const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ResourceLocationPair(::ResourceLocationPair const&);
 
-    MCNAPI ResourceLocationPair(::ResourceLocation const& location, ::PackIdVersion const& packId, int packPosition);
+    MCNAPI ResourceLocationPair(::ResourceLocationPair&&);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ~ResourceLocationPair();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ResourceLocationPair() = default;
+#endif
+
+#if defined(LL_PLAT_S)
+    ResourceLocationPair(::ResourceLocation const& location, ::PackIdVersion const& packId, int packPosition);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ResourceLocationPair& operator=(ResourceLocationPair const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::ResourceLocationPair&&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(::ResourceLocationPair const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::ResourceLocation const& location, ::PackIdVersion const& packId, int packPosition);
+#endif
 
-    MCNAPI void* $ctor(::ResourceLocation const& location, ::PackIdVersion const& packId, int packPosition);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::ResourceLocationPair const&);
+
+    MCNAPI void* $constructor(::ResourceLocationPair&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

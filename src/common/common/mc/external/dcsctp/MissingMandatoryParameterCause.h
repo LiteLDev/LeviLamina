@@ -19,14 +19,8 @@ class MissingMandatoryParameterCause : public ::dcsctp::Parameter,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkb5b2ff;
+    ::ll::UntypedStorage<8, 24> mUnk71022f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MissingMandatoryParameterCause& operator=(MissingMandatoryParameterCause const&);
-    MissingMandatoryParameterCause(MissingMandatoryParameterCause const&);
-    MissingMandatoryParameterCause();
 
 public:
     // virtual functions
@@ -39,10 +33,32 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MissingMandatoryParameterCause(::webrtc::ArrayView<ushort const>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MissingMandatoryParameterCause& operator=(MissingMandatoryParameterCause const&);
+    MissingMandatoryParameterCause();
+    MissingMandatoryParameterCause(MissingMandatoryParameterCause const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::dcsctp::MissingMandatoryParameterCause>
     Parse(::webrtc::ArrayView<uchar const> data);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -51,8 +67,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

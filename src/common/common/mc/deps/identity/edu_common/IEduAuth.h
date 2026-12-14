@@ -4,14 +4,20 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+#if defined(LL_PLAT_A)
+namespace Bedrock::Threading { template <typename T0> class CachedAsync; }
+#endif
+namespace Identity { struct AuthArgs; }
 namespace Identity { struct AuthError; }
 namespace Identity { struct AuthToken; }
+namespace Identity { struct EduAuthParameters; }
+#if !defined(LL_PLAT_S)
 namespace Identity { struct EduAuthTokenPair; }
-namespace Identity { struct AuthArgs; }
+#endif
 namespace Identity { struct SignOutResult; }
 // clang-format on
 
@@ -21,18 +27,12 @@ class IEduAuth : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk932c52;
-    ::ll::UntypedStorage<8, 64> mUnk89cc47;
-    ::ll::UntypedStorage<8, 32> mUnke91259;
-    ::ll::UntypedStorage<8, 16> mUnk28162c;
-    ::ll::UntypedStorage<8, 72> mUnk6c2a08;
+    ::ll::UntypedStorage<8, 8>                     mUnk458c0d;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk20102d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf93f32;
+    ::ll::UntypedStorage<8, 16>                    mUnk6f908d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 64)> mUnkc72a8f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IEduAuth& operator=(IEduAuth const&);
-    IEduAuth(IEduAuth const&);
-    IEduAuth();
 
 public:
     // virtual functions
@@ -63,11 +63,39 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void resetEduToken();
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Threading::CachedAsync<::std::optional<::std::string>> getEduToken() const;
 
+    MCNAPI ::Identity::EduAuthTokenPair getTokens() const;
+
+    MCNAPI bool hasValidMessToken() const;
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void resetEduToken();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setEduToken(::std::string const& eduToken);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setTokens(::Identity::EduAuthTokenPair tokens);
 #endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit IEduAuth(::Identity::EduAuthParameters&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IEduAuth& operator=(IEduAuth const&);
+    IEduAuth();
+    IEduAuth(IEduAuth const&);
     // NOLINTEND
 };
 

@@ -3,6 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Mob.h"
+#include "mc/world/actor/monster/HumanoidMonster.h"
+#include "mc/world/actor/monster/Monster.h"
 #include "mc/world/actor/monster/Zombie.h"
 
 // auto generated forward declare list
@@ -21,14 +25,10 @@ class PigZombie : public ::Zombie {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mAngerTime;
-    ::ll::TypedStorage<4, 4, int> mPlayAngrySoundIn;
-    ::ll::TypedStorage<4, 4, int> mStunedTime;
+    int mAngerTime;
+    int mPlayAngrySoundIn;
+    int mStunedTime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PigZombie();
 
 public:
     // virtual functions
@@ -43,6 +43,8 @@ public:
     virtual void addAdditionalSaveData(::CompoundTag& entityTag) const /*override*/;
 
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
+
+    virtual ~PigZombie() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -56,9 +58,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PigZombie();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -78,8 +86,6 @@ public:
     MCNAPI void $addAdditionalSaveData(::CompoundTag& entityTag) const;
 
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
-
-
     // NOLINTEND
 
 public:

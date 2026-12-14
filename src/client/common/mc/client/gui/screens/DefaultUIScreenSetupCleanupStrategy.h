@@ -17,13 +17,13 @@ class DefaultUIScreenSetupCleanupStrategy : public ::AbstractScreenSetupCleanupS
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>> mClient;
+    ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> mClient;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DefaultUIScreenSetupCleanupStrategy() /*override*/ = default;
+    virtual ~DefaultUIScreenSetupCleanupStrategy() /*override*/;
 
     virtual void setupScreen(::ScreenContext& screenContext) /*override*/;
 
@@ -33,13 +33,49 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit DefaultUIScreenSetupCleanupStrategy(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit DefaultUIScreenSetupCleanupStrategy(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DefaultUIScreenSetupCleanupStrategy();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const& client);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $setupScreen(::ScreenContext& screenContext);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $setupScreen(::ScreenContext& screenContext);
 
-    MCAPI void $cleanupScreen(::ScreenContext& screenContext);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $cleanupScreen(::ScreenContext& screenContext);
 
-    MCAPI ::EyeRenderingModeBit $getEyeRenderingMode() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::EyeRenderingModeBit $getEyeRenderingMode() const;
     // NOLINTEND
 
 public:

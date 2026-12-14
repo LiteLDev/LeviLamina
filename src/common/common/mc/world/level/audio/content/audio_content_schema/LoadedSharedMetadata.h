@@ -8,17 +8,20 @@ struct LoadedSharedMetadata {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkc452fa;
-    ::ll::UntypedStorage<8, 32> mUnk675052;
-    ::ll::UntypedStorage<8, 64> mUnk6356d8;
-    ::ll::UntypedStorage<8, 32> mUnk9277d2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6b7971;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkac9cc5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkab7fbc;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk6aa252;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     LoadedSharedMetadata& operator=(LoadedSharedMetadata const&);
-    LoadedSharedMetadata(LoadedSharedMetadata const&);
     LoadedSharedMetadata();
+#endif
+    // NOLINTEND
 };
 
 } // namespace AudioContentSchema

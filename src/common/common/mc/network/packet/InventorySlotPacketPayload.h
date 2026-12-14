@@ -16,56 +16,76 @@ struct InventorySlotPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ContainerID>                                   mInventoryId;
-    ::ll::TypedStorage<4, 4, uint>                                            mSlot;
-    ::ll::TypedStorage<4, 16, ::std::optional<::FullContainerName>>           mFullContainerName;
-    ::ll::TypedStorage<8, 104, ::std::optional<::NetworkItemStackDescriptor>> mStorageItem;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor>                   mItem;
+    ::ContainerID                                 mInventoryId;
+    uint                                          mSlot;
+    ::std::optional<::FullContainerName>          mFullContainerName;
+    ::std::optional<::NetworkItemStackDescriptor> mStorageItem;
+    ::NetworkItemStackDescriptor                  mItem;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InventorySlotPacketPayload& operator=(InventorySlotPacketPayload const&);
-    InventorySlotPacketPayload(InventorySlotPacketPayload const&);
-    InventorySlotPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
+    LL_PLATVAL_CA(MCAPI, MCNAPI) InventorySlotPacketPayload(::ContainerID id, int slot, ::ItemStack const& item);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) InventorySlotPacketPayload(::ContainerID id, int slot, ::ItemStack const& item, ::FullContainerName const& fullContainerName, ::ItemStack const& storageItem);
+
+#if !defined(LL_PLAT_A)
     MCAPI InventorySlotPacketPayload(::InventorySlotPacketPayload&&);
+#endif
 
-    MCAPI InventorySlotPacketPayload(::ContainerID id, int slot, ::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~InventorySlotPacketPayload();
 
-    MCAPI InventorySlotPacketPayload(
-        ::ContainerID              id,
-        int                        slot,
-        ::ItemStack const&         item,
-        ::FullContainerName const& fullContainerName,
-        ::ItemStack const&         storageItem
-    );
+#if defined(LL_PLAT_A)
+    MCNAPI InventorySlotPacketPayload(::InventorySlotPacketPayload const&);
+#endif
+    // NOLINTEND
 
-    MCAPI ~InventorySlotPacketPayload();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InventorySlotPacketPayload() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    InventorySlotPacketPayload& operator=(InventorySlotPacketPayload const&);
+    InventorySlotPacketPayload(InventorySlotPacketPayload const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    InventorySlotPacketPayload& operator=(InventorySlotPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::InventorySlotPacketPayload&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ContainerID id, int slot, ::ItemStack const& item);
 
-    MCAPI void* $ctor(::ContainerID id, int slot, ::ItemStack const& item);
-
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::ContainerID              id,
         int                        slot,
         ::ItemStack const&         item,
         ::FullContainerName const& fullContainerName,
         ::ItemStack const&         storageItem
     );
+
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::InventorySlotPacketPayload&&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::InventorySlotPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

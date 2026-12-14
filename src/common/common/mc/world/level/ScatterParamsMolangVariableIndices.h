@@ -9,10 +9,10 @@ struct ScatterParamsMolangVariableIndices {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>    mVariableOriginXIndex;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>    mVariableOriginYIndex;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex>    mVariableOriginZIndex;
-    ::ll::TypedStorage<2, 6, ::MolangVariableIndex[3]> mVariableWorldIndex;
+    ::MolangVariableIndex mVariableOriginXIndex;
+    ::MolangVariableIndex mVariableOriginYIndex;
+    ::MolangVariableIndex mVariableOriginZIndex;
+    ::MolangVariableIndex mVariableWorldIndex[3];
     // NOLINTEND
 
 public:
@@ -24,6 +24,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };

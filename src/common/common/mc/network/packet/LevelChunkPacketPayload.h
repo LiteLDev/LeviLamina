@@ -18,22 +18,52 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64> blobId;
+        uint64 blobId;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        SubChunkMetadata() = default;
+
+        explicit SubChunkMetadata(uint64);
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ChunkPos>                                                  mPos;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                                             mDimensionId;
-    ::ll::TypedStorage<4, 4, uint>                                                        mSubChunksCount;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>                                        mClientRequestSubChunkLimit;
-    ::ll::TypedStorage<1, 1, bool>                                                        mCacheEnabled;
-    ::ll::TypedStorage<8, 24, ::std::vector<::LevelChunkPacketPayload::SubChunkMetadata>> mCacheMetadata;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mSerializedChunk;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsChunkInTickRange;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsClientPacket;
-    ::ll::TypedStorage<1, 1, bool>                                                        mIsClientBiomeUpdate;
+    ::ChunkPos                                                 mPos;
+    ::DimensionType                                            mDimensionId;
+    uint                                                       mSubChunksCount;
+    ::std::optional<int>                                       mClientRequestSubChunkLimit;
+    bool                                                       mCacheEnabled;
+    ::std::vector<::LevelChunkPacketPayload::SubChunkMetadata> mCacheMetadata;
+    ::std::string                                              mSerializedChunk;
+    bool                                                       mIsChunkInTickRange;
+    bool                                                       mIsClientPacket;
+    bool                                                       mIsClientBiomeUpdate;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool clientNeedsToRequestSubchunks() const;
+
+    MCNAPI uint64 getCacheBlobsCount() const;
+
+    MCNAPI ::std::vector<::LevelChunkPacketPayload::SubChunkMetadata> const& getMetadata() const;
+
+    MCNAPI void pushSubChunkMetadata(uint64 id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LevelChunkPacketPayload() = default;
+
+    LevelChunkPacketPayload(::ChunkPos const&, bool, ::DimensionType);
     // NOLINTEND
 };

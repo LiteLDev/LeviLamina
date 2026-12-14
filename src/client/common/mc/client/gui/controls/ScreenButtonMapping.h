@@ -12,17 +12,42 @@ struct ScreenButtonMapping {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                              fromButtonId;
-    ::ll::TypedStorage<4, 4, uint>                              toButtonId;
-    ::ll::TypedStorage<4, 4, ::ButtonMappingType>               type;
-    ::ll::TypedStorage<1, 1, ::ScreenEventScope>                scope;
-    ::ll::TypedStorage<1, 1, ::ButtonState>                     lastButtonState;
-    ::ll::TypedStorage<1, 1, bool>                              buttonUpRightOfFirstRefusal;
-    ::ll::TypedStorage<1, 1, bool>                              handleSelection;
-    ::ll::TypedStorage<1, 1, bool>                              handleDeselection;
-    ::ll::TypedStorage<1, 1, bool>                              alternateInputScope;
-    ::ll::TypedStorage<1, 1, bool>                              consumeEvent;
-    ::ll::TypedStorage<4, 4, ::ButtonMappingInputModeCondition> inputModeCondition;
-    ::ll::TypedStorage<1, 1, bool>                              ignoreInputScope;
+    uint                              fromButtonId;
+    uint                              toButtonId;
+    ::ButtonMappingType               type;
+    ::ScreenEventScope                scope;
+    ::ButtonState                     lastButtonState;
+    bool                              buttonUpRightOfFirstRefusal;
+    bool                              handleSelection;
+    bool                              handleDeselection;
+    bool                              alternateInputScope;
+    bool                              consumeEvent;
+    ::ButtonMappingInputModeCondition inputModeCondition;
+    bool                              ignoreInputScope;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScreenButtonMapping(
+        uint,
+        uint,
+        ::ButtonMappingType,
+        ::ScreenEventScope,
+        ::ButtonState,
+        bool,
+        bool,
+        bool,
+        bool,
+        bool,
+        ::ButtonMappingInputModeCondition,
+        bool const
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScreenButtonMapping();
     // NOLINTEND
 };

@@ -4,20 +4,16 @@
 
 // auto generated forward declare list
 // clang-format off
-struct CameraAimAssistActorPriorityServerComponent;
 namespace CameraAimAssistActorPriority { struct PriorityData; }
+struct CameraAimAssistActorPriorityServerComponent;
 // clang-format on
 
 struct CameraAimAssistActorPriorityPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::CameraAimAssistActorPriority::PriorityData>> mPriorities;
+    ::std::vector<::CameraAimAssistActorPriority::PriorityData> mPriorities;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CameraAimAssistActorPriorityPacketPayload();
 
 public:
     // member functions
@@ -28,8 +24,14 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CameraAimAssistActorPriorityPacketPayload() = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::CameraAimAssistActorPriorityServerComponent const& aimAssistActorPriorityComponent);
+    MCNAPI void* $constructor(::CameraAimAssistActorPriorityServerComponent const& aimAssistActorPriorityComponent);
     // NOLINTEND
 };

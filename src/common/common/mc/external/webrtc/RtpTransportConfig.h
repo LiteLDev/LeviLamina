@@ -8,18 +8,21 @@ struct RtpTransportConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnk905619;
-    ::ll::UntypedStorage<4, 12> mUnk836d53;
-    ::ll::UntypedStorage<8, 8>  mUnkaafe0c;
-    ::ll::UntypedStorage<8, 8>  mUnkaddb08;
-    ::ll::UntypedStorage<8, 16> mUnk160d24;
+    ::ll::UntypedStorage<8, 40> mUnke9261b;
+    ::ll::UntypedStorage<4, 12> mUnk3c0b57;
+    ::ll::UntypedStorage<8, 8>  mUnk4fdbcc;
+    ::ll::UntypedStorage<8, 8>  mUnk82750f;
+    ::ll::UntypedStorage<8, 16> mUnkfe03a1;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     RtpTransportConfig& operator=(RtpTransportConfig const&);
-    RtpTransportConfig(RtpTransportConfig const&);
     RtpTransportConfig();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

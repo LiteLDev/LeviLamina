@@ -9,6 +9,7 @@ struct ServerScriptInputPacketQueueComponent;
 // clang-format on
 
 namespace ServerScriptInputPacketQueueComponentUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool

@@ -2,10 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/platform/Result.h"
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+// clang-format on
 
 namespace Core::Compression::Zlib {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Bedrock::Result<::std::string> compress(::std::string_view input, int compressionLevel, bool raw);

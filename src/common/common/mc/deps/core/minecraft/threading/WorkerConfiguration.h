@@ -9,12 +9,15 @@ struct WorkerConfiguration : public ::ThreadConfiguration {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk651861;
+    ::ll::UntypedStorage<4, 4> mUnk7dcb8d;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     WorkerConfiguration& operator=(WorkerConfiguration const&);
-    WorkerConfiguration(WorkerConfiguration const&);
     WorkerConfiguration();
+#endif
+    // NOLINTEND
 };

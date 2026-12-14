@@ -11,8 +11,8 @@ struct VehicleDirections {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> forward;
-    ::ll::TypedStorage<4, 12, ::Vec3> right;
+    ::Vec3 forward;
+    ::Vec3 right;
     // NOLINTEND
 };
 

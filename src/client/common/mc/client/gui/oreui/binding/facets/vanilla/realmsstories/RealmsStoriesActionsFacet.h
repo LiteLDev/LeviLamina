@@ -26,18 +26,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::Stories::FacetStateManager>> mStoriesFacetStateManager;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MainMenuScreenModel>>                mMainMenuScreenModel;
+    ::std::shared_ptr<::Realms::Stories::FacetStateManager> mStoriesFacetStateManager;
+    ::std::shared_ptr<::MainMenuScreenModel>                mMainMenuScreenModel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsStoriesActionsFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsStoriesActionsFacet() /*override*/ = default;
+    virtual ~RealmsStoriesActionsFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -149,18 +145,36 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsStoriesActionsFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[30]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::Realms::Stories::FacetStateManager> realmsStoriesProvider,
         ::std::shared_ptr<::MainMenuScreenModel>                mainMenuScreenModel
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

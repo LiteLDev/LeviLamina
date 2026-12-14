@@ -8,6 +8,7 @@ class Block;
 // clang-format on
 
 namespace br::spawn::HeightmapType {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::std::vector<::std::tuple<::std::string, ::std::function<bool(::Block const&)>>> defaults();

@@ -14,19 +14,43 @@ struct PlayDeadGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                   mDuration;
-    ::ll::TypedStorage<4, 4, float>                                                   mRandomStartChance;
-    ::ll::TypedStorage<4, 4, int>                                                     mForceUseBelowHealth;
-    ::ll::TypedStorage<1, 1, bool>                                                    mApplyRegeneration;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::IntRange>                                 mActivationDamageRange;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ActorDamageCause>> mDamageCauses;
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData>              mFilters;
+    float                                                  mDuration;
+    float                                                  mRandomStartChance;
+    int                                                    mForceUseBelowHealth;
+    bool                                                   mApplyRegeneration;
+    ::SharedTypes::IntRange                                mActivationDamageRange;
+    ::std::vector<::SharedTypes::Legacy::ActorDamageCause> mDamageCauses;
+    ::SharedTypes::v1_21_20::FilterGroupData               mFilters;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PlayDeadGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static float const& DEFAULT_DURATION();
+
+    MCNAPI static float const& DEFAULT_RANDOM_START_CHANCE();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -3,8 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/EQueryState.h"
+#include "mc/client/gui/oreui/binding/IdType.h"
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/interface/IPropertyObject.h"
+#include "mc/client/gui/oreui/binding/interface/IQuery.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
+#include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/platform/brstd/flat_map.h"
 
 namespace OreUI::Debug {
 
@@ -12,7 +19,19 @@ class EchoQuery : public ::OreUI::QueryBase<::OreUI::Debug::EchoQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<int, int>> mNumber;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mNumber;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit EchoQuery(int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EchoQuery();
     // NOLINTEND
 };
 

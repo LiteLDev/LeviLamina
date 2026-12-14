@@ -6,22 +6,25 @@ struct srtp_cipher_test_case_t {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk3d8c5c;
-    ::ll::UntypedStorage<8, 8> mUnk195f32;
-    ::ll::UntypedStorage<8, 8> mUnkdb54fc;
-    ::ll::UntypedStorage<4, 4> mUnk903c77;
-    ::ll::UntypedStorage<8, 8> mUnk89e4d7;
-    ::ll::UntypedStorage<4, 4> mUnka10898;
-    ::ll::UntypedStorage<8, 8> mUnk609470;
-    ::ll::UntypedStorage<4, 4> mUnk28b223;
-    ::ll::UntypedStorage<8, 8> mUnkb24fbd;
-    ::ll::UntypedStorage<4, 4> mUnkcc8383;
-    ::ll::UntypedStorage<8, 8> mUnk2d111c;
+    ::ll::UntypedStorage<4, 4> mUnke43088;
+    ::ll::UntypedStorage<8, 8> mUnk45e555;
+    ::ll::UntypedStorage<8, 8> mUnk885b86;
+    ::ll::UntypedStorage<4, 4> mUnkd84070;
+    ::ll::UntypedStorage<8, 8> mUnk7ef461;
+    ::ll::UntypedStorage<4, 4> mUnk630070;
+    ::ll::UntypedStorage<8, 8> mUnk35d37e;
+    ::ll::UntypedStorage<4, 4> mUnk862256;
+    ::ll::UntypedStorage<8, 8> mUnk9425af;
+    ::ll::UntypedStorage<4, 4> mUnk99f75b;
+    ::ll::UntypedStorage<8, 8> mUnk9b5be4;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     srtp_cipher_test_case_t& operator=(srtp_cipher_test_case_t const&);
-    srtp_cipher_test_case_t(srtp_cipher_test_case_t const&);
     srtp_cipher_test_case_t();
+#endif
+    // NOLINTEND
 };

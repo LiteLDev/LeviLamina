@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/resources/AllowListProfileImage.h"
-#include "mc/client/realms/Player.h"
 #include "mc/client/realms/PlayerRole.h"
 #include "mc/client/realms/RealmStoriesPlayerRole.h"
 #include "mc/client/realms/stories/FetchStatus.h"
@@ -12,6 +11,7 @@
 // auto generated forward declare list
 // clang-format off
 namespace Realms::Stories { class FacetStateManager; }
+namespace Realms::Stories { struct Player; }
 // clang-format on
 
 namespace OreUI::RealmsStories {
@@ -20,9 +20,9 @@ struct FacetPlayerData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 416, ::Realms::Stories::Player>                            mPlayer;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Realms::Stories::FacetStateManager>> mStoriesFacetStateManager;
-    ::ll::TypedStorage<8, 176, ::OreUI::AllowListProfileImage>                       mProfileImage;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(344, 416)>      mPlayer;
+    ::std::weak_ptr<::Realms::Stories::FacetStateManager> mStoriesFacetStateManager;
+    ::OreUI::AllowListProfileImage                        mProfileImage;
     // NOLINTEND
 
 public:
@@ -49,12 +49,40 @@ public:
     MCNAPI ::Realms::PlayerRole getRealmsRole() const;
 
     MCNAPI ::std::string const& getXuid() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~FacetPlayerData();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FacetPlayerData(
+        ::Realms::Stories::Player,
+        ::OreUI::AllowListProfileImage const&,
+        ::std::weak_ptr<::Realms::Stories::FacetStateManager>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FacetPlayerData();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[29]> NAME();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

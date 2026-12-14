@@ -6,6 +6,6 @@ struct SneezeComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mSneezeTicks;
+    int mSneezeTicks;
     // NOLINTEND
 };

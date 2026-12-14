@@ -8,6 +8,7 @@ namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 namespace SharedTypes::v1_21_20::JigsawStructureTemplatePool {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void bindProjection(::cereal::ReflectionCtx& ctx);

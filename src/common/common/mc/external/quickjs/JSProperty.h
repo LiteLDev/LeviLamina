@@ -4,18 +4,18 @@
 
 struct JSProperty {
 public:
-// member variables
-// NOLINTBEGIN
-#ifdef LL_PLAT_S
-    ::ll::UntypedStorage<8, 16> mUnk60f5d8;
-#else // LL_PLAT_C
-    ::ll::UntypedStorage<8, 16> mUnk5e4557;
-#endif
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(LL_PLATVAL_SC(560, 4896), 16)>
+        LL_PLATVAL_CA(LL_PLATVAL_SC(mUnk1073b0, mUnk1073b0), mUnkc9fc17);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSProperty& operator=(JSProperty const&);
-    JSProperty(JSProperty const&);
     JSProperty();
+#endif
+    // NOLINTEND
 };

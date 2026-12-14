@@ -30,20 +30,16 @@ class AutonomousActorManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::OwnerPtr<::EntityContext>>>          mOwnedInactiveAutonomousActors;
-    ::ll::TypedStorage<8, 24, ::std::vector<::WeakEntityRef>>                      mActiveAutonomousActors;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ActorManager> const> mActorManager;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                     mOnRemoveActorEntityReferences;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnAutonomousActorRemovedSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnChunkLoaded;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnChunkDiscarded;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mOnSaveGameDataSubscription;
-    ::ll::TypedStorage<8, 16, ::WeakRef<::EntityRegistry>>     mEntityRegistry;
+    ::std::vector<::OwnerPtr<::EntityContext>>          mOwnedInactiveAutonomousActors;
+    ::std::vector<::WeakEntityRef>                      mActiveAutonomousActors;
+    ::Bedrock::NotNullNonOwnerPtr<::ActorManager> const mActorManager;
+    ::Bedrock::PubSub::Subscription                     mOnRemoveActorEntityReferences;
+    ::Bedrock::PubSub::Subscription                     mOnAutonomousActorRemovedSubscription;
+    ::Bedrock::PubSub::Subscription                     mOnChunkLoaded;
+    ::Bedrock::PubSub::Subscription                     mOnChunkDiscarded;
+    ::Bedrock::PubSub::Subscription                     mOnSaveGameDataSubscription;
+    ::WeakRef<::EntityRegistry>                         mEntityRegistry;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AutonomousActorManager();
 
 public:
     // member functions
@@ -53,32 +49,42 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::ActorManager>              actorManager
     );
 
+    MCNAPI ~AutonomousActorManager();
+
     MCNAPI void _onChunkDiscarded(::LevelChunk& levelChunk);
 
     MCNAPI void _onRemoveActorEntityReferences(::Actor& actor);
 
     MCNAPI void _saveAllAutonomousActors(::LevelStorage& levelStorage);
 
+    MCNAPI ::Actor* addAutonomousActorEntity(::Dimension& dimension, ::OwnerPtr<::EntityContext> entity);
+
     MCNAPI ::Actor*
     addAutonomousActorEntity(::IAddActorEntityProxy& addActorEntityProxy, ::OwnerPtr<::EntityContext> entity);
-
-    MCNAPI ::Actor* addAutonomousActorEntity(::Dimension& dimension, ::OwnerPtr<::EntityContext> entity);
 
     MCNAPI bool hasOwnedInactiveAutonomousActorWithUniqueID(::ActorUniqueID actorUniqueID) const;
 
     MCNAPI void loadAutonomousActorsFromDisk(::LevelStorage& levelStorage, ::ActorFactory& actorFactory);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void onLevelTearingDown();
+#endif
+
     MCNAPI void registerForLevelChunkEvents(::ILevelChunkEventManagerConnector& levelChunkEventManagerConnector);
 
     MCNAPI void registerLevelStorageManagerListener(::ILevelStorageManagerConnector& levelStorageManagerConnector);
+    // NOLINTEND
 
-    MCNAPI ~AutonomousActorManager();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AutonomousActorManager();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::gsl::not_null<::StackRefResult<::EntityRegistry>> const& entityRegistry,
         ::Bedrock::NotNullNonOwnerPtr<::ActorManager>              actorManager
     );
@@ -87,6 +93,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

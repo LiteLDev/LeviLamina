@@ -17,12 +17,12 @@ class ActivateToolNode : public ::BehaviorNode {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mBlockPos;
-    ::ll::TypedStorage<8, 8, ::Block const*> mStartingBlock;
-    ::ll::TypedStorage<1, 1, bool>           mRightMouseDown;
-    ::ll::TypedStorage<4, 4, int>            mDelayTicks;
-    ::ll::TypedStorage<4, 4, int>            mDelayCounter;
-    ::ll::TypedStorage<1, 1, bool>           mPreActionDone;
+    ::BlockPos     mBlockPos;
+    ::Block const* mStartingBlock;
+    bool           mRightMouseDown;
+    int            mDelayTicks;
+    int            mDelayCounter;
+    bool           mPreActionDone;
     // NOLINTEND
 
 public:
@@ -31,6 +31,8 @@ public:
     virtual ::BehaviorStatus tick(::Actor& owner) /*override*/;
 
     virtual void initializeFromDefinition(::Actor& owner) /*override*/;
+
+    virtual ~ActivateToolNode() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -42,7 +44,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
@@ -51,8 +53,6 @@ public:
     MCNAPI ::BehaviorStatus $tick(::Actor& owner);
 
     MCNAPI void $initializeFromDefinition(::Actor& owner);
-
-
     // NOLINTEND
 
 public:

@@ -6,7 +6,6 @@
 #include "mc/external/dcsctp/ErrorKind.h"
 #include "mc/external/dcsctp/SendPacketStatus.h"
 #include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/StrongAlias.h"
 #include "mc/external/webrtc/TaskQueueBase.h"
 
 // auto generated forward declare list
@@ -17,6 +16,7 @@ namespace dcsctp { class StreamIDTag; }
 namespace dcsctp { class TimeMs; }
 namespace dcsctp { class Timeout; }
 namespace webrtc { class Timestamp; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
@@ -25,7 +25,13 @@ class DcSctpSocketCallbacks {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual ~DcSctpSocketCallbacks();
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ~DcSctpSocketCallbacks() = default;
+#endif
 
     virtual void SendPacket(::webrtc::ArrayView<uchar const>);
 
@@ -88,13 +94,17 @@ public:
     // NOLINTBEGIN
     MCNAPI void $SendPacket(::webrtc::ArrayView<uchar const>);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::dcsctp::SendPacketStatus $SendPacketWithStatus(::webrtc::ArrayView<uchar const> data);
 
     MCNAPI ::std::unique_ptr<::dcsctp::Timeout> $CreateTimeout(::webrtc::TaskQueueBase::DelayPrecision precision);
+#endif
 
     MCNAPI ::std::unique_ptr<::dcsctp::Timeout> $CreateTimeout();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::dcsctp::TimeMs $TimeMillis();
+#endif
 
     MCNAPI ::webrtc::Timestamp $Now();
 
@@ -102,9 +112,11 @@ public:
 
     MCNAPI void $OnMessageReady();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $OnBufferedAmountLow(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id);
 
     MCNAPI void $OnTotalBufferedAmountLow();
+#endif
 
     MCNAPI void $OnLifecycleMessageFullySent(::dcsctp::LifecycleId lifecycle_id);
 
@@ -113,14 +125,14 @@ public:
     MCNAPI void $OnLifecycleMessageDelivered(::dcsctp::LifecycleId lifecycle_id);
 
     MCNAPI void $OnLifecycleEnd(::dcsctp::LifecycleId lifecycle_id);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

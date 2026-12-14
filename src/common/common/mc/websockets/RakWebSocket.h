@@ -10,6 +10,7 @@
 // auto generated forward declare list
 // clang-format off
 class RakWebSocketDataFrame;
+class TcpProxy;
 namespace RakNet { class BitStream; }
 // clang-format on
 
@@ -17,63 +18,57 @@ class RakWebSocket {
 public:
     // RakWebSocket inner types define
     enum class ConnectionState : int {
-        None               = 0,
-        CloseHandshake     = 1,
-        Starting           = 2,
-        Connecting         = 3,
-        OpenHandshakeInit  = 4,
-        OpenHandshakeAwait = 5,
-        OpenAndProcessing  = 6,
+        CS_NONE                 = 0,
+        CS_CLOSE_HANDSHAKE      = 1,
+        CS_STARTING             = 2,
+        CS_CONNECTING           = 3,
+        CS_OPEN_HANDSHAKE_INIT  = 4,
+        CS_OPEN_HANDSHAKE_AWAIT = 5,
+        CS_OPEN_AND_PROCESSING  = 6,
     };
 
-    enum class PacketDirection : int {
-        Inward   = 1,
-        Outward  = 2,
-        Bothways = 3,
+    enum class PacketDirection : LL_PLATVAL_CA(int, uint){
+        INWARD   = 1,
+        OUTWARD  = 2,
+        BOTHWAYS = 3,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>   mUnka772bf;
-    ::ll::UntypedStorage<8, 136> mUnk33094b;
-    ::ll::UntypedStorage<8, 288> mUnkf81a14;
-    ::ll::UntypedStorage<8, 32>  mUnka2158e;
-    ::ll::UntypedStorage<2, 2>   mUnkd89728;
-    ::ll::UntypedStorage<1, 1>   mUnk21496a;
-    ::ll::UntypedStorage<4, 4>   mUnk353334;
-    ::ll::UntypedStorage<8, 104> mUnk36f6f3;
-    ::ll::UntypedStorage<8, 32>  mUnkfd1b73;
-    ::ll::UntypedStorage<1, 1>   mUnkecfccb;
-    ::ll::UntypedStorage<8, 64>  mUnkbc67d8;
-    ::ll::UntypedStorage<8, 64>  mUnk5ab490;
-    ::ll::UntypedStorage<8, 64>  mUnk3451d4;
-    ::ll::UntypedStorage<8, 32>  mUnk722d36;
-    ::ll::UntypedStorage<8, 32>  mUnk24ea95;
-    ::ll::UntypedStorage<8, 32>  mUnk22fe6e;
-    ::ll::UntypedStorage<8, 32>  mUnk17ce67;
-    ::ll::UntypedStorage<8, 32>  mUnkc727dd;
-    ::ll::UntypedStorage<2, 2>   mUnkc7a25d;
-    ::ll::UntypedStorage<1, 1>   mUnk67328e;
-    ::ll::UntypedStorage<8, 32>  mUnk51b0b7;
-    ::ll::UntypedStorage<8, 32>  mUnkdcfdfe;
-    ::ll::UntypedStorage<8, 32>  mUnk11427b;
-    ::ll::UntypedStorage<8, 128> mUnk6c717f;
-    ::ll::UntypedStorage<8, 8>   mUnk9078fa;
-    ::ll::UntypedStorage<8, 24>  mUnkbcc85b;
-    ::ll::UntypedStorage<4, 4>   mUnk8a7ba4;
+    ::ll::UntypedStorage<8, 8>                                         mUnk8aa295;
+    ::ll::UntypedStorage<8, 136>                                       mUnk4ee207;
+    ::ll::UntypedStorage<8, 288>                                       mUnk1dbb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                     mUnk80a637;
+    ::ll::UntypedStorage<2, 2>                                         mUnkad17b2;
+    ::ll::UntypedStorage<1, 1>                                         mUnk21496a;
+    ::ll::UntypedStorage<4, 4>                                         mUnk214e73;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(104, 96)> mUnka5b9ad;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                     mUnk56d917;
+    ::ll::UntypedStorage<1, 1>                                         mUnkecfccb;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)>  mUnke59663;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)>  mUnk51fd29;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)>  mUnk8bf3be;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                     mUnka0e024;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                     mUnk8c8a7d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                     mUnk1d6b7c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                     mUnk85a3da;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                     mUnk9b658d;
+    ::ll::UntypedStorage<2, 2>                                         mUnk1801f8;
+    ::ll::UntypedStorage<1, 1>                                         mUnk67328e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                     mUnk6b53fe;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                     mUnkd34976;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                     mUnk16cc77;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 112)>                   mUnkbd8c38;
+    ::ll::UntypedStorage<8, 8>                                         mUnkeba024;
+    ::ll::UntypedStorage<8, 24>                                        mUnk112fd9;
+    ::ll::UntypedStorage<4, 4>                                         mUnk93b728;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RakWebSocket& operator=(RakWebSocket const&);
-    RakWebSocket(RakWebSocket const&);
-    RakWebSocket();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RakWebSocket() = default;
+    virtual ~RakWebSocket();
 
     virtual ::WSConnectionResult connect(::std::string const& uri, ::std::vector<::std::string> const& subProtocols);
 
@@ -97,13 +92,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RakWebSocket(::std::unique_ptr<::TcpProxy> proxy, bool isServer);
+#endif
+
     MCNAPI void _close(::CloseStatusCode code);
 
     MCNAPI void _fail(::std::string const& error, ::CloseStatusCode code);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::string _generateBase64SHA1Key(::std::string const& key);
 
     MCNAPI void _processDataFrames(::RakNet::BitStream& newIncoming);
+#endif
 
     MCNAPI bool
     _processPacket(::std::function<void(::RakNet::BitStream&)> const& processStep, bool acceptNewConnection);
@@ -115,6 +116,57 @@ public:
     MCNAPI bool _sendNonControlFrame(uchar const* payload, uint64 size, ::OpCode opCode);
 
     MCNAPI bool _sendTextFrame(::std::string const& text);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    _splitWebSocketURI(::std::string const& uri, ::std::string& scheme, ::std::string& host, ::std::string& path);
+
+    MCNAPI void _subProcessHttpResponse(::RakNet::BitStream& newIncoming);
+
+    MCNAPI bool _validateWebSocketURI();
+
+    MCNAPI void close(bool force, bool notifyHandler);
+
+    MCNAPI ::std::string getUri() const;
+
+    MCNAPI bool isDisconnected() const;
+
+    MCNAPI bool send(::std::string const& message);
+
+    MCNAPI bool sendBinary(uchar const* data, uint64 size);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RakWebSocket(::std::unique_ptr<::TcpProxy> proxy, bool isServer);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RakWebSocket& operator=(RakWebSocket const&);
+    RakWebSocket();
+    RakWebSocket(RakWebSocket const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::unique_ptr<::TcpProxy> proxy, bool isServer);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -133,7 +185,13 @@ public:
     MCNAPI void $setOnConnectedHandler(::std::function<void(::std::string const&)> const& handler);
 
     MCNAPI void $tick();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -3,7 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/client/gui/components/NinePatchLayer.h"
+#endif
 #include "mc/client/gui/controls/renderers/HoverRenderer.h"
+#if defined(LL_PLAT_A)
+#include "mc/client/gui/controls/renderers/MinecraftUICustomRenderer.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -19,12 +25,8 @@ class HoverTextRenderer : public ::HoverRenderer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mMaxWidth;
+    int mMaxWidth;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HoverTextRenderer();
 
 public:
     // virtual functions
@@ -35,6 +37,8 @@ public:
 
     virtual void
     render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl&, int) /*override*/;
+
+    virtual ~HoverTextRenderer() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -44,9 +48,15 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    HoverTextRenderer() = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::UIResolvedDef const& def);
+    MCNAPI void* $constructor(::UIResolvedDef const& def);
     // NOLINTEND
 
 public:
@@ -54,9 +64,10 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::shared_ptr<::UICustomRenderer> $clone() const;
 
-    MCAPI bool $update(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $update(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene);
 
-    MCAPI void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl&, int);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl&, int);
     // NOLINTEND
 
 public:

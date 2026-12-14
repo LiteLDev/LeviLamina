@@ -8,10 +8,4 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<1, 1> mUnk75c12e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WindChargeImpulse& operator=(WindChargeImpulse const&);
-    WindChargeImpulse(WindChargeImpulse const&);
-    WindChargeImpulse();
 };

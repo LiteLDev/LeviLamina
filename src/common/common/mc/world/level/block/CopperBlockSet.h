@@ -19,20 +19,32 @@ public:
     // clang-format on
 
     // CopperBlockSet inner types define
-    class HashedStringRef {
+    using CopperTypeBlocks = ::Bedrock::DenseEnumMap<::CopperType, ::CopperBlockSet::HashedStringRef, (::CopperType)4>;
+
+    class HashedStringRef : public ::ll::IndirectReturn<HashedStringRef> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::HashedString const*> mPtr;
+        ::HashedString const* mPtr;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit HashedStringRef(::HashedString const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        HashedStringRef();
         // NOLINTEND
     };
-
-    using CopperTypeBlocks = ::Bedrock::DenseEnumMap<::CopperType, ::CopperBlockSet::HashedStringRef, 4>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Bedrock::DenseEnumMap<::CopperType, ::CopperBlockSet::HashedStringRef, 4>> mBlocks;
-    ::ll::TypedStorage<8, 32, ::Bedrock::DenseEnumMap<::CopperType, ::CopperBlockSet::HashedStringRef, 4>> mWaxedBlocks;
+    ::ll::UntypedStorage<8, 32> mBlocks;
+    ::ll::UntypedStorage<8, 32> mWaxedBlocks;
     // NOLINTEND
 };

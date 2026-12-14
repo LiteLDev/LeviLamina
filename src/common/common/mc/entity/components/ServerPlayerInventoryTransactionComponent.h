@@ -11,6 +11,6 @@ struct ServerPlayerInventoryTransactionComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::InventoryPacketHandler>> mCurrentTransactions;
+    ::std::vector<::InventoryPacketHandler> mCurrentTransactions;
     // NOLINTEND
 };

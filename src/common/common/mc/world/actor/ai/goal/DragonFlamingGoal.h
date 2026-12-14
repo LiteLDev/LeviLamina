@@ -18,23 +18,17 @@ class DragonFlamingGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::EnderDragon&>   mDragon;
-    ::ll::TypedStorage<4, 4, int>              mGroundFlameAttackCount;
-    ::ll::TypedStorage<4, 4, int>              mCooldownTicks;
-    ::ll::TypedStorage<4, 4, int>              mFlameTicks;
-    ::ll::TypedStorage<4, 4, int>              mFlameDurationTicks;
-    ::ll::TypedStorage<4, 4, int>              mRoarTicks;
-    ::ll::TypedStorage<4, 4, int>              mRoarDurationTicks;
-    ::ll::TypedStorage<4, 4, ::EffectDuration> mSmokeDurationTicks;
-    ::ll::TypedStorage<4, 4, float>            mSmokeRadius;
-    ::ll::TypedStorage<4, 16, ::mce::Color>    mSmokeColor;
+    ::EnderDragon&   mDragon;
+    int              mGroundFlameAttackCount;
+    int              mCooldownTicks;
+    int              mFlameTicks;
+    int              mFlameDurationTicks;
+    int              mRoarTicks;
+    int              mRoarDurationTicks;
+    ::EffectDuration mSmokeDurationTicks;
+    float            mSmokeRadius;
+    ::mce::Color     mSmokeColor;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DragonFlamingGoal& operator=(DragonFlamingGoal const&);
-    DragonFlamingGoal(DragonFlamingGoal const&);
-    DragonFlamingGoal();
 
 public:
     // virtual functions
@@ -50,6 +44,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~DragonFlamingGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -59,9 +55,23 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DragonFlamingGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DragonFlamingGoal& operator=(DragonFlamingGoal const&);
+    DragonFlamingGoal();
+    DragonFlamingGoal(DragonFlamingGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
@@ -71,15 +81,13 @@ public:
 
     MCNAPI bool $canContinueToUse();
 
-    MCAPI void $start();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $start();
 
-    MCAPI void $stop();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $stop();
 
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

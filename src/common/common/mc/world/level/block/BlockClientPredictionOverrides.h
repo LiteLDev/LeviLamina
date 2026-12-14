@@ -5,5 +5,5 @@
 enum class BlockClientPredictionOverrides : uchar {
     BlockPlayerInteract = 0,
     BlockPlayerPlacing  = 1,
-    Count               = 7,
+    _Count              = 7,
 };

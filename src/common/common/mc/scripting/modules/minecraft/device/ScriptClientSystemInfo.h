@@ -19,26 +19,42 @@ class ScriptClientSystemInfo : public ::ScriptModuleMinecraft::ScriptSystemInfo 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mPlayerRef;
-    ::ll::TypedStorage<4, 4, ::PlatformType>   mPlatformType;
-    ::ll::TypedStorage<4, 4, int>              mMaxRenderDistance;
-    ::ll::TypedStorage<8, 32, ::std::string>   mLocale;
+    ::WeakEntityRef mPlayerRef;
+    ::PlatformType  mPlatformType;
+    int             mMaxRenderDistance;
+    ::std::string   mLocale;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptClientSystemInfo& operator=(ScriptClientSystemInfo const&);
-    ScriptClientSystemInfo();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScriptClientSystemInfo() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ScriptClientSystemInfo(::ScriptModuleMinecraft::ScriptClientSystemInfo const&);
-
     MCNAPI explicit ScriptClientSystemInfo(::Player const& player);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptClientSystemInfo(::ScriptModuleMinecraft::ScriptClientSystemInfo const&);
 
     MCNAPI ::ScriptModuleMinecraft::ScriptClientSystemInfo&
     operator=(::ScriptModuleMinecraft::ScriptClientSystemInfo&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptClientSystemInfo& operator=(ScriptClientSystemInfo const&);
+    ScriptClientSystemInfo();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptClientSystemInfo();
+#endif
     // NOLINTEND
 
 public:
@@ -50,9 +66,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptClientSystemInfo const&);
+    MCNAPI void* $constructor(::Player const& player);
 
-    MCNAPI void* $ctor(::Player const& player);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptClientSystemInfo const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

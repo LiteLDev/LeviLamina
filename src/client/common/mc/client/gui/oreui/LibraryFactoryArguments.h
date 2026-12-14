@@ -23,23 +23,47 @@ struct LibraryFactoryArguments {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::Path>                                           mPackagePath;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Gameface::ResourceHandlerBroker>>    mResourceHandlerBroker;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::ILiveViewCollectionConsumer>> mLiveViewConsumer;
-    ::ll::TypedStorage<8, 8, ::Gameface::TemporaryTextureHolder&>                     mTemporaryTextureHolder;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::mce::ShaderGroup>>         mShaderGroup;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::mce::RenderContext*>>                  mRenderContext;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::string_view)>>              mShowDebugToast;
-    ::ll::TypedStorage<8, 8, ::OreUI::DebugData&>                                     mDebugData;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect>>
-        mDebugSplitscreenInputRedirect;
+    ::Core::Path                                                        mPackagePath;
+    ::std::unique_ptr<::Gameface::ResourceHandlerBroker>                mResourceHandlerBroker;
+    ::std::unique_ptr<::OreUI::ILiveViewCollectionConsumer>             mLiveViewConsumer;
+    ::Gameface::TemporaryTextureHolder&                                 mTemporaryTextureHolder;
+    ::Bedrock::NonOwnerPointer<::mce::ShaderGroup>                      mShaderGroup;
+    ::gsl::not_null<::mce::RenderContext*>                              mRenderContext;
+    ::std::function<void(::std::string_view)>                           mShowDebugToast;
+    ::OreUI::DebugData&                                                 mDebugData;
+    ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect> mDebugSplitscreenInputRedirect;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~LibraryFactoryArguments();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     LibraryFactoryArguments& operator=(LibraryFactoryArguments const&);
-    LibraryFactoryArguments(LibraryFactoryArguments const&);
     LibraryFactoryArguments();
+#endif
+
+#if defined(LL_PLAT_A)
+    LibraryFactoryArguments& operator=(LibraryFactoryArguments const&);
+    LibraryFactoryArguments();
+    LibraryFactoryArguments(LibraryFactoryArguments const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace OreUI

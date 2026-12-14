@@ -6,5 +6,5 @@ enum class PortalAxis : int {
     Unknown = 0,
     X       = 1,
     Z       = 2,
-    Count   = 3,
+    _count  = 3,
 };

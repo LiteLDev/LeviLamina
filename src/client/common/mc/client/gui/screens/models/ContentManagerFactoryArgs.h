@@ -24,22 +24,47 @@ struct ContentManagerFactoryArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ILevelListCache&>                                                mLevelListCache;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager> const>      mWorldTemplateManager;
-    ::ll::TypedStorage<8, 8, ::IResourcePackRepository&>                                        mResourcePackRepository;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&>                                            mResourcePackManager;
-    ::ll::TypedStorage<8, 8, ::PackManifestFactory&>                                            mPackManifestFactory;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>>             mEntitlementManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const> const> mContentTierManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::StoreCatalogRepository> const>    mStoreCatalog;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ContentCatalogService> const>     mContentCatalogService;
-    ::ll::TypedStorage<8, 8, ::ClientPackSourceFactory&>                                        mPackSourceFactory;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager> const>     mFilePathManager;
+    ::ILevelListCache&                                               mLevelListCache;
+    ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager> const      mWorldTemplateManager;
+    ::IResourcePackRepository&                                       mResourcePackRepository;
+    ::ResourcePackManager&                                           mResourcePackManager;
+    ::PackManifestFactory&                                           mPackManifestFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>             mEntitlementManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const> const mContentTierManager;
+    ::Bedrock::NotNullNonOwnerPtr<::StoreCatalogRepository> const    mStoreCatalog;
+    ::Bedrock::NotNullNonOwnerPtr<::ContentCatalogService> const     mContentCatalogService;
+    ::ClientPackSourceFactory&                                       mPackSourceFactory;
+    ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager> const     mFilePathManager;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ContentManagerFactoryArgs();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     ContentManagerFactoryArgs& operator=(ContentManagerFactoryArgs const&);
-    ContentManagerFactoryArgs(ContentManagerFactoryArgs const&);
     ContentManagerFactoryArgs();
+#endif
+
+#if defined(LL_PLAT_A)
+    ContentManagerFactoryArgs& operator=(ContentManagerFactoryArgs const&);
+    ContentManagerFactoryArgs();
+    ContentManagerFactoryArgs(ContentManagerFactoryArgs const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };

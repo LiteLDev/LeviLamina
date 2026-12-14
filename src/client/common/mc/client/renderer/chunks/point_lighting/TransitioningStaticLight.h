@@ -11,11 +11,11 @@ struct TransitioningStaticLight {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::Brightness> mCurrentEmission;
-    ::ll::TypedStorage<1, 1, ::Brightness> mNextEmission;
-    ::ll::TypedStorage<1, 1, ::Brightness> mTargetEmission;
-    ::ll::TypedStorage<1, 1, ::Brightness> mBaseEmission;
-    ::ll::TypedStorage<1, 1, bool>         mGated;
+    ::Brightness mCurrentEmission;
+    ::Brightness mNextEmission;
+    ::Brightness mTargetEmission;
+    ::Brightness mBaseEmission;
+    bool         mGated;
     // NOLINTEND
 };
 

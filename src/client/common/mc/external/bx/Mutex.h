@@ -8,7 +8,12 @@ class Mutex {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 64, uchar[64]> m_internal;
+#if defined(LL_PLAT_C)
+    uchar m_internal[64];
+#endif
+#if defined(LL_PLAT_A)
+    alignas(16) uchar m_internal[64];
+#endif
     // NOLINTEND
 
 public:
@@ -16,23 +21,31 @@ public:
     // NOLINTBEGIN
     MCNAPI Mutex();
 
+    MCNAPI ~Mutex();
+
     MCNAPI void lock();
 
     MCNAPI void unlock();
+    // NOLINTEND
 
-    MCNAPI ~Mutex();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Mutex(::bx::Mutex const&) = default;
+
+    ::bx::Mutex& operator=(::bx::Mutex const&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

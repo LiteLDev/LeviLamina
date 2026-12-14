@@ -46,8 +46,15 @@ public:
     MCNAPI static ::std::optional<::Vec3>
     getPos(::Mob& mob, int xzDist, int yDist, int tries, ::SolidityCheckType blockTest);
 
-    MCAPI static ::std::optional<::Vec3>
-    getPosAvoid(::Mob& mob, int xzDist, int yDist, ::Vec3 const& avoidPos, ::SolidityCheckType blockTest, int tries);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::optional<::Vec3> getPosAvoid(
+        ::Mob&              mob,
+        int                 xzDist,
+        int                 yDist,
+        ::Vec3 const&       avoidPos,
+        ::SolidityCheckType blockTest,
+        int                 tries
+    );
 
     MCNAPI static ::std::optional<::Vec3> getPosInDirection(
         ::Mob&              mob,
@@ -63,5 +70,13 @@ public:
     );
 
     MCNAPI static ::std::optional<::Vec3> getPosTowards(::Mob& mob, int xzDist, int yDist, ::Vec3 const& towardsPos);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::Vec3>
+    getPosTowards(::Random& random, ::Mob& mob, int xzDist, int yDist, ::Vec3 const& towardsPos);
+
+    MCNAPI static ::std::optional<::Vec3>
+    getSpawnPos(::BlockSource& region, ::Random& random, ::Vec3 const& inPos, int xzDist, int yDist, int numAttempts);
+#endif
     // NOLINTEND
 };

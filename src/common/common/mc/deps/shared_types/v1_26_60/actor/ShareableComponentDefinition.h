@@ -24,34 +24,40 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::SharedTypes::Legacy::ItemDescriptor> mItemDescriptor;
-        ::ll::TypedStorage<4, 4, int>                                    mWantAmount;
-        ::ll::TypedStorage<4, 4, int>                                    mSurplusAmount;
-        ::ll::TypedStorage<4, 4, int>                                    mMaxAmount;
-        ::ll::TypedStorage<4, 4, int>                                    mPickupLimit;
-        ::ll::TypedStorage<8, 32, ::std::string>                         mStringCraftInto;
-        ::ll::TypedStorage<4, 4, int>                                    mItemPriority;
-        ::ll::TypedStorage<1, 1, bool>                                   mAdmire;
-        ::ll::TypedStorage<1, 1, bool>                                   mBarter;
-        ::ll::TypedStorage<1, 1, bool>                                   mStoredInInventory;
-        ::ll::TypedStorage<1, 1, bool>                                   mConsumeItem;
-        ::ll::TypedStorage<1, 1, bool>                                   mPickupOnly;
+        ::SharedTypes::Legacy::ItemDescriptor mItemDescriptor;
+        int                                   mWantAmount;
+        int                                   mSurplusAmount;
+        int                                   mMaxAmount;
+        int                                   mPickupLimit;
+        ::std::string                         mStringCraftInto;
+        int                                   mItemPriority;
+        bool                                  mAdmire;
+        bool                                  mBarter;
+        bool                                  mStoredInInventory;
+        bool                                  mConsumeItem;
+        bool                                  mPickupOnly;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ShareableData(ShareableData const&);
-        ShareableData();
 
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~ShareableData();
+
+#if !defined(LL_PLAT_A)
         MCNAPI ::SharedTypes::v1_26_60::ShareableComponentDefinition::ShareableData&
         operator=(::SharedTypes::v1_26_60::ShareableComponentDefinition::ShareableData const&);
+#endif
 
         MCNAPI bool operator==(::SharedTypes::v1_26_60::ShareableComponentDefinition::ShareableData const&) const;
+        // NOLINTEND
 
-        MCNAPI ~ShareableData();
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ShareableData();
+        ShareableData(ShareableData const&);
+#endif
         // NOLINTEND
 
     public:
@@ -63,20 +69,19 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_60::ShareableComponentDefinition::ShareableData>>
-                                   mItems;
-    ::ll::TypedStorage<1, 1, bool> mShareAllItems;
-    ::ll::TypedStorage<4, 4, int>  mAllItemWantAmount;
-    ::ll::TypedStorage<4, 4, int>  mAllItemSurplusAmount;
-    ::ll::TypedStorage<4, 4, int>  mAllItemMaxAmount;
-    ::ll::TypedStorage<1, 1, bool> mSingularPickup;
+    ::std::vector<::SharedTypes::v1_26_60::ShareableComponentDefinition::ShareableData> mItems;
+    bool                                                                                mShareAllItems;
+    int                                                                                 mAllItemWantAmount;
+    int                                                                                 mAllItemSurplusAmount;
+    int                                                                                 mAllItemMaxAmount;
+    bool                                                                                mSingularPickup;
     // NOLINTEND
 
 public:
@@ -85,6 +90,10 @@ public:
     MCNAPI void addShareable(::SharedTypes::v1_26_60::ShareableComponentDefinition::ShareableData const& shareable);
 
     MCNAPI void addShareableByName(::SharedTypes::Legacy::ItemDescriptor const& itemDescriptor);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ShareableComponentDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -96,7 +105,25 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static int const& DEFAULT_ALL_ITEMS_MAX_AMOUNT();
+
+    MCNAPI static int const& DEFAULT_ALL_ITEMS_WANT_AMOUNT();
+
+    MCNAPI static int const& DEFAULT_ALL_ITEM_SURPLUS_AMOUNT();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

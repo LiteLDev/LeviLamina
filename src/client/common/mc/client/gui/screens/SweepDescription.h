@@ -15,14 +15,30 @@ struct SweepDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                     origin;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                     dirOrigin;
-    ::ll::TypedStorage<4, 4, float>                           halfAngleCos;
-    ::ll::TypedStorage<1, 1, ::ui::CardinalDirection>         direction;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::UIControl>> ignoreControl;
-    ::ll::TypedStorage<1, 1, bool>                            canWrap;
-    ::ll::TypedStorage<1, 1, bool>                            respectClipping;
-    ::ll::TypedStorage<4, 16, ::RectangleArea>                controlBoundary;
-    ::ll::TypedStorage<4, 16, ::RectangleArea>                sweepBoundary;
+    ::glm::vec2                    origin;
+    ::glm::vec2                    dirOrigin;
+    float                          halfAngleCos;
+    ::ui::CardinalDirection        direction;
+    ::std::shared_ptr<::UIControl> ignoreControl;
+    bool                           canWrap;
+    bool                           respectClipping;
+    ::RectangleArea                controlBoundary;
+    ::RectangleArea                sweepBoundary;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~SweepDescription();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

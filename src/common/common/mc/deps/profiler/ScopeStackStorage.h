@@ -8,15 +8,18 @@ class ScopeStackStorage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnk1b8b6b;
-    ::ll::UntypedStorage<8, 8> mUnkf6d55c;
+    ::ll::UntypedStorage<1, 1> mUnkf1fad5;
+    ::ll::UntypedStorage<8, 8> mUnk6bfee7;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScopeStackStorage& operator=(ScopeStackStorage const&);
-    ScopeStackStorage(ScopeStackStorage const&);
     ScopeStackStorage();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Bedrock::Profile

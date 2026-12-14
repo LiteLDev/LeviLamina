@@ -3,10 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/string/BasicStackString.h"
-#include "mc/platform/Result.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/resource_processing/PreloadState.h"
+#endif
 #include "mc/resources/PackAccessAssetGenerationResult.h"
+#if defined(LL_PLAT_A)
+#include "mc/resources/PackAccessState.h"
+#endif
 #include "mc/resources/PackAccessStrategyType.h"
 
 // auto generated forward declare list
@@ -14,28 +18,31 @@
 class ContentIdentity;
 class PackAssetSet;
 class ResourceLocation;
-struct StreamableAssetSource;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Bedrock::Resources { class PreloadedPathHandle; }
 namespace Bedrock::Resources::Archive { class Reader; }
 namespace Core { class FileHandlePool; }
 namespace Core { class Path; }
 namespace Core { class PathView; }
+namespace Core { template <typename T0> class PathBuffer; }
+#if defined(LL_PLAT_A)
+struct EncryptedAssetInfo;
+#endif
+struct StreamableAssetSource;
 // clang-format on
 
 class PackAccessStrategy {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk962cf5;
-    ::ll::UntypedStorage<8, 16> mUnk2ff3dc;
-    ::ll::UntypedStorage<8, 16> mUnkb0ada6;
-    // NOLINTEND
+    // PackAccessStrategy inner types define
+    using EnumerationCallback = ::std::function<void(::Core::Path const&)>;
 
 public:
-    // prevent constructor by default
-    PackAccessStrategy& operator=(PackAccessStrategy const&);
-    PackAccessStrategy(PackAccessStrategy const&);
-    PackAccessStrategy();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 16>                     mUnk12f9ee;
+    ::ll::UntypedStorage<8, 16>                     mUnk99e0cf;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 152)> LL_PLATVAL_CA(mUnk73498d, mUnk2da800);
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -109,10 +116,49 @@ public:
         ::gsl::not_null<::std::shared_ptr<::Core::FileHandlePool>> handlePool
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _clearAssetSet();
+
+    MCNAPI void _forEachInAssetSet(::std::function<void(::Core::Path const&)> callback) const;
+
+    MCNAPI ::EncryptedAssetInfo const* _getEncryptedAssetInfo(::Core::PathView const& path) const;
+
+    MCNAPI ::Bedrock::Resources::PreloadState _getPreloaded(
+        ::Core::PathView const& packRelativePath,
+        ::Core::PathView const& archivePath,
+        ::std::string&          result
+    ) const;
+
+    MCNAPI ::Bedrock::Resources::PreloadState _hasPreloaded(::Core::PathView const& packRelativePath) const;
+
+    MCNAPI ::Bedrock::Resources::PreloadState
+    _hasPreloadedFallback(::Core::Path const& packRelativePath, ::Core::Path const& archivePath) const;
+
+    MCNAPI bool _isInAssetSet(::Core::PathView const& path) const;
+
+    MCNAPI bool _isInAssetSetCaseInsensative(::Core::PathView const& path) const;
+
+    MCNAPI void _setAccessState(::PackAccessState state);
+
+    MCNAPI ::PackAccessState getAccessState() const;
+
+    MCNAPI bool hasGeneratedAssetSet() const;
+
+    MCNAPI bool isAssetSetEmpty() const;
+#endif
+
     MCNAPI ::Bedrock::Resources::PreloadedPathHandle preloadArchive(::Core::Path const& packRelativePath) const;
 
     MCNAPI ::std::vector<::Bedrock::Resources::PreloadedPathHandle>
     preloadPath(::Core::Path const& packRelativePath) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PackAccessStrategy& operator=(PackAccessStrategy const&);
+    PackAccessStrategy();
+    PackAccessStrategy(PackAccessStrategy const&);
     // NOLINTEND
 
 public:
@@ -128,7 +174,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::PackAssetSet>&&                        assetSet,
         ::gsl::not_null<::std::shared_ptr<::Core::FileHandlePool>> handlePool
     );
@@ -137,7 +183,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -165,8 +211,6 @@ public:
 
     MCNAPI ::std::vector<::Bedrock::Resources::PreloadedPathHandle>
     $_preloadSubFolders(::Core::Path const& packRelativePath) const;
-
-
     // NOLINTEND
 
 public:

@@ -11,7 +11,7 @@ struct SwampSurfaceSettings : public ::SharedTypes::v1_21_100::SurfaceBuilder::D
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mMaxPuddleDepthBelowSeaLevel;
+    int mMaxPuddleDepthBelowSeaLevel;
     // NOLINTEND
 };
 

@@ -16,17 +16,33 @@ class SortedMeshDrawList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::DrawsByRenderController>> mDrawsByRenderController;
+    ::std::vector<::DrawsByRenderController> mDrawsByRenderController;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void clear();
+#endif
+
     MCNAPI ::DrawsByTexture* getDraw(
         ::RenderController const*     renderController,
         ::mce::MaterialPtr const&     materialPtr,
         ::mce::Mesh*                  mesh,
         ::ClientPBRTextureData const& textures
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~SortedMeshDrawList();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

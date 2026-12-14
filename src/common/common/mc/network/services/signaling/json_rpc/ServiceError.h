@@ -8,43 +8,56 @@ class ServiceError {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                              mNameSpace;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mCode;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mMessage;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::std::string>>   mCustomData;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>             mStackTrace;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::JsonRpc::ServiceError>> mInnerError;
+    ::std::string                              mNameSpace;
+    ::std::string                              mCode;
+    ::std::string                              mMessage;
+    ::std::map<::std::string, ::std::string>   mCustomData;
+    ::std::optional<::std::string>             mStackTrace;
+    ::std::shared_ptr<::JsonRpc::ServiceError> mInnerError;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ServiceError& operator=(ServiceError const&);
-    ServiceError();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ServiceError(::JsonRpc::ServiceError&&);
-
     MCNAPI ServiceError(::JsonRpc::ServiceError const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ServiceError(::JsonRpc::ServiceError&&);
+#endif
+
+    MCNAPI ~ServiceError();
 
     MCNAPI bool operator==(::JsonRpc::ServiceError const& rhs) const;
 
-    MCNAPI ~ServiceError();
+#if defined(LL_PLAT_A)
+    MCNAPI ::JsonRpc::ServiceError& operator=(::JsonRpc::ServiceError const&);
+
+    MCNAPI ::JsonRpc::ServiceError& operator=(::JsonRpc::ServiceError&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ServiceError& operator=(ServiceError const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::JsonRpc::ServiceError&&);
+    MCNAPI void* $constructor(::JsonRpc::ServiceError const&);
 
-    MCNAPI void* $ctor(::JsonRpc::ServiceError const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::JsonRpc::ServiceError&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

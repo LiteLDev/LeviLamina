@@ -3,12 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/renderer/DynamicImageResourceManager.h"
 #include "mc/client/renderer/ImageBufferResourceManager.h"
-#include "mc/client/renderer/ImageResourceManager.h"
 #include "mc/client/renderer/TickingTextures.h"
-#include "mc/deps/core_graphics/ResourceManagerTracker.h"
-#include "mc/deps/minecraft_renderer/resources/ImmediateBufferResourceService.h"
 #include "mc/deps/minecraft_renderer/resources/TextureResourceService.h"
 #include "mc/deps/minecraft_renderer/resources/mcr/DynamicTextureResourceManager.h"
 
@@ -24,30 +20,34 @@ class MinecraftGameplayGraphicsResources {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::ImageResourceManager>                                    mImageResources;
-    ::ll::TypedStorage<8, 8, ::cg::ResourceManagerTracker<::ImageResourceManager>>       mImageResourceTracker;
-    ::ll::TypedStorage<8, 16, ::ImageBufferResourceManager>                              mItemAtlasResources;
-    ::ll::TypedStorage<8, 8, ::cg::ResourceManagerTracker<::ImageBufferResourceManager>> mSharedImageBufferAtlasTracker;
-    ::ll::TypedStorage<8, 16, ::DynamicImageResourceManager>                             mDynamicImageResourceManager;
-    ::ll::TypedStorage<8, 8, ::cg::ResourceManagerTracker<::DynamicImageResourceManager>> mDynamicImageTracker;
-    ::ll::TypedStorage<8, 8, ::TickingTextures>                                           mTickingTextures;
-    ::ll::TypedStorage<8, 16, ::mcr::DynamicTextureResourceManager>                       mDynamicTextures;
-    ::ll::TypedStorage<8, 568, ::mce::TextureResourceService>                             mTextureResourceService;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::mce::BufferResourceService>>            mBufferResourceService;
-    ::ll::TypedStorage<8, 576, ::mce::ImmediateBufferResourceService>              mImmediateBufferResourceService;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::RuntimeLocalLightingConfig const>> mRuntimeLocalLightingConfig;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 64)>                      mImageResources;
+    ::ll::UntypedStorage<8, 8>                                          mImageResourceTracker;
+    ::ImageBufferResourceManager                                        mItemAtlasResources;
+    ::ll::UntypedStorage<8, 8>                                          mSharedImageBufferAtlasTracker;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 16)>                      mDynamicImageResourceManager;
+    ::ll::UntypedStorage<8, 8>                                          mDynamicImageTracker;
+    ::TickingTextures                                                   mTickingTextures;
+    ::mcr::DynamicTextureResourceManager                                mDynamicTextures;
+    ::mce::TextureResourceService                                       mTextureResourceService;
+    ::std::shared_ptr<::mce::BufferResourceService>                     mBufferResourceService;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(416, 576)> mImmediateBufferResourceService;
+    ::std::weak_ptr<::RuntimeLocalLightingConfig const>                 mRuntimeLocalLightingConfig;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftGameplayGraphicsResources();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit MinecraftGameplayGraphicsResources(::mce::RenderContext& renderContext);
+#endif
+
+    MCNAPI ~MinecraftGameplayGraphicsResources();
 
     MCNAPI void cleanImageCachesForActiveResourcePackChange();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void deviceLost();
+#endif
 
     MCNAPI void flushResourceService();
 
@@ -57,18 +57,40 @@ public:
 
     MCNAPI void resume();
 
-    MCNAPI ~MinecraftGameplayGraphicsResources();
+#if defined(LL_PLAT_A)
+    MCNAPI bool servicesAreEnabled() const;
+
+    MCNAPI void suspend();
+
+    MCNAPI void tickUpdate();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    explicit MinecraftGameplayGraphicsResources(::mce::RenderContext& renderContext);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftGameplayGraphicsResources();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::mce::RenderContext& renderContext);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::mce::RenderContext& renderContext);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

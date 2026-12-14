@@ -20,20 +20,14 @@ struct MinecraftScreenModelContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IMinecraftGame&>                                          mMinecraft;
-    ::ll::TypedStorage<8, 8, ::ILayoutServiceProvider&>                                  mLayoutServiceProvider;
-    ::ll::TypedStorage<8, 8, ::IClientInstance&>                                         mClient;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IAdvancedGraphicsOptions>> mAdvancedGraphicsOptions;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ISceneStack>>              mSceneStack;
-    ::ll::TypedStorage<8, 8, ::SceneFactory&>                                            mSceneFactory;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IScreenCapabilities>>                   mCapabilities;
+    ::IMinecraftGame&                                         mMinecraft;
+    ::ILayoutServiceProvider&                                 mLayoutServiceProvider;
+    ::IClientInstance&                                        mClient;
+    ::Bedrock::NotNullNonOwnerPtr<::IAdvancedGraphicsOptions> mAdvancedGraphicsOptions;
+    ::Bedrock::NotNullNonOwnerPtr<::ISceneStack>              mSceneStack;
+    ::SceneFactory&                                           mSceneFactory;
+    ::std::unique_ptr<::IScreenCapabilities>                  mCapabilities;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftScreenModelContext& operator=(MinecraftScreenModelContext const&);
-    MinecraftScreenModelContext(MinecraftScreenModelContext const&);
-    MinecraftScreenModelContext();
 
 public:
     // member functions
@@ -42,8 +36,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftScreenModelContext& operator=(MinecraftScreenModelContext const&);
+    MinecraftScreenModelContext();
+    MinecraftScreenModelContext(MinecraftScreenModelContext const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -8,6 +8,7 @@ class Block;
 // clang-format on
 
 namespace Heightmap {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool motionBlocking(::Block const& state);

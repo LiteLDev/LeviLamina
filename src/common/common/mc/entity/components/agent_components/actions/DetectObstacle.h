@@ -8,14 +8,8 @@ struct DetectObstacle {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnk95b9ff;
+    ::ll::UntypedStorage<1, 1> mUnk2a4c72;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DetectObstacle& operator=(DetectObstacle const&);
-    DetectObstacle(DetectObstacle const&);
-    DetectObstacle();
 };
 
 } // namespace AgentComponents::Actions

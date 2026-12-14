@@ -8,6 +8,7 @@ namespace Scripting { class ModuleBindingBuilder; }
 // clang-format on
 
 namespace ScriptModuleDebugUtilities::ScriptDebugShapes {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void bind(::Scripting::ModuleBindingBuilder& moduleBuilder);

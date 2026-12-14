@@ -19,21 +19,15 @@ class StructureTemplateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                    mFormatVersion;
-    ::ll::TypedStorage<4, 4, ::NeighborAwareBlockUpgradeVersionType> mNeighborAwareBlockUpgradeVersion;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                            mSize;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                            mStructureWorldOrigin;
-    ::ll::TypedStorage<8, 24, ::std::vector<int>>                    mBlockIndices;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<int>>>   mExtraBlockIndices;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::StructureBlockPalette>> mPalettes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::CompoundTag>>>              mEntityData;
+    int                                                          mFormatVersion;
+    ::NeighborAwareBlockUpgradeVersionType                       mNeighborAwareBlockUpgradeVersion;
+    ::BlockPos                                                   mSize;
+    ::BlockPos                                                   mStructureWorldOrigin;
+    ::std::vector<int>                                           mBlockIndices;
+    ::std::optional<::std::vector<int>>                          mExtraBlockIndices;
+    ::std::unordered_map<::std::string, ::StructureBlockPalette> mPalettes;
+    ::std::vector<::std::unique_ptr<::CompoundTag>>              mEntityData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StructureTemplateData& operator=(StructureTemplateData const&);
-    StructureTemplateData(StructureTemplateData const&);
-    StructureTemplateData();
 
 public:
     // virtual functions
@@ -60,17 +54,51 @@ public:
 
     MCNAPI void clear();
 
-    MCAPI ::StructureBlockPalette const* getPalette(::std::string const& name) const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unordered_map<::std::string, ::StructureBlockPalette> const& getAllPalettes() const;
 
+    MCNAPI ::std::vector<int> const& getBlockIndices() const;
+
+    MCNAPI int getExtraBlockIndex(uint64 blockIndex) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI ::StructureBlockPalette const* getPalette(::std::string const& name) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::BlockPos const& getSize() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool load(::CompoundTag const& tag);
 
     MCNAPI ::StructureTemplateData& operator=(::StructureTemplateData&&);
 
     MCNAPI bool operator==(::StructureTemplateData const& other) const;
+#endif
 
     MCNAPI ::std::unique_ptr<::CompoundTag> save(::StructureCompression compression) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI void setBlockIndices(::std::vector<int> blockIndices);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StructureTemplateData() = default;
+
+    StructureTemplateData(::StructureTemplateData const&) = default;
+
+    StructureTemplateData(::StructureTemplateData&&) = default;
+
+    ::StructureTemplateData& operator=(::StructureTemplateData const&) = default;
+
+#if defined(LL_PLAT_A)
+    ::StructureTemplateData& operator=(::StructureTemplateData&&) = default;
+#endif
     // NOLINTEND
 
 public:
@@ -88,15 +116,17 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::std::string const& DEFAULT_PALETTE_NAME();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string const& DEFAULT_PALETTE_NAME();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static int const& NO_BLOCK_INDEX_VALUE();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

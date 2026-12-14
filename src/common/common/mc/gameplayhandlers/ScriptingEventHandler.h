@@ -5,16 +5,22 @@
 // auto generated inclusion list
 #include "mc/gameplayhandlers/CoordinatorResult.h"
 #include "mc/gameplayhandlers/GameplayHandler.h"
-#include "mc/gameplayhandlers/GameplayHandlerResult.h"
-#include "mc/world/events/MutableScriptingGameplayEvent.h"
-#include "mc/world/events/ScriptingGameplayEvent.h"
+
+// auto generated forward declare list
+// clang-format off
+template <typename T0> struct GameplayHandlerResult;
+template <typename T0> struct MutableScriptingGameplayEvent;
+template <typename T0> struct ScriptingGameplayEvent;
+// clang-format on
 
 class ScriptingEventHandler : public ::GameplayHandler {
 public:
     // ScriptingEventHandler inner types define
+#if !defined(LL_PLAT_A)
     using EventTypes = ::entt::type_list<
         ::MutableScriptingGameplayEvent<::CoordinatorResult>,
         ::ScriptingGameplayEvent<::CoordinatorResult> const>;
+#endif
 
 public:
     // virtual functions

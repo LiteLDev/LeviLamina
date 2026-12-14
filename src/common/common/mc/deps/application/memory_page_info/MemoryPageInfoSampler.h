@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/application/memory_page_info/MemoryPageInfo.h"
-#include "mc/platform/brstd/copyable_function.h"
 
 // auto generated forward declare list
 // clang-format off
 class TaskGroup;
+namespace brstd { template <typename T0> class copyable_function; }
 // clang-format on
 
 namespace Memory {
@@ -21,27 +21,63 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::brstd::copyable_function<::Memory::MemoryPageInfo()>> mProvider;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                          mTaskGroup;
-    ::ll::TypedStorage<1, 1, ::std::atomic<bool>>                                     mHasCachedInfo;
-    ::ll::TypedStorage<8, 8, ::std::atomic<::Memory::MemoryPageInfo>>                 mCachedInfo;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mProvider;
+    ::std::unique_ptr<::TaskGroup>                 mTaskGroup;
+    ::std::atomic<bool>                            mHasCachedInfo;
+    ::std::atomic<::Memory::MemoryPageInfo>        mCachedInfo;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void start();
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MemoryPageInfoSampler(::brstd::copyable_function<::Memory::MemoryPageInfo()> provider);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ~MemoryPageInfoSampler();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void onFlightingUpdated(bool enableSampling);
+#endif
+
+#if !defined(LL_PLAT_S)
+    MCNAPI void start();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit MemoryPageInfoSampler(::brstd::copyable_function<::Memory::MemoryPageInfo()> provider);
+#endif
+
+#if defined(LL_PLAT_S)
+    ~MemoryPageInfoSampler() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MemoryPageInfoSampler();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::brstd::copyable_function<::Memory::MemoryPageInfo()> provider);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

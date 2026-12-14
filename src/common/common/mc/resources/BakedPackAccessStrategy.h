@@ -3,10 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/string/BasicStackString.h"
-#include "mc/platform/Result.h"
-#include "mc/platform/brstd/function_ref.h"
 #include "mc/resources/PackAccessAssetGenerationResult.h"
 #include "mc/resources/PackAccessStrategy.h"
 #include "mc/resources/PackAccessStrategyType.h"
@@ -14,36 +11,33 @@
 // auto generated forward declare list
 // clang-format off
 class ResourceLocation;
-struct StreamableAssetSource;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Bedrock::Resources { class BrpakIndex; }
 namespace Bedrock::Resources { struct BrpakIndexEntry; }
 namespace Core { class FileHandlePool; }
 namespace Core { class Path; }
 namespace Core { class PathView; }
+namespace Core { template <typename T0> class PathBuffer; }
+namespace brstd { template <typename T0, typename T1> class function_ref; }
+struct StreamableAssetSource;
 // clang-format on
 
 class BakedPackAccessStrategy : public ::PackAccessStrategy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mUnk8333dc;
-    ::ll::UntypedStorage<8, 32> mUnkb688cc;
-    ::ll::UntypedStorage<8, 32> mUnk8710a2;
-    ::ll::UntypedStorage<8, 16> mUnk7549d9;
-    ::ll::UntypedStorage<8, 32> mUnk993a95;
-    ::ll::UntypedStorage<8, 64> mUnkf4b592;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)> mUnk51c2ab;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk35a66c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka436cd;
+    ::ll::UntypedStorage<8, 16>                    mUnk4a9271;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkaedee4;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnke988d5;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BakedPackAccessStrategy& operator=(BakedPackAccessStrategy const&);
-    BakedPackAccessStrategy(BakedPackAccessStrategy const&);
-    BakedPackAccessStrategy();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BakedPackAccessStrategy() /*override*/ = default;
+    virtual ~BakedPackAccessStrategy() /*override*/;
 
     virtual uint64 getPackSize() const /*override*/;
 
@@ -98,12 +92,26 @@ public:
     MCNAPI void _forEachEntry(
         ::brstd::function_ref<void(::std::string const&, ::Bedrock::Resources::BrpakIndexEntry const&)> callback
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Core::Path const& getBrpakFilePath() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BakedPackAccessStrategy& operator=(BakedPackAccessStrategy const&);
+    BakedPackAccessStrategy();
+    BakedPackAccessStrategy(BakedPackAccessStrategy const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string _getParentDirectory(::std::string const& path);
+#endif
 
     MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>
     _normalizeEntryPath(::Core::PathView const& path);
@@ -112,13 +120,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ResourceLocation const&                                  packLocation,
         ::Core::Path                                               brpakPath,
         ::std::shared_ptr<::Bedrock::Resources::BrpakIndex const>  index,
         ::gsl::not_null<::std::shared_ptr<::Core::FileHandlePool>> handlePool,
         ::std::string                                              subPath
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -157,7 +171,13 @@ public:
 
     MCNAPI ::Bedrock::Result<::StreamableAssetSource>
     $getStreamableSource(::Core::Path const& packRelativePath, ::std::optional<::Core::PathView> tempDirectory) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

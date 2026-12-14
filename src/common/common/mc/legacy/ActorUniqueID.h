@@ -2,11 +2,18 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace mce { class UUID; }
+#endif
+// clang-format on
+
 struct ActorUniqueID {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, int64> rawID;
+    int64 rawID;
     // NOLINTEND
 
 public:
@@ -18,8 +25,24 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorUniqueID() = default;
+
+    explicit ActorUniqueID(int64 const);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ActorUniqueID fromUUID(::mce::UUID const& uuid);
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::ActorUniqueID const& INVALID_ID();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::ActorUniqueID const& INVALID_ID();
     // NOLINTEND
 };

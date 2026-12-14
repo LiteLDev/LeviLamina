@@ -8,14 +8,15 @@
 // auto generated forward declare list
 // clang-format off
 class UIControl;
+class UIResolvedDef;
 // clang-format on
 
 class UIAnimUV : public ::UIAnim {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::glm::vec2> mFromUV;
-    ::ll::TypedStorage<4, 8, ::glm::vec2> mToUV;
+    ::glm::vec2 mFromUV;
+    ::glm::vec2 mToUV;
     // NOLINTEND
 
 public:
@@ -26,6 +27,20 @@ public:
     virtual bool tick(::UIControl& ownerControl, float const deltaTime) /*override*/;
 
     virtual void _reset(::UIControl& ownerControl) /*override*/;
+
+    virtual ~UIAnimUV() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit UIAnimUV(::UIResolvedDef const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIAnimUV();
     // NOLINTEND
 
 public:
@@ -36,5 +51,13 @@ public:
     MCNAPI bool $tick(::UIControl& ownerControl, float const deltaTime);
 
     MCNAPI void $_reset(::UIControl& ownerControl);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -4,8 +4,17 @@
 
 // auto generated inclusion list
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#endif
 #include "mc/server/commands/CommandItem.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/server/commands/CommandSelector.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandSelectorBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -18,8 +27,8 @@ class EquipCommand : public ::Command {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::CommandSelector<::Actor>> mTargets;
-    ::ll::TypedStorage<8, 8, ::CommandItem>                mItem;
+    ::CommandSelector<::Actor> mTargets;
+    ::CommandItem              mItem;
     // NOLINTEND
 
 public:

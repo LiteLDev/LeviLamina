@@ -2,8 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/script_core/script_engine/scripting/DependencyResolutionBehavior.h"
+
 // auto generated forward declare list
 // clang-format off
+namespace Scripting { class IModuleBindingFactory; }
 namespace Scripting { struct ModuleDescriptor; }
 namespace Scripting { struct ModuleResolveResult; }
 namespace Scripting { struct VersionRequestKey; }
@@ -15,17 +19,16 @@ namespace Scripting {
 
 class DependencyResolver {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnke3be7c;
-    ::ll::UntypedStorage<4, 4> mUnkcb02eb;
-    // NOLINTEND
+    // DependencyResolver inner types define
+    using VersionRequestTable =
+        ::std::unordered_map<::Scripting::VersionRequestKey, ::std::vector<::Scripting::VersionRequestedBy>>;
 
 public:
-    // prevent constructor by default
-    DependencyResolver& operator=(DependencyResolver const&);
-    DependencyResolver(DependencyResolver const&);
-    DependencyResolver();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 8> mUnk5f5415;
+    ::ll::UntypedStorage<4, 4> mUnk519320;
+    // NOLINTEND
 
 public:
     // member functions
@@ -41,6 +44,24 @@ public:
         ::std::unordered_map<::Scripting::VersionRequestKey, ::std::vector<::Scripting::VersionRequestedBy>> const&
             versionRequestTable
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DependencyResolver(
+        ::std::vector<::std::unique_ptr<::Scripting::IModuleBindingFactory>> const&,
+        ::Scripting::DependencyResolutionBehavior
+    );
+
+    ~DependencyResolver() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DependencyResolver& operator=(DependencyResolver const&);
+    DependencyResolver();
     // NOLINTEND
 };
 

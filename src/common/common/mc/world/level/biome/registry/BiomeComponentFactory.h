@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/IDType.h"
-#include "mc/util/TagRegistry.h"
 #include "mc/world/level/biome/glue/BiomeJsonDocumentGlue.h"
 
 // auto generated forward declare list
@@ -17,6 +15,8 @@ struct BiomeDefinitionData;
 struct BiomeStringList;
 struct BiomeTagIDType;
 struct BiomeTagSetIDType;
+template <typename T0, typename T1> class TagRegistry;
+template <typename T0> struct IDType;
 // clang-format on
 
 class BiomeComponentFactory {
@@ -44,37 +44,56 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::BiomeJsonDocumentGlue> mBiomeJsonDocumentGlue;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<void(
-            ::Biome const&,
-            ::BiomeDefinitionData&,
-            bool,
-            ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>> const&,
-            ::FeatureRegistry const&,
-            ::BiomeStringList&
-        )>>
+    ::BiomeJsonDocumentGlue mBiomeJsonDocumentGlue;
+    ::std::function<void(
+        ::Biome const&,
+        ::BiomeDefinitionData&,
+        bool,
+        ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>> const&,
+        ::FeatureRegistry const&,
+        ::BiomeStringList&
+    )>
         mSerializeToDataFunc;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<void(
-            ::BiomeDefinitionData const&,
-            ::Biome&,
-            ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>>&,
-            ::BlockPalette const&,
-            ::BiomeRegistry const&,
-            ::FeatureRegistry&,
-            ::BiomeStringList const&
-        )>>
+    ::std::function<void(
+        ::BiomeDefinitionData const&,
+        ::Biome&,
+        ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>>&,
+        ::BlockPalette const&,
+        ::BiomeRegistry const&,
+        ::FeatureRegistry&,
+        ::BiomeStringList const&
+    )>
         mApplyFromDataFunc;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BiomeComponentFactory();
+
+    MCNAPI ::std::function<void(
+        ::BiomeDefinitionData const&,
+        ::Biome&,
+        ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>>&,
+        ::BlockPalette const&,
+        ::BiomeRegistry const&,
+        ::FeatureRegistry&,
+        ::BiomeStringList const&
+    )> const&
+    getApplyDataToBiomeFunc() const;
+
+    MCNAPI ::std::function<void(
+        ::Biome const&,
+        ::BiomeDefinitionData&,
+        bool,
+        ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>> const&,
+        ::FeatureRegistry const&,
+        ::BiomeStringList&
+    )> const&
+    getSerializeBiomeToDataFunc() const;
+#endif
+
     MCNAPI void registerBiomeDefinitionSerializers(
         ::std::function<void(
             ::Biome const&,
@@ -94,5 +113,21 @@ public:
             ::BiomeStringList const&
         )> applyFromData
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BiomeComponentFactory() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

@@ -25,23 +25,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        8,
-        bool (*)(::Mob const&, ::Vec3 const&, float const, float const, float const, float const, int const)>
-                                                                     mReachEvaluator;
-    ::ll::TypedStorage<8, 8, bool (*)(::Mob const&, ::Actor const&)> mLineOfSightEvaluator;
-    ::ll::TypedStorage<4, 4, float>                                  mReachMultiplier;
+    bool (*mReachEvaluator)(::Mob const&, ::Vec3 const&, float const, float const, float const, float const, int const);
+    bool (*mLineOfSightEvaluator)(::Mob const&, ::Actor const&);
+    float mReachMultiplier;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MeleeAttackGoal();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MeleeAttackGoal() /*override*/ = default;
+    virtual ~MeleeAttackGoal() /*override*/;
 
     virtual void tick() /*override*/;
 
@@ -52,11 +44,28 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI MeleeAttackGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+
+#if defined(LL_PLAT_A)
+    MCNAPI float _getAttackReachSqr(::Actor const& target) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MeleeAttackGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MeleeAttackGoal();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _canReachTarget(
         ::Mob const&  mob,
         ::Vec3 const& targetPosition,
@@ -66,7 +75,21 @@ public:
         float         targetXZDistanceSqr,
         int           attackTicks
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static bool _canReachTarget(
+        ::Mob const&  mob,
+        ::Vec3 const& targetPosition,
+        float const   attackReachSq,
+        float const   targetMinY,
+        float const   targetMaxY,
+        float const   targetXZDistanceSqr,
+        int const     attackTicks
+    );
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _canReachTargetLegacy(
         ::Mob const& mob,
         ::Vec3 const&,
@@ -76,6 +99,19 @@ public:
         float targetXZDistanceSqr,
         int   attackTicks
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool _canReachTargetLegacy(
+        ::Mob const& mob,
+        ::Vec3 const&,
+        float const attackReachSq,
+        float const targetMinY,
+        float const targetMaxY,
+        float const targetXZDistanceSqr,
+        int const   attackTicks
+    );
+#endif
 
     MCNAPI static bool _isTargetInLineOfSight(::Mob const& mob, ::Actor const& target);
 
@@ -93,7 +129,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -102,8 +144,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

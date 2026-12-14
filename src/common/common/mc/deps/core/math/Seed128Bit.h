@@ -12,7 +12,10 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     Seed128Bit& operator=(Seed128Bit const&);
-    Seed128Bit(Seed128Bit const&);
     Seed128Bit();
+#endif
+    // NOLINTEND
 };

@@ -9,8 +9,8 @@ struct ChunkGenPlayerSnapshot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mPosition;
-    ::ll::TypedStorage<4, 4, float>   mVelocityX;
-    ::ll::TypedStorage<4, 4, float>   mVelocityZ;
+    ::Vec3 mPosition;
+    float  mVelocityX;
+    float  mVelocityZ;
     // NOLINTEND
 };

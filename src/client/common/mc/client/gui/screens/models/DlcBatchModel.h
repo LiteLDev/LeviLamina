@@ -3,20 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/services/download/IContentAcquisition.h"
-#include "mc/client/services/download/IDlcBatchModel.h"
 #include "mc/client/services/download/InitiatorCategory.h"
 #include "mc/client/store/ItemInstallState.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
 class DlcId;
 class IContentAcquisition;
+class IDlcBatchModel;
 class IStoreCatalogRepository;
 struct PackIdVersion;
 // clang-format on
 
-class DlcBatchModel : public ::IDlcBatchModel {
+class DlcBatchModel : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // DlcBatchModel inner types define
     enum class DlcProductIdSearch : int {
@@ -28,21 +28,16 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IContentAcquisition&>                                    mContentAcquisition;
-    ::ll::TypedStorage<8, 8, ::IStoreCatalogRepository&>                                mStoreCatalog;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>                                  mDlcBatchExistenceTracker;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DlcId>>                                   mDlcIds;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PackIdVersion>>                           mPackIds;
-    ::ll::TypedStorage<4, 4, ::DlcBatchModel::DlcProductIdSearch>                       mDlcProductIdSearch;
-    ::ll::TypedStorage<4, 4, ::InitiatorCategory>                                       mInitiatorCategory;
-    ::ll::TypedStorage<1, 1, bool>                                                      mSilent;
-    ::ll::TypedStorage<8, 16, ::std::optional<::IContentAcquisition::ImportCallbackId>> mBatchId;
+    ::IContentAcquisition&              mContentAcquisition;
+    ::IStoreCatalogRepository&          mStoreCatalog;
+    ::std::shared_ptr<bool>             mDlcBatchExistenceTracker;
+    ::std::vector<::DlcId>              mDlcIds;
+    ::std::vector<::PackIdVersion>      mPackIds;
+    ::DlcBatchModel::DlcProductIdSearch mDlcProductIdSearch;
+    ::InitiatorCategory                 mInitiatorCategory;
+    bool                                mSilent;
+    ::ll::UntypedStorage<8, 16>         mBatchId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DlcBatchModel& operator=(DlcBatchModel const&);
-    DlcBatchModel();
 
 public:
     // virtual functions
@@ -135,14 +130,6 @@ public:
     // NOLINTBEGIN
     MCNAPI DlcBatchModel(::DlcBatchModel const&);
 
-    MCNAPI explicit DlcBatchModel(::IDlcBatchModel const& ref);
-
-    MCNAPI DlcBatchModel(
-        ::IContentAcquisition&              contentAcquisition,
-        ::IStoreCatalogRepository&          storeCatalog,
-        ::std::vector<::std::string> const& productIds
-    );
-
     MCNAPI DlcBatchModel(
         ::IContentAcquisition&         contentAcquisition,
         ::IStoreCatalogRepository&     storeCatalog,
@@ -150,34 +137,85 @@ public:
         ::std::vector<::PackIdVersion> packIds
     );
 
+    MCNAPI DlcBatchModel(
+        ::IContentAcquisition&              contentAcquisition,
+        ::IStoreCatalogRepository&          storeCatalog,
+        ::std::vector<::std::string> const& productIds
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI DlcBatchModel(
+        ::IContentAcquisition&                contentAcquisition,
+        ::IStoreCatalogRepository&            storeCatalog,
+        ::std::vector<::PackIdVersion> const& packIds
+    );
+#endif
+
+    MCNAPI explicit DlcBatchModel(::IDlcBatchModel const& ref);
+
     MCNAPI bool _canBeginDownload() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool compareTo(::std::vector<::DlcId> const& dlcIds) const;
+
+    MCNAPI bool compareTo(::std::vector<::std::string> const& productIds) const;
+
+    MCNAPI bool compareToPackIds(::std::vector<::PackIdVersion> const& packIds) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    DlcBatchModel(
+        ::IContentAcquisition&                contentAcquisition,
+        ::IStoreCatalogRepository&            storeCatalog,
+        ::std::vector<::PackIdVersion> const& packIds
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DlcBatchModel& operator=(DlcBatchModel const&);
+    DlcBatchModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::DlcBatchModel const&);
+    MCNAPI void* $constructor(::DlcBatchModel const&);
 
-    MCNAPI void* $ctor(::IDlcBatchModel const& ref);
-
-    MCNAPI void* $ctor(
-        ::IContentAcquisition&              contentAcquisition,
-        ::IStoreCatalogRepository&          storeCatalog,
-        ::std::vector<::std::string> const& productIds
-    );
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::IContentAcquisition&         contentAcquisition,
         ::IStoreCatalogRepository&     storeCatalog,
         ::std::vector<::DlcId>         dlcIds,
         ::std::vector<::PackIdVersion> packIds
     );
+
+    MCNAPI void* $constructor(
+        ::IContentAcquisition&              contentAcquisition,
+        ::IStoreCatalogRepository&          storeCatalog,
+        ::std::vector<::std::string> const& productIds
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::IContentAcquisition&                contentAcquisition,
+        ::IStoreCatalogRepository&            storeCatalog,
+        ::std::vector<::PackIdVersion> const& packIds
+    );
+#endif
+
+    MCNAPI void* $constructor(::IDlcBatchModel const& ref);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

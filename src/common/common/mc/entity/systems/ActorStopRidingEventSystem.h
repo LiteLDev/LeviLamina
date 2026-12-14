@@ -2,4 +2,21 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-struct ActorStopRidingEventSystem {};
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
+// clang-format on
+
+struct ActorStopRidingEventSystem {
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createCancelableEventSystem();
+
+    MCNAPI static ::TickingSystemWithInfo createSystem();
+#endif
+    // NOLINTEND
+};

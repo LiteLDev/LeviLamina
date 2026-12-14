@@ -10,7 +10,7 @@ struct WorldPosition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>         mPos;
-    ::ll::TypedStorage<4, 4, ::DimensionType> mDimensionType;
+    ::Vec3          mPos;
+    ::DimensionType mDimensionType;
     // NOLINTEND
 };

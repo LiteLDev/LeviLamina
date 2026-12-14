@@ -13,7 +13,7 @@ struct ScriptProjectileShootOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mUncertainty;
+    ::std::optional<float> mUncertainty;
     // NOLINTEND
 
 public:

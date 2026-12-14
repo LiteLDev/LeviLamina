@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
@@ -19,27 +18,21 @@ class FollowOwnerGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>             mMob;
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Mob>> mOwner;
-    ::ll::TypedStorage<4, 4, int>                mTimeToRecalculatePath;
-    ::ll::TypedStorage<4, 4, float>              mSpeed;
-    ::ll::TypedStorage<4, 4, float>              mStartDistance;
-    ::ll::TypedStorage<4, 4, float>              mStopDistance;
-    ::ll::TypedStorage<4, 4, float>              mMaxDistance;
-    ::ll::TypedStorage<1, 1, bool>               mOldAvoidWater;
-    ::ll::TypedStorage<1, 1, bool>               mOldAvoidPortals;
-    ::ll::TypedStorage<1, 1, bool>               mCanTeleport;
-    ::ll::TypedStorage<1, 1, bool>               mIgnoreVibrations;
-    ::ll::TypedStorage<4, 4, int>                mPostTeleportDistance;
-    ::ll::TypedStorage<1, 1, bool>               mRandomizeAndCheckForClearanceWhenTeleporting;
-    ::ll::TypedStorage<1, 1, bool>               mKeepFollowingAfterTeleporting;
+    ::Mob&                      mMob;
+    ::ll::UntypedStorage<8, 40> mOwner;
+    int                         mTimeToRecalculatePath;
+    float                       mSpeed;
+    float                       mStartDistance;
+    float                       mStopDistance;
+    float                       mMaxDistance;
+    bool                        mOldAvoidWater;
+    bool                        mOldAvoidPortals;
+    bool                        mCanTeleport;
+    bool                        mIgnoreVibrations;
+    int                         mPostTeleportDistance;
+    bool                        mRandomizeAndCheckForClearanceWhenTeleporting;
+    bool                        mKeepFollowingAfterTeleporting;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FollowOwnerGoal& operator=(FollowOwnerGoal const&);
-    FollowOwnerGoal(FollowOwnerGoal const&);
-    FollowOwnerGoal();
 
 public:
     // virtual functions
@@ -58,6 +51,8 @@ public:
 
     virtual void
     onPlayerDimensionChanged(::Player* player, ::DimensionType fromDimension, ::DimensionType toDimension) /*override*/;
+
+    virtual ~FollowOwnerGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -71,9 +66,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FollowOwnerGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FollowOwnerGoal& operator=(FollowOwnerGoal const&);
+    FollowOwnerGoal();
+    FollowOwnerGoal(FollowOwnerGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -92,8 +109,6 @@ public:
     MCNAPI void $appendDebugInfo(::std::string& str) const;
 
     MCNAPI void $onPlayerDimensionChanged(::Player* player, ::DimensionType fromDimension, ::DimensionType toDimension);
-
-
     // NOLINTEND
 
 public:

@@ -18,15 +18,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_50::FreezeOnHitSubcomponentDefinition::Shape> mShape;
-    ::ll::TypedStorage<4, 4, float>                                                             mSize;
-    ::ll::TypedStorage<1, 1, bool>                                                              mSnapToBlock;
+    ::SharedTypes::v1_26_50::FreezeOnHitSubcomponentDefinition::Shape mShape;
+    float                                                             mSize;
+    bool                                                              mSnapToBlock;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::string_view const getName() const /*override*/;
+
+    virtual ~FreezeOnHitSubcomponentDefinition() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -39,8 +41,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::string_view const $getName() const;
-
-
     // NOLINTEND
 
 public:

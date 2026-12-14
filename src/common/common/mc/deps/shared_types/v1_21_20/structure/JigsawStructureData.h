@@ -17,29 +17,28 @@ struct JigsawStructureData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_20::JigsawStructureProcessorList::Contents>>
-        mProcessorLists;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_20::JigsawStructureTemplatePool::Contents>>
-        mTemplatePools;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents>>
-        mJigsawDefinitions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_20::JigsawStructureSet::Contents>>
-        mJigsawStructureSets;
+    ::std::vector<::SharedTypes::v1_21_20::JigsawStructureProcessorList::Contents> mProcessorLists;
+    ::std::vector<::SharedTypes::v1_21_20::JigsawStructureTemplatePool::Contents>  mTemplatePools;
+    ::std::vector<::SharedTypes::v1_21_20::JigsawStructureDefinition::Contents>    mJigsawDefinitions;
+    ::std::vector<::SharedTypes::v1_21_20::JigsawStructureSet::Contents>           mJigsawStructureSets;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JigsawStructureData& operator=(JigsawStructureData const&);
-    JigsawStructureData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI JigsawStructureData(::SharedTypes::v1_21_20::JigsawStructureData const&);
 
-    MCNAPI ::SharedTypes::v1_21_20::JigsawStructureData& operator=(::SharedTypes::v1_21_20::JigsawStructureData&&);
-
+#if !defined(LL_PLAT_A)
     MCNAPI ~JigsawStructureData();
+#endif
+
+    MCNAPI ::SharedTypes::v1_21_20::JigsawStructureData& operator=(::SharedTypes::v1_21_20::JigsawStructureData&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JigsawStructureData& operator=(JigsawStructureData const&);
     // NOLINTEND
 
 public:
@@ -51,13 +50,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_20::JigsawStructureData const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::JigsawStructureData const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

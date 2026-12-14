@@ -5,5 +5,5 @@
 enum class KeyFrameLerpStyle : int {
     Linear     = 0,
     CatmullRom = 1,
-    Count      = 2,
+    _Count     = 2,
 };

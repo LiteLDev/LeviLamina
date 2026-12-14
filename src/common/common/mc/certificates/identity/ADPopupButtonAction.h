@@ -16,50 +16,60 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkded87f;
-    ::ll::UntypedStorage<4, 4>  mUnk4072d7;
-    ::ll::UntypedStorage<8, 32> mUnkc85352;
-    ::ll::UntypedStorage<8, 32> mUnk97a29c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk48385a;
+    ::ll::UntypedStorage<4, 4>                     mUnk4ea7ca;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk2f45dd;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkf67e8e;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    ADPopupButtonAction& operator=(ADPopupButtonAction const&);
-    ADPopupButtonAction(ADPopupButtonAction const&);
-    ADPopupButtonAction();
-
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ADPopupButtonAction();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getText() const;
+
+    MCNAPI ::ADPopupButtonAction::Type getType() const;
+
+    MCNAPI ::std::string const& getUri() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ADPopupButtonAction(::ADPopupButtonAction const&);
 
-    MCNAPI ::ADPopupButtonAction& operator=(::ADPopupButtonAction const&);
-
     MCNAPI ~ADPopupButtonAction();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::ADPopupButtonAction& operator=(::ADPopupButtonAction const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    ADPopupButtonAction& operator=(ADPopupButtonAction const&);
+    ADPopupButtonAction();
+#endif
+
+#if defined(LL_PLAT_C)
+    ADPopupButtonAction();
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::ADPopupButtonAction const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::ADPopupButtonAction const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

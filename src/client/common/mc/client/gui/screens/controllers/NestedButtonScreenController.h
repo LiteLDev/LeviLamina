@@ -8,6 +8,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class MinecraftScreenModel;
 class UIPropertyBag;
 struct ScreenEvent;
 // clang-format on
@@ -22,23 +23,29 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>       mFirstControlName;
-    ::ll::TypedStorage<1, 1, bool>                 mFocusFirst;
-    ::ll::TypedStorage<1, 1, bool>                 mNestedContentVisible;
-    ::ll::TypedStorage<4, 4, int>                  mSelectedIndex;
-    ::ll::TypedStorage<4, 4, uint>                 mBaseButtonId;
-    ::ll::TypedStorage<8, 24, ::std::vector<uint>> mIgnoredControls;
+    ::std::string       mFirstControlName;
+    bool                mFocusFirst;
+    bool                mNestedContentVisible;
+    int                 mSelectedIndex;
+    uint                mBaseButtonId;
+    ::std::vector<uint> mIgnoredControls;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ui::ViewRequest handleEvent(::ScreenEvent& screenEvent) /*override*/;
+
+    virtual ~NestedButtonScreenController() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit NestedButtonScreenController(::std::shared_ptr<::MinecraftScreenModel>);
+#endif
+
     MCNAPI void setUpCallbacksForNestedButtonInCollection(
         ::std::string const&                         nestedBaseButtonId,
         ::std::string const&                         nestedControlEnabledBinding,
@@ -47,6 +54,36 @@ public:
         ::std::function<bool(::UIPropertyBag&, int)> visibilityFunction,
         ::std::string                                firstControlName
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit NestedButtonScreenController(::std::shared_ptr<::MinecraftScreenModel>);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NestedButtonScreenController();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::shared_ptr<::MinecraftScreenModel>);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

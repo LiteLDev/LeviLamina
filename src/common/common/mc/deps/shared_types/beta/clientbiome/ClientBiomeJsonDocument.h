@@ -9,7 +9,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::Beta {
@@ -26,47 +28,43 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            32,
-            ::SharedTypes::v1_21_90::ClientBiomeJsonDocument::ClientBiomeJsonObject::ClientBiomeDescription>
-            mDescription;
-        ::ll::
-            TypedStorage<8, 16, ::SharedTypes::v1_21_130::ClientBiomeJsonDocument::ClientBiomeJsonObject::ComponentMap>
-                mComponents;
-        ::ll::TypedStorage<8, 56, ::std::optional<::SharedTypes::Beta::EnvironmentAttributesStorage>>
-            mEnvironmentAttributes;
+        ::SharedTypes::v1_21_90::ClientBiomeJsonDocument::ClientBiomeJsonObject::ClientBiomeDescription mDescription;
+        ::SharedTypes::v1_21_130::ClientBiomeJsonDocument::ClientBiomeJsonObject::ComponentMap          mComponents;
+        ::std::optional<::SharedTypes::Beta::EnvironmentAttributesStorage> mEnvironmentAttributes;
         // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-    public:
-        // prevent constructor by default
-        ClientBiomeJsonObject();
-
-#endif
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
+        MCNAPI bool operator==(::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject const& other) const;
+
         MCNAPI ClientBiomeJsonObject(::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject const&);
 
-        MCNAPI ::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject&
-        operator=(::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject&&);
+        MCNAPI ~ClientBiomeJsonObject();
+#endif
 
+#if defined(LL_PLAT_C)
         MCNAPI ::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject&
         operator=(::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject const&);
 
-        MCNAPI bool operator==(::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject const& other) const;
+        MCNAPI ::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject&
+        operator=(::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject&&);
+#endif
+        // NOLINTEND
 
-        MCNAPI ~ClientBiomeJsonObject();
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        ClientBiomeJsonObject& operator=(ClientBiomeJsonObject const&);
 #endif
         // NOLINTEND
 
     public:
         // static functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
         MCNAPI static void bindType(::cereal::ReflectionCtx& ctx, ::std::set<::std::string> const& activeExperiments);
 #endif
         // NOLINTEND
@@ -74,16 +72,16 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void* $ctor(::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject const&);
+#if !defined(LL_PLAT_S)
+        MCNAPI void* $constructor(::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject const&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -91,15 +89,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 104, ::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject>
-                                             mClientBiomeJsonObject;
-    ::ll::TypedStorage<8, 32, ::std::string> mFormatVersion;
+    ::SharedTypes::Beta::ClientBiomeJsonDocument::ClientBiomeJsonObject mClientBiomeJsonObject;
+    ::std::string                                                       mFormatVersion;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx, ::std::set<::std::string> const& activeExperiments);
 #endif
     // NOLINTEND

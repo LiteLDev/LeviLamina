@@ -3,9 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/checked_resource_service/CheckedResourceService.h"
-#include "mc/deps/core/checked_resource_service/ClientResourcePointer.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/minecraft_renderer/framebuilder/AsyncLoadResult.h"
 #include "mc/deps/minecraft_renderer/game/FrustumCullerType.h"
@@ -18,8 +15,6 @@
 #include "mc/external/render_dragon/platform/VerticalSync.h"
 #include "mc/external/render_dragon/rendering/ClipSpaceDepthMode.h"
 #include "mc/external/render_dragon/rendering/LightingModels.h"
-#include "mc/external/render_dragon/resources/ServerResourcePointer.h"
-#include "mc/external/render_dragon/tasks/DeferredResult.h"
 #include "mc/external/render_dragon/texture_streaming/DebugPolicy.h"
 #include "mc/external/render_dragon/texture_streaming/texture_cache/TextureCache.h"
 
@@ -27,11 +22,8 @@
 // clang-format off
 class Scheduler;
 class WorkerPool;
-struct RangeIndices;
-struct RenderChunkDirectIndexData;
-struct RenderChunkDirectVertexData;
-struct TerrainLayer;
 namespace Core { class PathView; }
+namespace Core { template <typename T0> class PathBuffer; }
 namespace cg { struct ImageDescription; }
 namespace dragon { class ResolvedImageResource; }
 namespace dragon { class ResolvedMaterialResource; }
@@ -51,11 +43,15 @@ namespace dragon::rendering { struct SharedTextureHandle; }
 namespace dragon::streampacking { class StreamPackingPlan; }
 namespace dragon::streampacking { struct PackedBuffers; }
 namespace dragon::streampacking { struct PackedStreamsGPU; }
+namespace dragon::tasks { template <typename T0> struct DeferredResult; }
 namespace dragon::texturestreaming { struct DragonTextureCacheContext; }
 namespace mce { class VertexFormat; }
 namespace mce { struct ClientTexture; }
 namespace mce { struct TextureShiftBuffer; }
 namespace mce { struct VertexLayout; }
+namespace mce { template <typename T0> class CheckedResourceService; }
+namespace mce { template <typename T0> class ClientResourcePointer; }
+namespace mce { template <typename T0> class ServerResourcePointer; }
 namespace mce::framebuilder { class DynamicResolutionController; }
 namespace mce::framebuilder { class FrameBuilderContext; }
 namespace mce::framebuilder { class PBRTextureDataManager; }
@@ -85,6 +81,7 @@ namespace mce::framebuilder { struct RenderChunkOccludersDescription; }
 namespace mce::framebuilder { struct RenderCloudsDescription; }
 namespace mce::framebuilder { struct RenderCrackDescription; }
 namespace mce::framebuilder { struct RenderCubemapDescription; }
+#if defined(LL_PLAT_C)
 namespace mce::framebuilder { struct RenderEditorBlockVolumeBoundingBoxDescription; }
 namespace mce::framebuilder { struct RenderEditorBlockVolumeOutlineDescription; }
 namespace mce::framebuilder { struct RenderEditorGizmoHandleArrowDescription; }
@@ -93,6 +90,7 @@ namespace mce::framebuilder { struct RenderEditorGizmoHandlePaneDescription; }
 namespace mce::framebuilder { struct RenderEditorGizmoHandleRingDescription; }
 namespace mce::framebuilder { struct RenderEditorRenderPlaneDescription; }
 namespace mce::framebuilder { struct RenderEditorSelectionCursorDescription; }
+#endif
 namespace mce::framebuilder { struct RenderEndSkyDescription; }
 namespace mce::framebuilder { struct RenderEnvironmentalTextDescription; }
 namespace mce::framebuilder { struct RenderFlameBillboardDescription; }
@@ -118,9 +116,15 @@ namespace mce::framebuilder { struct SkyAmbientSamplesDescription; }
 namespace mce::framebuilder { struct TransitioningVoxelVolumeDescription; }
 namespace mce::framebuilder { struct VoxelVolumeDescription; }
 namespace mce::framebuilder::bgfxbridge { struct EntityCreationContext; }
+#if defined(LL_PLAT_C)
 namespace mce::framebuilder::gamecomponents { struct EditorHighlightConfiguration; }
+#endif
 namespace mce::framebuilder::gamecomponents { struct GameplayMetadata; }
 namespace mce::framebuilder::gamecomponents { struct ServerGraphicsOverrideParameters; }
+struct RangeIndices;
+struct RenderChunkDirectIndexData;
+struct RenderChunkDirectVertexData;
+struct TerrainLayer;
 // clang-format on
 
 namespace mce::framebuilder {
@@ -134,13 +138,19 @@ public:
     // clang-format on
 
     // FrameBuilder inner types define
+    using IndexData = ::std::variant<::gsl::span<ushort const>, ::gsl::span<uint const>>;
+
+    using InitializationStatePointer = ::std::shared_ptr<::mce::framebuilder::FrameBuilder::InitializationState>;
+
+    using LayerRanges = ::std::function<::RangeIndices(::TerrainLayer const&, ::TerrainLayerLOD)>;
+
     struct FrameTimings {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, double> renderThreadDurationInSeconds;
-        ::ll::TypedStorage<8, 8, double> waitUntilCompletedDurationInSeconds;
-        ::ll::TypedStorage<8, 8, double> flipTimestampInMilliseconds;
+        double renderThreadDurationInSeconds;
+        double waitUntilCompletedDurationInSeconds;
+        double flipTimestampInMilliseconds;
         // NOLINTEND
     };
 
@@ -151,12 +161,6 @@ public:
         virtual ~InitializationState() = default;
         // NOLINTEND
     };
-
-    using InitializationStatePointer = ::std::shared_ptr<::mce::framebuilder::FrameBuilder::InitializationState>;
-
-    using LayerRanges = ::std::function<::RangeIndices(::TerrainLayer const&, ::TerrainLayerLOD)>;
-
-    using IndexData = ::std::variant<::gsl::span<ushort const>, ::gsl::span<uint const>>;
 
 public:
     // virtual functions
@@ -274,6 +278,7 @@ public:
 
     virtual void destroyRenderChunk(::dragon::RenderMetadata const& renderMetadata) = 0;
 
+#if defined(LL_PLAT_C)
     virtual void generateRenderChunkVertexData(
         ::RenderChunkDirectVertexData&                                            renderChunkDirectVertexData,
         ::std::function<::RangeIndices(::TerrainLayer const&, ::TerrainLayerLOD)> layerRanges,
@@ -282,6 +287,18 @@ public:
         ::mce::VertexLayout const&                                                mceLayout,
         int const*                                                                absoluteBlockPosition
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void generateRenderChunkVertexData(
+        ::RenderChunkDirectVertexData&,
+        ::std::function<::RangeIndices(::TerrainLayer const&, ::TerrainLayerLOD)>,
+        ::gsl::span<uchar const> const&,
+        uint64 const&,
+        ::mce::VertexLayout const&,
+        int const*
+    ) = 0;
+#endif
 
     virtual void generateRenderChunkVertexData(
         ::dragon::streampacking::PackedStreamsGPU&        outPackedStreams,
@@ -289,6 +306,7 @@ public:
         ::dragon::streampacking::PackedBuffers&&          packedBuffers
     ) = 0;
 
+#if defined(LL_PLAT_C)
     virtual void generateRenderChunkIndexData(
         ::RenderChunkDirectIndexData&                                             renderChunkDirectIndexData,
         ::std::function<::RangeIndices(::TerrainLayer const&, ::TerrainLayerLOD)> layerRanges,
@@ -307,6 +325,28 @@ public:
         uint64 const&                   vertexCount,
         ::mce::VertexFormat const&      additionalDataFormat
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void generateRenderChunkIndexData(
+        ::RenderChunkDirectIndexData&,
+        ::std::function<::RangeIndices(::TerrainLayer const&, ::TerrainLayerLOD)>,
+        ::gsl::span<uchar const> const&,
+        ::dragon::mesh::IndexSize const
+    ) = 0;
+
+    virtual void generateRenderChunkIndexData(
+        ::mce::ServerResourcePointer<::dragon::ResolvedIndexBufferResource>&,
+        ::std::variant<::gsl::span<ushort const>, ::gsl::span<uint const>> const&
+    ) = 0;
+
+    virtual void generateRenderChunkAdditionalVertexData(
+        ::RenderChunkDirectVertexData&,
+        ::gsl::span<uchar const> const&,
+        uint64 const&,
+        ::mce::VertexFormat const&
+    ) = 0;
+#endif
 
     virtual void freeRenderChunkVertexData(::RenderChunkDirectVertexData& renderChunkDirectVertexData) = 0;
 
@@ -493,6 +533,7 @@ public:
             ::std::reference_wrapper<::mce::framebuilder::RenderUIImGuiDescription const>> description
     ) = 0;
 
+#if defined(LL_PLAT_C)
     virtual void _insert(
         ::std::variant<
             ::std::reference_wrapper<::mce::framebuilder::RenderFlameBillboardDescription const>,
@@ -518,8 +559,35 @@ public:
             ::std::reference_wrapper<::mce::framebuilder::RenderEditorBlockVolumeOutlineDescription const>,
             ::std::reference_wrapper<::mce::framebuilder::RenderEditorRenderPlaneDescription const>> description
     ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void _insert(
+        ::std::variant<
+            ::std::reference_wrapper<::mce::framebuilder::RenderFlameBillboardDescription const>,
+            ::std::reference_wrapper<::mce::framebuilder::BlitFlipbookTextureDescription const>,
+            ::std::reference_wrapper<::mce::framebuilder::RenderParticleDescription const>,
+            ::std::reference_wrapper<::mce::framebuilder::RenderPlayerVisionDescription const>,
+            ::std::reference_wrapper<::mce::framebuilder::RenderShadowDescription const>,
+            ::std::reference_wrapper<::mce::framebuilder::FadeToBlackDescription const>,
+            ::std::reference_wrapper<::mce::framebuilder::RenderCameraAimAssistHighlightDescription const>,
+            ::std::reference_wrapper<::mce::framebuilder::FullscreenEffectDescription const>>
+    ) = 0;
+#endif
 
     virtual void _initiateTDR() = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FrameBuilder() = default;
+
+    FrameBuilder(::mce::framebuilder::FrameBuilder const&) = default;
+
+    FrameBuilder(::mce::framebuilder::FrameBuilder&&) = default;
+
+    ::mce::framebuilder::FrameBuilder& operator=(::mce::framebuilder::FrameBuilder const&) = default;
     // NOLINTEND
 };
 

@@ -7,17 +7,19 @@ namespace cereal {
 struct Blob {
 public:
     // Blob inner types define
-    using StorageType = ::std::unique_ptr<uchar[0]>;
+    using StorageType = ::std::unique_ptr<uchar[]>;
 
+#if !defined(LL_PLAT_A)
     using ValueType = uchar;
+#endif
 
     using ViewType = ::gsl::span<uchar const>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::gsl::span<uchar const>>   mView;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<uchar[0]>> mData;
+    ::gsl::span<uchar const>   mView;
+    ::std::unique_ptr<uchar[]> mData;
     // NOLINTEND
 };
 

@@ -20,19 +20,14 @@ class BrewingStandScreenController : public ::ContainerScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ContainerEnumName> mHoveredContainer;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BrewingStandContainerManagerController>>
-        mBrewingContainerManagerController;
+    ::ContainerEnumName                                         mHoveredContainer;
+    ::std::shared_ptr<::BrewingStandContainerManagerController> mBrewingContainerManagerController;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BrewingStandScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BrewingStandScreenController() /*override*/ = default;
+    virtual ~BrewingStandScreenController() /*override*/;
 
     virtual bool _isStillValid() const /*override*/;
 
@@ -46,19 +41,57 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI BrewingStandScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&,
         ::BlockPos const& pos,
         ::ActorUniqueID
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI BrewingStandScreenController(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const& pos,
+        ::ActorUniqueID const
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BrewingStandScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::std::shared_ptr<::ClientInstanceScreenModel> model, ::Player&, ::BlockPos const& pos, ::ActorUniqueID);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const& pos,
+        ::ActorUniqueID
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::ClientInstanceScreenModel> model,
+        ::Player&,
+        ::BlockPos const& pos,
+        ::ActorUniqueID const
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -71,5 +104,15 @@ public:
     MCNAPI void $_registerAutoPlaceOrder();
 
     MCNAPI ::ui::ViewRequest $_onContainerSlotHovered(::std::string const& collectionName, int index);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

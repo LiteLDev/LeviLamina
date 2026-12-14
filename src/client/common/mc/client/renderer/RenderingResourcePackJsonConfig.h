@@ -9,6 +9,7 @@
 // auto generated forward declare list
 // clang-format off
 class HashedString;
+class IMinecraftEventing;
 class LinkedAssetValidator;
 class ResourcePackManager;
 namespace Puv { class LoadResultAny; }
@@ -19,15 +20,9 @@ class RenderingResourcePackJsonConfig : public ::Bedrock::EnableNonOwnerReferenc
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnkeb0d1a;
-    ::ll::UntypedStorage<8, 8>  mUnke625f0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)> mUnk600678;
+    ::ll::UntypedStorage<8, 8>                     mUnk31cefd;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RenderingResourcePackJsonConfig& operator=(RenderingResourcePackJsonConfig const&);
-    RenderingResourcePackJsonConfig(RenderingResourcePackJsonConfig const&);
-    RenderingResourcePackJsonConfig();
 
 public:
     // virtual functions
@@ -46,13 +41,49 @@ public:
 
     virtual void _setDefaultIdentifierImpl(::HashedString const& defaultIdentifier) = 0;
 
-    virtual ~RenderingResourcePackJsonConfig() /*override*/;
+    virtual ~RenderingResourcePackJsonConfig() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit RenderingResourcePackJsonConfig(::IMinecraftEventing& eventing);
+
+    MCNAPI ::HashedString const& getDefaultIdentifer() const;
+
+    MCNAPI void setDefaultIdentifier(::HashedString const& defaultIdentifier);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit RenderingResourcePackJsonConfig(::IMinecraftEventing& eventing);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderingResourcePackJsonConfig& operator=(RenderingResourcePackJsonConfig const&);
+    RenderingResourcePackJsonConfig();
+    RenderingResourcePackJsonConfig(RenderingResourcePackJsonConfig const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IMinecraftEventing& eventing);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

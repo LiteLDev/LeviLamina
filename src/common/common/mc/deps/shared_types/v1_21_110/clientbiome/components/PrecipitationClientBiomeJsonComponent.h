@@ -17,16 +17,18 @@ struct PrecipitationClientBiomeJsonComponent : public ::SharedTypes::v1_21_40::I
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mAsh;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mBlueSpores;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mRedSpores;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>> mWhiteAsh;
+    ::std::optional<float> mAsh;
+    ::std::optional<float> mBlueSpores;
+    ::std::optional<float> mRedSpores;
+    ::std::optional<float> mWhiteAsh;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBiomeComponentVersion getType() const /*override*/;
+
+    virtual ~PrecipitationClientBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -45,8 +47,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBiomeComponentVersion $getType() const;
-
-
     // NOLINTEND
 
 public:

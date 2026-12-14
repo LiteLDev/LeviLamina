@@ -17,28 +17,54 @@ class MushroomFeature : public ::Feature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const&> mMushroomBlock;
-    ::ll::TypedStorage<4, 4, int const>      mIterations;
+    ::Block const& mMushroomBlock;
+    int const      mIterations;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MushroomFeature& operator=(MushroomFeature const&);
-    MushroomFeature(MushroomFeature const&);
-    MushroomFeature();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const /*override*/;
+
+    virtual ~MushroomFeature() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MushroomFeature(::Block const& mushroomBlock, int iterations);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MushroomFeature(::Block const& mushroomBlock, int iterations);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MushroomFeature& operator=(MushroomFeature const&);
+    MushroomFeature();
+    MushroomFeature(MushroomFeature const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Block const& mushroomBlock, int iterations);
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $place(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
     // NOLINTEND
 
 public:

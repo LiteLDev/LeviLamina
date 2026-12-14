@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
-#include "mc/util/BidirectionalUnorderedMap.h"
 #include "mc/world/inventory/transaction/ComplexInventoryTransaction.h"
 #include "mc/world/inventory/transaction/InventoryTransactionError.h"
 #include "mc/world/item/HandSlot.h"
@@ -13,9 +12,16 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Block;
+#endif
 class BlockPalette;
+class InventoryTransaction;
 class ItemStack;
 class Player;
+#if !defined(LL_PLAT_A)
+template <typename T0, typename T1> class BidirectionalUnorderedMap;
+#endif
 // clang-format on
 
 class ItemUseInventoryTransaction : public ::ComplexInventoryTransaction {
@@ -47,23 +53,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ItemUseInventoryTransaction::ActionType>          mActionType;
-    ::ll::TypedStorage<1, 1, ::ItemUseInventoryTransaction::TriggerType>         mTriggerType;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                        mPos;
-    ::ll::TypedStorage<4, 4, uint>                                               mTargetBlockId;
-    ::ll::TypedStorage<1, 1, uchar>                                              mFace;
-    ::ll::TypedStorage<4, 4, int>                                                mSlot;
-    ::ll::TypedStorage<1, 1, ::HandSlot>                                         mHand;
-    ::ll::TypedStorage<8, 96, ::NetworkItemStackDescriptor>                      mItem;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                            mFromPos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                            mClickPos;
-    ::ll::TypedStorage<1, 1, ::ItemUseInventoryTransaction::PredictedResult>     mClientPredictedResult;
-    ::ll::TypedStorage<1, 1, ::ItemUseInventoryTransaction::ClientCooldownState> mClientCooldownState;
+    ::ItemUseInventoryTransaction::ActionType          mActionType;
+    ::ItemUseInventoryTransaction::TriggerType         mTriggerType;
+    ::BlockPos                                         mPos;
+    uint                                               mTargetBlockId;
+    uchar                                              mFace;
+    int                                                mSlot;
+    ::HandSlot                                         mHand;
+    ::NetworkItemStackDescriptor                       mItem;
+    ::Vec3                                             mFromPos;
+    ::Vec3                                             mClickPos;
+    ::ItemUseInventoryTransaction::PredictedResult     mClientPredictedResult;
+    ::ItemUseInventoryTransaction::ClientCooldownState mClientCooldownState;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemUseInventoryTransaction();
 
 public:
     // virtual functions
@@ -80,11 +82,39 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ItemUseInventoryTransaction(::ItemUseInventoryTransaction const& transaction);
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ItemUseInventoryTransaction(::InventoryTransaction const& transaction);
+#endif
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ItemUseInventoryTransaction(::ItemUseInventoryTransaction const& transaction);
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::ItemUseInventoryTransaction& operator=(::ItemUseInventoryTransaction const&);
+#endif
 
-    MCAPI ::ItemUseInventoryTransaction& setSelectedItem(::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemUseInventoryTransaction& setSelectedItem(::ItemStack const& item);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemUseInventoryTransaction& setTargetBlock(::Block const& targetBlock);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemUseInventoryTransaction() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit ItemUseInventoryTransaction(::InventoryTransaction const& transaction);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ItemUseInventoryTransaction& operator=(ItemUseInventoryTransaction const&);
+#endif
     // NOLINTEND
 
 public:
@@ -98,20 +128,26 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::BidirectionalUnorderedMap<::ItemUseInventoryTransaction::ActionType, ::std::string> const&
     actionTypeMap();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::ItemUseInventoryTransaction const& transaction);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::InventoryTransaction const& transaction);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::ItemUseInventoryTransaction const& transaction);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -121,9 +157,7 @@ public:
 
     MCNAPI void $onTransactionError(::Player& player, ::InventoryTransactionError error) const;
 
-    MCAPI ::InventoryTransactionError $handle(::Player& player, bool isSenderAuthority) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InventoryTransactionError $handle(::Player& player, bool isSenderAuthority) const;
     // NOLINTEND
 
 public:

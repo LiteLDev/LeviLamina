@@ -17,15 +17,32 @@ class ScriptLootPoolTiers {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 8, ::LootPoolTiers const&>          mTiers;
+    ::Scripting::WeakLifetimeScope mScope;
+    ::LootPoolTiers const&         mTiers;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI int getBonusRolls() const;
+
+    MCNAPI int getRange() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptLootPoolTiers(::Scripting::WeakLifetimeScope const&, ::LootPoolTiers const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptLootPoolTiers& operator=(ScriptLootPoolTiers const&);
-    ScriptLootPoolTiers(ScriptLootPoolTiers const&);
     ScriptLootPoolTiers();
+    // NOLINTEND
 
 public:
     // static functions

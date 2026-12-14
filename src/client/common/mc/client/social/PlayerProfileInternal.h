@@ -18,13 +18,15 @@ struct PlayerProfileInternal : public ::Social::PlayerProfile {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        8,
-        ::std::unique_ptr<
-            ::Bedrock::PubSub::
-                Publisher<void(::Social::PlayerIdentifier), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>>
+    ::std::unique_ptr<::Bedrock::PubSub::
+                          Publisher<void(::Social::PlayerIdentifier), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
         notifyChangeSubscribers;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PlayerProfileInternal() = default;
     // NOLINTEND
 };
 

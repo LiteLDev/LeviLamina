@@ -18,10 +18,18 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EventModifiersState() = default;
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     EventModifiersState& operator=(EventModifiersState const&);
-    EventModifiersState(EventModifiersState const&);
-    EventModifiersState();
+#endif
+    // NOLINTEND
 };
 
 } // namespace cohtml

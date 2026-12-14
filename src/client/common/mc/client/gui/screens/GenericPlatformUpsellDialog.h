@@ -14,9 +14,23 @@ class GenericPlatformUpsellDialog : public ::PlatformUpsellDialog {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GenericPlatformUpsellDialog() /*override*/ = default;
+    virtual ~GenericPlatformUpsellDialog() /*override*/;
 
     virtual void show(::std::shared_ptr<::Social::User> const, ::std::function<void(bool)>) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GenericPlatformUpsellDialog() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

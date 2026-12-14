@@ -7,10 +7,16 @@
 
 struct Brightness : public ::NewType<uchar> {
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Brightness() = default;
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
-    MCAPI static ::Brightness const& MAX();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Brightness const& MAX();
 
-    MCAPI static ::Brightness const& MIN();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Brightness const& MIN();
     // NOLINTEND
 };

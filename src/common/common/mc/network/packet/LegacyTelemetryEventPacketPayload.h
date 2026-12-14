@@ -7,6 +7,11 @@
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/ActorType.h"
 
+// auto generated forward declare list
+// clang-format off
+class Player;
+// clang-format on
+
 struct LegacyTelemetryEventPacketPayload {
 public:
     // LegacyTelemetryEventPacketPayload inner types declare
@@ -37,271 +42,39 @@ public:
 
     // LegacyTelemetryEventPacketPayload inner types define
     enum class Type : int {
-        Achievement                     = 0,
-        Interaction                     = 1,
-        PortalCreated                   = 2,
-        PortalUsed                      = 3,
-        MobKilled                       = 4,
-        CauldronUsed                    = 5,
-        PlayerDied                      = 6,
-        BossKilled                      = 7,
-        AgentCommandObsolete            = 8,
-        AgentCreated                    = 9,
-        PatternRemovedObsolete          = 10,
-        SlashCommand                    = 11,
-        FishBucketedObsolete            = 12,
-        MobBorn                         = 13,
-        PetDiedObsolete                 = 14,
-        POICauldronUsed                 = 15,
-        ComposterUsed                   = 16,
-        BellUsed                        = 17,
-        ActorDefinition                 = 18,
-        RaidUpdate                      = 19,
-        PlayerMovementAnomalyObsolete   = 20,
-        PlayerMovementCorrectedObsolete = 21,
-        HoneyHarvested                  = 22,
-        TargetBlockHit                  = 23,
-        PiglinBarter                    = 24,
-        PlayerWaxedOrUnwaxedCopper      = 25,
-        CodeBuilderRuntimeAction        = 26,
-        CodeBuilderScoreboard           = 27,
-        StriderRiddenInLavaInOverworld  = 28,
-        SneakCloseToSculkSensor         = 29,
-        CarefulRestoration              = 30,
-        ItemUsed                        = 31,
+        Achievement                      = 0,
+        Interaction                      = 1,
+        PortalCreated                    = 2,
+        PortalUsed                       = 3,
+        MobKilled                        = 4,
+        CauldronUsed                     = 5,
+        PlayerDied                       = 6,
+        BossKilled                       = 7,
+        AgentCommand_OBSOLETE            = 8,
+        AgentCreated                     = 9,
+        PatternRemoved_OBSOLETE          = 10,
+        SlashCommand                     = 11,
+        FishBucketed_OBSOLETE            = 12,
+        MobBorn                          = 13,
+        PetDied_OBSOLETE                 = 14,
+        POICauldronUsed                  = 15,
+        ComposterUsed                    = 16,
+        BellUsed                         = 17,
+        ActorDefinition                  = 18,
+        RaidUpdate                       = 19,
+        PlayerMovementAnomaly_OBSOLETE   = 20,
+        PlayerMovementCorrected_OBSOLETE = 21,
+        HoneyHarvested                   = 22,
+        TargetBlockHit                   = 23,
+        PiglinBarter                     = 24,
+        PlayerWaxedOrUnwaxedCopper       = 25,
+        CodeBuilderRuntimeAction         = 26,
+        CodeBuilderScoreboard            = 27,
+        StriderRiddenInLavaInOverworld   = 28,
+        SneakCloseToSculkSensor          = 29,
+        CarefulRestoration               = 30,
+        ItemUsed                         = 31,
     };
-
-    struct Achievement {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::MinecraftEventing::AchievementIds> mAchievementId;
-        // NOLINTEND
-    };
-
-    struct ActorDefinition {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mEventName;
-        // NOLINTEND
-    };
-
-    struct BellUsed {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, short> mItemId;
-        // NOLINTEND
-    };
-
-    struct BossKilled {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>   mPartySize;
-        ::ll::TypedStorage<8, 8, int64> mBossUniqueId;
-        ::ll::TypedStorage<4, 4, int>   mBossType;
-        // NOLINTEND
-    };
-
-    struct CauldronUsed {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, short> mContentsType;
-        ::ll::TypedStorage<4, 4, uint>  mContentsColor;
-        ::ll::TypedStorage<2, 2, short> mFillLevel;
-        // NOLINTEND
-    };
-
-    struct CodeBuilderRuntimeAction {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mRuntimeAction;
-        // NOLINTEND
-    };
-
-    struct CodeBuilderScoreboard {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mObjectiveName;
-        ::ll::TypedStorage<4, 4, int>            mScore;
-        // NOLINTEND
-    };
-
-    struct ComposterUsed {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, short>                                        mItemId;
-        ::ll::TypedStorage<1, 1, ::MinecraftEventing::POIBlockInteractionType> mInteractionType;
-        // NOLINTEND
-    };
-
-    struct Empty {};
-
-    struct Interaction {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, int64>                                mInteractedEntityId;
-        ::ll::TypedStorage<4, 4, int>                                  mInteractedEntityType;
-        ::ll::TypedStorage<1, 1, ::MinecraftEventing::InteractionType> mInteractionType;
-        ::ll::TypedStorage<4, 4, int>                                  mInteractedEntityVariant;
-        ::ll::TypedStorage<1, 1, uchar>                                mInteractedEntityColor;
-        // NOLINTEND
-    };
-
-    struct ItemUsed {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, short> mItemId;
-        ::ll::TypedStorage<4, 4, int>   mItemAux;
-        ::ll::TypedStorage<4, 4, int>   mUseMethod;
-        ::ll::TypedStorage<4, 4, int>   mCount;
-        // NOLINTEND
-    };
-
-    struct MobBorn {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>   mBabyType;
-        ::ll::TypedStorage<4, 4, int>   mBabyVariant;
-        ::ll::TypedStorage<1, 1, uchar> mBabyColor;
-        // NOLINTEND
-    };
-
-    struct MobKilled {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, int64>          mKillerEntityId;
-        ::ll::TypedStorage<8, 8, int64>          mKilledMobId;
-        ::ll::TypedStorage<4, 4, ::ActorType>    mDamageChildType;
-        ::ll::TypedStorage<4, 4, int>            mDamageSource;
-        ::ll::TypedStorage<4, 4, int>            mTraderTier;
-        ::ll::TypedStorage<8, 32, ::std::string> mTraderName;
-        // NOLINTEND
-    };
-
-    struct POICauldronUsed {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<2, 2, short>                                        mItemId;
-        ::ll::TypedStorage<1, 1, ::MinecraftEventing::POIBlockInteractionType> mInteractionType;
-        // NOLINTEND
-    };
-
-    struct PiglinBarter {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>  mItemId;
-        ::ll::TypedStorage<1, 1, bool> mWasTargetingBarteringPlayer;
-        // NOLINTEND
-    };
-
-    struct PlayerDied {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>  mKillerId;
-        ::ll::TypedStorage<4, 4, int>  mKillerVariant;
-        ::ll::TypedStorage<4, 4, int>  mDamageSource;
-        ::ll::TypedStorage<1, 1, bool> mInRaid;
-        // NOLINTEND
-    };
-
-    struct PlayerWaxedOrUnwaxedCopper {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mBlockID;
-        // NOLINTEND
-    };
-
-    struct PortalCreated {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mBuiltInDimension;
-        // NOLINTEND
-    };
-
-    struct PortalUsed {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mFromDimension;
-        ::ll::TypedStorage<4, 4, int> mToDimension;
-        // NOLINTEND
-    };
-
-    struct RaidUpdate {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>  mCurrentWave;
-        ::ll::TypedStorage<4, 4, int>  mTotalWaves;
-        ::ll::TypedStorage<1, 1, bool> mSuccess;
-        // NOLINTEND
-    };
-
-    struct SlashCommand {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mCommandName;
-        ::ll::TypedStorage<4, 4, int>            mSuccessCount;
-        ::ll::TypedStorage<4, 4, int>            mErrorCount;
-        ::ll::TypedStorage<8, 32, ::std::string> mErrorList;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        SlashCommand& operator=(SlashCommand const&);
-        SlashCommand(SlashCommand const&);
-        SlashCommand();
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI ::LegacyTelemetryEventPacketPayload::SlashCommand&
-        operator=(::LegacyTelemetryEventPacketPayload::SlashCommand&&);
-        // NOLINTEND
-    };
-
-    struct TargetBlockHit {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mRedstoneLevel;
-        // NOLINTEND
-    };
-
-    using Achievement = ::LegacyTelemetryEventPacketPayload::Achievement;
-
-    using ActorDefinition = ::LegacyTelemetryEventPacketPayload::ActorDefinition;
-
-    using BellUsed = ::LegacyTelemetryEventPacketPayload::BellUsed;
-
-    using BossKilled = ::LegacyTelemetryEventPacketPayload::BossKilled;
-
-    using CauldronUsed = ::LegacyTelemetryEventPacketPayload::CauldronUsed;
-
-    using CodeBuilderRuntimeAction = ::LegacyTelemetryEventPacketPayload::CodeBuilderRuntimeAction;
-
-    using CodeBuilderScoreboard = ::LegacyTelemetryEventPacketPayload::CodeBuilderScoreboard;
-
-    using ComposterUsed = ::LegacyTelemetryEventPacketPayload::ComposterUsed;
-
-    using Empty = ::LegacyTelemetryEventPacketPayload::Empty;
 
     using EventData = ::std::variant<
         ::LegacyTelemetryEventPacketPayload::Achievement,
@@ -327,41 +100,280 @@ public:
         ::LegacyTelemetryEventPacketPayload::ItemUsed,
         ::LegacyTelemetryEventPacketPayload::Empty>;
 
-    using Interaction = ::LegacyTelemetryEventPacketPayload::Interaction;
+    struct Achievement {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::MinecraftEventing::AchievementIds mAchievementId;
+        // NOLINTEND
+    };
 
-    using ItemUsed = ::LegacyTelemetryEventPacketPayload::ItemUsed;
+    struct ActorDefinition {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string mEventName;
+        // NOLINTEND
+    };
 
-    using MobBorn = ::LegacyTelemetryEventPacketPayload::MobBorn;
+    struct BellUsed {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        short mItemId;
+        // NOLINTEND
+    };
 
-    using MobKilled = ::LegacyTelemetryEventPacketPayload::MobKilled;
+    struct BossKilled {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int   mPartySize;
+        int64 mBossUniqueId;
+        int   mBossType;
+        // NOLINTEND
+    };
 
-    using POICauldronUsed = ::LegacyTelemetryEventPacketPayload::POICauldronUsed;
+    struct CauldronUsed {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        short mContentsType;
+        uint  mContentsColor;
+        short mFillLevel;
+        // NOLINTEND
+    };
 
-    using PiglinBarter = ::LegacyTelemetryEventPacketPayload::PiglinBarter;
+    struct CodeBuilderRuntimeAction {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string mRuntimeAction;
+        // NOLINTEND
+    };
 
-    using PlayerDied = ::LegacyTelemetryEventPacketPayload::PlayerDied;
+    struct CodeBuilderScoreboard {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string mObjectiveName;
+        int           mScore;
+        // NOLINTEND
+    };
 
-    using PlayerWaxedOrUnwaxedCopper = ::LegacyTelemetryEventPacketPayload::PlayerWaxedOrUnwaxedCopper;
+    struct ComposterUsed {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        short                                        mItemId;
+        ::MinecraftEventing::POIBlockInteractionType mInteractionType;
+        // NOLINTEND
+    };
 
-    using PortalCreated = ::LegacyTelemetryEventPacketPayload::PortalCreated;
+    struct Empty {};
 
-    using PortalUsed = ::LegacyTelemetryEventPacketPayload::PortalUsed;
+    struct Interaction {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int64                                mInteractedEntityId;
+        int                                  mInteractedEntityType;
+        ::MinecraftEventing::InteractionType mInteractionType;
+        int                                  mInteractedEntityVariant;
+        uchar                                mInteractedEntityColor;
+        // NOLINTEND
+    };
 
-    using RaidUpdate = ::LegacyTelemetryEventPacketPayload::RaidUpdate;
+    struct ItemUsed {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        short mItemId;
+        int   mItemAux;
+        int   mUseMethod;
+        int   mCount;
+        // NOLINTEND
+    };
 
-    using SlashCommand = ::LegacyTelemetryEventPacketPayload::SlashCommand;
+    struct MobBorn {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int   mBabyType;
+        int   mBabyVariant;
+        uchar mBabyColor;
+        // NOLINTEND
+    };
 
-    using TargetBlockHit = ::LegacyTelemetryEventPacketPayload::TargetBlockHit;
+    struct MobKilled {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int64         mKillerEntityId;
+        int64         mKilledMobId;
+        ::ActorType   mDamageChildType;
+        int           mDamageSource;
+        int           mTraderTier;
+        ::std::string mTraderName;
+        // NOLINTEND
+    };
+
+    struct POICauldronUsed {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        short                                        mItemId;
+        ::MinecraftEventing::POIBlockInteractionType mInteractionType;
+        // NOLINTEND
+    };
+
+    struct PiglinBarter {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int  mItemId;
+        bool mWasTargetingBarteringPlayer;
+        // NOLINTEND
+    };
+
+    struct PlayerDied {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int  mKillerId;
+        int  mKillerVariant;
+        int  mDamageSource;
+        bool mInRaid;
+        // NOLINTEND
+    };
+
+    struct PlayerWaxedOrUnwaxedCopper {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int mBlockID;
+        // NOLINTEND
+    };
+
+    struct PortalCreated {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int mBuiltInDimension;
+        // NOLINTEND
+    };
+
+    struct PortalUsed {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int mFromDimension;
+        int mToDimension;
+        // NOLINTEND
+    };
+
+    struct RaidUpdate {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int  mCurrentWave;
+        int  mTotalWaves;
+        bool mSuccess;
+        // NOLINTEND
+    };
+
+    struct SlashCommand {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::string mCommandName;
+        int           mSuccessCount;
+        int           mErrorCount;
+        ::std::string mErrorList;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ::LegacyTelemetryEventPacketPayload::SlashCommand&
+        operator=(::LegacyTelemetryEventPacketPayload::SlashCommand&&);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator==(::LegacyTelemetryEventPacketPayload::SlashCommand const&) const;
+
+        MCNAPI ~SlashCommand();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        SlashCommand& operator=(SlashCommand const&);
+        SlashCommand();
+        SlashCommand(SlashCommand const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
+    struct TargetBlockHit {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int mRedstoneLevel;
+        // NOLINTEND
+    };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                           mPlayerUniqueId;
-    ::ll::TypedStorage<4, 4, ::LegacyTelemetryEventPacketPayload::Type> mType;
-    ::ll::TypedStorage<1, 1, bool>                                      mUsePlayerID;
-    ::ll::TypedStorage<
-        8,
-        80,
+    ::ActorUniqueID                           mPlayerUniqueId;
+    ::LegacyTelemetryEventPacketPayload::Type mType;
+    bool                                      mUsePlayerID;
+    ::std::variant<
+        ::LegacyTelemetryEventPacketPayload::Achievement,
+        ::LegacyTelemetryEventPacketPayload::Interaction,
+        ::LegacyTelemetryEventPacketPayload::PortalCreated,
+        ::LegacyTelemetryEventPacketPayload::PortalUsed,
+        ::LegacyTelemetryEventPacketPayload::MobKilled,
+        ::LegacyTelemetryEventPacketPayload::CauldronUsed,
+        ::LegacyTelemetryEventPacketPayload::PlayerDied,
+        ::LegacyTelemetryEventPacketPayload::BossKilled,
+        ::LegacyTelemetryEventPacketPayload::SlashCommand,
+        ::LegacyTelemetryEventPacketPayload::MobBorn,
+        ::LegacyTelemetryEventPacketPayload::POICauldronUsed,
+        ::LegacyTelemetryEventPacketPayload::ComposterUsed,
+        ::LegacyTelemetryEventPacketPayload::BellUsed,
+        ::LegacyTelemetryEventPacketPayload::ActorDefinition,
+        ::LegacyTelemetryEventPacketPayload::RaidUpdate,
+        ::LegacyTelemetryEventPacketPayload::TargetBlockHit,
+        ::LegacyTelemetryEventPacketPayload::PiglinBarter,
+        ::LegacyTelemetryEventPacketPayload::PlayerWaxedOrUnwaxedCopper,
+        ::LegacyTelemetryEventPacketPayload::CodeBuilderRuntimeAction,
+        ::LegacyTelemetryEventPacketPayload::CodeBuilderScoreboard,
+        ::LegacyTelemetryEventPacketPayload::ItemUsed,
+        ::LegacyTelemetryEventPacketPayload::Empty>
+        mEventData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LegacyTelemetryEventPacketPayload() = default;
+
+    LegacyTelemetryEventPacketPayload(
+        ::Player const&,
+        ::LegacyTelemetryEventPacketPayload::Type,
         ::std::variant<
             ::LegacyTelemetryEventPacketPayload::Achievement,
             ::LegacyTelemetryEventPacketPayload::Interaction,
@@ -384,7 +396,37 @@ public:
             ::LegacyTelemetryEventPacketPayload::CodeBuilderRuntimeAction,
             ::LegacyTelemetryEventPacketPayload::CodeBuilderScoreboard,
             ::LegacyTelemetryEventPacketPayload::ItemUsed,
-            ::LegacyTelemetryEventPacketPayload::Empty>>
-        mEventData;
+            ::LegacyTelemetryEventPacketPayload::Empty> const&,
+        bool
+    );
+
+    LegacyTelemetryEventPacketPayload(
+        ::ActorUniqueID,
+        ::LegacyTelemetryEventPacketPayload::Type,
+        ::std::variant<
+            ::LegacyTelemetryEventPacketPayload::Achievement,
+            ::LegacyTelemetryEventPacketPayload::Interaction,
+            ::LegacyTelemetryEventPacketPayload::PortalCreated,
+            ::LegacyTelemetryEventPacketPayload::PortalUsed,
+            ::LegacyTelemetryEventPacketPayload::MobKilled,
+            ::LegacyTelemetryEventPacketPayload::CauldronUsed,
+            ::LegacyTelemetryEventPacketPayload::PlayerDied,
+            ::LegacyTelemetryEventPacketPayload::BossKilled,
+            ::LegacyTelemetryEventPacketPayload::SlashCommand,
+            ::LegacyTelemetryEventPacketPayload::MobBorn,
+            ::LegacyTelemetryEventPacketPayload::POICauldronUsed,
+            ::LegacyTelemetryEventPacketPayload::ComposterUsed,
+            ::LegacyTelemetryEventPacketPayload::BellUsed,
+            ::LegacyTelemetryEventPacketPayload::ActorDefinition,
+            ::LegacyTelemetryEventPacketPayload::RaidUpdate,
+            ::LegacyTelemetryEventPacketPayload::TargetBlockHit,
+            ::LegacyTelemetryEventPacketPayload::PiglinBarter,
+            ::LegacyTelemetryEventPacketPayload::PlayerWaxedOrUnwaxedCopper,
+            ::LegacyTelemetryEventPacketPayload::CodeBuilderRuntimeAction,
+            ::LegacyTelemetryEventPacketPayload::CodeBuilderScoreboard,
+            ::LegacyTelemetryEventPacketPayload::ItemUsed,
+            ::LegacyTelemetryEventPacketPayload::Empty> const&,
+        bool
+    );
     // NOLINTEND
 };

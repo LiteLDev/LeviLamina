@@ -21,13 +21,15 @@ public:
     };
 
 public:
-    // prevent constructor by default
-    ScriptFogSettingsError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptFogSettingsError(::ScriptModuleMinecraft::ScriptFogSettingsError::Reason reason);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptFogSettingsError();
     // NOLINTEND
 
 public:
@@ -39,7 +41,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptFogSettingsError::Reason reason);
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptFogSettingsError::Reason reason);
     // NOLINTEND
 };
 

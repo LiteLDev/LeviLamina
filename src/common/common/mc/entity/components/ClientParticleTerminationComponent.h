@@ -9,6 +9,6 @@ class ClientParticleTerminationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::queue<::HashedString, ::std::deque<::HashedString>>> mAnimationControllerNames;
+    ::std::queue<::HashedString, ::std::deque<::HashedString>> mAnimationControllerNames;
     // NOLINTEND
 };

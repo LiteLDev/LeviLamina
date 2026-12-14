@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -12,47 +11,62 @@ class AttributeInstance;
 class AttributeModifier;
 class BinaryStream;
 class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 // clang-format on
 
 struct AttributeData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                               mCurrentValue;
-    ::ll::TypedStorage<4, 4, float>                               mMinValue;
-    ::ll::TypedStorage<4, 4, float>                               mMaxValue;
-    ::ll::TypedStorage<4, 4, float>                               mDefaultValue;
-    ::ll::TypedStorage<4, 4, float>                               mDefaultMinValue;
-    ::ll::TypedStorage<4, 4, float>                               mDefaultMaxValue;
-    ::ll::TypedStorage<8, 48, ::HashedString>                     mName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AttributeModifier>> mModifiers;
+    float                              mCurrentValue;
+    float                              mMinValue;
+    float                              mMaxValue;
+    float                              mDefaultValue;
+    float                              mDefaultMinValue;
+    float                              mDefaultMaxValue;
+    ::HashedString                     mName;
+    ::std::vector<::AttributeModifier> mModifiers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AttributeData();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI explicit AttributeData(::AttributeInstance const& instance);
+#if defined(LL_PLAT_A)
+    MCNAPI AttributeData();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit AttributeData(::AttributeInstance const& instance);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~AttributeData();
 
     MCNAPI ::Bedrock::Result<void> read(::ReadOnlyBinaryStream& stream);
 
     MCNAPI void write(::BinaryStream& stream) const;
+    // NOLINTEND
 
-    MCAPI ~AttributeData();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    AttributeData() = default;
+#endif
+
+    AttributeData(::HashedString, float, float, float, float, float, float, ::std::vector<::AttributeModifier> const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::AttributeInstance const& instance);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::AttributeInstance const& instance);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

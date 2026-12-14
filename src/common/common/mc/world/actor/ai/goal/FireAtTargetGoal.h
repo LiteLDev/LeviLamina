@@ -21,32 +21,26 @@ class FireAtTargetGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                  mMob;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                     mFilters;
-    ::ll::TypedStorage<4, 8, ::FloatRange>                            mAttackRangeSquared;
-    ::ll::TypedStorage<4, 4, uint>                                    mAttackCooldownTicks;
-    ::ll::TypedStorage<4, 4, uint>                                    mPreShootDelayTicks;
-    ::ll::TypedStorage<8, 8, uint64>                                  mDurationTicks;
-    ::ll::TypedStorage<4, 4, float>                                   mMaxHeadRotationX;
-    ::ll::TypedStorage<4, 4, float>                                   mMaxHeadRotationY;
-    ::ll::TypedStorage<4, 4, float>                                   mRangedFOV;
-    ::ll::TypedStorage<1, 1, bool>                                    mTriedToShoot;
-    ::ll::TypedStorage<8, 8, uint64>                                  mAttackCooldownTimeStamp;
-    ::ll::TypedStorage<8, 8, uint64>                                  mPreShootDelayTimeStamp;
-    ::ll::TypedStorage<8, 8, uint64>                                  mEndTimeStamp;
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier>           mProjectileDefinition;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ProjectileAnchor> mOwnerAnchor;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                 mOwnerOffset;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::ProjectileAnchor> mTargetAnchor;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                 mTargetOffset;
-    ::ll::TypedStorage<1, 1, bool>                                    mUseRotation;
+    ::Mob&                                  mMob;
+    ::ActorFilterGroup                      mFilters;
+    ::FloatRange                            mAttackRangeSquared;
+    uint                                    mAttackCooldownTicks;
+    uint                                    mPreShootDelayTicks;
+    uint64                                  mDurationTicks;
+    float                                   mMaxHeadRotationX;
+    float                                   mMaxHeadRotationY;
+    float                                   mRangedFOV;
+    bool                                    mTriedToShoot;
+    uint64                                  mAttackCooldownTimeStamp;
+    uint64                                  mPreShootDelayTimeStamp;
+    uint64                                  mEndTimeStamp;
+    ::ActorDefinitionIdentifier             mProjectileDefinition;
+    ::SharedTypes::Legacy::ProjectileAnchor mOwnerAnchor;
+    ::Vec3                                  mOwnerOffset;
+    ::SharedTypes::Legacy::ProjectileAnchor mTargetAnchor;
+    ::Vec3                                  mTargetOffset;
+    bool                                    mUseRotation;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FireAtTargetGoal& operator=(FireAtTargetGoal const&);
-    FireAtTargetGoal(FireAtTargetGoal const&);
-    FireAtTargetGoal();
 
 public:
     // virtual functions
@@ -62,12 +56,28 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~FireAtTargetGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI FireAtTargetGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FireAtTargetGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FireAtTargetGoal& operator=(FireAtTargetGoal const&);
+    FireAtTargetGoal();
+    FireAtTargetGoal(FireAtTargetGoal const&);
     // NOLINTEND
 
 public:
@@ -84,7 +94,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -101,8 +119,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

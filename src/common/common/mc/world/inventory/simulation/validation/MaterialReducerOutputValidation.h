@@ -21,6 +21,8 @@ public:
         /*override*/;
 
     virtual bool canDestroy(::ContainerScreenContext const& screenContext) const /*override*/;
+
+    virtual ~MaterialReducerOutputValidation() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -31,7 +33,13 @@ public:
     MCNAPI int $getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const;
 
     MCNAPI bool $canDestroy(::ContainerScreenContext const& screenContext) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

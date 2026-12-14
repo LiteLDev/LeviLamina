@@ -16,8 +16,24 @@ struct ScriptPlayerBreakingBlockEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayerData;
-    ::ll::TypedStorage<8, 8, ::Block const*>                            mBlock;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayerData;
+    ::Block const*                           mBlock;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ScriptPlayerBreakingBlockEventFilterData();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

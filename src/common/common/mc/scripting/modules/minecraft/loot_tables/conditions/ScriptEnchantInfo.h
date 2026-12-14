@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/script_core/scripting/NumberRange.h"
+#include "mc/world/level/storage/loot/predicates/LootItemMatchToolCondition.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Scripting { struct ClassBinding; }
+struct IntRange;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -16,15 +18,24 @@ class ScriptEnchantInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::string const&>     mEnchantment;
-    ::ll::TypedStorage<4, 8, ::Scripting::NumberRange> mLevelRange;
+    ::std::string const&     mEnchantment;
+    ::Scripting::NumberRange mLevelRange;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptEnchantInfo(::std::string const&, ::IntRange);
+
+    explicit ScriptEnchantInfo(::LootItemMatchToolCondition::EnchantInfo const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptEnchantInfo& operator=(ScriptEnchantInfo const&);
-    ScriptEnchantInfo(ScriptEnchantInfo const&);
     ScriptEnchantInfo();
+    // NOLINTEND
 
 public:
     // static functions

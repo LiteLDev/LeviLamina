@@ -9,6 +9,6 @@ struct ActorGameTypeComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::GameType> mGameType;
+    ::GameType mGameType;
     // NOLINTEND
 };

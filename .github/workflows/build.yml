@@ -17,9 +17,15 @@ jobs:
         mode:
           - debug
           - release
+        plat:
+          - windows
+          - android
+        exclude:
+          - plat: android
+            target_type: server
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -27,7 +33,7 @@ jobs:
         # with:
         #   xmake-version: branch@master
 
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         with:
           path: |
             ~/AppData/Local/.xmake
@@ -35,13 +41,11 @@ jobs:
           restore-keys: |
             xmake-
 
-      - uses: microsoft/setup-msbuild@v2
-
       - run: |
           xmake repo -u
 
       - run: |
-          xmake f -a x64 -m ${{ matrix.mode }} -p windows -v -y --target_type=${{ matrix.target_type }}
+          xmake f -a x64 -m ${{ matrix.mode }} -p ${{ matrix.plat }} -v -y --target_type=${{ matrix.target_type }}
 
       - run: |
           xmake -v -y

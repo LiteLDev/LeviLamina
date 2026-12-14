@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/particlesystem/particle/ParticleEmitter.h"
-#include "mc/deps/core/utility/buffer_span.h"
 #include "mc/world/phys/AABB.h"
 
 // auto generated forward declare list
@@ -13,9 +12,10 @@ class BlockPos;
 class HashedString;
 class Matrix;
 class Vec3;
-struct BrightnessPair;
 namespace ParticleSystem { struct CommonParticle; }
 namespace mce { class Color; }
+struct BrightnessPair;
+template <typename T0> class buffer_span;
 // clang-format on
 
 namespace ParticleSystem {
@@ -32,17 +32,47 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 24, ::AABB> mHitShape;
-        ::ll::TypedStorage<4, 4, float>   mHitAlpha;
-        ::ll::TypedStorage<1, 1, uchar>   mHitAxis;
+        ::AABB mHitShape;
+        float  mHitAlpha;
+        uchar  mHitAxis;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI CollisionHelper(float const alpha, uchar const hitAxis, ::AABB const& hitShape);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        CollisionHelper(float const alpha, uchar const hitAxis, ::AABB const& hitShape);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        CollisionHelper();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(float const alpha, uchar const hitAxis, ::AABB const& hitShape);
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mEmissionAccumulator;
-    ::ll::TypedStorage<4, 4, float> mCurrentEmitRate;
+    float mEmissionAccumulator;
+    float mCurrentEmitRate;
     // NOLINTEND
 
 public:

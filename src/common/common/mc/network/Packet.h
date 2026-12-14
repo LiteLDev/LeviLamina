@@ -9,13 +9,17 @@
 #include "mc/network/MinecraftPacketIds.h"
 #include "mc/network/NetworkPeer.h"
 #include "mc/network/packet/cerealize/core/SerializationMode.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
 class BinaryStream;
 class IPacketHandlerDispatcher;
+#if defined(LL_PLAT_A)
+class NetEventCallback;
+class NetworkIdentifier;
+#endif
 class ReadOnlyBinaryStream;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -23,19 +27,19 @@ class Packet {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PacketPriority>                        mPriority;
-    ::ll::TypedStorage<4, 4, ::NetworkPeer::Reliability>              mReliability;
-    ::ll::TypedStorage<1, 1, ::SubClientId>                           mSenderSubId;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsHandled;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mReceiveTimepoint;
-    ::ll::TypedStorage<8, 8, ::IPacketHandlerDispatcher const*>       mHandler;
-    ::ll::TypedStorage<4, 4, ::Compressibility>                       mCompressible;
+    ::PacketPriority                        mPriority;
+    ::NetworkPeer::Reliability              mReliability;
+    ::SubClientId                           mSenderSubId;
+    bool                                    mIsHandled;
+    ::std::chrono::steady_clock::time_point mReceiveTimepoint;
+    ::IPacketHandlerDispatcher const*       mHandler;
+    ::Compressibility                       mCompressible;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Packet() = default;
+    virtual ~Packet();
 
     virtual ::MinecraftPacketIds getId() const = 0;
 
@@ -77,9 +81,38 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    handle(::NetworkIdentifier const& source, ::NetEventCallback& callback, ::std::shared_ptr<::Packet>& packet);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Packet() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    Packet();
+#endif
+
+    explicit Packet(::Compressibility);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD uint64 $getMaxSize() const;
+    LL_PLATVAL_CA(MCFOLD, MCAPI) uint64 $getMaxSize() const;
 
     MCAPI ::Bedrock::Result<void> $checkSize(uint64 packetSize, bool receiverIsServer) const;
 
@@ -91,30 +124,27 @@ public:
 
     MCAPI void $write(::BinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx) const;
 
-    MCAPI ::Bedrock::Result<void>
-    $read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx);
+    LL_PLATVAL_SC(MCAPI, MCFOLD)::Bedrock::Result<void> $read(
+        ::ReadOnlyBinaryStream&        bitStream,
+        ::cereal::ReflectionCtx const& reflectionCtx
+    );
 
     MCAPI ::Bedrock::Result<void> $read(::ReadOnlyBinaryStream& bitStream);
 
-    MCFOLD bool $disallowBatching() const;
+    LL_PLATVAL_CA(MCFOLD, MCAPI) bool $disallowBatching() const;
 
-    MCFOLD bool $isValid() const;
+    LL_PLATVAL_CA(MCFOLD, MCAPI) bool $isValid() const;
 
-    MCFOLD ::SerializationMode $getSerializationMode() const;
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::SerializationMode $getSerializationMode() const;
 
-    MCFOLD void $setSerializationMode(::SerializationMode mode);
+    LL_PLATVAL_CA(MCFOLD, MCAPI) void $setSerializationMode(::SerializationMode mode);
 
-    MCFOLD ::std::string $toString() const;
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::std::string $toString() const;
 
-#ifdef LL_PLAT_S
-    MCAPI ::Bedrock::Result<void>
-    $_read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx);
-#else // LL_PLAT_C
-    MCFOLD ::Bedrock::Result<void>
-    $_read(::ReadOnlyBinaryStream& bitStream, ::cereal::ReflectionCtx const& reflectionCtx);
-#endif
-
-
+    LL_PLATVAL_SC(MCAPI, MCFOLD)::Bedrock::Result<void> $_read(
+        ::ReadOnlyBinaryStream&        bitStream,
+        ::cereal::ReflectionCtx const& reflectionCtx
+    );
     // NOLINTEND
 
 public:

@@ -13,11 +13,11 @@ struct ItemData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GeometryAtlas::IItemHandle>> mItem;
-    ::ll::TypedStorage<4, 4, float>                                            mPosX;
-    ::ll::TypedStorage<4, 4, float>                                            mPosY;
-    ::ll::TypedStorage<4, 4, float>                                            mAlphaMultiplier;
-    ::ll::TypedStorage<4, 4, float>                                            mScale;
+    ::std::shared_ptr<::GeometryAtlas::IItemHandle> mItem;
+    float                                           mPosX;
+    float                                           mPosY;
+    float                                           mAlphaMultiplier;
+    float                                           mScale;
     // NOLINTEND
 };
 

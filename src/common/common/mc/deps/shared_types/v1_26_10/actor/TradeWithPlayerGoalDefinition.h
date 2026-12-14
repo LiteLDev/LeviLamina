@@ -18,16 +18,22 @@ struct TradeWithPlayerGoalDefinition : public ::SharedTypes::BaseGoalDefinition 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 232, ::SharedTypes::v1_21_20::FilterGroupData> mFilters;
-    ::ll::TypedStorage<4, 4, float>                                      mMaxDistanceFromPlayer;
+    ::SharedTypes::v1_21_20::FilterGroupData mFilters;
+    float                                    mMaxDistanceFromPlayer;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI TradeWithPlayerGoalDefinition();
 
     MCNAPI bool operator==(::SharedTypes::v1_26_10::TradeWithPlayerGoalDefinition const&) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~TradeWithPlayerGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -41,13 +47,25 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::SemVersionConstant const& JSONUTIL_DROP_UNRECOGNIZED_FIELDS_VERSION();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

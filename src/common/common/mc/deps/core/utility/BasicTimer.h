@@ -6,25 +6,41 @@ class BasicTimer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, double>                     mTimeDelay;
-    ::ll::TypedStorage<8, 8, double>                     mStartTime;
-    ::ll::TypedStorage<8, 64, ::std::function<double()>> mGetCurrentTimeCallback;
+    double                    mTimeDelay;
+    double                    mStartTime;
+    ::std::function<double()> mGetCurrentTimeCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BasicTimer();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI BasicTimer(double timeDelay, ::std::function<double()> getTimeCallback);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI void finishTimer();
+
+    MCNAPI double getTimeDelay() const;
+
+    MCNAPI bool hasExpired() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool isFinished() const;
 
     MCNAPI void resetTime();
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void resetTime(double newTimeDelay);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BasicTimer() = default;
+
+    BasicTimer(double, double, ::std::function<double()>);
     // NOLINTEND
 
 public:
@@ -36,6 +52,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(double timeDelay, ::std::function<double()> getTimeCallback);
+    MCNAPI void* $constructor(double timeDelay, ::std::function<double()> getTimeCallback);
     // NOLINTEND
 };

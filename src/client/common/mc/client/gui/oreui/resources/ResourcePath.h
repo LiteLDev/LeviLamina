@@ -12,8 +12,8 @@ struct ResourcePath {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> path;
-    ::ll::TypedStorage<4, 4, ::ResourceFileSystem>               fileSystem;
+    ::Core::PathBuffer<::std::string> path;
+    ::ResourceFileSystem              fileSystem;
     // NOLINTEND
 };
 

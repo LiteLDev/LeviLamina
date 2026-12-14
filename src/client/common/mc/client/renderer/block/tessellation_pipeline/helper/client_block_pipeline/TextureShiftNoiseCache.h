@@ -3,8 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/ArrayCache.h"
 #include "mc/util/NewType.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace ClientBlockPipeline { template <typename T0> struct ArrayCache; }
+// clang-format on
 
 namespace ClientBlockPipeline {
 

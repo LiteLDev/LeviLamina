@@ -8,8 +8,8 @@ struct SlabArchetype {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mDoubleSlabBlock;
-    ::ll::TypedStorage<1, 1, bool>           mIsDouble;
+    ::std::string mDoubleSlabBlock;
+    bool          mIsDouble;
     // NOLINTEND
 };
 

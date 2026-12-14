@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/world/Flip.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/level/block/BlockType.h"
+#endif
 #include "mc/world/level/block/FaceDirectionalBlock.h"
 
 // auto generated forward declare list
@@ -11,6 +14,7 @@
 class Block;
 class BlockPos;
 class BlockSource;
+class Material;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 // clang-format on
 
@@ -34,18 +38,46 @@ public:
 
     virtual int getComparatorSignal(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, uchar dir) const
         /*override*/;
+
+    virtual ~BarrelBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BarrelBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BarrelBlock(::std::string const& nameId, int id, ::Material const& material);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BarrelBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void setOpen(bool isOpen, ::BlockSource& region, ::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setOpen(bool isOpen, ::BlockSource& region, ::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
+#endif
     // NOLINTEND
 
 public:
@@ -67,8 +99,6 @@ public:
 
     MCNAPI int
     $getComparatorSignal(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, uchar dir) const;
-
-
     // NOLINTEND
 
 public:

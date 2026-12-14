@@ -8,29 +8,44 @@ struct PluginDetails {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk152c4e;
-    ::ll::UntypedStorage<8, 32> mUnk1fd52c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk54d155;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc5abb6;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PluginDetails& operator=(PluginDetails const&);
-    PluginDetails();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI PluginDetails(::ScriptDebuggerMessages::PluginDetails const&);
-
+#if !defined(LL_PLAT_A)
     MCNAPI PluginDetails(::std::string name, ::std::string moduleId);
+
+    MCNAPI PluginDetails(::ScriptDebuggerMessages::PluginDetails const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PluginDetails() = default;
+
+#if defined(LL_PLAT_A)
+    PluginDetails(::std::string name, ::std::string moduleId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PluginDetails& operator=(PluginDetails const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptDebuggerMessages::PluginDetails const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string name, ::std::string moduleId);
 
-    MCNAPI void* $ctor(::std::string name, ::std::string moduleId);
+    MCNAPI void* $constructor(::ScriptDebuggerMessages::PluginDetails const&);
+#endif
     // NOLINTEND
 };
 

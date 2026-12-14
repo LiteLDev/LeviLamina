@@ -5,6 +5,7 @@
 // auto generated forward declare list
 // clang-format off
 namespace LocalServerLauncher { class IGameInterface; }
+namespace LocalServerLauncher { class ILocalServerLauncherImpl; }
 // clang-format on
 
 namespace LocalServerLauncher {
@@ -13,13 +14,39 @@ class GameInterfaceContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::LocalServerLauncher::IGameInterface>>> mGameInterface;
+    ::gsl::not_null<::std::unique_ptr<::LocalServerLauncher::IGameInterface>> mGameInterface;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GameInterfaceContext() = default;
+    virtual ~GameInterfaceContext();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit GameInterfaceContext(::LocalServerLauncher::ILocalServerLauncherImpl&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameInterfaceContext();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

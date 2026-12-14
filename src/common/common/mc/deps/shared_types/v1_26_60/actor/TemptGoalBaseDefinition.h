@@ -20,38 +20,46 @@ struct TemptGoalBaseDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                                 mSpeedMultiplier;
-    ::ll::TypedStorage<1, 1, bool>                                                  mCanGetScared;
-    ::ll::TypedStorage<1, 1, bool>                                                  mCanTemptVertically;
-    ::ll::TypedStorage<1, 1, bool>                                                  mCanTemptWhileRidden;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>                mTemptSound;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                             mSoundInterval;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ItemDescriptor>> mItems;
-    ::ll::TypedStorage<4, 4, float>                                                 mWithinRadius;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                                mStopDistance;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>    mOnTemptStartEvent;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger>    mOnTemptEndEvent;
+    float                                                mSpeedMultiplier;
+    bool                                                 mCanGetScared;
+    bool                                                 mCanTemptVertically;
+    bool                                                 mCanTemptWhileRidden;
+    ::SharedTypes::Legacy::LevelSoundEvent               mTemptSound;
+    ::SharedTypes::FloatRange                            mSoundInterval;
+    ::std::vector<::SharedTypes::Legacy::ItemDescriptor> mItems;
+    float                                                mWithinRadius;
+    ::std::optional<float>                               mStopDistance;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger     mOnTemptStartEvent;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger     mOnTemptEndEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TemptGoalBaseDefinition(TemptGoalBaseDefinition const&);
-    TemptGoalBaseDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI TemptGoalBaseDefinition(::SharedTypes::v1_26_60::TemptGoalBaseDefinition&&);
 
-    MCNAPI ::SharedTypes::v1_26_60::TemptGoalBaseDefinition&
-    operator=(::SharedTypes::v1_26_60::TemptGoalBaseDefinition&&);
+    MCNAPI ~TemptGoalBaseDefinition();
 
     MCNAPI ::SharedTypes::v1_26_60::TemptGoalBaseDefinition&
     operator=(::SharedTypes::v1_26_60::TemptGoalBaseDefinition const&);
 
+    MCNAPI ::SharedTypes::v1_26_60::TemptGoalBaseDefinition&
+    operator=(::SharedTypes::v1_26_60::TemptGoalBaseDefinition&&);
+
     MCNAPI bool operator==(::SharedTypes::v1_26_60::TemptGoalBaseDefinition const&) const;
 
-    MCNAPI ~TemptGoalBaseDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI TemptGoalBaseDefinition(::SharedTypes::v1_26_60::TemptGoalBaseDefinition const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TemptGoalBaseDefinition();
+    TemptGoalBaseDefinition(TemptGoalBaseDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -63,13 +71,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_60::TemptGoalBaseDefinition&&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_60::TemptGoalBaseDefinition&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_60::TemptGoalBaseDefinition const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

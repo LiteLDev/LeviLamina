@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/world/item/DiggerItem.h"
 #include "mc/world/item/HandSlot.h"
+#include "mc/world/item/Item.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,10 +16,6 @@ struct ItemTier;
 
 class PickaxeItem : public ::DiggerItem {
 public:
-    // prevent constructor by default
-    PickaxeItem();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual int getEnchantSlot() const /*override*/;
@@ -28,6 +25,8 @@ public:
         /*override*/;
 
     virtual ::std::string_view getEfficiencyLocalization() const /*override*/;
+
+    virtual ~PickaxeItem() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -37,9 +36,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PickaxeItem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& name, int id, ::ItemTier const& tier);
+    MCNAPI void* $constructor(::std::string const& name, int id, ::ItemTier const& tier);
     // NOLINTEND
 
 public:
@@ -51,8 +56,6 @@ public:
     $executeEvent(::ItemStackBase& item, ::std::string const& name, ::HandSlot handSlot, ::RenderParams& params) const;
 
     MCNAPI ::std::string_view $getEfficiencyLocalization() const;
-
-
     // NOLINTEND
 
 public:

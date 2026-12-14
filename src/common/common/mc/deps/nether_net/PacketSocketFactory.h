@@ -20,21 +20,15 @@ class PacketSocketFactory : public ::webrtc::BasicPacketSocketFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk765ab2;
-    ::ll::UntypedStorage<8, 16> mUnk50651e;
-    ::ll::UntypedStorage<8, 8>  mUnk1a92ad;
+    ::ll::UntypedStorage<8, 8>  mUnk69d25f;
+    ::ll::UntypedStorage<8, 16> mUnk6de68f;
+    ::ll::UntypedStorage<8, 8>  mUnk9d634d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PacketSocketFactory& operator=(PacketSocketFactory const&);
-    PacketSocketFactory(PacketSocketFactory const&);
-    PacketSocketFactory();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PacketSocketFactory() /*override*/ = default;
+    virtual ~PacketSocketFactory() /*override*/;
 
     virtual ::std::unique_ptr<::webrtc::AsyncPacketSocket>
     CreateUdpSocket(::webrtc::SocketAddress const& address, ushort min_port, ushort max_port) /*override*/;
@@ -52,9 +46,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PacketSocketFactory& operator=(PacketSocketFactory const&);
+    PacketSocketFactory();
+    PacketSocketFactory(PacketSocketFactory const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::SocketFactory* socketFactory, ::webrtc::TaskQueueBase* workerThread);
+    MCNAPI void* $constructor(::webrtc::SocketFactory* socketFactory, ::webrtc::TaskQueueBase* workerThread);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -67,8 +75,6 @@ public:
     $CreateGlobalUdpSocket(::webrtc::SocketAddress const& address, ushort minPort, ushort maxPort);
 
     MCNAPI ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface> $CreateAsyncDnsResolver();
-
-
     // NOLINTEND
 
 public:

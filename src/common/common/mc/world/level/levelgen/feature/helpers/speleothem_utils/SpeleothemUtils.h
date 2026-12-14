@@ -14,6 +14,7 @@ class IBlockWorldGenAPI;
 // clang-format on
 
 namespace SpeleothemUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void buildBaseToTipColumn(
@@ -40,12 +41,24 @@ MCNAPI bool isBaseOrLava(
 
 MCNAPI bool isCircleMostlyEmbeddedInTerrain(::IBlockWorldGenAPI& target, ::BlockPos const& center, int xzRadius);
 
+#if !defined(LL_PLAT_A)
 MCNAPI bool placeBaseBlockIfPossible(
     ::IBlockWorldGenAPI&                                                 target,
     ::BlockPos const&                                                    pos,
     ::HashedString const&                                                baseBlock,
     ::std::vector<::std::reference_wrapper<::HashedString const>> const& replaceableBlocks
 );
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI bool canBeAdjacentToWater(::IBlockWorldGenAPI& target, ::BlockPos const& pos);
+
+MCNAPI bool isEmptyOrWater(::IBlockWorldGenAPI const& target, ::BlockPos const& pos);
+
+MCNAPI bool isEmptyOrWaterOrLava(::IBlockWorldGenAPI const& target, ::BlockPos const& pos);
+
+MCNAPI bool isLava(::IBlockWorldGenAPI const& target, ::BlockPos const& pos);
+#endif
 // NOLINTEND
 
 } // namespace SpeleothemUtils

@@ -18,29 +18,37 @@ struct TimerActorFlagBaseGoalDefinition : public ::SharedTypes::BaseGoalDefiniti
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                          mDurationRangeSeconds;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                          mCooldownRangeSeconds;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnStartEvent;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnEndEvent;
+    ::SharedTypes::FloatRange                        mDurationRangeSeconds;
+    ::SharedTypes::FloatRange                        mCooldownRangeSeconds;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnStartEvent;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnEndEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TimerActorFlagBaseGoalDefinition(TimerActorFlagBaseGoalDefinition const&);
-    TimerActorFlagBaseGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI TimerActorFlagBaseGoalDefinition(::SharedTypes::TimerActorFlagBaseGoalDefinition&&);
 
-    MCNAPI ::SharedTypes::TimerActorFlagBaseGoalDefinition&
-    operator=(::SharedTypes::TimerActorFlagBaseGoalDefinition&&);
+    MCNAPI ~TimerActorFlagBaseGoalDefinition();
 
     MCNAPI ::SharedTypes::TimerActorFlagBaseGoalDefinition&
     operator=(::SharedTypes::TimerActorFlagBaseGoalDefinition const&);
 
-    MCNAPI ~TimerActorFlagBaseGoalDefinition();
+    MCNAPI ::SharedTypes::TimerActorFlagBaseGoalDefinition&
+    operator=(::SharedTypes::TimerActorFlagBaseGoalDefinition&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI TimerActorFlagBaseGoalDefinition(::SharedTypes::TimerActorFlagBaseGoalDefinition const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TimerActorFlagBaseGoalDefinition();
+    TimerActorFlagBaseGoalDefinition(TimerActorFlagBaseGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -52,13 +60,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::TimerActorFlagBaseGoalDefinition&&);
+    MCNAPI void* $constructor(::SharedTypes::TimerActorFlagBaseGoalDefinition&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::TimerActorFlagBaseGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

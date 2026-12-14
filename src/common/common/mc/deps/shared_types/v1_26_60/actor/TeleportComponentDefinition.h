@@ -17,16 +17,24 @@ struct TeleportComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                    mRandomTeleports;
-    ::ll::TypedStorage<1, 1, bool>                    mTeleportsOnProjectileHit;
-    ::ll::TypedStorage<8, 72, ::cereal::DynamicValue> mProjectileFilter;
-    ::ll::TypedStorage<4, 4, float>                   mMinTeleportTime;
-    ::ll::TypedStorage<4, 4, float>                   mMaxTeleportTime;
-    ::ll::TypedStorage<4, 12, ::Vec3>                 mRandomTeleportCube;
-    ::ll::TypedStorage<4, 4, float>                   mTargetDistance;
-    ::ll::TypedStorage<4, 4, float>                   mTargetTeleportChance;
-    ::ll::TypedStorage<4, 4, float>                   mLightTeleportChance;
-    ::ll::TypedStorage<4, 4, float>                   mDarkTeleportChance;
+    bool                   mRandomTeleports;
+    bool                   mTeleportsOnProjectileHit;
+    ::cereal::DynamicValue mProjectileFilter;
+    float                  mMinTeleportTime;
+    float                  mMaxTeleportTime;
+    ::Vec3                 mRandomTeleportCube;
+    float                  mTargetDistance;
+    float                  mTargetTeleportChance;
+    float                  mLightTeleportChance;
+    float                  mDarkTeleportChance;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~TeleportComponentDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -38,9 +46,39 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static float const& DEFAULT_DARK_TELEPORT_CHANCE();
+
+    MCNAPI static float const& DEFAULT_LIGHT_TELEPORT_CHANCE();
+
+    MCNAPI static float const& DEFAULT_MAX_RANDOM_TELEPORT_TIME();
+
+    MCNAPI static float const& DEFAULT_MIN_RANDOM_TELEPORT_TIME();
+
+    MCNAPI static bool const& DEFAULT_RANDOM_TELEPORTS();
+#endif
+
     MCNAPI static ::Vec3 const& DEFAULT_RANDOM_TELEPORT_CUBE();
 
+#if defined(LL_PLAT_A)
+    MCNAPI static float const& DEFAULT_TARGET_DISTANCE();
+
+    MCNAPI static float const& DEFAULT_TARGET_TELEPORT_CHANCE();
+
+    MCNAPI static bool const& DEFAULT_TELEPORTS_ON_PROJECTILE_HIT();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

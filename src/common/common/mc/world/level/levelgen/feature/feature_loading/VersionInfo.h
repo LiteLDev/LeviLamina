@@ -8,7 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class SemVersion;
+#endif
 // clang-format on
 
 namespace FeatureLoading {
@@ -17,17 +19,35 @@ struct VersionInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::Puv::VersionRange>             mVersionRange;
-    ::ll::TypedStorage<4, 4, ::FeatureLoading::FeatureVersion> mFeatureVersion;
+    ::Puv::VersionRange              mVersionRange;
+    ::FeatureLoading::FeatureVersion mFeatureVersion;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~VersionInfo();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::SemVersion getMinFormatVersion(::FeatureLoading::FeatureVersion const& version);
+#endif
 
     MCNAPI static ::std::optional<::Puv::VersionRange>
     getRangeFromVersion(::FeatureLoading::FeatureVersion const& version);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

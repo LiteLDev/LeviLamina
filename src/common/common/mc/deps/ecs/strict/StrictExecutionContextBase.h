@@ -7,7 +7,7 @@
 class EntityRegistry;
 // clang-format on
 
-class StrictExecutionContextBase {
+class StrictExecutionContextBase : public ::ll::IndirectReturn<StrictExecutionContextBase> {
 public:
     // StrictExecutionContextBase inner types define
     using InstanceID = void const*;
@@ -15,6 +15,26 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::EntityRegistry*>> mRegistry;
+    ::gsl::not_null<::EntityRegistry*> mRegistry;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StrictExecutionContextBase(::StrictExecutionContextBase const&) = default;
+
+    StrictExecutionContextBase(::StrictExecutionContextBase&&) = default;
+
+    explicit StrictExecutionContextBase(::gsl::not_null<::EntityRegistry*>);
+
+    ::StrictExecutionContextBase& operator=(::StrictExecutionContextBase const&) = default;
+
+    ::StrictExecutionContextBase& operator=(::StrictExecutionContextBase&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StrictExecutionContextBase();
     // NOLINTEND
 };

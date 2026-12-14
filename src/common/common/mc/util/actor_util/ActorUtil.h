@@ -11,6 +11,7 @@ class Actor;
 // clang-format on
 
 namespace ActorUtil {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::ActorUtil::CanBeKilledResult const canActorBeKilled(::Actor const& actor, bool isWorldBuilder);

@@ -23,11 +23,17 @@ public:
     virtual int getExtraRenderLayers() const /*override*/;
 
     virtual bool canBeUsedInCommands(::BaseGameVersion const& baseGameVersion) const /*override*/;
+
+    virtual ~ChemicalHeatBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ChemicalHeatBlock(::std::string const& nameId, int id);
+#endif
+
     MCNAPI void _tick(::BlockSource& region, ::BlockPos const& pos, ::Random& random) const;
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
@@ -38,13 +44,33 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChemicalHeatBlock(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChemicalHeatBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI int $getExtraRenderLayers() const;
 
     MCNAPI bool $canBeUsedInCommands(::BaseGameVersion const& baseGameVersion) const;
-
-
     // NOLINTEND
 
 public:

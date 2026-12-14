@@ -3,16 +3,37 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#endif
 #include "mc/legacy/ActorUniqueID.h"
+#if !defined(LL_PLAT_A)
+#include "mc/scripting/modules/minecraft/Listener.h"
+#include "mc/scripting/modules/minecraft/actor/ScriptActorData.h"
 #include "mc/scripting/modules/minecraft/events/ScriptActorContainerAccessAfterEventIntermediateData.h"
 #include "mc/scripting/modules/minecraft/events/ScriptBlockContainerAccessAfterEventIntermediateData.h"
+#endif
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
-#include "mc/world/events/PlayerEventListener.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/BlockPos.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class Player;
+class PlayerEventListener;
+#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { class IScriptWorldAfterEvents; }
+namespace ScriptModuleMinecraft { class ScriptV010Events; }
+namespace ScriptModuleMinecraft { class ScriptWorldAfterEvents; }
+namespace ScriptModuleMinecraft { struct ScriptActorContainerAccessAfterEventIntermediateData; }
+namespace ScriptModuleMinecraft { struct ScriptBlockContainerAccessAfterEventIntermediateData; }
+namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils { struct Listener; }
+namespace Scripting { class WeakLifetimeScope; }
+namespace Scripting { template <typename T0> struct TypedObjectHandle; }
+#endif
 struct PlayerClosedContainerEvent;
 struct PlayerCraftRecipeAfterEvent;
 struct PlayerCursorItemGrabEvent;
@@ -32,7 +53,6 @@ struct PlayerRespawnEvent;
 struct PlayerScriptInputEvent;
 struct PlayerSwingStartEvent;
 struct PlayerUseNameTagEvent;
-namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils { struct Listener; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -47,16 +67,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener>>
-        mListeners;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::ActorUniqueID,
-            ::std::variant<
-                ::ScriptModuleMinecraft::ScriptActorContainerAccessAfterEventIntermediateData,
-                ::ScriptModuleMinecraft::ScriptBlockContainerAccessAfterEventIntermediateData>>>
+    ::std::vector<::ScriptModuleMinecraft::ScriptGlobalEventListenerUtils::Listener> mListeners;
+    ::std::unordered_map<
+        ::ActorUniqueID,
+        ::std::variant<
+            ::ScriptModuleMinecraft::ScriptActorContainerAccessAfterEventIntermediateData,
+            ::ScriptModuleMinecraft::ScriptBlockContainerAccessAfterEventIntermediateData>>
         mContainerCloseContextDataMap;
     // NOLINTEND
 
@@ -101,12 +117,37 @@ public:
     virtual ::EventResult onEvent(::PlayerClosedContainerEvent const& e) /*override*/;
 
     virtual ::EventResult onEvent(::PlayerCraftRecipeAfterEvent const& e) /*override*/;
+
+    virtual ~ScriptPlayerGlobalEventListener() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void flushContainerCloseContext(::Player const& player);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void registerListener(
+        ::Scripting::WeakLifetimeScope const&                                     scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptV010Events> handle
+    );
+
+    MCNAPI void registerListener(
+        ::Scripting::WeakLifetimeScope const&                                           scope,
+        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldAfterEvents> handle
+    );
+
+    MCNAPI void
+    unregisterListener(::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldAfterEvents> handle);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -149,8 +190,14 @@ public:
     MCNAPI ::EventResult $onEvent(::PlayerClosedContainerEvent const& e);
 
     MCNAPI ::EventResult $onEvent(::PlayerCraftRecipeAfterEvent const& e);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

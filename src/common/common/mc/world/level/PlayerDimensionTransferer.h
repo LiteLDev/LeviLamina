@@ -4,8 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Connector.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/level/IPlayerDimensionTransferer.h"
 
 // auto generated forward declare list
@@ -22,56 +20,34 @@ class PacketSender;
 class Player;
 class PlayerLimboActorManager;
 class PortalForcer;
+namespace Bedrock::PubSub { template <typename T0> class Connector; }
 struct ActorUniqueID;
 struct AddLimboActorHelper;
 struct DimensionType;
 struct NetworkIdentifierWithSubId;
-namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class PlayerDimensionTransferer : public ::IPlayerDimensionTransferer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IPlayerDimensionTransferProxy>> const>
-                                                                                   mPlayerDimensionTransferProxy;
-    ::ll::TypedStorage<1, 1, bool const>                                           mIsClientSide;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::PortalForcer> const> mPortalForcer;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::ISharedSpawnGetter>> const> mSharedSpawnGetter;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::LevelStorage> const>              mLevelStorage;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::LoadingScreenIdManager> const>    mLoadingScreenIdManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::PacketSender>>                    mPacketSender;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<void(::DimensionType), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mOnAnyPlayerChangeDimensionPreSuspendRegion;
-    ::ll::TypedStorage<8, 128, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mOnAnyPlayerChangeDimensionPrepareRegionComplete;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::
-            Publisher<void(::ActorUniqueID, ::DimensionType), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mOnAnyPlayerChangeDimensionComplete;
-    ::ll::TypedStorage<
-        8,
-        128,
-        ::Bedrock::PubSub::Publisher<
-            void(::NetworkIdentifierWithSubId const&, ::DimensionType),
-            ::Bedrock::PubSub::ThreadModel::MultiThreaded,
-            0>>
-        mOnPlayerLeftDimension;
+    ::gsl::not_null<::std::unique_ptr<::IPlayerDimensionTransferProxy>> const mPlayerDimensionTransferProxy;
+    bool const                                                                mIsClientSide;
+    ::Bedrock::NotNullNonOwnerPtr<::PortalForcer> const                       mPortalForcer;
+    ::gsl::not_null<::std::unique_ptr<::ISharedSpawnGetter>> const            mSharedSpawnGetter;
+    ::Bedrock::NonOwnerPointer<::LevelStorage> const                          mLevelStorage;
+    ::Bedrock::NonOwnerPointer<::LoadingScreenIdManager> const                mLoadingScreenIdManager;
+    ::Bedrock::NonOwnerPointer<::PacketSender>                                mPacketSender;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnAnyPlayerChangeDimensionPreSuspendRegion;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnAnyPlayerChangeDimensionPrepareRegionComplete;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnAnyPlayerChangeDimensionComplete;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnPlayerLeftDimension;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerDimensionTransferer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PlayerDimensionTransferer() /*override*/ = default;
+    virtual ~PlayerDimensionTransferer() /*override*/;
 
     virtual void playerSaveLimboActors(
         ::Player&                  player,
@@ -153,13 +129,20 @@ public:
         ::Bedrock::NonOwnerPointer<::LoadingScreenIdManager> loadingScreenIdManager
     );
 
-    MCAPI void _finalizeDimensionChange(::Player& player, ::ChangeDimensionRequest const& changeRequest);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _finalizeDimensionChange(::Player& player, ::ChangeDimensionRequest const& changeRequest);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayerDimensionTransferer();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::IPlayerDimensionTransferProxy>   playerDimensionTransferProxy,
         bool                                                 isClientSide,
         ::Bedrock::NotNullNonOwnerPtr<::PortalForcer>        portalForcer,
@@ -167,6 +150,12 @@ public:
         ::Bedrock::NonOwnerPointer<::LevelStorage>           levelStorage,
         ::Bedrock::NonOwnerPointer<::LoadingScreenIdManager> loadingScreenIdManager
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -190,7 +179,8 @@ public:
 
     MCNAPI void $playerDestroyRegion(::Player& player, ::ChangeDimensionRequest const& changeRequest);
 
-    MCAPI void $playerPrepareRegion(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $playerPrepareRegion(
         ::Player&                       player,
         ::ChangeDimensionRequest const& changeRequest,
         ::Dimension const&              toDimension
@@ -230,7 +220,13 @@ public:
     );
 
     MCNAPI void $setPacketSender(::PacketSender& packetSender);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

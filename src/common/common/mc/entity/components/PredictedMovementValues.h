@@ -12,7 +12,10 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PredictedMovementValues& operator=(PredictedMovementValues const&);
-    PredictedMovementValues(PredictedMovementValues const&);
     PredictedMovementValues();
+#endif
+    // NOLINTEND
 };

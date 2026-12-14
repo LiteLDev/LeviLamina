@@ -8,15 +8,20 @@ class IAsyncResourceRequest {
 public:
     // IAsyncResourceRequest inner types declare
     // clang-format off
+#if defined(LL_PLAT_C)
     struct FallbackURLsData;
+#endif
     // clang-format on
 
     // IAsyncResourceRequest inner types define
+#if defined(LL_PLAT_C)
     struct FallbackURLsData {};
+#endif
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~IAsyncResourceRequest() = default;
 
     virtual uint GetId() const = 0;
@@ -44,6 +49,15 @@ public:
     virtual uint GetBodySize() const = 0;
 
     virtual ::cohtml::IAsyncResourceRequest::FallbackURLsData GetFallbackURLs() const = 0;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    IAsyncResourceRequest() = default;
+#endif
     // NOLINTEND
 };
 

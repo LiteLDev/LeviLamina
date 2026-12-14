@@ -27,24 +27,65 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Detail::ICommandGroup>>                  mCommands;
-        ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::OreUI::Detail::IInvocationStateTracker>> mTracker;
-        ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                   mOnChangeToken;
-        ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                                   mOnRemoveToken;
+        ::std::unique_ptr<::OreUI::Detail::ICommandGroup>                  mCommands;
+        ::std::reference_wrapper<::OreUI::Detail::IInvocationStateTracker> mTracker;
+        ::Bedrock::PubSub::Subscription                                    mOnChangeToken;
+        ::Bedrock::PubSub::Subscription                                    mOnRemoveToken;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~LiveCommands();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        LiveCommands(::OreUI::Detail::CommandRegistry::LiveCommands const&) = default;
+
+        LiveCommands(::OreUI::Detail::CommandRegistry::LiveCommands&&) = default;
+
+        LiveCommands(
+            ::std::unique_ptr<::OreUI::Detail::ICommandGroup>,
+            ::std::reference_wrapper<::OreUI::Detail::IInvocationStateTracker> const
+        );
+
+#if defined(LL_PLAT_C)
+        ~LiveCommands() = default;
+#endif
+
+        ::OreUI::Detail::CommandRegistry::LiveCommands&
+        operator=(::OreUI::Detail::CommandRegistry::LiveCommands const&) = default;
+
+        ::OreUI::Detail::CommandRegistry::LiveCommands&
+        operator=(::OreUI::Detail::CommandRegistry::LiveCommands&&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        LiveCommands();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::OreUI::Detail::IInvocationStateTracker>> mTracker;
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::OreUI::Detail::Binder>>                  mBinder;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::OreUI::Detail::CommandRegistry::LiveCommands>>
-        mCommands;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<::std::string, ::std::function<::std::unique_ptr<::OreUI::Detail::ICommandGroup>()>>>
+    ::std::reference_wrapper<::OreUI::Detail::IInvocationStateTracker>                  mTracker;
+    ::std::reference_wrapper<::OreUI::Detail::Binder>                                   mBinder;
+    ::std::unordered_map<::std::string, ::OreUI::Detail::CommandRegistry::LiveCommands> mCommands;
+    ::std::unordered_map<::std::string, ::std::function<::std::unique_ptr<::OreUI::Detail::ICommandGroup>()>>
         mCommandTemplates;
     // NOLINTEND
 
@@ -59,22 +100,46 @@ public:
 
     virtual void update(double const time) /*override*/;
 
+#if defined(LL_PLAT_C)
     virtual ~CommandRegistry() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~CommandRegistry() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::OreUI::Detail::ICommandGroup*> getCommands() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void registerCommandTemplate(
         ::std::string                                                        name,
         ::std::function<::std::unique_ptr<::OreUI::Detail::ICommandGroup>()> constructor
     );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CommandRegistry(::OreUI::Detail::Binder&, ::std::reference_wrapper<::OreUI::Detail::IInvocationStateTracker> const);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommandRegistry();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -87,6 +152,14 @@ public:
     MCNAPI void $onBindingsReleased();
 
     MCNAPI void $update(double const time);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

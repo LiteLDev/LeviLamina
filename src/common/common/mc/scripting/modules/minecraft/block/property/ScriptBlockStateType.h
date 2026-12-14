@@ -2,14 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-
 // auto generated forward declare list
 // clang-format off
 class BlockState;
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -22,33 +20,51 @@ public:
     // clang-format on
 
     // ScriptBlockStateType inner types define
+#if !defined(LL_PLAT_A)
+    using BlockStateType = ::std::variant<int, ::std::string, bool>;
+#endif
+
     struct Key {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::gsl::not_null<::BlockState const*> const> blockState;
+        ::gsl::not_null<::BlockState const*> const blockState;
         // NOLINTEND
     };
-
-    using BlockStateType = ::std::variant<int, ::std::string, bool>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string const>                                     mName;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::BlockState const*> const>               mBlockState;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::variant<int, ::std::string, bool>>> mValidValues;
+    ::std::string const                                     mName;
+    ::gsl::not_null<::BlockState const*> const              mBlockState;
+    ::std::vector<::std::variant<int, ::std::string, bool>> mValidValues;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptBlockStateType& operator=(ScriptBlockStateType const&);
-    ScriptBlockStateType();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ScriptBlockStateType(::ScriptModuleMinecraft::ScriptBlockStateType const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptBlockStateType(::BlockState const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBlockStateType& operator=(ScriptBlockStateType const&);
+    ScriptBlockStateType();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptBlockStateType();
+#endif
     // NOLINTEND
 
 public:
@@ -63,7 +79,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleMinecraft::ScriptBlockStateType const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockStateType const&);
+#endif
     // NOLINTEND
 };
 

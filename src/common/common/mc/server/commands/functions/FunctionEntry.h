@@ -17,24 +17,54 @@ class FunctionEntry : public ::IFunctionEntry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::IFunctionEntry>>> mCommandList;
-    ::ll::TypedStorage<1, 1, ::FunctionState>                                     mState;
+    ::std::vector<::std::unique_ptr<::IFunctionEntry>> mCommandList;
+    ::FunctionState                                    mState;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FunctionEntry() /*override*/ = default;
+    virtual ~FunctionEntry() /*override*/;
 
     virtual void
     execute(::FunctionManager& functionManager, ::CommandOrigin const& origin, ::FunctionQueueOrder order) /*override*/;
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::FunctionState getErrorState() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FunctionEntry() = default;
+
+    FunctionEntry(::std::vector<::std::unique_ptr<::IFunctionEntry>>&&, ::FunctionState);
+
+    explicit FunctionEntry(::FunctionState);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::FunctionManager& functionManager, ::CommandOrigin const& origin, ::FunctionQueueOrder order);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

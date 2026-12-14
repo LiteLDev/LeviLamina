@@ -3,10 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/json/CommentPlacement.h"
+#endif
 #include "mc/deps/json/ValueType.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Json { class StaticString; }
 namespace Json { class ValueConstIterator; }
 namespace Json { class ValueIterator; }
 // clang-format on
@@ -17,81 +21,12 @@ class Value {
 public:
     // Value inner types declare
     // clang-format off
+    union ValueHolder;
     class CZString;
     struct CZStringCompare;
     // clang-format on
 
     // Value inner types define
-    class CZString {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, char*> cstr_;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        CZString& operator=(CZString const&);
-
-    public:
-        // member functions
-        // NOLINTBEGIN
-        MCNAPI CZString();
-
-        MCNAPI explicit CZString(char const* cstr);
-
-        MCNAPI CZString(::Json::Value::CZString&& other);
-
-        MCNAPI CZString(::Json::Value::CZString const& other);
-
-        MCNAPI CZString(char* cstr, bool duplicate);
-
-        MCNAPI char const* c_str() const;
-
-        MCNAPI ~CZString();
-        // NOLINTEND
-
-    public:
-        // constructor thunks
-        // NOLINTBEGIN
-        MCNAPI void* $ctor();
-
-        MCNAPI void* $ctor(char const* cstr);
-
-        MCNAPI void* $ctor(::Json::Value::CZString&& other);
-
-        MCNAPI void* $ctor(::Json::Value::CZString const& other);
-
-        MCNAPI void* $ctor(char* cstr, bool duplicate);
-        // NOLINTEND
-
-    public:
-        // destructor thunk
-        // NOLINTBEGIN
-        MCNAPI void $dtor();
-        // NOLINTEND
-    };
-
-    struct CZStringCompare {
-    public:
-        // CZStringCompare inner types define
-        using is_transparent = void;
-    };
-
-    union ValueHolder {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::vector<::Json::Value*>*> array_;
-        ::ll::TypedStorage<1, 8, bool>                           bool_;
-        ::ll::TypedStorage<8, 8, int64>                          int_;
-        ::ll::TypedStorage<8, 8, ::std::map<::Json::Value::CZString, ::Json::Value, ::Json::Value::CZStringCompare>*>
-                                                           map_;
-        ::ll::TypedStorage<8, 8, double>                   real_;
-        ::ll::TypedStorage<8, 8, ::Json::Value::CZString*> string_;
-        ::ll::TypedStorage<8, 8, uint64>                   uint_;
-        // NOLINTEND
-    };
     using ArrayIndex = uint;
 
     using ArrayValues = ::std::vector<::Json::Value*>;
@@ -116,43 +51,156 @@ public:
 
     using iterator = ::Json::ValueIterator;
 
+    union ValueHolder {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int64                                                                               int_;
+        uint64                                                                              uint_;
+        double                                                                              real_;
+        bool                                                                                bool_;
+        ::Json::Value::CZString*                                                            string_;
+        ::std::map<::Json::Value::CZString, ::Json::Value, ::Json::Value::CZStringCompare>* map_;
+        ::std::vector<::Json::Value*>*                                                      array_;
+        // NOLINTEND
+    };
+
+    class CZString : public ::ll::IndirectReturn<CZString> {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        char* cstr_;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI CZString();
+
+        MCNAPI explicit CZString(char const* cstr);
+
+#if defined(LL_PLAT_A)
+        MCNAPI CZString(char const* cstr, char const* end);
+#endif
+
+        MCNAPI CZString(char* cstr, bool duplicate);
+
+        MCNAPI CZString(::Json::Value::CZString const& other);
+
+        MCNAPI CZString(::Json::Value::CZString&& other);
+
+        MCNAPI ~CZString();
+
+        MCNAPI char const* c_str() const;
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator<(::Json::Value::CZString const& other) const;
+
+        MCNAPI ::Json::Value::CZString& operator=(::Json::Value::CZString const& other);
+
+        MCNAPI bool operator==(::Json::Value::CZString const& other) const;
+
+        MCNAPI void swap(::Json::Value::CZString& other);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        CZString(char const* cstr, char const* end);
+
+        ::Json::Value::CZString& operator=(::Json::Value::CZString const& other) = default;
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+        MCNAPI void* $constructor();
+
+        MCNAPI void* $constructor(char const* cstr);
+
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(char const* cstr, char const* end);
+#endif
+
+        MCNAPI void* $constructor(char* cstr, bool duplicate);
+
+        MCNAPI void* $constructor(::Json::Value::CZString const& other);
+
+        MCNAPI void* $constructor(::Json::Value::CZString&& other);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
+    };
+
+    struct CZStringCompare {
+    public:
+        // CZStringCompare inner types define
+#if !defined(LL_PLAT_A)
+        using is_transparent = void;
+#endif
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI bool operator()(char const* str, ::Json::Value::CZString const& czstring) const;
+
+        MCNAPI bool operator()(::Json::Value::CZString const& czstring, char const* str) const;
+
+        MCNAPI bool
+        operator()(::Json::Value::CZString const& czstring1, ::Json::Value::CZString const& czstring2) const;
+#endif
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Json::Value::ValueHolder> value_;
-    ::ll::TypedStorage<1, 1, ::Json::ValueType>          type_;
+    ::Json::Value::ValueHolder value_;
+    ::Json::ValueType          type_;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Value();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI Value(::Json::Value&& other);
+    MCNAPI explicit Value(bool value);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit Value(char const* value);
+
+#if defined(LL_PLAT_A)
+    MCNAPI Value(char const* beginValue, char const* endValue);
+
+    MCNAPI explicit Value(::Json::StaticString const& str);
+#endif
 
     MCAPI Value(::Json::Value const& other);
 
+    MCAPI Value(::Json::Value&& other);
+
     MCNAPI explicit Value(::Json::Value::CZString* str);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit Value(::std::string const& value);
 
     MCAPI explicit Value(::Json::ValueType type);
 
-    MCAPI explicit Value(::std::string const& value);
+    MCNAPI explicit Value(double value);
 
     MCNAPI explicit Value(int value);
 
-    MCNAPI explicit Value(uint value);
-
-    MCNAPI explicit Value(double value);
-
-    MCAPI explicit Value(char const* value);
-
     MCNAPI explicit Value(int64 value);
+
+    MCNAPI explicit Value(uint value);
 
     MCNAPI explicit Value(uint64 value);
 
-    MCNAPI explicit Value(bool value);
+    MCAPI ~Value();
 
     MCNAPI ::std::vector<::Json::Value*>* _copyArray(::std::vector<::Json::Value*> const& values);
 
@@ -160,9 +208,9 @@ public:
 
     MCNAPI ::Json::Value& _resolveReference(char const* key);
 
-    MCAPI ::Json::Value& append(::Json::Value&& value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& append(::Json::Value const& value);
 
-    MCAPI ::Json::Value& append(::Json::Value const& value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& append(::Json::Value&& value);
 
     MCAPI bool asBool(bool defaultValue) const;
 
@@ -174,7 +222,7 @@ public:
 
     MCAPI int asInt(int defaultValue) const;
 
-    MCNAPI int64 asInt64(int64 defaultValue) const;
+    LL_PLATVAL_CA(MCNAPI, MCAPI) int64 asInt64(int64 defaultValue) const;
 
     MCNAPI int64 asLargestInt() const;
 
@@ -184,33 +232,41 @@ public:
 
     MCNAPI uint asUInt(uint defaultValue) const;
 
-    MCNAPI uint64 asUInt64(uint64 defaultValue) const;
-
-    MCFOLD ::Json::ValueConstIterator begin() const;
+    LL_PLATVAL_CA(MCNAPI, MCAPI) uint64 asUInt64(uint64 defaultValue) const;
 
     MCNAPI ::Json::ValueIterator begin();
+
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Json::ValueConstIterator begin() const;
 
     MCNAPI void clear();
 
     MCNAPI int compare(::Json::Value const& other) const;
 
-    MCAPI bool empty() const;
-
-    MCFOLD ::Json::ValueConstIterator end() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool empty() const;
 
     MCNAPI ::Json::ValueIterator end();
 
-    MCNAPI ::Json::Value get(uint index, ::Json::Value const& defaultValue) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Json::ValueConstIterator end() const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value get(char const* key, ::Json::Value const& defaultValue) const;
 
     MCNAPI ::Json::Value get(::std::string const& key, ::Json::Value const& defaultValue) const;
 
-    MCAPI ::Json::Value get(char const* key, ::Json::Value const& defaultValue) const;
+    MCNAPI ::Json::Value get(uint index, ::Json::Value const& defaultValue) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string getComment(::Json::CommentPlacement placement) const;
+#endif
 
     MCAPI ::std::vector<::std::string> getMemberNames() const;
 
-    MCNAPI bool isArray() const;
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasComment(::Json::CommentPlacement placement) const;
+#endif
 
-    MCNAPI bool isBool() const;
+    LL_PLATVAL_CA(MCNAPI, MCAPI) bool isArray() const;
+
+    LL_PLATVAL_CA(MCNAPI, MCAPI) bool isBool() const;
 
     MCNAPI bool isConvertibleTo(::Json::ValueType other) const;
 
@@ -220,21 +276,21 @@ public:
 
     MCNAPI bool isIntegral() const;
 
-    MCAPI bool isMember(::std::string const& key) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isMember(char const* key) const;
 
-    MCAPI bool isMember(char const* key) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isMember(::std::string const& key) const;
 
-    MCNAPI bool isNull() const;
+    LL_PLATVAL_CA(MCNAPI, MCAPI) bool isNull() const;
 
-    MCNAPI bool isNumeric() const;
+    LL_PLATVAL_CA(MCNAPI, MCAPI) bool isNumeric() const;
 
-    MCNAPI bool isObject() const;
+    LL_PLATVAL_CA(MCNAPI, MCAPI) bool isObject() const;
 
-    MCNAPI bool isString() const;
+    LL_PLATVAL_CA(MCNAPI, MCAPI) bool isString() const;
 
     MCNAPI bool isUInt() const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool isValidIndex(uint index) const;
 
     MCNAPI bool operator!() const;
@@ -244,47 +300,79 @@ public:
 
     MCNAPI bool operator<(::Json::Value const& other) const;
 
-    MCAPI ::Json::Value& operator=(::Json::Value&& other);
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator<=(::Json::Value const& other) const;
+#endif
 
-    MCAPI ::Json::Value& operator=(::Json::Value const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& operator=(::Json::Value const& other);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& operator=(::Json::Value&& other);
 
     MCNAPI bool operator==(::Json::Value const& other) const;
 
     MCNAPI bool operator>(::Json::Value const& other) const;
 
-    MCAPI ::Json::Value const& operator[](int index) const;
-
-    MCNAPI ::Json::Value const& operator[](uint index) const;
-
-    MCAPI ::Json::Value const& operator[](::std::string const& key) const;
-
-    MCAPI ::Json::Value const& operator[](char const* key) const;
-
-    MCNAPI ::Json::Value& operator[](int index);
-
-    MCAPI ::Json::Value& operator[](uint index);
-
-    MCAPI ::Json::Value& operator[](::std::string const& key);
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator>=(::Json::Value const& other) const;
+#endif
 
     MCNAPI ::Json::Value& operator[](char const* key);
 
-    MCNAPI ::Json::Value removeMember(::std::string const& key);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value const& operator[](char const* key) const;
 
-    MCAPI ::Json::Value removeMember(char const* key);
+#if defined(LL_PLAT_A)
+    MCNAPI ::Json::Value& operator[](::Json::StaticString const& key);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& operator[](::std::string const& key);
+
+    MCAPI ::Json::Value const& operator[](::std::string const& key) const;
+
+    MCNAPI ::Json::Value& operator[](int index);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value const& operator[](int index) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value& operator[](uint index);
+
+    LL_PLATVAL_CA(MCNAPI, MCAPI)::Json::Value const& operator[](uint index) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Json::Value removeMember(char const* key);
+
+    MCNAPI ::Json::Value removeMember(::std::string const& key);
 
     MCNAPI void resize(uint newSize);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setComment(char const* comment, ::Json::CommentPlacement placement);
+
+    MCNAPI void setComment(::std::string const& comment, ::Json::CommentPlacement placement);
+#endif
+
     MCAPI uint size() const;
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void swap(::Json::Value& other);
 #endif
 
     MCAPI ::std::string toStyledString() const;
 
-    MCNAPI ::Json::ValueType type() const;
+    LL_PLATVAL_CA(MCNAPI, MCAPI)::Json::ValueType type() const;
+    // NOLINTEND
 
-    MCAPI ~Value();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Value(char const* beginValue, char const* endValue);
+
+    explicit Value(::Json::StaticString const& str);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Value();
     // NOLINTEND
 
 public:
@@ -314,41 +402,64 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Json::Value&& other);
+    MCNAPI void* $constructor(bool value);
 
-    MCAPI void* $ctor(::Json::Value const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(char const* value);
 
-    MCNAPI void* $ctor(::Json::Value::CZString* str);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(char const* beginValue, char const* endValue);
 
-    MCAPI void* $ctor(::Json::ValueType type);
+    MCNAPI void* $constructor(::Json::StaticString const& str);
+#endif
 
-    MCAPI void* $ctor(::std::string const& value);
+    MCAPI void* $constructor(::Json::Value const& other);
 
-    MCNAPI void* $ctor(int value);
+    MCAPI void* $constructor(::Json::Value&& other);
 
-    MCNAPI void* $ctor(uint value);
+    MCNAPI void* $constructor(::Json::Value::CZString* str);
 
-    MCNAPI void* $ctor(double value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& value);
 
-    MCAPI void* $ctor(char const* value);
+    MCAPI void* $constructor(::Json::ValueType type);
 
-    MCNAPI void* $ctor(int64 value);
+    MCNAPI void* $constructor(double value);
 
-    MCNAPI void* $ctor(uint64 value);
+    MCNAPI void* $constructor(int value);
 
-    MCNAPI void* $ctor(bool value);
+    MCNAPI void* $constructor(int64 value);
+
+    MCNAPI void* $constructor(uint value);
+
+    MCNAPI void* $constructor(uint64 value);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    MCAPI void $destructor();
     // NOLINTEND
 };
 
 } // namespace Json
 
+namespace Json {
+
+// free functions
+// NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+MCNAPI ::std::ostream& operator<<(::std::ostream& sout, ::Json::Value const& root);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI ::std::istream& operator>>(::std::istream& sin, ::Json::Value& root);
+#endif
+// NOLINTEND
+
+} // namespace Json
+#if !defined(LL_PLAT_A)
+
 // clang-format off
 template <>
 MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::Json::Value>();
 // clang-format on
+#endif

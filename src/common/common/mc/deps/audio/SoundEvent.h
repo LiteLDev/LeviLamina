@@ -11,8 +11,8 @@ class SoundEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>              mCategory;
-    ::ll::TypedStorage<8, 32, ::std::string>              mSubtitle;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SoundItem>> mAllSoundItems;
+    ::std::string              mCategory;
+    ::std::string              mSubtitle;
+    ::std::vector<::SoundItem> mAllSoundItems;
     // NOLINTEND
 };

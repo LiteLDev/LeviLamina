@@ -4,26 +4,24 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/WeakEntityRef.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
+#include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/actor/npc/INpcDialogueData.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
-struct ActorUniqueID;
 namespace npc { struct ActionContainer; }
+struct ActorUniqueID;
 // clang-format on
 
 struct NpcSceneDialogueData : public ::INpcDialogueData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mOwner;
-    ::ll::TypedStorage<8, 32, ::std::string>   mSceneName;
+    ::WeakEntityRef mOwner;
+    ::std::string   mSceneName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NpcSceneDialogueData();
 
 public:
     // virtual functions
@@ -45,6 +43,8 @@ public:
     virtual ::Actor* getActor() /*override*/;
 
     virtual ::Actor const* getActor() const /*override*/;
+
+    virtual ~NpcSceneDialogueData() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -54,9 +54,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NpcSceneDialogueData();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::WeakEntityRef npc, ::std::string const& sceneName);
+    MCNAPI void* $constructor(::WeakEntityRef npc, ::std::string const& sceneName);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -79,8 +93,6 @@ public:
     MCNAPI ::Actor* $getActor();
 
     MCNAPI ::Actor const* $getActor() const;
-
-
     // NOLINTEND
 
 public:

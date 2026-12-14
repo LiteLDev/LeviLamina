@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 namespace cereal { struct ReflectionCtx; }
+#endif
 // clang-format on
 
 namespace SharedTypes::Beta::AtomicClientEntity {
@@ -16,20 +18,18 @@ struct CompanionBlockClippingComponentDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::SharedTypes::Beta::AtomicClientEntity::CompanionVisibilityBoundaryDefinition>
-        mRevealBoundary;
-    ::ll::TypedStorage<4, 12, ::SharedTypes::Beta::AtomicClientEntity::CompanionVisibilityBoundaryDefinition>
-                                    mHideBoundary;
-    ::ll::TypedStorage<4, 4, float> mMinHiddenSeconds;
-    ::ll::TypedStorage<4, 4, float> mMinVisibleSeconds;
-    ::ll::TypedStorage<4, 4, float> mHideDelaySeconds;
-    ::ll::TypedStorage<4, 4, float> mHideTransitionSeconds;
+    ::SharedTypes::Beta::AtomicClientEntity::CompanionVisibilityBoundaryDefinition mRevealBoundary;
+    ::SharedTypes::Beta::AtomicClientEntity::CompanionVisibilityBoundaryDefinition mHideBoundary;
+    float                                                                          mMinHiddenSeconds;
+    float                                                                          mMinVisibleSeconds;
+    float                                                                          mHideDelaySeconds;
+    float                                                                          mHideTransitionSeconds;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 #endif
     // NOLINTEND
@@ -37,6 +37,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& HIDE_BOUNDARY();
 
     MCNAPI static ::std::string_view const& HIDE_DELAY_SECONDS();
@@ -50,6 +51,7 @@ public:
     MCNAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& REVEAL_BOUNDARY();
+#endif
     // NOLINTEND
 };
 

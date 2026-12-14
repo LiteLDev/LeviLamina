@@ -8,8 +8,9 @@
 #include "mc/client/gui/controls/renderers/MinecraftUICustomRenderer.h"
 #include "mc/client/gui/screens/UIBatchType.h"
 #include "mc/client/renderer/ActorShaderManager.h"
+#if defined(LL_PLAT_C)
 #include "mc/client/renderer/actor/ItemRenderChunkType.h"
-#include "mc/platform/brstd/function_ref.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -20,6 +21,9 @@ class ItemStack;
 class MinecraftUIRenderContext;
 class PropertyBag;
 class ResourceLocation;
+#if defined(LL_PLAT_A)
+class ScreenContext;
+#endif
 class UIControl;
 class UICustomRenderer;
 class UIScene;
@@ -33,58 +37,71 @@ class InventoryItemRenderer : public ::MinecraftUICustomRenderer,
 public:
     // InventoryItemRenderer inner types declare
     // clang-format off
-    struct UpdateData;
     class CachedProperties;
+    struct UpdateData;
     // clang-format on
 
     // InventoryItemRenderer inner types define
-    struct UpdateData {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 8, ::glm::vec2>              mOwnerPosition;
-        ::ll::TypedStorage<8, 8, ::PropertyBag const*>     mOwnerPropertyBag;
-        ::ll::TypedStorage<8, 8, ::ItemRegistryRef const&> mItemRegistry;
-        ::ll::TypedStorage<
-            8,
-            16,
-            ::brstd::function_ref<
-                ::std::optional<int>(bool, ::ItemStack const&) const,
-                ::std::optional<int>(bool, ::ItemStack const&)>>
-            mGetAnimationFrame;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        UpdateData& operator=(UpdateData const&);
-        UpdateData(UpdateData const&);
-        UpdateData();
-    };
-
     class CachedProperties {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>   mCacheVersion;
-        ::ll::TypedStorage<4, 4, int>   mItemIdAux;
-        ::ll::TypedStorage<4, 4, int>   mChargedItem;
-        ::ll::TypedStorage<4, 4, int>   mCustomColor;
-        ::ll::TypedStorage<1, 1, bool>  mIsFiltered;
-        ::ll::TypedStorage<8, 8, int64> mRawPickUpTime;
-        ::ll::TypedStorage<1, 1, bool>  mIsShowPickup;
+        int   mCacheVersion;
+        int   mItemIdAux;
+        int   mChargedItem;
+        int   mCustomColor;
+        bool  mIsFiltered;
+        int64 mRawPickUpTime;
+        bool  mIsShowPickup;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        CachedProperties() = default;
+
+        CachedProperties(::InventoryItemRenderer::CachedProperties const&) = default;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        CachedProperties& operator=(CachedProperties const&);
+#endif
+        // NOLINTEND
+    };
+
+    struct UpdateData {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::glm::vec2                 mOwnerPosition;
+        ::PropertyBag const*        mOwnerPropertyBag;
+        ::ItemRegistryRef const&    mItemRegistry;
+        ::ll::UntypedStorage<8, 16> mGetAnimationFrame;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        UpdateData& operator=(UpdateData const&);
+        UpdateData();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::InventoryItemRenderer::CachedProperties> mCachedProperties;
+    ::InventoryItemRenderer::CachedProperties mCachedProperties;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~InventoryItemRenderer() /*override*/ = default;
+    virtual ~InventoryItemRenderer() /*override*/;
 
     virtual ::std::shared_ptr<::UICustomRenderer> clone() const /*override*/;
 
@@ -117,13 +134,34 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void _render(
+#if defined(LL_PLAT_A)
+    MCNAPI InventoryItemRenderer();
+
+    MCNAPI void _preRenderSetup(::ScreenContext& renderContext);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _render(
         ::IInventoryItemRendererRenderContext& renderContext,
         ::InventoryItemRenderOwnerData const&  owner,
         int                                    pass
     );
 
-    MCAPI bool _update(::InventoryItemRenderer::UpdateData const& data);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool _update(::InventoryItemRenderer::UpdateData const& data);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemStack const& getItem() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    InventoryItemRenderer() = default;
+#endif
+
+    explicit InventoryItemRenderer(::InventoryItemRenderItemData&&);
     // NOLINTEND
 
 public:
@@ -131,26 +169,42 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::UIItemRenderInfo getItemRenderInfo(::ItemStack const& item);
 
+#if defined(LL_PLAT_C)
     MCAPI static ::ItemRenderChunkType getRenderTypeFromItem(::ItemStack const& item);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::std::shared_ptr<::UICustomRenderer> $clone() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::shared_ptr<::UICustomRenderer> $clone() const;
 
     MCNAPI void $preRenderSetup(::MinecraftUIRenderContext& renderContext);
 
-    MCAPI bool $update(::IClientInstance& client, ::UIControl& owner, ::UIScene const&);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $update(::IClientInstance& client, ::UIControl& owner, ::UIScene const&);
 
-    MCAPI void
-    $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl& owner, int pass);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl& owner, int pass);
 
-    MCAPI ::UIBatchType $getBatchType() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::UIBatchType $getBatchType() const;
 
     MCNAPI int $getCustomId() const;
 
-    MCAPI int $getNumRenderPasses() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) int $getNumRenderPasses() const;
 
     MCNAPI ::UIMaterialType $getUIMaterialType(int pass) const;
 
@@ -164,8 +218,14 @@ public:
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForMinecraftUICustomRenderer();
-
     MCNAPI static void** $vftableForActorShaderManager();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForMinecraftUICustomRenderer();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

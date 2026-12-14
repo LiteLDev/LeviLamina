@@ -8,14 +8,8 @@ struct Move {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnk430bde;
+    ::ll::UntypedStorage<1, 1> mUnkbecf4f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Move& operator=(Move const&);
-    Move(Move const&);
-    Move();
 };
 
 } // namespace AgentComponents::Actions

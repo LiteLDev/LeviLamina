@@ -13,8 +13,14 @@ class LevelData;
 // clang-format on
 
 namespace BaseGameVersioning {
+
 // functions
 // NOLINTBEGIN
+MCNAPI bool upgradeBaseGameVersionFromWorldTemplate(
+    ::Bedrock::NotNullNonOwnerPtr<::IWorldTemplateManager const> const& worldTemplateManager,
+    ::LevelData&                                                        levelData
+);
+
 MCNAPI ::std::vector<::BaseGameVersion> const& getAvailableChemistryBehaviorPackGameVersions();
 
 MCNAPI ::std::vector<::BaseGameVersion> const& getAvailableChemistryResourcePackGameVersions();
@@ -22,11 +28,6 @@ MCNAPI ::std::vector<::BaseGameVersion> const& getAvailableChemistryResourcePack
 MCNAPI ::std::vector<::BaseGameVersion> const& getAvailableVanillaBehaviorPackGameVersions();
 
 MCNAPI ::std::vector<::BaseGameVersion> const& getAvailableVanillaResourcePackGameVersions();
-
-MCNAPI bool upgradeBaseGameVersionFromWorldTemplate(
-    ::Bedrock::NotNullNonOwnerPtr<::IWorldTemplateManager const> const& worldTemplateManager,
-    ::LevelData&                                                        levelData
-);
 // NOLINTEND
 
 // static variables

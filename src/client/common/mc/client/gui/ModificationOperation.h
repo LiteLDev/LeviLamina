@@ -11,9 +11,21 @@ struct ModificationOperation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Json::Value*>       baseVal;
-    ::ll::TypedStorage<8, 8, ::Json::Value const*> modificationOperation;
-    ::ll::TypedStorage<8, 32, ::std::string>       controlNamePath;
-    ::ll::TypedStorage<4, 4, int>                  treeLevel;
+    ::Json::Value*       baseVal;
+    ::Json::Value const* modificationOperation;
+    ::std::string        controlNamePath;
+    int                  treeLevel;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ModificationOperation(::Json::Value*, ::Json::Value const*, ::std::string const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ModificationOperation();
     // NOLINTEND
 };

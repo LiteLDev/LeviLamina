@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/client/gui/StoreNavigationOrigin.h"
+#endif
 #include "mc/client/gui/ViewRequest.h"
 #include "mc/client/gui/screens/controllers/MinecraftScreenController.h"
 #include "mc/client/gui/screens/controllers/ModalScreenButtonId.h"
@@ -15,10 +18,16 @@
 // clang-format off
 class AsyncTracker;
 class DlcUIWrapper;
+#if defined(LL_PLAT_A)
+class IStoreCatalogItem;
+#endif
 class MainMenuScreenModel;
+namespace Realms { struct World; }
+#if defined(LL_PLAT_A)
+namespace mce { class UUID; }
+#endif
 struct LocalWorldInfo;
 struct TextEditScreenEventData;
-namespace Realms { struct World; }
 // clang-format on
 
 class MainMenuScreenController : public ::MinecraftScreenController {
@@ -32,13 +41,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MainMenuScreenModel>> mMainMenuScreenModel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::AsyncTracker>>         mAsyncTracker;
+    ::std::shared_ptr<::MainMenuScreenModel> mMainMenuScreenModel;
+    ::std::unique_ptr<::AsyncTracker>        mAsyncTracker;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MainMenuScreenController();
 
 public:
     // virtual functions
@@ -55,7 +60,17 @@ public:
 
     MCNAPI ::std::string _checkTextEditEventForProfanityAndOpenWarning(::TextEditScreenEventData const& textEditEvent);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _displayFileStorageLocationWarningModal();
+#endif
+
     MCNAPI void _displayWorldConversionErrorModalDialog(::Legacy::ImportStatus status);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _navigateToPurchaseOfferScreen(::IStoreCatalogItem& item, ::StoreNavigationOrigin origin);
+
+    MCNAPI void _navigateToPurchaseOfferScreen(::mce::UUID const& uuid, ::StoreNavigationOrigin origin);
+#endif
 
     MCNAPI ::ui::ViewRequest _startLocalWorldSubRoutine(
         ::LocalWorldInfo const&                        world,
@@ -71,6 +86,10 @@ public:
 
     MCNAPI void confirmationNoCrossPlatformMultiplayerSkinDialog(::std::function<void()> callback);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::MainMenuScreenModel> getMainMenuScreenModel();
+#endif
+
     MCNAPI void showInvalidCrossPlatformMultiplayerSkinModal();
 
     MCNAPI void startRealm(
@@ -84,28 +103,40 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MainMenuScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model, ::ScreenExitBehavior exitBehavior);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model, ::ScreenExitBehavior exitBehavior);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI void $onOpen();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onOpen();
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForScreenController();
-
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

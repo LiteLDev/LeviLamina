@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/ClientBiomeComponentVersion.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/IClientBiomeJsonComponent.h"
 
@@ -18,15 +17,17 @@ struct MusicClientBiomeJsonComponent : public ::SharedTypes::v1_21_40::IClientBi
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                         mVolumeMultiplier;
-    ::ll::TypedStorage<8, 40, ::std::optional<::SharedTypes::Reference<18>>> mMusicDefinition;
-    ::ll::TypedStorage<1, 1, bool>                                           mUnderwaterMusic;
+    ::std::optional<float>                         mVolumeMultiplier;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mMusicDefinition;
+    bool                                           mUnderwaterMusic;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ClientBiomeComponentVersion getType() const /*override*/;
+
+    virtual ~MusicClientBiomeJsonComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -42,11 +43,17 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ClientBiomeComponentVersion $getType() const;
-
-
     // NOLINTEND
 
 public:

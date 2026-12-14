@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/PeerConnectionInterface.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,6 +14,7 @@ namespace webrtc { class MediaStreamInterface; }
 namespace webrtc { class RtpReceiverInterface; }
 namespace webrtc { class RtpTransceiverInterface; }
 namespace webrtc { struct CandidatePairChangeEvent; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -73,6 +73,43 @@ public:
     virtual void OnRemoveTrack(::webrtc::scoped_refptr<::webrtc::RtpReceiverInterface>);
 
     virtual void OnInterestingUsage(int);
+    // NOLINTEND
+
+public:
+    // virtual function thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $OnAddStream(::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>);
+
+    MCNAPI void $OnRemoveStream(::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>);
+
+    MCNAPI void $OnRenegotiationNeeded();
+
+    MCNAPI void $OnNegotiationNeededEvent(uint);
+
+    MCNAPI void $OnStandardizedIceConnectionChange(::webrtc::PeerConnectionInterface::IceConnectionState);
+
+    MCNAPI void $OnConnectionChange(::webrtc::PeerConnectionInterface::PeerConnectionState);
+
+    MCNAPI void $OnIceCandidatesRemoved(::std::vector<::webrtc::Candidate> const&);
+
+    MCNAPI void $OnIceCandidateRemoved(::webrtc::IceCandidate const* candidate);
+
+    MCNAPI void $OnIceConnectionReceivingChange(bool);
+
+    MCNAPI void $OnIceSelectedCandidatePairChanged(::webrtc::CandidatePairChangeEvent const&);
+
+    MCNAPI void $OnAddTrack(
+        ::webrtc::scoped_refptr<::webrtc::RtpReceiverInterface>,
+        ::std::vector<::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>> const&
+    );
+
+    MCNAPI void $OnTrack(::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>);
+
+    MCNAPI void $OnRemoveTrack(::webrtc::scoped_refptr<::webrtc::RtpReceiverInterface>);
+
+    MCNAPI void $OnInterestingUsage(int);
+#endif
     // NOLINTEND
 };
 

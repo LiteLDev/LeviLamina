@@ -9,7 +9,13 @@ struct PillagerPiglinVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mAttackState;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mCrossbowCharge;
+    ::MolangVariableIndex mAttackState;
+    ::MolangVariableIndex mCrossbowCharge;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PillagerPiglinVariableIndexComponent() = default;
     // NOLINTEND
 };

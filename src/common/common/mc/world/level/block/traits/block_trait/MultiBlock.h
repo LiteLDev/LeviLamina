@@ -27,17 +27,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mEnableMultiBlockState;
+        bool mEnableMultiBlockState;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        EnabledStates() = default;
+
+        explicit EnabledStates(bool);
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::BlockTrait::MultiBlock::EnabledStates>            mStates;
-    ::ll::TypedStorage<1, 1, uchar>                                              mDirection;
-    ::ll::TypedStorage<1, 1, uchar>                                              mPartCount;
-    ::ll::TypedStorage<1, 1, ::BlockTrait::MultiBlockPlacementDirectionBehavior> mPlacementBehavior;
+    ::BlockTrait::MultiBlock::EnabledStates            mStates;
+    uchar                                              mDirection;
+    uchar                                              mPartCount;
+    ::BlockTrait::MultiBlockPlacementDirectionBehavior mPlacementBehavior;
     // NOLINTEND
 
 public:
@@ -50,6 +58,22 @@ public:
     virtual ::std::unique_ptr<::CompoundTag> _buildNetworkTag(::cereal::ReflectionCtx const&) const /*override*/;
 
     virtual ::std::string const& _getName() const /*override*/;
+
+    virtual ~MultiBlock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit MultiBlock(::BlockTrait::MultiBlock::EnabledStates const&);
+
+    MultiBlock(uchar, uchar);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MultiBlock();
     // NOLINTEND
 
 public:
@@ -62,8 +86,6 @@ public:
     MCNAPI ::std::unique_ptr<::CompoundTag> $_buildNetworkTag(::cereal::ReflectionCtx const&) const;
 
     MCNAPI ::std::string const& $_getName() const;
-
-
     // NOLINTEND
 
 public:

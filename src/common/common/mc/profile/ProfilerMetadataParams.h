@@ -8,17 +8,20 @@ struct ProfilerMetadataParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnkffd737;
-    ::ll::UntypedStorage<8, 16> mUnked4547;
-    ::ll::UntypedStorage<8, 16> mUnk18e0a6;
-    ::ll::UntypedStorage<8, 24> mUnk987d88;
+    ::ll::UntypedStorage<8, 16> LL_PLATVAL_CA(mUnk66f9ec, mUnk2791eb);
+    ::ll::UntypedStorage<8, 16> LL_PLATVAL_CA(mUnk6b3701, mUnk8c54f4);
+    ::ll::UntypedStorage<8, 16> LL_PLATVAL_CA(mUnka72aa3, mUnk2212ea);
+    ::ll::UntypedStorage<8, 24> LL_PLATVAL_CA(mUnkd43bef, mUnk406674);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ProfilerMetadataParams& operator=(ProfilerMetadataParams const&);
-    ProfilerMetadataParams(ProfilerMetadataParams const&);
     ProfilerMetadataParams();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Bedrock::Profiling::Orchestrator

@@ -14,8 +14,10 @@ struct ActorDefinitionIdentifier;
 
 class WanderingTrader : public ::Mob {
 public:
-    // prevent constructor by default
-    WanderingTrader();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~WanderingTrader() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -28,9 +30,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WanderingTrader();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext

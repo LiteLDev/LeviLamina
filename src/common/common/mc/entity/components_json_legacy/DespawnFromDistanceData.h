@@ -6,7 +6,7 @@ struct DespawnFromDistanceData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mMinDespawnRange;
-    ::ll::TypedStorage<4, 4, int> mMaxDespawnRange;
+    int mMinDespawnRange;
+    int mMaxDespawnRange;
     // NOLINTEND
 };

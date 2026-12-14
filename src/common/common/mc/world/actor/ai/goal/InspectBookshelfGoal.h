@@ -3,7 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/BaseMoveToBlockGoal.h"
+#include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
 #include "mc/world/level/BlockPos.h"
 
 // auto generated forward declare list
@@ -17,13 +20,9 @@ class InspectBookshelfGoal : public ::BaseMoveToBlockGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mBookshelfPos;
-    ::ll::TypedStorage<1, 1, bool>        mRequireSameY;
+    ::BlockPos mBookshelfPos;
+    bool       mRequireSameY;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InspectBookshelfGoal();
 
 public:
     // virtual functions
@@ -39,6 +38,8 @@ public:
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
 
     virtual bool _canReach(::BlockPos const& pos) /*override*/;
+
+    virtual ~InspectBookshelfGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -48,9 +49,21 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit InspectBookshelfGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InspectBookshelfGoal();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
     // NOLINTEND
 
 public:
@@ -67,8 +80,6 @@ public:
     MCNAPI void $appendDebugInfo(::std::string& str) const;
 
     MCNAPI bool $_canReach(::BlockPos const& pos);
-
-
     // NOLINTEND
 
 public:

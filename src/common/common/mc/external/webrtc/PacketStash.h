@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/flat_hash_set.h"
 #include "mc/external/webrtc/ArrayView.h"
 
 namespace webrtc {
@@ -20,15 +19,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk771f76;
-        ::ll::UntypedStorage<8, 8> mUnkb9421d;
+        ::ll::UntypedStorage<4, 4> mUnk90ae1c;
+        ::ll::UntypedStorage<8, 8> mUnk5590af;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        StashedPacket& operator=(StashedPacket const&);
-        StashedPacket(StashedPacket const&);
-        StashedPacket();
 
     public:
         // member functions
@@ -37,51 +30,62 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        StashedPacket& operator=(StashedPacket const&);
+        StashedPacket();
+        StashedPacket(StashedPacket const&);
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk6ee316;
-    ::ll::UntypedStorage<8, 24> mUnk84949f;
+    ::ll::UntypedStorage<4, 4>  mUnkd6fa64;
+    ::ll::UntypedStorage<8, 24> mUnkeddee0;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PacketStash& operator=(PacketStash const&);
-    PacketStash(PacketStash const&);
-    PacketStash();
 
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~PacketStash();
+
     MCNAPI void Add(::webrtc::ArrayView<uchar const> packet);
 
     MCNAPI bool AddIfUnique(::webrtc::ArrayView<uchar const> packet);
 
     MCNAPI ::webrtc::ArrayView<uchar const> GetNext();
 
-    MCNAPI void Prune(
-        ::absl::
-            flat_hash_set<uint, ::absl::hash_internal::Hash<uint>, ::std::equal_to<uint>, ::std::allocator<uint>> const&
-                hashes
-    );
-
     MCNAPI void Prune(uint max_size);
 
+#if !defined(LL_PLAT_A)
     MCNAPI void clear();
+#endif
+    // NOLINTEND
 
-    MCNAPI ~PacketStash();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PacketStash() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PacketStash& operator=(PacketStash const&);
+    PacketStash(PacketStash const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

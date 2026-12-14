@@ -14,23 +14,22 @@ namespace Scripting {
 
 struct ConstantFactory : public ::Scripting::TaggedBinding {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk9acbec;
-    ::ll::UntypedStorage<8, 16> mUnk2f1d92;
-    ::ll::UntypedStorage<1, 1>  mUnk35e387;
-    ::ll::UntypedStorage<8, 64> mUnk88f6ea;
-    // NOLINTEND
+    // ConstantFactory inner types define
+    using FnType = ::std::function<::entt::meta_any(::Scripting::WeakLifetimeScope&)>;
 
 public:
-    // prevent constructor by default
-    ConstantFactory();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk3683d8;
+    ::ll::UntypedStorage<8, 16>                                       mUnk271291;
+    ::ll::UntypedStorage<1, 1>                                        mUnk35e387;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnke484e4;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ConstantFactory(::Scripting::ConstantFactory const&);
-
+#if !defined(LL_PLAT_A)
     MCNAPI ConstantFactory(
         ::std::string                                                      name_,
         ::entt::meta_type                                                  type_,
@@ -38,28 +37,59 @@ public:
         ::std::function<::entt::meta_any(::Scripting::WeakLifetimeScope&)> func_
     );
 
-    MCNAPI ::Scripting::ConstantFactory& operator=(::Scripting::ConstantFactory const&);
+    MCNAPI ConstantFactory(::Scripting::ConstantFactory const&);
+#endif
 
     MCNAPI ~ConstantFactory();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Scripting::ConstantFactory& operator=(::Scripting::ConstantFactory const&);
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Scripting::ConstantFactory const&);
+    ConstantFactory() = default;
 
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    ConstantFactory(
         ::std::string                                                      name_,
         ::entt::meta_type                                                  type_,
         bool                                                               primitive_,
         ::std::function<::entt::meta_any(::Scripting::WeakLifetimeScope&)> func_
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ConstantFactory& operator=(ConstantFactory const&);
+    ConstantFactory(ConstantFactory const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string                                                      name_,
+        ::entt::meta_type                                                  type_,
+        bool                                                               primitive_,
+        ::std::function<::entt::meta_any(::Scripting::WeakLifetimeScope&)> func_
+    );
+
+    MCNAPI void* $constructor(::Scripting::ConstantFactory const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -4,7 +4,7 @@
 
 namespace astc_codec::base::details {
 
-template <int T0, int T1>
+template <uint64 T0, uint64 T1>
 class OptionalStorageBase {};
 
 } // namespace astc_codec::base::details

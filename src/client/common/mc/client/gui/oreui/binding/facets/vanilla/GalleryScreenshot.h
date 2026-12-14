@@ -11,6 +11,7 @@
 class DateManager;
 namespace OreUI { class IResourceAllowList; }
 namespace Screenshots { struct GalleryScreenshot; }
+namespace Screenshots { struct LocalScreenshot; }
 namespace Screenshots { struct ShowcasedScreenshot; }
 // clang-format on
 
@@ -20,37 +21,22 @@ struct GalleryScreenshot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>          id;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath> thumbnail;
-    ::ll::TypedStorage<8, 96, ::OreUI::AllowListPath> image;
-    ::ll::TypedStorage<8, 32, ::std::string>          filePath;
-    ::ll::TypedStorage<8, 8, int64>                   captureTime;
-    ::ll::TypedStorage<8, 32, ::std::string>          captureTimeLabel;
-    ::ll::TypedStorage<8, 8, int64>                   lastModifiedTime;
-    ::ll::TypedStorage<1, 1, bool>                    showcased;
-    ::ll::TypedStorage<1, 1, bool>                    featured;
-    ::ll::TypedStorage<1, 1, bool>                    loadingImage;
+    ::std::string          id;
+    ::OreUI::AllowListPath thumbnail;
+    ::OreUI::AllowListPath image;
+    ::std::string          filePath;
+    int64                  captureTime;
+    ::std::string          captureTimeLabel;
+    int64                  lastModifiedTime;
+    bool                   showcased;
+    bool                   featured;
+    bool                   loadingImage;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GalleryScreenshot();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI GalleryScreenshot(
-        ::Screenshots::GalleryScreenshot const&                    screenshot,
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
-        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager
-    );
-
-    MCNAPI GalleryScreenshot(
-        ::Screenshots::ShowcasedScreenshot const&                  showcasedScreenshot,
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
-        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager
-    );
-
+#if defined(LL_PLAT_C)
     MCNAPI GalleryScreenshot(
         ::std::string          id,
         ::OreUI::AllowListPath thumbnail,
@@ -63,26 +49,28 @@ public:
         bool                   featured,
         bool                   loadingImage
     );
+
+    MCNAPI GalleryScreenshot(
+        ::Screenshots::GalleryScreenshot const&                    screenshot,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager
+    );
+
+    MCNAPI GalleryScreenshot(
+        ::Screenshots::ShowcasedScreenshot const&                  showcasedScreenshot,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager
+    );
+#endif
 
     MCNAPI ~GalleryScreenshot();
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
-        ::Screenshots::GalleryScreenshot const&                    screenshot,
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
-        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager
-    );
-
-    MCNAPI void* $ctor(
-        ::Screenshots::ShowcasedScreenshot const&                  showcasedScreenshot,
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
-        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager
-    );
-
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    GalleryScreenshot(
         ::std::string          id,
         ::OreUI::AllowListPath thumbnail,
         ::OreUI::AllowListPath image,
@@ -94,12 +82,70 @@ public:
         bool                   featured,
         bool                   loadingImage
     );
+
+    GalleryScreenshot(
+        ::Screenshots::GalleryScreenshot const&                    screenshot,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager
+    );
+#endif
+
+    GalleryScreenshot(
+        ::Screenshots::LocalScreenshot const&,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>
+    );
+
+#if defined(LL_PLAT_A)
+    GalleryScreenshot(
+        ::Screenshots::ShowcasedScreenshot const&                  showcasedScreenshot,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GalleryScreenshot();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::string          id,
+        ::OreUI::AllowListPath thumbnail,
+        ::OreUI::AllowListPath image,
+        ::std::string          filePath,
+        int64                  captureTime,
+        ::std::string          captureTimeLabel,
+        int64                  lastModifiedTime,
+        bool                   showcased,
+        bool                   featured,
+        bool                   loadingImage
+    );
+
+    MCNAPI void* $constructor(
+        ::Screenshots::GalleryScreenshot const&                    screenshot,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager
+    );
+
+    MCNAPI void* $constructor(
+        ::Screenshots::ShowcasedScreenshot const&                  showcasedScreenshot,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>         dateManager
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

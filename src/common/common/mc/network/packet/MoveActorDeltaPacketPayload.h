@@ -9,6 +9,32 @@ struct MoveActorDeltaPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::MoveActorDeltaData> mMoveData;
+    ::MoveActorDeltaData mMoveData;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MoveActorDeltaPacketPayload(::MoveActorDeltaData const& data);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MoveActorDeltaPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit MoveActorDeltaPacketPayload(::MoveActorDeltaData const& data);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::MoveActorDeltaData const& data);
+#endif
     // NOLINTEND
 };

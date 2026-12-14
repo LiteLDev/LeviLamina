@@ -16,10 +16,16 @@ class PistonArmModel : public ::Model {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::MaterialPtr> mDefaultMaterial;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mArmBase;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mArm;
-    ::ll::TypedStorage<8, 576, ::ModelPart>       mFront;
+    ::mce::MaterialPtr mDefaultMaterial;
+    ::ModelPart        mArmBase;
+    ::ModelPart        mArm;
+    ::ModelPart        mFront;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~PistonArmModel() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -33,7 +39,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

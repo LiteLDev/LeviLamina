@@ -25,29 +25,6 @@ public:
     // clang-format on
 
     // BindingRegistryFactory inner types define
-    struct Registries {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Detail::QueryRegistry>>   mQueries;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Detail::CommandRegistry>> mCommands;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Experimental::Detail::GameplayModelRegistry>>
-            mGameplayModels;
-        // NOLINTEND
-    };
-
-    using QueryRegistrator = ::std::function<void(
-        ::OreUI::Detail::QueryRegistry&,
-        ::OreUI::Detail::BindingRegistryFactory&,
-        ::OreUI::FocusShortcutRegistry&
-    )>;
-
-    using QueryStorage = ::std::vector<::std::function<void(
-        ::OreUI::Detail::QueryRegistry&,
-        ::OreUI::Detail::BindingRegistryFactory&,
-        ::OreUI::FocusShortcutRegistry&
-    )>>;
-
     using CommandRegistrator = ::std::function<void(
         ::OreUI::Detail::CommandRegistry&,
         ::OreUI::Detail::BindingRegistryFactory&,
@@ -72,23 +49,67 @@ public:
         ::OreUI::FocusShortcutRegistry&
     )>>;
 
+    using QueryRegistrator = ::std::function<void(
+        ::OreUI::Detail::QueryRegistry&,
+        ::OreUI::Detail::BindingRegistryFactory&,
+        ::OreUI::FocusShortcutRegistry&
+    )>;
+
+    using QueryStorage = ::std::vector<::std::function<void(
+        ::OreUI::Detail::QueryRegistry&,
+        ::OreUI::Detail::BindingRegistryFactory&,
+        ::OreUI::FocusShortcutRegistry&
+    )>>;
+
+    struct Registries {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::unique_ptr<::OreUI::Detail::QueryRegistry>                       mQueries;
+        ::std::unique_ptr<::OreUI::Detail::CommandRegistry>                     mCommands;
+        ::std::unique_ptr<::OreUI::Experimental::Detail::GameplayModelRegistry> mGameplayModels;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~Registries();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+    };
+
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::OreUI::Detail::InvocationStateTracker> mStateTracker;
-    ::ll::TypedStorage<8, 24, ::OreUI::ClientDependencies>             mClientDependencies;
-    ::ll::TypedStorage<8, 520, ::OreUI::GameDependencies>              mGameDependencies;
+    ::OreUI::Detail::InvocationStateTracker mStateTracker;
+    ::OreUI::ClientDependencies             mClientDependencies;
+    ::OreUI::GameDependencies               mGameDependencies;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BindingRegistryFactory();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI
     BindingRegistryFactory(::OreUI::GameDependencies gameDependencies, ::OreUI::ClientDependencies clientDependencies);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~BindingRegistryFactory();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BindingRegistryFactory();
     // NOLINTEND
 
 public:
@@ -108,18 +129,53 @@ public:
     )>>&
     _gameplayModelStorage();
 
-    MCAPI static ::std::vector<::std::function<void(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static ::std::vector<::std::function<void(
         ::OreUI::Detail::QueryRegistry&,
         ::OreUI::Detail::BindingRegistryFactory&,
         ::OreUI::FocusShortcutRegistry&
-    )>>&
-    _queryStorage();
+    )>>& _queryStorage();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool _registerCommand(
+        ::std::function<void(
+            ::OreUI::Detail::CommandRegistry&,
+            ::OreUI::Detail::BindingRegistryFactory&,
+            ::OreUI::FocusShortcutRegistry&
+        )> const& registrator
+    );
+
+    MCNAPI static bool _registerGameplayModel(
+        ::std::function<void(
+            ::OreUI::Experimental::Detail::GameplayModelRegistry&,
+            ::OreUI::Detail::BindingRegistryFactory&,
+            ::OreUI::FocusShortcutRegistry&
+        )> const& registrator
+    );
+
+    MCNAPI static bool _registerQuery(
+        ::std::function<void(
+            ::OreUI::Detail::QueryRegistry&,
+            ::OreUI::Detail::BindingRegistryFactory&,
+            ::OreUI::FocusShortcutRegistry&
+        )> const& registrator
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies gameDependencies, ::OreUI::ClientDependencies clientDependencies);
+    MCNAPI void*
+    $constructor(::OreUI::GameDependencies gameDependencies, ::OreUI::ClientDependencies clientDependencies);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

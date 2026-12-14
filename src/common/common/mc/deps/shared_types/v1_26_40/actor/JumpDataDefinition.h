@@ -8,10 +8,10 @@ struct JumpDataDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mDistanceScale;
-    ::ll::TypedStorage<4, 4, float> mHeight;
-    ::ll::TypedStorage<4, 4, int>   mJumpDelay;
-    ::ll::TypedStorage<4, 4, int>   mAnimationDuration;
+    float mDistanceScale;
+    float mHeight;
+    int   mJumpDelay;
+    int   mAnimationDuration;
     // NOLINTEND
 };
 

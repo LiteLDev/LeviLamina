@@ -4,7 +4,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
 namespace cohtml { class DataBuffer; }
+#endif
 // clang-format on
 
 namespace cohtml {
@@ -17,7 +19,7 @@ public:
     // clang-format on
 
     // IAsyncResourceResponse inner types define
-    enum class Status : int {
+    enum class Status : LL_PLATVAL_SC(uint, int){
         Success = 0,
         Failure = 1,
     };
@@ -25,46 +27,55 @@ public:
     struct UserImageData {
     public:
         // UserImageData inner types define
-        enum class TextureFilteringMode : int {
-            FilterPoint  = 0,
-            FilterLinear = 1,
-        };
-
-        enum class AlphaPremultiplicationMode : int {
+        enum class AlphaPremultiplicationMode : LL_PLATVAL_SC(uint, int){
             Premultiplied    = 0,
             NonPremultiplied = 1,
+        };
+
+        enum class TextureFilteringMode : LL_PLATVAL_SC(uint, int){
+            FilterPoint  = 0,
+            FilterLinear = 1,
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk16189b;
-        ::ll::UntypedStorage<4, 4> mUnk68a279;
-        ::ll::UntypedStorage<4, 4> mUnkef4915;
-        ::ll::UntypedStorage<4, 4> mUnk9e6001;
-        ::ll::UntypedStorage<4, 4> mUnkf6e233;
-        ::ll::UntypedStorage<4, 4> mUnkf4cfe5;
-        ::ll::UntypedStorage<4, 4> mUnkc28890;
-        ::ll::UntypedStorage<4, 4> mUnk9b804c;
-        ::ll::UntypedStorage<4, 4> mUnk7f72bb;
-        ::ll::UntypedStorage<4, 4> mUnkffeab0;
-        ::ll::UntypedStorage<4, 4> mUnk9482e2;
+        ::ll::UntypedStorage<4, 4> mUnk72b360;
+        ::ll::UntypedStorage<4, 4> mUnk83718a;
+        ::ll::UntypedStorage<4, 4> mUnk9c34d2;
+        ::ll::UntypedStorage<4, 4> mUnk1c4fd7;
+        ::ll::UntypedStorage<4, 4> mUnk28742d;
+        ::ll::UntypedStorage<4, 4> mUnkd368b5;
+        ::ll::UntypedStorage<4, 4> mUnk76156a;
+        ::ll::UntypedStorage<4, 4> mUnk4991df;
+        ::ll::UntypedStorage<4, 4> mUnk3ddbf7;
+        ::ll::UntypedStorage<4, 4> mUnk99f8f0;
+        ::ll::UntypedStorage<4, 4> mUnk9ea1e3;
         ::ll::UntypedStorage<8, 8> mUnkf2e06e;
         ::ll::UntypedStorage<8, 8> mUnk5cc4f9;
-        ::ll::UntypedStorage<4, 4> mUnk7144cf;
-        ::ll::UntypedStorage<4, 4> mUnkff2cf8;
+        ::ll::UntypedStorage<4, 4> mUnkaa1543;
+        ::ll::UntypedStorage<4, 4> mUnkb00246;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        UserImageData() = default;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         UserImageData& operator=(UserImageData const&);
-        UserImageData(UserImageData const&);
-        UserImageData();
+#endif
+        // NOLINTEND
     };
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~IAsyncResourceResponse() = default;
 
     virtual void* GetSpace(uint64) = 0;
@@ -82,6 +93,15 @@ public:
     virtual void SetHeader(char const*, char const*) = 0;
 
     virtual void Finish(::cohtml::IAsyncResourceResponse::Status) = 0;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    IAsyncResourceResponse() = default;
+#endif
     // NOLINTEND
 };
 

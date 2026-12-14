@@ -14,13 +14,15 @@ namespace ScriptModuleMinecraft {
 
 struct ScriptInvalidContainerError : public ::Scripting::BaseError {
 public:
-    // prevent constructor by default
-    ScriptInvalidContainerError();
-
-public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit ScriptInvalidContainerError(::std::string_view functionName);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptInvalidContainerError();
     // NOLINTEND
 
 public:
@@ -32,7 +34,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view functionName);
+    MCNAPI void* $constructor(::std::string_view functionName);
     // NOLINTEND
 };
 

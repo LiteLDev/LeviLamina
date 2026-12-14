@@ -26,28 +26,83 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Biome const*> mBiomePtr;
+        ::Biome const* mBiomePtr;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope>         mScope;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Biome const*>>         mBiome;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::BiomeRegistry const*>> mBiomeRegistry;
+    ::Scripting::WeakLifetimeScope          mScope;
+    ::gsl::not_null<::Biome const*>         mBiome;
+    ::gsl::not_null<::BiomeRegistry const*> mBiomeRegistry;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI
+    ScriptBiomeType(::Biome const& biome, ::BiomeRegistry const& registry, ::Scripting::WeakLifetimeScope const& scope);
+
+    MCNAPI ScriptBiomeType(::ScriptModuleMinecraft::ScriptBiomeType const&);
+
+    MCNAPI ScriptBiomeType(::ScriptModuleMinecraft::ScriptBiomeType&&);
+
+    MCNAPI ~ScriptBiomeType();
+#endif
+
     MCNAPI ::std::string getId() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBiomeType(::Biome const& biome, ::BiomeRegistry const& registry, ::Scripting::WeakLifetimeScope const& scope);
+
+    ScriptBiomeType(::ScriptModuleMinecraft::ScriptBiomeType const&) = default;
+
+    ScriptBiomeType(::ScriptModuleMinecraft::ScriptBiomeType&&) = default;
+
+    ~ScriptBiomeType() = default;
+#endif
+
+    ::ScriptModuleMinecraft::ScriptBiomeType& operator=(::ScriptModuleMinecraft::ScriptBiomeType&& rhs) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptBiomeType& operator=(ScriptBiomeType const&);
+    ScriptBiomeType();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::Biome const& biome, ::BiomeRegistry const& registry, ::Scripting::WeakLifetimeScope const& scope);
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBiomeType const&);
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBiomeType&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

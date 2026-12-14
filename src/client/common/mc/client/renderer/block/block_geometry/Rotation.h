@@ -11,9 +11,15 @@ struct Rotation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::glm::vec3>          origin;
-    ::ll::TypedStorage<4, 4, ::BlockGeometry::Axis> axis;
-    ::ll::TypedStorage<4, 4, float>                 angle;
+    ::glm::vec3           origin;
+    ::BlockGeometry::Axis axis;
+    float                 angle;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Rotation() = default;
     // NOLINTEND
 };
 

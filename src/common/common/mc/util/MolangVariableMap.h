@@ -10,6 +10,9 @@
 class HashedString;
 class MolangVariable;
 struct MolangScriptArg;
+#if defined(LL_PLAT_A)
+struct MolangVariableSettings;
+#endif
 // clang-format on
 
 class MolangVariableMap {
@@ -23,35 +26,47 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<short>> mMapFromVariableIndexToVariableArrayOffset;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::MolangVariable>>> mVariables;
-    ::ll::TypedStorage<1, 1, bool>                                                mHasPublicVariables;
+    ::std::vector<short>                               mMapFromVariableIndexToVariableArrayOffset;
+    ::std::vector<::std::unique_ptr<::MolangVariable>> mVariables;
+    bool                                               mHasPublicVariables;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MolangVariableMap(MolangVariableMap const&);
-    MolangVariableMap();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::MolangVariable* _getMolangVariable(
+#if defined(LL_PLAT_A)
+    MCNAPI MolangVariableMap();
+
+    MCNAPI MolangVariableMap(::MolangVariableMap const& rhs);
+
+    MCNAPI MolangVariableMap(::MolangVariableMap&& rhs);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~MolangVariableMap();
+
+#if !defined(LL_PLAT_A)
+    MCAPI ::MolangVariable* _getMolangVariable(
         ::MolangVariableIndex                        molangVariableIndex,
         ::MolangVariableMap::MissingVariableHandling errorHandling
     ) const;
-
-    MCAPI ::MolangVariable* _getOrAddMolangVariable(::MolangVariableIndex molangVariableIndex);
-
-    MCAPI ::MolangVariableMap& clear();
-
-#ifdef LL_PLAT_C
-    MCAPI ::MolangScriptArg const& getMolangVariable(uint64 variableNameHash, char const*) const;
 #endif
 
-    MCNAPI ::MolangVariableMap& operator=(::MolangVariableMap&& rhs);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MolangVariable* _getOrAddMolangVariable(::MolangVariableIndex molangVariableIndex);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MolangVariableMap& clear();
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MolangScriptArg const& getMolangVariable(uint64 variableNameHash, char const*) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::MolangScriptArg const&
+    getOrAddMolangVariable(::HashedString const& variableName, bool allowSpecialCharacters);
+#endif
 
     MCNAPI ::MolangVariableMap& operator=(::MolangVariableMap const& rhs);
+
+    MCNAPI ::MolangVariableMap& operator=(::MolangVariableMap&& rhs);
 
     MCNAPI bool operator==(::MolangVariableMap const& rhs) const;
 
@@ -61,22 +76,67 @@ public:
         ::MolangScriptArg const& value
     );
 
-    MCAPI void setMolangVariable(::HashedString const& variableName, ::MolangScriptArg const& value);
-
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI void setMolangVariable(::HashedString const& variableName, float value);
+#endif
 
-    MCAPI void setMolangVariable(uint64 variableNameHash, char const* variableName, ::MolangScriptArg const& value);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void setMolangVariable(::HashedString const& variableName, ::MolangScriptArg const& value);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setMolangVariable(::MolangVariableIndex molangVariableIndex, float value);
+
+    MCNAPI void setMolangVariable(::MolangVariableIndex molangVariableIndex, ::MolangScriptArg const& value);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setMolangVariable(uint64 variableNameHash, char const* variableName, float value);
 #endif
 
-    MCAPI ~MolangVariableMap();
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    setMolangVariable(uint64 variableNameHash, char const* variableName, float value, bool allowSpecialCharacters);
+#endif
+
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void setMolangVariable(uint64 variableNameHash, char const* variableName, ::MolangScriptArg const& value);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setMolangVariableSettings(::MolangVariableSettings const& settings);
+
+    MCNAPI ::MolangScriptArg const* tryGetMolangVariable(uint64 variableNameHash) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MolangVariableMap() = default;
+
+    MolangVariableMap(::MolangVariableMap const& rhs) = default;
+
+    MolangVariableMap(::MolangVariableMap&& rhs) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::MolangVariableMap const& rhs);
+
+    MCNAPI void* $constructor(::MolangVariableMap&& rhs);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

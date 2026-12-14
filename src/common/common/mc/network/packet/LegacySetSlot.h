@@ -9,7 +9,7 @@ struct LegacySetSlot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ContainerEnumName>   mContainerEnum;
-    ::ll::TypedStorage<8, 24, ::std::vector<uchar>> mSlots;
+    ::ContainerEnumName  mContainerEnum;
+    ::std::vector<uchar> mSlots;
     // NOLINTEND
 };

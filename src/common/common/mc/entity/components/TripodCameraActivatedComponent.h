@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 
 // auto generated forward declare list
@@ -22,20 +23,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkfb31c2;
+        ::ll::UntypedStorage<4, 4> mUnk49babe;
         // NOLINTEND
 
     public:
-        // prevent constructor by default
-        Definition& operator=(Definition const&);
-        Definition(Definition const&);
-        Definition();
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void initialize(::EntityContext&, ::TripodCameraActivatedComponent& component) const;
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mSubject;
-    ::ll::TypedStorage<4, 4, int>                         mCountdown;
+    ::WeakRef<::EntityContext> mSubject;
+    int                        mCountdown;
     // NOLINTEND
 };

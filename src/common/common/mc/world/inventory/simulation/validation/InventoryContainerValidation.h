@@ -25,6 +25,8 @@ public:
         /*override*/;
 
     virtual bool canItemMoveToContainer(::ItemStackBase const& item) const /*override*/;
+
+    virtual ~InventoryContainerValidation() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -38,7 +40,13 @@ public:
     MCNAPI int $getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const;
 
     MCNAPI bool $canItemMoveToContainer(::ItemStackBase const& item) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

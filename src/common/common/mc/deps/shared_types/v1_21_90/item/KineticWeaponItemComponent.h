@@ -17,15 +17,15 @@ struct KineticWeaponItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::std::optional<::SharedTypes::v1_21_90::KineticEffectConditions>> mDamageConditions;
-    ::ll::TypedStorage<4, 16, ::std::optional<::SharedTypes::v1_21_90::KineticEffectConditions>> mKnockbackConditions;
-    ::ll::TypedStorage<4, 16, ::std::optional<::SharedTypes::v1_21_90::KineticEffectConditions>> mDismountConditions;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                                          mReach;
-    ::ll::TypedStorage<4, 12, ::std::optional<::SharedTypes::FloatRange>>                        mCreativeReach;
-    ::ll::TypedStorage<4, 4, float>                                                              mHitboxMargin;
-    ::ll::TypedStorage<4, 4, float>                                                              mDamageModifier;
-    ::ll::TypedStorage<4, 4, float>                                                              mDamageMultiplier;
-    ::ll::TypedStorage<2, 2, short>                                                              mDelay;
+    ::std::optional<::SharedTypes::v1_21_90::KineticEffectConditions> mDamageConditions;
+    ::std::optional<::SharedTypes::v1_21_90::KineticEffectConditions> mKnockbackConditions;
+    ::std::optional<::SharedTypes::v1_21_90::KineticEffectConditions> mDismountConditions;
+    ::SharedTypes::FloatRange                                         mReach;
+    ::std::optional<::SharedTypes::FloatRange>                        mCreativeReach;
+    float                                                             mHitboxMargin;
+    float                                                             mDamageModifier;
+    float                                                             mDamageMultiplier;
+    short                                                             mDelay;
     // NOLINTEND
 
 public:
@@ -43,7 +43,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,30 +17,17 @@ class RealmsPurchaseCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Rea
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::Realms::RealmsPurchase>> mRealmsPurchase;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::
-            CallableImpl<void, ::std::string, ::std::string, ::std::string, int64, ::std::string, int, bool>>
-        mPurchase;
-    ::ll::TypedStorage<
-        8,
-        168,
-        ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, int64, ::std::string, int>>
-        mPrepareAppStoreForPurchases;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void, int, ::std::string, int64>> mReconcile;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>                            mReset;
+    ::std::weak_ptr<::Realms::RealmsPurchase>                           mRealmsPurchase;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mPurchase;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mPrepareAppStoreForPurchases;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mReconcile;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mReset;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsPurchaseCommandGroup();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsPurchaseCommandGroup() /*override*/ = default;
+    virtual ~RealmsPurchaseCommandGroup() /*override*/;
     // NOLINTEND
 
 public:
@@ -51,15 +37,41 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsPurchaseCommandGroup();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[39]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::GameDependencies const& game);
+    MCNAPI void* $constructor(::OreUI::GameDependencies const& game);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

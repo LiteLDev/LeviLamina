@@ -11,15 +11,10 @@ struct RecentlyPlayedPendingTargetData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 488, ::World::RecentlyPlayedTarget> mTarget;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mDisplayName;
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mCachedImagePath;
+    ::World::RecentlyPlayedTarget  mTarget;
+    ::std::string                  mDisplayName;
+    ::std::optional<::std::string> mCachedImagePath;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RecentlyPlayedPendingTargetData& operator=(RecentlyPlayedPendingTargetData const&);
-    RecentlyPlayedPendingTargetData();
 
 public:
     // member functions
@@ -30,15 +25,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RecentlyPlayedPendingTargetData& operator=(RecentlyPlayedPendingTargetData const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::World::RecentlyPlayedPendingTargetData const&);
+    MCNAPI void* $constructor(::World::RecentlyPlayedPendingTargetData const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

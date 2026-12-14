@@ -14,17 +14,15 @@ namespace ScriptModuleMinecraft {
 struct ScriptSoundCompletedAfterEvent {
 public:
     // ScriptSoundCompletedAfterEvent inner types define
+#if !defined(LL_PLAT_A)
     using QueueType = ::ScriptModuleMinecraft::ScriptSoundCompletedAfterEventIntermediateData;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mSoundInstanceId;
+    ::std::string mSoundInstanceId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptSoundCompletedAfterEvent();
 
 public:
     // member functions
@@ -36,6 +34,12 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptSoundCompletedAfterEvent();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
@@ -44,7 +48,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::ScriptModuleMinecraft::ScriptSoundCompletedAfterEventIntermediateData> const& eventData,
         ::Scripting::WeakLifetimeScope const&
     );

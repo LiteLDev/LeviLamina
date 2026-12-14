@@ -14,22 +14,19 @@ struct AnimateEntityPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorRuntimeID>> mRuntimeIds;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mAnimation;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mNextState;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mStopExpression;
-    ::ll::TypedStorage<2, 2, ::MolangVersion>                  mStopExpressionVersion;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mController;
-    ::ll::TypedStorage<4, 4, float>                            mBlendOutTime;
+    ::std::vector<::ActorRuntimeID> mRuntimeIds;
+    ::std::string                   mAnimation;
+    ::std::string                   mNextState;
+    ::std::string                   mStopExpression;
+    ::MolangVersion                 mStopExpressionVersion;
+    ::std::string                   mController;
+    float                           mBlendOutTime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AnimateEntityPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI AnimateEntityPacketPayload(
         ::std::vector<::ActorRuntimeID> const& runtimeIds,
         ::std::string const&                   animation,
@@ -39,14 +36,46 @@ public:
         ::MolangVersion                        stopExpressionVersion,
         ::std::string const&                   controller
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI AnimateEntityPacketPayload(
+        ::std::vector<::ActorRuntimeID> const& runtimeIds,
+        ::std::string const&                   animation,
+        ::std::string const&                   nextState,
+        float                                  blendOutTime,
+        ::std::string const&                   stopExpression,
+        ::MolangVersion const                  stopExpressionVersion,
+        ::std::string const&                   controller
+    );
+#endif
 
     MCNAPI ~AnimateEntityPacketPayload();
+
+#if defined(LL_PLAT_A)
+    MCNAPI AnimateEntityPacketPayload(::AnimateEntityPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AnimateEntityPacketPayload() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    AnimateEntityPacketPayload& operator=(AnimateEntityPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
         ::std::vector<::ActorRuntimeID> const& runtimeIds,
         ::std::string const&                   animation,
         ::std::string const&                   nextState,
@@ -55,11 +84,26 @@ public:
         ::MolangVersion                        stopExpressionVersion,
         ::std::string const&                   controller
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::vector<::ActorRuntimeID> const& runtimeIds,
+        ::std::string const&                   animation,
+        ::std::string const&                   nextState,
+        float                                  blendOutTime,
+        ::std::string const&                   stopExpression,
+        ::MolangVersion const                  stopExpressionVersion,
+        ::std::string const&                   controller
+    );
+
+    MCNAPI void* $constructor(::AnimateEntityPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -16,47 +16,60 @@ struct MultiSelectSetting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v3_0_0::PackManifestDefinition::SettingType> mType;
-    ::ll::TypedStorage<8, 32, ::std::string>                                             mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                             mText;
-    ::ll::TypedStorage<8, 32, ::std::string>                                             mSelectionText;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v3_0_0::PackManifestDefinition::DropdownOption>> mOptions;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                                                 mDefaults;
+    ::SharedTypes::v3_0_0::PackManifestDefinition::SettingType                   mType;
+    ::std::string                                                                mName;
+    ::std::string                                                                mText;
+    ::std::string                                                                mSelectionText;
+    ::std::vector<::SharedTypes::v3_0_0::PackManifestDefinition::DropdownOption> mOptions;
+    ::std::vector<::std::string>                                                 mDefaults;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MultiSelectSetting();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI MultiSelectSetting(::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting const&);
 
+    MCNAPI ~MultiSelectSetting();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting&
     operator=(::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting const&);
+#endif
 
     MCNAPI bool operator==(::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting const& other) const;
 
-    MCNAPI ~MultiSelectSetting();
+#if defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting&
+    operator=(::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MultiSelectSetting& operator=(MultiSelectSetting const&);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& TYPE_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting const&);
+    MCNAPI void* $constructor(::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

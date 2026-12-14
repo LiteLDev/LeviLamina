@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/gui/oreui/binding/properties/RedactableStringProperty.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -22,16 +21,18 @@ class ChatMessageObject : public ::OreUI::PropertyObject<::OreUI::ChatMessageObj
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                         mId;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<uint, uint>>                                           mOrder;
-    ::ll::TypedStorage<8, 312, ::OreUI::RedactableStringProperty>                                       mMessage;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>>                         mSenderXuid;
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<::Social::ChatMessageType, ::Social::ChatMessageType>> mType;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mId;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mOrder;
+    ::OreUI::RedactableStringProperty                mMessage;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mSenderXuid;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mType;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ChatMessageObject();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ChatMessageObject() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -45,12 +46,30 @@ public:
         ::Social::ChatMessageType                         type,
         ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> profanityContext
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ChatMessageObject(::OreUI::ChatMessageObject&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ChatMessageObject();
+#endif
+
+#if defined(LL_PLAT_A)
+    ChatMessageObject& operator=(ChatMessageObject const&);
+    ChatMessageObject();
+    ChatMessageObject(ChatMessageObject const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::OreUI::Detail::IPropertyObject*                 parent,
         ::std::string                                     id,
         uint                                              order,
@@ -59,6 +78,26 @@ public:
         ::Social::ChatMessageType                         type,
         ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> profanityContext
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::OreUI::ChatMessageObject&&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

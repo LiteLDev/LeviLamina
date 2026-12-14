@@ -19,30 +19,26 @@ class FileUploadScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mRealmID;
-    ::ll::TypedStorage<4, 4, int>                                                    mSlotIndex;
-    ::ll::TypedStorage<8, 32, ::std::string>                                         mFileID;
-    ::ll::TypedStorage<1, 1, bool>                                                   mNeedArchiving;
-    ::ll::TypedStorage<4, 4, float>                                                  mUploadProgress;
-    ::ll::TypedStorage<1, 1, bool>                                                   mContinueOnWifi;
-    ::ll::TypedStorage<8, 32, ::std::string const>                                   mCorrelationId;
-    ::ll::TypedStorage<1, 1, bool>                                                   mWifiWarningDisplaying;
-    ::ll::TypedStorage<1, 1, bool>                                                   mUploadStarted;
-    ::ll::TypedStorage<4, 4, ::UploadState>                                          mUploadState;
-    ::ll::TypedStorage<1, 1, bool>                                                   mPostUploadRefreshCompleted;
-    ::ll::TypedStorage<4, 4, ::Core::FileUploadType>                                 mFileUploadType;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::UploadState, ::Realms::World)>> mCallback;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::FileUploadManager>>                mFileUploadManager;
+    ::std::string                                         mRealmID;
+    int                                                   mSlotIndex;
+    ::std::string                                         mFileID;
+    bool                                                  mNeedArchiving;
+    float                                                 mUploadProgress;
+    bool                                                  mContinueOnWifi;
+    ::std::string const                                   mCorrelationId;
+    bool                                                  mWifiWarningDisplaying;
+    bool                                                  mUploadStarted;
+    ::UploadState                                         mUploadState;
+    bool                                                  mPostUploadRefreshCompleted;
+    ::Core::FileUploadType                                mFileUploadType;
+    ::std::function<void(::UploadState, ::Realms::World)> mCallback;
+    ::std::shared_ptr<::FileUploadManager>                mFileUploadManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileUploadScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~FileUploadScreenController() /*override*/ = default;
+    virtual ~FileUploadScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -70,9 +66,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileUploadScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel>              model,
         ::std::string const&                                  realmID,
         ::std::string const&                                  fileID,
@@ -84,6 +86,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onOpen();
@@ -91,5 +99,15 @@ public:
     MCNAPI ::ui::DirtyFlag $tick();
 
     MCNAPI ::std::string $getAdditionalScreenInfo() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

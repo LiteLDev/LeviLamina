@@ -9,6 +9,6 @@ struct IgnoreCannotBeAttackedComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup> mFilters;
+    ::ActorFilterGroup mFilters;
     // NOLINTEND
 };

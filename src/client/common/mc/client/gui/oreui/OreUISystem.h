@@ -6,6 +6,9 @@
 #include "mc/client/gui/oreui/LiveViewCollection.h"
 #include "mc/client/gui/oreui/resources/TemporaryTextureHolder.h"
 #include "mc/client/gui/oreui/routing/RouterConfiguration.h"
+#if defined(LL_PLAT_A)
+#include "mc/common/SubClientId.h"
+#endif
 #include "mc/deps/core/file/Path.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
@@ -15,13 +18,26 @@
 // clang-format off
 class IClientInstance;
 class IFileAccess;
+#if defined(LL_PLAT_A)
+class IGamefaceTextInputProxy;
+#endif
 class IOptionRegistry;
 class ISceneStack;
 class SceneFactory;
+#if defined(LL_PLAT_A)
+class TaskGroup;
+#endif
 namespace Core { class FileSystem; }
+#if defined(LL_PLAT_A)
+namespace Gameface { class IOffscreenRenderer; }
+#endif
 namespace Gameface { class ResourceHandlerBroker; }
 namespace Input::Debug { class ISplitscreenRedirect; }
 namespace OreUI { class FacetRegistryFactory; }
+#if defined(LL_PLAT_A)
+namespace OreUI { class IResourceAllowList; }
+namespace OreUI { class IRouteMatcher; }
+#endif
 namespace OreUI { class IRoutePrerequisiteHandler; }
 namespace OreUI { class Library; }
 namespace OreUI { class ResourceAllowList; }
@@ -37,6 +53,10 @@ namespace OreUI::Debug { class DevServerListener; }
 namespace OreUI::Detail { class BindingRegistryFactory; }
 namespace mce { class RenderContext; }
 namespace mce { class ShaderGroup; }
+#if defined(LL_PLAT_A)
+namespace ui { class ScreenTechStackSelector; }
+struct TextBoxStateChange;
+#endif
 // clang-format on
 
 namespace OreUI {
@@ -45,80 +65,18 @@ class OreUISystem {
 public:
     // OreUISystem inner types declare
     // clang-format off
-    struct OreUISystemDependencies;
-    struct Impl;
     struct CallbackEntry;
+    struct Impl;
+    struct OreUISystemDependencies;
     // clang-format on
 
     // OreUISystem inner types define
-    struct OreUISystemDependencies {
-    public:
-        // OreUISystemDependencies inner types define
-        using ResourceHandlerBrokerFactory = ::brstd::move_only_function<::std::unique_ptr<
-            ::Gameface::ResourceHandlerBroker>(::OreUI::RegisterResourceHandlersArguments const&) const>;
-
-        using LibraryFactory =
-            ::brstd::move_only_function<::std::unique_ptr<::OreUI::Library>(::OreUI::LibraryFactoryArguments&&) const>;
-
-        using SceneProviderFactory = ::brstd::move_only_function<::std::unique_ptr<::OreUI::SceneProvider>(
-            ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&,
-            ::std::unique_ptr<::OreUI::FacetRegistryFactory>,
-            ::std::unique_ptr<::OreUI::Detail::BindingRegistryFactory>,
-            ::OreUI::Library&
-        ) const>;
-
+    struct CallbackEntry {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::brstd::move_only_function<::std::unique_ptr<
-                ::Gameface::ResourceHandlerBroker>(::OreUI::RegisterResourceHandlersArguments const&) const>>
-            mCreateResourceHandlerBroker;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::brstd::move_only_function<::std::unique_ptr<::OreUI::Library>(::OreUI::LibraryFactoryArguments&&) const>>
-            mCreateLibrary;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::brstd::move_only_function<::std::unique_ptr<::OreUI::SceneProvider>(
-                ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&,
-                ::std::unique_ptr<::OreUI::FacetRegistryFactory>,
-                ::std::unique_ptr<::OreUI::Detail::BindingRegistryFactory>,
-                ::OreUI::Library&
-            ) const>>
-                                                                                  mSceneProviderFactory;
-        ::ll::TypedStorage<8, 272, ::OreUI::RouterConfiguration>                  mRouterConfiguration;
-        ::ll::TypedStorage<8, 32, ::Core::Path>                                   mPackagePath;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::ResourceAllowList>>   mAllowList;
-        ::ll::TypedStorage<8, 24, ::OreUI::LiveViewCollection>                    mLiveViewCollection;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::mce::ShaderGroup>> mShaderGroup;
-        ::ll::TypedStorage<8, 8, ::gsl::not_null<::mce::RenderContext*>>          mRenderContext;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::DebugData>>           mDebugData;
-        ::ll::TypedStorage<8, 64, ::std::function<void(::std::string_view)>>      mShowDebugToast;
-        ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect>>
-            mDebugSplitscreenInputRedirect;
-        // NOLINTEND
-
-    public:
-        // static functions
-        // NOLINTBEGIN
-        MCNAPI static ::brstd::move_only_function<
-            ::std::unique_ptr<::OreUI::Library>(::OreUI::LibraryFactoryArguments&&) const>
-        createLibraryFactory(
-            ::Bedrock::NotNullNonOwnerPtr<::Core::FileSystem> fileSystem,
-            ::Bedrock::NotNullNonOwnerPtr<::IFileAccess>      appPackageFileAccess
-        );
-
-        MCNAPI static ::brstd::move_only_function<::std::unique_ptr<
-            ::Gameface::ResourceHandlerBroker>(::OreUI::RegisterResourceHandlersArguments const&) const>
-        createResourceHandlerBrokerFactory(::OreUI::ResourceHandlerFactoryArguments const& args);
-
-        MCNAPI static ::OreUI::ResourceHandlerFactory
-        createResourceHandlerFactory(::OreUI::ResourceHandlerFactoryArguments const& args);
+        void*                   token;
+        ::std::function<void()> callback;
         // NOLINTEND
     };
 
@@ -126,61 +84,182 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::OreUI::ResourceAllowList>>> mResourceAllowList;
-        ::ll::TypedStorage<
-            8,
-            64,
-            ::brstd::move_only_function<::std::unique_ptr<::OreUI::SceneProvider>(
-                ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&,
-                ::std::unique_ptr<::OreUI::FacetRegistryFactory>,
-                ::std::unique_ptr<::OreUI::Detail::BindingRegistryFactory>,
-                ::OreUI::Library&
-            ) const>>
-                                                                                         mCreateSceneProvider;
-        ::ll::TypedStorage<8, 272, ::OreUI::RouterConfiguration>                         mRouterConfiguration;
-        ::ll::TypedStorage<8, 104, ::Gameface::TemporaryTextureHolder>                   mTemporaryTextureHolder;
-        ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::OreUI::DebugData>>> mDebugData;
-        ::ll::TypedStorage<8, 64, ::std::function<void(::std::string_view)>>             mShowDebugToast;
+        ::gsl::not_null<::std::unique_ptr<::OreUI::ResourceAllowList>> mResourceAllowList;
+        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                 mCreateSceneProvider;
+        ::OreUI::RouterConfiguration                                   mRouterConfiguration;
+        ::Gameface::TemporaryTextureHolder                             mTemporaryTextureHolder;
+        ::gsl::not_null<::std::unique_ptr<::OreUI::DebugData>>         mDebugData;
+        ::std::function<void(::std::string_view)>                      mShowDebugToast;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit Impl(::OreUI::OreUISystem::OreUISystemDependencies&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Impl();
         // NOLINTEND
     };
 
-    struct CallbackEntry {
+    struct OreUISystemDependencies {
+    public:
+        // OreUISystemDependencies inner types define
+#if defined(LL_PLAT_C)
+        using LibraryFactory =
+            ::brstd::move_only_function<::std::unique_ptr<::OreUI::Library>(::OreUI::LibraryFactoryArguments&&) const>;
+#endif
+#if defined(LL_PLAT_A)
+        using LibraryFactory =
+            ::brstd::move_only_function<::std::unique_ptr<::OreUI::Library>(::OreUI::LibraryFactoryArguments&&) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+        using ResourceHandlerBrokerFactory = ::brstd::move_only_function<::std::unique_ptr<
+            ::Gameface::ResourceHandlerBroker>(::OreUI::RegisterResourceHandlersArguments const&) const>;
+#endif
+#if defined(LL_PLAT_A)
+        using ResourceHandlerBrokerFactory = ::brstd::move_only_function<::std::unique_ptr<
+            ::Gameface::ResourceHandlerBroker>(::OreUI::RegisterResourceHandlersArguments const&) const>;
+#endif
+
+#if defined(LL_PLAT_C)
+        using SceneProviderFactory = ::brstd::move_only_function<::std::unique_ptr<::OreUI::SceneProvider>(
+            ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&,
+            ::std::unique_ptr<::OreUI::FacetRegistryFactory>,
+            ::std::unique_ptr<::OreUI::Detail::BindingRegistryFactory>,
+            ::OreUI::Library&
+        ) const>;
+#endif
+#if defined(LL_PLAT_A)
+        using SceneProviderFactory = ::brstd::move_only_function<::std::unique_ptr<::OreUI::SceneProvider>(
+            ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&,
+            ::std::unique_ptr<::OreUI::FacetRegistryFactory>,
+            ::std::unique_ptr<::OreUI::Detail::BindingRegistryFactory>,
+            ::OreUI::Library&
+        ) const>;
+#endif
+
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, void*>                    token;
-        ::ll::TypedStorage<8, 64, ::std::function<void()>> callback;
+        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                      mCreateResourceHandlerBroker;
+        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                      mCreateLibrary;
+        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                      mSceneProviderFactory;
+        ::OreUI::RouterConfiguration                                        mRouterConfiguration;
+        ::Core::Path                                                        mPackagePath;
+        ::std::unique_ptr<::OreUI::ResourceAllowList>                       mAllowList;
+        ::OreUI::LiveViewCollection                                         mLiveViewCollection;
+        ::Bedrock::NonOwnerPointer<::mce::ShaderGroup>                      mShaderGroup;
+        ::gsl::not_null<::mce::RenderContext*>                              mRenderContext;
+        ::std::unique_ptr<::OreUI::DebugData>                               mDebugData;
+        ::std::function<void(::std::string_view)>                           mShowDebugToast;
+        ::Bedrock::NotNullNonOwnerPtr<::Input::Debug::ISplitscreenRedirect> mDebugSplitscreenInputRedirect;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~OreUISystemDependencies();
+#endif
+        // NOLINTEND
+
+    public:
+        // static functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI static ::brstd::move_only_function<
+            ::std::unique_ptr<::OreUI::Library>(::OreUI::LibraryFactoryArguments&&) const>
+        createLibraryFactory(
+            ::Bedrock::NotNullNonOwnerPtr<::Core::FileSystem> fileSystem,
+            ::Bedrock::NotNullNonOwnerPtr<::IFileAccess>      appPackageFileAccess
+        );
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI static ::brstd::move_only_function<
+            ::std::unique_ptr<::OreUI::Library>(::OreUI::LibraryFactoryArguments&&) const>
+        createLibraryFactory(
+            ::Bedrock::NotNullNonOwnerPtr<::Core::FileSystem> fileSystem,
+            ::Bedrock::NotNullNonOwnerPtr<::IFileAccess>      appPackageFileAccess
+        );
+#endif
+
+#if defined(LL_PLAT_C)
+        MCNAPI static ::brstd::move_only_function<
+            ::std::unique_ptr<::Gameface::ResourceHandlerBroker>(::OreUI::RegisterResourceHandlersArguments const&)
+                const> createResourceHandlerBrokerFactory(::OreUI::ResourceHandlerFactoryArguments const& args);
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI static ::brstd::move_only_function<
+            ::std::unique_ptr<::Gameface::ResourceHandlerBroker>(::OreUI::RegisterResourceHandlersArguments const&)
+                const> createResourceHandlerBrokerFactory(::OreUI::ResourceHandlerFactoryArguments const& args);
+#endif
+
+        MCNAPI static ::OreUI::ResourceHandlerFactory
+        createResourceHandlerFactory(::OreUI::ResourceHandlerFactoryArguments const& args);
+
+#if defined(LL_PLAT_A)
+        MCNAPI static ::brstd::move_only_function<::std::unique_ptr<::OreUI::SceneProvider>(
+            ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&,
+            ::std::unique_ptr<::OreUI::FacetRegistryFactory>,
+            ::std::unique_ptr<::OreUI::Detail::BindingRegistryFactory>,
+            ::OreUI::Library&
+        ) const> createSceneProviderFactory(::ui::ScreenTechStackSelector& screenTechStackSelector);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::OreUI::OreUISystem::Impl>>> mImpl;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Library>>                            mLibrary;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::OreUI::Debug::DevServerListener>>           mDevServerListener;
-    ::ll::TypedStorage<1, 1, bool>                                                           mAppWillRestart;
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::OreUISystem::CallbackEntry>> mRouteConfigurationChangeCallbacks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Bedrock::PubSub::Subscription>>     mOptionSubscriptions;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                    mFlightingTogglesTrialMode;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mFlightingTogglesFriendsDrawerOnMultipleScreens;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mFlightingTogglesSettingsScreen;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mFlightingTogglesPartySettingsScreen;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mFlightingTogglesPreviewSettingsScreen;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mFlightingTogglesStorageSettingsScreen;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mFlightingTogglesNewSettingsInGame;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mFlightingTogglesNewSettingsOnThirdPartyServers;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mFlightingTogglesCloudStorageManager;
+    ::gsl::not_null<::std::unique_ptr<::OreUI::OreUISystem::Impl>> mImpl;
+    ::std::unique_ptr<::OreUI::Library>                            mLibrary;
+    ::std::unique_ptr<::OreUI::Debug::DevServerListener>           mDevServerListener;
+    bool                                                           mAppWillRestart;
+    ::std::vector<::OreUI::OreUISystem::CallbackEntry>             mRouteConfigurationChangeCallbacks;
+    ::std::vector<::Bedrock::PubSub::Subscription>                 mOptionSubscriptions;
+    ::Bedrock::PubSub::Subscription                                mFlightingTogglesTrialMode;
+    ::Bedrock::PubSub::Subscription                                mFlightingTogglesFriendsDrawerOnMultipleScreens;
+    ::Bedrock::PubSub::Subscription                                mFlightingTogglesSettingsScreen;
+    ::Bedrock::PubSub::Subscription                                mFlightingTogglesPartySettingsScreen;
+    ::Bedrock::PubSub::Subscription                                mFlightingTogglesPreviewSettingsScreen;
+    ::Bedrock::PubSub::Subscription                                mFlightingTogglesStorageSettingsScreen;
+    ::Bedrock::PubSub::Subscription                                mFlightingTogglesNewSettingsInGame;
+    ::Bedrock::PubSub::Subscription                                mFlightingTogglesNewSettingsOnThirdPartyServers;
+    ::Bedrock::PubSub::Subscription                                mFlightingTogglesCloudStorageManager;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OreUISystem();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit OreUISystem(::OreUI::OreUISystem::OreUISystemDependencies&& deps);
+
+    MCNAPI ~OreUISystem();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool assetsInitialized() const;
+
+    MCNAPI void clearUnusedCachedViews(::SubClientId subClientId);
+
+    MCNAPI ::std::unique_ptr<::OreUI::IRouteMatcher> createInGameRouteMatcher(
+        ::SceneFactory&                                     sceneFactory,
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
+    ) const;
+#endif
 
     MCNAPI ::std::unique_ptr<::OreUI::Router> createInGameRouter(
         ::std::unique_ptr<::OreUI::IRoutePrerequisiteHandler> prerequisiteHandler,
@@ -188,6 +267,13 @@ public:
         ::SceneFactory&                                       sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const&   sceneStack
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::OreUI::IRouteMatcher> createOutOfGameRouteMatcher(
+        ::SceneFactory&                                     sceneFactory,
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
+    ) const;
+#endif
 
     MCNAPI ::std::unique_ptr<::OreUI::Router> createOutOfGameRouter(
         ::std::unique_ptr<::OreUI::IRoutePrerequisiteHandler> prerequisiteHandler,
@@ -202,27 +288,65 @@ public:
         ::std::unique_ptr<::OreUI::Detail::BindingRegistryFactory> bindingRegistryFactory
     ) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::Gameface::IOffscreenRenderer> getOffscreenRenderer();
+
+    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> getResourceAllowList();
+
+    MCNAPI ::std::unique_ptr<::IGamefaceTextInputProxy> getTextInputProxy();
+
+    MCNAPI void initializeAssetsAsynchronously(::TaskGroup& taskGroup, ::Core::Path const& packagePath);
+
+    MCNAPI void onActiveResourcePacksChanged();
+
+    MCNAPI void onAppPreSuspended(::mce::RenderContext& renderContext);
+
+    MCNAPI void onAppResumed(::Bedrock::NonOwnerPointer<::mce::ShaderGroup> const& shaderGroup);
+
+    MCNAPI void onAppWillRestart();
+
+    MCNAPI void onKeyboardDismissed();
+
+    MCNAPI void onTrialModeChanged();
+#endif
+
     MCNAPI void registerOptionObservers(::IOptionRegistry& options);
 
     MCNAPI void registerRouteConfigurationChangeCallback(void* token, ::std::function<void()> const& callback);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setTextBoxState(::TextBoxStateChange const& stateChange);
+#endif
+
     MCNAPI void unregisterRouteConfigurationChangeCallback(void* token);
 
     MCNAPI void update(double time);
+    // NOLINTEND
 
-    MCNAPI ~OreUISystem();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OreUISystem(::OreUI::OreUISystem const&) = default;
+
+    ::OreUI::OreUISystem& operator=(::OreUI::OreUISystem const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OreUISystem();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::OreUISystem::OreUISystemDependencies&& deps);
+    MCNAPI void* $constructor(::OreUI::OreUISystem::OreUISystemDependencies&& deps);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

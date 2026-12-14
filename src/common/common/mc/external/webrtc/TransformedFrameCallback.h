@@ -20,13 +20,21 @@ public:
 
     virtual void StartShortCircuiting();
 
+#if !defined(LL_PLAT_A)
     virtual ~TransformedFrameCallback() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~TransformedFrameCallback() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

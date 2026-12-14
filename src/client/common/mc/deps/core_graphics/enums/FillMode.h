@@ -4,6 +4,9 @@
 
 namespace mce {
 
-enum class FillMode : uchar {};
+enum class FillMode : uchar {
+    FillSolid     = 0,
+    FillWireframe = 1,
+};
 
 }

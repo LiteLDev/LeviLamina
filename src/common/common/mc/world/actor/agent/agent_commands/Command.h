@@ -17,23 +17,17 @@ class Command {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Actor&>          mTarget;
-    ::ll::TypedStorage<8, 8, ::Player&>         mCommander;
-    ::ll::TypedStorage<4, 4, ::AgentActionType> mActionType;
-    ::ll::TypedStorage<1, 1, bool>              mResult;
-    ::ll::TypedStorage<1, 1, bool>              mIsQueryResult;
+    ::Actor&          mTarget;
+    ::Player&         mCommander;
+    ::AgentActionType mActionType;
+    bool              mResult;
+    bool              mIsQueryResult;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Command& operator=(Command const&);
-    Command(Command const&);
-    Command();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Command() = default;
+    virtual ~Command();
 
     virtual void execute();
 
@@ -45,6 +39,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Command(::Player&, ::AgentActionType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Command& operator=(Command const&);
+    Command();
+    Command(Command const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute();
@@ -52,8 +66,14 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $fireCommandDoneEvent();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

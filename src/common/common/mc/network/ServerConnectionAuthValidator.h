@@ -10,27 +10,58 @@
 // clang-format off
 class BaseConnectionRequest;
 class MinecraftServiceKeyManager;
-struct PlayerAuthenticationInfo;
 namespace Social { struct Nonce; }
+struct NetworkServerConfig;
+struct PlayerAuthenticationInfo;
 // clang-format on
 
 class ServerConnectionAuthValidator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<int64()>>                                    mCurrentTimeFn;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::MinecraftServiceKeyManager>> mMinecraftServiceKeys;
-    ::ll::TypedStorage<1, 1, bool>                                                         mAllowSelfSigned;
-    ::ll::TypedStorage<1, 1, bool>                                                         mRequireLanSecret;
-    ::ll::TypedStorage<1, 1, bool>                                                         mAllowExpiredTokens;
-    ::ll::TypedStorage<8, 8, int64>                                                        mLastSecretGenerated;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Social::Nonce>>                              mSecrets;
+    ::std::function<int64()>                                    mCurrentTimeFn;
+    ::Bedrock::NotNullNonOwnerPtr<::MinecraftServiceKeyManager> mMinecraftServiceKeys;
+    bool                                                        mAllowSelfSigned;
+    bool                                                        mRequireLanSecret;
+    bool                                                        mAllowExpiredTokens;
+    int64                                                       mLastSecretGenerated;
+    ::std::vector<::Social::Nonce>                              mSecrets;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI ::std::variant<::PlayerAuthenticationInfo, ::Connection::DisconnectFailReason>
-    _validateBase(::BaseConnectionRequest const& connectionRequest) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::variant<
+        ::PlayerAuthenticationInfo,
+        ::Connection::DisconnectFailReason> _validateBase(::BaseConnectionRequest const& connectionRequest) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ServerConnectionAuthValidator();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ServerConnectionAuthValidator(
+        ::NetworkServerConfig const&,
+        bool,
+        ::std::function<int64()>,
+        ::Bedrock::NotNullNonOwnerPtr<::MinecraftServiceKeyManager>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ServerConnectionAuthValidator();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

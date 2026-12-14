@@ -26,6 +26,20 @@ public:
     virtual bool _canSpreadFrom(::Block const& block, uchar const facing) const /*override*/;
 
     virtual bool _isOtherBlockValidAsSource(::Block const& block) const /*override*/;
+
+    virtual ~SculkVeinMultifaceSpreader() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SculkVeinMultifaceSpreader(::std::vector<::MultifaceSpreader::SpreadType> const& spreadTypes);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SculkVeinMultifaceSpreader();
     // NOLINTEND
 
 public:
@@ -41,8 +55,6 @@ public:
     MCNAPI bool $_canSpreadFrom(::Block const& block, uchar const facing) const;
 
     MCNAPI bool $_isOtherBlockValidAsSource(::Block const& block) const;
-
-
     // NOLINTEND
 
 public:

@@ -15,8 +15,14 @@ class BehaviorComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::BehaviorTreeDefinitionPtr>      mTreeDefinition;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BehaviorNode>> mRoot;
-    ::ll::TypedStorage<8, 88, ::BehaviorData>                   mBehaviorData;
+    ::BehaviorTreeDefinitionPtr       mTreeDefinition;
+    ::std::unique_ptr<::BehaviorNode> mRoot;
+    ::BehaviorData                    mBehaviorData;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BehaviorComponent() = default;
     // NOLINTEND
 };

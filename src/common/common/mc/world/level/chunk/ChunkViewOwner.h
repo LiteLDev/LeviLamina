@@ -10,7 +10,43 @@ class ChunkViewOwner {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::NetworkIdentifier> mNetworkIdentifier;
-    ::ll::TypedStorage<1, 1, ::SubClientId>         mSubClientId;
+    ::NetworkIdentifier mNetworkIdentifier;
+    ::SubClientId       mSubClientId;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ChunkViewOwner(::ChunkViewOwner const& copy);
+
+    MCNAPI ChunkViewOwner(::NetworkIdentifier const& networkId, ::SubClientId id);
+
+    MCNAPI uint64 getHash() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ChunkViewOwner() = default;
+
+#if !defined(LL_PLAT_A)
+    ChunkViewOwner(::ChunkViewOwner const& copy) = default;
+
+    ChunkViewOwner(::NetworkIdentifier const& networkId, ::SubClientId id);
+#endif
+
+    ::ChunkViewOwner const& operator=(::ChunkViewOwner const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ChunkViewOwner const& copy);
+
+    MCNAPI void* $constructor(::NetworkIdentifier const& networkId, ::SubClientId id);
+#endif
     // NOLINTEND
 };

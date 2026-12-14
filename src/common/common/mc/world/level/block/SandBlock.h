@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FallingBlock.h"
 
 // auto generated forward declare list
@@ -18,10 +19,6 @@ namespace mce { class Color; }
 // clang-format on
 
 class SandBlock : public ::FallingBlock {
-public:
-    // prevent constructor by default
-    SandBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -41,6 +38,8 @@ public:
         /*override*/;
 
     virtual bool canBeOriginalSurface(bool) const /*override*/;
+
+    virtual ~SandBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -50,9 +49,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SandBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -72,8 +77,6 @@ public:
     MCNAPI bool $canBeFertilized(::BlockSource& region, ::BlockPos const& pos, ::Block const& aboveBlock) const;
 
     MCNAPI bool $canBeOriginalSurface(bool) const;
-
-
     // NOLINTEND
 
 public:

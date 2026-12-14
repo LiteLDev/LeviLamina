@@ -20,31 +20,45 @@ public:
     // NOLINTBEGIN
     virtual ~TurnPortFactory() /*override*/;
 
-    virtual ::std::unique_ptr<::webrtc::Port>
-    Create(::webrtc::CreateRelayPortArgs const& args, int min_port, int max_port) /*override*/;
-
+#if defined(LL_PLAT_A)
     virtual ::std::unique_ptr<::webrtc::Port> Create(
         ::webrtc::CreateRelayPortArgs const&           args,
         ::std::shared_ptr<::webrtc::AsyncPacketSocket> udp_socket
     ) /*override*/;
+#endif
+
+    virtual ::std::unique_ptr<::webrtc::Port>
+    Create(::webrtc::CreateRelayPortArgs const& args, int min_port, int max_port) /*override*/;
+
+#if !defined(LL_PLAT_A)
+    virtual ::std::unique_ptr<::webrtc::Port> Create(
+        ::webrtc::CreateRelayPortArgs const&           args,
+        ::std::shared_ptr<::webrtc::AsyncPacketSocket> udp_socket
+    ) /*override*/;
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::webrtc::Port>
+    $Create(::webrtc::CreateRelayPortArgs const& args, ::std::shared_ptr<::webrtc::AsyncPacketSocket> udp_socket);
+#endif
+
     MCNAPI ::std::unique_ptr<::webrtc::Port>
     $Create(::webrtc::CreateRelayPortArgs const& args, int min_port, int max_port);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::unique_ptr<::webrtc::Port>
     $Create(::webrtc::CreateRelayPortArgs const& args, ::std::shared_ptr<::webrtc::AsyncPacketSocket> udp_socket);
-
-
+#endif
     // NOLINTEND
 
 public:

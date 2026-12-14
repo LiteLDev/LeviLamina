@@ -26,17 +26,11 @@ class GeometryAtlasResourceHandlerImpl : public ::Gameface::IResourceHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::OreUI::ITileResourceResolver>>> mTileResolver;
-    ::ll::TypedStorage<8, 16, ::gsl::not_null<::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesWriter>>> mKnownTiles;
-    ::ll::TypedStorage<8, 8, ::Gameface::TemporaryTextureHolder&>        mTextureHolder;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::OreUI::ItemTileCache>> mCachedItems;
+    ::gsl::not_null<::std::shared_ptr<::OreUI::ITileResourceResolver>>          mTileResolver;
+    ::gsl::not_null<::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesWriter>> mKnownTiles;
+    ::Gameface::TemporaryTextureHolder&                                         mTextureHolder;
+    ::std::shared_ptr<::OreUI::ItemTileCache>                                   mCachedItems;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GeometryAtlasResourceHandlerImpl& operator=(GeometryAtlasResourceHandlerImpl const&);
-    GeometryAtlasResourceHandlerImpl(GeometryAtlasResourceHandlerImpl const&);
-    GeometryAtlasResourceHandlerImpl();
 
 public:
     // virtual functions
@@ -52,6 +46,8 @@ public:
     virtual void onViewCreate(::IClientInstance&) /*override*/;
 
     virtual void onAppPreSuspend() /*override*/;
+
+    virtual ~GeometryAtlasResourceHandlerImpl() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -62,6 +58,33 @@ public:
         ::std::shared_ptr<::GeometryAtlas::IAtlasTile> const& tile,
         ::Gameface::ResourceResponse&                         response
     );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GeometryAtlasResourceHandlerImpl(
+        ::Gameface::TemporaryTextureHolder&,
+        ::gsl::not_null<::std::shared_ptr<::OreUI::ITileResourceResolver>>,
+        ::gsl::not_null<::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesWriter>>,
+        ::std::shared_ptr<::OreUI::ItemTileCache>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GeometryAtlasResourceHandlerImpl& operator=(GeometryAtlasResourceHandlerImpl const&);
+    GeometryAtlasResourceHandlerImpl();
+    GeometryAtlasResourceHandlerImpl(GeometryAtlasResourceHandlerImpl const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -78,6 +101,14 @@ public:
     MCNAPI void $onViewCreate(::IClientInstance&);
 
     MCNAPI void $onAppPreSuspend();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -15,6 +15,6 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ContainerScreenActionResultData::Type> mType;
+    ::ContainerScreenActionResultData::Type mType;
     // NOLINTEND
 };

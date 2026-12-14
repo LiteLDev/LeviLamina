@@ -19,11 +19,11 @@ struct BlockLookupData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockBakedMaterialDataComponent const*> mMaterial;
-    ::ll::TypedStorage<8, 8, ::BlockGeometryComponent const*>          mGeometry;
-    ::ll::TypedStorage<8, 8, ::BlockRandomOffsetComponent const*>      mRandomOffset;
-    ::ll::TypedStorage<4, 64, ::Matrix>                                mTransform;
-    ::ll::TypedStorage<8, 8, ::Block const*>                           mBlock;
+    ::BlockBakedMaterialDataComponent const* mMaterial;
+    ::BlockGeometryComponent const*          mGeometry;
+    ::BlockRandomOffsetComponent const*      mRandomOffset;
+    ::Matrix                                 mTransform;
+    ::Block const*                           mBlock;
     // NOLINTEND
 };
 

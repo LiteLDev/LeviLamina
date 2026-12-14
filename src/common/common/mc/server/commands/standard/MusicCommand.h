@@ -4,8 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/audio/ServerSoundHandle.h"
+#if !defined(LL_PLAT_S)
 #include "mc/deps/shared_types/legacy/LevelEvent.h"
+#endif
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
+#endif
 #include "mc/sound/MusicRepeatMode.h"
 
 // auto generated forward declare list
@@ -36,18 +42,18 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, ::MusicCommand::Action>                mAction;
-        ::ll::TypedStorage<8, 32, ::std::string>                        mTrackName;
-        ::ll::TypedStorage<4, 4, float>                                 mVolume;
-        ::ll::TypedStorage<4, 4, float>                                 mFadeSeconds;
-        ::ll::TypedStorage<1, 1, ::MusicRepeatMode>                     mRepeatMode;
-        ::ll::TypedStorage<8, 16, ::std::optional<::ServerSoundHandle>> mHandle;
+        ::MusicCommand::Action               mAction;
+        ::std::string                        mTrackName;
+        float                                mVolume;
+        float                                mFadeSeconds;
+        ::MusicRepeatMode                    mRepeatMode;
+        ::std::optional<::ServerSoundHandle> mHandle;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
         MCNAPI bool decodeMusicCommand(::SharedTypes::Legacy::LevelEvent type, ::CompoundTag const& data);
 #endif
         // NOLINTEND
@@ -56,17 +62,19 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::MusicCommand::Action> mAction;
-    ::ll::TypedStorage<8, 32, ::std::string>         mTrackName;
-    ::ll::TypedStorage<4, 4, float>                  mVolume;
-    ::ll::TypedStorage<4, 4, float>                  mFadeSeconds;
-    ::ll::TypedStorage<1, 1, ::MusicRepeatMode>      mRepeatMode;
+    ::MusicCommand::Action mAction;
+    ::std::string          mTrackName;
+    float                  mVolume;
+    float                  mFadeSeconds;
+    ::MusicRepeatMode      mRepeatMode;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void execute(::CommandOrigin const& origin, ::CommandOutput& output) const /*override*/;
+
+    virtual ~MusicCommand() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -80,16 +88,36 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MusicCommand() = default;
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void setup(::CommandRegistry& registry);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::CommandOrigin const& origin, ::CommandOutput& output) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -6,6 +6,14 @@ struct SetHealthPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mHealth;
+    int mHealth;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SetHealthPacketPayload() = default;
+
+    explicit SetHealthPacketPayload(int);
     // NOLINTEND
 };

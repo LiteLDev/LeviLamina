@@ -7,7 +7,7 @@ namespace cohtml {
 struct MouseEventData {
 public:
     // MouseEventData inner types define
-    enum class EventType : int {
+    enum class EventType : LL_PLATVAL_SC(uint, int){
         MouseMove  = 0,
         MouseDown  = 1,
         MouseUp    = 2,
@@ -15,7 +15,7 @@ public:
         MouseLeave = 4,
     };
 
-    enum class MouseButton : int {
+    enum class MouseButton : LL_PLATVAL_SC(uint, int){
         ButtonNone    = 0,
         ButtonLeft    = 0,
         ButtonMiddle  = 1,
@@ -27,23 +27,31 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk7e1623;
-    ::ll::UntypedStorage<4, 4> mUnk9203d7;
-    ::ll::UntypedStorage<4, 4> mUnk340791;
-    ::ll::UntypedStorage<4, 4> mUnk2490bc;
-    ::ll::UntypedStorage<4, 4> mUnk3fa94e;
-    ::ll::UntypedStorage<4, 4> mUnk58890a;
-    ::ll::UntypedStorage<4, 4> mUnk8a94da;
-    ::ll::UntypedStorage<4, 4> mUnkfd65b6;
-    ::ll::UntypedStorage<1, 7> mUnke2d279;
-    ::ll::UntypedStorage<1, 5> mUnk5849fe;
+    ::ll::UntypedStorage<4, 4> mUnk839fd4;
+    ::ll::UntypedStorage<4, 4> mUnkf880d6;
+    ::ll::UntypedStorage<4, 4> mUnk7db066;
+    ::ll::UntypedStorage<4, 4> mUnk7d23bc;
+    ::ll::UntypedStorage<4, 4> mUnkac90dd;
+    ::ll::UntypedStorage<4, 4> mUnk632086;
+    ::ll::UntypedStorage<4, 4> mUnk2b7973;
+    ::ll::UntypedStorage<4, 4> mUnk71d4b1;
+    ::ll::UntypedStorage<1, 7> mUnk861a7d;
+    ::ll::UntypedStorage<1, 5> mUnk30bf36;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MouseEventData() = default;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MouseEventData& operator=(MouseEventData const&);
-    MouseEventData(MouseEventData const&);
-    MouseEventData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace cohtml

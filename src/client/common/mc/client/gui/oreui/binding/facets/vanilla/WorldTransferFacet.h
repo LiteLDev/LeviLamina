@@ -3,15 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/oreui/binding/AsyncStatefulFunction_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
-#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/world/IWorldStorageHandler.h"
 #include "mc/client/world/TransferResult.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace OreUI { template <typename T0> class AsyncStatefulFunction_DEPRECATED; }
 namespace World { class WorldTransferer; }
 // clang-format on
 
@@ -21,24 +20,16 @@ class WorldTransferFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::WorldTr
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::World::WorldTransferer&> mWorldTransferer;
-    ::ll::TypedStorage<8, 152, ::OreUI::AsyncStatefulFunction_DEPRECATED<::World::TransferResult()>>
-        mImportWorldFunctor_DEPRECATED;
-    ::ll::TypedStorage<4, 12, ::OreUI::FacetTaskTracker<::World::IWorldStorageHandler::DuplicateWorldResult>>
-                                                                                  mBackupWorldTask;
-    ::ll::TypedStorage<4, 16, ::OreUI::FacetTaskTracker<::World::TransferResult>> mImportWorldTask;
+    ::World::WorldTransferer&                                           mWorldTransferer;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(128, 152)> mImportWorldFunctor_DEPRECATED;
+    ::ll::UntypedStorage<4, 12>                                         mBackupWorldTask;
+    ::ll::UntypedStorage<4, 16>                                         mImportWorldTask;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldTransferFacet& operator=(WorldTransferFacet const&);
-    WorldTransferFacet(WorldTransferFacet const&);
-    WorldTransferFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~WorldTransferFacet() /*override*/ = default;
+    virtual ~WorldTransferFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -70,15 +61,35 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldTransferFacet& operator=(WorldTransferFacet const&);
+    WorldTransferFacet();
+    WorldTransferFacet(WorldTransferFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[22]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::World::WorldTransferer& worldTransferer);
+    MCNAPI void* $constructor(::World::WorldTransferer& worldTransferer);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

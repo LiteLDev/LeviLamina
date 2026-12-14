@@ -6,6 +6,6 @@ struct AwardAchievementPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mAchievementID;
+    int mAchievementID;
     // NOLINTEND
 };

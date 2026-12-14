@@ -3,12 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#include "mc/platform/threading/SpinLockImpl.h"
+#endif
+#include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/BaseMoveToBlockGoal.h"
+#include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
+#include "mc/world/level/BlockPos.h"
 #include "mc/world/level/block/BlockDescriptor.h"
 
 // auto generated forward declare list
 // clang-format off
-class BlockPos;
 class BlockSource;
 class Mob;
 struct GoalId;
@@ -18,19 +26,15 @@ class RaidGardenGoal : public ::BaseMoveToBlockGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                               mMaxToEat;
-    ::ll::TypedStorage<4, 4, int>                               mEaten;
-    ::ll::TypedStorage<4, 4, int>                               mEatDelay;
-    ::ll::TypedStorage<4, 4, int>                               mHasEatenFillDelay;
-    ::ll::TypedStorage<4, 4, int>                               mInitialEatDelay;
-    ::ll::TypedStorage<4, 4, int>                               mEatTimer;
-    ::ll::TypedStorage<4, 4, int>                               mHasEatenFillTimer;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mEatBlocks;
+    int                              mMaxToEat;
+    int                              mEaten;
+    int                              mEatDelay;
+    int                              mHasEatenFillDelay;
+    int                              mInitialEatDelay;
+    int                              mEatTimer;
+    int                              mHasEatenFillTimer;
+    ::std::vector<::BlockDescriptor> mEatBlocks;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RaidGardenGoal();
 
 public:
     // virtual functions
@@ -46,6 +50,8 @@ public:
     virtual bool isValidTarget(::BlockSource& region, ::BlockPos const& pos) /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~RaidGardenGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -55,15 +61,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RaidGardenGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RaidGardenGoal();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $canUse();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canUse();
 
     MCNAPI bool $canContinueToUse();
 
@@ -74,8 +100,6 @@ public:
     MCNAPI bool $isValidTarget(::BlockSource& region, ::BlockPos const& pos);
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

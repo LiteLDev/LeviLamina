@@ -14,31 +14,69 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mAccumulatedDelta;
-        ::ll::TypedStorage<4, 4, float> mTimeAccumulator;
-        ::ll::TypedStorage<4, 4, float> mInterpStart;
-        ::ll::TypedStorage<4, 4, float> mInterpEnd;
+        float mAccumulatedDelta;
+        float mTimeAccumulator;
+        float mInterpStart;
+        float mInterpEnd;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                   mCurrentPosition;
-    ::ll::TypedStorage<4, 4, float>                                   mLastPosition;
-    ::ll::TypedStorage<4, 4, float>                                   mCurrentVelocity;
-    ::ll::TypedStorage<4, 4, float>                                   mMeasuredVelocity;
-    ::ll::TypedStorage<4, 4, float>                                   mLastSampledPosition;
-    ::ll::TypedStorage<4, 4, float>                                   mForces;
-    ::ll::TypedStorage<4, 4, float>                                   mMinRange;
-    ::ll::TypedStorage<4, 4, float>                                   mMaxRange;
-    ::ll::TypedStorage<4, 4, float>                                   mMaxDisplacementPastMinMax;
-    ::ll::TypedStorage<4, 4, float>                                   mTargetPosition;
-    ::ll::TypedStorage<4, 4, float>                                   mTargetVelocity;
-    ::ll::TypedStorage<4, 4, float>                                   mTargetPosDelta;
-    ::ll::TypedStorage<1, 1, bool>                                    mTargetPositionActive;
-    ::ll::TypedStorage<4, 16, ::ScrollbarDynamics::TargetPosDeltaSim> mPosDeltaSim;
-    ::ll::TypedStorage<1, 1, bool>                                    mFinishFlick;
-    ::ll::TypedStorage<4, 4, float>                                   mTargetPntMovedDist;
+    float                                  mCurrentPosition;
+    float                                  mLastPosition;
+    float                                  mCurrentVelocity;
+    float                                  mMeasuredVelocity;
+    float                                  mLastSampledPosition;
+    float                                  mForces;
+    float                                  mMinRange;
+    float                                  mMaxRange;
+    float                                  mMaxDisplacementPastMinMax;
+    float                                  mTargetPosition;
+    float                                  mTargetVelocity;
+    float                                  mTargetPosDelta;
+    bool                                   mTargetPositionActive;
+    ::ScrollbarDynamics::TargetPosDeltaSim mPosDeltaSim;
+    bool                                   mFinishFlick;
+    float                                  mTargetPntMovedDist;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void adjustTargetPos(float delta);
+
+    MCNAPI float getCurrentPos() const;
+
+    MCNAPI float getLastPos();
+
+    MCNAPI float getMaxRange() const;
+
+    MCNAPI bool isMoving();
+
+    MCNAPI void resetVelocitySampling(float pos);
+
+    MCNAPI void setMaxDisplacementPastMinMax(float displacement);
+
+    MCNAPI void setMinMaxRange(float min, float max);
+
+    MCNAPI void setPos(float pos);
+
+    MCNAPI void setTargetPointActive(bool active);
+
+    MCNAPI float targetPointMovedDistance();
+
+    MCNAPI void update(float dt);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScrollbarDynamics() = default;
+
+    ~ScrollbarDynamics() = default;
     // NOLINTEND
 };

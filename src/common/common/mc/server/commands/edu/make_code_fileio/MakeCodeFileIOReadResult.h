@@ -11,8 +11,8 @@ struct MakeCodeFileIOReadResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::MakeCodeFileIO::MakeCodeFileResult> mResult;
-    ::ll::TypedStorage<8, 32, ::std::string>                       mFileContents;
+    ::MakeCodeFileIO::MakeCodeFileResult mResult;
+    ::std::string                        mFileContents;
     // NOLINTEND
 };
 

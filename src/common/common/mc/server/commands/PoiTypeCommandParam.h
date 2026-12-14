@@ -9,6 +9,6 @@ class PoiTypeCommandParam {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::Poi::TypeId> mType;
+    ::Poi::TypeId mType;
     // NOLINTEND
 };

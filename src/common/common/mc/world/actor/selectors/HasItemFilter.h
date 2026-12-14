@@ -9,10 +9,26 @@ struct HasItemFilter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>         itemName;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>   auxValue;
-    ::ll::TypedStorage<4, 12, ::CommandIntegerRange> quantity;
-    ::ll::TypedStorage<8, 32, ::std::string>         location;
-    ::ll::TypedStorage<4, 12, ::CommandIntegerRange> slot;
+    ::std::string         itemName;
+    ::std::optional<int>  auxValue;
+    ::CommandIntegerRange quantity;
+    ::std::string         location;
+    ::CommandIntegerRange slot;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~HasItemFilter();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

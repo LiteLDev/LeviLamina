@@ -10,9 +10,9 @@ struct ActorDroppedItemEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>       mEntity;
-    ::ll::TypedStorage<8, 128, ::ItemInstance const> mItem;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>       mItemEntity;
+    ::WeakEntityRef      mEntity;
+    ::ItemInstance const mItem;
+    ::WeakEntityRef      mItemEntity;
     // NOLINTEND
 
 public:
@@ -24,6 +24,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

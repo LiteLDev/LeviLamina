@@ -21,27 +21,50 @@ struct DataDrivenRendererPool {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 312, ::RenderControllerResources>               mRenderControllerResources;
-    ::ll::TypedStorage<8, 144, ::DataDrivenRendererResources>             mDataDrivenRendererResources;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BakedDataDrivenRenderData>> mDataDrivenRenderers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BakedDataDrivenRenderDataInfrequentAccess>>
-                                                                             mDataDrivenRenderersInfrequentData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DataDrivenRenderCounts>>       mDataDrivenRendererCounts;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BakedResourceOffsets>>         mRenderControllerResourceOffsets;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BakedResourceExtendedOffsets>> mRenderControllerResourceExtendedOffsets;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BakedRenderControllerUniformData>>        mRenderControllerUniformData;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BakedRenderControllerPartVisibilityData>> mRenderControllerPartVisibility;
+    ::RenderControllerResources                                mRenderControllerResources;
+    ::DataDrivenRendererResources                              mDataDrivenRendererResources;
+    ::std::vector<::BakedDataDrivenRenderData>                 mDataDrivenRenderers;
+    ::std::vector<::BakedDataDrivenRenderDataInfrequentAccess> mDataDrivenRenderersInfrequentData;
+    ::std::vector<::DataDrivenRenderCounts>                    mDataDrivenRendererCounts;
+    ::std::vector<::BakedResourceOffsets>                      mRenderControllerResourceOffsets;
+    ::std::vector<::BakedResourceExtendedOffsets>              mRenderControllerResourceExtendedOffsets;
+    ::std::vector<::BakedRenderControllerUniformData>          mRenderControllerUniformData;
+    ::std::vector<::BakedRenderControllerPartVisibilityData>   mRenderControllerPartVisibility;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~DataDrivenRendererPool();
+
+#if defined(LL_PLAT_A)
+    MCNAPI DataDrivenRendererPool(::DataDrivenRendererPool&&);
+
+    MCNAPI ::DataDrivenRendererPool& operator=(::DataDrivenRendererPool&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    DataDrivenRendererPool& operator=(DataDrivenRendererPool const&);
+    DataDrivenRendererPool();
+    DataDrivenRendererPool(DataDrivenRendererPool const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::DataDrivenRendererPool&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

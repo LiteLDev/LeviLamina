@@ -4,6 +4,9 @@
 
 namespace Social {
 
-enum class ProfileError : int {};
+enum class ProfileError : int {
+    None         = 0,
+    UserNotFound = 1,
+};
 
 }

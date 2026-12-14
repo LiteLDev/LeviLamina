@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/audio/SoundPauseSource.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/sound/SoundFormat.h"
 #include "mc/deps/game_refs/WeakRef.h"
 
@@ -12,18 +11,19 @@
 // clang-format off
 class ServerSoundHandle;
 class SoundEvent;
+class SoundItem;
+namespace Audio { class IStreamableAudioAsset; }
+namespace Audio { class OnlineAudioStream; }
+namespace Audio { class SoundStartOptions; }
+namespace Core { class Path; }
+namespace Core { class PathView; }
+namespace Core { template <typename T0> class PathBuffer; }
 struct LoopingSoundAttributes;
 struct LoopingSoundState;
 struct PlayMusicOptions;
 struct PlaySoundOptions;
 struct PlayingSoundAttributes;
 struct SoundInstanceProperties;
-namespace Audio { class IStreamableAudioAsset; }
-namespace Audio { class OnlineAudioStream; }
-namespace Audio { class SoundStartOptions; }
-namespace Core { class Path; }
-namespace Core { class PathView; }
-class SoundItem;
 struct SoundLoadTask;
 struct SoundSystemGUID;
 // clang-format on
@@ -32,22 +32,18 @@ class SoundSystemBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnka195be;
-    ::ll::UntypedStorage<8, 64> mUnk9cb548;
+    ::ll::UntypedStorage<4, 4>                     mUnkfc5245;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkf12e87;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SoundSystemBase& operator=(SoundSystemBase const&);
-    SoundSystemBase(SoundSystemBase const&);
-    SoundSystemBase();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     virtual ~SoundSystemBase() = default;
-#else // LL_PLAT_C
+#endif
+
+#if !defined(LL_PLAT_S)
     virtual ~SoundSystemBase();
 #endif
 
@@ -102,9 +98,11 @@ public:
 
     virtual void stop(::std::string const& eventName);
 
+#if !defined(LL_PLAT_A)
     virtual void stop(uint64 handle);
 
     virtual void stop(::ServerSoundHandle serverSoundHandle);
+#endif
 
     virtual uint64 playEvent(::SoundEvent const& soundEvent, ::std::string const& eventName, float volume, float pitch);
 
@@ -156,13 +154,25 @@ public:
 
     virtual bool isPlayingSound(uint64 handle) const;
 
+#if defined(LL_PLAT_A)
+    virtual bool isSoundActive(uint64) const;
+#endif
+
     virtual bool isPlayingSound(::Core::Path const& soundPath) const;
 
     virtual bool isPlayingSound(::ServerSoundHandle serverSoundHandle) const;
 
+#if !defined(LL_PLAT_A)
     virtual bool isSoundActive(uint64 handle) const;
+#endif
 
     virtual bool wasSoundStoppedExplicitly(::ServerSoundHandle serverSoundHandle) const;
+
+#if defined(LL_PLAT_A)
+    virtual void stop(uint64);
+
+    virtual void stop(::ServerSoundHandle);
+#endif
 
     virtual void setVolume(::ServerSoundHandle serverSoundHandle, float volume);
 
@@ -176,9 +186,15 @@ public:
 
     virtual void pause(::ServerSoundHandle serverSoundHandle, ::SoundPauseSource source);
 
+#if defined(LL_PLAT_A)
+    virtual void resume(::ServerSoundHandle, ::SoundPauseSource);
+#endif
+
     virtual void pause(uint64 soundHandle, ::SoundPauseSource source);
 
+#if !defined(LL_PLAT_A)
     virtual void resume(::ServerSoundHandle serverSoundHandle, ::SoundPauseSource source);
+#endif
 
     virtual void resume(uint64 soundHandle, ::SoundPauseSource source);
 
@@ -293,17 +309,50 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SoundSystemBase();
+
+    MCNAPI int getNumListeners();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SoundSystemBase() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SoundSystemBase& operator=(SoundSystemBase const&);
+    SoundSystemBase(SoundSystemBase const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI bool $preinit();
 
     MCNAPI void $init();
@@ -354,11 +403,15 @@ public:
     MCNAPI void $unloadAllExcept(::std::vector<::Core::PathBuffer<::std::string>> const& exceptions);
 
     MCNAPI void $stop(::std::string const& eventName);
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI void $stop(uint64 handle);
 
     MCNAPI void $stop(::ServerSoundHandle serverSoundHandle);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI uint64 $playEvent(::SoundEvent const& soundEvent, ::std::string const& eventName, float volume, float pitch);
 
     MCNAPI uint64 $playEventAt(
@@ -408,15 +461,33 @@ public:
     );
 
     MCNAPI bool $isPlayingSound(uint64 handle) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool $isSoundActive(uint64) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI bool $isPlayingSound(::Core::Path const& soundPath) const;
 
     MCNAPI bool $isPlayingSound(::ServerSoundHandle serverSoundHandle) const;
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI bool $isSoundActive(uint64 handle) const;
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI bool $wasSoundStoppedExplicitly(::ServerSoundHandle serverSoundHandle) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $stop(uint64);
+
+    MCNAPI void $stop(::ServerSoundHandle);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void $setVolume(::ServerSoundHandle serverSoundHandle, float volume);
 
     MCNAPI void $setPitch(::ServerSoundHandle serverSoundHandle, float pitch);
@@ -428,11 +499,21 @@ public:
     MCNAPI void $setPlaybackPosition(uint64 soundHandle, float seconds);
 
     MCNAPI void $pause(::ServerSoundHandle serverSoundHandle, ::SoundPauseSource source);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $resume(::ServerSoundHandle, ::SoundPauseSource);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void $pause(uint64 soundHandle, ::SoundPauseSource source);
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI void $resume(::ServerSoundHandle serverSoundHandle, ::SoundPauseSource source);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void $resume(uint64 soundHandle, ::SoundPauseSource source);
 
     MCNAPI void $signalStart(uint64 soundHandle);
@@ -544,13 +625,13 @@ public:
         ::Audio::SoundStartOptions            startOptions
     );
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

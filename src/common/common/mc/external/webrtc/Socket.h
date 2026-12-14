@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/external/webrtc/BufferT.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class SocketAddress; }
@@ -17,76 +20,89 @@ public:
     // clang-format on
 
     // Socket inner types define
-    enum class ConnState : int {
-        Closed     = 0,
-        Connecting = 1,
-        Connected  = 2,
+    enum class ConnState : LL_PLATVAL_CA(int, uint){
+        CS_CLOSED     = 0,
+        CS_CONNECTING = 1,
+        CS_CONNECTED  = 2,
     };
 
-    enum class Option : int {
-        Dontfragment      = 0,
-        Rcvbuf            = 1,
-        Sndbuf            = 2,
-        Nodelay           = 3,
-        Ipv6V6only        = 4,
-        Dscp              = 5,
-        RtpSendtimeExtnId = 6,
-        SendEcn           = 7,
-        RecvEcn           = 8,
-        Keepalive         = 9,
-        TcpKeepcnt        = 10,
-        TcpKeepidle       = 11,
-        TcpKeepintvl      = 12,
-        TcpUserTimeout    = 13,
-        Broadcast         = 14,
-        Ipv6JoinGroup     = 15,
-        Ipv6MulticastLoop = 16,
-        Ipv6MulticastIf   = 17,
+    enum class Option : LL_PLATVAL_CA(int, uint){
+        OPT_DONTFRAGMENT         = 0,
+        OPT_RCVBUF               = 1,
+        OPT_SNDBUF               = 2,
+        OPT_NODELAY              = 3,
+        OPT_IPV6_V6ONLY          = 4,
+        OPT_DSCP                 = 5,
+        OPT_RTP_SENDTIME_EXTN_ID = 6,
+        OPT_SEND_ECN             = 7,
+        OPT_RECV_ECN             = 8,
+        OPT_KEEPALIVE            = 9,
+        OPT_TCP_KEEPCNT          = 10,
+        OPT_TCP_KEEPIDLE         = 11,
+        OPT_TCP_KEEPINTVL        = 12,
+        OPT_TCP_USER_TIMEOUT     = 13,
+        OPT_BROADCAST            = 14,
+        OPT_IPV6_JOIN_GROUP      = 15,
+        OPT_IPV6_MULTICAST_LOOP  = 16,
+        OPT_IPV6_MULTICAST_IF    = 17,
     };
 
     struct ReceiveBuffer {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> mUnk65f069;
-        ::ll::UntypedStorage<8, 80> mUnkd916f6;
-        ::ll::UntypedStorage<4, 4>  mUnk96d7aa;
-        ::ll::UntypedStorage<8, 8>  mUnk38a29c;
+        ::ll::UntypedStorage<8, 16>                    mUnk4fef17;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnkc4905f;
+        ::ll::UntypedStorage<4, 4>                     mUnk569776;
+        ::ll::UntypedStorage<8, 8>                     mUnk9fb418;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ReceiveBuffer& operator=(ReceiveBuffer const&);
-        ReceiveBuffer(ReceiveBuffer const&);
-        ReceiveBuffer();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI ~ReceiveBuffer();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit ReceiveBuffer(::webrtc::BufferT<uchar, 0>&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ReceiveBuffer& operator=(ReceiveBuffer const&);
+        ReceiveBuffer();
+        ReceiveBuffer(ReceiveBuffer const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        ReceiveBuffer& operator=(ReceiveBuffer const&);
+        ReceiveBuffer();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 88> mUnk90b6cc;
-    ::ll::UntypedStorage<8, 88> mUnk757c34;
-    ::ll::UntypedStorage<8, 48> mUnk90b6d7;
-    ::ll::UntypedStorage<8, 48> mUnk345ea3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 96)> mUnk9b9c73;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 96)> mUnkf560be;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnkbf4e80;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnkfa989f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    Socket& operator=(Socket const&);
-    Socket(Socket const&);
-    Socket();
 
 public:
     // virtual functions
@@ -129,9 +145,19 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Socket() = default;
+
+    Socket(::webrtc::Socket const&) = default;
+
+    ::webrtc::Socket& operator=(::webrtc::Socket const&) = default;
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -140,8 +166,6 @@ public:
     MCNAPI int $RecvFrom(void* pv, uint64 cb, ::webrtc::SocketAddress* paddr, int64* timestamp);
 
     MCNAPI int $RecvFrom(::webrtc::Socket::ReceiveBuffer& buffer);
-
-
     // NOLINTEND
 
 public:

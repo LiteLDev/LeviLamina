@@ -12,9 +12,9 @@ struct Stream {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, uint>                       m_startVertex;
-    ::ll::TypedStorage<2, 2, ::bgfx::VertexBufferHandle> m_handle;
-    ::ll::TypedStorage<2, 2, ::bgfx::VertexDeclHandle>   m_decl;
+    uint                       m_startVertex;
+    ::bgfx::VertexBufferHandle m_handle;
+    ::bgfx::VertexDeclHandle   m_decl;
     // NOLINTEND
 };
 

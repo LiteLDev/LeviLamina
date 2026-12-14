@@ -9,6 +9,8 @@
 // auto generated forward declare list
 // clang-format off
 namespace OreUI::Styling { struct CssParsingOptions; }
+namespace SharedTypes::Beta::DataDrivenUI::Styling { struct BoxSize2D; }
+namespace SharedTypes::Beta::DataDrivenUI::Styling { struct BoxSize4D; }
 // clang-format on
 
 namespace OreUI::Styling {
@@ -17,7 +19,7 @@ struct CssBoxSizeProperty : public ::OreUI::Styling::BaseCssProperty {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 20, ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BoxSizeBase>> mValue;
+    ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BoxSizeBase> mValue;
     // NOLINTEND
 
 public:
@@ -27,6 +29,32 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     ) /*override*/;
+
+    virtual ~CssBoxSizeProperty() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    CssBoxSizeProperty(
+        ::std::string const&,
+        ::std::optional<::std::variant<
+            ::SharedTypes::Beta::DataDrivenUI::Styling::BoxSize2D,
+            ::SharedTypes::Beta::DataDrivenUI::Styling::BoxSize4D>>&
+    );
+
+    CssBoxSizeProperty(
+        ::std::string const&,
+        ::std::variant<
+            ::SharedTypes::Beta::DataDrivenUI::Styling::BoxSize2D,
+            ::SharedTypes::Beta::DataDrivenUI::Styling::BoxSize4D>&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CssBoxSizeProperty();
     // NOLINTEND
 
 public:
@@ -36,6 +64,14 @@ public:
         ::OreUI::Styling::CssParsingOptions const& options,
         ::std::unordered_set<::std::string>&       addedProperties
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

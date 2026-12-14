@@ -9,8 +9,8 @@ struct EffectDisplayInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>            mAnimation;
-    ::ll::TypedStorage<4, 16, ::RectangleArea> mIconArea;
-    ::ll::TypedStorage<4, 16, ::RectangleArea> mBackgroundArea;
+    float           mAnimation;
+    ::RectangleArea mIconArea;
+    ::RectangleArea mBackgroundArea;
     // NOLINTEND
 };

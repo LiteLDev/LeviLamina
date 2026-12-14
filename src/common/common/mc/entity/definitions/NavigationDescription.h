@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/world/actor/ActorComponentDescription.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/actor/Description.h"
+#endif
 #include "mc/world/level/block/BlockDescriptor.h"
 
 // auto generated forward declare list
@@ -15,27 +18,27 @@ struct NavigationDescription : public ::ActorComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                    mNavigationType;
-    ::ll::TypedStorage<1, 1, bool>                              mIsAmphibious;
-    ::ll::TypedStorage<1, 1, bool>                              mAvoidSun;
-    ::ll::TypedStorage<1, 1, bool>                              mCanPassDoors;
-    ::ll::TypedStorage<1, 1, bool>                              mCanOpenDoors;
-    ::ll::TypedStorage<1, 1, bool>                              mCanOpenIronDoors;
-    ::ll::TypedStorage<1, 1, bool>                              mCanBreakDoors;
-    ::ll::TypedStorage<1, 1, bool>                              mAvoidWater;
-    ::ll::TypedStorage<1, 1, bool>                              mAvoidDamageBlocks;
-    ::ll::TypedStorage<1, 1, bool>                              mCanFloat;
-    ::ll::TypedStorage<1, 1, bool>                              mCanSink;
-    ::ll::TypedStorage<1, 1, bool>                              mCanPathOverLava;
-    ::ll::TypedStorage<1, 1, bool>                              mCanWalkInLava;
-    ::ll::TypedStorage<1, 1, bool>                              mAvoidPortals;
-    ::ll::TypedStorage<1, 1, bool>                              mCanWalk;
-    ::ll::TypedStorage<1, 1, bool>                              mCanSwim;
-    ::ll::TypedStorage<1, 1, bool>                              mCanBreach;
-    ::ll::TypedStorage<1, 1, bool>                              mCanJump;
-    ::ll::TypedStorage<1, 1, bool>                              mUsingDoorAnnotations;
-    ::ll::TypedStorage<1, 1, bool>                              mCanPathFromAir;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>> mBlocksToAvoid;
+    ::std::string                    mNavigationType;
+    bool                             mIsAmphibious;
+    bool                             mAvoidSun;
+    bool                             mCanPassDoors;
+    bool                             mCanOpenDoors;
+    bool                             mCanOpenIronDoors;
+    bool                             mCanBreakDoors;
+    bool                             mAvoidWater;
+    bool                             mAvoidDamageBlocks;
+    bool                             mCanFloat;
+    bool                             mCanSink;
+    bool                             mCanPathOverLava;
+    bool                             mCanWalkInLava;
+    bool                             mAvoidPortals;
+    bool                             mCanWalk;
+    bool                             mCanSwim;
+    bool                             mCanBreach;
+    bool                             mCanJump;
+    bool                             mUsingDoorAnnotations;
+    bool                             mCanPathFromAir;
+    ::std::vector<::BlockDescriptor> mBlocksToAvoid;
     // NOLINTEND
 
 public:
@@ -43,21 +46,19 @@ public:
     // NOLINTBEGIN
     virtual void deserializeData(::DeserializeDataParams deserializeDataParams) /*override*/;
 
-    virtual ~NavigationDescription() /*override*/;
+    virtual ~NavigationDescription() /*override*/ = default;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $deserializeData(::DeserializeDataParams deserializeDataParams);
-
-
     // NOLINTEND
 
 public:

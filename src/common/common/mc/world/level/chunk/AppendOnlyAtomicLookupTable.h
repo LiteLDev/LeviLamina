@@ -2,5 +2,5 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-template <typename T0, int T1>
+template <typename T0, uint64 T1>
 class AppendOnlyAtomicLookupTable {};

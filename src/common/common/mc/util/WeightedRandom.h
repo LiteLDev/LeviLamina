@@ -10,11 +10,29 @@ public:
     // clang-format on
 
     // WeightedRandom inner types define
-    class WeighedRandomItem {
+    class WeighedRandomItem : public ::ll::IndirectReturn<WeighedRandomItem> {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mRandomWeight;
+        int mRandomWeight;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        WeighedRandomItem() = default;
+
+        WeighedRandomItem(::WeightedRandom::WeighedRandomItem const&) = default;
+
+        WeighedRandomItem(::WeightedRandom::WeighedRandomItem&&) = default;
+
+        explicit WeighedRandomItem(int);
+
+        ~WeighedRandomItem() = default;
+
+        ::WeightedRandom::WeighedRandomItem& operator=(::WeightedRandom::WeighedRandomItem const&) = default;
+
+        ::WeightedRandom::WeighedRandomItem& operator=(::WeightedRandom::WeighedRandomItem&&) = default;
         // NOLINTEND
     };
 };

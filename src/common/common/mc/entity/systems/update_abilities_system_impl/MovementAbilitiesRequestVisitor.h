@@ -16,15 +16,18 @@ struct MovementAbilitiesRequestVisitor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::MovementAbilitiesComponent&> mAbilitiesComponent;
-    ::ll::TypedStorage<1, 1, ::AbilitiesIndex>              mIndex;
+    ::MovementAbilitiesComponent& mAbilitiesComponent;
+    ::AbilitiesIndex              mIndex;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MovementAbilitiesRequestVisitor& operator=(MovementAbilitiesRequestVisitor const&);
-    MovementAbilitiesRequestVisitor(MovementAbilitiesRequestVisitor const&);
     MovementAbilitiesRequestVisitor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace UpdateAbilitiesSystemImpl

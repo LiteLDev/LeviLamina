@@ -19,7 +19,6 @@ class PersonaPiece;
 class SemVersion;
 class SkinHandle;
 class TintMapColor;
-struct PersonaCharacter;
 namespace Json { class Value; }
 namespace mce { class Color; }
 namespace mce { class UUID; }
@@ -30,6 +29,7 @@ namespace persona { class PieceOfferWrapper; }
 namespace persona { struct DefaultAppearance; }
 namespace persona { struct PersonaCharacterHandle; }
 namespace persona::debug { class PersonaDebugApi; }
+struct PersonaCharacter;
 // clang-format on
 
 class IPersonaRepository : public ::Bedrock::EnableNonOwnerReferences {

@@ -11,7 +11,7 @@ struct BlockIgnore {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Reference<0>>> mBlocks;
+    ::std::vector<::SharedTypes::Reference<(::SharedTypes::AssetType)0>> mBlocks;
     // NOLINTEND
 };
 

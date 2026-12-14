@@ -4,14 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/geometry_atlas/IOffscreenPaperDollRenderer.h"
-#include "mc/deps/core/threading/Async.h"
+#include "mc/client/gui/geometry_atlas/IPaperDollHandleFactory.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace GeometryAtlas { class GeometryAtlasCapture; }
 namespace GeometryAtlas { class IGeometryAtlas; }
 namespace GeometryAtlas { class IGeometryAtlasCaptureService; }
-namespace GeometryAtlas { class IPaperDollHandleFactory; }
 namespace GeometryAtlas { struct PaperdollCaptureFrame; }
 namespace cg { class ImageBuffer; }
 // clang-format on
@@ -22,11 +20,10 @@ class GeometryAtlasOffscreenPaperDollRenderer : public ::GeometryAtlas::IOffscre
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::GeometryAtlas::IGeometryAtlas>>               mAtlas;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::GeometryAtlas::IGeometryAtlasCaptureService>> mCaptureService;
-    ::ll::TypedStorage<8, 24, ::std::optional<::Bedrock::Threading::Async<::GeometryAtlas::GeometryAtlasCapture>>>
-                                                                                          mCapture;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::GeometryAtlas::IPaperDollHandleFactory>> mFactory;
+    ::std::weak_ptr<::GeometryAtlas::IGeometryAtlas>               mAtlas;
+    ::std::weak_ptr<::GeometryAtlas::IGeometryAtlasCaptureService> mCaptureService;
+    ::ll::UntypedStorage<8, 24>                                    mCapture;
+    ::std::unique_ptr<::GeometryAtlas::IPaperDollHandleFactory>    mFactory;
     // NOLINTEND
 
 public:
@@ -42,6 +39,37 @@ public:
     virtual bool isCaptureReady() const /*override*/;
 
     virtual ::cg::ImageBuffer retrieveCaptureAsImageBuffer() const /*override*/;
+
+    virtual ~GeometryAtlasOffscreenPaperDollRenderer() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GeometryAtlasOffscreenPaperDollRenderer(::GeometryAtlas::GeometryAtlasOffscreenPaperDollRenderer const&) = default;
+
+    GeometryAtlasOffscreenPaperDollRenderer(
+        ::std::weak_ptr<::GeometryAtlas::IGeometryAtlas>,
+        ::std::weak_ptr<::GeometryAtlas::IGeometryAtlasCaptureService>,
+        ::std::unique_ptr<::GeometryAtlas::IPaperDollHandleFactory>
+    );
+
+    ::GeometryAtlas::GeometryAtlasOffscreenPaperDollRenderer&
+    operator=(::GeometryAtlas::GeometryAtlasOffscreenPaperDollRenderer const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GeometryAtlasOffscreenPaperDollRenderer();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

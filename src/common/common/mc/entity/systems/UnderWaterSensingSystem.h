@@ -3,18 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/AddRemove.h"
-#include "mc/deps/ecs/strict/EntityFactoryT.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-#include "mc/deps/ecs/strict/Filter.h"
-#include "mc/deps/ecs/strict/GlobalRead.h"
-#include "mc/deps/ecs/strict/GlobalWrite.h"
-#include "mc/deps/ecs/strict/IStrictTickingSystem.h"
-#include "mc/deps/ecs/strict/Read.h"
-#include "mc/deps/ecs/strict/StrictExecutionContext.h"
-#include "mc/deps/ecs/strict/Write.h"
+#include "mc/deps/ecs/systems/ITickingSystem.h"
 #include "mc/entity/utilities/GetAttachPositionViews.h"
 #include "mc/entity/utilities/ViewEachWithBlockSourceArgs.h"
 
@@ -41,38 +30,25 @@ struct PlayerComponent;
 struct RenderRotationComponent;
 struct StandAnimationComponent;
 struct StateVectorComponent;
+#if defined(LL_PLAT_A)
+struct TickingSystemWithInfo;
+#endif
 struct UpdateWaterStateRequestComponent;
 struct VanillaOffsetComponent;
 struct VehicleComponent;
+template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+template <typename T0> class Optional;
+template <typename... T0> class EntityModifier;
+template <typename... T0> struct AddRemove;
+template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Filter;
+template <typename... T0> struct GlobalRead;
+template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Read;
+template <typename... T0> struct Write;
 // clang-format on
 
-struct UnderWaterSensingSystem : public ::IStrictTickingSystem<::StrictExecutionContext<
-                                     ::Filter<
-                                         ::HorseFlagComponent,
-                                         ::MobFlagComponent,
-                                         ::ParrotFlagComponent,
-                                         ::VehicleComponent,
-                                         ::CamelFlagComponent,
-                                         ::PlayerComponent>,
-                                     ::Read<
-                                         ::DimensionTypeComponent,
-                                         ::StateVectorComponent,
-                                         ::UpdateWaterStateRequestComponent,
-                                         ::ActorRotationComponent,
-                                         ::MobBodyRotationComponent,
-                                         ::PassengerComponent,
-                                         ::RenderRotationComponent,
-                                         ::StandAnimationComponent,
-                                         ::ActorDataFlagComponent,
-                                         ::AABBShapeComponent,
-                                         ::OffsetsComponent,
-                                         ::VanillaOffsetComponent,
-                                         ::PassengerRenderingRidingOffsetComponent>,
-                                     ::Write<>,
-                                     ::AddRemove<::ActorHeadInWaterFlagComponent, ::ActorHeadWasInWaterFlagComponent>,
-                                     ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
-                                     ::GlobalWrite<>,
-                                     ::EntityFactoryT<>>> {
+struct UnderWaterSensingSystem : public ::ITickingSystem {
 public:
     // UnderWaterSensingSystem inner types declare
     // clang-format off
@@ -84,28 +60,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            56,
-            ::ViewT<
-                ::StrictEntityContext,
-                ::StateVectorComponent const,
-                ::UpdateWaterStateRequestComponent const,
-                ::Optional<::ActorHeadInWaterFlagComponent const>>>
-            mView;
-        ::ll::TypedStorage<8, 16, ::EntityModifier<::ActorHeadInWaterFlagComponent, ::ActorHeadWasInWaterFlagComponent>>
-                                                                 mModifier;
-        ::ll::TypedStorage<8, 480, ::GetAttachPositionViews>     mAttachPos;
-        ::ll::TypedStorage<8, 32, ::ViewEachWithBlockSourceArgs> mBlockSource;
+        ::ll::UntypedStorage<8, 56>   mView;
+        ::ll::UntypedStorage<8, 16>   mModifier;
+        ::GetAttachPositionViews      mAttachPos;
+        ::ViewEachWithBlockSourceArgs mBlockSource;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Views();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI explicit Views(
             ::StrictExecutionContext<
                 ::Filter<
@@ -135,12 +99,10 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>& c
         );
-        // NOLINTEND
+#endif
 
-    public:
-        // constructor thunks
-        // NOLINTBEGIN
-        MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+        MCNAPI explicit Views(
             ::StrictExecutionContext<
                 ::Filter<
                     ::HorseFlagComponent,
@@ -169,20 +131,96 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>& c
         );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Views();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(
+            ::StrictExecutionContext<
+                ::Filter<
+                    ::HorseFlagComponent,
+                    ::MobFlagComponent,
+                    ::ParrotFlagComponent,
+                    ::VehicleComponent,
+                    ::CamelFlagComponent,
+                    ::PlayerComponent>,
+                ::Read<
+                    ::DimensionTypeComponent,
+                    ::StateVectorComponent,
+                    ::UpdateWaterStateRequestComponent,
+                    ::ActorRotationComponent,
+                    ::MobBodyRotationComponent,
+                    ::PassengerComponent,
+                    ::RenderRotationComponent,
+                    ::StandAnimationComponent,
+                    ::ActorDataFlagComponent,
+                    ::AABBShapeComponent,
+                    ::OffsetsComponent,
+                    ::VanillaOffsetComponent,
+                    ::PassengerRenderingRidingOffsetComponent>,
+                ::Write<>,
+                ::AddRemove<::ActorHeadInWaterFlagComponent, ::ActorHeadWasInWaterFlagComponent>,
+                ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
+                ::GlobalWrite<>,
+                ::EntityFactoryT<>>& c
+        );
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(
+            ::StrictExecutionContext<
+                ::Filter<
+                    ::HorseFlagComponent,
+                    ::MobFlagComponent,
+                    ::ParrotFlagComponent,
+                    ::VehicleComponent,
+                    ::CamelFlagComponent,
+                    ::PlayerComponent>,
+                ::Read<
+                    ::DimensionTypeComponent,
+                    ::StateVectorComponent,
+                    ::UpdateWaterStateRequestComponent,
+                    ::ActorRotationComponent,
+                    ::MobBodyRotationComponent,
+                    ::PassengerComponent,
+                    ::RenderRotationComponent,
+                    ::StandAnimationComponent,
+                    ::ActorDataFlagComponent,
+                    ::AABBShapeComponent,
+                    ::OffsetsComponent,
+                    ::VanillaOffsetComponent,
+                    ::PassengerRenderingRidingOffsetComponent>,
+                ::Write<>,
+                ::AddRemove<::ActorHeadInWaterFlagComponent, ::ActorHeadWasInWaterFlagComponent>,
+                ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
+                ::GlobalWrite<>,
+                ::EntityFactoryT<>>& c
+        );
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::UnderWaterSensingSystem::Views>> mViews;
+    ::std::unique_ptr<::UnderWaterSensingSystem::Views> mViews;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~UnderWaterSensingSystem() /*override*/ = default;
+    virtual ~UnderWaterSensingSystem() /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -243,11 +281,85 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entityContext
     ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual void tick(
+        ::StrictExecutionContext<
+            ::Filter<
+                ::HorseFlagComponent,
+                ::MobFlagComponent,
+                ::ParrotFlagComponent,
+                ::VehicleComponent,
+                ::CamelFlagComponent,
+                ::PlayerComponent>,
+            ::Read<
+                ::DimensionTypeComponent,
+                ::StateVectorComponent,
+                ::UpdateWaterStateRequestComponent,
+                ::ActorRotationComponent,
+                ::MobBodyRotationComponent,
+                ::PassengerComponent,
+                ::RenderRotationComponent,
+                ::StandAnimationComponent,
+                ::ActorDataFlagComponent,
+                ::AABBShapeComponent,
+                ::OffsetsComponent,
+                ::VanillaOffsetComponent,
+                ::PassengerRenderingRidingOffsetComponent>,
+            ::Write<>,
+            ::AddRemove<::ActorHeadInWaterFlagComponent, ::ActorHeadWasInWaterFlagComponent>,
+            ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
+            ::GlobalWrite<>,
+            ::EntityFactoryT<>>& context
+    ) /*override*/;
+
+    virtual void singleTick(
+        ::StrictExecutionContext<
+            ::Filter<
+                ::HorseFlagComponent,
+                ::MobFlagComponent,
+                ::ParrotFlagComponent,
+                ::VehicleComponent,
+                ::CamelFlagComponent,
+                ::PlayerComponent>,
+            ::Read<
+                ::DimensionTypeComponent,
+                ::StateVectorComponent,
+                ::UpdateWaterStateRequestComponent,
+                ::ActorRotationComponent,
+                ::MobBodyRotationComponent,
+                ::PassengerComponent,
+                ::RenderRotationComponent,
+                ::StandAnimationComponent,
+                ::ActorDataFlagComponent,
+                ::AABBShapeComponent,
+                ::OffsetsComponent,
+                ::VanillaOffsetComponent,
+                ::PassengerRenderingRidingOffsetComponent>,
+            ::Write<>,
+            ::AddRemove<::ActorHeadInWaterFlagComponent, ::ActorHeadWasInWaterFlagComponent>,
+            ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
+            ::GlobalWrite<>,
+            ::EntityFactoryT<>>& context,
+        ::StrictEntityContext&   entityContext
+    ) /*override*/;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    UnderWaterSensingSystem() = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::TickingSystemWithInfo createSystem();
+#endif
+
     MCNAPI static void doUnderWaterSensing(
         ::StrictEntityContext const&                      entity,
         ::StateVectorComponent const&                     stateVectorComponent,
@@ -260,8 +372,15 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -322,8 +441,70 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entityContext
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $tick(
+        ::StrictExecutionContext<
+            ::Filter<
+                ::HorseFlagComponent,
+                ::MobFlagComponent,
+                ::ParrotFlagComponent,
+                ::VehicleComponent,
+                ::CamelFlagComponent,
+                ::PlayerComponent>,
+            ::Read<
+                ::DimensionTypeComponent,
+                ::StateVectorComponent,
+                ::UpdateWaterStateRequestComponent,
+                ::ActorRotationComponent,
+                ::MobBodyRotationComponent,
+                ::PassengerComponent,
+                ::RenderRotationComponent,
+                ::StandAnimationComponent,
+                ::ActorDataFlagComponent,
+                ::AABBShapeComponent,
+                ::OffsetsComponent,
+                ::VanillaOffsetComponent,
+                ::PassengerRenderingRidingOffsetComponent>,
+            ::Write<>,
+            ::AddRemove<::ActorHeadInWaterFlagComponent, ::ActorHeadWasInWaterFlagComponent>,
+            ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
+            ::GlobalWrite<>,
+            ::EntityFactoryT<>>& context
+    );
 
+    MCNAPI void $singleTick(
+        ::StrictExecutionContext<
+            ::Filter<
+                ::HorseFlagComponent,
+                ::MobFlagComponent,
+                ::ParrotFlagComponent,
+                ::VehicleComponent,
+                ::CamelFlagComponent,
+                ::PlayerComponent>,
+            ::Read<
+                ::DimensionTypeComponent,
+                ::StateVectorComponent,
+                ::UpdateWaterStateRequestComponent,
+                ::ActorRotationComponent,
+                ::MobBodyRotationComponent,
+                ::PassengerComponent,
+                ::RenderRotationComponent,
+                ::StandAnimationComponent,
+                ::ActorDataFlagComponent,
+                ::AABBShapeComponent,
+                ::OffsetsComponent,
+                ::VanillaOffsetComponent,
+                ::PassengerRenderingRidingOffsetComponent>,
+            ::Write<>,
+            ::AddRemove<::ActorHeadInWaterFlagComponent, ::ActorHeadWasInWaterFlagComponent>,
+            ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
+            ::GlobalWrite<>,
+            ::EntityFactoryT<>>& context,
+        ::StrictEntityContext&   entityContext
+    );
+#endif
     // NOLINTEND
 
 public:

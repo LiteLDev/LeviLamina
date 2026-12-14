@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/item/FertilizerType.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FoliageBlock.h"
 
 // auto generated forward declare list
@@ -19,21 +19,18 @@ class IConstBlockSource;
 class Material;
 class Vec3;
 namespace BlockEvents { class BlockEntityFallOnEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class WallFoliageBlock : public ::FoliageBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>   mMaxSizeLevel;
-    ::ll::TypedStorage<1, 1, bool>  mIsBonemealable;
-    ::ll::TypedStorage<4, 4, float> mBounciness;
-    ::ll::TypedStorage<4, 4, float> mFallDamageMultiplier;
+    int   mMaxSizeLevel;
+    bool  mIsBonemealable;
+    float mBounciness;
+    float mFallDamageMultiplier;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WallFoliageBlock();
 
 public:
     // virtual functions
@@ -65,6 +62,8 @@ public:
         ::BlockPos const&                                  pos,
         ::optional_ref<::GetCollisionShapeInterface const> entity
     ) const /*override*/;
+
+    virtual ~WallFoliageBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -84,9 +83,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WallFoliageBlock();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const& nameId,
         int                  id,
         ::Material const&    material,
@@ -129,8 +134,6 @@ public:
         ::BlockPos const&                                  pos,
         ::optional_ref<::GetCollisionShapeInterface const> entity
     ) const;
-
-
     // NOLINTEND
 
 public:

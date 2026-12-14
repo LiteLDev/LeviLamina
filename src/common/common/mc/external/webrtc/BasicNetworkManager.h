@@ -4,19 +4,28 @@
 
 // auto generated inclusion list
 #include "mc/external/sigslot/has_slots.h"
-#include "mc/external/sigslot/single_threaded.h"
 #include "mc/external/webrtc/NetworkBinderInterface.h"
 #include "mc/external/webrtc/NetworkBindingResult.h"
 #include "mc/external/webrtc/NetworkManagerBase.h"
+#if defined(LL_PLAT_A)
+#include "mc/external/webrtc/NetworkMonitorInterface.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+namespace sigslot { class single_threaded; }
 namespace webrtc { class Environment; }
 namespace webrtc { class IPAddress; }
+#if defined(LL_PLAT_A)
+namespace webrtc { class IfAddrsConverter; }
+#endif
 namespace webrtc { class Network; }
 namespace webrtc { class NetworkMask; }
 namespace webrtc { class NetworkMonitorFactory; }
 namespace webrtc { class SocketFactory; }
+#if defined(LL_PLAT_A)
+struct ifaddrs;
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -27,30 +36,24 @@ class BasicNetworkManager : public ::webrtc::NetworkManagerBase,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnkb970bd;
-    ::ll::UntypedStorage<8, 8>  mUnk2a4e23;
+    ::ll::UntypedStorage<8, 40> mUnk885d30;
+    ::ll::UntypedStorage<8, 8>  mUnkef3dbf;
     ::ll::UntypedStorage<1, 1>  mUnk560b6c;
-    ::ll::UntypedStorage<4, 4>  mUnkc2c26c;
-    ::ll::UntypedStorage<8, 24> mUnk8f6830;
-    ::ll::UntypedStorage<8, 8>  mUnk576a24;
-    ::ll::UntypedStorage<8, 8>  mUnk9943df;
-    ::ll::UntypedStorage<8, 8>  mUnkd5d9d2;
+    ::ll::UntypedStorage<4, 4>  mUnk753e16;
+    ::ll::UntypedStorage<8, 24> mUnk830176;
+    ::ll::UntypedStorage<8, 8>  mUnkf1f161;
+    ::ll::UntypedStorage<8, 8>  mUnk337760;
+    ::ll::UntypedStorage<8, 8>  mUnk148243;
     ::ll::UntypedStorage<1, 1>  mUnk893d11;
     ::ll::UntypedStorage<1, 1>  mUnkb9c939;
-    ::ll::UntypedStorage<8, 24> mUnk17367f;
-    ::ll::UntypedStorage<8, 8>  mUnkac16a9;
+    ::ll::UntypedStorage<8, 24> mUnk668df0;
+    ::ll::UntypedStorage<8, 8>  mUnk674148;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BasicNetworkManager& operator=(BasicNetworkManager const&);
-    BasicNetworkManager(BasicNetworkManager const&);
-    BasicNetworkManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BasicNetworkManager() /*override*/ = default;
+    virtual ~BasicNetworkManager() /*override*/;
 
     virtual void StartUpdating() /*override*/;
 
@@ -76,23 +79,62 @@ public:
     MCNAPI bool
     CreateNetworks(bool include_ignored, ::std::vector<::std::unique_ptr<::webrtc::Network>>* networks) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsConfiguredVpn(::webrtc::IPAddress prefix, int prefix_length) const;
+
+    MCNAPI bool IsIgnoredNetwork(::webrtc::Network const& network) const;
+
+    MCNAPI void OnNetworksChanged();
+#endif
+
     MCNAPI ::webrtc::IPAddress QueryDefaultLocalAddress(int family) const;
 
     MCNAPI void StartNetworkMonitor();
 
+#if defined(LL_PLAT_A)
+    MCNAPI void StopNetworkMonitor();
+#endif
+
     MCNAPI void UpdateNetworksContinually();
 
     MCNAPI void UpdateNetworksOnce();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void ConvertIfAddrs(
+        ::ifaddrs*                                           interfaces,
+        ::webrtc::IfAddrsConverter*                          ifaddrs_converter,
+        bool                                                 include_ignored,
+        ::std::vector<::std::unique_ptr<::webrtc::Network>>* networks
+    ) const;
+
+    MCNAPI ::webrtc::NetworkMonitorInterface::InterfaceInfo GetInterfaceInfo(::ifaddrs* cursor) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BasicNetworkManager& operator=(BasicNetworkManager const&);
+    BasicNetworkManager();
+    BasicNetworkManager(BasicNetworkManager const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::Environment const&     env,
         ::webrtc::SocketFactory*         socket_factory,
         ::webrtc::NetworkMonitorFactory* network_monitor_factory
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -107,20 +149,24 @@ public:
     MCNAPI void $set_vpn_list(::std::vector<::webrtc::NetworkMask> const& vpn);
 
     MCNAPI ::webrtc::NetworkBindingResult $BindSocketToNetwork(int socket_fd, ::webrtc::IPAddress const& address);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
-    MCNAPI static void** $vftableForNetworkBinderInterface();
+    MCNAPI static void** $vftableForhas_slots();
 
-    MCNAPI static void** $vftableForHasSlots();
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForDefaultLocalAddressProvider();
+#endif
 
     MCNAPI static void** $vftableForMdnsResponderProvider();
 
-    MCNAPI static void** $vftableForDefaultLocalAddressProvider();
+    MCNAPI static void** $vftableForNetworkBinderInterface();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

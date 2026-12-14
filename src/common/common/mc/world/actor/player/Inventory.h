@@ -8,13 +8,14 @@
 // auto generated forward declare list
 // clang-format off
 class ItemStack;
+class Player;
 // clang-format on
 
 class Inventory : public ::FillingContainer {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~Inventory() /*override*/ = default;
+    virtual ~Inventory() /*override*/;
 
     virtual void init() /*override*/;
 
@@ -36,8 +37,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCAPI void dropSlot(int slot, bool onlyClearContainer, bool dropAll, bool randomly);
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void dropSlot(int slot, bool onlyClearContainer, bool dropAll, bool randomly);
 #endif
 
     MCNAPI void setupDefault();
@@ -46,13 +47,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    Inventory(::Inventory const&) = default;
+
+    explicit Inventory(::Player*);
+
+    ::Inventory& operator=(::Inventory const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Inventory();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $init();
 
-    MCAPI bool $add(::ItemStack& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $add(::ItemStack& item);
 
-    MCAPI bool $canAdd(::ItemStack const& item) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canAdd(::ItemStack const& item) const;
 
     MCNAPI int $getFirstEmptySlot() const;
 
@@ -60,10 +83,16 @@ public:
 
     MCNAPI void $setContainerSize(int size);
 
-    MCFOLD void $setItem(int slot, ::ItemStack const& item);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $setItem(int slot, ::ItemStack const& item);
 
-    MCAPI void $setItemWithForceBalance(int slot, ::ItemStack const& item, bool forceBalanced);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setItemWithForceBalance(int slot, ::ItemStack const& item, bool forceBalanced);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

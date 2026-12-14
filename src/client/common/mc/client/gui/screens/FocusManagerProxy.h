@@ -9,6 +9,20 @@ class FocusManagerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 128, ::FocusManagerProxyCallbacks const> mCallbacks;
+    ::FocusManagerProxyCallbacks const mCallbacks;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit FocusManagerProxy(::FocusManagerProxyCallbacks const&);
+
+    ~FocusManagerProxy() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FocusManagerProxy();
     // NOLINTEND
 };

@@ -4,7 +4,7 @@
 
 namespace absl::internal_any_invocable {
 
-template <int T0, typename... T1>
+template <bool T0, typename T1, typename... T2>
 class CoreImpl {};
 
 } // namespace absl::internal_any_invocable

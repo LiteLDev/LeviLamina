@@ -6,26 +6,34 @@ struct SentryEnvelopeHeader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk9b9bae;
-    ::ll::UntypedStorage<8, 32> mUnkf894d1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk83c3c7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk1c6e26;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SentryEnvelopeHeader& operator=(SentryEnvelopeHeader const&);
-    SentryEnvelopeHeader();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI SentryEnvelopeHeader(::SentryEnvelopeHeader const&);
 
     MCNAPI ::SentryEnvelopeHeader& operator=(::SentryEnvelopeHeader&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SentryEnvelopeHeader& operator=(SentryEnvelopeHeader const&);
+    SentryEnvelopeHeader();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SentryEnvelopeHeader const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SentryEnvelopeHeader const&);
+#endif
     // NOLINTEND
 };

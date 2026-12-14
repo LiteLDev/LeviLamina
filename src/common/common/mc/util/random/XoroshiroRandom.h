@@ -8,21 +8,22 @@
 // auto generated forward declare list
 // clang-format off
 class IPositionalRandomFactory;
+#if defined(LL_PLAT_A)
+struct Seed128Bit;
+#endif
 // clang-format on
 
 class XoroshiroRandom : public ::IRandom {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnka94e01;
-    ::ll::UntypedStorage<8, 16> mUnk7653d1;
-    // NOLINTEND
+    // XoroshiroRandom inner types define
+    using Seed = ::std::pair<uint64, uint64>;
 
 public:
-    // prevent constructor by default
-    XoroshiroRandom& operator=(XoroshiroRandom const&);
-    XoroshiroRandom(XoroshiroRandom const&);
-    XoroshiroRandom();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 16> mUnkf1c48d;
+    ::ll::UntypedStorage<8, 16> mUnk820604;
+    // NOLINTEND
 
 public:
     // virtual functions
@@ -44,6 +45,34 @@ public:
     virtual ::std::unique_ptr<::IPositionalRandomFactory> forkPositional() /*override*/;
 
     virtual void consumeCount(uint rounds) /*override*/;
+
+    virtual ~XoroshiroRandom() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void setSeed(int64 seed);
+
+    MCNAPI void setSeed(::Seed128Bit seed);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit XoroshiroRandom(::std::pair<uint64, uint64>);
+
+    XoroshiroRandom(uint64, uint64);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    XoroshiroRandom& operator=(XoroshiroRandom const&);
+    XoroshiroRandom();
+    XoroshiroRandom(XoroshiroRandom const&);
     // NOLINTEND
 
 public:
@@ -66,8 +95,6 @@ public:
     MCNAPI ::std::unique_ptr<::IPositionalRandomFactory> $forkPositional();
 
     MCNAPI void $consumeCount(uint rounds);
-
-
     // NOLINTEND
 
 public:

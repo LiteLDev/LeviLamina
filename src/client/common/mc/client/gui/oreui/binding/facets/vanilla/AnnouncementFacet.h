@@ -4,18 +4,34 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#if defined(LL_PLAT_A)
+#include "mc/client/gui/oreui/binding/facets/vanilla/data/ImageDimensions.h"
+#endif
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/MessageButton.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/MessageGamedrop.h"
+#include "mc/client/gui/oreui/binding/facets/vanilla/data/MessageImage.h"
+#if defined(LL_PLAT_A)
+#include "mc/client/gui/oreui/binding/facets/vanilla/data/MessagePatchnote.h"
+#endif
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#if defined(LL_PLAT_A)
+#include "mc/client/gui/oreui/resources/AllowListPath.h"
+#include "mc/client/services/messaging/player_messaging/ButtonActionType.h"
+#endif
 #include "mc/client/services/messaging/player_messaging/MessageStyle.h"
 #include "mc/client/services/messaging/player_messaging/MessagingFacetStatus.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/file/Path.h"
+#include "mc/deps/core/file/PathBuffer.h"
+#endif
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
 // clang-format off
 class PlayerMessagingService;
-struct MessageData;
 namespace OreUI { class IResourceAllowList; }
-namespace OreUI { struct MessageImage; }
+struct MessageData;
 // clang-format on
 
 namespace OreUI {
@@ -33,39 +49,68 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                              mId;
-        ::ll::TypedStorage<8, 32, ::std::string>                              mInstanceId;
-        ::ll::TypedStorage<8, 32, ::std::string>                              mSurface;
-        ::ll::TypedStorage<8, 32, ::std::string>                              mTemplate;
-        ::ll::TypedStorage<8, 32, ::std::string>                              mHeader;
-        ::ll::TypedStorage<8, 40, ::std::optional<::std::string>>             mSubtitle;
-        ::ll::TypedStorage<8, 32, ::std::string>                              mBody;
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::MessageImage>>       mImages;
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::MessageButton>>      mButtons;
-        ::ll::TypedStorage<8, 232, ::std::optional<::OreUI::MessageGamedrop>> mGamedrop;
-        ::ll::TypedStorage<1, 1, ::PlayerMessaging::MessageStyle>             mStyle;
+        ::std::string                             mId;
+        ::std::string                             mInstanceId;
+        ::std::string                             mSurface;
+        ::std::string                             mTemplate;
+        ::std::string                             mHeader;
+        ::std::optional<::std::string>            mSubtitle;
+        ::std::string                             mBody;
+        ::std::vector<::OreUI::MessageImage>      mImages;
+        ::std::vector<::OreUI::MessageButton>     mButtons;
+        ::std::optional<::OreUI::MessageGamedrop> mGamedrop;
+        ::PlayerMessaging::MessageStyle           mStyle;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        FacetMessage();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         MCNAPI FacetMessage(
             ::MessageData const&                                       message,
             ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
         );
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI ~FacetMessage();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        FacetMessage(
+            ::MessageData const&                                       message,
+            ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
+        );
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        FacetMessage();
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(
             ::MessageData const&                                       message,
             ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
         );
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -73,35 +118,38 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::AnnouncementFacet::FacetMessage>> mMessages;
+        ::std::vector<::OreUI::AnnouncementFacet::FacetMessage> mMessages;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::PlayerMessagingService&>                                   mMessageService;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>> mResourceAllowList;
-    ::ll::TypedStorage<1, 1, ::PlayerMessaging::MessagingFacetStatus>                     mStatus;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                     mLastRefresh;
-    ::ll::TypedStorage<8, 24, ::OreUI::AnnouncementFacet::FacetMessageList>               mFacetMessageData;
+    ::PlayerMessagingService&                                  mMessageService;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::PlayerMessaging::MessagingFacetStatus                    mStatus;
+    ::std::chrono::steady_clock::time_point                    mLastRefresh;
+    ::OreUI::AnnouncementFacet::FacetMessageList               mFacetMessageData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AnnouncementFacet& operator=(AnnouncementFacet const&);
-    AnnouncementFacet(AnnouncementFacet const&);
-    AnnouncementFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~AnnouncementFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI AnnouncementFacet(
+        ::PlayerMessagingService&                                         service,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
+    );
+#endif
+
     MCNAPI void reportClick(
         ::std::string const& messageID,
         ::std::string const& instanceID,
@@ -114,9 +162,53 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    AnnouncementFacet(
+        ::PlayerMessagingService&                                         service,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AnnouncementFacet& operator=(AnnouncementFacet const&);
+    AnnouncementFacet();
+    AnnouncementFacet(AnnouncementFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[31]> NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::PlayerMessagingService&                                         service,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

@@ -12,18 +12,12 @@ namespace webrtc { class PeerConnectionObserver; }
 
 namespace webrtc {
 
-class UsagePattern {
+class UsagePattern : public ::ll::IndirectReturn<UsagePattern> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk2807da;
+    ::ll::UntypedStorage<4, 4> mUnk48f41f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UsagePattern& operator=(UsagePattern const&);
-    UsagePattern(UsagePattern const&);
-    UsagePattern();
 
 public:
     // member functions
@@ -31,6 +25,15 @@ public:
     MCNAPI void NoteUsageEvent(::webrtc::UsageEvent event);
 
     MCNAPI void ReportUsagePattern(::webrtc::PeerConnectionObserver* observer) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    UsagePattern& operator=(UsagePattern const&);
+    UsagePattern();
+#endif
     // NOLINTEND
 };
 

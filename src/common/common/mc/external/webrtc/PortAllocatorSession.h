@@ -4,10 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/external/sigslot/has_slots.h"
-#include "mc/external/sigslot/single_threaded.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace sigslot { class single_threaded; }
 namespace webrtc { class Candidate; }
 namespace webrtc { class CandidateStats; }
 namespace webrtc { class PortInterface; }
@@ -19,27 +19,21 @@ class PortAllocatorSession : public ::sigslot::has_slots<::sigslot::single_threa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnkfbfd97;
-    ::ll::UntypedStorage<8, 48> mUnkd71f6b;
-    ::ll::UntypedStorage<8, 48> mUnke2b6be;
-    ::ll::UntypedStorage<8, 48> mUnk3afcfb;
-    ::ll::UntypedStorage<8, 48> mUnkcf543e;
-    ::ll::UntypedStorage<8, 48> mUnkb4c502;
-    ::ll::UntypedStorage<8, 48> mUnk4c5a50;
-    ::ll::UntypedStorage<4, 4>  mUnke9f622;
-    ::ll::UntypedStorage<4, 4>  mUnk52d14f;
-    ::ll::UntypedStorage<8, 32> mUnk49701e;
-    ::ll::UntypedStorage<4, 4>  mUnk95a9b5;
-    ::ll::UntypedStorage<8, 32> mUnk71c438;
-    ::ll::UntypedStorage<8, 32> mUnk7053e4;
-    ::ll::UntypedStorage<1, 1>  mUnk94d8d7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnka6ef92;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk5de67d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk21ab9c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk17d0ff;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk2e7d50;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk3365d3;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> mUnk7edbb0;
+    ::ll::UntypedStorage<4, 4>                     mUnk2df392;
+    ::ll::UntypedStorage<4, 4>                     mUnkf0ec2f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkfac926;
+    ::ll::UntypedStorage<4, 4>                     mUnk24cee6;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk9a4d7b;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk844260;
+    ::ll::UntypedStorage<1, 1>                     mUnk94d8d7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PortAllocatorSession& operator=(PortAllocatorSession const&);
-    PortAllocatorSession(PortAllocatorSession const&);
-    PortAllocatorSession();
 
 public:
     // virtual functions
@@ -101,9 +95,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PortAllocatorSession& operator=(PortAllocatorSession const&);
+    PortAllocatorSession();
+    PortAllocatorSession(PortAllocatorSession const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string_view content_name,
         int                component,
         ::std::string_view ice_ufrag,
@@ -115,7 +117,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -138,8 +140,6 @@ public:
     MCNAPI void $set_generation(uint generation);
 
     MCNAPI void $UpdateIceParametersInternal();
-
-
     // NOLINTEND
 
 public:

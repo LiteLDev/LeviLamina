@@ -13,6 +13,7 @@ class EntityContext;
 // clang-format on
 
 namespace EquipmentSlots {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::SharedTypes::Legacy::ArmorSlot getArmorSlotForEntityArmorEquipmentSlot(::EntityContext const& entityContext);
@@ -20,6 +21,16 @@ MCNAPI ::SharedTypes::Legacy::ArmorSlot getArmorSlotForEntityArmorEquipmentSlot(
 MCNAPI ::SharedTypes::Legacy::EquipmentSlot nameToEquipmentSlot(::std::string const& slotName);
 
 MCNAPI ::SharedTypes::Legacy::SlotWithDropChance nbtKeyToSlotWithDropChance(::std::string const& nbtKey);
+
+#if defined(LL_PLAT_A)
+MCNAPI bool equipmentSlotRequiresIndex(::SharedTypes::Legacy::EquipmentSlot slot);
+
+MCNAPI char const* equipmentSlotToName(::SharedTypes::Legacy::EquipmentSlot const slot);
+
+MCNAPI ::SharedTypes::Legacy::EquipmentSlot hashedNameToEquipmentSlot(uint64 const& slotName);
+
+MCNAPI ::std::string slotWithDropChanceToNbtKey(::SharedTypes::Legacy::SlotWithDropChance const slot);
+#endif
 // NOLINTEND
 
 } // namespace EquipmentSlots

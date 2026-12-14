@@ -13,14 +13,17 @@ class ScriptUIRawMessage {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 208> mUnkc37d3a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(208, 176)> mUnk118b55;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptUIRawMessage& operator=(ScriptUIRawMessage const&);
-    ScriptUIRawMessage(ScriptUIRawMessage const&);
     ScriptUIRawMessage();
+#endif
+    // NOLINTEND
 
 public:
     // static functions

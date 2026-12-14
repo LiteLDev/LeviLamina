@@ -10,28 +10,23 @@
 // clang-format off
 class ActorDefinitionTrigger;
 class Mob;
+struct GoalId;
 // clang-format on
 
 class GoHomeGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                   mMob;
-    ::ll::TypedStorage<4, 4, float>                                    mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, int>                                      mInterval;
-    ::ll::TypedStorage<4, 4, float>                                    mGoalRadius;
-    ::ll::TypedStorage<4, 4, float>                                    mCalculateNewPathRadius;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionTrigger>> mOnHomeTriggers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionTrigger>> mOnFailedTriggers;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                              mLastEndPos;
-    ::ll::TypedStorage<4, 4, float>                                    mGoalRadiusSqr;
+    ::Mob&                                  mMob;
+    float                                   mSpeedMultiplier;
+    int                                     mInterval;
+    float                                   mGoalRadius;
+    float                                   mCalculateNewPathRadius;
+    ::std::vector<::ActorDefinitionTrigger> mOnHomeTriggers;
+    ::std::vector<::ActorDefinitionTrigger> mOnFailedTriggers;
+    ::BlockPos                              mLastEndPos;
+    float                                   mGoalRadiusSqr;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GoHomeGoal& operator=(GoHomeGoal const&);
-    GoHomeGoal(GoHomeGoal const&);
-    GoHomeGoal();
 
 public:
     // virtual functions
@@ -47,16 +42,56 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~GoHomeGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI GoHomeGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI ::BlockPos _getHomePos() const;
 
     MCNAPI bool _hasRequiredComponents() const;
 
     MCNAPI bool _isInHomeDimension() const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit GoHomeGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    GoHomeGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GoHomeGoal& operator=(GoHomeGoal const&);
+    GoHomeGoal();
+    GoHomeGoal(GoHomeGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -73,8 +108,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

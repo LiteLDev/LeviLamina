@@ -11,7 +11,7 @@ struct ApplyReplayStateTrackerRequestComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 104, ::ReplayStateTrackerDiff> mToApply;
+    ::ReplayStateTrackerDiff mToApply;
     // NOLINTEND
 };
 

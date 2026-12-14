@@ -11,10 +11,10 @@
 // auto generated forward declare list
 // clang-format off
 class PauseScreenModel;
-struct ActorUniqueID;
 namespace EduDiscovery { struct JoinCode; }
 namespace EduDiscovery { struct ServerInvalidationDetails; }
 namespace Json { class Value; }
+struct ActorUniqueID;
 // clang-format on
 
 class JoincodePauseMenuScreenController : public ::EduMultiplayerPauseMenuScreenController,
@@ -22,21 +22,17 @@ class JoincodePauseMenuScreenController : public ::EduMultiplayerPauseMenuScreen
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                     mJoinCodeNeedsRefresh;
-    ::ll::TypedStorage<4, 4, int>                      mCurrentJoincodeFetchingAnim;
-    ::ll::TypedStorage<4, 4, int>                      mJoincodeFetchingAnimCount;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>> mCheckForServiceDialog;
-    ::ll::TypedStorage<1, 1, ::JPMSC::Inputs>          mHoveredInputs;
+    bool                    mJoinCodeNeedsRefresh;
+    int                     mCurrentJoincodeFetchingAnim;
+    int                     mJoincodeFetchingAnimCount;
+    ::std::function<void()> mCheckForServiceDialog;
+    ::JPMSC::Inputs         mHoveredInputs;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    JoincodePauseMenuScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~JoincodePauseMenuScreenController() /*override*/ = default;
+    virtual ~JoincodePauseMenuScreenController() /*override*/;
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -66,9 +62,22 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    JoincodePauseMenuScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::PauseScreenModel> model, ::std::vector<::ActorUniqueID> const& clientIds);
+    MCNAPI void*
+    $constructor(::std::shared_ptr<::PauseScreenModel> model, ::std::vector<::ActorUniqueID> const& clientIds);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -83,5 +92,17 @@ public:
     MCNAPI void $onJoinCodeGenerated(::EduDiscovery::JoinCode const&);
 
     MCNAPI void $onCredentialsInvalidated();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+
+    MCNAPI static void** $vftableForDiscoveryObserver();
+#endif
     // NOLINTEND
 };

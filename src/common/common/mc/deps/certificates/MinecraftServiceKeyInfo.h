@@ -6,17 +6,11 @@ struct MinecraftServiceKeyInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnka8d15e;
-    ::ll::UntypedStorage<8, 32> mUnk8f5a62;
-    ::ll::UntypedStorage<8, 8>  mUnkdf1e25;
-    ::ll::UntypedStorage<1, 1>  mUnk3f3d2a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk1cc084;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk946155;
+    ::ll::UntypedStorage<8, 8>                     mUnkdf1e25;
+    ::ll::UntypedStorage<1, 1>                     mUnk3f3d2a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftServiceKeyInfo& operator=(MinecraftServiceKeyInfo const&);
-    MinecraftServiceKeyInfo(MinecraftServiceKeyInfo const&);
-    MinecraftServiceKeyInfo();
 
 public:
     // member functions
@@ -25,8 +19,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftServiceKeyInfo& operator=(MinecraftServiceKeyInfo const&);
+    MinecraftServiceKeyInfo();
+    MinecraftServiceKeyInfo(MinecraftServiceKeyInfo const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -8,13 +8,15 @@
 namespace SharedTypes::v1_21_120 {
 
 struct IsIllagerCaptainDefinition
-: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_21_120::IsIllagerCaptainDefinition, 82> {
+: public ::SharedTypes::ActorFlagDefinition<::SharedTypes::v1_21_120::IsIllagerCaptainDefinition, (::ActorFlags)82> {
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& TITLE();
+#endif
     // NOLINTEND
 };
 

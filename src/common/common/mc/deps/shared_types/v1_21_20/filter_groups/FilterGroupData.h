@@ -24,24 +24,23 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        232,
-        ::std::variant<
-            ::SharedTypes::v1_21_20::FilterTestData,
-            ::std::vector<::SharedTypes::v1_21_20::FilterGroupData>,
-            ::SharedTypes::v1_21_20::FilterGroupDataMap>>
+    ::std::variant<
+        ::SharedTypes::v1_21_20::FilterTestData,
+        ::std::vector<::SharedTypes::v1_21_20::FilterGroupData>,
+        ::SharedTypes::v1_21_20::FilterGroupDataMap>
         mData;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI FilterGroupData();
-
-    MCNAPI bool operator==(::SharedTypes::v1_21_20::FilterGroupData const&) const;
+#endif
 
     MCNAPI ~FilterGroupData();
+
+    MCNAPI bool operator==(::SharedTypes::v1_21_20::FilterGroupData const&) const;
     // NOLINTEND
 
 public:
@@ -53,13 +52,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -13,9 +13,9 @@ struct RecipeBookTabData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::GameplayUI::RecipeBookTab> id;
-    ::ll::TypedStorage<4, 4, ::InventoryLeftTabIndex>     index;
-    ::ll::TypedStorage<1, 1, ::ContainerEnumName>         container;
+    ::GameplayUI::RecipeBookTab id;
+    ::InventoryLeftTabIndex     index;
+    ::ContainerEnumName         container;
     // NOLINTEND
 };
 

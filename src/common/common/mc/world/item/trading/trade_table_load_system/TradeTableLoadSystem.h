@@ -10,6 +10,7 @@ namespace TradeTableLoadSystem { struct TradeTableDataLegacySlice; }
 // clang-format on
 
 namespace TradeTableLoadSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::TradeTableLoadSystem::TradeTableDataLegacySlice

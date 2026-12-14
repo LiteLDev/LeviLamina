@@ -15,9 +15,25 @@ struct ConvertedSet {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::reference_wrapper<::HashedString const>> const> mNames;
-    ::ll::TypedStorage<8, 64, ::std::function<::std::optional<int>(::BlockType const&, int)>>      mGetter;
-    ::ll::TypedStorage<8, 64, ::std::function<::Block const*(::BlockType const&, int, int)>>       mSetter;
+    ::std::vector<::std::reference_wrapper<::HashedString const>> const mNames;
+    ::std::function<::std::optional<int>(::BlockType const&, int)>      mGetter;
+    ::std::function<::Block const*(::BlockType const&, int, int)>       mSetter;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ConvertedSet();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

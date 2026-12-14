@@ -4,7 +4,7 @@
 
 namespace webrtc {
 
-template <typename T0, int T1>
+template <typename T0, T0 T1>
 class SeqNumUnwrapper {};
 
 } // namespace webrtc

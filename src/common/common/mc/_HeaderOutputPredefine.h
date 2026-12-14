@@ -2,17 +2,51 @@
 
 // clang-format off
 
+#ifdef _MSC_VER
 #pragma warning(disable : 4099) // for MOJANG : type name first seen using 'class' now seen using 'struct'
 #pragma warning(disable : 4201) // for MOJANG : nonstandard extension used : nameless struct/union
+#endif
 
+// The target: LL_PLAT_S (Windows server), LL_PLAT_C (Windows client) or
+// LL_PLAT_A (Android client). The build defines one; Android is recognised
+// on its own.
+#if !defined(LL_PLAT_S) && !defined(LL_PLAT_C) && !defined(LL_PLAT_A) && defined(__ANDROID__)
+#define LL_PLAT_A
+#endif
+#if defined(LL_PLAT_S) + defined(LL_PLAT_C) + defined(LL_PLAT_A) != 1
+#error "define exactly one of LL_PLAT_S, LL_PLAT_C and LL_PLAT_A"
+#endif
+
+// A value that differs on one platform, chosen in place:
+// LL_PLATVAL_CA(c, a) is a on Android and c elsewhere,
+// LL_PLATVAL_SC(s, c) is c on the Windows client and s elsewhere,
+// LL_PLATVAL_AS(a, s) is s on the server and a elsewhere.
+#if defined(LL_PLAT_S)
+#define LL_PLATVAL_CA(c, a) c
+#define LL_PLATVAL_SC(s, c) s
+#define LL_PLATVAL_AS(a, s) s
+#elif defined(LL_PLAT_C)
+#define LL_PLATVAL_CA(c, a) c
+#define LL_PLATVAL_SC(s, c) c
+#define LL_PLATVAL_AS(a, s) a
+#else
+#define LL_PLATVAL_CA(c, a) a
+#define LL_PLATVAL_SC(s, c) s
+#define LL_PLATVAL_AS(a, s) a
+#endif
+
+#ifdef _WIN32
 #define MCAPI  __declspec(dllimport)
+#else
+#define MCAPI  __attribute__((visibility("default")))
+#endif
 #define MCTAPI template<> MCAPI
 #define MCFOLD MCAPI /*Identical COMDAT Folding*/
 #define MCNAPI [[deprecated("This API is not available. Open an issue if you need it. "\
                             "https://github.com/LiteLDev/mcapi-requests/issues/new")]] MCAPI
 
 #ifndef LL_CC_V
-#if defined(_MSC_VER) || defined(__clang__)
+#if defined(_WIN32) && (defined(_MSC_VER) || defined(__clang__))
 #define LL_CC_V __vectorcall
 #else
 #define LL_CC_V
@@ -72,6 +106,8 @@ template <typename Category, typename Type>
 #include <clocale>       // C localization library
 #include <cmath>         // Common mathematics functions
 #include <complex>       // Complex number type
+#include <condition_variable> // Condition variables
+#include <coroutine>     // Coroutine support
 #include <cstddef>       // Standard size and pointer difference types
 #include <cstdio>        // C Standard Input/Output library
 #include <cstdlib>       // C Standard General Utilities Library
@@ -101,6 +137,7 @@ template <typename Category, typename Type>
 #include <random>        // C++11 Random numbers
 #include <set>           // STL set and multiset container
 #include <shared_mutex>  // STL shared mutual exclusion primitives
+#include <source_location> // STL source_location
 #include <sstream>       // String stream classes
 #include <stack>         // STL stack container
 #include <stdexcept>     // Standard exception objects
@@ -115,6 +152,13 @@ template <typename Category, typename Type>
 #include <future>        // STL future
 #include <regex>         // Regular expression library
 #include <any>           // STL any type
+
+// Android system headers declaring the runtime typedefs (runtime_typedefs in config.toml)
+#if defined(LL_PLAT_A)
+#include <jni.h>
+#include <pthread.h>
+#include <sched.h>
+#endif
 
 #include "entt/entt.hpp" // Entity Component System Library
 #include "entt/fwd.hpp"  // Entity Component Forward Declarations
@@ -176,7 +220,9 @@ struct _TP_WAIT;
 struct _TP_WORK;
 struct _TP_TIMER;
 typedef long HRESULT;
+#ifdef _WIN32 // Unscoped enums declared without their underlying type: MSVC only.
 enum _WINHTTP_WEB_SOCKET_BUFFER_TYPE;
+#endif
 struct in6_addr;
 struct in_addr;
 struct sockaddr;
@@ -196,6 +242,7 @@ struct tagWNDCLASSEXW;
 struct HINSTANCE__;
 
 // DirectX definitions
+#ifdef _WIN32 // Unscoped enums declared without their underlying type: MSVC only.
 typedef enum D3D_FEATURE_LEVEL;
 typedef enum DXGI_SWAP_EFFECT;
 typedef enum DXGI_FORMAT;
@@ -204,6 +251,7 @@ typedef enum D3D_SHADER_MODEL;
 typedef enum D3D_DRIVER_TYPE;
 typedef enum D3D12_RESOURCE_STATES;
 typedef enum D3D12_RESOURCE_FLAGS;
+#endif
 struct IDXGISwapChain3;
 struct ID3D11Texture2D;
 struct ID3D11Device;
@@ -238,8 +286,10 @@ struct D3D12_FEATURE_DATA_D3D12_OPTIONS {};
 #endif
 
 // Nvidia SDK definitions
+#ifdef _WIN32 // Unscoped enums declared without their underlying type: MSVC only.
 typedef enum NVSDK_NGX_Logging_Level;
 typedef enum NVSDK_NGX_Feature;
+#endif
 
 // OpenSSL definitions
 struct ssl_ctx_st;
@@ -254,15 +304,6 @@ struct ssl_session_st;
 namespace absl::hash_internal {
 template <typename T>
 struct Hash;
-}
-
-namespace CompoundTagUpdaterAnon {
-struct SingleUpdate;
-struct UpdateGroup;
-} 
-
-namespace AgentCommands {
-enum class SubCommand : int;
 }
 
 // Ungenerated cereal definitions
@@ -335,11 +376,11 @@ struct ItemStackNetIdTag;
 struct ItemStackRequestIdTag;
 struct ItemStackLegacyRequestIdTag;
 
-template <typename T0, typename T1 = uint, int T2 = 0>
+template <typename T0, typename T1 = uint, T1 T2 = 0>
 class TypedClientNetId;
-template <typename T0, typename T1 = uint, int T2 = 0>
+template <typename T0, typename T1 = uint, T1 T2 = 0>
 class TypedServerNetId;
-template <typename T0, typename T1 = uint, int T2 = 0>
+template <typename T0, typename T1 = uint, T1 T2 = 0>
 class TypedRuntimeId;
 
 using RecipeNetId              = TypedServerNetId<RecipeNetIdTag>;
@@ -480,6 +521,17 @@ struct UntypedStorage {
         return std::move(*reinterpret_cast<T const*>(data));
     }
 };
+
+// The base of a record the binary returns through a hidden pointer on
+// MSVC, for a private field the header makes public: without bases, a
+// struct of up to 8 bytes would be returned in a register.
+template <class T>
+struct IndirectReturn {};
+
+// The storage of a base no header can name, told apart from another of
+// the same shape by its position among the bases.
+template <size_t Align, size_t Size, size_t Index>
+struct UntypedBase : UntypedStorage<Align, Size> {};
 
 template <size_t Align, size_t Size, class T>
 struct TypedStorageImpl {

@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/brstd/function_ref.h"
 #include "mc/resources/PackSource.h"
 
 // auto generated forward declare list
 // clang-format off
 class Pack;
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct CompositePackSourceOptions;
 struct PackSourceLoadOptions;
 struct PackSourceLoadResult;
@@ -18,20 +18,13 @@ class CompositePackSource : public ::PackSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::PackSource*>> mPackSources;
+    ::std::vector<::PackSource*> mPackSources;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    CompositePackSource();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CompositePackSource() /*override*/ = default;
+    virtual ~CompositePackSource() /*override*/;
 
     virtual void
     forEachPackShared(::brstd::function_ref<void(::gsl::not_null<::std::shared_ptr<::Pack>>)> callback) /*override*/;
@@ -44,19 +37,45 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit CompositePackSource(::CompositePackSourceOptions options);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void addPackSource(::PackSource* packSource);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::vector<::PackSource*> getPackSources();
 #endif
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit CompositePackSource(::CompositePackSourceOptions options);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CompositePackSource();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::CompositePackSourceOptions options);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::CompositePackSourceOptions options);
 #endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -67,13 +86,13 @@ public:
     MCNAPI void $_buildSourcesForLoad(::std::vector<::gsl::not_null<::PackSource*>>& sources);
 
     MCNAPI ::PackSourceLoadResult $_loadImpl(::PackSourceLoadOptions&&);
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

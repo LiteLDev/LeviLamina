@@ -6,6 +6,6 @@ struct TransientTickingAreaLimits {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>> mMaximumChunks;
+    ::std::optional<uint> mMaximumChunks;
     // NOLINTEND
 };

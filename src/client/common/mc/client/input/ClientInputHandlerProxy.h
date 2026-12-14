@@ -9,6 +9,20 @@ class ClientInputHandlerProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::ClientInputHandlerProxyCallbacks const> mCallbacks;
+    ::ClientInputHandlerProxyCallbacks const mCallbacks;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ClientInputHandlerProxy(::ClientInputHandlerProxyCallbacks const&);
+
+    ~ClientInputHandlerProxy() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientInputHandlerProxy();
     // NOLINTEND
 };

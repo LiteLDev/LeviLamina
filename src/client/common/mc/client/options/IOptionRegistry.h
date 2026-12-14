@@ -10,7 +10,6 @@
 #include "mc/client/options/SplitScreenDirection.h"
 #include "mc/client/options/XboxSandboxEnvironment.h"
 #include "mc/client/store/DisplayLoggedErrorType.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/platform/FileStorageDirectory.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/input/InputMode.h"
@@ -33,14 +32,19 @@ class KeyboardRemappingLayout;
 class Option;
 class OptionSaveDeferral;
 class OptionsObserver;
-struct ScriptDebuggerSettings;
+namespace Core { template <typename T0> class PathBuffer; }
 namespace Scripting { struct WatchdogSettings; }
+struct ScriptDebuggerSettings;
 // clang-format on
 
 class IOptionRegistry : public ::IOptionsReader {
 public:
     // IOptionRegistry inner types define
-    enum class SaveRequestMode : int {};
+    enum class SaveRequestMode : int {
+        None           = 0,
+        Save           = 1,
+        ForceCloudSave = 2,
+    };
 
 public:
     // virtual functions
@@ -699,5 +703,11 @@ public:
     virtual ::gsl::not_null<::Option*> getEffectiveMaxFramerateOption() = 0;
 
     virtual ::gsl::not_null<::Option const*> getEffectiveMaxFramerateOption() const = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    IOptionRegistry() = default;
     // NOLINTEND
 };

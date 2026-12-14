@@ -2,34 +2,35 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 class PeekDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 104> mUnk24872a;
-    ::ll::UntypedStorage<8, 104> mUnka8083b;
-    ::ll::UntypedStorage<8, 104> mUnk60915a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 96)> mUnkf30639;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 96)> mUnk305624;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 96)> mUnka75d73;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PeekDefinition& operator=(PeekDefinition const&);
-    PeekDefinition(PeekDefinition const&);
-    PeekDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void initialize(::EntityContext& entity) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PeekDefinition& operator=(PeekDefinition const&);
+    PeekDefinition();
+#endif
     // NOLINTEND
 
 public:

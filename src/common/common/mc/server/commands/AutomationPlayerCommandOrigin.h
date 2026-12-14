@@ -11,7 +11,9 @@
 // clang-format off
 class CommandOrigin;
 class CompoundTag;
+class Level;
 class Player;
+struct ActorUniqueID;
 struct CommandOriginData;
 // clang-format on
 
@@ -19,18 +21,14 @@ class AutomationPlayerCommandOrigin : public ::PlayerCommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>        mRequestId;
-    ::ll::TypedStorage<8, 176, ::NetworkIdentifier> mSource;
+    ::std::string       mRequestId;
+    ::NetworkIdentifier mSource;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AutomationPlayerCommandOrigin();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AutomationPlayerCommandOrigin() /*override*/ = default;
+    virtual ~AutomationPlayerCommandOrigin() /*override*/;
 
     virtual ::std::string getName() const /*override*/;
 
@@ -52,13 +50,31 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI AutomationPlayerCommandOrigin(::std::string const& requestId, ::Player& origin);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) AutomationPlayerCommandOrigin(::std::string const& requestId, ::Player& origin);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    AutomationPlayerCommandOrigin(::ActorUniqueID, ::Level&, ::std::string const&, ::NetworkIdentifier const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AutomationPlayerCommandOrigin();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::string const& requestId, ::Player& origin);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& requestId, ::Player& origin);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -79,7 +95,13 @@ public:
     MCNAPI ::CompoundTag $serialize() const;
 
     MCNAPI bool $isValid() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

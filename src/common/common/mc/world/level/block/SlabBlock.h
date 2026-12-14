@@ -27,13 +27,9 @@ class SlabBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>            mIsDouble;
-    ::ll::TypedStorage<8, 48, ::HashedString> mOtherSlab;
+    bool           mIsDouble;
+    ::HashedString mOtherSlab;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SlabBlock();
 
 public:
     // virtual functions
@@ -64,6 +60,8 @@ public:
     virtual bool canProvideSupport(::Block const& block, uchar face, ::BlockSupportType) const /*override*/;
 
     virtual void _addHardCodedBlockComponents(::Experiments const& experiments) /*override*/;
+
+    virtual ~SlabBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -78,6 +76,26 @@ public:
     );
 
     MCNAPI ::Block const& getDoubleSlab() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::HashedString const& getOtherSlabId() const;
+
+    MCNAPI ::Block const& getSingleSlab() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SlabBlock();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isDoubleSlab(::Block const& block);
+#endif
     // NOLINTEND
 
 public:
@@ -89,8 +107,21 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::std::string const& nameId, int id, bool isDouble, ::Material const& mat, ::HashedString const& otherSlab);
+    MCNAPI void* $constructor(
+        ::std::string const&  nameId,
+        int                   id,
+        bool                  isDouble,
+        ::Material const&     mat,
+        ::HashedString const& otherSlab
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -119,8 +150,6 @@ public:
     MCNAPI bool $canProvideSupport(::Block const& block, uchar face, ::BlockSupportType) const;
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const& experiments);
-
-
     // NOLINTEND
 
 public:

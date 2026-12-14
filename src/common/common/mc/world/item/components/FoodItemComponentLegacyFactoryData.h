@@ -11,10 +11,38 @@ struct FoodItemComponentLegacyFactoryData : public ::IItemComponentLegacyFactory
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                  mNutrition;
-    ::ll::TypedStorage<4, 4, float>                mSaturationModifier;
-    ::ll::TypedStorage<8, 16, ::ItemDescriptor>    mUsingConvertsTo;
-    ::ll::TypedStorage<1, 1, bool>                 mCanAlwaysEat;
-    ::ll::TypedStorage<8, 56, ::DefinitionTrigger> mOnConsume;
+    int                 mNutrition;
+    float               mSaturationModifier;
+    ::ItemDescriptor    mUsingConvertsTo;
+    bool                mCanAlwaysEat;
+    ::DefinitionTrigger mOnConsume;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~FoodItemComponentLegacyFactoryData() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FoodItemComponentLegacyFactoryData() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

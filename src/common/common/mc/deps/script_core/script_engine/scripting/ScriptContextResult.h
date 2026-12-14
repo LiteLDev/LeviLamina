@@ -8,16 +8,10 @@ struct ScriptContextResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>  mUnk748fa8;
-    ::ll::UntypedStorage<8, 40>  mUnk82e013;
-    ::ll::UntypedStorage<8, 120> mUnkd0c8cb;
+    ::ll::UntypedStorage<8, 40>                    mUnk593ff1;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk4ef7f8;
+    ::ll::UntypedStorage<8, 120>                   mUnk3b9065;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptContextResult& operator=(ScriptContextResult const&);
-    ScriptContextResult(ScriptContextResult const&);
-    ScriptContextResult();
 
 public:
     // member functions
@@ -26,9 +20,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptContextResult& operator=(ScriptContextResult const&);
+    ScriptContextResult();
+    ScriptContextResult(ScriptContextResult const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

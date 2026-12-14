@@ -11,14 +11,16 @@ struct CameraOffsetDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::glm::vec2> mViewOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3>     mEntityOffset;
+    ::glm::vec2 mViewOffset;
+    ::Vec3      mEntityOffset;
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

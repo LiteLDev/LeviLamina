@@ -9,8 +9,20 @@ struct KeyboardKeyBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> buttonName;
-    ::ll::TypedStorage<4, 4, int>            keyNum;
-    ::ll::TypedStorage<1, 1, ::FocusImpact>  focusImpact;
+    ::std::string buttonName;
+    int           keyNum;
+    ::FocusImpact focusImpact;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    KeyboardKeyBinding(::std::string_view, int, ::FocusImpact);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    KeyboardKeyBinding();
     // NOLINTEND
 };

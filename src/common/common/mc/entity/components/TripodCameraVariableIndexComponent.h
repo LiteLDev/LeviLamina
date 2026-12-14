@@ -9,6 +9,12 @@ struct TripodCameraVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mIsFlashing;
+    ::MolangVariableIndex mIsFlashing;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TripodCameraVariableIndexComponent() = default;
     // NOLINTEND
 };

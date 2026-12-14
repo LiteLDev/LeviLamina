@@ -6,7 +6,19 @@ struct TestAutoInputBinding {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> buttonName;
-    ::ll::TypedStorage<4, 4, int>            actionValue;
+    ::std::string buttonName;
+    int           actionValue;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TestAutoInputBinding(::std::string const&, int);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TestAutoInputBinding();
     // NOLINTEND
 };

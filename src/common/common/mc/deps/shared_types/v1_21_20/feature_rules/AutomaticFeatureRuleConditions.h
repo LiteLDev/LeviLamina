@@ -11,8 +11,8 @@ struct AutomaticFeatureRuleConditions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 240, ::std::optional<::SharedTypes::v1_21_20::FilterGroupData>> mBiomeFilter;
-    ::ll::TypedStorage<8, 32, ::std::string>                                              mPlacementPass;
+    ::std::optional<::SharedTypes::v1_21_20::FilterGroupData> mBiomeFilter;
+    ::std::string                                             mPlacementPass;
     // NOLINTEND
 
 public:
@@ -24,7 +24,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

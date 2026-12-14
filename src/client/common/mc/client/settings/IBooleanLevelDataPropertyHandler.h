@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/settings/IBooleanPropertyHandler.h"
+#include "mc/client/settings/IPropertyHandler.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,19 +17,27 @@ class IBooleanLevelDataPropertyHandler : public ::Settings::IBooleanPropertyHand
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Settings::RegistryBuilder::IBuilderContext&> mContext;
+    ::Settings::RegistryBuilder::IBuilderContext& mContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IBooleanLevelDataPropertyHandler& operator=(IBooleanLevelDataPropertyHandler const&);
-    IBooleanLevelDataPropertyHandler(IBooleanLevelDataPropertyHandler const&);
-    IBooleanLevelDataPropertyHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ~IBooleanLevelDataPropertyHandler() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit IBooleanLevelDataPropertyHandler(::Settings::RegistryBuilder::IBuilderContext&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IBooleanLevelDataPropertyHandler& operator=(IBooleanLevelDataPropertyHandler const&);
+    IBooleanLevelDataPropertyHandler();
+    IBooleanLevelDataPropertyHandler(IBooleanLevelDataPropertyHandler const&);
     // NOLINTEND
 };
 

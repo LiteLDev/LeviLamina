@@ -17,14 +17,8 @@ class TypedCodecVendor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkdfcad3;
+    ::ll::UntypedStorage<8, 24> mUnkc09b90;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TypedCodecVendor& operator=(TypedCodecVendor const&);
-    TypedCodecVendor(TypedCodecVendor const&);
-    TypedCodecVendor();
 
 public:
     // member functions
@@ -41,9 +35,19 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TypedCodecVendor() = default;
+
+    TypedCodecVendor(::webrtc::TypedCodecVendor const&) = default;
+
+    ::webrtc::TypedCodecVendor& operator=(::webrtc::TypedCodecVendor const&) = default;
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::webrtc::MediaEngineInterface*  media_engine,
         ::webrtc::MediaType              type,
         bool                             is_sender,
@@ -55,7 +59,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

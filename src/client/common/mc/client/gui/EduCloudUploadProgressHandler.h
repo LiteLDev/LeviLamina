@@ -6,10 +6,12 @@
 #include "mc/client/game/edu_cloud/UploadWorldProgress.h"
 #include "mc/client/gui/EmptyProgressHandler.h"
 #include "mc/client/gui/ProgressAnimation.h"
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/ProgressHandler.h"
+#include "mc/client/gui/ProgressHandlerType.h"
+#endif
 #include "mc/client/services/ms_graph/GraphResponse.h"
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/platform/Result.h"
 #include "mc/world/actor/player/LoadingState.h"
 #include "mc/world/level/storage/CloudSaveLevelInfo.h"
 
@@ -17,46 +19,36 @@
 // clang-format off
 class MinecraftScreenModel;
 namespace EduCloud { struct IEduCloudSaveSystem; }
-namespace MSGraph::Models { struct DriveItem; }
-namespace MSGraph::Models { struct GraphError; }
 // clang-format on
 
 class EduCloudUploadProgressHandler : public ::EmptyProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::EduCloud::IEduCloudSaveSystem>> mEduCloudSaveSystem;
-    ::ll::TypedStorage<4, 4, ::LoadingState>                                               mLoadingState;
-    ::ll::TypedStorage<4, 4, ::EduCloud::UploadWorldProgress>                              mUploadWorldProgress;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::Async<::Bedrock::Result<bool>>>        mUploadHandle;
-    ::ll::TypedStorage<8, 176, ::std::optional<::CloudSaveLevelInfo>>                      mCloudSaveLevelInfo;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::Bedrock::Threading::Async<::Bedrock::Result<::MSGraph::Models::DriveItem, ::MSGraph::Models::GraphError>>>
-                                                          mEduCloudWorldHandle;
-    ::ll::TypedStorage<8, 32, ::std::string>              mLevelId;
-    ::ll::TypedStorage<8, 32, ::std::string>              mLevelName;
-    ::ll::TypedStorage<4, 4, ::MSGraph::GraphResponse>    mErrorStatus;
-    ::ll::TypedStorage<1, 1, bool>                        mShouldRetryAsNewFile;
-    ::ll::TypedStorage<1, 1, bool>                        mHasRetriedAsNewFile;
-    ::ll::TypedStorage<1, 1, bool>                        mExitingErrorScreen;
-    ::ll::TypedStorage<1, 1, bool>                        mCanceled;
-    ::ll::TypedStorage<8, 32, ::std::string>              mTitleText;
-    ::ll::TypedStorage<8, 32, ::std::string>              mProgressText;
-    ::ll::TypedStorage<8, 8, ::std::chrono::milliseconds> mEduCloudIsDoneInterval;
-    ::ll::TypedStorage<1, 1, bool>                        mIsSyncing;
-    ::ll::TypedStorage<8, 32, ::std::string>              mPreviousProgressText;
-    ::ll::TypedStorage<4, 4, float>                       mResumableLoadingProgress;
-    ::ll::TypedStorage<4, 4, float>                       mLoadingCompletedSpeed;
-    ::ll::TypedStorage<8, 8, uint64>                      mFileSize;
-    ::ll::TypedStorage<8, 8, uint64>                      mResumableCurrentUploadedAmount;
-    ::ll::TypedStorage<8, 8, uint64>                      mResumableCurrentChunkSize;
+    ::Bedrock::NonOwnerPointer<::EduCloud::IEduCloudSaveSystem> mEduCloudSaveSystem;
+    ::LoadingState                                              mLoadingState;
+    ::EduCloud::UploadWorldProgress                             mUploadWorldProgress;
+    ::ll::UntypedStorage<8, 16>                                 mUploadHandle;
+    ::std::optional<::CloudSaveLevelInfo>                       mCloudSaveLevelInfo;
+    ::ll::UntypedStorage<8, 16>                                 mEduCloudWorldHandle;
+    ::std::string                                               mLevelId;
+    ::std::string                                               mLevelName;
+    ::MSGraph::GraphResponse                                    mErrorStatus;
+    bool                                                        mShouldRetryAsNewFile;
+    bool                                                        mHasRetriedAsNewFile;
+    bool                                                        mExitingErrorScreen;
+    bool                                                        mCanceled;
+    ::std::string                                               mTitleText;
+    ::std::string                                               mProgressText;
+    ::std::chrono::milliseconds                                 mEduCloudIsDoneInterval;
+    bool                                                        mIsSyncing;
+    ::std::string                                               mPreviousProgressText;
+    float                                                       mResumableLoadingProgress;
+    float                                                       mLoadingCompletedSpeed;
+    uint64                                                      mFileSize;
+    uint64                                                      mResumableCurrentUploadedAmount;
+    uint64                                                      mResumableCurrentChunkSize;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduCloudUploadProgressHandler();
 
 public:
     // virtual functions
@@ -80,6 +72,8 @@ public:
     virtual ::std::string getName() const /*override*/;
 
     virtual ::ProgressAnimation showLoadingBar() const /*override*/;
+
+    virtual ~EduCloudUploadProgressHandler() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -92,9 +86,23 @@ public:
         ::std::optional<::CloudSaveLevelInfo>                       cloudSaveLevelInfo
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool exitingErrorScreen() const;
+
+    MCNAPI ::std::optional<::CloudSaveLevelInfo> getCloudSaveLevelInfo() const;
+
+    MCNAPI ::std::chrono::milliseconds const getIsDoneInterval() const;
+#endif
+
     MCNAPI ::std::string getLevelId() const;
 
     MCNAPI ::std::string const getUploadErrorCode() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::MSGraph::GraphResponse getUploadErrorStatus() const;
+
+    MCNAPI void getUploadErrorStrings(::MSGraph::GraphResponse errorStatus);
+#endif
 
     MCNAPI void startUpload();
 
@@ -102,14 +110,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduCloudUploadProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string                                               levelId,
         ::std::string                                               levelName,
         ::Bedrock::NonOwnerPointer<::EduCloud::IEduCloudSaveSystem> eduCloudSaveSystem,
         ::std::optional<::CloudSaveLevelInfo>                       cloudSaveLevelInfo
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -134,5 +156,13 @@ public:
     MCNAPI ::std::string $getName() const;
 
     MCNAPI ::ProgressAnimation $showLoadingBar() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

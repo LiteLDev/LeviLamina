@@ -11,29 +11,48 @@ struct WorldClockData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                           mId;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mName;
-    ::ll::TypedStorage<4, 4, int>                              mTime;
-    ::ll::TypedStorage<1, 1, bool>                             mIsPaused;
-    ::ll::TypedStorage<8, 24, ::std::vector<::TimeMarkerData>> mTimeMarkers;
+    uint64                          mId;
+    ::std::string                   mName;
+    int                             mTime;
+    bool                            mIsPaused;
+    ::std::vector<::TimeMarkerData> mTimeMarkers;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    WorldClockData& operator=(WorldClockData const&);
-    WorldClockData();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI WorldClockData(::WorldClockData const&);
+#endif
 
     MCNAPI bool operator==(::WorldClockData const& rhs) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~WorldClockData();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    WorldClockData& operator=(WorldClockData const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::WorldClockData const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::WorldClockData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -11,7 +11,6 @@
 #include "mc/client/gui/screens/controllers/ModalScreenButtonId.h"
 #include "mc/client/gui/screens/models/PlayScreenDefaultTab.h"
 #include "mc/client/network/realms/RealmsAPI.h"
-#include "mc/client/world/LocalWorldInfo.h"
 #include "mc/client/world/NetworkWorldType.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
@@ -23,11 +22,15 @@ class DlcUIWrapper;
 class PlatformMultiplayerRestrictions;
 class PlayScreenModel;
 class ServicesManager;
-struct LegacyWorldInfo;
-struct NetworkWorldInfo;
+#if defined(LL_PLAT_A)
+class UIPropertyBag;
+#endif
 namespace Json { class Value; }
 namespace Social { struct PermissionCheckResult; }
 namespace ui { class ScreenTechStackSelector; }
+struct LegacyWorldInfo;
+struct LocalWorldInfo;
+struct NetworkWorldInfo;
 // clang-format on
 
 class PlayScreenController : public ::MainMenuScreenController {
@@ -48,53 +51,47 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PlayScreenModel>>                mPlayScreenModel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DlcUIWrapper>>                    mDlcUIWrapper;
-    ::ll::TypedStorage<4, 4, ::PlayScreenDefaultTab>                               mActiveTabIndex;
-    ::ll::TypedStorage<1, 1, bool>                                                 mForceRefreshRealmsOnOpen;
-    ::ll::TypedStorage<1, 1, bool>                                                 mForceRefreshThirdPartyServersOnOpen;
-    ::ll::TypedStorage<1, 1, bool>                                                 mRealmsBindingsDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                 mCheckUGCOnTabChange;
-    ::ll::TypedStorage<1, 1, bool>                                                 mRealmsCompatibilityCheckComplete;
-    ::ll::TypedStorage<4, 4, ::RealmsAPI::Compatibility>                           mRealmsCompatibility;
-    ::ll::TypedStorage<1, 1, bool>                                                 mStorageDropdownActive;
-    ::ll::TypedStorage<1, 1, bool>                                                 mUseTabs;
-    ::ll::TypedStorage<4, 4, uint>                                                 mIconBouncesInProgress;
-    ::ll::TypedStorage<1, 1, bool>                                                 mFriendsIconBouncing;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>              mBounceCooldownTimer;
-    ::ll::TypedStorage<8, 8, ::std::chrono::seconds const>                         mBounceCooldownTimerDuration;
-    ::ll::TypedStorage<1, 1, bool>                                                 mInviteIconDisplayed;
-    ::ll::TypedStorage<1, 1, bool>                                                 mFriendTabViewed;
-    ::ll::TypedStorage<1, 1, bool>                                                 mPlatformRestrictsMultiplayer;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PlatformMultiplayerRestrictions>> mPlatformMultiplayerRestrictions;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mInviteCode;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                        mTaskGroup;
-    ::ll::TypedStorage<4, 4, ::PlayScreenController::ServerCollectionName>         mCurrentServerCollectionName;
-    ::ll::TypedStorage<4, 4, ::PlayScreenController::ConvertProgressState>         mProgressScreenState;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mDirtyLevelId;
-    ::ll::TypedStorage<1, 1, bool>                                                 mLayoutDirty;
-    ::ll::TypedStorage<4, 4, int>                                                  mCurrentServerIndex;
-    ::ll::TypedStorage<4, 4, int>                                                  mCurrentScreenshotIndex;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsDescriptionExpanded;
-    ::ll::TypedStorage<1, 1, bool>                                                 mIsNewsExpanded;
-    ::ll::TypedStorage<1, 1, bool>                                                 mAddServerInfoVisible;
-    ::ll::TypedStorage<1, 1, bool>                                                 mNavigatedToAddServer;
-    ::ll::TypedStorage<8, 32, ::std::string>                                       mRealmsTrialRandomText;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DlcChecker>>                      mDlcChecker;
-    ::ll::TypedStorage<8, 1040, ::LocalWorldInfo>                                  mTempLocalWorldInfo;
-    ::ll::TypedStorage<8, 8, ::ui::ScreenTechStackSelector&>                       mScreenTechStackSelector;
-    ::ll::TypedStorage<1, 1, bool>                                                 mNeedsOfflineAuthCode;
-    ::ll::TypedStorage<1, 1, bool>                             mOwnershipVerificationAnimationVisibleState;
-    ::ll::TypedStorage<1, 1, bool>                             mDirty;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mBuildGameListSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mMCTokenUpdateSubscription;
+    ::std::shared_ptr<::PlayScreenModel>                 mPlayScreenModel;
+    ::std::unique_ptr<::DlcUIWrapper>                    mDlcUIWrapper;
+    ::PlayScreenDefaultTab                               mActiveTabIndex;
+    bool                                                 mForceRefreshRealmsOnOpen;
+    bool                                                 mForceRefreshThirdPartyServersOnOpen;
+    bool                                                 mRealmsBindingsDirty;
+    bool                                                 mCheckUGCOnTabChange;
+    bool                                                 mRealmsCompatibilityCheckComplete;
+    ::RealmsAPI::Compatibility                           mRealmsCompatibility;
+    bool                                                 mStorageDropdownActive;
+    bool                                                 mUseTabs;
+    uint                                                 mIconBouncesInProgress;
+    bool                                                 mFriendsIconBouncing;
+    ::std::chrono::steady_clock::time_point              mBounceCooldownTimer;
+    ::std::chrono::seconds const                         mBounceCooldownTimerDuration;
+    bool                                                 mInviteIconDisplayed;
+    bool                                                 mFriendTabViewed;
+    bool                                                 mPlatformRestrictsMultiplayer;
+    ::std::unique_ptr<::PlatformMultiplayerRestrictions> mPlatformMultiplayerRestrictions;
+    ::std::string                                        mInviteCode;
+    ::TaskGroup                                          mTaskGroup;
+    ::PlayScreenController::ServerCollectionName         mCurrentServerCollectionName;
+    ::PlayScreenController::ConvertProgressState         mProgressScreenState;
+    ::std::string                                        mDirtyLevelId;
+    bool                                                 mLayoutDirty;
+    int                                                  mCurrentServerIndex;
+    int                                                  mCurrentScreenshotIndex;
+    bool                                                 mIsDescriptionExpanded;
+    bool                                                 mIsNewsExpanded;
+    bool                                                 mAddServerInfoVisible;
+    bool                                                 mNavigatedToAddServer;
+    ::std::string                                        mRealmsTrialRandomText;
+    ::std::unique_ptr<::DlcChecker>                      mDlcChecker;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(848, 1040)>    mTempLocalWorldInfo;
+    ::ui::ScreenTechStackSelector&                       mScreenTechStackSelector;
+    bool                                                 mNeedsOfflineAuthCode;
+    bool                                                 mOwnershipVerificationAnimationVisibleState;
+    bool                                                 mDirty;
+    ::Bedrock::PubSub::Subscription                      mBuildGameListSubscription;
+    ::Bedrock::PubSub::Subscription                      mMCTokenUpdateSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayScreenController& operator=(PlayScreenController const&);
-    PlayScreenController(PlayScreenController const&);
-    PlayScreenController();
 
 public:
     // virtual functions
@@ -136,13 +133,17 @@ public:
 
     MCNAPI void _displayRealmsFailedToJoinModal(::std::function<void(::ModalScreenButtonId)> callback);
 
+#if defined(LL_PLAT_A)
+    MCNAPI int _getCollectionIndex(::UIPropertyBag* bag) const;
+#endif
+
     MCNAPI ::std::string _getCrossPlatformFriendsGridWarningText();
 
     MCNAPI ::std::string _getFriendsGridWarningText();
 
     MCNAPI ::std::string _getGeneralMultiplayerWarningText();
 
-    MCAPI ::ui::ViewRequest _handleStartNetworkItem(int index, ::NetworkWorldType nwt);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::ViewRequest _handleStartNetworkItem(int index, ::NetworkWorldType nwt);
 
     MCNAPI void _navigatePlayScreenTechStack(::PlayScreenDefaultTab tab);
 
@@ -160,23 +161,42 @@ public:
 
     MCNAPI ::ui::ViewRequest _startLocalWorld(::LocalWorldInfo const& world);
 
-    MCAPI ::ui::ViewRequest _startNetworkWorld(::NetworkWorldInfo const& world, ::NetworkWorldType worldType);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::ui::ViewRequest _startNetworkWorld(
+        ::NetworkWorldInfo const& world,
+        ::NetworkWorldType        worldType
+    );
 
+#if defined(LL_PLAT_C)
     MCNAPI bool _worldHasHeader(::NetworkWorldType type, int collectionIndex);
+#endif
 
     MCNAPI bool _worldHasImage(::NetworkWorldType type, int collectionIndex);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::NetworkWorldType _getNetworkWorldTypeFromCollection(::std::string const& collectionName) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PlayScreenController& operator=(PlayScreenController const&);
+    PlayScreenController();
+    PlayScreenController(PlayScreenController const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI static ::NetworkWorldType _getNetworkWorldTypeFromCollection(::std::string const& collectionName);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::PlayScreenModel> model,
         ::PlayScreenDefaultTab               tab,
         ::ui::ScreenTechStackSelector&       screenTechStackSelector,
@@ -187,7 +207,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -210,5 +230,15 @@ public:
     MCNAPI ::std::string $_getButtonADescription();
 
     MCNAPI void $_registerEventHandlers();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

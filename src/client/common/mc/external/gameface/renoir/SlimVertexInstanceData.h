@@ -8,14 +8,8 @@ struct SlimVertexInstanceData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkd931ce;
+    ::ll::UntypedStorage<4, 4> mUnkbde621;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SlimVertexInstanceData& operator=(SlimVertexInstanceData const&);
-    SlimVertexInstanceData(SlimVertexInstanceData const&);
-    SlimVertexInstanceData();
 };
 
 } // namespace renoir

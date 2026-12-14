@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/gui/oreui/GeometryProtocolType.h"
 #include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
@@ -18,80 +17,41 @@ namespace OreUI {
 struct ResourceHandlerFactory {
 public:
     // ResourceHandlerFactory inner types define
+#if defined(LL_PLAT_C)
     using Factory = ::brstd::move_only_function<
         ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>;
+#endif
+#if defined(LL_PLAT_A)
+    using Factory = ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>>
-        mCreateHybridResourceHandler;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>>
-        mCreatePackResourceHandler;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>>
-        mCreateRegisteredResourceHandler;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>>
-        mCreateQRCodeResourceHandler;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>>
-        mCreateStructureResourceHandler;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>>
-        mCreateProfileImageResourceHandler;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>>
-        mCreateHTTPResourceHandler;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<::std::unique_ptr<::Gameface::IResourceHandler>(
-            ::OreUI::RegisterResourceHandlersArguments const&,
-            ::OreUI::GeometryProtocolType
-        ) const>>
-        mCreateGeometryAtlasResourceHandler;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::brstd::move_only_function<
-            ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>>
-        mCreateMinimapResourceHandler;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateHybridResourceHandler;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreatePackResourceHandler;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateRegisteredResourceHandler;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateQRCodeResourceHandler;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateStructureResourceHandler;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateProfileImageResourceHandler;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateHTTPResourceHandler;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateGeometryAtlasResourceHandler;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateMinimapResourceHandler;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ResourceHandlerFactory& operator=(ResourceHandlerFactory const&);
-    ResourceHandlerFactory(ResourceHandlerFactory const&);
-    ResourceHandlerFactory();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ResourceHandlerFactory(::OreUI::ResourceHandlerFactory&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ResourceHandlerFactory& operator=(ResourceHandlerFactory const&);
+    ResourceHandlerFactory();
+    ResourceHandlerFactory(ResourceHandlerFactory const&);
     // NOLINTEND
 
 public:
@@ -106,7 +66,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ResourceHandlerFactory&&);
+    MCNAPI void* $constructor(::OreUI::ResourceHandlerFactory&&);
     // NOLINTEND
 };
 

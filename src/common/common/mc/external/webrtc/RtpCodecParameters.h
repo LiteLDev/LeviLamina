@@ -11,12 +11,8 @@ struct RtpCodecParameters : public ::webrtc::RtpCodec {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkca697c;
+    ::ll::UntypedStorage<4, 4> mUnk8da3b7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpCodecParameters& operator=(RtpCodecParameters const&);
 
 public:
     // virtual functions
@@ -33,17 +29,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpCodecParameters& operator=(RtpCodecParameters const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::RtpCodecParameters const&);
+    MCNAPI void* $constructor(::webrtc::RtpCodecParameters const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

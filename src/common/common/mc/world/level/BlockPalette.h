@@ -3,16 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/buffer_span.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/utility/NonOwnerPointer.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class Block;
 class BlockType;
+#if defined(LL_PLAT_A)
+class IUnknownBlockTypeRegistry;
+#endif
 class Level;
 struct BlockID;
 struct NewBlockID;
 struct NibblePair;
+template <typename T0> class buffer_span;
 // clang-format on
 
 class BlockPalette {
@@ -33,15 +39,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::std::mutex>                      mLegacyBlockStatesConversionWarningMutex;
-    ::ll::TypedStorage<8, 16, ::std::set<::std::pair<int, int>>> mLegacyBlockStatesConversionWarningSet;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Block const*>>     mBlockFromNetworkId;
-    ::ll::TypedStorage<8, 8, ::Level*>                           mLevel;
+    ::std::mutex                      mLegacyBlockStatesConversionWarningMutex;
+    ::std::set<::std::pair<int, int>> mLegacyBlockStatesConversionWarningSet;
+    ::std::vector<::Block const*>     mBlockFromNetworkId;
+    ::Level*                          mLevel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockPalette();
 
 public:
     // virtual functions
@@ -62,13 +64,42 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit BlockPalette(::Level& level);
 
-    MCAPI void cacheBlockComponentData();
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BlockPalette(::BlockPalette::ConstructorToken);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void cacheBlockComponentData();
 
     MCNAPI ::Block const& getBlockFromLegacyData(::NewBlockID id, uint data) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> const getUnknownBlockTypeRegistry() const;
+
+    MCNAPI void initFromBlockDefinitions();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool shouldWarnFor(::NewBlockID id, ushort data) const;
+#endif
 
     MCNAPI ::Block const& switchBlock(::Block const& oldBlock, ::BlockType const& newBlockType) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockPalette(::BlockPalette const&) = default;
+
+#if !defined(LL_PLAT_A)
+    explicit BlockPalette(::BlockPalette::ConstructorToken);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockPalette& operator=(BlockPalette const&);
+    BlockPalette();
     // NOLINTEND
 
 public:
@@ -87,13 +118,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Level& level);
+    MCNAPI void* $constructor(::Level& level);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPalette::ConstructorToken);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -106,8 +141,6 @@ public:
     MCNAPI ::Block const& $getBlock(uint const& networkId) const;
 
     MCNAPI void $assignBlockNetworkId(::Block const& block, uint64 networkId) const;
-
-
     // NOLINTEND
 
 public:

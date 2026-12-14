@@ -6,7 +6,6 @@
 #include "mc/external/dcsctp/DcSctpSocketHandoverState.h"
 #include "mc/external/dcsctp/SendQueue.h"
 #include "mc/external/dcsctp/StreamScheduler.h"
-#include "mc/external/webrtc/StrongAlias.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,10 +15,9 @@ namespace dcsctp { class HandoverReadinessStatus; }
 namespace dcsctp { class OutgoingMessageIdTag; }
 namespace dcsctp { class StreamIDTag; }
 namespace dcsctp { class StreamPriorityTag; }
-namespace dcsctp { class StreamScheduler; }
-namespace dcsctp { struct DcSctpSocketHandoverState; }
 namespace dcsctp { struct SendOptions; }
 namespace webrtc { class Timestamp; }
+namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 
 namespace dcsctp {
@@ -38,46 +36,72 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<1, 1> mUnkcea16f;
-        ::ll::UntypedStorage<2, 2> mUnk85f2b7;
-        ::ll::UntypedStorage<8, 8> mUnkbb1375;
-        ::ll::UntypedStorage<8, 8> mUnk328f37;
+        ::ll::UntypedStorage<1, 1> mUnk415f49;
+        ::ll::UntypedStorage<2, 2> mUnk412fa6;
+        ::ll::UntypedStorage<8, 8> mUnk920f8f;
+        ::ll::UntypedStorage<8, 8> mUnk86363b;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MessageAttributes& operator=(MessageAttributes const&);
-        MessageAttributes(MessageAttributes const&);
         MessageAttributes();
+#endif
+        // NOLINTEND
     };
 
     class ThresholdWatcher {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 64> mUnk372a9e;
-        ::ll::UntypedStorage<8, 8>  mUnkb5571b;
-        ::ll::UntypedStorage<8, 8>  mUnkaffafc;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkdc0c92;
+        ::ll::UntypedStorage<8, 8>                                        mUnkb5571b;
+        ::ll::UntypedStorage<8, 8>                                        mUnkaffafc;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ThresholdWatcher& operator=(ThresholdWatcher const&);
-        ThresholdWatcher(ThresholdWatcher const&);
-        ThresholdWatcher();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~ThresholdWatcher();
+#endif
+
         MCNAPI void Decrease(uint64 bytes);
 
-        MCNAPI ~ThresholdWatcher();
+#if defined(LL_PLAT_A)
+        MCNAPI void SetLowThreshold(uint64 low_threshold);
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit ThresholdWatcher(::std::function<void()>);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ThresholdWatcher& operator=(ThresholdWatcher const&);
+        ThresholdWatcher();
+        ThresholdWatcher(ThresholdWatcher const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        ThresholdWatcher& operator=(ThresholdWatcher const&);
+        ThresholdWatcher();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -90,51 +114,56 @@ public:
 
         // OutgoingStream inner types define
         enum class PauseState : int {
-            KNotPaused = 0,
-            KPending   = 1,
-            KPaused    = 2,
-            KResetting = 3,
+            kNotPaused = 0,
+            kPending   = 1,
+            kPaused    = 2,
+            kResetting = 3,
         };
 
         struct Item {
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<4, 4>  mUnkbe4408;
-            ::ll::UntypedStorage<8, 32> mUnk47d83e;
-            ::ll::UntypedStorage<8, 24> mUnka0a4b9;
+            ::ll::UntypedStorage<4, 4>  mUnk63ada7;
+            ::ll::UntypedStorage<8, 32> mUnk8831d5;
+            ::ll::UntypedStorage<8, 24> mUnka7f4ee;
             ::ll::UntypedStorage<8, 8>  mUnkd16af6;
             ::ll::UntypedStorage<8, 8>  mUnk19e5c8;
-            ::ll::UntypedStorage<4, 8>  mUnk13f609;
-            ::ll::UntypedStorage<2, 4>  mUnke9c3d5;
-            ::ll::UntypedStorage<4, 4>  mUnk9095bb;
+            ::ll::UntypedStorage<4, 8>  mUnk6faf8c;
+            ::ll::UntypedStorage<2, 4>  mUnk5593a1;
+            ::ll::UntypedStorage<4, 4>  mUnkdb4006;
+            // NOLINTEND
+
+        public:
+            // special member functions without symbols
+            // NOLINTBEGIN
+            Item(
+                ::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint>,
+                ::dcsctp::DcSctpMessage,
+                ::dcsctp::RRSendQueue::MessageAttributes
+            );
             // NOLINTEND
 
         public:
             // prevent constructor by default
+            // NOLINTBEGIN
             Item& operator=(Item const&);
-            Item(Item const&);
             Item();
+            // NOLINTEND
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>  mUnk1efd92;
-        ::ll::UntypedStorage<8, 8>  mUnkb1d759;
-        ::ll::UntypedStorage<4, 4>  mUnk222c35;
-        ::ll::UntypedStorage<4, 4>  mUnk59a205;
-        ::ll::UntypedStorage<4, 4>  mUnkf0bd41;
-        ::ll::UntypedStorage<2, 2>  mUnk1513d1;
-        ::ll::UntypedStorage<8, 40> mUnkfb9d4c;
-        ::ll::UntypedStorage<8, 80> mUnkf965e6;
+        ::ll::UntypedStorage<8, 8>                                        mUnka15ddb;
+        ::ll::UntypedStorage<8, 8>                                        mUnk51ad0b;
+        ::ll::UntypedStorage<4, 4>                                        mUnk77e81f;
+        ::ll::UntypedStorage<4, 4>                                        mUnkfa805c;
+        ::ll::UntypedStorage<4, 4>                                        mUnka3ec9e;
+        ::ll::UntypedStorage<2, 2>                                        mUnked727e;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 48)>                    mUnkca035c;
+        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(80, 64)> mUnk152c91;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        OutgoingStream& operator=(OutgoingStream const&);
-        OutgoingStream(OutgoingStream const&);
-        OutgoingStream();
 
     public:
         // virtual functions
@@ -150,10 +179,6 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI void Add(::dcsctp::DcSctpMessage message, ::dcsctp::RRSendQueue::MessageAttributes attributes);
-
-        MCNAPI void HandleMessageExpired(::dcsctp::RRSendQueue::OutgoingStream::Item& item);
-
         MCNAPI OutgoingStream(
             ::dcsctp::RRSendQueue*                                     parent,
             ::dcsctp::StreamScheduler*                                 scheduler,
@@ -163,13 +188,43 @@ public:
             ::dcsctp::DcSctpSocketHandoverState::OutgoingStream const* state
         );
 
+        MCNAPI void Add(::dcsctp::DcSctpMessage message, ::dcsctp::RRSendQueue::MessageAttributes attributes);
+
+#if defined(LL_PLAT_A)
+        MCNAPI void AddHandoverState(::dcsctp::DcSctpSocketHandoverState::OutgoingStream& state) const;
+
+        MCNAPI bool Discard(::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint> message_id);
+#endif
+
+        MCNAPI void HandleMessageExpired(::dcsctp::RRSendQueue::OutgoingStream::Item& item);
+
+#if defined(LL_PLAT_A)
+        MCNAPI bool IsConsistent() const;
+
+        MCNAPI void Pause();
+#endif
+
         MCNAPI void Reset();
+
+#if defined(LL_PLAT_A)
+        MCNAPI void Resume();
+
+        MCNAPI bool has_partially_sent_message() const;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        OutgoingStream& operator=(OutgoingStream const&);
+        OutgoingStream();
+        OutgoingStream(OutgoingStream const&);
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(
+        MCNAPI void* $constructor(
             ::dcsctp::RRSendQueue*                                     parent,
             ::dcsctp::StreamScheduler*                                 scheduler,
             ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>       stream_id,
@@ -182,7 +237,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
 
     public:
@@ -191,8 +246,6 @@ public:
         MCNAPI ::std::optional<::dcsctp::SendQueue::DataToSend> $Produce(::webrtc::Timestamp now, uint64 max_size);
 
         MCNAPI uint64 $bytes_to_send_in_next_message() const;
-
-
         // NOLINTEND
 
     public:
@@ -205,20 +258,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk5f656e;
-    ::ll::UntypedStorage<8, 8>  mUnk934c54;
-    ::ll::UntypedStorage<2, 2>  mUnke66781;
-    ::ll::UntypedStorage<4, 4>  mUnkde9a39;
-    ::ll::UntypedStorage<8, 80> mUnk577402;
-    ::ll::UntypedStorage<8, 80> mUnk6e2a10;
-    ::ll::UntypedStorage<8, 16> mUnka85b66;
+    ::ll::UntypedStorage<8, 16>                                       mUnk5dd92f;
+    ::ll::UntypedStorage<8, 8>                                        mUnkc69b50;
+    ::ll::UntypedStorage<2, 2>                                        mUnkfbf774;
+    ::ll::UntypedStorage<4, 4>                                        mUnkccfd8d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)>                    mUnk9ef7a6;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(80, 64)> mUnka47684;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)>                    mUnkecca36;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RRSendQueue& operator=(RRSendQueue const&);
-    RRSendQueue(RRSendQueue const&);
-    RRSendQueue();
 
 public:
     // virtual functions
@@ -263,6 +310,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI RRSendQueue(
+        ::std::string_view                                         log_prefix,
+        ::dcsctp::DcSctpSocketCallbacks*                           callbacks,
+        uint64                                                     mtu,
+        ::webrtc::StrongAlias<::dcsctp::StreamPriorityTag, ushort> default_priority,
+        uint64                                                     total_buffered_amount_low_threshold
+    );
+
     MCNAPI void
     Add(::webrtc::Timestamp now, ::dcsctp::DcSctpMessage message, ::dcsctp::SendOptions const& send_options);
 
@@ -276,13 +331,11 @@ public:
     MCNAPI ::webrtc::StrongAlias<::dcsctp::StreamPriorityTag, ushort>
     GetStreamPriority(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id) const;
 
-    MCNAPI RRSendQueue(
-        ::std::string_view                                         log_prefix,
-        ::dcsctp::DcSctpSocketCallbacks*                           callbacks,
-        uint64                                                     mtu,
-        ::webrtc::StrongAlias<::dcsctp::StreamPriorityTag, ushort> default_priority,
-        uint64                                                     total_buffered_amount_low_threshold
-    );
+#if defined(LL_PLAT_A)
+    MCNAPI bool IsConsistent() const;
+
+    MCNAPI bool IsEmpty() const;
+#endif
 
     MCNAPI void RestoreFromState(::dcsctp::DcSctpSocketHandoverState const& state);
 
@@ -293,9 +346,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RRSendQueue& operator=(RRSendQueue const&);
+    RRSendQueue();
+    RRSendQueue(RRSendQueue const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string_view                                         log_prefix,
         ::dcsctp::DcSctpSocketCallbacks*                           callbacks,
         uint64                                                     mtu,
@@ -307,7 +368,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -342,8 +403,6 @@ public:
     $SetBufferedAmountLowThreshold(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id, uint64 bytes);
 
     MCNAPI void $EnableMessageInterleaving(bool enabled);
-
-
     // NOLINTEND
 
 public:

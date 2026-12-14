@@ -3,16 +3,41 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_S)
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/shared_types/legacy/ContainerType.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/containers/ContainerEnumName.h"
+#include "mc/world/containers/FullContainerName.h"
+#include "mc/world/containers/IContainerTransfer.h"
+#endif
 #include "mc/world/containers/SlotData.h"
 #include "mc/world/containers/controllers/ItemTakeType.h"
 #include "mc/world/containers/managers/controllers/ContainerManagerController.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/containers/managers/controllers/ContainerSplitControl.h"
+#include "mc/world/containers/managers/controllers/CraftableCompounds.h"
+#include "mc/world/inventory/network/ContainerScreenContext.h"
+#include "mc/world/inventory/simulation/AutoPlaceTarget.h"
+#include "mc/world/inventory/simulation/ContainerScreenSimulation.h"
+#include "mc/world/inventory/simulation/ContainerScreenValidation.h"
+#include "mc/world/inventory/simulation/ContainerSimulationSplitStack.h"
+#include "mc/world/inventory/simulation/ContainerValidationSlotData.h"
+#endif
 #include "mc/world/item/ItemInstance.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/item/ItemStackBase.h"
+#include "mc/world/level/BlockPos.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class CompoundCreatorContainerManagerModel;
+#if !defined(LL_PLAT_S)
 class CraftableCompounds;
 class ItemStackBase;
+#endif
 struct AutoPlaceItem;
 struct AutoPlaceResult;
 struct CreateContainerItemScope;
@@ -23,23 +48,22 @@ class CompoundCreatorContainerManagerController : public ::ContainerManagerContr
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::CompoundCreatorContainerManagerModel>> mModel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CraftableCompounds>>                  mCraftableCompounds;
-    ::ll::TypedStorage<8, 40, ::SlotData const>                                        mCreatedItemOutputSlot;
-    ::ll::TypedStorage<8, 128, ::ItemInstance>                                         mResultItemPreview;
+    ::std::weak_ptr<::CompoundCreatorContainerManagerModel> mModel;
+    ::std::unique_ptr<::CraftableCompounds>                 mCraftableCompounds;
+    ::SlotData const                                        mCreatedItemOutputSlot;
+    ::ItemInstance                                          mResultItemPreview;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    CompoundCreatorContainerManagerController();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     virtual ~CompoundCreatorContainerManagerController() /*override*/ = default;
+#endif
+
+#if !defined(LL_PLAT_S)
+    virtual ~CompoundCreatorContainerManagerController() /*override*/;
+#endif
 
     virtual ::ItemStackBase const& getTakeableItemStackBase(::SlotData const& slot) const /*override*/;
 
@@ -70,7 +94,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI explicit CompoundCreatorContainerManagerController(
         ::std::weak_ptr<::CompoundCreatorContainerManagerModel> containerManagerModel
     );
@@ -81,20 +105,48 @@ public:
 
     MCNAPI ::std::string getOutputFormula();
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isStillValid(float pickRange);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    explicit CompoundCreatorContainerManagerController(
+        ::std::weak_ptr<::CompoundCreatorContainerManagerModel> containerManagerModel
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CompoundCreatorContainerManagerController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::std::weak_ptr<::CompoundCreatorContainerManagerModel> containerManagerModel);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::weak_ptr<::CompoundCreatorContainerManagerModel> containerManagerModel);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::ItemStackBase const& $getTakeableItemStackBase(::SlotData const& slot) const;
 
     MCNAPI bool $handleTakeAmount(::SlotData const& dstSlot, int amount, ::SlotData const& srcSlot);
@@ -119,7 +171,13 @@ public:
     MCNAPI ::CreateContainerItemScope
     $_makeCreateItemScope(::SlotData const& srcSlot, ::ItemTransferAmount const& amount);
 #endif
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

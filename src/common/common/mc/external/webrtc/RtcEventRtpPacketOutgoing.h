@@ -16,15 +16,9 @@ class RtcEventRtpPacketOutgoing : public ::webrtc::RtcEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 112> mUnk996a50;
-    ::ll::UntypedStorage<4, 4>   mUnk5fabc3;
+    ::ll::UntypedStorage<8, 112> mUnk7d392b;
+    ::ll::UntypedStorage<4, 4>   mUnk53a02e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtcEventRtpPacketOutgoing& operator=(RtcEventRtpPacketOutgoing const&);
-    RtcEventRtpPacketOutgoing(RtcEventRtpPacketOutgoing const&);
-    RtcEventRtpPacketOutgoing();
 
 public:
     // virtual functions
@@ -40,18 +34,35 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RtcEventRtpPacketOutgoing(::webrtc::RtpPacketToSend const& packet, int probe_cluster_id);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::webrtc::RtcEventRtpPacketOutgoing> Copy() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtcEventRtpPacketOutgoing(::webrtc::RtcEventRtpPacketOutgoing const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtcEventRtpPacketOutgoing& operator=(RtcEventRtpPacketOutgoing const&);
+    RtcEventRtpPacketOutgoing();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RtpPacketToSend const& packet, int probe_cluster_id);
+    MCNAPI void* $constructor(::webrtc::RtpPacketToSend const& packet, int probe_cluster_id);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -60,8 +71,6 @@ public:
     MCNAPI ::webrtc::RtcEvent::Type $GetType() const;
 
     MCNAPI bool $IsConfigEvent() const;
-
-
     // NOLINTEND
 
 public:

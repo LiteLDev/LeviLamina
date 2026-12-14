@@ -8,7 +8,7 @@ struct StaticSpawnArea {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> offset;
+    int offset;
     // NOLINTEND
 };
 

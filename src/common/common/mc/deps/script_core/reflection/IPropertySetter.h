@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/script_core/reflection/scripting/Privilege.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace Scripting { class ResultAny; }
@@ -13,22 +16,16 @@ class IPropertySetter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk34d931;
-    ::ll::UntypedStorage<8, 64> mUnk5232c0;
-    ::ll::UntypedStorage<1, 1>  mUnk6122b2;
-    ::ll::UntypedStorage<8, 24> mUnkfdfd77;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkb4b777;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk478c8e;
+    ::ll::UntypedStorage<1, 1>                                        mUnkebb719;
+    ::ll::UntypedStorage<8, 24>                                       mUnk143a60;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IPropertySetter& operator=(IPropertySetter const&);
-    IPropertySetter(IPropertySetter const&);
-    IPropertySetter();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~IPropertySetter() = default;
+    virtual ~IPropertySetter();
 
     virtual ::Scripting::ResultAny set(::entt::meta_handle, ::entt::meta_any) = 0;
 
@@ -40,11 +37,29 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit IPropertySetter(::Scripting::Privilege);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IPropertySetter& operator=(IPropertySetter const&);
+    IPropertySetter();
+    IPropertySetter(IPropertySetter const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $isMemberFunction() const;
-
-
     // NOLINTEND
 
 public:

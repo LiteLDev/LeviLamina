@@ -19,14 +19,8 @@ class SupportedExtensionsParameter : public ::dcsctp::Parameter,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkbffe66;
+    ::ll::UntypedStorage<8, 24> mUnkff8f6c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SupportedExtensionsParameter& operator=(SupportedExtensionsParameter const&);
-    SupportedExtensionsParameter(SupportedExtensionsParameter const&);
-    SupportedExtensionsParameter();
 
 public:
     // virtual functions
@@ -39,6 +33,20 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SupportedExtensionsParameter(::std::vector<uchar>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SupportedExtensionsParameter& operator=(SupportedExtensionsParameter const&);
+    SupportedExtensionsParameter();
+    SupportedExtensionsParameter(SupportedExtensionsParameter const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::dcsctp::SupportedExtensionsParameter> Parse(::webrtc::ArrayView<uchar const> data);
@@ -47,7 +55,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -56,8 +64,6 @@ public:
     MCNAPI void $SerializeTo(::std::vector<uchar>& out) const;
 
     MCNAPI ::std::string $ToString() const;
-
-
     // NOLINTEND
 
 public:

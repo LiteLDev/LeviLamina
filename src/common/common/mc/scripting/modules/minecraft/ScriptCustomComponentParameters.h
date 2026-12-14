@@ -16,7 +16,19 @@ struct ScriptCustomComponentParameters {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::Scripting::JSON> mPayload;
+    ::Scripting::JSON mPayload;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptCustomComponentParameters(::Scripting::JSON const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptCustomComponentParameters();
     // NOLINTEND
 
 public:

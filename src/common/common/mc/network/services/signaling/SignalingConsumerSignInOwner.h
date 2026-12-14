@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
-#include "mc/deps/core/threading/SharedAsync.h"
 #include "mc/network/services/signaling/player_messaging/NetworkID.h"
 
 // auto generated forward declare list
@@ -12,47 +10,59 @@
 class SignalingConsumerRefCount;
 class SignalingService;
 class TaskGroup;
+namespace Bedrock::Threading { template <typename T0> class Async; }
 // clang-format on
 
 class SignalingConsumerSignInOwner {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SignalingService> const>    mSignalingService;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::SignalingConsumerRefCount>> mSignalingConsumerRefCount;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup> const>            mTaskGroup;
-    ::ll::TypedStorage<8, 16, ::PlayerMessaging::NetworkID>                   mId;
-    ::ll::TypedStorage<8, 16, ::Bedrock::Threading::SharedAsync<::std::optional<::PlayerMessaging::NetworkID>>>
-        mPlayerMessagingIdAsync;
+    ::std::shared_ptr<::SignalingService> const    mSignalingService;
+    ::std::shared_ptr<::SignalingConsumerRefCount> mSignalingConsumerRefCount;
+    ::std::unique_ptr<::TaskGroup> const           mTaskGroup;
+    ::PlayerMessaging::NetworkID                   mId;
+    ::ll::UntypedStorage<8, 16>                    mPlayerMessagingIdAsync;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    SignalingConsumerSignInOwner();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI SignalingConsumerSignInOwner(
         ::std::shared_ptr<::SignalingService>                                        signalingService,
         ::Bedrock::Threading::Async<::std::optional<::PlayerMessaging::NetworkID>>&& playerMessagingId
     );
 
-    MCNAPI ::Bedrock::Threading::Async<::std::error_code> signin();
-
     MCNAPI ~SignalingConsumerSignInOwner();
+
+    MCNAPI ::Bedrock::Threading::Async<::std::error_code> signin();
 #endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    SignalingConsumerSignInOwner(
+        ::std::shared_ptr<::SignalingService>                                        signalingService,
+        ::Bedrock::Threading::Async<::std::optional<::PlayerMessaging::NetworkID>>&& playerMessagingId
+    );
+
+    ~SignalingConsumerSignInOwner() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SignalingConsumerSignInOwner();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::SignalingService>                                        signalingService,
         ::Bedrock::Threading::Async<::std::optional<::PlayerMessaging::NetworkID>>&& playerMessagingId
     );
@@ -62,8 +72,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

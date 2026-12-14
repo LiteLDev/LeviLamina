@@ -10,36 +10,43 @@ struct PlayerJoinWorldContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                           partyId;
-    ::ll::TypedStorage<1, 1, bool>                                                     isPartyLeader;
-    ::ll::TypedStorage<1, 1, bool>                                                     isPartyDestination;
-    ::ll::TypedStorage<1, 1, bool>                                                     isServerTransfer;
-    ::ll::TypedStorage<1, 1, ::Connection::ReconnectionType>                           reconnectionType;
-    ::ll::TypedStorage<8, 136, ::std::optional<::Social::Events::ServerTelemetryData>> serverTelemetryData;
+    ::std::string                                          partyId;
+    bool                                                   isPartyLeader;
+    bool                                                   isPartyDestination;
+    bool                                                   isServerTransfer;
+    ::Connection::ReconnectionType                         reconnectionType;
+    ::std::optional<::Social::Events::ServerTelemetryData> serverTelemetryData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PlayerJoinWorldContext& operator=(PlayerJoinWorldContext const&);
-    PlayerJoinWorldContext();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI PlayerJoinWorldContext(::PlayerJoinWorldContext const&);
+#endif
 
     MCAPI ~PlayerJoinWorldContext();
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PlayerJoinWorldContext& operator=(PlayerJoinWorldContext const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::PlayerJoinWorldContext const&);
+#if defined(LL_PLAT_C)
+    MCAPI void* $constructor(::PlayerJoinWorldContext const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    MCAPI void $destructor();
     // NOLINTEND
 };

@@ -8,6 +8,7 @@ class IResourcePackRepository;
 // clang-format on
 
 namespace PackInfrastructure {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool hasSystemPackLoadError(::IResourcePackRepository const& repository);

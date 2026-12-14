@@ -9,8 +9,24 @@ struct MinecraftInputHandlerProxyCallbacks {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool)>>    mSetInputEnabled;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>        mReleaseButtonsAndSticks;
-    ::ll::TypedStorage<8, 64, ::std::function<::InputMode()>> mGetCurrentInputMode;
+    ::std::function<void(bool)>    mSetInputEnabled;
+    ::std::function<void()>        mReleaseButtonsAndSticks;
+    ::std::function<::InputMode()> mGetCurrentInputMode;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~MinecraftInputHandlerProxyCallbacks();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

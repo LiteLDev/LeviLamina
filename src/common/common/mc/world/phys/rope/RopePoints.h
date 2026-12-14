@@ -4,6 +4,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Vec3;
+#endif
 struct RopePoint;
 // clang-format on
 
@@ -11,7 +14,17 @@ struct RopePoints {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, uint64>                      mSize;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RopePoint>> mPoints;
+    uint64                     mSize;
+    ::std::vector<::RopePoint> mPoints;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::Vec3 getInterpolated(uint64 index, float a) const;
+
+    MCNAPI uint64 size() const;
+#endif
     // NOLINTEND
 };

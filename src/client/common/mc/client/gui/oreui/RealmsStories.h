@@ -13,6 +13,7 @@ namespace cohtml { class Binder; }
 // clang-format on
 
 namespace OreUI::RealmsStories {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void CoherentBind(::cohtml::Binder* binder, ::OreUI::RealmsStories::FacetCommentData* facet);

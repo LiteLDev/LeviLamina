@@ -2,15 +2,27 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated forward declare list
-// clang-format off
-class ItemStackNetManagerScreen;
-// clang-format on
+// auto generated inclusion list
+#include "mc/world/inventory/network/ItemStackNetManagerScreen.h"
 
 class ItemStackNetManagerScreenStack {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::deque<::std::unique_ptr<::ItemStackNetManagerScreen>>> mStack;
+    ::std::deque<::std::unique_ptr<::ItemStackNetManagerScreen>> mStack;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void foreachScreen(::std::function<bool(::ItemStackNetManagerScreen&)> const callback);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ~ItemStackNetManagerScreenStack() = default;
     // NOLINTEND
 };

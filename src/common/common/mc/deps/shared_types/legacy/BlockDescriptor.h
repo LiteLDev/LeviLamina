@@ -21,25 +21,31 @@ public:
     public:
         // Compound inner types define
         enum class Type : int {
-            None    = 0,
-            String  = 1,
-            Integer = 2,
+            none    = 0,
+            string  = 1,
+            integer = 2,
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>                                         mString;
-        ::ll::TypedStorage<4, 4, int>                                                    mInt;
-        ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::BlockDescriptor::Compound::Type> mType;
+        ::std::string                                          mString;
+        int                                                    mInt;
+        ::SharedTypes::Legacy::BlockDescriptor::Compound::Type mType;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI void fromString(::std::string str);
-
+#if !defined(LL_PLAT_A)
         MCNAPI ~Compound();
+#endif
+
+#if defined(LL_PLAT_A)
+        MCNAPI void fromInt(int i);
+#endif
+
+        MCNAPI void fromString(::std::string str);
         // NOLINTEND
 
     public:
@@ -51,27 +57,23 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                               mName;
-    ::ll::TypedStorage<8, 16, ::std::map<::std::string, ::SharedTypes::Legacy::BlockDescriptor::Compound>> mStates;
-    ::ll::TypedStorage<8, 32, ::std::string>                                                               mTags;
+    ::std::string                                                               mName;
+    ::std::map<::std::string, ::SharedTypes::Legacy::BlockDescriptor::Compound> mStates;
+    ::std::string                                                               mTags;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BlockDescriptor();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI BlockDescriptor(::SharedTypes::Legacy::BlockDescriptor const&);
-
     MCNAPI explicit BlockDescriptor(::std::string name);
 
     MCNAPI BlockDescriptor(
@@ -80,11 +82,23 @@ public:
         ::std::string                                                               tags
     );
 
-    MCNAPI ::SharedTypes::Legacy::BlockDescriptor& operator=(::SharedTypes::Legacy::BlockDescriptor&&);
-
-    MCNAPI ::SharedTypes::Legacy::BlockDescriptor& operator=(::SharedTypes::Legacy::BlockDescriptor const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI BlockDescriptor(::SharedTypes::Legacy::BlockDescriptor const&);
+#endif
 
     MCNAPI ~BlockDescriptor();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::Legacy::BlockDescriptor& operator=(::SharedTypes::Legacy::BlockDescriptor const&);
+
+    MCNAPI ::SharedTypes::Legacy::BlockDescriptor& operator=(::SharedTypes::Legacy::BlockDescriptor&&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockDescriptor() = default;
     // NOLINTEND
 
 public:
@@ -96,22 +110,41 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::Legacy::BlockDescriptor const&);
+    MCNAPI void* $constructor(::std::string name);
 
-    MCNAPI void* $ctor(::std::string name);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string                                                               name,
         ::std::map<::std::string, ::SharedTypes::Legacy::BlockDescriptor::Compound> states,
         ::std::string                                                               tags
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::Legacy::BlockDescriptor const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
+
+} // namespace SharedTypes::Legacy
+
+namespace SharedTypes::Legacy {
+
+// free functions
+// NOLINTBEGIN
+#if defined(LL_PLAT_A)
+MCNAPI bool
+operator==(::SharedTypes::Legacy::BlockDescriptor const& a, ::SharedTypes::Legacy::BlockDescriptor const& b);
+
+MCNAPI bool operator==(
+    ::SharedTypes::Legacy::BlockDescriptor::Compound const& a,
+    ::SharedTypes::Legacy::BlockDescriptor::Compound const& b
+);
+#endif
+// NOLINTEND
 
 } // namespace SharedTypes::Legacy

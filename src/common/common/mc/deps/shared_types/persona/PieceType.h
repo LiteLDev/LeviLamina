@@ -13,7 +13,7 @@ enum class PieceType : uint {
     Feet          = 5,
     Dress         = 6,
     Top           = 7,
-    HighPants     = 8,
+    High_Pants    = 8,
     Hands         = 9,
     Outerwear     = 10,
     FacialHair    = 11,

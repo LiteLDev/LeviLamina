@@ -10,6 +10,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class SubmitCallback;
 struct ITaskQueue;
 struct ITaskQueuePort;
 // clang-format on
@@ -18,20 +19,14 @@ class TaskQueuePortContextImpl : public ::ITaskQueuePortContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkee6bb2;
-    ::ll::UntypedStorage<8, 8> mUnkeeafcd;
-    ::ll::UntypedStorage<8, 8> mUnk6a9c40;
-    ::ll::UntypedStorage<4, 4> mUnkcee1c4;
-    ::ll::UntypedStorage<8, 8> mUnkc19027;
-    ::ll::UntypedStorage<4, 4> mUnka242e0;
-    ::ll::UntypedStorage<4, 4> mUnk4b4b60;
+    ::ll::UntypedStorage<8, 8> mUnka97d8a;
+    ::ll::UntypedStorage<8, 8> mUnk294fa5;
+    ::ll::UntypedStorage<8, 8> mUnk2107ad;
+    ::ll::UntypedStorage<4, 4> mUnk523efb;
+    ::ll::UntypedStorage<8, 8> mUnk3493a3;
+    ::ll::UntypedStorage<4, 4> mUnk163234;
+    ::ll::UntypedStorage<4, 4> mUnk9ecb2e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TaskQueuePortContextImpl& operator=(TaskQueuePortContextImpl const&);
-    TaskQueuePortContextImpl(TaskQueuePortContextImpl const&);
-    TaskQueuePortContextImpl();
 
 public:
     // virtual functions
@@ -59,6 +54,20 @@ public:
     virtual bool AddSuspend() /*override*/;
 
     virtual bool RemoveSuspend() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TaskQueuePortContextImpl(::ITaskQueue*, ::XTaskQueuePort, ::SubmitCallback*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TaskQueuePortContextImpl& operator=(TaskQueuePortContextImpl const&);
+    TaskQueuePortContextImpl();
+    TaskQueuePortContextImpl(TaskQueuePortContextImpl const&);
     // NOLINTEND
 
 public:

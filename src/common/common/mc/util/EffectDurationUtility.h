@@ -8,6 +8,7 @@ struct EffectDuration;
 // clang-format on
 
 namespace EffectDurationUtility {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void setFromSeconds(::std::string_view varName, float seconds, ::EffectDuration& effectDuration);

@@ -11,8 +11,32 @@ struct DistanceEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                  mDistanceInterval;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_20_80::VectorEvents> mEventNames;
+    float                                 mDistanceInterval;
+    ::SharedTypes::v1_20_80::VectorEvents mEventNames;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~DistanceEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DistanceEvent() = default;
+
+    DistanceEvent(float, ::SharedTypes::v1_20_80::VectorEvents);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

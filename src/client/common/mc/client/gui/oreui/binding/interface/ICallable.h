@@ -36,6 +36,20 @@ public:
 
     virtual void progress(uchar) = 0;
     // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ICallable() = default;
+
+    ICallable(::OreUI::Detail::ICallable const&) = default;
+
+    ICallable(::OreUI::Detail::ICallable&&) = default;
+
+    ::OreUI::Detail::ICallable& operator=(::OreUI::Detail::ICallable const&) = default;
+
+    ::OreUI::Detail::ICallable& operator=(::OreUI::Detail::ICallable&&) = default;
+    // NOLINTEND
 };
 
 } // namespace OreUI::Detail

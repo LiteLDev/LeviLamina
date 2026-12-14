@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/FunctionView.h"
 #include "mc/external/webrtc/RtcpPacket.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace webrtc { template <typename T0> class FunctionView; }
 namespace webrtc::rtcp { class CommonHeader; }
 namespace webrtc::rtcp { class ReportBlock; }
 // clang-format on
@@ -19,13 +19,8 @@ class ReceiverReport : public ::webrtc::rtcp::RtcpPacket {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkb1f28a;
+    ::ll::UntypedStorage<8, 24> mUnkec6b6a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ReceiverReport& operator=(ReceiverReport const&);
-    ReceiverReport(ReceiverReport const&);
 
 public:
     // virtual functions
@@ -45,23 +40,47 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool Parse(::webrtc::rtcp::CommonHeader const& packet);
-
     MCNAPI ReceiverReport();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ReceiverReport(::webrtc::rtcp::ReceiverReport const& rhs);
+
+    MCNAPI bool AddReportBlock(::webrtc::rtcp::ReportBlock const& block);
+#endif
+
+    MCNAPI bool Parse(::webrtc::rtcp::CommonHeader const& packet);
 
     MCNAPI bool SetReportBlocks(::std::vector<::webrtc::rtcp::ReportBlock> blocks);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ReceiverReport(::webrtc::rtcp::ReceiverReport const& rhs) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ReceiverReport& operator=(ReceiverReport const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::rtcp::ReceiverReport const& rhs);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -75,8 +94,6 @@ public:
         uint64                                                         max_length,
         ::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)> callback
     ) const;
-
-
     // NOLINTEND
 
 public:

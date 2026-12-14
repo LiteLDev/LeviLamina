@@ -10,26 +10,50 @@ struct ParticleInitializationData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString>   mAnimationControllerName;
-    ::ll::TypedStorage<8, 48, ::HashedString>   mEffectName;
-    ::ll::TypedStorage<8, 48, ::HashedString>   mLocator;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode> mInitializationScript;
-    ::ll::TypedStorage<1, 1, bool>              mBind;
+    ::HashedString   mAnimationControllerName;
+    ::HashedString   mEffectName;
+    ::HashedString   mLocator;
+    ::ExpressionNode mInitializationScript;
+    bool             mBind;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~ParticleInitializationData();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ParticleInitializationData(::ParticleInitializationData const&);
+
+    MCNAPI ParticleInitializationData(::ParticleInitializationData&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ParticleInitializationData& operator=(ParticleInitializationData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ParticleInitializationData const&);
+
+    MCNAPI void* $constructor(::ParticleInitializationData&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

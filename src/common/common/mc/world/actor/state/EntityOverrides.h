@@ -17,25 +17,45 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 64, ::std::unordered_map<uint, ::std::variant<int, float>>> mProperties;
+        ::std::unordered_map<uint, ::std::variant<int, float>> mProperties;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ActorUniqueID, ::EntityOverrides::PropertiesContainer>> mOverrides;
+    ::std::unordered_map<::ActorUniqueID, ::EntityOverrides::PropertiesContainer> mOverrides;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI EntityOverrides();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void clear(::ActorUniqueID entity);
 
     MCNAPI void remove(::ActorUniqueID entity, uint propertyIndex);
 
     MCNAPI void set(::ActorUniqueID entity, uint propertyIndex, ::std::variant<::std::monostate, int, float> value);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EntityOverrides() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
 #endif
     // NOLINTEND
 };

@@ -11,7 +11,7 @@ struct BlockSoundComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mSoundType;
+    ::std::string mSoundType;
     // NOLINTEND
 
 public:

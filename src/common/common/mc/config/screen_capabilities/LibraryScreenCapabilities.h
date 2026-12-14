@@ -9,24 +9,32 @@ struct LibraryScreenCapabilities : public ::TypedScreenCapabilities<::LibraryScr
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>  mUnk127e67;
-    ::ll::UntypedStorage<1, 1>  mUnkddf326;
-    ::ll::UntypedStorage<1, 1>  mUnk9285e2;
-    ::ll::UntypedStorage<1, 1>  mUnk680c44;
-    ::ll::UntypedStorage<1, 1>  mUnk7c9d7d;
-    ::ll::UntypedStorage<8, 32> mUnk96074b;
+    ::ll::UntypedStorage<1, 1>                     mUnk127e67;
+    ::ll::UntypedStorage<1, 1>                     mUnkddf326;
+    ::ll::UntypedStorage<1, 1>                     mUnk9285e2;
+    ::ll::UntypedStorage<1, 1>                     mUnk680c44;
+    ::ll::UntypedStorage<1, 1>                     mUnk7c9d7d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk489f9c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LibraryScreenCapabilities& operator=(LibraryScreenCapabilities const&);
-    LibraryScreenCapabilities(LibraryScreenCapabilities const&);
-    LibraryScreenCapabilities();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LibraryScreenCapabilities() /*override*/ = default;
+    virtual ~LibraryScreenCapabilities() /*override*/;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LibraryScreenCapabilities& operator=(LibraryScreenCapabilities const&);
+    LibraryScreenCapabilities();
+    LibraryScreenCapabilities(LibraryScreenCapabilities const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

@@ -3,10 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/biome/ParameterList.h"
+#endif
 #include "mc/world/level/biome/biomeproviders/BlendedMultiNoiseBiomeProvider.h"
 #include "mc/world/level/biome/source/BiomeSource.h"
 #include "mc/world/level/biome/source/BiomeSourceType.h"
-#include "mc/world/level/block/chunk_volume/VolumeOf.h"
 #include "mc/world/level/dimension/DimensionHeightRange.h"
 
 // auto generated forward declare list
@@ -17,23 +19,20 @@ class BlockPos;
 class BoundingBox;
 class ChunkLocalNoiseCache;
 class LevelChunk;
+namespace BiomeChunkVolume { struct BiomeSamplesContainer; }
+namespace ChunkVolume { template <typename T0> class VolumeOf; }
 struct BiomeHashType;
 struct BiomeIdType;
 struct GetBiomeOptions;
-namespace BiomeChunkVolume { struct BiomeSamplesContainer; }
 // clang-format on
 
 class BiomeSource3d : public ::BiomeSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 216, ::BlendedMultiNoiseBiomeProvider> mBiomeProvider;
-    ::ll::TypedStorage<2, 4, ::DimensionHeightRange const>       mDimensionHeight;
+    ::BlendedMultiNoiseBiomeProvider mBiomeProvider;
+    ::DimensionHeightRange const     mDimensionHeight;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BiomeSource3d();
 
 public:
     // virtual functions
@@ -53,8 +52,15 @@ public:
     virtual ::BiomeArea
     getBiomeArea(::BoundingBox const& box, uint scale, ::GetBiomeOptions const& getBiomeOptionsIn) const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual bool containsOnly(int xo, int yo, int zo, int r, ::gsl::span<::BiomeIdType const> allowed) const
         /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool containsOnly(int xo, int yo, int zo, int r, ::gsl::span<::BiomeIdType const> allowed) const
+        /*override*/;
+#endif
 
     virtual bool collectBiomesInColumn(int x, int z, int minY, int maxY, ::std::vector<::BiomeIdType>& out) const
         /*override*/;
@@ -66,12 +72,16 @@ public:
     virtual ::BiomeSourceType const getType() const /*override*/;
 
     virtual ::Biome const* _getBiome(::GetBiomeOptions const& getBiomeOptions) const /*override*/;
+
+    virtual ~BiomeSource3d() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI BiomeSource3d(::BlendedMultiNoiseBiomeProvider biomeProvider, ::DimensionHeightRange dimensionHeight);
+#endif
 
     MCNAPI void _populateBiomeSamples(
         ::BiomeChunkVolume::BiomeSamplesContainer& biomeSamples,
@@ -80,9 +90,33 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    BiomeSource3d(::BlendedMultiNoiseBiomeProvider biomeProvider, ::DimensionHeightRange dimensionHeight);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BiomeSource3d();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlendedMultiNoiseBiomeProvider biomeProvider, ::DimensionHeightRange dimensionHeight);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlendedMultiNoiseBiomeProvider biomeProvider, ::DimensionHeightRange dimensionHeight);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -102,7 +136,13 @@ public:
     MCNAPI ::BiomeArea
     $getBiomeArea(::BoundingBox const& box, uint scale, ::GetBiomeOptions const& getBiomeOptionsIn) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool $containsOnly(int xo, int yo, int zo, int r, ::gsl::span<::BiomeIdType const> allowed) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $containsOnly(int xo, int yo, int zo, int r, ::gsl::span<::BiomeIdType const> allowed) const;
+#endif
 
     MCNAPI bool $collectBiomesInColumn(int x, int z, int minY, int maxY, ::std::vector<::BiomeIdType>& out) const;
 
@@ -113,7 +153,13 @@ public:
     MCNAPI ::BiomeSourceType const $getType() const;
 
     MCNAPI ::Biome const* $_getBiome(::GetBiomeOptions const& getBiomeOptions) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

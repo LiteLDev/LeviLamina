@@ -16,18 +16,18 @@ struct ContainerValidationLayer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::SimpleSparseContainer>>> mContainers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::ItemStack, bool>>>             mDropItems;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpectedSlotConsume>>                      mExpectedSlotConsumes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpectedAnywhereConsume>>                  mExpectedAnywhereConsumes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::AllowedAnywhereConsume>>                   mAllowedAnywhereConsumes;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::ContainerValidationCommitObject>>> mCommitObjects;
+    ::std::vector<::std::shared_ptr<::SimpleSparseContainer>>           mContainers;
+    ::std::vector<::std::pair<::ItemStack, bool>>                       mDropItems;
+    ::std::vector<::ExpectedSlotConsume>                                mExpectedSlotConsumes;
+    ::std::vector<::ExpectedAnywhereConsume>                            mExpectedAnywhereConsumes;
+    ::std::vector<::AllowedAnywhereConsume>                             mAllowedAnywhereConsumes;
+    ::std::vector<::std::shared_ptr<::ContainerValidationCommitObject>> mCommitObjects;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~ContainerValidationLayer();
 #endif
     // NOLINTEND
@@ -35,8 +35,8 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

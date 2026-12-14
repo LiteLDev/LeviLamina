@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakHandleFromThis.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #include "mc/world/scores/ScoreboardId.h"
@@ -19,6 +18,7 @@ namespace ScriptModuleMinecraft { class ScriptScoreboardIdentity; }
 namespace ScriptModuleMinecraft { class ScriptScoreboardListener; }
 namespace ScriptModuleMinecraft { class ScriptScoreboardObjective; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -31,30 +31,24 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope>                                      mScope;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Scoreboard*>>                                       mScoreboard;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::Level*>>                                            mLevel;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ScriptModuleMinecraft::ScriptScoreboardListener>> mScoreboardListener;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::string,
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboardObjective>>>
+    ::Scripting::WeakLifetimeScope                                       mScope;
+    ::gsl::not_null<::Scoreboard*>                                       mScoreboard;
+    ::gsl::not_null<::Level*>                                            mLevel;
+    ::std::unique_ptr<::ScriptModuleMinecraft::ScriptScoreboardListener> mScoreboardListener;
+    ::std::unordered_map<
+        ::std::string,
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboardObjective>>
         mObjectives;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::ScoreboardId,
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboardIdentity>>>
+    ::std::unordered_map<
+        ::ScoreboardId,
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboardIdentity>>
         mIdentities;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptScoreboard() = default;
+    virtual ~ScriptScoreboard();
     // NOLINTEND
 
 public:
@@ -75,9 +69,35 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptScoreboard(::Scoreboard&, ::Level&, ::Scripting::WeakLifetimeScope const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptScoreboard();
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

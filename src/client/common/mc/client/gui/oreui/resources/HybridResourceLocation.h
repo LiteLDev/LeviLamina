@@ -17,9 +17,9 @@ struct HybridResourceLocation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::OreUI::HybridResourceFileSystem>  mFileSystem;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mPath;
-    ::ll::TypedStorage<8, 8, ::PackInstance const*>              mPack;
+    ::OreUI::HybridResourceFileSystem mFileSystem;
+    ::Core::PathBuffer<::std::string> mPath;
+    ::PackInstance const*             mPack;
     // NOLINTEND
 };
 

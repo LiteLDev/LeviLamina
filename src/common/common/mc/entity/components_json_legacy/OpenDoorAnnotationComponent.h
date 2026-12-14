@@ -7,6 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Actor;
+#endif
 class Block;
 class EntityContext;
 class Mob;
@@ -16,18 +19,42 @@ class OpenDoorAnnotationComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::queue<::BlockPos, ::std::deque<::BlockPos>>> mPassedDoorPositions;
+    ::std::queue<::BlockPos, ::std::deque<::BlockPos>> mPassedDoorPositions;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI OpenDoorAnnotationComponent();
+#endif
+
     MCNAPI void _cleanUp(::Mob& mob);
 
     MCNAPI void _tryToggleDoorState(::Block const& block, ::Mob& mob, ::BlockPos const doorPos) const;
 
     MCNAPI void checkPath(::Mob& mob);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void initFromDefinition(::Actor& owner);
+#endif
+
     MCNAPI void onComponentRemoved(::EntityContext& entity);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    OpenDoorAnnotationComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

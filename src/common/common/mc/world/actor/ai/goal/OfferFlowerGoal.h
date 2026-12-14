@@ -19,22 +19,16 @@ class OfferFlowerGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                 mMaxOfferFlowerDurationTicks;
-    ::ll::TypedStorage<4, 4, float>               mChanceToStart;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup> mFilters;
-    ::ll::TypedStorage<4, 12, ::Vec3>             mSearchArea;
-    ::ll::TypedStorage<4, 4, float>               mMaxRotationX;
-    ::ll::TypedStorage<4, 4, float>               mMaxHeadRotationY;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef>    mTakeFlowerMob;
-    ::ll::TypedStorage<8, 8, ::Tick>              mTimeoutTick;
-    ::ll::TypedStorage<8, 8, ::Mob&>              mMob;
+    int                mMaxOfferFlowerDurationTicks;
+    float              mChanceToStart;
+    ::ActorFilterGroup mFilters;
+    ::Vec3             mSearchArea;
+    float              mMaxRotationX;
+    float              mMaxHeadRotationY;
+    ::WeakEntityRef    mTakeFlowerMob;
+    ::Tick             mTimeoutTick;
+    ::Mob&             mMob;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OfferFlowerGoal& operator=(OfferFlowerGoal const&);
-    OfferFlowerGoal(OfferFlowerGoal const&);
-    OfferFlowerGoal();
 
 public:
     // virtual functions
@@ -50,24 +44,52 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~OfferFlowerGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI OfferFlowerGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getMaxOfferFlowerDurationTicks() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit OfferFlowerGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OfferFlowerGoal& operator=(OfferFlowerGoal const&);
+    OfferFlowerGoal();
+    OfferFlowerGoal(OfferFlowerGoal const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI bool $canUse();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canUse();
 
     MCNAPI bool $canContinueToUse();
 
@@ -78,7 +100,13 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

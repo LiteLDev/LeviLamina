@@ -3,30 +3,26 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/screens/models/ContentSource.h"
 #include "mc/client/gui/screens/models/ContentType.h"
 #include "mc/client/services/download/IMarketplacePackDownloader.h"
 #include "mc/client/world/IWorldPackCollectionManager.h"
 #include "mc/client/world/PackAction.h"
 #include "mc/client/world/PackActionError.h"
-#include "mc/client/world/WorldContentItemCollectionsModel.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#include "mc/util/PublishedValue.h"
 
 // auto generated forward declare list
 // clang-format off
 class ContentItemCollection;
 class IContentTierManager;
 class IEntitlementManager;
-class IMarketplacePackDownloader;
 class MutableContentItemCollection;
-struct ContentSource;
-struct PackContentItem;
-struct PackSettingsInfo;
-namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace ContentItemCollectionViewUtils { struct SelectedReloadProps; }
 namespace World { struct PendingPackAction; }
+struct PackContentItem;
+struct PackSettingsInfo;
+struct WorldContentItemCollectionsModel;
 // clang-format on
 
 namespace World {
@@ -35,19 +31,17 @@ class WorldPackCollectionManagerImpl : public ::World::IWorldPackCollectionManag
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>>       mEntitlementManager;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>> mContentTierManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IMarketplacePackDownloader>>             mMarketplacePackDownloader;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                   mMarketplacePackDownloaderStatusSub;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ContentSource>>                 mContentSource;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::MutableContentItemCollection>> mContentItemCollection;
-    ::ll::TypedStorage<8, 48, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
-        mContentItemCollectionDirtyPublisher;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ContentItemCollectionViewUtils::SelectedReloadProps>>
-                                                                  mSelectedReloadProps;
-    ::ll::TypedStorage<1, 1, bool>                                mIsEditorEnabled;
-    ::ll::TypedStorage<8, 96, ::WorldContentItemCollectionsModel> mWorldContentItemCollectionsModel;
-    ::ll::TypedStorage<8, 136, ::PublishedValue<::std::optional<::World::PendingPackAction>>> mPendingPackAction;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>                     mEntitlementManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>               mContentTierManager;
+    ::std::unique_ptr<::IMarketplacePackDownloader>                          mMarketplacePackDownloader;
+    ::Bedrock::PubSub::Subscription                                          mMarketplacePackDownloaderStatusSub;
+    ::std::unique_ptr<::ContentSource>                                       mContentSource;
+    ::std::shared_ptr<::MutableContentItemCollection>                        mContentItemCollection;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>                           mContentItemCollectionDirtyPublisher;
+    ::std::shared_ptr<::ContentItemCollectionViewUtils::SelectedReloadProps> mSelectedReloadProps;
+    bool                                                                     mIsEditorEnabled;
+    ::ll::UntypedStorage<8, 96>                                              mWorldContentItemCollectionsModel;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(112, 136)>                         mPendingPackAction;
     // NOLINTEND
 
 public:
@@ -100,6 +94,8 @@ public:
     virtual void setEditorEnabled(bool isEditorEnabled) /*override*/;
 
     virtual bool getEditorEnabled() const /*override*/;
+
+    virtual ~WorldPackCollectionManagerImpl() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -113,6 +109,11 @@ public:
     MCNAPI ::std::shared_ptr<::ContentItemCollection>
     _getMarketplacePassContentItemCollection(::ContentType contentType) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::ContentItemCollection>
+    _getSelectedContentItemCollection(::ContentType contentType) const;
+#endif
+
     MCNAPI ::std::optional<::World::PackActionError> _movePackContent(
         ::std::string const& packIdVersion,
         ::ContentType        packType,
@@ -123,6 +124,30 @@ public:
     MCNAPI void _reloadAndReapplyPendingChanges();
 
     MCNAPI void _reloadContentSource();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WorldPackCollectionManagerImpl(
+        ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>,
+        ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>,
+        ::std::unique_ptr<::IMarketplacePackDownloader>&&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WorldPackCollectionManagerImpl();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -168,6 +193,14 @@ public:
     MCNAPI void $setEditorEnabled(bool isEditorEnabled);
 
     MCNAPI bool $getEditorEnabled() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

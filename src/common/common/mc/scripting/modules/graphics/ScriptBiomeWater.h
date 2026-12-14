@@ -3,43 +3,50 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 #include "mc/network/packet/GraphicsOverrideParameterType.h"
 
 // auto generated forward declare list
 // clang-format off
+class ServerLevel;
+namespace ScriptModuleMinecraft { class ScriptBiomeType; }
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleServerGraphics { struct BiomeKey; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct EngineError; }
 namespace Scripting { struct InvalidArgumentError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
 // clang-format on
 
 namespace ScriptModuleServerGraphics {
 
 class ScriptBiomeWater {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk4e5505;
-    ::ll::UntypedStorage<8, 32> mUnk6cfe64;
-    ::ll::UntypedStorage<8, 8>  mUnk53fac5;
-    ::ll::UntypedStorage<8, 40> mUnkf844f7;
-    // NOLINTEND
+    // ScriptBiomeWater inner types define
+    using Key = ::ScriptModuleServerGraphics::BiomeKey;
 
 public:
-    // prevent constructor by default
-    ScriptBiomeWater(ScriptBiomeWater const&);
-    ScriptBiomeWater();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 8>                     mUnk21a58e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkbfa5ae;
+    ::ll::UntypedStorage<8, 8>                     mUnk64fc58;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkb7a915;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptBiomeWater();
+#endif
+
     MCNAPI ::Scripting::Result<void, ::Scripting::EngineError>
     _sendResetPacket(::GraphicsOverrideParameterType parameterType);
 
     MCNAPI ::Scripting::Result<void, ::Scripting::InvalidArgumentError>
     _sendSetPacket(::GraphicsOverrideParameterType parameterType, float inValue, float minValue, float maxValue);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleServerGraphics::ScriptBiomeWater&
     operator=(::ScriptModuleServerGraphics::ScriptBiomeWater const&);
 
@@ -68,6 +75,7 @@ public:
     MCNAPI ::Scripting::Result<void, ::Scripting::EngineError> resetWavesSpeed();
 
     MCNAPI ::Scripting::Result<void, ::Scripting::EngineError> resetWavesSpeedScaling();
+#endif
 
     MCNAPI ::Scripting::Result<void, ::Scripting::InvalidArgumentError> setCDOM(float cdom);
 
@@ -94,8 +102,26 @@ public:
     MCNAPI ::Scripting::Result<void, ::Scripting::InvalidArgumentError> setWavesSpeed(float wavesSpeed);
 
     MCNAPI ::Scripting::Result<void, ::Scripting::InvalidArgumentError> setWavesSpeedScaling(float wavesSpeedScaling);
+    // NOLINTEND
 
-    MCNAPI ~ScriptBiomeWater();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBiomeWater() = default;
+
+    ScriptBiomeWater(::ServerLevel*, ::ScriptModuleMinecraft::ScriptBiomeType, ::ScriptModuleMinecraft::ScriptPlayer*);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBiomeWater(ScriptBiomeWater const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptBiomeWater& operator=(ScriptBiomeWater const&);
+#endif
     // NOLINTEND
 
 public:
@@ -107,7 +133,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

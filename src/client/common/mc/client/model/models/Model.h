@@ -22,29 +22,28 @@ class ModelPartLocator;
 class RenderController;
 class RenderParams;
 class ScreenContext;
-struct ActorTextureInfo;
-struct MERSUniformData;
 namespace dragon { struct RenderMetadata; }
 namespace mce { struct ClientTexture; }
+struct ActorTextureInfo;
+struct MERSUniformData;
 // clang-format on
 
 class Model : public ::AppPlatformListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3>                                                   mLeashOffset;
-    ::ll::TypedStorage<4, 4, float>                                                     mAttackTime;
-    ::ll::TypedStorage<1, 1, bool>                                                      mYoung;
-    ::ll::TypedStorage<1, 1, bool>                                                      mRiding;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ModelPart*>>                              mAllParts;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::HashedString>>     mParticleEffectsMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::HashedString, ::ModelPartLocator>> mLocators;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::std::shared_ptr<::RenderController>, ::ExpressionNode>>>
-                                                                                      mRenderControllers;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::DataDrivenGeometry>>> mGeometries;
-    ::ll::TypedStorage<8, 8, uint64>                                                  mQueryableGeometryIndex;
-    ::ll::TypedStorage<4, 24, ::AABB>                                                 mAABB;
-    ::ll::TypedStorage<8, 32, ::MaterialVariants>                                     mMaterialVariants;
+    ::Vec3                                                                              mLeashOffset;
+    float                                                                               mAttackTime;
+    bool                                                                                mYoung;
+    bool                                                                                mRiding;
+    ::std::vector<::ModelPart*>                                                         mAllParts;
+    ::std::unordered_map<::HashedString, ::HashedString>                                mParticleEffectsMap;
+    ::std::unordered_map<::HashedString, ::ModelPartLocator>                            mLocators;
+    ::std::vector<::std::pair<::std::shared_ptr<::RenderController>, ::ExpressionNode>> mRenderControllers;
+    ::std::vector<::std::shared_ptr<::DataDrivenGeometry>>                              mGeometries;
+    uint64                                                                              mQueryableGeometryIndex;
+    ::AABB                                                                              mAABB;
+    ::MaterialVariants                                                                  mMaterialVariants;
     // NOLINTEND
 
 public:
@@ -110,29 +109,69 @@ public:
         ::std::optional<::MERSUniformData> const&  mersUniforms
     );
 
+#if defined(LL_PLAT_A)
     MCNAPI void draw(
-        ::ScreenContext&                screenContext,
-        ::dragon::RenderMetadata const& renderMetadata,
-        ::mce::ClientTexture const&     texture
+        ::BaseActorRenderContext&                 baseActorRenderContext,
+        ::dragon::RenderMetadata const&           renderMetadata,
+        ::ClientPBRTextureData const&             textureData,
+        ::std::optional<::MERSUniformData> const& mersUniforms
     );
+
+    MCNAPI void draw(
+        ::ScreenContext&                          screenContext,
+        ::dragon::RenderMetadata const&           renderMetadata,
+        ::ClientPBRTextureData const&             textureData,
+        ::MaterialVariants const&                 useMaterialVariant,
+        ::std::optional<::MERSUniformData> const& mersUniforms
+    );
+
+    MCNAPI void draw(
+        ::ScreenContext&                          screenContext,
+        ::dragon::RenderMetadata const&           renderMetadata,
+        ::ClientPBRTextureData const&             textureData,
+        ::std::optional<::MERSUniformData> const& mersUniforms
+    );
+#endif
 
     MCNAPI void draw(
         ::ScreenContext&                screenContext,
         ::dragon::RenderMetadata const& renderMetadata,
         ::ActorTextureInfo const&       textureInfo
     );
+
+    MCNAPI void draw(
+        ::ScreenContext&                screenContext,
+        ::dragon::RenderMetadata const& renderMetadata,
+        ::mce::ClientTexture const&     texture
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::AABB getAABB() const;
+
+    MCNAPI ::std::vector<::std::shared_ptr<::DataDrivenGeometry>> const& getGeometries() const;
+
+    MCNAPI ::Vec3 getLeashOffsetPosition() const;
+
+    MCNAPI ::std::vector<::std::pair<::std::shared_ptr<::RenderController>, ::ExpressionNode>>& getRenderControllers();
+
+    MCNAPI bool hasBone(::HashedString const& boneName) const;
+
+    MCNAPI void prepareSkinning();
+
+    MCNAPI void registerParts(::ModelPart& part);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

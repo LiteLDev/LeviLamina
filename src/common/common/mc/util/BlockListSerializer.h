@@ -19,5 +19,9 @@ public:
 
     MCNAPI static void
     loadJSON(::Json::Value value, ::MolangVersion molangVersion, ::std::vector<::BlockDescriptor>& blockDescriptors);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void saveJSON(::std::vector<::BlockDescriptor> const& blockDescriptors, ::Json::Value& value);
+#endif
     // NOLINTEND
 };

@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/input/KeyboardType.h"
 #include "mc/client/settings/IBooleanDataProvider.h"
+#include "mc/client/settings/IDataProvider.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -22,25 +23,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                mAction;
-    ::ll::TypedStorage<4, 8, ::std::optional<::KeyboardType>>               mType;
-    ::ll::TypedStorage<8, 8, ::Settings::RegistryBuilder::IBuilderContext&> mContext;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::function<bool(
-            ::Settings::RegistryBuilder::IBuilderContext const&,
-            ::std::string_view,
-            ::std::optional<::KeyboardType>
-        )>>
+    ::std::string                                 mAction;
+    ::std::optional<::KeyboardType>               mType;
+    ::Settings::RegistryBuilder::IBuilderContext& mContext;
+    ::std::function<
+        bool(::Settings::RegistryBuilder::IBuilderContext const&, ::std::string_view, ::std::optional<::KeyboardType>)>
         mCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    InputCaptureDataProvider& operator=(InputCaptureDataProvider const&);
-    InputCaptureDataProvider(InputCaptureDataProvider const&);
-    InputCaptureDataProvider();
 
 public:
     // virtual functions
@@ -50,6 +39,39 @@ public:
     virtual bool getValue() const /*override*/;
 
     virtual void setValue(bool) /*override*/;
+
+    virtual ~InputCaptureDataProvider() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InputCaptureDataProvider(
+        ::std::string_view,
+        ::std::optional<::KeyboardType>,
+        ::Settings::RegistryBuilder::IBuilderContext&,
+        ::std::function<bool(
+            ::Settings::RegistryBuilder::IBuilderContext const&,
+            ::std::string_view,
+            ::std::optional<::KeyboardType>
+        )>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    InputCaptureDataProvider& operator=(InputCaptureDataProvider const&);
+    InputCaptureDataProvider();
+    InputCaptureDataProvider(InputCaptureDataProvider const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -60,6 +82,14 @@ public:
     MCNAPI bool $getValue() const;
 
     MCNAPI void $setValue(bool);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

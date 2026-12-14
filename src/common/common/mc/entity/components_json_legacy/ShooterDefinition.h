@@ -4,25 +4,29 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/actor/ActorDefinitionIdentifier.h"
 
 // auto generated forward declare list
 // clang-format off
-struct ShooterProjectileData;
+#if defined(LL_PLAT_A)
+class EntityContext;
+class ShooterComponent;
+#endif
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct ShooterProjectileData;
 // clang-format on
 
 class ShooterDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                   mThrowPower;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ShooterProjectileData>> mShooterProjectileData;
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier>           mDefaultActorDef;
-    ::ll::TypedStorage<4, 4, int>                                     mDefaultAuxValue;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>  mSoundEvent;
-    ::ll::TypedStorage<1, 1, bool>                                    mMagicAttacks;
+    float                                  mThrowPower;
+    ::std::vector<::ShooterProjectileData> mShooterProjectileData;
+    ::ActorDefinitionIdentifier            mDefaultActorDef;
+    int                                    mDefaultAuxValue;
+    ::SharedTypes::Legacy::LevelSoundEvent mSoundEvent;
+    bool                                   mMagicAttacks;
     // NOLINTEND
 
 public:
@@ -30,7 +34,15 @@ public:
     // NOLINTBEGIN
     MCNAPI void addSoundByName(::std::string const& name);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void initialize(::EntityContext&, ::ShooterComponent& component) const;
+#endif
+
     MCNAPI void setActorDefByName(::std::string const& name);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ShooterDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -38,5 +50,13 @@ public:
     // NOLINTBEGIN
     MCNAPI static void
     buildSchema(::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::ShooterDefinition>>& root);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

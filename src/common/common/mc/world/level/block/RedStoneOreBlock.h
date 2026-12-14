@@ -14,16 +14,16 @@ class BlockSource;
 class EntityContext;
 class ItemInstance;
 class Player;
-struct BlockAnimateTickData;
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockRandomTickEvent; }
+struct BlockAnimateTickData;
 // clang-format on
 
 class RedStoneOreBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mLit;
+    bool mLit;
     // NOLINTEND
 
 public:
@@ -42,20 +42,54 @@ public:
     virtual void _lightUpBlock(::BlockSource& region, ::BlockPos const& pos) const;
 
     virtual void _unlightBlock(::BlockEvents::BlockRandomTickEvent& eventData) const;
+
+    virtual ~RedStoneOreBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RedStoneOreBlock(::std::string const& nameId, int id, bool lit);
+#endif
+
     MCNAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _poofParticles(::BlockSource& region, ::BlockPos const& pos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RedStoneOreBlock(::std::string const& nameId, int id, bool lit);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RedStoneOreBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void _poofParticles(::BlockSource& region, ::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool lit);
+#endif
     // NOLINTEND
 
 public:
@@ -74,8 +108,6 @@ public:
     MCNAPI void $_lightUpBlock(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI void $_unlightBlock(::BlockEvents::BlockRandomTickEvent& eventData) const;
-
-
     // NOLINTEND
 
 public:

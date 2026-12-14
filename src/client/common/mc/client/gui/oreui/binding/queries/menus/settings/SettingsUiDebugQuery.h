@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,13 +17,15 @@ class SettingsUiDebugQuery : public ::OreUI::QueryBase<::OreUI::Debug::SettingsU
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::OreUI::Property<bool, bool>>  mIsUiDebugModeEnabled;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription> mDebugModeChangedSubscription;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsUiDebugModeEnabled;
+    ::Bedrock::PubSub::Subscription                  mDebugModeChangedSubscription;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    SettingsUiDebugQuery();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~SettingsUiDebugQuery() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -33,17 +34,37 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SettingsUiDebugQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const&);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForIQuery();
+#endif
 
     MCNAPI static void** $vftableForPropertyObject();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

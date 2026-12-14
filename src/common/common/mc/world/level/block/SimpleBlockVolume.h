@@ -3,25 +3,25 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/block/BlockVolumeBase.h"
 
 // auto generated forward declare list
 // clang-format off
+class AABB;
 class BaseBlockLocationIterator;
 class BoundingBox;
 class ChunkPos;
+#if defined(LL_PLAT_A)
+class SimpleBlockVolumeIterator;
+#endif
+class Vec3;
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 class SimpleBlockVolume : public ::BlockVolumeBase {
 public:
-    // SimpleBlockVolume inner types declare
-    // clang-format off
-    template<typename T0> class allocator;
-    // clang-format on
-
     // SimpleBlockVolume inner types define
     enum class CornerIndex : uchar {
         FrontBottomLeft  = 0,
@@ -40,16 +40,13 @@ public:
         Intersects = 2,
     };
 
-    template <typename T0>
-    class allocator {};
-
     using CornerHandle = uchar;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mFrom;
-    ::ll::TypedStorage<4, 12, ::BlockPos> mTo;
+    ::BlockPos mFrom;
+    ::BlockPos mTo;
     // NOLINTEND
 
 public:
@@ -76,20 +73,68 @@ public:
     virtual ::std::unordered_set<::BlockPos> getFlattenedBlockPositions() const /*override*/;
 
     virtual ::std::unique_ptr<::BaseBlockLocationIterator> getIterator() const /*override*/;
+
+    virtual ~SimpleBlockVolume() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SimpleBlockVolume(::BlockPos&& from, ::BlockPos&& to);
+
+    MCNAPI ::SimpleBlockVolumeIterator begin() const;
+#endif
+
     MCNAPI bool doesAreaTouchFaces(::BlockPos const& min, ::BlockPos const& max) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool doesBlockTouchFaces(::BlockPos const& blockPos) const;
+#endif
+
     MCNAPI ::SimpleBlockVolume::IntersectionResult intersects(::SimpleBlockVolume const& other) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SimpleBlockVolume() = default;
+
+    explicit SimpleBlockVolume(::AABB const&);
+
+    SimpleBlockVolume(::BlockPos const&, ::BlockPos const&);
+
+    SimpleBlockVolume(::BlockPos const&, ::Vec3 const&);
+
+    SimpleBlockVolume(::BlockPos const&, ::glm::ivec3 const&);
+
+#if !defined(LL_PLAT_A)
+    SimpleBlockVolume(::BlockPos&& from, ::BlockPos&& to);
+#endif
+
+    explicit SimpleBlockVolume(::BoundingBox const&);
+
+    SimpleBlockVolume(::SimpleBlockVolume const&) = default;
+
+    SimpleBlockVolume(::SimpleBlockVolume&&) = default;
+
+    ::SimpleBlockVolume& operator=(::SimpleBlockVolume const&) = default;
+
+    ::SimpleBlockVolume& operator=(::SimpleBlockVolume&&) = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void cerealBindTypes(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPos&& from, ::BlockPos&& to);
+#endif
     // NOLINTEND
 
 public:
@@ -116,8 +161,6 @@ public:
     MCNAPI ::std::unordered_set<::BlockPos> $getFlattenedBlockPositions() const;
 
     MCNAPI ::std::unique_ptr<::BaseBlockLocationIterator> $getIterator() const;
-
-
     // NOLINTEND
 
 public:

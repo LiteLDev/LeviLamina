@@ -16,9 +16,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     FileCounters& operator=(FileCounters const&);
-    FileCounters(FileCounters const&);
     FileCounters();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Core::Profile

@@ -4,13 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakHandleFromThis.h"
-#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 #include "mc/util/MolangVariableMap.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraft { class ScriptColor; }
 namespace Scripting { struct ClassBinding; }
+namespace Scripting { template <typename T0> class Result_deprecated; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -20,13 +20,17 @@ class ScriptMolangVariableMap
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 56, ::MolangVariableMap> mVariableMap;
+    ::MolangVariableMap mVariableMap;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::Scripting::Result_deprecated<::std::string> _prependVariable(::std::string const& variableName);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::MolangVariableMap& getVariableMap();
+#endif
 
     MCNAPI ::Scripting::Result_deprecated<void>
     setColorRBGA_V010(::std::string const& variableName, ::ScriptModuleMinecraft::ScriptColor const& color);

@@ -22,7 +22,9 @@ public:
 
     virtual float getDamageBonus(int, ::Actor const&, ::Actor const&) const /*override*/;
 
-    virtual float getAfterBreachArmorFraction(int level, float const armorFraction) const /*override*/;
+    virtual float getAfterBreachArmorFraction(int level, float const armorFraction) const;
+
+    virtual ~BreachEnchant() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -32,12 +34,18 @@ public:
 
     MCNAPI int $getMaxCost(int level) const;
 
-    MCFOLD int $getMaxLevel() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getMaxLevel() const;
 
     MCNAPI float $getDamageBonus(int, ::Actor const&, ::Actor const&) const;
 
     MCNAPI float $getAfterBreachArmorFraction(int level, float const armorFraction) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -16,9 +16,9 @@ struct DestructionParticlesComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                      mTexture;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::TintMethod> mTintMethod;
-    ::ll::TypedStorage<1, 1, uchar>                               mParticleCount;
+    ::std::string                       mTexture;
+    ::SharedTypes::v1_26_20::TintMethod mTintMethod;
+    uchar                               mParticleCount;
     // NOLINTEND
 
 public:
@@ -32,11 +32,13 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& ParticleCountId();
 
     MCNAPI static ::std::string_view const& TextureId();
 
     MCNAPI static ::std::string_view const& TintMethodId();
+#endif
     // NOLINTEND
 };
 

@@ -45,22 +45,51 @@ public:
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           advancedToolTips
-    ) const /*override*/;
+    ) const;
 
     virtual bool isDestructive(int) const /*override*/;
+
+    virtual ~FireworksItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI FireworksItem(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    FireworksItem(::std::string const& nameId, int id);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FireworksItem();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static ::ItemInstance const& initFireworksRocketItem(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::ItemInstance const& initFireworksRocketItem(
         ::ItemInstance&                      itemInstance,
         ::std::vector<::ItemInstance> const& charges,
         int                                  sulphurCount
     );
 
-    MCAPI static ::ItemStack const&
-    initFireworksRocketItem(::ItemStack& item, ::std::vector<::ItemStack> const& charges, int sulphurCount);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::ItemStack const& initFireworksRocketItem(
+        ::ItemStack&                      item,
+        ::std::vector<::ItemStack> const& charges,
+        int                               sulphurCount
+    );
     // NOLINTEND
 
 public:
@@ -71,6 +100,14 @@ public:
     MCNAPI static ::std::string const& TAG_E_FLIGHT();
 
     MCNAPI static ::std::string const& TAG_FIREWORKS();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
+#endif
     // NOLINTEND
 
 public:
@@ -85,11 +122,13 @@ public:
         ::Vec3 const& clickPos
     ) const;
 
-    MCAPI ::ItemStack& $use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack& $use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const;
 
-    MCAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
-    MCAPI void $appendFormattedHovertext(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
@@ -97,8 +136,6 @@ public:
     ) const;
 
     MCNAPI bool $isDestructive(int) const;
-
-
     // NOLINTEND
 
 public:

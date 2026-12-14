@@ -13,14 +13,8 @@ class IceCredentialsIterator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkbcf657;
+    ::ll::UntypedStorage<8, 24> mUnk395a0b;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    IceCredentialsIterator& operator=(IceCredentialsIterator const&);
-    IceCredentialsIterator(IceCredentialsIterator const&);
-    IceCredentialsIterator();
 
 public:
     // virtual functions
@@ -31,9 +25,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::webrtc::IceParameters GetIceCredentials();
-
     MCNAPI explicit IceCredentialsIterator(::std::vector<::webrtc::IceParameters> const& pooled_credentials);
+
+    MCNAPI ::webrtc::IceParameters GetIceCredentials();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IceCredentialsIterator& operator=(IceCredentialsIterator const&);
+    IceCredentialsIterator();
+    IceCredentialsIterator(IceCredentialsIterator const&);
     // NOLINTEND
 
 public:
@@ -45,13 +47,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::vector<::webrtc::IceParameters> const& pooled_credentials);
+    MCNAPI void* $constructor(::std::vector<::webrtc::IceParameters> const& pooled_credentials);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

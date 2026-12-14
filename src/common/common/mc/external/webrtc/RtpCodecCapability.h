@@ -11,13 +11,9 @@ struct RtpCodecCapability : public ::webrtc::RtpCodec {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8>  mUnk5fda99;
-    ::ll::UntypedStorage<8, 48> mUnk490082;
+    ::ll::UntypedStorage<4, 8>  mUnk222652;
+    ::ll::UntypedStorage<8, 48> mUnka2080d;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpCodecCapability& operator=(RtpCodecCapability const&);
 
 public:
     // virtual functions
@@ -30,21 +26,38 @@ public:
     // NOLINTBEGIN
     MCNAPI RtpCodecCapability();
 
+#if !defined(LL_PLAT_A)
     MCNAPI RtpCodecCapability(::webrtc::RtpCodecCapability const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RtpCodecCapability& operator=(RtpCodecCapability const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    RtpCodecCapability& operator=(RtpCodecCapability const&);
+    RtpCodecCapability(RtpCodecCapability const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::webrtc::RtpCodecCapability const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::RtpCodecCapability const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

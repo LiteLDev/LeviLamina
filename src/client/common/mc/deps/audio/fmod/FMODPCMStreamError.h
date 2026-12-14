@@ -4,6 +4,11 @@
 
 namespace Audio {
 
-enum class FMODPCMStreamError : int {};
+enum class FMODPCMStreamError : int {
+    NullContext               = 1,
+    SoundCreationFailed       = 2,
+    FrameBufferCreationFailed = 3,
+    TotalSamplesUnknown       = 4,
+};
 
 }

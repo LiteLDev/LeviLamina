@@ -4,14 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/actor/ActorDamageCause.h"
-#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/BaseSensorEntryDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
-struct WorldBlockPosition;
-namespace SharedTypes::Brain { struct BlockRef; }
-namespace SharedTypes::Brain { struct EntityRef; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -22,33 +18,12 @@ struct HurtBySensorEntryDefinition : public ::SharedTypes::v1_26_0::Brain::BaseS
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ActorDamageCause>> mDamageCauses;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>>
-        mDamagingEntityMemory;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::BlockRef>>>
-        mDamagingBlockMemory;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>>
-        mDamageSourcePosMemory;
-    ::ll::TypedStorage<
-        8,
-        56,
-        ::std::optional<
-            ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Legacy::ActorDamageCause>>>
-        mDamageCauseMemory;
+    ::std::vector<::SharedTypes::Legacy::ActorDamageCause> mDamageCauses;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>         mDamagingEntityMemory;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>         mDamagingBlockMemory;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>         mDamageSourcePosMemory;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>         mDamageCauseMemory;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    HurtBySensorEntryDefinition();
 
 public:
     // member functions
@@ -56,15 +31,19 @@ public:
     MCNAPI
     HurtBySensorEntryDefinition(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition const&);
 
-    MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition&
-    operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition&&);
+    MCNAPI ~HurtBySensorEntryDefinition();
 
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition&
     operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition const&);
 
+    MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition&
+    operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition&&);
+
     MCNAPI bool operator==(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition const&) const;
 
-    MCNAPI ~HurtBySensorEntryDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI HurtBySensorEntryDefinition(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition&&);
+#endif
     // NOLINTEND
 
 public:
@@ -76,6 +55,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& DAMAGE_CAUSES_NAME();
 
     MCNAPI static ::std::string_view const& DAMAGE_CAUSE_MEMORY_NAME();
@@ -87,18 +67,23 @@ public:
     MCNAPI static ::std::string_view const& DAMAGING_ENTITY_MEMORY_NAME();
 
     MCNAPI static ::std::string_view const& TYPE_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition const&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

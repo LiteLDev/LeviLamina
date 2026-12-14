@@ -3,13 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
 // clang-format off
-class Actor;
 class Mob;
+struct GoalId;
 struct SendEventData;
 // clang-format on
 
@@ -17,21 +16,15 @@ class SendEventGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                          mCaster;
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Actor>>            mTarget;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SendEventData>> mSpells;
-    ::ll::TypedStorage<4, 4, int>                             mCurrentTick;
-    ::ll::TypedStorage<4, 4, int>                             mCastTicksRemaining;
-    ::ll::TypedStorage<4, 4, int>                             mCurrentSpellIndex;
-    ::ll::TypedStorage<4, 4, int>                             mCurrentSpellStage;
-    ::ll::TypedStorage<8, 8, uint64>                          mCooldownStopTick;
+    ::Mob&                         mCaster;
+    ::ll::UntypedStorage<8, 40>    mTarget;
+    ::std::vector<::SendEventData> mSpells;
+    int                            mCurrentTick;
+    int                            mCastTicksRemaining;
+    int                            mCurrentSpellIndex;
+    int                            mCurrentSpellStage;
+    uint64                         mCooldownStopTick;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SendEventGoal& operator=(SendEventGoal const&);
-    SendEventGoal(SendEventGoal const&);
-    SendEventGoal();
 
 public:
     // virtual functions
@@ -47,6 +40,52 @@ public:
     virtual void stop() /*override*/;
 
     virtual void tick() /*override*/;
+
+    virtual ~SendEventGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SendEventGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    SendEventGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
+    SendEventGoal(::Mob&, ::std::string, ::GoalId const&, ::std::vector<::SendEventData> const&);
+
+    SendEventGoal(::Mob&, ::std::vector<::SendEventData> const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SendEventGoal& operator=(SendEventGoal const&);
+    SendEventGoal();
+    SendEventGoal(SendEventGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -63,8 +102,6 @@ public:
     MCNAPI void $stop();
 
     MCNAPI void $tick();
-
-
     // NOLINTEND
 
 public:

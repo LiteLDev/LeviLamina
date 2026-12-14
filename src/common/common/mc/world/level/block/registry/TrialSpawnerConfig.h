@@ -13,46 +13,72 @@ struct TrialSpawnerConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                           mTotalMobs;
-    ::ll::TypedStorage<4, 4, float>                                           mSimultaneousMobs;
-    ::ll::TypedStorage<4, 4, float>                                           mTotalMobsAddedPerPlayer;
-    ::ll::TypedStorage<4, 4, float>                                           mSimultaneousMobsAddedPerPlayer;
-    ::ll::TypedStorage<8, 8, uint64>                                          mTargetCooldownLength;
-    ::ll::TypedStorage<4, 4, int>                                             mSpawnRange;
-    ::ll::TypedStorage<4, 4, int>                                             mTicksBetweenSpawns;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SpawnData>>                     mSpawnPotentials;
-    ::ll::TypedStorage<8, 24, ::std::vector<::TrialSpawnerWeightedLootTable>> mLootTables;
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mItemsToDropWhenOminous;
-    ::ll::TypedStorage<8, 32, ::std::string>                                  mRegistryKey;
+    float                                          mTotalMobs;
+    float                                          mSimultaneousMobs;
+    float                                          mTotalMobsAddedPerPlayer;
+    float                                          mSimultaneousMobsAddedPerPlayer;
+    uint64                                         mTargetCooldownLength;
+    int                                            mSpawnRange;
+    int                                            mTicksBetweenSpawns;
+    ::std::vector<::SpawnData>                     mSpawnPotentials;
+    ::std::vector<::TrialSpawnerWeightedLootTable> mLootTables;
+    ::std::string                                  mItemsToDropWhenOminous;
+    ::std::string                                  mRegistryKey;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TrialSpawnerConfig(TrialSpawnerConfig const&);
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI TrialSpawnerConfig();
 
+    MCNAPI ~TrialSpawnerConfig();
+
     MCNAPI ::std::unique_ptr<::CompoundTag> asInlineConfig() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasRegistryKey() const;
+#endif
 
     MCNAPI void loadConfig(::CompoundTag const* data);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::TrialSpawnerConfig& operator=(::TrialSpawnerConfig const&);
+#endif
 
-    MCNAPI ~TrialSpawnerConfig();
+#if defined(LL_PLAT_A)
+    MCNAPI TrialSpawnerConfig(::TrialSpawnerConfig const&);
+
+    MCNAPI TrialSpawnerConfig(::TrialSpawnerConfig&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TrialSpawnerConfig(TrialSpawnerConfig const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    TrialSpawnerConfig& operator=(TrialSpawnerConfig const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::TrialSpawnerConfig const&);
+
+    MCNAPI void* $constructor(::TrialSpawnerConfig&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

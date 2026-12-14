@@ -9,9 +9,9 @@ class MockProfileEntryPromptData : public ::IProfileEntryPromptData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mId;
-    ::ll::TypedStorage<1, 1, bool>           mCanOpen;
-    ::ll::TypedStorage<1, 1, bool>           mIsOpen;
+    ::std::string mId;
+    bool          mCanOpen;
+    bool          mIsOpen;
     // NOLINTEND
 
 public:
@@ -24,5 +24,17 @@ public:
     virtual void callOnOpen() /*override*/;
 
     virtual void callOnClose() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MockProfileEntryPromptData(::std::string const&, bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MockProfileEntryPromptData();
     // NOLINTEND
 };

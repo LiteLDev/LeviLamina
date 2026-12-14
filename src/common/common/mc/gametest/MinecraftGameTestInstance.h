@@ -10,7 +10,10 @@
 class AABB;
 class BlockSource;
 class BoundingBox;
+class Dimension;
 class Vec3;
+namespace gametest { class BaseGameTestFunction; }
+namespace gametest { class IGameTestHelperProvider; }
 struct DimensionType;
 // clang-format on
 
@@ -18,21 +21,15 @@ class MinecraftGameTestInstance : public ::gametest::BaseGameTestInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkc127d6;
+    ::ll::UntypedStorage<8, 8> mUnkdbf614;
     ::ll::UntypedStorage<1, 1> mUnk4f4f29;
-    ::ll::UntypedStorage<8, 8> mUnke021d7;
+    ::ll::UntypedStorage<8, 8> mUnkc7f73a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftGameTestInstance& operator=(MinecraftGameTestInstance const&);
-    MinecraftGameTestInstance(MinecraftGameTestInstance const&);
-    MinecraftGameTestInstance();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecraftGameTestInstance() /*override*/ = default;
+    virtual ~MinecraftGameTestInstance() /*override*/;
 
     virtual ::BlockSource& getBlockSource() const;
 
@@ -57,6 +54,30 @@ public:
     virtual int _getLevelTick() const /*override*/;
 
     virtual bool _isTestReady() /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MinecraftGameTestInstance(
+        ::gametest::BaseGameTestFunction const&,
+        ::std::unique_ptr<::gametest::IGameTestHelperProvider>,
+        ::Dimension&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftGameTestInstance& operator=(MinecraftGameTestInstance const&);
+    MinecraftGameTestInstance();
+    MinecraftGameTestInstance(MinecraftGameTestInstance const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -85,7 +106,13 @@ public:
     MCNAPI int $_getLevelTick() const;
 
     MCNAPI bool $_isTestReady();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

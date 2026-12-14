@@ -36,6 +36,14 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::unique_ptr<::webrtc::SSLCertificateStats> GetStats() const;
     // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::webrtc::SSLCertificate> FromPEMString(::std::string_view pem_string);
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc

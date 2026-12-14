@@ -8,8 +8,8 @@ struct Bounds {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::glm::vec2> mMin;
-    ::ll::TypedStorage<4, 8, ::glm::vec2> mMax;
+    ::glm::vec2 mMin;
+    ::glm::vec2 mMax;
     // NOLINTEND
 };
 

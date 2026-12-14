@@ -15,7 +15,7 @@ class ScriptPrintLogger : public ::Scripting::IPrinter {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ScriptPrintLogger() /*override*/ = default;
+    virtual ~ScriptPrintLogger() /*override*/;
 
     virtual void onInfo(::Scripting::ContextId, ::std::string_view message) const /*override*/;
 
@@ -36,6 +36,18 @@ public:
         ::entt::meta_any const&,
         bool isHandled
     ) const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPrintLogger() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -62,7 +74,13 @@ public:
         ::entt::meta_any const&,
         bool isHandled
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

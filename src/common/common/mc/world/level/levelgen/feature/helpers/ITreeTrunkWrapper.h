@@ -11,6 +11,6 @@ class ITreeTrunkWrapper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ITreeTrunk>> mPtr;
+    ::std::unique_ptr<::ITreeTrunk> mPtr;
     // NOLINTEND
 };

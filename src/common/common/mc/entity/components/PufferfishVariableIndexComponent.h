@@ -9,6 +9,12 @@ struct PufferfishVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mPuffedState;
+    ::MolangVariableIndex mPuffedState;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PufferfishVariableIndexComponent() = default;
     // NOLINTEND
 };

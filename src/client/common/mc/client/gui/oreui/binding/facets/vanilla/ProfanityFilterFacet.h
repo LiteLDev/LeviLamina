@@ -17,17 +17,13 @@ class ProfanityFilterFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::Profa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>> mProfanityFilterContext;
+    ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> mProfanityFilterContext;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ProfanityFilterFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ProfanityFilterFacet() /*override*/ = default;
+    virtual ~ProfanityFilterFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -35,21 +31,51 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI explicit ProfanityFilterFacet(::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> profanityContext);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit ProfanityFilterFacet(::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const profanityContext);
+#endif
 
     MCNAPI bool isProfanityInString(::std::string const& stringToCheck) const;
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ProfanityFilterFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[24]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> profanityContext);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> profanityContext);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> const profanityContext);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

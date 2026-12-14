@@ -12,10 +12,14 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
+class BlockActor;
 class BlockActorDataPacket;
 class BlockSource;
 class CompoundTag;
 class DataLoadHelper;
+#if defined(LL_PLAT_A)
+class IConstBlockSource;
+#endif
 class ILevel;
 class ItemStack;
 class Player;
@@ -36,8 +40,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> text;
-        ::ll::TypedStorage<4, 4, int>            lineLength;
+        ::std::string text;
+        int           lineLength;
         // NOLINTEND
     };
 
@@ -45,17 +49,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 640, ::std::array<::ChalkboardBlockActor::CachedLineData, 16>> lineData;
-        ::ll::TypedStorage<4, 4, uint>                                                       numLines;
-        ::ll::TypedStorage<8, 32, ::std::string>                                             filteredMessage;
-        ::ll::TypedStorage<8, 8, void const*>                                                cachedFontCompare;
-        ::ll::TypedStorage<1, 1, bool>                                                       dirty;
+        ::std::array<::ChalkboardBlockActor::CachedLineData, 16> lineData;
+        uint                                                     numLines;
+        ::std::string                                            filteredMessage;
+        void const*                                              cachedFontCompare;
+        bool                                                     dirty;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
         MCNAPI ~CachedMessageData();
 #endif
         // NOLINTEND
@@ -63,8 +67,8 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#ifdef LL_PLAT_C
-        MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -73,8 +77,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                    mChunkFound;
-        ::ll::TypedStorage<8, 8, ::ChalkboardBlockActor*> mBoard;
+        bool                    mChunkFound;
+        ::ChalkboardBlockActor* mBoard;
         // NOLINTEND
 
     public:
@@ -82,33 +86,37 @@ public:
         // NOLINTBEGIN
         MCNAPI bool confirmedBroken(::ChalkboardBlockActor& compare, ::BlockSource& region) const;
         // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ChalkboardFinder() = default;
+
+        ChalkboardFinder(bool, ::BlockActor*);
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                              mText;
-    ::ll::TypedStorage<8, 32, ::std::string>                              mTextObjectString;
-    ::ll::TypedStorage<8, 32, ::TextObjectRoot>                           mTextObjectMessage;
-    ::ll::TypedStorage<8, 696, ::ChalkboardBlockActor::CachedMessageData> mCachedMessage;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>>                  mSiblings;
-    ::ll::TypedStorage<1, 1, bool>                                        mShouldPersistFormatting;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                 mBasePos;
-    ::ll::TypedStorage<1, 1, ::ChalkboardSize>                            mSize;
-    ::ll::TypedStorage<1, 1, bool>                                        mIsOnGround;
-    ::ll::TypedStorage<1, 1, bool>                                        mIsLocked;
-    ::ll::TypedStorage<1, 1, bool>                                        mInitialized;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                             mOwner;
+    ::std::string                             mText;
+    ::std::string                             mTextObjectString;
+    ::TextObjectRoot                          mTextObjectMessage;
+    ::ChalkboardBlockActor::CachedMessageData mCachedMessage;
+    ::std::vector<::BlockPos>                 mSiblings;
+    bool                                      mShouldPersistFormatting;
+    ::BlockPos                                mBasePos;
+    ::ChalkboardSize                          mSize;
+    bool                                      mIsOnGround;
+    bool                                      mIsLocked;
+    bool                                      mInitialized;
+    ::ActorUniqueID                           mOwner;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChalkboardBlockActor();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ChalkboardBlockActor() /*override*/ = default;
+    virtual ~ChalkboardBlockActor() /*override*/;
 
     virtual bool save(::CompoundTag& tag, ::SaveContext const& saveContext) const /*override*/;
 
@@ -134,22 +142,72 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit ChalkboardBlockActor(::BlockPos const& pos);
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::ChalkboardBlockActor* getBaseChalkboard(::BlockSource& region) const;
+
+    MCNAPI ::ChalkboardBlockActor const* getBaseChalkboard(::IConstBlockSource const& region) const;
+
+    MCNAPI ::ChalkboardBlockActor::CachedMessageData const& getCachedMessage() const;
+
+    MCNAPI ::ChalkboardSize const getChalkboardSize() const;
+
+    MCNAPI bool getLocked() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI int getRotation(::BlockSource& region) const;
 
     MCNAPI ::std::string const& getText() const;
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getTextCharCount() const;
+
+    MCNAPI ::std::string const& getUnfilteredText() const;
+
+    MCNAPI int getWidth() const;
+
+    MCNAPI bool isBaseChalkboard() const;
+
+    MCNAPI bool isInitialized() const;
+
+    MCNAPI bool isOnGround() const;
+#endif
+
     MCNAPI bool playerMayDestroy(::Player& player) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI bool playerMayEdit(::Player& player) const;
+
+    MCNAPI bool playerMayToggleLock(::Player& player) const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::ChalkboardBlockActor::CachedMessageData&
     setCachedMessage(::ChalkboardBlockActor::CachedMessageData cachedMessage);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void setLocked(bool locked);
+
+    MCNAPI void setText(::std::string const& text);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void setText(::std::string const& text, ::TextObjectRoot&& root);
 #endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldPersistFormatting() const;
+#endif
+
     MCNAPI void validate(::BlockSource& region);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChalkboardBlockActor();
     // NOLINTEND
 
 public:
@@ -188,7 +246,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::BlockPos const& pos);
+    MCNAPI void* $constructor(::BlockPos const& pos);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -211,7 +275,19 @@ public:
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> $_getUpdatePacket(::BlockSource&);
 
     MCNAPI void $_onUpdatePacket(::CompoundTag const& data, ::BlockSource& region);
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
+    MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
+#endif
     // NOLINTEND
 };

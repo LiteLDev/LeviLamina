@@ -11,6 +11,9 @@
 // auto generated forward declare list
 // clang-format off
 class ContainerScreenContext;
+#if defined(LL_PLAT_A)
+class ItemEnchants;
+#endif
 class ItemStack;
 class Player;
 // clang-format on
@@ -19,20 +22,16 @@ class EnchantingContainerManagerModel : public ::ContainerManagerModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                mBlockPos;
-    ::ll::TypedStorage<1, 1, bool>                                                       mShouldBookBeOpen;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemEnchantOption>>                        mEnchantOptions;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::EnchantingContainerManagerModel&)>> mOptionsChangedCallback;
+    ::BlockPos                                                mBlockPos;
+    bool                                                      mShouldBookBeOpen;
+    ::std::vector<::ItemEnchantOption>                        mEnchantOptions;
+    ::std::function<void(::EnchantingContainerManagerModel&)> mOptionsChangedCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EnchantingContainerManagerModel();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~EnchantingContainerManagerModel() /*override*/ = default;
+    virtual ~EnchantingContainerManagerModel() /*override*/;
 
     virtual ::std::vector<::ItemStack> getItemCopies() const /*override*/;
 
@@ -54,17 +53,47 @@ public:
     // NOLINTBEGIN
     MCNAPI EnchantingContainerManagerModel(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
 
-    MCAPI void recalculateOptions();
+#if defined(LL_PLAT_A)
+    MCNAPI void fireItemEnchantedEvent(::ItemStack const& item, ::ItemEnchants const& enchants);
 
-#ifdef LL_PLAT_C
+    MCNAPI ::std::vector<::ItemEnchantOption> const& getEnchantOptions() const;
+
+    MCNAPI int getLapisCount();
+
+    MCNAPI void getNewEnchantmentSeed();
+
+    MCNAPI bool getShouldBookBeOpen() const;
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void recalculateOptions();
+
+#if !defined(LL_PLAT_S)
     MCNAPI void registerOptionsChangedCallback(::std::function<void(::EnchantingContainerManagerModel&)> callback);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setOptions(::std::vector<::ItemEnchantOption> const& options);
+
+    MCNAPI void setShouldBookBeOpen(bool shouldBeOpen);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EnchantingContainerManagerModel();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+    MCNAPI void* $constructor(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -83,8 +112,6 @@ public:
     MCNAPI void $broadcastChanges();
 
     MCNAPI ::ContainerScreenContext $_postInit();
-
-
     // NOLINTEND
 
 public:

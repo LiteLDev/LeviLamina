@@ -11,8 +11,24 @@ struct EventMeasurement {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::variant<::std::string, bool, double>>   value;
-    ::ll::TypedStorage<4, 4, ::Social::Events::Measurement::AggregationType> aggregationType;
+    ::std::variant<::std::string, bool, double>    value;
+    ::Social::Events::Measurement::AggregationType aggregationType;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~EventMeasurement();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

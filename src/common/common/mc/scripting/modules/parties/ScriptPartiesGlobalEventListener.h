@@ -5,10 +5,10 @@
 // auto generated inclusion list
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
-#include "mc/world/events/ServerNetworkEventListener.h"
 
 // auto generated forward declare list
 // clang-format off
+class ServerNetworkEventListener;
 struct PartyChangedEvent;
 struct PartyDestinationCookieResponseEvent;
 // clang-format on
@@ -19,14 +19,8 @@ class ScriptPartiesGlobalEventListener : public ::EventListenerDispatcher<::Serv
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk7cc856;
+    ::ll::UntypedStorage<8, 24> mUnk8f05df;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPartiesGlobalEventListener& operator=(ScriptPartiesGlobalEventListener const&);
-    ScriptPartiesGlobalEventListener(ScriptPartiesGlobalEventListener const&);
-    ScriptPartiesGlobalEventListener();
 
 public:
     // virtual functions
@@ -35,6 +29,24 @@ public:
 
     virtual ::EventResult
     onPartyDestinationCookieResponse(::PartyDestinationCookieResponseEvent const& event) /*override*/;
+
+    virtual ~ScriptPartiesGlobalEventListener() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPartiesGlobalEventListener& operator=(ScriptPartiesGlobalEventListener const&);
+    ScriptPartiesGlobalEventListener();
+    ScriptPartiesGlobalEventListener(ScriptPartiesGlobalEventListener const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -43,8 +55,14 @@ public:
     MCNAPI ::EventResult $onPartyChanged(::PartyChangedEvent const& event);
 
     MCNAPI ::EventResult $onPartyDestinationCookieResponse(::PartyDestinationCookieResponseEvent const& event);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

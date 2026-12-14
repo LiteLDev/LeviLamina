@@ -16,14 +16,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool> mIsValid;
+        bool mIsValid;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ControlBlock() = default;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Bedrock::EnableNonOwnerReferences::ControlBlock>> mControlBlock;
+    ::std::shared_ptr<::Bedrock::EnableNonOwnerReferences::ControlBlock> mControlBlock;
     // NOLINTEND
 
 public:
@@ -33,9 +39,19 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EnableNonOwnerReferences() = default;
+
+    EnableNonOwnerReferences(::Bedrock::EnableNonOwnerReferences const&) = default;
+
+    ::Bedrock::EnableNonOwnerReferences& operator=(::Bedrock::EnableNonOwnerReferences const&) = default;
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:

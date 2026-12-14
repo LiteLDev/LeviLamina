@@ -11,18 +11,18 @@ class CompressedNetworkPeer : public ::NetworkPeer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>           mSendBuffer;
-    ::ll::TypedStorage<8, 32, ::std::string>           mReceiveBuffer;
-    ::ll::TypedStorage<1, 1, bool>                     mCompressionEnabled;
-    ::ll::TypedStorage<1, 1, bool>                     mHybridCompressionEnabled;
-    ::ll::TypedStorage<8, 8, uint64>                   mMaxDecompressedSize;
-    ::ll::TypedStorage<4, 20, ::NetworkSettingOptions> mNetworkSettings;
+    ::std::string           mSendBuffer;
+    ::std::string           mReceiveBuffer;
+    bool                    mCompressionEnabled;
+    bool                    mHybridCompressionEnabled;
+    uint64                  mMaxDecompressedSize;
+    ::NetworkSettingOptions mNetworkSettings;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CompressedNetworkPeer() /*override*/ = default;
+    virtual ~CompressedNetworkPeer() /*override*/;
 
     virtual void sendPacket(
         ::std::string const&       data,
@@ -39,6 +39,46 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit CompressedNetworkPeer(::std::shared_ptr<::NetworkPeer> peer);
+
+    MCNAPI void setCompressionEnabled(::NetworkSettingOptions options);
+
+    MCNAPI void setMaxDecompressedSize(uint64 maxSize);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit CompressedNetworkPeer(::std::shared_ptr<::NetworkPeer> peer);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CompressedNetworkPeer();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::shared_ptr<::NetworkPeer> peer);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void
@@ -50,8 +90,6 @@ public:
         ::std::string&                                                    outData,
         ::std::shared_ptr<::std::chrono::steady_clock::time_point> const& timepointPtr
     );
-
-
     // NOLINTEND
 
 public:

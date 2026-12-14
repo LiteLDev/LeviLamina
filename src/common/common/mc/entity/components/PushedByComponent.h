@@ -9,6 +9,6 @@ struct PushedByComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::StrictActorIDEntityContextPair> mPushedBy;
+    ::StrictActorIDEntityContextPair mPushedBy;
     // NOLINTEND
 };

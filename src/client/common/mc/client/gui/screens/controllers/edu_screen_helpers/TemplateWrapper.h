@@ -16,8 +16,16 @@ class TemplateWrapper {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::EduScreenHelpers::TemplateType> mType;
-    ::ll::TypedStorage<8, 8, ::WorldTemplateInfo const*>       mLocalInfo;
+    ::EduScreenHelpers::TemplateType mType;
+    ::WorldTemplateInfo const*       mLocalInfo;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TemplateWrapper() = default;
+
+    TemplateWrapper(::WorldTemplateInfo const*, ::EduScreenHelpers::TemplateType);
     // NOLINTEND
 };
 

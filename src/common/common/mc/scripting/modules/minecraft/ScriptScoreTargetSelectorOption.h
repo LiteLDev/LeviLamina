@@ -14,10 +14,26 @@ struct ScriptScoreTargetSelectorOption {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::std::optional<::std::string>> mObjective;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>            mMinScore;
-    ::ll::TypedStorage<4, 8, ::std::optional<int>>            mMaxScore;
-    ::ll::TypedStorage<1, 2, ::std::optional<bool>>           mExclude;
+    ::std::optional<::std::string> mObjective;
+    ::std::optional<int>           mMinScore;
+    ::std::optional<int>           mMaxScore;
+    ::std::optional<bool>          mExclude;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptScoreTargetSelectorOption();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptScoreTargetSelectorOption() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -26,6 +42,14 @@ public:
     MCNAPI static ::Scripting::ClassBinding bindV010();
 
     MCNAPI static ::Scripting::InterfaceBinding bindV1();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };
 

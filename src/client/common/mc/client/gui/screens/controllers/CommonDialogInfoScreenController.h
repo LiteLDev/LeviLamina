@@ -14,18 +14,14 @@ class CommonDialogInfoScreenController : public ::MinecraftScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string const> mDialogTitle;
-    ::ll::TypedStorage<8, 32, ::std::string const> mDialogBody;
+    ::std::string const mDialogTitle;
+    ::std::string const mDialogBody;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CommonDialogInfoScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~CommonDialogInfoScreenController() /*override*/ = default;
+    virtual ~CommonDialogInfoScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
     // NOLINTEND
@@ -41,9 +37,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CommonDialogInfoScreenController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::std::string const&                      dialogTitle,
         ::std::string const&                      dialogBody
@@ -51,8 +53,24 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $onOpen();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

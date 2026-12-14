@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/EnumSet.h"
 #include "mc/deps/shared_types/legacy/Facing.h"
 
 // auto generated forward declare list
@@ -17,10 +16,10 @@ struct RedstoneProducerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar>                                        mPower;
-    ::ll::TypedStorage<2, 4, ::std::optional<::SharedTypes::Facing>>       mStronglyPoweredFace;
-    ::ll::TypedStorage<1, 1, ::Bedrock::EnumSet<::SharedTypes::Facing, 6>> mConnectedFaces;
-    ::ll::TypedStorage<1, 1, bool>                                         mIsTransformRelative;
+    uchar                                  mPower;
+    ::std::optional<::SharedTypes::Facing> mStronglyPoweredFace;
+    ::ll::UntypedStorage<1, 1>             mConnectedFaces;
+    bool                                   mIsTransformRelative;
     // NOLINTEND
 
 public:
@@ -32,15 +31,19 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& ConnectedFacesId();
+#endif
 
     MCNAPI static ::std::string_view const& NameId();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& PowerId();
 
     MCNAPI static ::std::string_view const& StronglyPoweredFaceId();
 
     MCNAPI static ::std::string_view const& TransformRelativeId();
+#endif
     // NOLINTEND
 };
 

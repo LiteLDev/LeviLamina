@@ -3,13 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/SingleThreadedLock.h"
-#include "mc/deps/core/utility/Subject.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
-#include "mc/platform/threading/LockGuard.h"
 #include "mc/world/level/LevelListCacheObserver.h"
 #include "mc/world/level/storage/ILevelListCache.h"
 
@@ -21,15 +17,16 @@ class IContentKeyProvider;
 class LevelCache;
 class LevelData;
 class LevelDbEnv;
-class LevelListCacheObserver;
 class LevelLooseFileStorage;
 class LevelStorage;
 class LevelStorageEventing;
 class LevelStorageObserver;
 class LevelStorageSource;
 class Scheduler;
-struct LevelSummary;
+namespace Bedrock::Threading { template <typename T0> class LockGuard; }
 namespace Core { class Path; }
+namespace Core { template <typename T0> class PathBuffer; }
+struct LevelSummary;
 // clang-format on
 
 class LevelListCache : public ::ILevelListCache, public ::Bedrock::Threading::EnableQueueForMainThread {
@@ -42,27 +39,21 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LevelStorageSource&>                                mLevelStorageSource;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::LevelCache>>   mCachedLevelData;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, ::LevelSummary>> mCachedUnSyncedLevelData;
-    ::ll::TypedStorage<1, 1, bool>                                                 mDiscoverLevels;
-    ::ll::TypedStorage<8, 32, ::Core::Subject<::LevelListCacheObserver, ::Core::SingleThreadedLock>> mSubject;
-    ::ll::TypedStorage<8, 80, ::std::recursive_mutex>                                                mCacheLock;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::AppPlatform const> const>              mAppPlatform;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>> mCheckIsSafeToFlushCache;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>> mCheckIsCloudSyncAvailable;
+    ::LevelStorageSource&                                    mLevelStorageSource;
+    ::std::unordered_map<::std::string, ::LevelCache>        mCachedLevelData;
+    ::std::unordered_map<::std::string, ::LevelSummary>      mCachedUnSyncedLevelData;
+    bool                                                     mDiscoverLevels;
+    ::ll::UntypedStorage<8, 32>                              mSubject;
+    ::std::recursive_mutex                                   mCacheLock;
+    ::Bedrock::NotNullNonOwnerPtr<::AppPlatform const> const mAppPlatform;
+    ::std::function<bool()>                                  mCheckIsSafeToFlushCache;
+    ::std::function<bool()>                                  mCheckIsCloudSyncAvailable;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LevelListCache& operator=(LevelListCache const&);
-    LevelListCache(LevelListCache const&);
-    LevelListCache();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LevelListCache() /*override*/ = default;
+    virtual ~LevelListCache() /*override*/;
 
     virtual void addLevel(::std::string const& levelId, ::LevelData&& levelData) /*override*/;
 
@@ -178,7 +169,9 @@ public:
         ::LevelListCacheObserver::LevelAddedType levelAddedType
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::LevelCache* _getLevelCache(::std::string const& levelId);
+#endif
 
     MCNAPI ::LevelSummary* _getLevelSummary(::std::string const& levelId);
 
@@ -190,14 +183,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LevelListCache& operator=(LevelListCache const&);
+    LevelListCache();
+    LevelListCache(LevelListCache const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::LevelStorageSource&                              levelStorageSource,
         ::Bedrock::NotNullNonOwnerPtr<::AppPlatform const> appPlatform,
         ::std::function<bool()>&&                          checkIsSafeToFlushCache,
         ::std::function<bool()>&&                          checkIsCloudSyncAvailable
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -290,7 +297,15 @@ public:
     MCNAPI ::Core::PathBuffer<::std::string> const $getBasePath() const;
 
     MCNAPI ::Core::PathBuffer<::std::string> const $getPathToLevel(::std::string const& levelId) const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForEnableQueueForMainThread();
+#endif
     // NOLINTEND
 };

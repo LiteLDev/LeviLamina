@@ -11,7 +11,15 @@ struct DiffListPair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                         mAddIfTrue_SubtractIfFalse;
-    ::ll::TypedStorage<8, 8, ::ActorDefinitionDescriptor*> mActorDefinitionDescriptor;
+    bool                         mAddIfTrue_SubtractIfFalse;
+    ::ActorDefinitionDescriptor* mActorDefinitionDescriptor;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    DiffListPair() = default;
+
+    DiffListPair(bool, ::ActorDefinitionDescriptor*);
     // NOLINTEND
 };

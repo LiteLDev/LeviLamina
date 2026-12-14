@@ -8,22 +8,18 @@
 // auto generated forward declare list
 // clang-format off
 class Horse;
+class Mob;
+struct GoalId;
 // clang-format on
 
 class SkeletonHorseTrapGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Horse&> mHorse;
-    ::ll::TypedStorage<4, 4, int>      mTrapLifeTicks;
-    ::ll::TypedStorage<4, 4, float>    mTriggerDistance;
+    ::Horse& mHorse;
+    int      mTrapLifeTicks;
+    float    mTriggerDistance;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SkeletonHorseTrapGoal& operator=(SkeletonHorseTrapGoal const&);
-    SkeletonHorseTrapGoal(SkeletonHorseTrapGoal const&);
-    SkeletonHorseTrapGoal();
 
 public:
     // virtual functions
@@ -35,6 +31,42 @@ public:
     virtual void start() /*override*/;
 
     virtual void appendDebugInfo(::std::string& debugInfo) const /*override*/;
+
+    virtual ~SkeletonHorseTrapGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SkeletonHorseTrapGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SkeletonHorseTrapGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    SkeletonHorseTrapGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SkeletonHorseTrapGoal& operator=(SkeletonHorseTrapGoal const&);
+    SkeletonHorseTrapGoal();
+    SkeletonHorseTrapGoal(SkeletonHorseTrapGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -47,8 +79,6 @@ public:
     MCNAPI void $start();
 
     MCNAPI void $appendDebugInfo(::std::string& debugInfo) const;
-
-
     // NOLINTEND
 
 public:

@@ -2,11 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/puv/Loader.h"
-
 // auto generated forward declare list
 // clang-format off
+namespace Puv { template <typename T0, typename T1> class Loader; }
 namespace SharedTypes::v1_20_80 { struct ParticleEffectData; }
 namespace SharedTypes::v1_21_100 { struct CameraDocument; }
 namespace SharedTypes::v1_21_110 { struct VoxelShapeDocument; }
@@ -25,22 +23,18 @@ class LoaderRegistry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 128> mUnk6a1cdf;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 112)> mUnk995eca;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LoaderRegistry& operator=(LoaderRegistry const&);
-    LoaderRegistry(LoaderRegistry const&);
-    LoaderRegistry();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    virtual ~LoaderRegistry() = default;
-#else // LL_PLAT_C
+#if !defined(LL_PLAT_A)
     virtual ~LoaderRegistry();
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~LoaderRegistry() = default;
 #endif
 
     virtual ::Puv::
@@ -81,17 +75,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LoaderRegistry& operator=(LoaderRegistry const&);
+    LoaderRegistry();
+    LoaderRegistry(LoaderRegistry const&);
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

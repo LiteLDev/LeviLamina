@@ -20,8 +20,43 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::InteractPacketPayload::Action> mAction;
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID>                mTargetId;
-    ::ll::TypedStorage<4, 16, ::std::optional<::Vec3>>        mPos;
+    ::InteractPacketPayload::Action mAction;
+    ::ActorRuntimeID                mTargetId;
+    ::std::optional<::Vec3>         mPos;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI InteractPacketPayload(
+        ::InteractPacketPayload::Action action,
+        ::ActorRuntimeID                targetId,
+        ::std::optional<::Vec3> const&  pos
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    InteractPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    InteractPacketPayload(
+        ::InteractPacketPayload::Action action,
+        ::ActorRuntimeID                targetId,
+        ::std::optional<::Vec3> const&  pos
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::InteractPacketPayload::Action action, ::ActorRuntimeID targetId, ::std::optional<::Vec3> const& pos);
+#endif
     // NOLINTEND
 };

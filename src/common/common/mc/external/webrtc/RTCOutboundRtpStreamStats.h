@@ -18,47 +18,42 @@ class RTCOutboundRtpStreamStats : public ::webrtc::RTCSentRtpStreamStats {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mUnke4f950;
-    ::ll::UntypedStorage<8, 40> mUnk3784e4;
-    ::ll::UntypedStorage<8, 40> mUnk49028a;
-    ::ll::UntypedStorage<8, 40> mUnkfc82ec;
-    ::ll::UntypedStorage<4, 8>  mUnkbe4952;
-    ::ll::UntypedStorage<8, 16> mUnk66ed4c;
-    ::ll::UntypedStorage<8, 16> mUnk96d194;
-    ::ll::UntypedStorage<8, 16> mUnk12309b;
-    ::ll::UntypedStorage<8, 16> mUnkb3220d;
-    ::ll::UntypedStorage<4, 8>  mUnkbfce3f;
-    ::ll::UntypedStorage<4, 8>  mUnk8f9f59;
-    ::ll::UntypedStorage<8, 16> mUnk4ed5d2;
-    ::ll::UntypedStorage<8, 16> mUnk909146;
-    ::ll::UntypedStorage<4, 8>  mUnk1bd55c;
-    ::ll::UntypedStorage<4, 8>  mUnk5774f3;
-    ::ll::UntypedStorage<8, 16> mUnk8e9a6f;
-    ::ll::UntypedStorage<4, 8>  mUnkd89704;
-    ::ll::UntypedStorage<4, 8>  mUnkca9f4c;
-    ::ll::UntypedStorage<8, 16> mUnk1204b1;
-    ::ll::UntypedStorage<8, 40> mUnk8a3da0;
-    ::ll::UntypedStorage<8, 24> mUnkba7c07;
-    ::ll::UntypedStorage<4, 8>  mUnke10955;
-    ::ll::UntypedStorage<8, 40> mUnkc1f1eb;
-    ::ll::UntypedStorage<8, 40> mUnk5d4b51;
-    ::ll::UntypedStorage<4, 8>  mUnkaa25e5;
-    ::ll::UntypedStorage<4, 8>  mUnkb7d5d9;
-    ::ll::UntypedStorage<4, 8>  mUnkd35db1;
-    ::ll::UntypedStorage<8, 16> mUnk8c2e77;
-    ::ll::UntypedStorage<8, 24> mUnk6ee92f;
-    ::ll::UntypedStorage<4, 8>  mUnka94331;
-    ::ll::UntypedStorage<1, 2>  mUnkc05417;
-    ::ll::UntypedStorage<1, 2>  mUnk4f7477;
-    ::ll::UntypedStorage<8, 40> mUnk2ed0fc;
-    ::ll::UntypedStorage<4, 8>  mUnk1319d9;
-    ::ll::UntypedStorage<8, 16> mUnkc43e8c;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnka07b43;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnke23120;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk438f53;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkb671fe;
+    ::ll::UntypedStorage<4, 8>                     mUnkbd74d8;
+    ::ll::UntypedStorage<8, 16>                    mUnk66630a;
+    ::ll::UntypedStorage<8, 16>                    mUnk6c2757;
+    ::ll::UntypedStorage<8, 16>                    mUnkd798c6;
+    ::ll::UntypedStorage<8, 16>                    mUnkb4126b;
+    ::ll::UntypedStorage<4, 8>                     mUnka6a42a;
+    ::ll::UntypedStorage<4, 8>                     mUnk834307;
+    ::ll::UntypedStorage<8, 16>                    mUnk8ec6a1;
+    ::ll::UntypedStorage<8, 16>                    mUnk81ed37;
+    ::ll::UntypedStorage<4, 8>                     mUnk30723a;
+    ::ll::UntypedStorage<4, 8>                     mUnkac48e9;
+    ::ll::UntypedStorage<8, 16>                    mUnkc444fc;
+    ::ll::UntypedStorage<4, 8>                     mUnke1326f;
+    ::ll::UntypedStorage<4, 8>                     mUnk5b0e63;
+    ::ll::UntypedStorage<8, 16>                    mUnk6a1105;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk88e254;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(24, 32)> mUnkc3d6b1;
+    ::ll::UntypedStorage<4, 8>                     mUnka14caa;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnka01044;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnka2fd37;
+    ::ll::UntypedStorage<4, 8>                     mUnk4546b9;
+    ::ll::UntypedStorage<4, 8>                     mUnk5df082;
+    ::ll::UntypedStorage<4, 8>                     mUnke2f6d1;
+    ::ll::UntypedStorage<8, 16>                    mUnk7fc4c0;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(24, 32)> mUnke5b78e;
+    ::ll::UntypedStorage<4, 8>                     mUnk5c09db;
+    ::ll::UntypedStorage<1, 2>                     mUnk51f3e9;
+    ::ll::UntypedStorage<1, 2>                     mUnk18046e;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk36f6ca;
+    ::ll::UntypedStorage<4, 8>                     mUnkb77d7f;
+    ::ll::UntypedStorage<8, 16>                    mUnka93e42;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RTCOutboundRtpStreamStats& operator=(RTCOutboundRtpStreamStats const&);
-    RTCOutboundRtpStreamStats();
 
 public:
     // virtual functions
@@ -75,9 +70,16 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI RTCOutboundRtpStreamStats(::webrtc::RTCOutboundRtpStreamStats const&);
-
     MCNAPI RTCOutboundRtpStreamStats(::std::string id, ::webrtc::Timestamp timestamp);
+
+    MCNAPI RTCOutboundRtpStreamStats(::webrtc::RTCOutboundRtpStreamStats const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTCOutboundRtpStreamStats& operator=(RTCOutboundRtpStreamStats const&);
+    RTCOutboundRtpStreamStats();
     // NOLINTEND
 
 public:
@@ -89,15 +91,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::RTCOutboundRtpStreamStats const&);
+    MCNAPI void* $constructor(::std::string id, ::webrtc::Timestamp timestamp);
 
-    MCNAPI void* $ctor(::std::string id, ::webrtc::Timestamp timestamp);
+    MCNAPI void* $constructor(::webrtc::RTCOutboundRtpStreamStats const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -108,8 +110,6 @@ public:
     MCNAPI ::std::unique_ptr<::webrtc::RTCStats> $copy() const;
 
     MCNAPI char const* $type() const;
-
-
     // NOLINTEND
 
 public:

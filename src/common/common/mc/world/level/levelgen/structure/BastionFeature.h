@@ -23,12 +23,8 @@ class BastionFeature : public ::StructureFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeIdType>> mAllowedBiomes;
+    ::std::vector<::BiomeIdType> mAllowedBiomes;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BastionFeature();
 
 public:
     // virtual functions
@@ -63,6 +59,8 @@ public:
         ::ChunkPos const& chunkPos,
         ::IPreliminarySurfaceProvider const&
     ) /*override*/;
+
+    virtual ~BastionFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -72,9 +70,23 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BastionFeature();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(uint seed, ::BaseGameVersion const& baseGameVersion);
+    MCNAPI void* $constructor(uint seed, ::BaseGameVersion const& baseGameVersion);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -92,7 +104,8 @@ public:
         ::std::optional<::HashedString> const& biomeTag
     );
 
-    MCAPI bool $isFeatureChunk(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isFeatureChunk(
         ::BiomeSource const& biomeSource,
         ::Random&            random,
         ::ChunkPos const&    chunkPos,
@@ -110,8 +123,6 @@ public:
         ::ChunkPos const& chunkPos,
         ::IPreliminarySurfaceProvider const&
     );
-
-
     // NOLINTEND
 
 public:

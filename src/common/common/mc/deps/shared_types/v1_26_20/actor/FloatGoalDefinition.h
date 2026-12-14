@@ -16,9 +16,9 @@ struct FloatGoalDefinition : public ::SharedTypes::BaseGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>  mSinkWithPassengers;
-    ::ll::TypedStorage<4, 4, float> mChancePerTickToFloat;
-    ::ll::TypedStorage<4, 4, float> mTimeUnderwaterToDismountPassengers;
+    bool  mSinkWithPassengers;
+    float mChancePerTickToFloat;
+    float mTimeUnderwaterToDismountPassengers;
     // NOLINTEND
 
 public:
@@ -30,7 +30,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

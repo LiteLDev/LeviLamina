@@ -6,8 +6,12 @@
 #include "mc/deps/cereal/ResultCode.h"
 #include "mc/deps/cereal/schema/SchemaRWType.h"
 #include "mc/deps/cereal/schema/SchemaReader.h"
-#include "mc/platform/Result.h"
 #include "mc/util/JsonDocumentParseResult.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+// clang-format on
 
 namespace cereal {
 
@@ -23,20 +27,13 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<
-            8,
-            8,
-            ::rapidjson::GenericValue<
-                ::rapidjson::UTF8<char>,
-                ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>> const*>
-            mValue;
-        ::ll::TypedStorage<
-            8,
-            8,
-            ::rapidjson::GenericMemberIterator<
-                1,
-                ::rapidjson::UTF8<char>,
-                ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>>>
+        ::rapidjson::GenericValue<
+            ::rapidjson::UTF8<char>,
+            ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>> const* mValue;
+        ::rapidjson::GenericMemberIterator<
+            1,
+            ::rapidjson::UTF8<char>,
+            ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>>
             mIt;
         // NOLINTEND
     };
@@ -44,21 +41,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::cereal::StrictRapidJSONSchemaReader::State>> mState;
-    ::ll::TypedStorage<
-        8,
-        96,
-        ::rapidjson::GenericDocument<
-            ::rapidjson::UTF8<char>,
-            ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
-            ::rapidjson::CrtAllocator>>
-                                                                        mDoc;
-    ::ll::TypedStorage<4, 4, ::Core::JsonUtil::JsonDocumentParseResult> mParseResult;
+    ::std::vector<::cereal::StrictRapidJSONSchemaReader::State> mState;
+    ::rapidjson::GenericDocument<
+        ::rapidjson::UTF8<char>,
+        ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
+        ::rapidjson::CrtAllocator>
+                                              mDoc;
+    ::Core::JsonUtil::JsonDocumentParseResult mParseResult;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StrictRapidJSONSchemaReader();
 
 public:
     // virtual functions
@@ -95,8 +85,15 @@ public:
 
     virtual ::Bedrock::Result<::std::string> asString(uint64 maxInputLength) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::Bedrock::Result<void>
     asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::Bedrock::Result<void>
+    asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength) /*override*/;
+#endif
 
     virtual ::std::optional<bool> additionalDataAsBool() /*override*/;
 
@@ -116,37 +113,49 @@ public:
 
     virtual void pop() /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~StrictRapidJSONSchemaReader() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~StrictRapidJSONSchemaReader() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI explicit StrictRapidJSONSchemaReader(::std::string_view data);
-
     MCNAPI explicit StrictRapidJSONSchemaReader(
         ::rapidjson::GenericValue<
             ::rapidjson::UTF8<char>,
             ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>> const& value
     );
+
+    MCNAPI explicit StrictRapidJSONSchemaReader(::std::string_view data);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StrictRapidJSONSchemaReader();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string_view data);
-
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::rapidjson::GenericValue<
             ::rapidjson::UTF8<char>,
             ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>> const& value
     );
+
+    MCNAPI void* $constructor(::std::string_view data);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -184,8 +193,15 @@ public:
 
     MCNAPI ::Bedrock::Result<::std::string> $asString(uint64 maxInputLength);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::Result<void>
     $asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Result<void>
+    $asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength);
+#endif
 
     MCNAPI ::std::optional<bool> $additionalDataAsBool();
 
@@ -204,8 +220,6 @@ public:
     MCNAPI void $pushElement(uint64 index);
 
     MCNAPI void $pop();
-
-
     // NOLINTEND
 
 public:

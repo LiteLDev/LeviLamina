@@ -3,30 +3,37 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/ContainerID.h"
 #include "mc/world/containers/managers/models/ContainerManagerModel.h"
 #include "mc/world/level/BlockPos.h"
 
 // auto generated forward declare list
 // clang-format off
 class ContainerScreenContext;
+#if defined(LL_PLAT_A)
+class ItemDescriptor;
+#endif
+#if !defined(LL_PLAT_S)
 class ItemInstance;
+#endif
 class ItemStack;
+class Player;
 // clang-format on
 
 class BrewingStandContainerManagerModel : public ::ContainerManagerModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mBlockPos;
-    ::ll::TypedStorage<4, 4, int>         mLastTickCount;
-    ::ll::TypedStorage<4, 4, int>         mLastFuelAmount;
-    ::ll::TypedStorage<4, 4, int>         mLastFuelTotal;
+    ::BlockPos mBlockPos;
+    int        mLastTickCount;
+    int        mLastFuelAmount;
+    int        mLastFuelTotal;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BrewingStandContainerManagerModel() /*override*/ = default;
+    virtual ~BrewingStandContainerManagerModel() /*override*/;
 
     virtual ::std::vector<::ItemStack> getItemCopies() const /*override*/;
 
@@ -46,9 +53,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void fireItemAcquiredEvent(::ItemInstance const& item, int count);
+#if defined(LL_PLAT_A)
+    MCNAPI BrewingStandContainerManagerModel(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
 
+#if !defined(LL_PLAT_S)
+    MCNAPI void fireItemAcquiredEvent(::ItemInstance const& item, int count);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void firePotionBrewedEvent(::ItemDescriptor const& item, int count);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI int getBrewProgress(int max);
 
     MCNAPI int getBubbleProgress(int);
@@ -57,6 +74,34 @@ public:
 
     MCNAPI bool isFinished(int& outputId, int& outputAuxValue, int outputSlot);
 #endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BrewingStandContainerManagerModel(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BrewingStandContainerManagerModel();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ContainerID containerId, ::Player& player, ::BlockPos const& blockPos);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -75,8 +120,6 @@ public:
     MCNAPI void $broadcastChanges();
 
     MCNAPI ::ContainerScreenContext $_postInit();
-
-
     // NOLINTEND
 
 public:

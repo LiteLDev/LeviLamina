@@ -12,6 +12,7 @@ struct GameRuleId;
 // clang-format on
 
 namespace GameRuleUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void setGameRule(

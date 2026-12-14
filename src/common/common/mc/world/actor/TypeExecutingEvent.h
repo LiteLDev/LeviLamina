@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class TypeExecutingEvent : int {
-    Block = 0,
-    Item  = 1,
-    None  = 2,
+    BLOCK = 0,
+    ITEM  = 1,
+    NONE  = 2,
 };

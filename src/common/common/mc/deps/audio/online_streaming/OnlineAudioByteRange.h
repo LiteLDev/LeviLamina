@@ -14,9 +14,12 @@ public:
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     OnlineAudioByteRange& operator=(OnlineAudioByteRange const&);
-    OnlineAudioByteRange(OnlineAudioByteRange const&);
     OnlineAudioByteRange();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Audio

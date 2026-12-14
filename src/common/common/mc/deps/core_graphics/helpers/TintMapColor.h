@@ -9,12 +9,16 @@ class TintMapColor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 64, ::std::array<::mce::Color, 4>> colors;
+    ::std::array<::mce::Color, 4> colors;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator!=(::TintMapColor const& rhs) const;
+#endif
+
     MCNAPI bool operator==(::TintMapColor const& rhs) const;
     // NOLINTEND
 };

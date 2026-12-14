@@ -4,6 +4,11 @@
 
 namespace EduCloud {
 
-enum class UploadWorldProgress : int {};
+enum class UploadWorldProgress : int {
+    Starting  = 0,
+    Packaging = 1,
+    Uploading = 2,
+    Completed = 3,
+};
 
 }

@@ -16,9 +16,9 @@ struct MoveToRandomBlockGoalDefinition : public ::SharedTypes::BaseGoalDefinitio
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float> mSpeedMultiplier;
-    ::ll::TypedStorage<4, 4, float> mWithinRadius;
-    ::ll::TypedStorage<4, 4, float> mBlockDistance;
+    float mSpeedMultiplier;
+    float mWithinRadius;
+    float mBlockDistance;
     // NOLINTEND
 
 public:
@@ -30,7 +30,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

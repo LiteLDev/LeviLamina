@@ -4,6 +4,10 @@
 
 namespace dragon::materials {
 
-enum class PassProgramType : int {};
+enum class PassProgramType : int {
+    VertexOnly        = 0,
+    VertexAndFragment = 1,
+    Compute           = 2,
+};
 
 }

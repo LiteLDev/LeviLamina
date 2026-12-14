@@ -6,6 +6,14 @@ struct ClientCacheStatusPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mEnabled;
+    bool mEnabled;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientCacheStatusPacketPayload() = default;
+
+    explicit ClientCacheStatusPacketPayload(bool);
     // NOLINTEND
 };

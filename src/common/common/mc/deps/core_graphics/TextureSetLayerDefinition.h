@@ -19,35 +19,71 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 120, ::std::variant<::ResourceLocationPair, ::ColorChannel, ::mce::Color>> mData;
-    ::ll::TypedStorage<1, 1, ::cg::TextureSetLayerType>                                              mLayerType;
+    ::std::variant<::ResourceLocationPair, ::ColorChannel, ::mce::Color> mData;
+    ::cg::TextureSetLayerType                                            mLayerType;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
 public:
-    // prevent constructor by default
-    TextureSetLayerDefinition();
-
+    // virtual functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    virtual ~TextureSetLayerDefinition() /*override*/;
 #endif
+
+#if defined(LL_PLAT_A)
+    virtual ~TextureSetLayerDefinition() /*override*/ = default;
+#endif
+    // NOLINTEND
+
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI TextureSetLayerDefinition(
         ::cg::TextureSetLayerType const&                                            type,
         ::std::variant<::ResourceLocationPair, ::ColorChannel, ::mce::Color> const& var
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _setValue(::std::variant<::ResourceLocationPair, ::ColorChannel, ::mce::Color> const& var);
+
+    MCNAPI ::cg::TextureSetLayerType const& getLayerType() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::optional<::std::string> hasValidationError() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isColor() const;
+
+    MCNAPI bool isColorChannel() const;
+
+    MCNAPI bool isResourceLocation() const;
+
+    MCNAPI bool isUniform() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TextureSetLayerDefinition() = default;
+
+#if defined(LL_PLAT_S)
+    TextureSetLayerDefinition(
+        ::cg::TextureSetLayerType const&                                            type,
+        ::std::variant<::ResourceLocationPair, ::ColorChannel, ::mce::Color> const& var
+    );
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::cg::TextureSetLayerType const&                                            type,
         ::std::variant<::ResourceLocationPair, ::ColorChannel, ::mce::Color> const& var
     );
@@ -57,15 +93,17 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

@@ -7,15 +7,16 @@
 #include "mc/certificates/identity/IEduSsoStrategy.h"
 #include "mc/certificates/identity/SsoPromptMode.h"
 #include "mc/deps/identity/edu_common/EduResourceType.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
-struct AccessTokenInfo;
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Identity { class IEduAuth; }
 namespace Identity { struct AuthError; }
 namespace Identity { struct AuthToken; }
+namespace Identity { struct ISettingStorageStrategy; }
 namespace Json { class Value; }
+struct AccessTokenInfo;
 // clang-format on
 
 namespace Identity::Strategies {
@@ -24,16 +25,10 @@ class EduHeadlessSso : public ::Identity::IEduSsoStrategy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk4d3a6b;
-    ::ll::UntypedStorage<8, 16> mUnk42db5a;
-    ::ll::UntypedStorage<8, 8>  mUnkbb0bee;
+    ::ll::UntypedStorage<8, 16> mUnk67de5f;
+    ::ll::UntypedStorage<8, 16> mUnkbb05bb;
+    ::ll::UntypedStorage<8, 8>  mUnke19567;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    EduHeadlessSso& operator=(EduHeadlessSso const&);
-    EduHeadlessSso(EduHeadlessSso const&);
-    EduHeadlessSso();
 
 public:
     // virtual functions
@@ -65,6 +60,20 @@ public:
     virtual void resetAuthentication(::Identity::IEduAuth&, bool) /*override*/;
 
     virtual bool isDemoConversion() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit EduHeadlessSso(::Identity::ISettingStorageStrategy&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EduHeadlessSso& operator=(EduHeadlessSso const&);
+    EduHeadlessSso();
+    EduHeadlessSso(EduHeadlessSso const&);
     // NOLINTEND
 };
 

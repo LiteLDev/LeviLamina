@@ -3,19 +3,21 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/crypto/asymmetric/system/System.h"
-#include "mc/platform/brstd/future.h"
 
 // auto generated forward declare list
 // clang-format off
 class IMinecraftServiceKeySource;
 class TaskGroup;
 class WebKey;
+namespace Bedrock::Http { struct Url; }
+namespace Bedrock::Threading { template <typename T0> class Async; }
+#if defined(LL_PLAT_S)
+namespace brstd { template <typename T0> class future; }
+#endif
 struct MinecraftServiceKeyInfo;
 struct MinecraftServiceKeysMetadata;
-namespace Bedrock::Http { struct Url; }
 // clang-format on
 
 class MinecraftServiceKeyManager : public ::Bedrock::EnableNonOwnerReferences {
@@ -30,52 +32,54 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk1d5c9f;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 16)> mUnk99affa;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         BlockingInitRecursiveContext& operator=(BlockingInitRecursiveContext const&);
-        BlockingInitRecursiveContext(BlockingInitRecursiveContext const&);
         BlockingInitRecursiveContext();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 336> mUnkeed942;
-    ::ll::UntypedStorage<8, 8>   mUnkb1e41f;
-    ::ll::UntypedStorage<8, 8>   mUnkd5789e;
-    ::ll::UntypedStorage<8, 64>  mUnkef6aa1;
-    ::ll::UntypedStorage<8, 48>  mUnk5a4b2b;
-    ::ll::UntypedStorage<8, 64>  mUnk72453e;
-    ::ll::UntypedStorage<8, 32>  mUnk3164ca;
-    ::ll::UntypedStorage<8, 8>   mUnkd6fb1a;
-    ::ll::UntypedStorage<8, 32>  mUnk60bc56;
-    ::ll::UntypedStorage<1, 1>   mUnk349f6c;
-    ::ll::UntypedStorage<8, 8>   mUnk227437;
-    ::ll::UntypedStorage<8, 64>  mUnk65f124;
-    ::ll::UntypedStorage<8, 64>  mUnkc82f81;
-    ::ll::UntypedStorage<8, 64>  mUnka7fbba;
-    ::ll::UntypedStorage<8, 64>  mUnk9aef44;
-    ::ll::UntypedStorage<8, 8>   mUnka7c2a2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(336, 240)>                  mUnke13771;
+    ::ll::UntypedStorage<8, 8>                                        mUnk863dbb;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(8, 144)> LL_PLATVAL_CA(mUnkc227ce, mUnk6efa63);
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                    mUnk2518e7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>                    mUnkc73bc5;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)>                    mUnkb4c390;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk2e5d93;
+    ::ll::UntypedStorage<8, 8>                                        mUnkd6fb1a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                    mUnk97e3ad;
+    ::ll::UntypedStorage<1, 1>                                        mUnka82c6f;
+    ::ll::UntypedStorage<8, 8>                                        mUnk4b8119;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkee6eeb;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnkcb3e17;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk5adca0;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(64, 48)> mUnk9da30e;
+    ::ll::UntypedStorage<8, 8>                                        mUnk731629;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftServiceKeyManager& operator=(MinecraftServiceKeyManager const&);
-    MinecraftServiceKeyManager(MinecraftServiceKeyManager const&);
-    MinecraftServiceKeyManager();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecraftServiceKeyManager() /*override*/ = default;
+    virtual ~MinecraftServiceKeyManager() /*override*/;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MinecraftServiceKeyManager(::std::unique_ptr<::IMinecraftServiceKeySource> keySource);
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI MinecraftServiceKeyManager(
         ::std::unique_ptr<::IMinecraftServiceKeySource>                                                 keySource,
         ::std::function<int64()>                                                                        timeFn,
@@ -86,8 +90,9 @@ public:
             ::std::optional<::std::unordered_map<::std::string, ::WebKey>>>(::TaskGroup&, ::std::string const&, bool)>
             keysFn
     );
+#endif
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI void _blockingInitRecursive(
         ::MinecraftServiceKeyInfo                                                     keyFetchResult,
         ::std::shared_ptr<::MinecraftServiceKeyManager::BlockingInitRecursiveContext> context
@@ -98,13 +103,25 @@ public:
 
     MCNAPI void _updateTrustedKeys();
 
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI ::brstd::future<bool> blockingInit();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const& getIssuer() const;
 #endif
 
     MCNAPI ::MinecraftServiceKeyInfo getKeyInfo() const;
 
     MCNAPI ::Bedrock::Threading::Async<::MinecraftServiceKeyInfo> getKeysIfWeDontAlreadyHaveThem();
+
+#if defined(LL_PLAT_A)
+    MCNAPI int64 getRoughTimeCorrectionSeconds() const;
+
+    MCNAPI bool hasRetrievedTrustedKeys() const;
+
+    MCNAPI void init();
+#endif
 
     MCNAPI bool onTick();
 
@@ -116,9 +133,14 @@ public:
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_A)
+    explicit MinecraftServiceKeyManager(::std::unique_ptr<::IMinecraftServiceKeySource> keySource);
+#endif
+
+#if defined(LL_PLAT_A)
+    MinecraftServiceKeyManager(
         ::std::unique_ptr<::IMinecraftServiceKeySource>                                                 keySource,
         ::std::function<int64()>                                                                        timeFn,
         ::std::function<::Bedrock::Threading::Async<::Bedrock::Http::Url>()>                            urlFn,
@@ -128,5 +150,49 @@ public:
             ::std::optional<::std::unordered_map<::std::string, ::WebKey>>>(::TaskGroup&, ::std::string const&, bool)>
             keysFn
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftServiceKeyManager& operator=(MinecraftServiceKeyManager const&);
+    MinecraftServiceKeyManager();
+    MinecraftServiceKeyManager(MinecraftServiceKeyManager const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::unique_ptr<::IMinecraftServiceKeySource> keySource);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::unique_ptr<::IMinecraftServiceKeySource>                                                 keySource,
+        ::std::function<int64()>                                                                        timeFn,
+        ::std::function<::Bedrock::Threading::Async<::Bedrock::Http::Url>()>                            urlFn,
+        ::std::function<::Bedrock::Threading::Async<
+            ::std::optional<::MinecraftServiceKeysMetadata>>(::TaskGroup&, ::std::string const&, bool)> metadataFn,
+        ::std::function<::Bedrock::Threading::Async<
+            ::std::optional<::std::unordered_map<::std::string, ::WebKey>>>(::TaskGroup&, ::std::string const&, bool)>
+            keysFn
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

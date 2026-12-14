@@ -16,7 +16,13 @@ class IRenderContext {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~IRenderContext() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IRenderContext();
+#endif
 
     virtual ::dragon::atlas::IAtlasUserOperations& getFrontend() = 0;
 
@@ -25,6 +31,14 @@ public:
 
     virtual void
     renderDollToTile(::dragon::atlas::AtlasTileHandle const& tile, ::GeometryAtlas::PaperDollData const& data) = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

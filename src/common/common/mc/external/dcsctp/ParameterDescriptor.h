@@ -2,21 +2,31 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/external/webrtc/ArrayView.h"
+
 namespace dcsctp {
 
 struct ParameterDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2>  mUnkbdd917;
-    ::ll::UntypedStorage<8, 16> mUnk73213b;
+    ::ll::UntypedStorage<2, 2>  mUnk82554d;
+    ::ll::UntypedStorage<8, 16> mUnkf8854d;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ParameterDescriptor(ushort, ::webrtc::ArrayView<uchar const>);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ParameterDescriptor& operator=(ParameterDescriptor const&);
-    ParameterDescriptor(ParameterDescriptor const&);
     ParameterDescriptor();
+    // NOLINTEND
 };
 
 } // namespace dcsctp

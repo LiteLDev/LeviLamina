@@ -3,7 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/Mob.h"
 #include "mc/world/actor/monster/HumanoidMonster.h"
+#include "mc/world/actor/monster/Monster.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,10 +20,6 @@ struct ActorDefinitionIdentifier;
 
 class Pillager : public ::HumanoidMonster {
 public:
-    // prevent constructor by default
-    Pillager();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool isDarkEnoughToSpawn() const /*override*/;
@@ -28,6 +27,8 @@ public:
     virtual void readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) /*override*/;
 
     virtual float _getWalkTargetValue(::BlockPos const& pos) /*override*/;
+
+    virtual ~Pillager() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -41,9 +42,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Pillager();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -58,8 +65,6 @@ public:
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
     MCNAPI float $_getWalkTargetValue(::BlockPos const& pos);
-
-
     // NOLINTEND
 
 public:

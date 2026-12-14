@@ -13,6 +13,7 @@ namespace Util::Agent { struct SimulatedMoveResult; }
 // clang-format on
 
 namespace Util::Agent {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Vec3

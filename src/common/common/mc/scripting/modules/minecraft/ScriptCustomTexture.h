@@ -16,13 +16,19 @@ struct ScriptCustomTexture {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mTexturePath;
-    ::ll::TypedStorage<4, 8, ::Vec2>         mIconSize;
+    ::std::string mTexturePath;
+    ::Vec2        mIconSize;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI float getIconHeight() const;
+
+    MCNAPI float getIconWidth() const;
+#endif
+
     MCNAPI void setIconHeight(float height);
 
     MCNAPI void setIconWidth(float width);

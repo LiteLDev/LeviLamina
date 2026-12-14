@@ -16,20 +16,16 @@ class DeferredCommand : public ::DeferredCommandBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandContext>> mContext;
-    ::ll::TypedStorage<1, 1, bool>                                mSuppressOutput;
-    ::ll::TypedStorage<1, 1, bool>                                mIsRequest;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::MCRESULT)>>  mCallback;
+    ::std::unique_ptr<::CommandContext> mContext;
+    bool                                mSuppressOutput;
+    bool                                mIsRequest;
+    ::std::function<void(::MCRESULT)>   mCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DeferredCommand();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DeferredCommand() /*override*/ = default;
+    virtual ~DeferredCommand() /*override*/;
 
     virtual void execute(::MinecraftCommands& commands) /*override*/;
     // NOLINTEND
@@ -37,31 +33,58 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI DeferredCommand(
         ::std::unique_ptr<::CommandContext> context,
         bool                                suppressOutput,
         bool                                isRequest,
         ::std::function<void(::MCRESULT)>   callback
     );
+#endif
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // special member functions without symbols
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_A)
+    DeferredCommand(
         ::std::unique_ptr<::CommandContext> context,
         bool                                suppressOutput,
         bool                                isRequest,
         ::std::function<void(::MCRESULT)>   callback
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeferredCommand();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::unique_ptr<::CommandContext> context,
+        bool                                suppressOutput,
+        bool                                isRequest,
+        ::std::function<void(::MCRESULT)>   callback
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $execute(::MinecraftCommands& commands);
-
-
     // NOLINTEND
 
 public:

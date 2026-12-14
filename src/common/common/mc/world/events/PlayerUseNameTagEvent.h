@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/safety/RedactableString.h"
 
@@ -15,9 +16,43 @@ struct PlayerUseNameTagEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>>                           mPlayer;
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>>                           mEntityNamed;
-    ::ll::TypedStorage<8, 80, ::std::optional<::Bedrock::Safety::RedactableString>> mPreviousName;
-    ::ll::TypedStorage<8, 72, ::Bedrock::Safety::RedactableString>                  mNewName;
+    ::WeakRef<::EntityContext>                           mPlayer;
+    ::WeakRef<::EntityContext>                           mEntityNamed;
+    ::std::optional<::Bedrock::Safety::RedactableString> mPreviousName;
+    ::Bedrock::Safety::RedactableString                  mNewName;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PlayerUseNameTagEvent(::PlayerUseNameTagEvent const&);
+
+    MCNAPI ~PlayerUseNameTagEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    PlayerUseNameTagEvent& operator=(PlayerUseNameTagEvent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::PlayerUseNameTagEvent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

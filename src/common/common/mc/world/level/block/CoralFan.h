@@ -4,7 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
-#include "mc/deps/core/utility/optional_ref.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/FoliageBlock.h"
 
 // auto generated forward declare list
@@ -17,18 +17,15 @@ class BlockSource;
 class GetCollisionShapeInterface;
 class IConstBlockSource;
 namespace BlockEvents { class BlockPlaceEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class CoralFan : public ::FoliageBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString const> mDeadVersion;
+    ::HashedString const mDeadVersion;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CoralFan();
 
 public:
     // virtual functions
@@ -56,7 +53,7 @@ public:
 
     virtual void checkAlive(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
 
-    virtual ~CoralFan() /*override*/;
+    virtual ~CoralFan() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -64,19 +61,29 @@ public:
     // NOLINTBEGIN
     MCNAPI CoralFan(::std::string const& nameId, int id, ::HashedString const& deadVersion);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::HashedString const& getDeadVersion() const;
+#endif
+
     MCNAPI void onPlaceBase(::BlockEvents::BlockPlaceEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CoralFan();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::HashedString const& deadVersion);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::HashedString const& deadVersion);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -95,15 +102,14 @@ public:
 
     MCNAPI bool $isLavaBlocking() const;
 
-    MCAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 
     MCNAPI bool $checkIsPathable(::Actor& entity, ::BlockPos const& lastPathPos, ::BlockPos const& pathPos) const;
 
     MCNAPI bool $mayPlaceOn(::BlockSource& region, ::BlockPos const& pos) const;
 
-    MCAPI void $checkAlive(::BlockSource& region, ::BlockPos const& pos) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $checkAlive(::BlockSource& region, ::BlockPos const& pos) const;
     // NOLINTEND
 
 public:

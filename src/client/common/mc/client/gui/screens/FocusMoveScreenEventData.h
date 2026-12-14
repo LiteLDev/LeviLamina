@@ -6,6 +6,6 @@ struct FocusMoveScreenEventData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, float[2]> position;
+    float position[2];
     // NOLINTEND
 };

@@ -16,9 +16,25 @@ class ClientAudioContentRegistrationSynchronizer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::std::unique_ptr<::IAudioContentRegistrationProvider>>>
-                                                                             mAudioContentRegistrationProvider;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::PacketSender>> mPacketSender;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::AudioContentId>>        mSentAudioContentIds;
+    ::gsl::not_null<::std::unique_ptr<::IAudioContentRegistrationProvider>> mAudioContentRegistrationProvider;
+    ::Bedrock::NotNullNonOwnerPtr<::PacketSender>                           mPacketSender;
+    ::std::unordered_set<::AudioContentId>                                  mSentAudioContentIds;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ClientAudioContentRegistrationSynchronizer(
+        ::std::unique_ptr<::IAudioContentRegistrationProvider>,
+        ::Bedrock::NotNullNonOwnerPtr<::PacketSender> const&
+    );
+
+    ~ClientAudioContentRegistrationSynchronizer() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ClientAudioContentRegistrationSynchronizer();
     // NOLINTEND
 };

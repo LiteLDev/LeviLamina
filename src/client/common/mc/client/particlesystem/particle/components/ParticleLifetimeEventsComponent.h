@@ -3,16 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/particlesystem/particle/components/EffectComponentBase.h"
 #include "mc/client/particlesystem/particle/components/ParticleLifetimeComponentBase.h"
 #include "mc/deps/core/string/HashedString.h"
 
 // auto generated forward declare list
 // clang-format off
-struct ConstDeserializeDataParams;
 namespace Json { class Value; }
 namespace ParticleSystem { class ComponentAccessParticleEmitter; }
 namespace ParticleSystem { struct CommonParticle; }
 namespace SharedTypes::v1_20_80 { struct ParticleEffectComponent; }
+struct ConstDeserializeDataParams;
 // clang-format on
 
 namespace ParticleSystem {
@@ -21,10 +22,9 @@ class ParticleLifetimeEventsComponent : public ::ParticleSystem::ParticleLifetim
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>> mCreationEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::HashedString>> mExpirationEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::std::chrono::nanoseconds, ::std::vector<::HashedString>>>>
-        mTimelineEvents;
+    ::std::vector<::HashedString>                                                         mCreationEvents;
+    ::std::vector<::HashedString>                                                         mExpirationEvents;
+    ::std::vector<::std::pair<::std::chrono::nanoseconds, ::std::vector<::HashedString>>> mTimelineEvents;
     // NOLINTEND
 
 public:
@@ -52,12 +52,22 @@ public:
         ::std::chrono::nanoseconds const                  lastAge,
         ::std::chrono::nanoseconds                        age
     ) /*override*/;
+
+    virtual ~ParticleLifetimeEventsComponent() /*override*/ = default;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void _parseEvent(::Json::Value const& event, ::std::vector<::HashedString>& eventList);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -85,6 +95,14 @@ public:
         ::std::chrono::nanoseconds const                  lastAge,
         ::std::chrono::nanoseconds                        age
     );
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

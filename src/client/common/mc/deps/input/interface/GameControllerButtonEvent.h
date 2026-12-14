@@ -9,8 +9,8 @@ struct GameControllerButtonEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                         id;
-    ::ll::TypedStorage<4, 4, ::GameControllerButtonState> state;
-    ::ll::TypedStorage<1, 1, bool>                        allowRemapping;
+    int                         id;
+    ::GameControllerButtonState state;
+    bool                        allowRemapping;
     // NOLINTEND
 };

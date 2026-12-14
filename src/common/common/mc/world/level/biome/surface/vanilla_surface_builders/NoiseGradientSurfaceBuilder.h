@@ -17,7 +17,7 @@ class NoiseGradientSurfaceBuilder : public ::ISurfaceBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LevelSeed64> mLevelSeed;
+    ::LevelSeed64 mLevelSeed;
     // NOLINTEND
 
 public:
@@ -36,30 +36,41 @@ public:
     ) const /*override*/;
 
     virtual bool getUsesDepthValue() const /*override*/;
+
+    virtual ~NoiseGradientSurfaceBuilder() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NoiseGradientSurfaceBuilder() = default;
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCAPI void $initBuilder(::LevelSeed64 levelSeed);
-#else // LL_PLAT_C
-    MCFOLD void $initBuilder(::LevelSeed64 levelSeed);
-#endif
+    LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI) void $initBuilder(::LevelSeed64 levelSeed);
 
-    MCAPI void $initBiomeSurface(::SurfaceBuilderData& surfaceBuilderData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $initBiomeSurface(::SurfaceBuilderData& surfaceBuilderData) const;
 
-    MCAPI bool $isBestBuilder(::SurfaceBuilderData const& surfaceBuilderData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isBestBuilder(::SurfaceBuilderData const& surfaceBuilderData) const;
 
-    MCAPI void $buildSurfaceAt(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $buildSurfaceAt(
         ::ISurfaceBuilder::GlobalParameters const&,
         ::ISurfaceBuilder::SurfaceBuilderParameters const& surfaceBuilderParams,
         ::ISurfaceBuilder::PerColumnParameters const&      columnParams
     ) const;
 
     MCNAPI bool $getUsesDepthValue() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

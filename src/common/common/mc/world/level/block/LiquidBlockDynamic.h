@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/LiquidBlockBase.h"
 
 // auto generated forward declare list
@@ -20,19 +21,15 @@ class LiquidBlockDynamic : public ::LiquidBlockBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::LiquidBlock const&> mLiquidBlock;
+    ::LiquidBlock const& mLiquidBlock;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LiquidBlockDynamic& operator=(LiquidBlockDynamic const&);
-    LiquidBlockDynamic(LiquidBlockDynamic const&);
-    LiquidBlockDynamic();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void entityInside(::BlockSource& region, ::BlockPos const& pos, ::Actor& entity) const /*override*/;
+
+    virtual ~LiquidBlockDynamic() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -51,18 +48,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LiquidBlockDynamic& operator=(LiquidBlockDynamic const&);
+    LiquidBlockDynamic();
+    LiquidBlockDynamic(LiquidBlockDynamic const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void*
-    $ctor(::std::string const& nameId, int id, ::Material const& material, ::LiquidBlock const& liquidBlock);
+    $constructor(::std::string const& nameId, int id, ::Material const& material, ::LiquidBlock const& liquidBlock);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $entityInside(::BlockSource& region, ::BlockPos const& pos, ::Actor& entity) const;
-
-
     // NOLINTEND
 
 public:

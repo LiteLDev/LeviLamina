@@ -11,6 +11,7 @@ namespace Core { class Result; }
 // clang-format on
 
 namespace Core {
+
 // functions
 // NOLINTBEGIN
 MCNAPI ::Core::Result transferDirectory(
@@ -24,7 +25,11 @@ MCNAPI ::Core::Result transferDirectory(
 
 // static variables
 // NOLINTBEGIN
-#ifdef LL_PLAT_C
+MCNAPI ::std::add_lvalue_reference_t<char const[24]> COPY_FOLDER_SENTINEL_FILE();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[3]> FILE_SEPARATORS();
+
+#if !defined(LL_PLAT_A)
 MCNAPI ::std::string const& sLockBlobName();
 #endif
 

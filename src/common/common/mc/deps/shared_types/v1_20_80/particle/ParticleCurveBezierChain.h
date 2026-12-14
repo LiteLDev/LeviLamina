@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/ExpressionNode.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/shared_types/v1_20_80/particle/BezierChainNode.h"
+#endif
 #include "mc/deps/shared_types/v1_20_80/particle/BezierChainNodeMap.h"
 #include "mc/deps/shared_types/v1_20_80/particle/ParticleCurveBase.h"
 
@@ -13,20 +16,21 @@ struct ParticleCurveBezierChain : public ::SharedTypes::v1_20_80::ParticleCurveB
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                               mCurveType;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_20_80::BezierChainNodeMap> mNodeMap;
-    ::ll::TypedStorage<8, 48, ::SharedTypes::Legacy::ExpressionNode>       mInputExpr;
+    ::std::string                               mCurveType;
+    ::SharedTypes::v1_20_80::BezierChainNodeMap mNodeMap;
+    ::SharedTypes::Legacy::ExpressionNode       mInputExpr;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ParticleCurveBezierChain& operator=(ParticleCurveBezierChain const&);
-    ParticleCurveBezierChain();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~ParticleCurveBezierChain() /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~ParticleCurveBezierChain() /*override*/ = default;
+#endif
     // NOLINTEND
 
 public:
@@ -38,15 +42,21 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ParticleCurveBezierChain& operator=(ParticleCurveBezierChain const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_20_80::ParticleCurveBezierChain const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleCurveBezierChain const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

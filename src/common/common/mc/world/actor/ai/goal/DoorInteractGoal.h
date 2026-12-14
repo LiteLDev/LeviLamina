@@ -12,34 +12,29 @@
 class DoorBlock;
 class Mob;
 class Path;
+struct GoalId;
 // clang-format on
 
 class DoorInteractGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos>        mDoorPos;
-    ::ll::TypedStorage<8, 8, ::DoorBlock const*> mDoorBlock;
-    ::ll::TypedStorage<1, 1, bool>               mInitialToggledState;
-    ::ll::TypedStorage<1, 1, bool>               mMobOversized;
-    ::ll::TypedStorage<1, 1, bool>               mExited;
-    ::ll::TypedStorage<4, 4, float>              mDoorOpenDirX;
-    ::ll::TypedStorage<4, 4, float>              mDoorOpenDirZ;
-    ::ll::TypedStorage<1, 1, ::Direction::Type>  mEnterDirection;
-    ::ll::TypedStorage<1, 1, ::Direction::Type>  mExitDirection;
-    ::ll::TypedStorage<8, 8, ::Mob&>             mMob;
+    ::BlockPos         mDoorPos;
+    ::DoorBlock const* mDoorBlock;
+    bool               mInitialToggledState;
+    bool               mMobOversized;
+    bool               mExited;
+    float              mDoorOpenDirX;
+    float              mDoorOpenDirZ;
+    ::Direction::Type  mEnterDirection;
+    ::Direction::Type  mExitDirection;
+    ::Mob&             mMob;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DoorInteractGoal& operator=(DoorInteractGoal const&);
-    DoorInteractGoal(DoorInteractGoal const&);
-    DoorInteractGoal();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DoorInteractGoal() /*override*/ = default;
+    virtual ~DoorInteractGoal() /*override*/;
 
     virtual bool canUse() /*override*/;
 
@@ -55,7 +50,33 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DoorInteractGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+
     MCNAPI bool _doorBlocksPath() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _mobHasExited();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DoorInteractGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    DoorInteractGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DoorInteractGoal& operator=(DoorInteractGoal const&);
+    DoorInteractGoal();
+    DoorInteractGoal(DoorInteractGoal const&);
     // NOLINTEND
 
 public:
@@ -71,6 +92,22 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $canUse();
@@ -82,8 +119,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

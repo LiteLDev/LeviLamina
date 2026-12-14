@@ -17,8 +17,8 @@ struct CraftingCatalogCategory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_21_60::CraftingCatalogItemCategory>          mCategory;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_21_60::CraftingCatalogGroup>> mGroups;
+    ::SharedTypes::v1_21_60::CraftingCatalogItemCategory         mCategory;
+    ::std::vector<::SharedTypes::v1_21_60::CraftingCatalogGroup> mGroups;
     // NOLINTEND
 
 public:

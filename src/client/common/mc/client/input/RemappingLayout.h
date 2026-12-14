@@ -11,35 +11,31 @@
 // auto generated forward declare list
 // clang-format off
 class Keymapping;
-struct DuplicateKey;
+#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { class Subscription; }
+#endif
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
+struct DuplicateKey;
 // clang-format on
 
 class RemappingLayout {
 public:
     // RemappingLayout inner types define
+#if defined(LL_PLAT_C)
     using RefreshKeymappingPublisher =
         ::Bedrock::PubSub::Publisher<void(::std::optional<uint64>), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Keymapping>> mKeymappings;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Keymapping>> mDefaultMappings;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::shared_ptr<
-            ::Bedrock::PubSub::
-                Publisher<void(::std::optional<uint64>), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>>
-                                                         mRefreshKeymappingsPublisher;
-    ::ll::TypedStorage<8, 32, ::RemappingLayoutRawIndex> mLayoutRawIndex;
+    ::std::vector<::Keymapping> mKeymappings;
+    ::std::vector<::Keymapping> mDefaultMappings;
+    ::std::shared_ptr<
+        ::Bedrock::PubSub::Publisher<void(::std::optional<uint64>), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
+                              mRefreshKeymappingsPublisher;
+    ::RemappingLayoutRawIndex mLayoutRawIndex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RemappingLayout(RemappingLayout const&);
-    RemappingLayout();
 
 public:
     // virtual functions
@@ -73,27 +69,84 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RemappingLayout();
+#endif
+
     MCAPI void assignDefaultMapping(::std::vector<::Keymapping>&& newDefaultMapping);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void clearAllInstancesOfKey(int keyVal, ::RawInputType type);
+#endif
 
     MCNAPI void defaultKeyAtIndex(uint64 index);
 
     MCNAPI ::std::vector<::DuplicateKey> generateIndicesOfDuplicates() const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Keymapping const* getKeyMappingByRawInput(int rawKeyIndex, ::RawInputType rawKeyType) const;
+#endif
+
     MCAPI ::Keymapping const& getKeymappingByAction(::std::string_view action) const;
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::Keymapping const& getKeymappingByIndex(uint64 index) const;
+
+    MCNAPI uint64 getNumKeymappings() const;
+
+    MCNAPI ::RemappingLayoutRawIndex& getRawLayout();
+
+    MCNAPI ::RemappingLayoutRawIndex const& getRawLayout() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI ::RemappingLayout& operator=(::RemappingLayout const& other);
+#endif
 
-    MCAPI void setMapping(::std::string_view action, ::std::vector<int> const& keys);
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::PubSub::Subscription
+    registerRefreshKeymappingsListener(::std::function<void(::std::optional<uint64>)> callback);
 
-    MCAPI void unassignDuplicateKeys(uint64 index);
+    MCNAPI void resetToDefaultMapping();
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void setMapping(::std::string_view action, ::std::vector<int> const& keys);
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void unassignDuplicateKeys(uint64 index);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void unassignKey(::DuplicateKey duplicateKey);
+#endif
 
     MCNAPI void unassignKeyAtIndex(uint64 index);
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RemappingLayout() = default;
+#endif
+
+    RemappingLayout(::RemappingLayout const&) = default;
+
+#if defined(LL_PLAT_A)
+    ::RemappingLayout& operator=(::RemappingLayout const& other) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

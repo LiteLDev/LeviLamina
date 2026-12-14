@@ -15,7 +15,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SharedTypes::v1_21_100::LookMode> mLookMode;
+    ::SharedTypes::v1_21_100::LookMode mLookMode;
     // NOLINTEND
 };
 

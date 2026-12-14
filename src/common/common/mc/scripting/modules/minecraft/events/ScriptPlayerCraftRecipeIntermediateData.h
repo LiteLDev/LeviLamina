@@ -11,6 +11,7 @@
 // auto generated forward declare list
 // clang-format off
 class Dimension;
+class Player;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,10 +20,27 @@ struct ScriptPlayerCraftRecipeIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayer;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                             mItem;
-    ::ll::TypedStorage<8, 16, ::WeakRef<::Dimension>>                   mDimension;
-    ::ll::TypedStorage<4, 16, ::std::optional<::BlockPos>>              mBlockPos;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayer;
+    ::ItemStack                              mItem;
+    ::WeakRef<::Dimension>                   mDimension;
+    ::std::optional<::BlockPos>              mBlockPos;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerCraftRecipeIntermediateData(
+        ::Player const&,
+        ::ItemStack,
+        ::WeakRef<::Dimension>,
+        ::std::optional<::BlockPos>
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerCraftRecipeIntermediateData();
     // NOLINTEND
 };
 

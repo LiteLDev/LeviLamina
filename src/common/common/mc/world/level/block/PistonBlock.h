@@ -6,7 +6,6 @@
 #include "mc/world/Direction.h"
 #include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockSupportType.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,6 +14,7 @@ class BaseGameVersion;
 class Block;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class IConstBlockSource;
 class Vec3;
 namespace BlockEvents { class BlockPlaceEvent; }
@@ -33,12 +33,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::PistonBlock::Type> mType;
+    ::PistonBlock::Type mType;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PistonBlock();
 
 public:
     // virtual functions
@@ -74,6 +70,8 @@ public:
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
 
     virtual bool pushesUpFallingBlocks() const /*override*/;
+
+    virtual ~PistonBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -81,23 +79,35 @@ public:
     // NOLINTBEGIN
     MCNAPI PistonBlock(::std::string const& nameId, int id, ::PistonBlock::Type isSticky);
 
-    MCNAPI void _onStateChange(::BlockEvents::BlockStateChangeEvent const& eventData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _onStateChange(::BlockEvents::BlockStateChangeEvent const& eventData) const;
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
-    MCFOLD void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PistonBlock();
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI static ::std::add_lvalue_reference_t<::BlockPos const[]> ARM_DIRECTION_OFFSETS();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<::BlockPos const[6]> ARM_DIRECTION_OFFSETS();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::PistonBlock::Type isSticky);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::PistonBlock::Type isSticky);
     // NOLINTEND
 
 public:
@@ -135,8 +145,6 @@ public:
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
 
     MCNAPI bool $pushesUpFallingBlocks() const;
-
-
     // NOLINTEND
 
 public:

@@ -3,11 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/external/webrtc/NetworkBindingResult.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 namespace webrtc { class IPAddress; }
+#endif
 // clang-format on
 
 namespace webrtc {
@@ -24,34 +28,34 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnkd5e7a6;
-        ::ll::UntypedStorage<4, 4> mUnk633967;
-        ::ll::UntypedStorage<4, 4> mUnkd39bf2;
+        ::ll::UntypedStorage<4, 4> mUnkb6005e;
+        ::ll::UntypedStorage<4, 4> mUnk469344;
+        ::ll::UntypedStorage<4, 4> mUnk6481ce;
         ::ll::UntypedStorage<1, 1> mUnk95ed64;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         InterfaceInfo& operator=(InterfaceInfo const&);
-        InterfaceInfo(InterfaceInfo const&);
         InterfaceInfo();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnkc57e63;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<8, 64> mUnk36f03b;
+#endif
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetworkMonitorInterface& operator=(NetworkMonitorInterface const&);
-    NetworkMonitorInterface(NetworkMonitorInterface const&);
-    NetworkMonitorInterface();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~NetworkMonitorInterface() = default;
 
     virtual void Start() = 0;
@@ -63,6 +67,24 @@ public:
     virtual bool SupportsBindSocketToNetwork() const;
 
     virtual ::webrtc::NetworkBindingResult BindSocketToNetwork(int, ::webrtc::IPAddress const&, ::std::string_view);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NetworkMonitorInterface() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NetworkMonitorInterface& operator=(NetworkMonitorInterface const&);
+    NetworkMonitorInterface(NetworkMonitorInterface const&);
+#endif
     // NOLINTEND
 };
 

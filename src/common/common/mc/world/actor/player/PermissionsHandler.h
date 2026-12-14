@@ -16,32 +16,69 @@ namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 class PermissionsHandler {
 public:
     // PermissionsHandler inner types define
+#if !defined(LL_PLAT_A)
     using PermissionsPublisher =
         ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>;
 
     using PermissionsPublisherRefWrapper = ::std::reference_wrapper<
         ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>;
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::CommandPermissionLevel> mCommandPermissions;
-    ::ll::TypedStorage<1, 1, ::PlayerPermissionLevel>  mPlayerPermissions;
-    ::ll::TypedStorage<
-        8,
-        16,
-        ::std::shared_ptr<::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>>
+    ::CommandPermissionLevel mCommandPermissions;
+    ::PlayerPermissionLevel  mPlayerPermissions;
+    ::std::shared_ptr<::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
         mClientPlayerPermissionsPublisher;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI PermissionsHandler();
+
+    MCNAPI PermissionsHandler(::PermissionsHandler const& rhs);
+#endif
+
+    MCNAPI ~PermissionsHandler();
+
     MCNAPI void addSaveData(::CompoundTag& tag) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::CommandPermissionLevel getCommandPermissions() const;
+
+    MCNAPI ::PlayerPermissionLevel getPlayerPermissions() const;
+
+    MCNAPI ::std::optional<::std::reference_wrapper<
+        ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>>
+    getPlayerPermissionsChangedPublisher() const;
+#endif
 
     MCNAPI bool loadSaveData(::CompoundTag const& tag);
 
-    MCNAPI ~PermissionsHandler();
+#if defined(LL_PLAT_A)
+    MCNAPI void setCommandPermissions(::CommandPermissionLevel permissions);
+
+    MCNAPI void setPlayerPermissions(::PlayerPermissionLevel permissions);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PermissionsHandler() = default;
+
+    PermissionsHandler(::PermissionsHandler const& rhs) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PermissionsHandler& operator=(PermissionsHandler const&);
     // NOLINTEND
 
 public:
@@ -55,7 +92,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::string const& DIFF_COMMAND_PERMISSION();
 
     MCNAPI static ::std::string const& DIFF_PLAYER_PERMISSION();
@@ -63,8 +100,18 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+
+    MCNAPI void* $constructor(::PermissionsHandler const& rhs);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

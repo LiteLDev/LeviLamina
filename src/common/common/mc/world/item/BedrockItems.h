@@ -11,6 +11,14 @@ class BedrockItems {
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static void registerItems(::ItemRegistryRef itemRegistry);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void registerItems(::ItemRegistryRef const itemRegistry);
+
+    MCNAPI static void unregisterItems(::ItemRegistryRef const itemRegistry);
+#endif
     // NOLINTEND
 };

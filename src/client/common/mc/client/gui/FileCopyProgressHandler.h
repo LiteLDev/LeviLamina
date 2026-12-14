@@ -3,15 +3,26 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/ProgressAnimation.h"
+#endif
 #include "mc/client/gui/ProgressHandler.h"
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/ProgressHandlerType.h"
+#endif
 #include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/resource/ResourceLocation.h"
+#if defined(LL_PLAT_C)
+#include "mc/deps/core/threading/TaskGroup.h"
+#endif
 #include "mc/world/actor/player/LoadingState.h"
 
 // auto generated forward declare list
 // clang-format off
 class MinecraftScreenModel;
+#if defined(LL_PLAT_A)
 class TaskGroup;
+#endif
 namespace Core { class Path; }
 // clang-format on
 
@@ -19,22 +30,18 @@ class FileCopyProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                     mTitle;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mDestPath;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<bool>>           mExistenceTracker;
-    ::ll::TypedStorage<8, 64, ::std::function<void(bool)>>       mCallback;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>     mIOTaskGroup;
-    ::ll::TypedStorage<8, 56, ::ResourceLocation>                mSrcLocation;
-    ::ll::TypedStorage<1, 1, bool>                               mSrcZip;
-    ::ll::TypedStorage<1, 1, bool>                               mDestZip;
-    ::ll::TypedStorage<1, 1, bool>                               mCopyComplete;
-    ::ll::TypedStorage<1, 1, bool>                               mCopySuccess;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>      mExcludeDirs;
+    ::std::string                     mTitle;
+    ::Core::PathBuffer<::std::string> mDestPath;
+    ::std::shared_ptr<bool>           mExistenceTracker;
+    ::std::function<void(bool)>       mCallback;
+    ::std::unique_ptr<::TaskGroup>    mIOTaskGroup;
+    ::ResourceLocation                mSrcLocation;
+    bool                              mSrcZip;
+    bool                              mDestZip;
+    bool                              mCopyComplete;
+    bool                              mCopySuccess;
+    ::std::vector<::std::string>      mExcludeDirs;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileCopyProgressHandler();
 
 public:
     // virtual functions
@@ -54,6 +61,8 @@ public:
     virtual ::std::string getTitleText() const /*override*/;
 
     virtual ::std::string getName() const /*override*/;
+
+    virtual ~FileCopyProgressHandler() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -71,9 +80,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileCopyProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                title,
         ::ResourceLocation const&           srcPath,
         bool                                srcZip,
@@ -82,6 +97,14 @@ public:
         ::std::vector<::std::string> const& excludeDirs,
         ::std::function<void(bool)>         callback
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -102,5 +125,13 @@ public:
     MCNAPI ::std::string $getTitleText() const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

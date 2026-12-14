@@ -16,28 +16,55 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnk658377;
-        ::ll::UntypedStorage<8, 24> mUnk4e6ce9;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk406f48;
+        ::ll::UntypedStorage<8, 24>                    mUnkdb7c76;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Entry& operator=(Entry const&);
-        Entry(Entry const&);
         Entry();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnk2f031e;
+    ::ll::UntypedStorage<8, 24> mUnka3fbac;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    BrpakWriter& operator=(BrpakWriter const&);
-    BrpakWriter(BrpakWriter const&);
-    BrpakWriter();
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI ~BrpakWriter();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BrpakWriter() = default;
+
+    BrpakWriter(::Bedrock::Resources::BrpakWriter const&) = default;
+
+#if !defined(LL_PLAT_S)
+    ~BrpakWriter() = default;
+#endif
+
+    ::Bedrock::Resources::BrpakWriter& operator=(::Bedrock::Resources::BrpakWriter const&) = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Bedrock::Resources

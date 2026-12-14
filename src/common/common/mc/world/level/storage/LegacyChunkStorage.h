@@ -22,30 +22,24 @@ class LegacyChunkStorage : public ::ChunkSource {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                             mDone;
-    ::ll::TypedStorage<8, 40, ::PerlinSimplexNoise const>                      mGrassNoise;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string> const>         mLevelPath;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string> const>         mImportedChunksPath;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RegionFile>>                  mRegionFile;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RegionFile>>                  mEntitiesFile;
-    ::ll::TypedStorage<4, 4, ::StorageVersion>                                 mLoadedStorageVersion;
-    ::ll::TypedStorage<8, 8, ::Biome&>                                         mDefaultBiome;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ChunkPos, ::std::string>> mChunkEntities;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ChunkPos, ::std::string>> mChunkBlockEntities;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                    mRegionFileMutex;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                    mChunkMapMutex;
+    bool                                            mDone;
+    ::PerlinSimplexNoise const                      mGrassNoise;
+    ::Core::PathBuffer<::std::string> const         mLevelPath;
+    ::Core::PathBuffer<::std::string> const         mImportedChunksPath;
+    ::std::unique_ptr<::RegionFile>                 mRegionFile;
+    ::std::unique_ptr<::RegionFile>                 mEntitiesFile;
+    ::StorageVersion                                mLoadedStorageVersion;
+    ::Biome&                                        mDefaultBiome;
+    ::std::unordered_map<::ChunkPos, ::std::string> mChunkEntities;
+    ::std::unordered_map<::ChunkPos, ::std::string> mChunkBlockEntities;
+    ::std::mutex                                    mRegionFileMutex;
+    ::std::mutex                                    mChunkMapMutex;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    LegacyChunkStorage& operator=(LegacyChunkStorage const&);
-    LegacyChunkStorage(LegacyChunkStorage const&);
-    LegacyChunkStorage();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~LegacyChunkStorage() /*override*/ = default;
+    virtual ~LegacyChunkStorage() /*override*/;
 
     virtual void loadChunk(::LevelChunk& lc, bool forceImmediateReplacementDataLoad) /*override*/;
 
@@ -68,14 +62,28 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LegacyChunkStorage& operator=(LegacyChunkStorage const&);
+    LegacyChunkStorage();
+    LegacyChunkStorage(LegacyChunkStorage const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::unique_ptr<::ChunkSource> parent,
         ::LevelStorage&                  levelStorage,
         ::StorageVersion                 v,
         ::Biome&                         defaultBiome
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -86,7 +94,13 @@ public:
     MCNAPI bool $saveLiveChunk(::LevelChunk& lc);
 
     MCNAPI void $acquireDiscarded(::std::unique_ptr<::LevelChunk, ::LevelChunkFinalDeleter> ptr);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

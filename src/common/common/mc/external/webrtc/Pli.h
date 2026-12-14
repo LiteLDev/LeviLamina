@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/FunctionView.h"
 #include "mc/external/webrtc/Psfb.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace webrtc { template <typename T0> class FunctionView; }
 namespace webrtc::rtcp { class CommonHeader; }
 // clang-format on
 
@@ -33,21 +33,43 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool Parse(::webrtc::rtcp::CommonHeader const& packet);
-
     MCNAPI Pli();
+
+#if defined(LL_PLAT_A)
+    MCNAPI Pli(::webrtc::rtcp::Pli const& pli);
+#endif
+
+    MCNAPI bool Parse(::webrtc::rtcp::CommonHeader const& packet);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Pli(::webrtc::rtcp::Pli const& pli) = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Pli& operator=(Pli const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::webrtc::rtcp::Pli const& pli);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -61,8 +83,6 @@ public:
         uint64                                                         max_length,
         ::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)> callback
     ) const;
-
-
     // NOLINTEND
 
 public:

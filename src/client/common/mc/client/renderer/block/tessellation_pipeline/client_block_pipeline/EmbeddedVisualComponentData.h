@@ -8,6 +8,8 @@
 
 // auto generated forward declare list
 // clang-format off
+class Block;
+struct BlockBakedEmbeddedVisualComponent;
 struct BlockBakedMaterialDataComponent;
 struct BlockGeometryComponent;
 // clang-format on
@@ -18,10 +20,28 @@ struct EmbeddedVisualComponentData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BlockGeometryComponent const*>            mGeometry;
-    ::ll::TypedStorage<8, 8, ::BlockBakedMaterialDataComponent const*>   mBakedBlockMaterialData;
-    ::ll::TypedStorage<1, 1, ::BlockEmbeddedVisualComponent::Correction> mCorrection;
-    ::ll::TypedStorage<4, 64, ::Matrix const>                            mTransform;
+    ::BlockGeometryComponent const*            mGeometry;
+    ::BlockBakedMaterialDataComponent const*   mBakedBlockMaterialData;
+    ::BlockEmbeddedVisualComponent::Correction mCorrection;
+    ::Matrix const                             mTransform;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit EmbeddedVisualComponentData(::Block const&);
+
+    EmbeddedVisualComponentData(
+        ::Block const&,
+        ::BlockEmbeddedVisualComponent const*,
+        ::BlockBakedEmbeddedVisualComponent const*
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    EmbeddedVisualComponentData();
     // NOLINTEND
 };
 

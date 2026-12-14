@@ -9,28 +9,26 @@ namespace cereal { struct ReflectionCtx; }
 
 class DebuggerStat {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnke35874;
-    ::ll::UntypedStorage<1, 1>  mUnk4366da;
-    ::ll::UntypedStorage<8, 32> mUnke7fc71;
-    ::ll::UntypedStorage<8, 32> mUnkfbb3a5;
-    // NOLINTEND
+    // DebuggerStat inner types define
+    using DebuggerStatValue = ::std::variant<double, ::std::string>;
 
 public:
-    // prevent constructor by default
-    DebuggerStat();
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnka827d7;
+    ::ll::UntypedStorage<1, 1>                     mUnk4366da;
+    ::ll::UntypedStorage<8, 32>                    mUnk96d3b0;
+    ::ll::UntypedStorage<8, 32>                    mUnk8343b5;
+    // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI DebuggerStat(::DebuggerStat const&);
+#if defined(LL_PLAT_A)
+    MCNAPI DebuggerStat();
+#endif
 
-    MCNAPI DebuggerStat(
-        ::std::string                                  name,
-        ::std::variant<double, ::std::string>          value,
-        ::std::optional<::std::vector<::DebuggerStat>> children
-    );
+    MCNAPI DebuggerStat(::DebuggerStat const&);
 
     MCNAPI DebuggerStat(
         ::std::string                                                         name,
@@ -38,41 +36,87 @@ public:
         ::std::optional<::std::vector<::DebuggerStat>>                        children
     );
 
-    MCNAPI ::DebuggerStat& addChild(::DebuggerStat&& child);
-
-    MCNAPI ::DebuggerStat& operator=(::DebuggerStat const&);
+    MCNAPI DebuggerStat(
+        ::std::string                                  name,
+        ::std::variant<double, ::std::string>          value,
+        ::std::optional<::std::vector<::DebuggerStat>> children
+    );
 
     MCNAPI ~DebuggerStat();
+
+    MCNAPI ::DebuggerStat& addChild(::DebuggerStat&& child);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::std::vector<::DebuggerStat>> const& getChildren() const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::DebuggerStat& operator=(::DebuggerStat const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void reserveSize(uint64 size);
+
+    MCNAPI void setChildren(::std::vector<::DebuggerStat>&& children);
+
+    MCNAPI void setShouldAggregate(bool shouldAggregate);
+
+    MCNAPI void setValues(::std::vector<::std::variant<double, ::std::string>>&& values);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DebuggerStat() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    DebuggerStat& operator=(DebuggerStat const&);
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static double bytesToKiloBytes(int64 bytes);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::DebuggerStat const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
 
-    MCNAPI void* $ctor(
-        ::std::string                                  name,
-        ::std::variant<double, ::std::string>          value,
-        ::std::optional<::std::vector<::DebuggerStat>> children
-    );
+    MCNAPI void* $constructor(::DebuggerStat const&);
 
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string                                                         name,
         ::std::optional<::std::vector<::std::variant<double, ::std::string>>> values,
         ::std::optional<::std::vector<::DebuggerStat>>                        children
+    );
+
+    MCNAPI void* $constructor(
+        ::std::string                                  name,
+        ::std::variant<double, ::std::string>          value,
+        ::std::optional<::std::vector<::DebuggerStat>> children
     );
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

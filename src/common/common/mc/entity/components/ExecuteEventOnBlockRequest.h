@@ -14,20 +14,24 @@ struct ExecuteEventOnBlockRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Block const*> mBlock;
-    ::ll::TypedStorage<4, 12, ::BlockPos>    mPos;
-    ::ll::TypedStorage<8, 32, ::std::string> mEvent;
+    ::Block const* mBlock;
+    ::BlockPos     mPos;
+    ::std::string  mEvent;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~ExecuteEventOnBlockRequest();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

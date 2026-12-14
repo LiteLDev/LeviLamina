@@ -24,10 +24,27 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::OreUI::Debug::QueryInformation::QueryType const> mType;
-    ::ll::TypedStorage<8, 8, ::OreUI::Detail::IdType const>                     mId;
-    ::ll::TypedStorage<1, 1, ::OreUI::ECapabilities const>                      mCapabilities;
-    ::ll::TypedStorage<8, 8, ::OreUI::Detail::IQuery*>                          mQuery;
+    ::OreUI::Debug::QueryInformation::QueryType const mType;
+    ::OreUI::Detail::IdType const                     mId;
+    ::OreUI::ECapabilities const                      mCapabilities;
+    ::OreUI::Detail::IQuery*                          mQuery;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    QueryInformation(
+        ::OreUI::Debug::QueryInformation::QueryType const,
+        ::OreUI::Detail::IdType const,
+        ::OreUI::ECapabilities const,
+        ::OreUI::Detail::IQuery*
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    QueryInformation();
     // NOLINTEND
 };
 

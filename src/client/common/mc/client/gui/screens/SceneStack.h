@@ -8,9 +8,7 @@
 #include "mc/client/gui/oreui/routing/RouteAction.h"
 #include "mc/client/gui/screens/interfaces/ISceneStack.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,9 +18,9 @@ class OptionRegistry;
 class SceneStackProxy;
 class TaskGroup;
 class UIEventCoordinator;
+namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct ScreenThreshold;
 struct TextCharEventData;
-namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class SceneStack : public ::ISceneStack {
@@ -30,10 +28,10 @@ public:
     // SceneStack inner types declare
     // clang-format off
     class SceneStackEvent;
-    class PushScreenEvent;
-    class PopScreenEvent;
-    class PopRangeOfTypeScreenEvent;
     class FlushScreenEvent;
+    class PopRangeOfTypeScreenEvent;
+    class PopScreenEvent;
+    class PushScreenEvent;
     class ReloadScreenEvent;
     class RouteActionEvent;
     // clang-format on
@@ -43,71 +41,50 @@ public:
     public:
         // SceneStackEvent inner types define
         enum class EventType : int {
-            Push           = 0,
-            Pop            = 1,
-            PopRangeOfType = 2,
-            Flush          = 3,
-            Reload         = 4,
-            RouteAction    = 5,
+            Push              = 0,
+            Pop               = 1,
+            Pop_Range_Of_Type = 2,
+            Flush             = 3,
+            Reload            = 4,
+            RouteAction       = 5,
         };
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::SceneStack::SceneStackEvent::EventType> mType;
+        ::SceneStack::SceneStackEvent::EventType mType;
         // NOLINTEND
 
     public:
         // virtual functions
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
         virtual ~SceneStackEvent() = default;
-        // NOLINTEND
-    };
+#endif
 
-    class PushScreenEvent : public ::SceneStack::SceneStackEvent {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<8, 16, ::std::shared_ptr<::AbstractScene>>    mScene;
-        ::ll::TypedStorage<8, 48, ::std::optional<::OreUI::RouteAction>> mRouteAction;
+#if defined(LL_PLAT_A)
+        virtual ~SceneStackEvent();
+#endif
         // NOLINTEND
 
     public:
-        // virtual functions
+        // special member functions without symbols
         // NOLINTBEGIN
-        virtual ~PushScreenEvent() /*override*/ = default;
-        // NOLINTEND
-    };
-
-    class PopScreenEvent : public ::SceneStack::SceneStackEvent {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int>                                    mPopCount;
-        ::ll::TypedStorage<8, 48, ::std::optional<::OreUI::RouteAction>> mRouteAction;
-        ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>          mExpectedScreenNames;
+        explicit SceneStackEvent(::SceneStack::SceneStackEvent::EventType);
         // NOLINTEND
 
     public:
-        // virtual functions
+        // prevent constructor by default
         // NOLINTBEGIN
-        virtual ~PopScreenEvent() /*override*/ = default;
-        // NOLINTEND
-    };
-
-    class PopRangeOfTypeScreenEvent : public ::SceneStack::SceneStackEvent {
-    public:
-        // member variables
-        // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::ui::SceneType> mSceneType;
-        ::ll::TypedStorage<4, 4, ::ui::SceneType> mSceneTypeExclusions;
-        ::ll::TypedStorage<4, 4, int>             mPopCount;
+        SceneStackEvent();
         // NOLINTEND
 
     public:
-        // virtual functions
+        // destructor thunk
         // NOLINTBEGIN
-        virtual ~PopRangeOfTypeScreenEvent() /*override*/ = default;
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -115,15 +92,168 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                     mIgnoreNotFlushableFlag;
-        ::ll::TypedStorage<1, 1, bool>                     mIgnoreTransitions;
-        ::ll::TypedStorage<8, 64, ::std::function<void()>> mPostFlushCallback;
+        bool                    mIgnoreNotFlushableFlag;
+        bool                    mIgnoreTransitions;
+        ::std::function<void()> mPostFlushCallback;
         // NOLINTEND
 
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual ~FlushScreenEvent() /*override*/ = default;
+        virtual ~FlushScreenEvent() /*override*/;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        FlushScreenEvent(bool, bool, ::std::function<void()>);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        FlushScreenEvent();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
+        // NOLINTEND
+    };
+
+    class PopRangeOfTypeScreenEvent : public ::SceneStack::SceneStackEvent {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::ui::SceneType mSceneType;
+        ::ui::SceneType mSceneTypeExclusions;
+        int             mPopCount;
+        // NOLINTEND
+
+    public:
+        // virtual functions
+        // NOLINTBEGIN
+        virtual ~PopRangeOfTypeScreenEvent() /*override*/;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        PopRangeOfTypeScreenEvent(int, ::ui::SceneType, ::ui::SceneType);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        PopRangeOfTypeScreenEvent();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
+        // NOLINTEND
+    };
+
+    class PopScreenEvent : public ::SceneStack::SceneStackEvent {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        int                                   mPopCount;
+        ::std::optional<::OreUI::RouteAction> mRouteAction;
+        ::std::vector<::std::string>          mExpectedScreenNames;
+        // NOLINTEND
+
+    public:
+        // virtual functions
+        // NOLINTBEGIN
+        virtual ~PopScreenEvent() /*override*/;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        PopScreenEvent(int, ::std::optional<::OreUI::RouteAction>, ::std::vector<::std::string> const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        PopScreenEvent();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
+        // NOLINTEND
+    };
+
+    class PushScreenEvent : public ::SceneStack::SceneStackEvent {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::std::shared_ptr<::AbstractScene>    mScene;
+        ::std::optional<::OreUI::RouteAction> mRouteAction;
+        // NOLINTEND
+
+    public:
+        // virtual functions
+        // NOLINTBEGIN
+        virtual ~PushScreenEvent() /*override*/;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        PushScreenEvent(::std::shared_ptr<::AbstractScene>, ::std::optional<::OreUI::RouteAction>);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        PushScreenEvent();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -131,7 +261,29 @@ public:
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual ~ReloadScreenEvent() /*override*/ = default;
+        virtual ~ReloadScreenEvent() /*override*/;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        ReloadScreenEvent() = default;
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
@@ -139,79 +291,86 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 40, ::OreUI::RouteAction> mRouteAction;
+        ::OreUI::RouteAction mRouteAction;
         // NOLINTEND
 
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual ~RouteActionEvent() /*override*/ = default;
+        virtual ~RouteActionEvent() /*override*/;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit RouteActionEvent(::OreUI::RouteAction);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        RouteActionEvent();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
+
+    public:
+        // vftables
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI static void** $vftable();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ISceneStack::SceneElement>>                      mScreenStack;
-    ::ll::TypedStorage<8, 8, ::CachedScenes&>                                                  mCachedScreens;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::SceneStack::SceneStackEvent>>> mStackEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::unique_ptr<::SceneStack::SceneStackEvent>>> mQueuedStackEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ScreenThreshold>>                                mScreenThresholds;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::TaskGroup>>                                   mDestroyScreenTaskGroup;
-    ::ll::TypedStorage<4, 4, int>                                                              mActiveStackSize;
-    ::ll::TypedStorage<4, 4, int>                                 mScheduledScreenPushCount;
-    ::ll::TypedStorage<4, 4, int>                                 mScheduledScreenPopCount;
-    ::ll::TypedStorage<1, 1, bool>                                mScreenNeedsEntrance;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mLastPoppedScreenName;
-    ::ll::TypedStorage<1, 1, bool>                                mChangedThisFrame;
-    ::ll::TypedStorage<1, 1, bool>                                mScreenIsTicking;
-    ::ll::TypedStorage<1, 1, bool>                                mReloadScenesOnNextPop;
-    ::ll::TypedStorage<1, 1, bool>                                mDeferUpdatesUntilNextTick;
-    ::ll::TypedStorage<1, 1, bool>                                mBufferTextCharEvents;
-    ::ll::TypedStorage<8, 24, ::std::vector<::TextCharEventData>> mBufferedTextCharEventData;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::OptionRegistry>>  mOptions;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>    mAsyncLoadOptionSubscription;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>    mScreenAnimationsSubscription;
-    ::ll::TypedStorage<8, 128, ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
-        mSceneStackDestroyedPublisher;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<void*, ::std::function<void(::AbstractScene&)>>>>
-        mSceneChangeCallbacks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<void*, ::std::function<void(::AbstractScene&)>>>>
-        mPrePushSceneCallbacks;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::pair<
-            void*,
-            ::std::function<void(::std::shared_ptr<::AbstractScene>, ::std::optional<::OreUI::RouteAction>)>>>>
-        mPushSceneCallbacks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<void*, ::std::function<void(::AbstractScene*)>>>>
-        mPrePopSceneCallbacks;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<::std::pair<
-            void*,
-            ::std::function<void(::std::shared_ptr<::AbstractScene>, bool, ::std::optional<::OreUI::RouteAction>)>>>>
+    ::std::vector<::ISceneStack::SceneElement>                                 mScreenStack;
+    ::CachedScenes&                                                            mCachedScreens;
+    ::std::vector<::std::unique_ptr<::SceneStack::SceneStackEvent>>            mStackEvents;
+    ::std::vector<::std::unique_ptr<::SceneStack::SceneStackEvent>>            mQueuedStackEvents;
+    ::std::vector<::ScreenThreshold>                                           mScreenThresholds;
+    ::std::unique_ptr<::TaskGroup>                                             mDestroyScreenTaskGroup;
+    int                                                                        mActiveStackSize;
+    int                                                                        mScheduledScreenPushCount;
+    int                                                                        mScheduledScreenPopCount;
+    bool                                                                       mScreenNeedsEntrance;
+    ::std::string                                                              mLastPoppedScreenName;
+    bool                                                                       mChangedThisFrame;
+    bool                                                                       mScreenIsTicking;
+    bool                                                                       mReloadScenesOnNextPop;
+    bool                                                                       mDeferUpdatesUntilNextTick;
+    bool                                                                       mBufferTextCharEvents;
+    ::std::vector<::TextCharEventData>                                         mBufferedTextCharEventData;
+    ::std::weak_ptr<::OptionRegistry>                                          mOptions;
+    ::Bedrock::PubSub::Subscription                                            mAsyncLoadOptionSubscription;
+    ::Bedrock::PubSub::Subscription                                            mScreenAnimationsSubscription;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>                            mSceneStackDestroyedPublisher;
+    ::std::vector<::std::pair<void*, ::std::function<void(::AbstractScene&)>>> mSceneChangeCallbacks;
+    ::std::vector<::std::pair<void*, ::std::function<void(::AbstractScene&)>>> mPrePushSceneCallbacks;
+    ::std::vector<::std::pair<
+        void*,
+        ::std::function<void(::std::shared_ptr<::AbstractScene>, ::std::optional<::OreUI::RouteAction>)>>>
+                                                                               mPushSceneCallbacks;
+    ::std::vector<::std::pair<void*, ::std::function<void(::AbstractScene*)>>> mPrePopSceneCallbacks;
+    ::std::vector<::std::pair<
+        void*,
+        ::std::function<void(::std::shared_ptr<::AbstractScene>, bool, ::std::optional<::OreUI::RouteAction>)>>>
         mPopSceneCallbacks;
-    ::ll::TypedStorage<
-        8,
-        24,
-        ::std::vector<
-            ::std::pair<void*, ::std::function<void(::std::vector<::std::shared_ptr<::AbstractScene>> const&)>>>>
-        mPopRangeSceneCallbacks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<void*, ::std::function<void(::OreUI::RouteAction const&)>>>>
-                                                                                   mRouteActionCallbacks;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SceneStackProxy>>                 mProxy;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::UIEventCoordinator>> mUIEventCoordinator;
-    ::ll::TypedStorage<8, 64, ::std::function<bool()>>                             mGetSuspended;
+    ::std::vector<::std::pair<void*, ::std::function<void(::std::vector<::std::shared_ptr<::AbstractScene>> const&)>>>
+                                                                                          mPopRangeSceneCallbacks;
+    ::std::vector<::std::pair<void*, ::std::function<void(::OreUI::RouteAction const&)>>> mRouteActionCallbacks;
+    ::std::unique_ptr<::SceneStackProxy>                                                  mProxy;
+    ::Bedrock::NotNullNonOwnerPtr<::UIEventCoordinator>                                   mUIEventCoordinator;
+    ::std::function<bool()>                                                               mGetSuspended;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SceneStack& operator=(SceneStack const&);
-    SceneStack(SceneStack const&);
-    SceneStack();
 
 public:
     // virtual functions
@@ -423,6 +582,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SceneStack& operator=(SceneStack const&);
+    SceneStack();
+    SceneStack(SceneStack const&);
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void _forEachVisibleScreen(
@@ -448,7 +615,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::CachedScenes&                                                       cachedScenes,
         ::Bedrock::NotNullNonOwnerPtr<::UIEventCoordinator> const&            uiEventCoordinator,
         ::std::function<bool()> const&                                        getSuspended,
@@ -459,7 +626,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -623,5 +790,13 @@ public:
     MCNAPI void $setScreenThreshold(::ScreenThreshold const& screenThreshold);
 
     MCNAPI ::Bedrock::PubSub::Subscription $registerSceneStackDestroyedListener(::std::function<void()> callback);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

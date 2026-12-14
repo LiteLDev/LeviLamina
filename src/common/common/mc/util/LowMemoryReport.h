@@ -13,15 +13,18 @@ public:
     ::ll::UntypedStorage<8, 8>  mUnk4e2970;
     ::ll::UntypedStorage<8, 8>  mUnkc47b6d;
     ::ll::UntypedStorage<8, 8>  mUnkdbb356;
-    ::ll::UntypedStorage<4, 4>  mUnk1f6cff;
-    ::ll::UntypedStorage<4, 4>  mUnk2c58ea;
+    ::ll::UntypedStorage<4, 4>  mUnke46a7e;
+    ::ll::UntypedStorage<4, 4>  mUnk75f389;
     ::ll::UntypedStorage<1, 1>  mUnkc33a19;
-    ::ll::UntypedStorage<8, 24> mUnk9bb5c2;
+    ::ll::UntypedStorage<8, 24> mUnkfbf448;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     LowMemoryReport& operator=(LowMemoryReport const&);
-    LowMemoryReport(LowMemoryReport const&);
     LowMemoryReport();
+#endif
+    // NOLINTEND
 };

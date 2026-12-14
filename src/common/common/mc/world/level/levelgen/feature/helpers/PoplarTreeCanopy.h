@@ -3,6 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#include "mc/platform/threading/SpinLockImpl.h"
+#endif
 #include "mc/util/IntRange.h"
 #include "mc/world/level/block/BlockDescriptor.h"
 #include "mc/world/level/levelgen/feature/helpers/ITreeCanopy.h"
@@ -29,20 +34,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, int> mValue;
-        ::ll::TypedStorage<4, 4, int> mWeight;
+        int mValue;
+        int mWeight;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>                             mLeavesBlockDescriptor;
-    ::ll::TypedStorage<8, 176, ::BlockDescriptor>                             mBranchBlockDescriptor;
-    ::ll::TypedStorage<8, 24, ::std::vector<::PoplarTreeCanopy::WeightedInt>> mWeightedRadius;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                      mHeight;
-    ::ll::TypedStorage<4, 4, float>                                           mSideHoleChance;
-    ::ll::TypedStorage<4, 4, int>                                             mTrunkWidth;
+    ::BlockDescriptor                              mLeavesBlockDescriptor;
+    ::BlockDescriptor                              mBranchBlockDescriptor;
+    ::std::vector<::PoplarTreeCanopy::WeightedInt> mWeightedRadius;
+    ::IntRange                                     mHeight;
+    float                                          mSideHoleChance;
+    int                                            mTrunkWidth;
     // NOLINTEND
 
 public:
@@ -58,6 +63,8 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const&
     ) const /*override*/;
+
+    virtual ~PoplarTreeCanopy() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -78,6 +85,14 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::BlockPos> $placeCanopy(
@@ -90,7 +105,13 @@ public:
         int,
         ::std::vector<::ITreeCanopy::AttachmentInfo> const&
     ) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

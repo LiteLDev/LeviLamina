@@ -6,6 +6,6 @@ struct CraftingTagsProxy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> mTags;
+    ::std::vector<::std::string> mTags;
     // NOLINTEND
 };

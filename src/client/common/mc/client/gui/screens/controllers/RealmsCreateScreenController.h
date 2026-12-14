@@ -6,7 +6,6 @@
 #include "mc/client/gui/DirtyFlag.h"
 #include "mc/client/gui/screens/controllers/MainMenuScreenController.h"
 #include "mc/client/gui/screens/controllers/ScreenExitBehavior.h"
-#include "mc/client/network/realms/World.h"
 #include "mc/client/store/iap/RealmsOfferPeriod.h"
 #include "mc/client/store/iap/RealmsOfferTier.h"
 #include "mc/client/store/iap/RealmsOfferType.h"
@@ -18,56 +17,55 @@
 class IEntitlementManager;
 class MainMenuScreenModel;
 class RealmsCreateParams;
+namespace Json { class Value; }
+namespace Realms { struct World; }
 struct ProductSku;
 struct Purchase;
-namespace Json { class Value; }
 // clang-format on
 
 class RealmsCreateScreenController : public ::MainMenuScreenController {
 public:
     // RealmsCreateScreenController inner types define
+#if defined(LL_PLAT_C)
     enum class State : int {
-        Initial    = 0,
-        Processing = 1,
-        Fail       = 2,
-        Success    = 3,
+        INITIAL    = 0,
+        PROCESSING = 1,
+        FAIL       = 2,
+        SUCCESS    = 3,
     };
+#endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                                  mDirty;
-    ::ll::TypedStorage<1, 1, bool>                                                  mCheckedTOS;
-    ::ll::TypedStorage<1, 1, bool>                                                  mIsValidRealmName;
-    ::ll::TypedStorage<1, 1, bool>                                                  mCheckUnfulfilledPurchase;
-    ::ll::TypedStorage<1, 1, bool>                                                  mOverridePurchaseIntent;
-    ::ll::TypedStorage<1, 1, bool>                                                  mPurchaseInProgress;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mRealmsPurchaseCorrelationId;
-    ::ll::TypedStorage<1, 1, bool const>                                            mIsSubController;
-    ::ll::TypedStorage<4, 4, ::RealmsPurchaseIntent const>                          mPurchaseIntent;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mWorldName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                        mSubscriptionId;
-    ::ll::TypedStorage<4, 4, ::RealmsOfferType const>                               mOfferType;
-    ::ll::TypedStorage<4, 4, ::RealmsOfferPeriod>                                   mOfferPeriod;
-    ::ll::TypedStorage<4, 4, ::RealmsOfferTier>                                     mOfferTier;
-    ::ll::TypedStorage<1, 1, bool>                                                  mPurchaseDisabledDueToStoreVersion;
-    ::ll::TypedStorage<1, 1, bool const>                                            mTrialAvailable;
-    ::ll::TypedStorage<1, 1, bool const>                                            mHasClub;
-    ::ll::TypedStorage<1, 1, bool const>                                            mIsFromRealmsPDP;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                              mActionAfterCreate;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>> mEntitlementManager;
-    ::ll::TypedStorage<8, 720, ::Realms::World>                                     mNewWorld;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::Realms::World&)>>              mRealmCreatedCallback;
+    bool                                                 mDirty;
+    bool                                                 mCheckedTOS;
+    bool                                                 mIsValidRealmName;
+    bool                                                 mCheckUnfulfilledPurchase;
+    bool                                                 mOverridePurchaseIntent;
+    bool                                                 mPurchaseInProgress;
+    ::std::string                                        mRealmsPurchaseCorrelationId;
+    bool const                                           mIsSubController;
+    ::RealmsPurchaseIntent const                         mPurchaseIntent;
+    ::std::string                                        mWorldName;
+    ::std::string                                        mSubscriptionId;
+    ::RealmsOfferType const                              mOfferType;
+    ::RealmsOfferPeriod                                  mOfferPeriod;
+    ::RealmsOfferTier                                    mOfferTier;
+    bool                                                 mPurchaseDisabledDueToStoreVersion;
+    bool const                                           mTrialAvailable;
+    bool const                                           mHasClub;
+    bool const                                           mIsFromRealmsPDP;
+    ::std::function<void()>                              mActionAfterCreate;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager> mEntitlementManager;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(608, 720)>     mNewWorld;
+    ::std::function<void(::Realms::World&)>              mRealmCreatedCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsCreateScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsCreateScreenController() /*override*/ = default;
+    virtual ~RealmsCreateScreenController() /*override*/;
 
     virtual void onCreation() /*override*/;
 
@@ -107,19 +105,35 @@ public:
 
     MCNAPI void _promptForIntentMismatchOverride(::std::string const& contentId);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _purchaseRealm();
+#endif
+
     MCNAPI void _verifyAppStoreReady(::std::function<void()> readyCallback);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsCreateScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel>             model,
         ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager> entitlementManager,
         ::RealmsCreateParams const&                          createParams,
         bool                                                 isSubController,
         ::ScreenExitBehavior                                 exitBehavior
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -134,5 +148,15 @@ public:
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);
 
     MCNAPI ::ui::DirtyFlag $tick();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForEnableNonOwnerReferences();
+#endif
     // NOLINTEND
 };

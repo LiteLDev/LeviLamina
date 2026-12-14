@@ -10,36 +10,45 @@ struct GameConnectionInfoEx {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 752, ::Social::GameConnectionInfo> connectionInfo;
-    ::ll::TypedStorage<8, 32, ::std::string>                 serverName;
-    ::ll::TypedStorage<8, 32, ::std::string>                 worldName;
-    ::ll::TypedStorage<4, 4, ::NetworkType>                  networkTypeOverride;
+    ::Social::GameConnectionInfo connectionInfo;
+    ::std::string                serverName;
+    ::std::string                worldName;
+    ::NetworkType                networkTypeOverride;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameConnectionInfoEx& operator=(GameConnectionInfoEx const&);
-    GameConnectionInfoEx();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI GameConnectionInfoEx(::GameConnectionInfoEx const&);
-
-    MCNAPI ::GameConnectionInfoEx& operator=(::GameConnectionInfoEx&&);
+#endif
 
     MCNAPI ~GameConnectionInfoEx();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::GameConnectionInfoEx& operator=(::GameConnectionInfoEx&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    GameConnectionInfoEx& operator=(GameConnectionInfoEx const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::GameConnectionInfoEx const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::GameConnectionInfoEx const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

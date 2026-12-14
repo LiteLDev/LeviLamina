@@ -12,5 +12,9 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::TickingSystemWithInfo createSystem(bool isClientSide);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static float getPlayerJumpPendingScale(int jumpAmount);
+#endif
     // NOLINTEND
 };

@@ -11,7 +11,7 @@ struct FeatureResult {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mFeatureName;
-    ::ll::TypedStorage<8, 8, ::IFeature*>    mFeature;
+    ::std::string mFeatureName;
+    ::IFeature*   mFeature;
     // NOLINTEND
 };

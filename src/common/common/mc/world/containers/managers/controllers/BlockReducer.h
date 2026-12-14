@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class ItemDescriptor;
+#endif
 class ItemStackBase;
 // clang-format on
 
@@ -23,21 +25,33 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 152, ::ItemStack>               mInput;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>> mOutput;
+        ::ItemStack                mInput;
+        ::std::vector<::ItemStack> mOutput;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Reduction(::ItemStack, ::std::vector<::ItemStack>);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Reduction();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::std::vector<::ItemStack>>> mBlockToElements;
+    ::std::unordered_map<int, ::std::vector<::ItemStack>> mBlockToElements;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~BlockReducer() = default;
+    virtual ~BlockReducer();
 
     virtual void registerBlock(::ItemStack const& block, ::std::vector<::ItemStack> const& elements);
     // NOLINTEND
@@ -45,19 +59,47 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlockReducer();
+#endif
+
     MCNAPI ::std::vector<::ItemStack> const* getReduction(::ItemStackBase const& block) const;
 
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unordered_map<int, ::std::vector<::ItemStack>> const& getReductionMap() const;
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::ItemDescriptor tryGetItemDescriptorFromKey(int blockKey) const;
 #endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockReducer() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $registerBlock(::ItemStack const& block, ::std::vector<::ItemStack> const& elements);
-
-
     // NOLINTEND
 
 public:

@@ -14,20 +14,27 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32> mUnkaabb56;
+        ::ll::UntypedStorage<8, LL_PLATVAL_SC(24, 32)> mUnkc08512;
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit ConstrainedString(::std::string);
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
         ConstrainedString& operator=(ConstrainedString const&);
-        ConstrainedString(ConstrainedString const&);
         ConstrainedString();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::VolumeFogDefinition::ConstrainedString> mFogDefintionIdentifier;
-    ::ll::TypedStorage<4, 4, int>                                       mPriority;
+    ::VolumeFogDefinition::ConstrainedString mFogDefintionIdentifier;
+    int                                      mPriority;
     // NOLINTEND
 };

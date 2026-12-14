@@ -16,13 +16,12 @@ namespace webrtc {
 class PacketSocketFactory {
 public:
     // PacketSocketFactory inner types define
-    enum class Options : int {
-        // bitfield representation
-        TlsFake     = 1 << 0,
-        Ssltcp      = 1 << 0,
-        Tls         = 1 << 1,
-        Stun        = 1 << 2,
-        TlsInsecure = 1 << 3,
+    enum class Options : LL_PLATVAL_CA(int, uint){
+        OPT_STUN         = LL_PLATVAL_CA(1, 1u) << 2,
+        OPT_TLS          = LL_PLATVAL_CA(1, 1u) << 1,
+        OPT_TLS_FAKE     = LL_PLATVAL_CA(1, 1u) << 0,
+        OPT_TLS_INSECURE = LL_PLATVAL_CA(1, 1u) << 3,
+        OPT_SSLTCP       = LL_PLATVAL_CA(1, 1u) << 0,
     };
 
 public:
@@ -46,6 +45,16 @@ public:
     ) = 0;
 
     virtual ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface> CreateAsyncDnsResolver() = 0;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PacketSocketFactory() = default;
+
+    PacketSocketFactory(::webrtc::PacketSocketFactory const&) = default;
+
+    ::webrtc::PacketSocketFactory& operator=(::webrtc::PacketSocketFactory const&) = default;
     // NOLINTEND
 };
 

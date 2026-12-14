@@ -9,30 +9,26 @@
 #include "mc/network/PacketGroupDefinition.h"
 #include "mc/network/PacketRateLimitFeature.h"
 #include "mc/network/PacketViolationResponse.h"
-#include "mc/platform/ErrorInfo.h"
 
 // auto generated forward declare list
 // clang-format off
 class NetworkIdentifier;
 class PacketViolationHandler;
+namespace Bedrock { template <typename T0> struct ErrorInfo; }
 // clang-format on
 
 class PacketSecurityController : public ::IPacketSecurityController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PacketViolationHandler>> mPacketViolationHandler;
-    ::ll::TypedStorage<8, 40, ::std::optional<::PacketRateLimitFeature>>  mPacketRateLimitFeature;
+    ::std::unique_ptr<::PacketViolationHandler> mPacketViolationHandler;
+    ::std::optional<::PacketRateLimitFeature>   mPacketRateLimitFeature;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PacketSecurityController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PacketSecurityController() /*override*/ = default;
+    virtual ~PacketSecurityController() /*override*/;
 
     virtual ::PacketViolationResponse checkForViolation(
         ::MinecraftPacketIds                                                     packetId,
@@ -60,12 +56,30 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit PacketSecurityController(::NetworkIdentifier const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PacketSecurityController();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::NetworkIdentifier const&                                     netId,
         ::std::shared_ptr<::PacketGroupDefinition::PacketGroupBuilder> packetGroupBuilder
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -84,7 +98,13 @@ public:
 
     MCNAPI void
     $reloadPacketLimitConfig(::std::shared_ptr<::PacketGroupDefinition::PacketGroupBuilder> packetGroupBuilder);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -5,23 +5,32 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/util/CallbackToken.h"
-#include "mc/util/CallbackTokenContext.h"
 #include "mc/world/inventory/network/ItemStackNetManagerBase.h"
+#include "mc/world/inventory/network/ItemStackRequestData.h"
 #include "mc/world/inventory/network/TypedClientNetId.h"
 #include "mc/world/level/Tick.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class BlockPos;
+#endif
 class ContainerScreenContext;
+#if defined(LL_PLAT_A)
+class ItemStack;
+#endif
 class ItemStackNetManagerScreen;
 class ItemStackRequestActionHandler;
 class ItemStackRequestBatch;
-class ItemStackRequestData;
 class ServerPlayer;
 class TextFilteringProcessor;
 struct ItemStackLegacyRequestIdTag;
 struct ItemStackRequestIdTag;
+#if defined(LL_PLAT_A)
+struct ItemStackRequestSlotInfo;
+#endif
 struct LegacySetSlot;
+template <typename T0> class CallbackTokenContext;
 // clang-format on
 
 class ItemStackNetManagerServer : public ::ItemStackNetManagerBase {
@@ -38,31 +47,22 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ItemStackRequestActionHandler>> mRequestActionHandler;
-    ::ll::TypedStorage<1, 1, bool>                                               mRetainSetItemStackNetIdVariants;
-    ::ll::TypedStorage<4, 4, ::ItemStackNetManagerServer::TextFilterState>       mTextFilterState;
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::
-            queue<::std::unique_ptr<::ItemStackRequestData>, ::std::deque<::std::unique_ptr<::ItemStackRequestData>>>>
-                                                                                    mRequestsQueue;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::TextFilteringProcessor>> mTextFilteringProcessor;
-    ::ll::TypedStorage<8, 8, ::Tick>                                                mTextFilterRequestTimer;
-    ::ll::TypedStorage<8, 8, ::Tick const>                                          mTextFilterRequestTimeout;
-    ::ll::TypedStorage<8, 16, ::CallbackToken>                                      mTextFilterRequestToken;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CallbackTokenContext<::std::function<void()>>>>
-        mOnContainerScreenCloseCB;
+    ::std::unique_ptr<::ItemStackRequestActionHandler> mRequestActionHandler;
+    bool                                               mRetainSetItemStackNetIdVariants;
+    ::ItemStackNetManagerServer::TextFilterState       mTextFilterState;
+    ::std::queue<::std::unique_ptr<::ItemStackRequestData>, ::std::deque<::std::unique_ptr<::ItemStackRequestData>>>
+                                                                       mRequestsQueue;
+    ::Bedrock::NonOwnerPointer<::TextFilteringProcessor>               mTextFilteringProcessor;
+    ::Tick                                                             mTextFilterRequestTimer;
+    ::Tick const                                                       mTextFilterRequestTimeout;
+    ::CallbackToken                                                    mTextFilterRequestToken;
+    ::std::unique_ptr<::CallbackTokenContext<::std::function<void()>>> mOnContainerScreenCloseCB;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ItemStackNetManagerServer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ItemStackNetManagerServer() /*override*/ = default;
+    virtual ~ItemStackNetManagerServer() /*override*/;
 
     virtual ::ItemStackRequestId getRequestId() const /*override*/;
 
@@ -93,27 +93,65 @@ public:
 
     MCNAPI void _queueRequest(::std::unique_ptr<::ItemStackRequestData> request);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::gsl::final_action<::std::function<void()>> _retainSetItemStackNetIdVariantScope();
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI void _setTextFilterState(::ItemStackNetManagerServer::TextFilterState state);
+#endif
 
     MCNAPI void handleRequest(
         ::std::unique_ptr<::ItemStackRequestData>            request,
         ::Bedrock::NonOwnerPointer<::TextFilteringProcessor> textFilteringProcessor
     );
 
-    MCAPI void handleRequestBatch(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void handleRequestBatch(
         ::ItemStackRequestBatch const&                       requestBatch,
         ::Bedrock::NonOwnerPointer<::TextFilteringProcessor> textFilteringProcessor
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool itemMatches(::ItemStackRequestSlotInfo const& slotInfo, ::ItemStack const& expectedItem);
+#endif
+
     MCNAPI void normalTick();
 
-    MCAPI ::CallbackToken tryCloseContainerScreen(::std::function<void()> onContainerScreenCloseCB);
+#if defined(LL_PLAT_A)
+    MCNAPI void startCrafting(bool workbench, ::BlockPos const& pos);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CallbackToken tryCloseContainerScreen(
+        ::std::function<void()> onContainerScreenCloseCB
+    );
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ItemStackNetManagerServer(::ItemStackNetManagerServer const&) = default;
+
+    ItemStackNetManagerServer(::ItemStackNetManagerServer&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ItemStackNetManagerServer& operator=(ItemStackNetManagerServer const&);
+    ItemStackNetManagerServer();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ServerPlayer& serverPlayer, bool isEnabled);
+    MCNAPI void* $constructor(::ServerPlayer& serverPlayer, bool isEnabled);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -125,15 +163,13 @@ public:
 
     MCNAPI bool $allowInventoryTransactionManager() const;
 
-    MCAPI void $onContainerScreenOpen(::ContainerScreenContext const& screenContext);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $onContainerScreenOpen(::ContainerScreenContext const& screenContext);
 
     MCNAPI void $beginCursorItemDrag();
 
     MCNAPI void $endCursorItemDrag();
 
     MCNAPI void $_initScreen(::ItemStackNetManagerScreen& screen);
-
-
     // NOLINTEND
 
 public:

@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
-#include "mc/deps/script_core/runtime/scripting/Result.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,6 +15,8 @@ namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct EngineError; }
 namespace Scripting { struct Error; }
 namespace Scripting { struct InvalidArgumentError; }
+namespace Scripting { template <typename T0, typename... T1> class Result; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -41,32 +41,27 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::Scripting::WeakLifetimeScope> mScope;
-    ::ll::TypedStorage<8, 8, ::gsl::not_null<::ServerLevel*>> mLevel;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::string,
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptAimAssistCategory>>>
+    ::Scripting::WeakLifetimeScope  mScope;
+    ::gsl::not_null<::ServerLevel*> mLevel;
+    ::std::unordered_map<
+        ::std::string,
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptAimAssistCategory>>
         mCategoriesHandles;
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::string,
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptAimAssistPreset>>>
+    ::std::unordered_map<
+        ::std::string,
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptAimAssistPreset>>
         mPresetHandles;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScriptAimAssistRegistry(ScriptAimAssistRegistry const&);
-    ScriptAimAssistRegistry();
-
-public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptAimAssistRegistry(::Scripting::WeakLifetimeScope const& scope, ::gsl::not_null<::ServerLevel*> level);
+#endif
+
+    MCNAPI ~ScriptAimAssistRegistry();
+
     MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptAimAssistCategory>
     _createCategoryHandle(::std::string const& categoryId) const;
 
@@ -79,10 +74,31 @@ public:
     MCNAPI ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptAimAssistPreset>>
     _getOrCreatePresetHandle(::std::string const& presetId) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleMinecraft::ScriptAimAssistRegistry&
     operator=(::ScriptModuleMinecraft::ScriptAimAssistRegistry const&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~ScriptAimAssistRegistry();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptAimAssistRegistry(::Scripting::WeakLifetimeScope const& scope, ::gsl::not_null<::ServerLevel*> level);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptAimAssistRegistry();
+    ScriptAimAssistRegistry(ScriptAimAssistRegistry const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptAimAssistRegistry();
+#endif
     // NOLINTEND
 
 public:
@@ -92,9 +108,17 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Scripting::WeakLifetimeScope const& scope, ::gsl::not_null<::ServerLevel*> level);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

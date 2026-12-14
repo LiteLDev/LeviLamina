@@ -16,7 +16,7 @@ class SplashPotionEffectSubcomponent : public ::OnHitSubcomponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> mPotionEffect;
+    int mPotionEffect;
     // NOLINTEND
 
 public:

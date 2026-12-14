@@ -21,32 +21,45 @@ public:
     // clang-format on
 
     // ActorReplication inner types define
+    using PlayerIndex = ushort;
+
     struct PlayerAtChunk {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::ChunkPos> mChunkPos;
-        ::ll::TypedStorage<2, 2, ushort>     mPlayerIndex;
+        ::ChunkPos mChunkPos;
+        ushort     mPlayerIndex;
         // NOLINTEND
     };
-
-    using PlayerIndex = ushort;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ChunkPos, ::std::vector<ushort>>> mPlayersAtChunks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorReplication::PlayerAtChunk>>        mPlayerInterestMap;
-    ::ll::TypedStorage<8, 24, ::std::vector<::gsl::not_null<::ServerPlayer*>>>         mUnwrappedPlayerList;
+    ::std::unordered_map<::ChunkPos, ::std::vector<ushort>> mPlayersAtChunks;
+    ::std::vector<::ActorReplication::PlayerAtChunk>        mPlayerInterestMap;
+    ::std::vector<::gsl::not_null<::ServerPlayer*>>         mUnwrappedPlayerList;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI void processReplicationForPlayers(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void processReplicationForPlayers(
         ::std::vector<::WeakEntityRef> const& playerList,
         ::Level const&                        level,
         ::ChunkSource&                        chunkSource
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ActorReplication();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

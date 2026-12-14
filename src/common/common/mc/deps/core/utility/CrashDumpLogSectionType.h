@@ -13,5 +13,5 @@ enum class CrashDumpLogSectionType : int {
     FileEvent    = 7,
     FirstAsserts = 8,
     LastAsserts  = 9,
-    Count        = 10,
+    _count       = 10,
 };

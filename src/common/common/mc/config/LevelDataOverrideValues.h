@@ -6,15 +6,18 @@ struct LevelDataOverrideValues {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk4558ca;
-    ::ll::UntypedStorage<8, 24> mUnk20ebef;
-    ::ll::UntypedStorage<8, 64> mUnk5bc4ce;
-    ::ll::UntypedStorage<1, 10> mUnk363223;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkf35fef;
+    ::ll::UntypedStorage<8, 24>                    mUnk458a36;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk369005;
+    ::ll::UntypedStorage<1, 10>                    mUnk2c005b;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     LevelDataOverrideValues& operator=(LevelDataOverrideValues const&);
-    LevelDataOverrideValues(LevelDataOverrideValues const&);
     LevelDataOverrideValues();
+#endif
+    // NOLINTEND
 };

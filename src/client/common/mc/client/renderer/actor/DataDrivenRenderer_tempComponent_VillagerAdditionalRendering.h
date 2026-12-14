@@ -17,7 +17,7 @@ class DataDrivenRenderer_tempComponent_VillagerAdditionalRendering : public ::Da
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsWitch;
+    bool mIsWitch;
     // NOLINTEND
 
 public:
@@ -27,6 +27,20 @@ public:
 
     virtual void
     render(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData, ::RenderParams&) /*override*/;
+
+    virtual ~DataDrivenRenderer_tempComponent_VillagerAdditionalRendering() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit DataDrivenRenderer_tempComponent_VillagerAdditionalRendering(bool);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenRenderer_tempComponent_VillagerAdditionalRendering();
     // NOLINTEND
 
 public:
@@ -35,5 +49,13 @@ public:
     MCNAPI ::V2TempComponentRequirements $getV2Requirements() const;
 
     MCNAPI void $render(::BaseActorRenderContext& renderContext, ::ActorRenderData& actorRenderData, ::RenderParams&);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

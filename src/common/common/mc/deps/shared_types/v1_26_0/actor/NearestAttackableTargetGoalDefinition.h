@@ -17,14 +17,22 @@ struct NearestAttackableTargetGoalDefinition : public ::SharedTypes::TargetGoalD
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                      mReselectTargets;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange> mAttackInterval;
-    ::ll::TypedStorage<4, 4, int>                       mScanInterval;
-    ::ll::TypedStorage<4, 4, float>                     mTargetSearchHeight;
-    ::ll::TypedStorage<4, 4, float>                     mTargetInvisibleMultiplier;
-    ::ll::TypedStorage<4, 4, float>                     mTargetSneakVisibilityMultiplier;
-    ::ll::TypedStorage<1, 1, bool>                      mSetPersistent;
-    ::ll::TypedStorage<4, 4, float>                     mTargetAcquisitionProbability;
+    bool                      mReselectTargets;
+    ::SharedTypes::FloatRange mAttackInterval;
+    int                       mScanInterval;
+    float                     mTargetSearchHeight;
+    float                     mTargetInvisibleMultiplier;
+    float                     mTargetSneakVisibilityMultiplier;
+    bool                      mSetPersistent;
+    float                     mTargetAcquisitionProbability;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    NearestAttackableTargetGoalDefinition();
+#endif
     // NOLINTEND
 
 public:
@@ -36,7 +44,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

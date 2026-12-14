@@ -16,14 +16,8 @@ class FilterTestHourlyClock : public ::SimpleIntFilterTest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkde0d1e;
+    ::ll::UntypedStorage<4, 4> mUnk598fa9;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FilterTestHourlyClock& operator=(FilterTestHourlyClock const&);
-    FilterTestHourlyClock(FilterTestHourlyClock const&);
-    FilterTestHourlyClock();
 
 public:
     // virtual functions
@@ -33,6 +27,16 @@ public:
     virtual bool evaluate(::FilterContext const& context) const /*override*/;
 
     virtual ::std::string_view getName() const /*override*/;
+
+    virtual ~FilterTestHourlyClock() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FilterTestHourlyClock& operator=(FilterTestHourlyClock const&);
+    FilterTestHourlyClock();
+    FilterTestHourlyClock(FilterTestHourlyClock const&);
     // NOLINTEND
 
 public:
@@ -43,7 +47,13 @@ public:
     MCNAPI bool $evaluate(::FilterContext const& context) const;
 
     MCNAPI ::std::string_view $getName() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

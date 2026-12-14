@@ -18,19 +18,13 @@ class StunUInt16ListAttribute : public ::webrtc::StunAttribute {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk8505f4;
+    ::ll::UntypedStorage<8, 8> mUnk7a8bcc;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    StunUInt16ListAttribute& operator=(StunUInt16ListAttribute const&);
-    StunUInt16ListAttribute(StunUInt16ListAttribute const&);
-    StunUInt16ListAttribute();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~StunUInt16ListAttribute() /*override*/ = default;
+    virtual ~StunUInt16ListAttribute() /*override*/;
 
     virtual ::webrtc::StunAttributeValueType value_type() const /*override*/;
 
@@ -42,21 +36,41 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI StunUInt16ListAttribute(ushort type, ushort length);
+
     MCNAPI void AddType(ushort value);
 
     MCNAPI void AddTypeAtIndex(ushort index, ushort value);
 
     MCNAPI ushort GetType(int index) const;
 
-    MCNAPI uint64 Size() const;
+#if defined(LL_PLAT_A)
+    MCNAPI void SetType(int index, ushort value);
+#endif
 
-    MCNAPI StunUInt16ListAttribute(ushort type, ushort length);
+    MCNAPI uint64 Size() const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StunUInt16ListAttribute& operator=(StunUInt16ListAttribute const&);
+    StunUInt16ListAttribute();
+    StunUInt16ListAttribute(StunUInt16ListAttribute const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(ushort type, ushort length);
+    MCNAPI void* $constructor(ushort type, ushort length);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -67,8 +81,6 @@ public:
     MCNAPI bool $Read(::webrtc::ByteBufferReader* buf);
 
     MCNAPI bool $Write(::webrtc::ByteBufferWriter* buf) const;
-
-
     // NOLINTEND
 
 public:

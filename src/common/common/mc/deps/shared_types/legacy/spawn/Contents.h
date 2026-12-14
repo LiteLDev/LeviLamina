@@ -18,8 +18,8 @@ struct Contents {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::SharedTypes::Legacy::Spawn::Description>                    mDescription;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::Spawn::BiomeConditions>> mBiomeConditions;
+    ::SharedTypes::Legacy::Spawn::Description                    mDescription;
+    ::std::vector<::SharedTypes::Legacy::Spawn::BiomeConditions> mBiomeConditions;
     // NOLINTEND
 
 public:
@@ -43,7 +43,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

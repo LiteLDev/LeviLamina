@@ -3,8 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/world/actor/TempEPtr.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/actor/ActorFilterGroup.h"
+#include "mc/world/actor/ai/goal/BaseGoal.h"
+#include "mc/world/actor/ai/goal/MobDescriptor.h"
+#endif
 #include "mc/world/actor/ai/goal/target/TargetGoal.h"
+#if defined(LL_PLAT_A)
+#include "mc/world/filters/FilterGroup.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -16,16 +23,10 @@ class OwnerHurtTargetGoal : public ::TargetGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 40, ::TempEPtr<::Mob>> mLastOwnerHurt;
-    ::ll::TypedStorage<8, 8, ::Mob&>             mMob;
-    ::ll::TypedStorage<4, 4, int>                mTimestamp;
+    ::ll::UntypedStorage<8, 40> mLastOwnerHurt;
+    ::Mob&                      mMob;
+    int                         mTimestamp;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    OwnerHurtTargetGoal& operator=(OwnerHurtTargetGoal const&);
-    OwnerHurtTargetGoal(OwnerHurtTargetGoal const&);
-    OwnerHurtTargetGoal();
 
 public:
     // virtual functions
@@ -33,6 +34,8 @@ public:
     virtual bool canUse() /*override*/;
 
     virtual void start() /*override*/;
+
+    virtual ~OwnerHurtTargetGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -42,9 +45,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit OwnerHurtTargetGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OwnerHurtTargetGoal& operator=(OwnerHurtTargetGoal const&);
+    OwnerHurtTargetGoal();
+    OwnerHurtTargetGoal(OwnerHurtTargetGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -53,8 +78,6 @@ public:
     MCNAPI bool $canUse();
 
     MCNAPI void $start();
-
-
     // NOLINTEND
 
 public:

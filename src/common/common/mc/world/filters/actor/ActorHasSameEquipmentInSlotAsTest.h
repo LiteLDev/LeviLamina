@@ -8,23 +8,17 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Json { class Value; }
 struct FilterContext;
 struct FilterInputs;
-namespace Json { class Value; }
 // clang-format on
 
 class ActorHasSameEquipmentInSlotAsTest : public ::SimpleBoolFilterTest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnk7f0a76;
+    ::ll::UntypedStorage<1, 1> mUnk74cfb3;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ActorHasSameEquipmentInSlotAsTest& operator=(ActorHasSameEquipmentInSlotAsTest const&);
-    ActorHasSameEquipmentInSlotAsTest(ActorHasSameEquipmentInSlotAsTest const&);
-    ActorHasSameEquipmentInSlotAsTest();
 
 public:
     // virtual functions
@@ -38,6 +32,16 @@ public:
     virtual ::std::optional<::std::variant<bool, int, float, ::std::string>> getDomain() const /*override*/;
 
     virtual ::Json::Value _serializeDomain() const /*override*/;
+
+    virtual ~ActorHasSameEquipmentInSlotAsTest() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorHasSameEquipmentInSlotAsTest& operator=(ActorHasSameEquipmentInSlotAsTest const&);
+    ActorHasSameEquipmentInSlotAsTest();
+    ActorHasSameEquipmentInSlotAsTest(ActorHasSameEquipmentInSlotAsTest const&);
     // NOLINTEND
 
 public:
@@ -52,7 +56,13 @@ public:
     MCNAPI ::std::optional<::std::variant<bool, int, float, ::std::string>> $getDomain() const;
 
     MCNAPI ::Json::Value $_serializeDomain() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

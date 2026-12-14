@@ -11,17 +11,41 @@
 namespace BlockEvents { class BlockPlayerPlacingEvent; }
 // clang-format on
 
-class OnPlayerPlacingTrigger : public ::DefinitionTrigger, public ::IBlockComponent {
+class OnPlayerPlacingTrigger : public LL_PLATVAL_CA(::DefinitionTrigger, ::IBlockComponent),
+                               public LL_PLATVAL_CA(::IBlockComponent, ::DefinitionTrigger) {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~OnPlayerPlacingTrigger() = default;
+    virtual ~OnPlayerPlacingTrigger();
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void onEvent(::BlockEvents::BlockPlayerPlacingEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    OnPlayerPlacingTrigger() = default;
+
+    OnPlayerPlacingTrigger(::OnPlayerPlacingTrigger&&) = default;
+
+    ::OnPlayerPlacingTrigger& operator=(::OnPlayerPlacingTrigger&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    OnPlayerPlacingTrigger& operator=(OnPlayerPlacingTrigger const&);
+    OnPlayerPlacingTrigger(OnPlayerPlacingTrigger const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

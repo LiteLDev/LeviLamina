@@ -19,27 +19,33 @@ struct UIRoot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::SharedTypes::v1_21_130::DataDrivenUI::DocumentDescription> mDescription;
-    ::ll::TypedStorage<8, 32, ::SharedTypes::v1_21_130::DataDrivenUI::AttribsRoot>         mAttribs;
-    ::ll::TypedStorage<8, 24, ::SharedTypes::v1_21_130::DataDrivenUI::Layout>              mLayout;
-    ::ll::TypedStorage<8, 64, ::std::unordered_set<::std::string>>                         mExtensionPoints;
+    ::SharedTypes::v1_21_130::DataDrivenUI::DocumentDescription mDescription;
+    ::SharedTypes::v1_21_130::DataDrivenUI::AttribsRoot         mAttribs;
+    ::SharedTypes::v1_21_130::DataDrivenUI::Layout              mLayout;
+    ::std::unordered_set<::std::string>                         mExtensionPoints;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UIRoot();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI UIRoot(::SharedTypes::v1_21_130::DataDrivenUI::UIRoot const&);
 
-    MCNAPI ::SharedTypes::v1_21_130::DataDrivenUI::UIRoot& operator=(::SharedTypes::v1_21_130::DataDrivenUI::UIRoot&&);
+    MCNAPI ~UIRoot();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_130::DataDrivenUI::UIRoot&
     operator=(::SharedTypes::v1_21_130::DataDrivenUI::UIRoot const&);
 
-    MCNAPI ~UIRoot();
+    MCNAPI ::SharedTypes::v1_21_130::DataDrivenUI::UIRoot& operator=(::SharedTypes::v1_21_130::DataDrivenUI::UIRoot&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    UIRoot& operator=(UIRoot const&);
+#endif
     // NOLINTEND
 
 public:
@@ -51,7 +57,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& UI_ROOT_PAYLOAD_KEY();
+#endif
 
     MCNAPI static ::SemVersionConstant const& VERSION();
     // NOLINTEND
@@ -59,13 +67,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_21_130::DataDrivenUI::UIRoot const&);
+    MCNAPI void* $constructor(::SharedTypes::v1_21_130::DataDrivenUI::UIRoot const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

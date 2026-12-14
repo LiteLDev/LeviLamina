@@ -4,7 +4,7 @@
 
 namespace absl {
 
-template <typename T0, int T1, typename T2>
+template <typename T0, uint64 T1, typename T2>
 class InlinedVector {};
 
 } // namespace absl

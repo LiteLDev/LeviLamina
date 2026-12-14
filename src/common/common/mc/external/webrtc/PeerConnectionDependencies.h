@@ -13,46 +13,56 @@ struct PeerConnectionDependencies {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk2495f1;
-    ::ll::UntypedStorage<8, 8> mUnk49558e;
-    ::ll::UntypedStorage<8, 8> mUnk6ca38e;
-    ::ll::UntypedStorage<8, 8> mUnk2b2770;
-    ::ll::UntypedStorage<8, 8> mUnkd03126;
-    ::ll::UntypedStorage<8, 8> mUnk6415ff;
-    ::ll::UntypedStorage<8, 8> mUnked2c7a;
-    ::ll::UntypedStorage<8, 8> mUnkf0dd55;
-    ::ll::UntypedStorage<8, 8> mUnkff9afb;
-    ::ll::UntypedStorage<8, 8> mUnkdf0c55;
+    ::ll::UntypedStorage<8, 8> mUnka3d2da;
+    ::ll::UntypedStorage<8, 8> mUnk230285;
+    ::ll::UntypedStorage<8, 8> mUnk9490c8;
+    ::ll::UntypedStorage<8, 8> mUnk2c25d9;
+    ::ll::UntypedStorage<8, 8> mUnk875520;
+    ::ll::UntypedStorage<8, 8> mUnkce6829;
+    ::ll::UntypedStorage<8, 8> mUnkef0506;
+    ::ll::UntypedStorage<8, 8> mUnka1f899;
+    ::ll::UntypedStorage<8, 8> mUnk55a561;
+    ::ll::UntypedStorage<8, 8> mUnk9386f7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PeerConnectionDependencies& operator=(PeerConnectionDependencies const&);
-    PeerConnectionDependencies(PeerConnectionDependencies const&);
-    PeerConnectionDependencies();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI PeerConnectionDependencies(::webrtc::PeerConnectionDependencies&&);
-
     MCNAPI explicit PeerConnectionDependencies(::webrtc::PeerConnectionObserver* observer_in);
+
+    MCNAPI PeerConnectionDependencies(::webrtc::PeerConnectionDependencies&&);
 
     MCNAPI ~PeerConnectionDependencies();
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PeerConnectionDependencies(::webrtc::PeerConnectionDependencies const&) = default;
+
+    ::webrtc::PeerConnectionDependencies& operator=(::webrtc::PeerConnectionDependencies const&) = default;
+
+    ::webrtc::PeerConnectionDependencies& operator=(::webrtc::PeerConnectionDependencies&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PeerConnectionDependencies();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::PeerConnectionDependencies&&);
+    MCNAPI void* $constructor(::webrtc::PeerConnectionObserver* observer_in);
 
-    MCNAPI void* $ctor(::webrtc::PeerConnectionObserver* observer_in);
+    MCNAPI void* $constructor(::webrtc::PeerConnectionDependencies&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

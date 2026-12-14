@@ -8,6 +8,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Block;
 class Dimension;
 // clang-format on
@@ -18,17 +19,24 @@ struct ScriptBlockExplodedAfterEventIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Dimension&>                                                mDimension;
-    ::ll::TypedStorage<4, 12, ::BlockPos>                                                 mBlockPos;
-    ::ll::TypedStorage<8, 8, ::Block const&>                                              mDestroyedBlock;
-    ::ll::TypedStorage<8, 104, ::std::optional<::ScriptModuleMinecraft::ScriptActorData>> mSource;
+    ::Dimension&                                              mDimension;
+    ::BlockPos                                                mBlockPos;
+    ::Block const&                                            mDestroyedBlock;
+    ::std::optional<::ScriptModuleMinecraft::ScriptActorData> mSource;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptBlockExplodedAfterEventIntermediateData(::Dimension&, ::BlockPos const&, ::Block const&, ::Actor*);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
     ScriptBlockExplodedAfterEventIntermediateData& operator=(ScriptBlockExplodedAfterEventIntermediateData const&);
-    ScriptBlockExplodedAfterEventIntermediateData(ScriptBlockExplodedAfterEventIntermediateData const&);
     ScriptBlockExplodedAfterEventIntermediateData();
+    // NOLINTEND
 };
 
 } // namespace ScriptModuleMinecraft

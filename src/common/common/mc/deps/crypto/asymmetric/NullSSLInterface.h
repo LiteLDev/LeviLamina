@@ -7,11 +7,12 @@
 #include "mc/deps/crypto/asymmetric/PrivateKeySigningFormat.h"
 #include "mc/deps/crypto/asymmetric/PubKeyFormat.h"
 #include "mc/deps/crypto/asymmetric/system/ISystemInterface.h"
+#include "mc/deps/crypto/asymmetric/system/System.h"
 #include "mc/deps/crypto/hash/HashType.h"
-#include "mc/platform/Result.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Crypto::Asymmetric { struct EcPublicKeyComponents; }
 namespace Crypto::Asymmetric { struct RsaPublicKeyComponents; }
 // clang-format on
@@ -61,6 +62,18 @@ public:
     verifyData(::std::string const&, ::std::string const&, ::std::string const&, ::Crypto::Hash::HashType) /*override*/;
 
     virtual ::std::string computeSharedSecret(::std::string const&, ::std::string const&) /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit NullSSLInterface(::Crypto::Asymmetric::System);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NullSSLInterface();
     // NOLINTEND
 };
 

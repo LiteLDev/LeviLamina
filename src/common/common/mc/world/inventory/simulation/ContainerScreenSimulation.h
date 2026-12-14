@@ -6,11 +6,15 @@
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/world/containers/ContainerEnumName.h"
 #include "mc/world/containers/controllers/ItemTakeType.h"
+#if !defined(LL_PLAT_S)
 #include "mc/world/containers/managers/controllers/ItemSpecialLocation.h"
 #include "mc/world/containers/managers/controllers/ItemTransferType.h"
+#endif
 #include "mc/world/inventory/network/ContainerScreenContext.h"
 #include "mc/world/inventory/simulation/ContainerScreenAutoplaceBehaviour.h"
+#if !defined(LL_PLAT_S)
 #include "mc/world/inventory/simulation/ContainerScreenTransferBehaviour.h"
+#endif
 #include "mc/world/inventory/simulation/ContainerValidationCaller.h"
 
 // auto generated forward declare list
@@ -23,7 +27,9 @@ class ItemInstance;
 struct AutoPlaceTarget;
 struct ContainerScreenActionResult;
 struct ContainerSimulationSplitStack;
+#if !defined(LL_PLAT_S)
 struct ContainerValidationResult;
+#endif
 struct ContainerValidationSlotData;
 struct FullContainerName;
 struct ItemTransferAmount;
@@ -33,29 +39,22 @@ class ContainerScreenSimulation : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ContainerScreenActionScope*>                  mCurrentScope;
-    ::ll::TypedStorage<8, 40, ::ContainerScreenContext>                      mScreenContext;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ContainerScreenValidation>> mScreenValidation;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IContainerTransfer>>        mContainerTransferInterface;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ContainerEnumName, ::std::vector<::ContainerEnumName>>>
-        mCoalesceOrderMap;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::ContainerEnumName, ::std::vector<::AutoPlaceTarget>>>
-        mAutoPlaceOrderMap;
+    ::ContainerScreenActionScope*                                                 mCurrentScope;
+    ::ContainerScreenContext                                                      mScreenContext;
+    ::std::unique_ptr<::ContainerScreenValidation>                                mScreenValidation;
+    ::std::unique_ptr<::IContainerTransfer>                                       mContainerTransferInterface;
+    ::std::unordered_map<::ContainerEnumName, ::std::vector<::ContainerEnumName>> mCoalesceOrderMap;
+    ::std::unordered_map<::ContainerEnumName, ::std::vector<::AutoPlaceTarget>>   mAutoPlaceOrderMap;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    ContainerScreenSimulation();
-
-#endif
 public:
     // virtual functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     virtual ~ContainerScreenSimulation() /*override*/ = default;
-#else // LL_PLAT_C
+#endif
+
+#if !defined(LL_PLAT_S)
     virtual ~ContainerScreenSimulation() /*override*/;
 #endif
 
@@ -135,14 +134,25 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if defined(LL_PLAT_C)
     MCNAPI ContainerScreenSimulation(
         ::ContainerScreenContext const&                                           screenContext,
         ::ContainerValidationCaller                                               caller,
         ::std::unique_ptr<::IContainerTransfer>&&                                 containerTransferInterface,
         ::std::unordered_map<::FullContainerName, ::std::shared_ptr<::Container>> predictiveContainers
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ContainerScreenSimulation(
+        ::ContainerScreenContext const&                                           screenContext,
+        ::ContainerValidationCaller const                                         caller,
+        ::std::unique_ptr<::IContainerTransfer>&&                                 containerTransferInterface,
+        ::std::unordered_map<::FullContainerName, ::std::shared_ptr<::Container>> predictiveContainers
+    );
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI void _leaveActionScope(::ContainerScreenActionResult& result);
 
     MCNAPI ::ContainerScreenActionResult _tryTransfer(
@@ -152,7 +162,19 @@ public:
         ::ItemTransferAmount                 transferAmount,
         ::ContainerScreenTransferBehaviour   transferBehaviour
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ContainerScreenActionResult _tryTransfer(
+        ::ItemTransferType const             transferType,
+        ::ContainerValidationSlotData const& srcSlot,
+        ::ContainerValidationSlotData const& dstSlot,
+        ::ItemTransferAmount const           transferAmount,
+        ::ContainerScreenTransferBehaviour   transferBehaviour
+    );
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::ContainerScreenActionResult _tryTransferSpecial(
         ::ContainerValidationSlotData const& srcSlot,
         ::ItemTransferAmount const           transferAmount,
@@ -166,12 +188,40 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    ContainerScreenSimulation(
+        ::ContainerScreenContext const&                                           screenContext,
+        ::ContainerValidationCaller const                                         caller,
+        ::std::unique_ptr<::IContainerTransfer>&&                                 containerTransferInterface,
+        ::std::unordered_map<::FullContainerName, ::std::shared_ptr<::Container>> predictiveContainers
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ContainerScreenSimulation();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
         ::ContainerScreenContext const&                                           screenContext,
         ::ContainerValidationCaller                                               caller,
+        ::std::unique_ptr<::IContainerTransfer>&&                                 containerTransferInterface,
+        ::std::unordered_map<::FullContainerName, ::std::shared_ptr<::Container>> predictiveContainers
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::ContainerScreenContext const&                                           screenContext,
+        ::ContainerValidationCaller const                                         caller,
         ::std::unique_ptr<::IContainerTransfer>&&                                 containerTransferInterface,
         ::std::unordered_map<::FullContainerName, ::std::shared_ptr<::Container>> predictiveContainers
     );
@@ -181,15 +231,15 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::ContainerScreenActionResult
     $tryPlaceOne(::ContainerValidationSlotData const& srcSlot, ::ContainerValidationSlotData const& dstSlot);
 
@@ -262,13 +312,13 @@ public:
 
     MCNAPI void $_registerAutoPlaceOrder();
 #endif
-
-
     // NOLINTEND
 
 public:
     // vftables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
     MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/item/FertilizerType.h"
 #include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/CaveVinesVariant.h"
@@ -24,18 +23,15 @@ namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRandomTickEvent; }
+template <typename T0> class optional_ref;
 // clang-format on
 
 class CaveVinesBlock : public ::BlockType {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const> mHasBerries;
+    bool const mHasBerries;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CaveVinesBlock();
 
 public:
     // virtual functions
@@ -74,12 +70,20 @@ public:
     virtual bool
     hasTag(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::std::string const& tagName) const
         /*override*/;
+
+    virtual ~CaveVinesBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI CaveVinesBlock(::std::string const& nameId, int id, ::CaveVinesVariant variant);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI CaveVinesBlock(::std::string const& nameId, int id, ::CaveVinesVariant const variant);
+#endif
 
     MCNAPI void onEvent(::BlockEvents::ActorInternalEvent& event) const;
 
@@ -90,18 +94,36 @@ public:
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _pickBerries(::BlockSource& region, ::BlockPos const& pos, ::Actor& sourceEntity) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CaveVinesBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static bool _pickBerries(::BlockSource& region, ::BlockPos const& pos, ::Actor& sourceEntity);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, ::CaveVinesVariant variant);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::CaveVinesVariant variant);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::CaveVinesVariant const variant);
+#endif
     // NOLINTEND
 
 public:
@@ -136,8 +158,6 @@ public:
 
     MCNAPI bool
     $hasTag(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::std::string const& tagName) const;
-
-
     // NOLINTEND
 
 public:

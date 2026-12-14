@@ -4,18 +4,12 @@
 
 namespace renoir {
 
-struct SetSamplerDebugNameCmd {
+struct alignas(8) SetSamplerDebugNameCmd {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8> mUnk1ea739;
+    ::ll::UntypedStorage<4, 4> mUnk27e829;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SetSamplerDebugNameCmd& operator=(SetSamplerDebugNameCmd const&);
-    SetSamplerDebugNameCmd(SetSamplerDebugNameCmd const&);
-    SetSamplerDebugNameCmd();
 };
 
 } // namespace renoir

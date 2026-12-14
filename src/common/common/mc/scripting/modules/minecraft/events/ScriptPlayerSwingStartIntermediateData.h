@@ -7,15 +7,32 @@
 #include "mc/world/actor/ActorSwingSource.h"
 #include "mc/world/item/ItemStack.h"
 
+// auto generated forward declare list
+// clang-format off
+class Player;
+// clang-format on
+
 namespace ScriptModuleMinecraft {
 
 struct ScriptPlayerSwingStartIntermediateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 96, ::ScriptModuleMinecraft::ScriptActorData> mPlayer;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                             mItemStack;
-    ::ll::TypedStorage<1, 1, ::ActorSwingSource>                        mSwingSource;
+    ::ScriptModuleMinecraft::ScriptActorData mPlayer;
+    ::ItemStack                              mItemStack;
+    ::ActorSwingSource                       mSwingSource;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerSwingStartIntermediateData(::Player const&, ::ItemStack const&, ::ActorSwingSource);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerSwingStartIntermediateData();
     // NOLINTEND
 };
 

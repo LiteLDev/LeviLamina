@@ -4,13 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/ProgressHandler.h"
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/string/BasicStackString.h"
 #include "mc/world/actor/player/LoadingState.h"
 
 // auto generated forward declare list
 // clang-format off
 class MinecraftScreenModel;
+namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
 class DeleteStorageAreaContentProgressHandler : public ::ProgressHandler {
@@ -22,45 +22,40 @@ public:
 
     // DeleteStorageAreaContentProgressHandler inner types define
     enum class StateBitField : uint {
-        // bitfield representation
         InProgress    = 1u << 0,
         UserCanCancel = 1u << 1,
         TakingTooLong = 1u << 2,
         Complete      = 1u << 3,
     };
 
+    using DirectoryList = ::std::vector<::Core::PathBuffer<::std::string>>;
+
+    using OnCompleteCallback = ::std::function<void()> const;
+
     struct CancelTimeInfo {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::chrono::seconds const> mSecondsBeforeUserCanCancel;
-        ::ll::TypedStorage<8, 8, ::std::chrono::seconds const> mSecondsBeforeClientShouldCancel;
+        ::std::chrono::seconds const mSecondsBeforeUserCanCancel;
+        ::std::chrono::seconds const mSecondsBeforeClientShouldCancel;
         // NOLINTEND
     };
-
-    using OnCompleteCallback = ::std::function<void()> const;
-
-    using DirectoryList = ::std::vector<::Core::PathBuffer<::std::string>>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::Core::PathBuffer<::std::string>>>          mDirectoryList;
-    ::ll::TypedStorage<8, 16, ::DeleteStorageAreaContentProgressHandler::CancelTimeInfo> mCancelTimeInfo;
-    ::ll::TypedStorage<8, 64, ::std::function<void()> const>                             mOnCompleteCallback;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>                    mStartTimestamp;
-    ::ll::TypedStorage<4, 4, ::DeleteStorageAreaContentProgressHandler::StateBitField>   mStates;
-    ::ll::TypedStorage<8, 32, ::std::string>                                             mDeleteStorageAreaContentTitle;
+    ::std::vector<::Core::PathBuffer<::std::string>>          mDirectoryList;
+    ::DeleteStorageAreaContentProgressHandler::CancelTimeInfo mCancelTimeInfo;
+    ::std::function<void()> const                             mOnCompleteCallback;
+    ::std::chrono::steady_clock::time_point                   mStartTimestamp;
+    ::DeleteStorageAreaContentProgressHandler::StateBitField  mStates;
+    ::std::string                                             mDeleteStorageAreaContentTitle;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DeleteStorageAreaContentProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DeleteStorageAreaContentProgressHandler() /*override*/ = default;
+    virtual ~DeleteStorageAreaContentProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel&) /*override*/;
 
@@ -87,6 +82,14 @@ public:
         ::std::function<void()> const&&                             onCompleteCallback
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI DeleteStorageAreaContentProgressHandler(
+        ::DeleteStorageAreaContentProgressHandler::CancelTimeInfo&& cancelTimeInfo,
+        ::std::function<void()> const&&                             onCompleteCallback,
+        ::std::string&&                                             deleteStorageContentTitle
+    );
+#endif
+
     MCNAPI void deleteDirectoryContentsRecursively(
         ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>& rootPath,
         ::std::string const&                                      dirToDelete
@@ -94,12 +97,44 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    DeleteStorageAreaContentProgressHandler(
+        ::DeleteStorageAreaContentProgressHandler::CancelTimeInfo&& cancelTimeInfo,
+        ::std::function<void()> const&&                             onCompleteCallback,
+        ::std::string&&                                             deleteStorageContentTitle
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DeleteStorageAreaContentProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::DeleteStorageAreaContentProgressHandler::CancelTimeInfo&& cancelTimeInfo,
         ::std::function<void()> const&&                             onCompleteCallback
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::DeleteStorageAreaContentProgressHandler::CancelTimeInfo&& cancelTimeInfo,
+        ::std::function<void()> const&&                             onCompleteCallback,
+        ::std::string&&                                             deleteStorageContentTitle
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

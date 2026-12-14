@@ -2,29 +2,37 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/ViewT.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-#include "mc/deps/ecs/strict/Exclude.h"
-#include "mc/deps/ecs/strict/Include.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntitySystems;
 class ReplayStateComponent;
 class StrictEntityContext;
+#if !defined(LL_PLAT_A)
 struct ActorMovementTickNeededComponent;
 struct PassengerComponent;
 struct PlayerComponent;
+#endif
 struct ReplayStateLenderFlagComponent;
+#if !defined(LL_PLAT_A)
 struct TickingSystemWithInfo;
+#endif
 struct VehicleInputIntentComponent;
+template <typename T0, typename... T1> class ViewT;
+#if !defined(LL_PLAT_A)
+template <typename T0> class Optional;
+#endif
+template <typename... T0> class EntityModifier;
+#if !defined(LL_PLAT_A)
+template <typename... T0> struct Exclude;
+template <typename... T0> struct Include;
+#endif
 // clang-format on
 
 namespace LendReplayStateSystem {
+
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
 MCNAPI void _addReplayStateIfNoLongerRidingClientPredictedVehicle(
     ::StrictEntityContext const&                                                      player,
     ::PassengerComponent const&                                                       passengerComponent,
@@ -41,6 +49,7 @@ MCNAPI void _cleanupLingeringReplayStateComponentsSystem(
     ::ViewT<::StrictEntityContext, ::ReplayStateComponent> const&                     passengerView,
     ::EntityModifier<::ReplayStateComponent, ::ReplayStateLenderFlagComponent> const& mod
 );
+#endif
 
 MCNAPI void _createAndAddReplayStateComponent(
     ::StrictEntityContext const&                                                      entity,
@@ -56,9 +65,11 @@ MCNAPI void _lendReplayStateToVehicle(
     ::EntityModifier<::ReplayStateComponent, ::ReplayStateLenderFlagComponent> const& mod
 );
 
+#if !defined(LL_PLAT_A)
 MCNAPI ::TickingSystemWithInfo createAddBackToPlayerSystem(bool isClientSide);
 
 MCNAPI ::TickingSystemWithInfo createLendToVehicleSystem(bool isClientSide);
+#endif
 
 MCNAPI void registerSystems(::EntitySystems& systemRegistry, bool isClientSide);
 // NOLINTEND

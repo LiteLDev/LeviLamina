@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/world/level/block/block_serialization_utils/NBTState.h"
 
@@ -11,20 +10,30 @@
 // clang-format off
 class Block;
 class CompoundTag;
+class HashedString;
 class IUnknownBlockTypeRegistry;
 namespace BlockSerializationUtils { struct NbtToBlockCache; }
 // clang-format on
 
 namespace BlockSerializationUtils {
+
 // functions
 // NOLINTBEGIN
+MCNAPI void initBlockReplaceDataMap();
+
 MCNAPI ::Block const&
 getBlockFromNBT(::CompoundTag const& tag, ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry);
 
-MCNAPI void initBlockReplaceDataMap();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::pair<::BlockSerializationUtils::NBTState, ::Block const*> tryGetBlockFromNBT(
+    ::CompoundTag const&                        tag,
+    ::BlockSerializationUtils::NbtToBlockCache* localCache
+);
 
-MCAPI ::std::pair<::BlockSerializationUtils::NBTState, ::Block const*>
-tryGetBlockFromNBT(::CompoundTag const& tag, ::BlockSerializationUtils::NbtToBlockCache* localCache);
+#if defined(LL_PLAT_A)
+MCNAPI void clearBlockReplaceDataMap();
+
+MCNAPI void clearNBTToBlockCache();
+#endif
 // NOLINTEND
 
 // static variables

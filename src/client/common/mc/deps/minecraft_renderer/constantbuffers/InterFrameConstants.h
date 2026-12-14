@@ -17,14 +17,40 @@ class InterFrameConstants : public ::mce::ConstantBufferConstantsBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantFloat1*>    TOTAL_REAL_WORLD_TIME;
-    ::ll::TypedStorage<8, 8, ::mce::ShaderConstantMatrix4x4*> CUBE_MAP_ROTATION;
+    ::mce::ShaderConstantFloat1*    TOTAL_REAL_WORLD_TIME;
+    ::mce::ShaderConstantMatrix4x4* CUBE_MAP_ROTATION;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual void init() /*override*/;
+
+    virtual ~InterFrameConstants() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI InterFrameConstants();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    InterFrameConstants() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

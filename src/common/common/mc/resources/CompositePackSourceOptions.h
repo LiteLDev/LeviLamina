@@ -6,29 +6,38 @@ struct CompositePackSourceOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk224253;
-    ::ll::UntypedStorage<8, 24> mUnkb7af4e;
+    ::ll::UntypedStorage<8, 8>  mUnk695da5;
+    ::ll::UntypedStorage<8, 24> mUnkebaa36;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CompositePackSourceOptions& operator=(CompositePackSourceOptions const&);
-    CompositePackSourceOptions(CompositePackSourceOptions const&);
-    CompositePackSourceOptions();
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ~CompositePackSourceOptions();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    CompositePackSourceOptions& operator=(CompositePackSourceOptions const&);
+    CompositePackSourceOptions();
+#endif
+
+#if !defined(LL_PLAT_S)
+    CompositePackSourceOptions& operator=(CompositePackSourceOptions const&);
+    CompositePackSourceOptions();
+    CompositePackSourceOptions(CompositePackSourceOptions const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

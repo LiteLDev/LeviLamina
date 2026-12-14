@@ -8,15 +8,18 @@ struct InternalPacketRefCountedData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk526be6;
-    ::ll::UntypedStorage<4, 4> mUnk6e07de;
+    ::ll::UntypedStorage<8, 8> mUnk6cdf8f;
+    ::ll::UntypedStorage<4, 4> mUnk4a3641;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     InternalPacketRefCountedData& operator=(InternalPacketRefCountedData const&);
-    InternalPacketRefCountedData(InternalPacketRefCountedData const&);
     InternalPacketRefCountedData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace RakNet

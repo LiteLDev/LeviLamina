@@ -2,8 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/utility/typeid_t.h"
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock { template <typename T0> class typeid_t; }
+// clang-format on
 
 class IAppConfigData {
 public:

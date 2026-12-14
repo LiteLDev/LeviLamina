@@ -12,57 +12,167 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_A)
 class BoundingBox;
+#endif
 // clang-format on
 
 class StructureSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>  mPaletteName;
-    ::ll::TypedStorage<1, 1, bool>            mIgnoreEntities;
-    ::ll::TypedStorage<1, 1, bool>            mReloadActorEquipment;
-    ::ll::TypedStorage<1, 1, bool>            mIgnoreBlocks;
-    ::ll::TypedStorage<1, 1, bool>            mIsWaterLogged;
-    ::ll::TypedStorage<1, 1, bool>            mIgnoreJigsawBlocks;
-    ::ll::TypedStorage<1, 1, bool>            mAllowNonTickingPlayerAndTickingAreaChunks;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mLastTouchedByPlayer;
-    ::ll::TypedStorage<4, 12, ::BlockPos>     mStructureSize;
-    ::ll::TypedStorage<4, 12, ::BlockPos>     mStructureOffset;
-    ::ll::TypedStorage<4, 12, ::Vec3>         mPivot;
-    ::ll::TypedStorage<1, 1, ::Mirror>        mMirror;
-    ::ll::TypedStorage<1, 1, ::Rotation>      mRotation;
-    ::ll::TypedStorage<1, 1, ::AnimationMode> mAnimationMode;
-    ::ll::TypedStorage<4, 4, float>           mAnimationSeconds;
-    ::ll::TypedStorage<4, 4, float>           mIntegrityValue;
-    ::ll::TypedStorage<4, 4, uint>            mIntegritySeed;
+    ::std::string   mPaletteName;
+    bool            mIgnoreEntities;
+    bool            mReloadActorEquipment;
+    bool            mIgnoreBlocks;
+    bool            mIsWaterLogged;
+    bool            mIgnoreJigsawBlocks;
+    bool            mAllowNonTickingPlayerAndTickingAreaChunks;
+    ::ActorUniqueID mLastTouchedByPlayer;
+    ::BlockPos      mStructureSize;
+    ::BlockPos      mStructureOffset;
+    ::Vec3          mPivot;
+    ::Mirror        mMirror;
+    ::Rotation      mRotation;
+    ::AnimationMode mAnimationMode;
+    float           mAnimationSeconds;
+    float           mIntegrityValue;
+    uint            mIntegritySeed;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI StructureSettings();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI ~StructureSettings();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::AnimationMode getAnimationMode() const;
+
+    MCNAPI float getAnimationSeconds() const;
+
+    MCNAPI uint getAnimationTicks() const;
+
+    MCNAPI bool getIgnoreBlocks() const;
+
+    MCNAPI bool getIgnoreEntities() const;
+
+    MCNAPI uint getIntegritySeed() const;
+
+    MCNAPI float getIntegrityValue() const;
+
+    MCNAPI ::ActorUniqueID getLastTouchedByPlayerID() const;
+
+    MCNAPI ::Mirror getMirror() const;
+
+    MCNAPI ::std::string const& getPaletteName() const;
+
+    MCNAPI ::Vec3 const& getPivot() const;
+
+    MCNAPI ::Rotation getRotation() const;
+
+    MCNAPI ::BlockPos const& getStructureOffset() const;
+
+    MCNAPI ::BlockPos const& getStructureSize() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCAPI ::BoundingBox getTransformedBoundBox() const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isAnimated() const;
+#endif
 
     MCNAPI bool operator==(::StructureSettings const& rhs) const;
 
-    MCAPI void setPaletteName(::std::string paletteName);
+#if defined(LL_PLAT_A)
+    MCNAPI void setAllowNonTickingPlayerAndTickingAreaChunks(bool allowNonTickingPlayerAndTickingAreaChunks);
 
-    MCAPI void setPivot(::Vec3 const& pivot);
+    MCNAPI void setAnimationMode(::AnimationMode animationMode);
 
-    MCAPI ~StructureSettings();
+    MCNAPI void setAnimationSeconds(float seconds);
+
+    MCNAPI void setIgnoreBlocks(bool ignoreBlocks);
+
+    MCNAPI void setIgnoreEntities(bool ignoreEntities);
+
+    MCNAPI void setIgnoreJigsawBlocks(bool ignoreJigsawBlocks);
+
+    MCNAPI void setIntegritySeed(uint integritySeed);
+
+    MCNAPI void setIntegrityValue(float integrityValue);
+
+    MCNAPI void setIsWaterLogged(bool waterLogged);
+
+    MCNAPI void setLastTouchedByPlayerID(::ActorUniqueID lastTouchedByPlayerID);
+
+    MCNAPI void setMirror(::Mirror mirror);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setPaletteName(::std::string paletteName);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setPivot(::Vec3 const& pivot);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setPivotFromStructureSize();
+
+    MCNAPI void setReloadActorEquipment(bool reloadActorEquipment);
+
+    MCNAPI void setRotation(::Rotation rotation);
+
+    MCNAPI void setStructureOffset(::BlockPos const& offset);
+
+    MCNAPI void setStructureSize(::BlockPos const& size);
+
+    MCNAPI bool shouldAllowNonTickingPlayerAndTickingAreaChunks() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StructureSettings() = default;
+#endif
+
+    StructureSettings(::StructureSettings const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    StructureSettings& operator=(StructureSettings const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::BlockPos const& DEFAULT_STRUCTURE_OFFSET();
 
     MCNAPI static ::BlockPos const& DEFAULT_STRUCTURE_SIZE();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCFOLD void $dtor();
+#if !defined(LL_PLAT_A)
+    MCFOLD void $destructor();
+#endif
     // NOLINTEND
 };

@@ -14,10 +14,14 @@
 // auto generated forward declare list
 // clang-format off
 class ActorDefinitionTrigger;
+#if defined(LL_PLAT_A)
+class BlockPos;
+class BlockSource;
+#endif
 class Mob;
 class Path;
-struct GoalId;
 namespace RamAttackGoalUtils { class RamGoalItemDropperInterface; }
+struct GoalId;
 // clang-format on
 
 class RamAttackGoal : public ::BaseGoal {
@@ -28,14 +32,14 @@ public:
     // clang-format on
 
     // RamAttackGoal inner types define
-    enum class Direction : int {
-        North = 0,
-        South = 1,
-        West  = 2,
-        East  = 3,
+    enum class Direction : LL_PLATVAL_CA(int, uint){
+        NORTH = 0,
+        SOUTH = 1,
+        WEST  = 2,
+        EAST  = 3,
     };
 
-    enum class State : int {
+    enum class State : LL_PLATVAL_CA(int, uint){
         TakeAttackPos               = 0,
         TurnToTarget                = 1,
         VerifyTargetStillInPosition = 2,
@@ -49,50 +53,44 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 12, ::Vec3>                    mPosition;
-        ::ll::TypedStorage<4, 4, float>                      mDistance;
-        ::ll::TypedStorage<1, 1, bool>                       mCheckX;
-        ::ll::TypedStorage<4, 4, ::RamAttackGoal::Direction> mDirection;
-        ::ll::TypedStorage<1, 1, bool>                       mHasChargePos;
+        ::Vec3                     mPosition;
+        float                      mDistance;
+        bool                       mCheckX;
+        ::RamAttackGoal::Direction mDirection;
+        bool                       mHasChargePos;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>                                     mMob;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Path>>                  mPath;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                    mPrepareChargePos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                                    mTargetPos;
-    ::ll::TypedStorage<4, 8, ::Vec2>                                     mRamDirection;
-    ::ll::TypedStorage<8, 8, ::Tick>                                     mWaitBeforeChargeTimer;
-    ::ll::TypedStorage<8, 8, ::Tick>                                     mChargeTimeoutTimer;
-    ::ll::TypedStorage<8, 8, ::Tick>                                     mKnockAfterChargeTimeoutTimer;
-    ::ll::TypedStorage<8, 8, ::Tick>                                     mRamRetryTimeout;
-    ::ll::TypedStorage<4, 4, ::RamAttackGoal::State>                     mState;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RamAttackGoal::AttackPos>> mAttackPosVector;
-    ::ll::TypedStorage<4, 4, int>                                        mRamDistance;
-    ::ll::TypedStorage<4, 4, int>                                        mMinRamDistance;
-    ::ll::TypedStorage<4, 4, float>                                      mKnockbackForce;
-    ::ll::TypedStorage<4, 4, float>                                      mKnockbackHeight;
-    ::ll::TypedStorage<4, 4, float>                                      mBabyKnockbackModifier;
-    ::ll::TypedStorage<4, 4, float>                                      mRunSpeed;
-    ::ll::TypedStorage<4, 4, float>                                      mRamSpeed;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionTrigger>>   mOnStartTriggers;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>     mPreRamSound;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>     mRamImpactSound;
-    ::ll::TypedStorage<4, 8, ::SharedTypes::FloatRange>                  mCooldownTime;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                            mTargetId;
-    ::ll::TypedStorage<1, 1, bool>                                       mHasKnockbacked;
-    ::ll::TypedStorage<8, 8, ::Tick>                                     mCooldownTimeout;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::RamAttackGoalUtils::RamGoalItemDropperInterface>> mRamGoalItemDropper;
+    ::Mob&                                                               mMob;
+    ::std::unique_ptr<::Path>                                            mPath;
+    ::Vec3                                                               mPrepareChargePos;
+    ::Vec3                                                               mTargetPos;
+    ::Vec2                                                               mRamDirection;
+    ::Tick                                                               mWaitBeforeChargeTimer;
+    ::Tick                                                               mChargeTimeoutTimer;
+    ::Tick                                                               mKnockAfterChargeTimeoutTimer;
+    ::Tick                                                               mRamRetryTimeout;
+    ::RamAttackGoal::State                                               mState;
+    ::std::vector<::RamAttackGoal::AttackPos>                            mAttackPosVector;
+    int                                                                  mRamDistance;
+    int                                                                  mMinRamDistance;
+    float                                                                mKnockbackForce;
+    float                                                                mKnockbackHeight;
+    float                                                                mBabyKnockbackModifier;
+    float                                                                mRunSpeed;
+    float                                                                mRamSpeed;
+    ::std::vector<::ActorDefinitionTrigger>                              mOnStartTriggers;
+    ::SharedTypes::Legacy::LevelSoundEvent                               mPreRamSound;
+    ::SharedTypes::Legacy::LevelSoundEvent                               mRamImpactSound;
+    ::SharedTypes::FloatRange                                            mCooldownTime;
+    ::ActorUniqueID                                                      mTargetId;
+    bool                                                                 mHasKnockbacked;
+    ::Tick                                                               mCooldownTimeout;
+    ::std::unique_ptr<::RamAttackGoalUtils::RamGoalItemDropperInterface> mRamGoalItemDropper;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RamAttackGoal& operator=(RamAttackGoal const&);
-    RamAttackGoal(RamAttackGoal const&);
-    RamAttackGoal();
 
 public:
     // virtual functions
@@ -108,6 +106,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~RamAttackGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -119,13 +119,41 @@ public:
 
     MCNAPI bool _initiateRamAttack();
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool _pathablePos(::BlockSource const& region, ::BlockPos blockPos);
+
+    MCNAPI void _resetCooldown();
+#endif
+
     MCNAPI void _tryKnockbackTarget();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RamAttackGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RamAttackGoal& operator=(RamAttackGoal const&);
+    RamAttackGoal();
+    RamAttackGoal(RamAttackGoal const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -142,7 +170,13 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

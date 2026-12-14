@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/level/block/ActorBlockBase.h"
+#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/RotatedPillarBlock.h"
 
 // auto generated forward declare list
@@ -19,10 +20,6 @@ namespace BlockEvents { class BlockQueuedTickEvent; }
 // clang-format on
 
 class CreakingHeartBlock : public ::ActorBlockBase<::RotatedPillarBlock> {
-public:
-    // prevent constructor by default
-    CreakingHeartBlock();
-
 public:
     // virtual functions
     // NOLINTBEGIN
@@ -42,6 +39,8 @@ public:
 
     virtual int getComparatorSignal(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, uchar dir) const
         /*override*/;
+
+    virtual ~CreakingHeartBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -51,19 +50,25 @@ public:
 
     MCNAPI void _onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
-#ifdef LL_PLAT_C
-    MCNAPI bool isInPaleOakPillar(::BlockSource const& region, ::BlockPos const& pos) const;
-#endif
-
     MCNAPI void onEvent(::BlockEvents::ActorEvent& event) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+
+#if !defined(LL_PLAT_S)
+    MCNAPI bool isInPaleOakPillar(::BlockSource const& region, ::BlockPos const& pos) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CreakingHeartBlock();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI static bool isInPaleOakPillar(::BlockSource const& region, ::BlockPos const& pos);
 #endif
     // NOLINTEND
@@ -71,7 +76,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id);
+    MCNAPI void* $constructor(::std::string const& nameId, int id);
     // NOLINTEND
 
 public:
@@ -91,8 +96,6 @@ public:
 
     MCNAPI int
     $getComparatorSignal(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, uchar dir) const;
-
-
     // NOLINTEND
 
 public:

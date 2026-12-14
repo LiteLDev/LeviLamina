@@ -4,7 +4,7 @@
 
 namespace webrtc::array_view_internal {
 
-template <typename T0, int T1>
+template <typename T0, int64 T1>
 class ArrayViewBase {};
 
 } // namespace webrtc::array_view_internal

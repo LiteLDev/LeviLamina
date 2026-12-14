@@ -4,6 +4,12 @@
 
 namespace Realms::Stories {
 
-enum class RealmMemberSortOption : int {};
+enum class RealmMemberSortOption : int {
+    MostRecent             = 0,
+    AlphabeticalAscending  = 1,
+    AlphabeticalDescending = 2,
+    LeastRecent            = 3,
+    Permission             = 4,
+};
 
 }

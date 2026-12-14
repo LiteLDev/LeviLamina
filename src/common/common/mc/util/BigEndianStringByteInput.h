@@ -3,8 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/Result.h"
+#include "mc/util/BytesDataInput.h"
+#include "mc/util/IDataInput.h"
 #include "mc/util/StringByteInput.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+// clang-format on
 
 class BigEndianStringByteInput : public ::StringByteInput {
 public:
@@ -23,6 +29,20 @@ public:
     virtual ::Bedrock::Result<int> readIntResult() /*override*/;
 
     virtual ::Bedrock::Result<int64> readLongLongResult() /*override*/;
+
+    virtual ~BigEndianStringByteInput() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BigEndianStringByteInput(::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BigEndianStringByteInput();
     // NOLINTEND
 
 public:
@@ -41,7 +61,13 @@ public:
     MCAPI ::Bedrock::Result<int> $readIntResult();
 
     MCAPI ::Bedrock::Result<int64> $readLongLongResult();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

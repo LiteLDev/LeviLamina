@@ -16,12 +16,18 @@ struct ThrowableItemComponentLegacyFactoryData : public ::IItemComponentLegacyFa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>  mDoSwing;
-    ::ll::TypedStorage<4, 4, float> mMinDrawDuration;
-    ::ll::TypedStorage<4, 4, float> mDrawDuration;
-    ::ll::TypedStorage<4, 4, float> mLaunchPowerScale;
-    ::ll::TypedStorage<4, 4, float> mMaxLaunchPower;
-    ::ll::TypedStorage<1, 1, bool>  mScalePowerByDrawDuration;
+    bool  mDoSwing;
+    float mMinDrawDuration;
+    float mDrawDuration;
+    float mLaunchPowerScale;
+    float mMaxLaunchPower;
+    bool  mScalePowerByDrawDuration;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ThrowableItemComponentLegacyFactoryData() /*override*/ = default;
     // NOLINTEND
 
 public:

@@ -10,7 +10,14 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Actor;
+#endif
+class BlockSource;
 class ChunkViewSource;
+#if defined(LL_PLAT_A)
+class CompoundTag;
+#endif
 class MapItemSavedData;
 class Packet;
 // clang-format on
@@ -33,31 +40,91 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, ::MapItemTrackedActor::Type> type;
-        ::ll::TypedStorage<8, 8, ::ActorUniqueID>             keyEntityId;
-        ::ll::TypedStorage<4, 12, ::BlockPos>                 keyBlockPos;
+        ::MapItemTrackedActor::Type type;
+        ::ActorUniqueID             keyEntityId;
+        ::BlockPos                  keyBlockPos;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void load(::CompoundTag const& tag);
+
+        MCNAPI void save(::CompoundTag& tag) const;
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        UniqueId() = default;
+
+        explicit UniqueId(::BlockPos const&);
+
+        explicit UniqueId(::ActorUniqueID const&);
+
+        UniqueId(::MapItemTrackedActor::UniqueId const&) = default;
+
+        ::MapItemTrackedActor::UniqueId& operator=(::MapItemTrackedActor::UniqueId const&) = default;
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::MapItemTrackedActor::UniqueId>      mUniqueId;
-    ::ll::TypedStorage<1, 1, bool>                                  mNeedsResend;
-    ::ll::TypedStorage<4, 4, uint>                                  mMinDirtyX;
-    ::ll::TypedStorage<4, 4, uint>                                  mMinDirtyY;
-    ::ll::TypedStorage<4, 4, uint>                                  mMaxDirtyX;
-    ::ll::TypedStorage<4, 4, uint>                                  mMaxDirtyY;
-    ::ll::TypedStorage<4, 4, int>                                   mTick;
-    ::ll::TypedStorage<4, 4, float>                                 mLastRotation;
-    ::ll::TypedStorage<1, 1, ::MapDecoration::Type>                 mDecorationType;
-    ::ll::TypedStorage<4, 4, ::DimensionType>                       mDimensionId;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::ChunkViewSource>> mChunkViewSource;
+    ::MapItemTrackedActor::UniqueId      mUniqueId;
+    bool                                 mNeedsResend;
+    uint                                 mMinDirtyX;
+    uint                                 mMinDirtyY;
+    uint                                 mMaxDirtyX;
+    uint                                 mMaxDirtyY;
+    int                                  mTick;
+    float                                mLastRotation;
+    ::MapDecoration::Type                mDecorationType;
+    ::DimensionType                      mDimensionId;
+    ::std::shared_ptr<::ChunkViewSource> mChunkViewSource;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI MapItemTrackedActor(::MapItemTrackedActor::UniqueId const& id, ::BlockSource& region);
+
+    MCNAPI float getDecorationRotation(::BlockSource& region);
+
+    MCNAPI ::Actor* getEntity(::BlockSource& region);
+#endif
+
     MCNAPI ::std::unique_ptr<::Packet> nextUpdatePacket(::MapItemSavedData const& savedData);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setNeedsResend();
+
+    MCNAPI void setPixelDirty(uint x, uint y);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MapItemTrackedActor(::MapItemTrackedActor::UniqueId const& id, ::BlockSource& region);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MapItemTrackedActor();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::MapItemTrackedActor::UniqueId const& id, ::BlockSource& region);
+#endif
     // NOLINTEND
 };

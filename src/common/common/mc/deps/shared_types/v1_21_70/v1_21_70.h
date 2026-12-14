@@ -8,6 +8,7 @@ namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
 namespace SharedTypes::v1_21_70 {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void bindClientBiomeFoliageColorMapEnum(::cereal::ReflectionCtx& ctx);

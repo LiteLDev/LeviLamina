@@ -18,7 +18,7 @@ class SculkSensorVibrationConfig : public ::VibrationListenerConfig {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos> mPosition;
+    ::BlockPos mPosition;
     // NOLINTEND
 
 public:
@@ -43,6 +43,38 @@ public:
     virtual void onSerializableDataChanged(::BlockSource& region) /*override*/;
 
     virtual bool canReceiveOnlyIfAdjacentChunksAreTicking() const /*override*/;
+
+    virtual ~SculkSensorVibrationConfig() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SculkSensorVibrationConfig(::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit SculkSensorVibrationConfig(::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SculkSensorVibrationConfig();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPos const& pos);
+#endif
     // NOLINTEND
 
 public:
@@ -64,8 +96,6 @@ public:
     MCNAPI void $onSerializableDataChanged(::BlockSource& region);
 
     MCNAPI bool $canReceiveOnlyIfAdjacentChunksAreTicking() const;
-
-
     // NOLINTEND
 
 public:

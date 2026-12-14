@@ -5,8 +5,8 @@
 // auto generated forward declare list
 // clang-format off
 class Actor;
-struct ActorUniqueID;
 namespace npc { struct ActionContainer; }
+struct ActorUniqueID;
 // clang-format on
 
 struct INpcDialogueData {
@@ -43,12 +43,10 @@ public:
     // NOLINTBEGIN
     MCNAPI ::std::string const& $getRawDialogueText() const;
 
-    MCNAPI bool $isRemoteFire();
-
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string const& $getNameRawText() const;
 #endif
 
-
+    MCNAPI bool $isRemoteFire();
     // NOLINTEND
 };

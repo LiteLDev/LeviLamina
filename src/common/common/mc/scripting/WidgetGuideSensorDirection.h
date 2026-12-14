@@ -5,7 +5,6 @@
 namespace Scripting {
 
 enum class WidgetGuideSensorDirection : uchar {
-    // bitfield representation
     None      = 0,
     PositiveY = 1 << 0,
     NegativeY = 1 << 1,

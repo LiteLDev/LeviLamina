@@ -6,11 +6,28 @@
 #include "mc/deps/ecs/strict/StrictEntityContext.h"
 #include "mc/legacy/ActorUniqueID.h"
 
+// auto generated forward declare list
+// clang-format off
+class EntityContext;
+// clang-format on
+
 struct StrictActorIDEntityContextPair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::StrictEntityContext> mEntity;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>       mActorID;
+    ::StrictEntityContext mEntity;
+    ::ActorUniqueID       mActorID;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    StrictActorIDEntityContextPair() = default;
+
+    explicit StrictActorIDEntityContextPair(::EntityContext const&);
+
+    explicit StrictActorIDEntityContextPair(::StrictEntityContext const&);
+
+    StrictActorIDEntityContextPair(::StrictEntityContext const&, ::ActorUniqueID const&);
     // NOLINTEND
 };

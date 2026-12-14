@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/block/BlockRenderLayer.h"
 #include "mc/world/level/block/BlockType.h"
@@ -21,6 +20,7 @@ namespace BlockEvents { class BlockQueuedTickEvent; }
 namespace BlockEvents { class BlockRedstoneUpdateEvent; }
 namespace BlockEvents { class BlockStateChangeEvent; }
 struct BlockGraphicsModeChangeContext;
+template <typename T0> class optional_ref;
 // clang-format on
 
 class BaseRailBlock : public ::BlockType {
@@ -35,17 +35,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::BlockSource&>             mRegion;
-        ::ll::TypedStorage<4, 12, ::BlockPos>                mPos;
-        ::ll::TypedStorage<1, 1, bool>                       mUsesDataBit;
-        ::ll::TypedStorage<8, 24, ::std::vector<::BlockPos>> mConnections;
+        ::BlockSource&            mRegion;
+        ::BlockPos                mPos;
+        bool                      mUsesDataBit;
+        ::std::vector<::BlockPos> mConnections;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        Rail& operator=(Rail const&);
-        Rail(Rail const&);
-        Rail();
 
     public:
         // member functions
@@ -64,21 +58,24 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Rail& operator=(Rail const&);
+        Rail();
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::BlockSource& region, ::BlockPos const& pos);
+        MCNAPI void* $constructor(::BlockSource& region, ::BlockPos const& pos);
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool const> mUsesDataBit;
+    bool const mUsesDataBit;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BaseRailBlock();
 
 public:
     // virtual functions
@@ -117,6 +114,8 @@ public:
     virtual bool canSurvive(::BlockSource& region, ::BlockPos const& pos) const /*override*/;
 
     virtual void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
+
+    virtual ~BaseRailBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -129,6 +128,12 @@ public:
     MCNAPI void _onStateChange(::BlockEvents::BlockStateChangeEvent const& eventData) const;
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BaseRailBlock();
     // NOLINTEND
 
 public:
@@ -145,12 +150,16 @@ public:
     MCNAPI static bool isRail(::IConstBlockSource const& region, ::BlockPos const& pos);
 
     MCNAPI static bool isSlope(::Block const& block);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static bool isSlope(int railDirection);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& nameId, int id, bool usesDataBit);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool usesDataBit);
     // NOLINTEND
 
 public:
@@ -188,8 +197,6 @@ public:
     MCNAPI bool $canSurvive(::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI void $_onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
-
-
     // NOLINTEND
 
 public:

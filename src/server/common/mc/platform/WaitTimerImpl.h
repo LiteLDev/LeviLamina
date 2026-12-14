@@ -2,22 +2,36 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+struct _TP_CALLBACK_INSTANCE;
+struct _TP_TIMER;
+// clang-format on
+
 namespace OS {
 
 class WaitTimerImpl {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk1ac5c6;
+    ::ll::UntypedStorage<8, 8> mUnkf6fc3c;
     ::ll::UntypedStorage<8, 8> mUnkf6b381;
     ::ll::UntypedStorage<8, 8> mUnk74e324;
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    WaitTimerImpl() = default;
+
+    ~WaitTimerImpl() = default;
+    // NOLINTEND
+
+public:
     // prevent constructor by default
+    // NOLINTBEGIN
     WaitTimerImpl& operator=(WaitTimerImpl const&);
-    WaitTimerImpl(WaitTimerImpl const&);
-    WaitTimerImpl();
+    // NOLINTEND
 
 public:
     // static functions

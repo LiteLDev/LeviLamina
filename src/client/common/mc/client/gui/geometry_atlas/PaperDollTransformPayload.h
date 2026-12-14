@@ -13,11 +13,11 @@ struct PaperDollTransformPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::GeometryAtlas::PaperDollHandle>> mDoll;
-    ::ll::TypedStorage<4, 4, float>                                                mPosX;
-    ::ll::TypedStorage<4, 4, float>                                                mPosY;
-    ::ll::TypedStorage<4, 4, float>                                                mScaleX;
-    ::ll::TypedStorage<4, 4, float>                                                mScaleY;
+    ::std::shared_ptr<::GeometryAtlas::PaperDollHandle> mDoll;
+    float                                               mPosX;
+    float                                               mPosY;
+    float                                               mScaleX;
+    float                                               mScaleY;
     // NOLINTEND
 
 public:
@@ -29,7 +29,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

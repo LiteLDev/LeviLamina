@@ -21,12 +21,8 @@ class NetherFortressFeature : public ::StructureFeature {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::BiomeIdType>> mAllowedBiomes;
+    ::std::vector<::BiomeIdType> mAllowedBiomes;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NetherFortressFeature();
 
 public:
     // virtual functions
@@ -51,6 +47,8 @@ public:
         ::ChunkPos const&                    cp,
         ::IPreliminarySurfaceProvider const& preliminarySurfaceLevel
     ) /*override*/;
+
+    virtual ~NetherFortressFeature() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -60,9 +58,30 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    NetherFortressFeature(::NetherFortressFeature const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NetherFortressFeature& operator=(NetherFortressFeature const&);
+    NetherFortressFeature();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(uint& seed, ::BaseGameVersion const& baseGameVersion);
+    MCNAPI void* $constructor(uint& seed, ::BaseGameVersion const& baseGameVersion);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -72,7 +91,8 @@ public:
 
     MCNAPI bool $shouldAddHardcodedSpawnAreas() const;
 
-    MCAPI bool $isFeatureChunk(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isFeatureChunk(
         ::BiomeSource const&                 biomeSource,
         ::Random&                            random,
         ::ChunkPos const&                    chunkPos,
@@ -88,8 +108,6 @@ public:
         ::ChunkPos const&                    cp,
         ::IPreliminarySurfaceProvider const& preliminarySurfaceLevel
     );
-
-
     // NOLINTEND
 
 public:

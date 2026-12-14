@@ -3,17 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/AnyInvocable.h"
 #include "mc/external/webrtc/MediaType.h"
 #include "mc/external/webrtc/PeerConnectionFactoryInterface.h"
 #include "mc/external/webrtc/PeerConnectionInterface.h"
-#include "mc/external/webrtc/RTCErrorOr.h"
 #include "mc/external/webrtc/SSLRole.h"
 #include "mc/external/webrtc/UsageEvent.h"
-#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0> class AnyInvocable; }
 namespace webrtc { class Call; }
 namespace webrtc { class Candidate; }
 namespace webrtc { class ContentGroup; }
@@ -34,6 +32,8 @@ namespace webrtc { class SessionDescriptionInterface; }
 namespace webrtc { struct CryptoOptions; }
 namespace webrtc { struct RtpTransceiverInit; }
 namespace webrtc { struct SctpOptions; }
+namespace webrtc { template <typename T0> class RTCErrorOr; }
+namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 
 namespace webrtc {
@@ -127,8 +127,6 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $StartSctpTransport(int local_port, int remote_port, int max_message_size);
-
-
     // NOLINTEND
 };
 

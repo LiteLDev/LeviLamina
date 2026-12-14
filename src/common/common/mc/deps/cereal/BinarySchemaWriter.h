@@ -5,6 +5,10 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/schema/SchemaRWType.h"
 #include "mc/deps/cereal/schema/SchemaWriter.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -18,14 +22,8 @@ class BinarySchemaWriter : public ::cereal::SchemaWriter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::BinaryStream&> mStream;
+    ::BinaryStream& mStream;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BinarySchemaWriter& operator=(BinarySchemaWriter const&);
-    BinarySchemaWriter(BinarySchemaWriter const&);
-    BinarySchemaWriter();
 
 public:
     // virtual functions
@@ -56,7 +54,13 @@ public:
 
     virtual bool write(::std::string_view const value) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual bool write(::gsl::span<uchar const> view) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual bool write(::gsl::span<uchar const> view) /*override*/;
+#endif
 
     virtual void writeAdditionalData(bool value) /*override*/;
 
@@ -73,6 +77,40 @@ public:
     virtual ::cereal::SchemaRWType openArray(bool isDynamicExtent, uint64 length) /*override*/;
 
     virtual void close() /*override*/;
+
+    virtual ~BinarySchemaWriter() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit BinarySchemaWriter(::BinaryStream& stream);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit BinarySchemaWriter(::BinaryStream& stream);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BinarySchemaWriter& operator=(BinarySchemaWriter const&);
+    BinarySchemaWriter();
+    BinarySchemaWriter(BinarySchemaWriter const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BinaryStream& stream);
+#endif
     // NOLINTEND
 
 public:
@@ -104,7 +142,13 @@ public:
 
     MCNAPI bool $write(::std::string_view const value);
 
+#if !defined(LL_PLAT_A)
     MCNAPI bool $write(::gsl::span<uchar const> view);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $write(::gsl::span<uchar const> view);
+#endif
 
     MCNAPI void $writeAdditionalData(bool value);
 
@@ -121,8 +165,6 @@ public:
     MCNAPI ::cereal::SchemaRWType $openArray(bool isDynamicExtent, uint64 length);
 
     MCNAPI void $close();
-
-
     // NOLINTEND
 
 public:

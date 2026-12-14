@@ -13,44 +13,52 @@ struct DefendTrustedTargetGoalDefinition : public ::SharedTypes::v1_26_0::Neares
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                                mAttackIntervalSeconds;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>             mAggroSound;
-    ::ll::TypedStorage<8, 272, ::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnDefendEvent;
+    int                                              mAttackIntervalSeconds;
+    ::SharedTypes::Legacy::LevelSoundEvent           mAggroSound;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnDefendEvent;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DefendTrustedTargetGoalDefinition& operator=(DefendTrustedTargetGoalDefinition const&);
-    DefendTrustedTargetGoalDefinition(DefendTrustedTargetGoalDefinition const&);
-    DefendTrustedTargetGoalDefinition();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI DefendTrustedTargetGoalDefinition(::SharedTypes::v1_26_30::DefendTrustedTargetGoalDefinition&&);
+#endif
+
+    MCNAPI ~DefendTrustedTargetGoalDefinition();
 
     MCNAPI ::SharedTypes::v1_26_30::DefendTrustedTargetGoalDefinition&
     operator=(::SharedTypes::v1_26_30::DefendTrustedTargetGoalDefinition&&);
+    // NOLINTEND
 
-    MCNAPI ~DefendTrustedTargetGoalDefinition();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DefendTrustedTargetGoalDefinition& operator=(DefendTrustedTargetGoalDefinition const&);
+    DefendTrustedTargetGoalDefinition();
+    DefendTrustedTargetGoalDefinition(DefendTrustedTargetGoalDefinition const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v1_26_30::DefendTrustedTargetGoalDefinition&&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_30::DefendTrustedTargetGoalDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

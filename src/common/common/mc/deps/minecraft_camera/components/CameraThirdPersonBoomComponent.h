@@ -15,9 +15,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                   mStartingRadius;
-    ::ll::TypedStorage<4, 8, ::glm::vec2>                             mStartingOrientation;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_21_100::RotationSpace> mRotSpace;
+    float                                   mStartingRadius;
+    ::glm::vec2                             mStartingOrientation;
+    ::SharedTypes::v1_21_100::RotationSpace mRotSpace;
     // NOLINTEND
 };
 

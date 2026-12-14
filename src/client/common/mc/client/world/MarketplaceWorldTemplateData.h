@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/services/requests/catalog/reviews/RatingData.h"
 #include "mc/client/store/StoreCatalogCategory.h"
 #include "mc/deps/core/file/PathBuffer.h"
 
@@ -18,37 +17,49 @@ struct MarketplaceWorldTemplateData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                     mId;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mCreator;
-    ::ll::TypedStorage<8, 32, ::Core::PathBuffer<::std::string>> mThumbnailPathBuffer;
-    ::ll::TypedStorage<8, 40, ::RatingData>                      mRatingData;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mSubscriptionStartDate;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mSubscriptionEndDate;
-    ::ll::TypedStorage<1, 1, bool>                               mIsExpired;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mPackId;
-    ::ll::TypedStorage<1, 1, bool>                               mIsInstalled;
-    ::ll::TypedStorage<1, 1, bool>                               mIsUpdateAvailable;
-    ::ll::TypedStorage<4, 4, ::StoreCatalogCategory>             mStoreCategory;
-    ::ll::TypedStorage<4, 4, int>                                mPrice;
-    ::ll::TypedStorage<4, 4, int>                                mFullPrice;
-    ::ll::TypedStorage<1, 1, bool>                               mIsFree;
-    ::ll::TypedStorage<1, 1, bool>                               mHasDiscount;
-    ::ll::TypedStorage<8, 32, ::std::string>                     mDiscountText;
+    ::std::string                                  mId;
+    ::std::string                                  mName;
+    ::std::string                                  mCreator;
+    ::Core::PathBuffer<::std::string>              mThumbnailPathBuffer;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(32, 40)> mRatingData;
+    ::std::string                                  mSubscriptionStartDate;
+    ::std::string                                  mSubscriptionEndDate;
+    bool                                           mIsExpired;
+    ::std::string                                  mPackId;
+    bool                                           mIsInstalled;
+    bool                                           mIsUpdateAvailable;
+    ::StoreCatalogCategory                         mStoreCategory;
+    int                                            mPrice;
+    int                                            mFullPrice;
+    bool                                           mIsFree;
+    bool                                           mHasDiscount;
+    ::std::string                                  mDiscountText;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MarketplaceWorldTemplateData();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI MarketplaceWorldTemplateData(::World::MarketplaceWorldTemplateData const&);
 
-    MCNAPI ::World::MarketplaceWorldTemplateData& operator=(::World::MarketplaceWorldTemplateData const&);
-
     MCNAPI ~MarketplaceWorldTemplateData();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::World::MarketplaceWorldTemplateData& operator=(::World::MarketplaceWorldTemplateData const&);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    MarketplaceWorldTemplateData() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MarketplaceWorldTemplateData& operator=(MarketplaceWorldTemplateData const&);
+#endif
     // NOLINTEND
 
 public:
@@ -61,13 +72,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::World::MarketplaceWorldTemplateData const&);
+    MCNAPI void* $constructor(::World::MarketplaceWorldTemplateData const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

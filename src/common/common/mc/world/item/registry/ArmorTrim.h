@@ -7,6 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class CompoundTag;
 class ItemStackBase;
 class Level;
 namespace Bedrock::Safety { class RedactableString; }
@@ -16,13 +17,9 @@ class ArmorTrim {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mPatternId;
-    ::ll::TypedStorage<8, 48, ::HashedString> mMaterialId;
+    ::HashedString mPatternId;
+    ::HashedString mMaterialId;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ArmorTrim();
 
 public:
     // member functions
@@ -30,12 +27,33 @@ public:
     MCNAPI ArmorTrim(::HashedString patternId, ::HashedString materialId);
 
     MCNAPI ~ArmorTrim();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::HashedString const& getMaterialId() const;
+
+    MCNAPI void load(::CompoundTag const& tag);
+
+    MCNAPI void save(::CompoundTag& tag);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ArmorTrim(::CompoundTag const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ArmorTrim();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void appendUpgradeHoverText(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void appendUpgradeHoverText(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext
@@ -55,18 +73,20 @@ public:
 
     MCNAPI static ::std::string const& TAG_TRIM_PATTERN();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& WRONG_VERSION_OR_ITEM_ERROR();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::HashedString patternId, ::HashedString materialId);
+    MCNAPI void* $constructor(::HashedString patternId, ::HashedString materialId);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

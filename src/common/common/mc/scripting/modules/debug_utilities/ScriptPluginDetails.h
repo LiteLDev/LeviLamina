@@ -13,25 +13,39 @@ struct ScriptPluginDetails {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                            mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mPackId;
-    ::ll::TypedStorage<8, 32, ::std::string>                            mModuleUUID;
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<::std::string, int>> mHandleCounts;
+    ::std::string                            mName;
+    ::std::string                            mPackId;
+    ::std::string                            mModuleUUID;
+    ::std::unordered_map<::std::string, int> mHandleCounts;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptPluginDetails();
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptPluginDetails(::ScriptModuleDebugUtilities::ScriptPluginDetails const&);
 
+    MCNAPI ~ScriptPluginDetails();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleDebugUtilities::ScriptPluginDetails&
     operator=(::ScriptModuleDebugUtilities::ScriptPluginDetails const&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~ScriptPluginDetails();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPluginDetails() = default;
+
+    ScriptPluginDetails(::std::string const&, ::std::string const&, ::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    ScriptPluginDetails& operator=(ScriptPluginDetails const&);
+#endif
     // NOLINTEND
 
 public:
@@ -43,13 +57,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::ScriptModuleDebugUtilities::ScriptPluginDetails const&);
+    MCNAPI void* $constructor(::ScriptModuleDebugUtilities::ScriptPluginDetails const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

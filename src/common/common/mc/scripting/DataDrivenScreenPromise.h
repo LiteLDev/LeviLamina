@@ -10,7 +10,7 @@ struct DataDrivenScreenPromise {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::std::optional<uint>> mFormId;
+    ::std::optional<uint> mFormId;
     // NOLINTEND
 
 public:

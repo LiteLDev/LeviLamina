@@ -3,6 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 enum class CaveVinesVariant : int {
-    WithBerries    = 0,
-    WithoutBerries = 1,
+    WITH_BERRIES    = 0,
+    WITHOUT_BERRIES = 1,
 };

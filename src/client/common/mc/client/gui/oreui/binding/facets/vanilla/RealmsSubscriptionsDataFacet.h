@@ -19,24 +19,20 @@ class RealmsSubscriptionsDataFacet : public ::OreUI::FacetBase_DEPRECATED<::OreU
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::Realms::RealmsSubscriptions>> mRealmsSubscriptions;
-    ::ll::TypedStorage<4, 4, ::Realms::RealmsSubscriptionsState>                mState;
-    ::ll::TypedStorage<1, 1, bool>                                              mCanBuyPlusRealm;
-    ::ll::TypedStorage<1, 1, bool>                                              mCanBuyCoreRealm;
-    ::ll::TypedStorage<8, 32, ::std::string>                                    mClientStoreId;
-    ::ll::TypedStorage<1, 1, bool>                                              mIsDirty;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Realms::RealmsSubscriptionInfo>>  mRealmsSubscriptionInfo;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>                  mStateChangedSubscription;
+    ::std::shared_ptr<::Realms::RealmsSubscriptions> mRealmsSubscriptions;
+    ::Realms::RealmsSubscriptionsState               mState;
+    bool                                             mCanBuyPlusRealm;
+    bool                                             mCanBuyCoreRealm;
+    ::std::string                                    mClientStoreId;
+    bool                                             mIsDirty;
+    ::std::vector<::Realms::RealmsSubscriptionInfo>  mRealmsSubscriptionInfo;
+    ::Bedrock::PubSub::Subscription                  mStateChangedSubscription;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RealmsSubscriptionsDataFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RealmsSubscriptionsDataFacet() /*override*/ = default;
+    virtual ~RealmsSubscriptionsDataFacet() /*override*/;
 
     virtual bool update() /*override*/;
     // NOLINTEND
@@ -58,21 +54,47 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RealmsSubscriptionsDataFacet();
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[32]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::Realms::RealmsSubscriptions> realmsSubscriptions);
+    MCNAPI void* $constructor(::std::shared_ptr<::Realms::RealmsSubscriptions> realmsSubscriptions);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI bool $update();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

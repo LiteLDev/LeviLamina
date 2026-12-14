@@ -37,16 +37,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID> mFollowingPlayer;
-    ::ll::TypedStorage<4, 4, int>             mFollowingTime;
-    ::ll::TypedStorage<4, 4, int>             mAge;
-    ::ll::TypedStorage<4, 4, int>             mHealth;
-    ::ll::TypedStorage<4, 4, int>             mRandomPickupValue;
+    ::ActorUniqueID mFollowingPlayer;
+    int             mFollowingTime;
+    int             mAge;
+    int             mHealth;
+    int             mRandomPickupValue;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ExperienceOrb();
 
 public:
     // virtual functions
@@ -66,6 +62,8 @@ public:
     virtual ::ActorHurtResult _hurt(::ActorDamageSource const&, float damage, ::HurtParameters const&) /*override*/;
 
     virtual void doWaterSplashEffect() /*override*/;
+
+    virtual ~ExperienceOrb() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -77,29 +75,56 @@ public:
         ::EntityContext&                   entityContext
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getIconIndex() const;
+#endif
+
     MCNAPI void postNormalTick();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ExperienceOrb();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-    MCAPI static void _spawnOrb(::BlockSource& region, ::Level& level, ::Vec3 const& pos, int orbXPValue);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void _spawnOrb(::BlockSource& region, ::Level& level, ::Vec3 const& pos, int orbXPValue);
 
     MCNAPI static bool _tryMergeIntoExistingOrbs(::BlockSource& region, ::Vec3 const& pos, int xpValue);
 
-    MCAPI static void spawnOrbs(
+#if defined(LL_PLAT_A)
+    MCNAPI static void spawnOrb(::BlockSource& region, ::Vec3 const& pos, int orbXPValue);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void spawnOrbs(
         ::BlockSource&            region,
         ::Vec3 const&             pos,
         int                       xpValue,
         ::ExperienceOrb::DropType dropType,
         ::Player*                 owner
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void spawnOrbs(
+        ::BlockSource&            region,
+        ::Vec3 const&             pos,
+        int                       randValueMin,
+        int                       randValueMax,
+        ::ExperienceOrb::DropType dropType,
+        ::Player*                 owner
+    );
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::ActorDefinitionGroup*            definitions,
         ::ActorDefinitionIdentifier const& definitionName,
         ::EntityContext&                   entityContext
@@ -115,7 +140,7 @@ public:
 
     MCNAPI void $readAdditionalSaveData(::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper);
 
-    MCAPI void $playerTouch(::Player& player);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $playerTouch(::Player& player);
 
     MCNAPI float $getShadowRadius() const;
 
@@ -124,7 +149,13 @@ public:
     MCNAPI ::ActorHurtResult $_hurt(::ActorDamageSource const&, float damage, ::HurtParameters const&);
 
     MCNAPI void $doWaterSplashEffect();
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -15,15 +15,40 @@ struct ServerLevelArguments {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 344, ::LevelArguments>                  mBase;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&>              mServerResourcePackManager;
-    ::ll::TypedStorage<8, 8, ::ResourcePackManager&>              mClientResourcePackManager;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::CommandManager>> mCommandManager;
+    ::LevelArguments                    mBase;
+    ::ResourcePackManager&              mServerResourcePackManager;
+    ::ResourcePackManager&              mClientResourcePackManager;
+    ::std::unique_ptr<::CommandManager> mCommandManager;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~ServerLevelArguments();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ServerLevelArguments& operator=(ServerLevelArguments const&);
-    ServerLevelArguments(ServerLevelArguments const&);
     ServerLevelArguments();
+#endif
+
+#if defined(LL_PLAT_A)
+    ServerLevelArguments& operator=(ServerLevelArguments const&);
+    ServerLevelArguments();
+    ServerLevelArguments(ServerLevelArguments const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };

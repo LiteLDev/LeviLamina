@@ -36,8 +36,6 @@ public:
     MCNAPI void $enqueueClosureRemovalForActor(::ActorUniqueID const&);
 
     MCNAPI bool $isActorSignal() const;
-
-
     // NOLINTEND
 };
 

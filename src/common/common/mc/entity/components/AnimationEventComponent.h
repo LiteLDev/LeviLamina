@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/entity/components/AnimationEventType.h"
+
 class AnimationEventComponent {
 public:
     // AnimationEventComponent inner types declare
@@ -14,21 +17,28 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<4, 4> mUnk5db3ef;
+        ::ll::UntypedStorage<4, 4> mUnkf66596;
         ::ll::UntypedStorage<1, 1> mUnkd296f6;
         ::ll::UntypedStorage<1, 1> mUnkc892bb;
         // NOLINTEND
 
     public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit AnimationStateData(::AnimationEventType const);
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
+        // NOLINTBEGIN
         AnimationStateData& operator=(AnimationStateData const&);
-        AnimationStateData(AnimationStateData const&);
         AnimationStateData();
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::AnimationEventComponent::AnimationStateData>> mObservedAnimationStates;
+    ::std::vector<::AnimationEventComponent::AnimationStateData> mObservedAnimationStates;
     // NOLINTEND
 };

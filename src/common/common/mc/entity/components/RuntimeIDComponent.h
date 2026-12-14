@@ -9,6 +9,6 @@ struct RuntimeIDComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ActorRuntimeID> mRuntimeID;
+    ::ActorRuntimeID mRuntimeID;
     // NOLINTEND
 };

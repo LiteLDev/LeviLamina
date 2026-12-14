@@ -4,23 +4,26 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class EntityContext;
+#endif
 class EntityRegistry;
+#if !defined(LL_PLAT_S)
 class StrictEntityContext;
-struct ExternalDataSnapshotComponent;
 namespace MovementDataExtractionUtility { struct Extractors; }
+#endif
+struct ExternalDataSnapshotComponent;
 // clang-format on
 
 namespace MovementDataExtractionUtility {
+
 // functions
 // NOLINTBEGIN
-#ifdef LL_PLAT_C
-MCNAPI ::MovementDataExtractionUtility::Extractors _buildInitialRewindExtractors();
-#endif
-
 MCNAPI void extractExternalData(::ExternalDataSnapshotComponent& component, ::EntityRegistry& context);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
+MCNAPI ::MovementDataExtractionUtility::Extractors _buildInitialRewindExtractors();
+
 MCNAPI void extractPackedSnapshot(
     ::EntityRegistry&            sourceContext,
     ::EntityRegistry&            targetContext,
@@ -48,6 +51,14 @@ MCNAPI void unpackSnapshot(
     ::StrictEntityContext const& target,
     bool
 );
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI ::MovementDataExtractionUtility::Extractors const& getOrCreateInitialRewindExtractors();
+
+MCNAPI ::gsl::not_null<
+    void (*)(::EntityRegistry&, ::EntityRegistry&, ::StrictEntityContext const&, ::StrictEntityContext const&, bool)>
+getSnapshotUnpacker();
 #endif
 // NOLINTEND
 

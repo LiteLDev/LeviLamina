@@ -6,7 +6,6 @@
 #include "mc/world/Direction.h"
 #include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockSupportType.h"
-#include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -14,6 +13,7 @@ class Actor;
 class Block;
 class BlockPos;
 class BlockSource;
+class BlockType;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
 // clang-format on
@@ -22,7 +22,7 @@ class DaylightDetectorBlock : public ::ActorBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mIsInverted;
+    bool mIsInverted;
     // NOLINTEND
 
 public:
@@ -50,14 +50,42 @@ public:
         /*override*/;
 
     virtual bool canProvideSupport(::Block const&, uchar face, ::BlockSupportType) const /*override*/;
+
+    virtual ~DaylightDetectorBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI DaylightDetectorBlock(::std::string const& nameId, int id, bool isInverted);
+#endif
+
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DaylightDetectorBlock(::std::string const& nameId, int id, bool isInverted);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DaylightDetectorBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool isInverted);
+#endif
     // NOLINTEND
 
 public:
@@ -83,8 +111,6 @@ public:
     MCNAPI bool $checkIsPathable(::Actor& entity, ::BlockPos const& lastPathPos, ::BlockPos const& pathPos) const;
 
     MCNAPI bool $canProvideSupport(::Block const&, uchar face, ::BlockSupportType) const;
-
-
     // NOLINTEND
 
 public:

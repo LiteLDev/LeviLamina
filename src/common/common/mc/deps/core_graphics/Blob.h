@@ -8,8 +8,40 @@ class Blob {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<uchar[0]>> mBlobData;
-    ::ll::TypedStorage<8, 8, uint64>                      mBlobSize;
+    ::std::unique_ptr<uchar[]> mBlobData;
+    uint64                     mBlobSize;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* getBufferPointer();
+
+    MCNAPI Blob(::std::unique_ptr<uchar[]> data, uint64 size);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Blob(::std::unique_ptr<uchar[]>, uint64);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    Blob();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::unique_ptr<uchar[]> data, uint64 size);
+#endif
     // NOLINTEND
 };
 

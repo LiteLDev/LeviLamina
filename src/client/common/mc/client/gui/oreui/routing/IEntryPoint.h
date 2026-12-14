@@ -18,7 +18,13 @@ class IEntryPoint {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~IEntryPoint() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~IEntryPoint();
+#endif
 
     virtual bool shouldAddToConfiguration() const = 0;
 
@@ -27,6 +33,14 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

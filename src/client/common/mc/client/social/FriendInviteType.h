@@ -4,6 +4,9 @@
 
 namespace Social {
 
-enum class FriendInviteType : uchar {};
+enum class FriendInviteType : uchar {
+    XboxLive = 0,
+    Platform = 1,
+};
 
 }

@@ -12,7 +12,6 @@
 #include "mc/client/renderer/actor/v2/PreviousTransformationData.h"
 #include "mc/client/renderer/actor/v2/RequestedRenderEntries.h"
 #include "mc/client/renderer/actor/v2/SharedUniformPhase.h"
-#include "mc/client/renderer/shared/FinalRenderingData.h"
 #include "mc/deps/minecraft_renderer/game/ShadowContext.h"
 
 // auto generated forward declare list
@@ -37,62 +36,94 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 96, ::RequestedRenderEntries>           mRenderEntries;
-        ::ll::TypedStorage<8, 128, ::AnimationData>                   mAnimationData;
-        ::ll::TypedStorage<8, 336, ::FinalRenderingData>              mFinalRenderingData;
-        ::ll::TypedStorage<8, 48, ::SharedUniformPhase>               mUniformData;
-        ::ll::TypedStorage<8, 48, ::DataDrivenRendererDerivitiveData> mDataDrivenRendererData;
-        ::ll::TypedStorage<8, 72, ::ActorDerivitiveData>              mActorDerivitiveData;
-        ::ll::TypedStorage<8, 48, ::ActorAttachableDerivitiveData>    mActorAttachableDerivitiveData;
-        ::ll::TypedStorage<8, 72, ::EntityStreamScratch>              mEntityStreams;
-        ::ll::TypedStorage<8, 24, ::std::vector<::Matrix>>            mBoneScratchData;
-        ::ll::TypedStorage<8, 144, ::PreviousTransformationData>      mNextFrameData;
-        ::ll::TypedStorage<8, 24, ::std::vector<uint64>>              mActorIdentities;
-        ::ll::TypedStorage<8, 24, ::std::vector<::PreviousTransformationData::BoneRemapping>> mBoneValidation;
+        ::RequestedRenderEntries                                   mRenderEntries;
+        ::AnimationData                                            mAnimationData;
+        ::ll::UntypedStorage<8, 336>                               mFinalRenderingData;
+        ::SharedUniformPhase                                       mUniformData;
+        ::DataDrivenRendererDerivitiveData                         mDataDrivenRendererData;
+        ::ActorDerivitiveData                                      mActorDerivitiveData;
+        ::ActorAttachableDerivitiveData                            mActorAttachableDerivitiveData;
+        ::EntityStreamScratch                                      mEntityStreams;
+        ::std::vector<::Matrix>                                    mBoneScratchData;
+        ::PreviousTransformationData                               mNextFrameData;
+        ::std::vector<uint64>                                      mActorIdentities;
+        ::std::vector<::PreviousTransformationData::BoneRemapping> mBoneValidation;
         // NOLINTEND
 
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI void clear();
-
         MCNAPI ~FrameScratch();
+
+#if defined(LL_PLAT_C)
+        MCNAPI void clear();
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::DataDrivenRendererV2::FrameScratch>> mFrameScratch;
-    ::ll::TypedStorage<8, 8, ::DataDrivenRendererRegistry const*>                     mV2BakedRenderers;
-    ::ll::TypedStorage<1, 1, bool>                                                    mRenderActorsWithAttachables;
-    ::ll::TypedStorage<1, 1, bool>                                        mVersionLessThanOrEqualToVersion_1_16_210;
-    ::ll::TypedStorage<8, 24, ::std::vector<::RequestedDataDrivenRender>> mRequestedActors;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Actor*>>                    mOnFireActors;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Actor*>>                    mLeashedActors;
-    ::ll::TypedStorage<8, 56, ::ActorShaderManager>                       mActorShaderManager;
+    ::std::unique_ptr<::DataDrivenRendererV2::FrameScratch> mFrameScratch;
+    ::DataDrivenRendererRegistry const*                     mV2BakedRenderers;
+    bool                                                    mRenderActorsWithAttachables;
+    bool                                                    mVersionLessThanOrEqualToVersion_1_16_210;
+    ::std::vector<::RequestedDataDrivenRender>              mRequestedActors;
+    ::std::vector<::Actor*>                                 mOnFireActors;
+    ::std::vector<::Actor*>                                 mLeashedActors;
+    ::ActorShaderManager                                    mActorShaderManager;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI uint generateFrame(::GameplayRelatedRenderData const& renderData);
-
-    MCAPI bool
-    tryAddActor(::Actor& actor, ::std::shared_ptr<::ActorRenderer> const& renderer, ::ShadowContext shadowContext);
+#if defined(LL_PLAT_A)
+    MCNAPI DataDrivenRendererV2(::DataDrivenRendererRegistry const* v2BakedRenderers, bool renderActorsWithAttachables);
+#endif
 
     MCNAPI ~DataDrivenRendererV2();
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) uint generateFrame(::GameplayRelatedRenderData const& renderData);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void reserveActors(uint64 size);
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool tryAddActor(::Actor& actor, ::std::shared_ptr<::ActorRenderer> const& renderer, ::ShadowContext shadowContext);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    DataDrivenRendererV2(::DataDrivenRendererRegistry const* v2BakedRenderers, bool renderActorsWithAttachables);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DataDrivenRendererV2();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::DataDrivenRendererRegistry const* v2BakedRenderers, bool renderActorsWithAttachables);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -4,6 +4,9 @@
 
 namespace mce::framebuilder::bgfxbridge {
 
-enum class ScreenshotStep : int {};
+enum class ScreenshotStep : int {
+    PRE_HUD = 0,
+    POST_UI = 1,
+};
 
 }

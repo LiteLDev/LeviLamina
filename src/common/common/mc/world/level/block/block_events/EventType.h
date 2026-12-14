@@ -23,7 +23,7 @@ enum class EventType : uchar {
     InternalActor    = 15,
     NamedTick        = 16,
     NeighborChanged  = 17,
-    Count            = 18,
+    _Count           = 18,
 };
 
 }

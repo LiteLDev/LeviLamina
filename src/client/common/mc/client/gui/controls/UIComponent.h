@@ -18,19 +18,19 @@ class UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::UIControl&> mOwner;
+    ::UIControl& mOwner;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    UIComponent& operator=(UIComponent const&);
-    UIComponent(UIComponent const&);
-    UIComponent();
 
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     virtual ~UIComponent() = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~UIComponent();
+#endif
 
     virtual ::std::unique_ptr<::UIComponent> clone(::UIControl& cloneOwner) const = 0;
 
@@ -69,6 +69,52 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit UIComponent(::UIControl& owner);
+
+    MCNAPI ::UIControl& getOwner();
+
+    MCNAPI ::UIControl const& getOwner() const;
+
+    MCNAPI bool isLocked() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit UIComponent(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    UIComponent& operator=(UIComponent const&);
+    UIComponent();
+    UIComponent(UIComponent const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UIControl& owner);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::ComponentReceiveActionType $receive(
@@ -101,5 +147,13 @@ public:
     MCNAPI void $reload(::UIComponent const& rhs);
 
     MCNAPI ::std::string const& $getTextToSpeechComponentValue() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

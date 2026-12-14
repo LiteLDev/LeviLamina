@@ -12,8 +12,20 @@ struct ScriptPlayerSwingEventFilterData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ScriptModuleMinecraft::ScriptHeldItemOption> mHeldItemOption;
-    ::ll::TypedStorage<1, 1, ::ActorSwingSource>                            mSwingSource;
+    ::ScriptModuleMinecraft::ScriptHeldItemOption mHeldItemOption;
+    ::ActorSwingSource                            mSwingSource;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ScriptPlayerSwingEventFilterData(::ScriptModuleMinecraft::ScriptHeldItemOption, ::ActorSwingSource);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScriptPlayerSwingEventFilterData();
     // NOLINTEND
 };
 

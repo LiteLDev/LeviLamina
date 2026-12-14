@@ -24,48 +24,53 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::Block const&> mSandstoneStairs;
-        ::ll::TypedStorage<8, 8, ::Block const&> mSandstone;
-        ::ll::TypedStorage<8, 8, ::Block const&> mCutSandstone;
-        ::ll::TypedStorage<8, 8, ::Block const&> mChiseledSandstone;
-        ::ll::TypedStorage<8, 8, ::Block const&> mOrangeHardenedClay;
-        ::ll::TypedStorage<8, 8, ::Block const&> mBlueHardenedClay;
-        ::ll::TypedStorage<8, 8, ::Block const&> mStoneStairs;
-        ::ll::TypedStorage<8, 8, ::Block const&> mOakFence;
-        ::ll::TypedStorage<8, 8, ::Block const&> mSprucePlanks;
-        ::ll::TypedStorage<8, 8, ::Block const&> mLog;
-        ::ll::TypedStorage<8, 8, ::Block const&> mFlowerPot;
-        ::ll::TypedStorage<8, 8, ::Block const&> mRedMushroom;
-        ::ll::TypedStorage<8, 8, ::Block const&> mCraftingTable;
-        ::ll::TypedStorage<8, 8, ::Block const&> mOakStairs;
-        ::ll::TypedStorage<8, 8, ::Block const&> mSpruceStairs;
-        ::ll::TypedStorage<8, 8, ::Block const&> mChiseledStoneBricks;
-        ::ll::TypedStorage<8, 8, ::Block const&> mVine;
-        ::ll::TypedStorage<8, 8, ::Block const&> mMossyCobblestone;
-        ::ll::TypedStorage<8, 8, ::Block const&> mCobblestone;
-        ::ll::TypedStorage<8, 8, ::Block const&> mAirBlock;
+        ::Block const& mSandstoneStairs;
+        ::Block const& mSandstone;
+        ::Block const& mCutSandstone;
+        ::Block const& mChiseledSandstone;
+        ::Block const& mOrangeHardenedClay;
+        ::Block const& mBlueHardenedClay;
+        ::Block const& mStoneStairs;
+        ::Block const& mOakFence;
+        ::Block const& mSprucePlanks;
+        ::Block const& mLog;
+        ::Block const& mFlowerPot;
+        ::Block const& mRedMushroom;
+        ::Block const& mCraftingTable;
+        ::Block const& mOakStairs;
+        ::Block const& mSpruceStairs;
+        ::Block const& mChiseledStoneBricks;
+        ::Block const& mVine;
+        ::Block const& mMossyCobblestone;
+        ::Block const& mCobblestone;
+        ::Block const& mAirBlock;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         LocalRegistry& operator=(LocalRegistry const&);
-        LocalRegistry(LocalRegistry const&);
         LocalRegistry();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int>                                      mWidth;
-    ::ll::TypedStorage<4, 4, int>                                      mHeight;
-    ::ll::TypedStorage<4, 4, int>                                      mDepth;
-    ::ll::TypedStorage<4, 4, int>                                      mHeightPosition;
-    ::ll::TypedStorage<8, 160, ::ScatteredFeaturePiece::LocalRegistry> mLocalRegistry;
+    int                                    mWidth;
+    int                                    mHeight;
+    int                                    mDepth;
+    int                                    mHeightPosition;
+    ::ScatteredFeaturePiece::LocalRegistry mLocalRegistry;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ScatteredFeaturePiece();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ScatteredFeaturePiece() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -76,8 +81,22 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ScatteredFeaturePiece();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(int west, int floor, int north, int width, int height, int depth);
+    MCNAPI void* $constructor(int west, int floor, int north, int width, int height, int depth);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

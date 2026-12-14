@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
-#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 
 // auto generated forward declare list
@@ -19,20 +18,16 @@ class PartyChatMemberQuery : public ::OreUI::QueryBase<::OreUI::PartyChatMemberQ
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mXuid;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mGamerTag;
-    ::ll::TypedStorage<8, 200, ::OreUI::Property<::std::string, ::std::string>> mGamerIcon;
-    ::ll::TypedStorage<8, 336, ::TaskGroup>                                     mTaskGroup;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mXuid;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamerTag;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamerIcon;
+    ::TaskGroup                                      mTaskGroup;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    PartyChatMemberQuery();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~PartyChatMemberQuery() /*override*/ = default;
+    virtual ~PartyChatMemberQuery() /*override*/;
     // NOLINTEND
 
 public:
@@ -46,10 +41,35 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    PartyChatMemberQuery();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::OreUI::GameDependencies const& game, ::OreUI::ClientDependencies const& client, ::std::string const& xuid);
+    MCNAPI void* $constructor(
+        ::OreUI::GameDependencies const&   game,
+        ::OreUI::ClientDependencies const& client,
+        ::std::string const&               xuid
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+
+    MCNAPI static void** $vftableForPropertyObject();
+#endif
     // NOLINTEND
 };
 

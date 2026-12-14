@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
-#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -20,15 +19,17 @@ class LocalPlayerRespawnCommand : public ::OreUI::CommandGroupBase<::OreUI::Loca
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::PacketSender>> mPacketSender;
-    ::ll::TypedStorage<8, 8, ::LocalPlayer const*>                     mLocalPlayer;
-    ::ll::TypedStorage<8, 16, ::Bedrock::PubSub::Subscription>         mLocalPlayerSubscription;
-    ::ll::TypedStorage<8, 168, ::OreUI::Detail::CallableImpl<void>>    mRespawn;
+    ::std::reference_wrapper<::PacketSender>                            mPacketSender;
+    ::LocalPlayer const*                                                mLocalPlayer;
+    ::Bedrock::PubSub::Subscription                                     mLocalPlayerSubscription;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mRespawn;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    LocalPlayerRespawnCommand();
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~LocalPlayerRespawnCommand() /*override*/ = default;
+    // NOLINTEND
 
 public:
     // member functions
@@ -39,9 +40,31 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    LocalPlayerRespawnCommand();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::OreUI::ClientDependencies const& client);
+    MCNAPI void* $constructor(::OreUI::ClientDependencies const& client);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

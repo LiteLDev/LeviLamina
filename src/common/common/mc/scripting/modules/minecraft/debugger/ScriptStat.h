@@ -13,8 +13,8 @@ class ScriptStat {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                                         mName;
-    ::ll::TypedStorage<8, 32, ::std::optional<::std::vector<::std::variant<double, ::std::string>>>> mValues;
+    ::std::string                                                         mName;
+    ::std::optional<::std::vector<::std::variant<double, ::std::string>>> mValues;
     // NOLINTEND
 
 public:

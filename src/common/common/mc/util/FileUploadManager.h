@@ -14,9 +14,9 @@ class FileArchiver;
 class IFileChunkUploader;
 class IFilePicker;
 class TaskGroup;
-struct FileChunkInfo;
 namespace Core { class Path; }
 namespace Json { class Value; }
+struct FileChunkInfo;
 // clang-format on
 
 class FileUploadManager : public ::std::enable_shared_from_this<::FileUploadManager> {
@@ -31,37 +31,53 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>           needHeader;
-        ::ll::TypedStorage<1, 1, bool>           needTrailer;
-        ::ll::TypedStorage<8, 32, ::std::string> header;
-        ::ll::TypedStorage<8, 32, ::std::string> trailer;
-        ::ll::TypedStorage<8, 8, uint64>         currentFileByte;
-        ::ll::TypedStorage<8, 8, uint64>         totalFileByte;
-        ::ll::TypedStorage<8, 8, uint64>         totalStreamSize;
+        bool          needHeader;
+        bool          needTrailer;
+        ::std::string header;
+        ::std::string trailer;
+        uint64        currentFileByte;
+        uint64        totalFileByte;
+        uint64        totalStreamSize;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~MultiPartStreamHelper();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        MultiPartStreamHelper() = default;
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 72, ::FileInfo>                                 mFile;
-    ::ll::TypedStorage<8, 96, ::FileUploadManager::MultiPartStreamHelper> mMultiPartHelper;
-    ::ll::TypedStorage<4, 4, ::UploadState>                               mState;
-    ::ll::TypedStorage<4, 4, ::UploadError>                               mUploadError;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IFilePicker>>           mFilePicker;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::IFileChunkUploader>>    mFileUploader;
-    ::ll::TypedStorage<8, 8, ::TaskGroup&>                                mIOTaskGroup;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NonOwnerPointer<::FileArchiver>> mFileArchiver;
-    ::ll::TypedStorage<1, 1, bool>                                        mUploadAllAtOnce;
-    ::ll::TypedStorage<1, 1, bool>                                        mContinueOnReception;
-    ::ll::TypedStorage<1, 1, bool>                                        mUseStream;
+    ::FileInfo                                 mFile;
+    ::FileUploadManager::MultiPartStreamHelper mMultiPartHelper;
+    ::UploadState                              mState;
+    ::UploadError                              mUploadError;
+    ::std::shared_ptr<::IFilePicker>           mFilePicker;
+    ::std::shared_ptr<::IFileChunkUploader>    mFileUploader;
+    ::TaskGroup&                               mIOTaskGroup;
+    ::Bedrock::NonOwnerPointer<::FileArchiver> mFileArchiver;
+    bool                                       mUploadAllAtOnce;
+    bool                                       mContinueOnReception;
+    bool                                       mUseStream;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    FileUploadManager& operator=(FileUploadManager const&);
-    FileUploadManager(FileUploadManager const&);
-    FileUploadManager();
 
 public:
     // virtual functions
@@ -70,21 +86,12 @@ public:
 
     virtual float getUploadProgress() const;
 
-#ifdef LL_PLAT_S
     virtual void archiveAndUploadFileToRealmStorage(
         ::std::string const& uploadId,
         ::Core::Path const&  path,
         int const            slotIndex,
         ::std::string const& realmsGuid
     ) = 0;
-#else // LL_PLAT_C
-    virtual void archiveAndUploadFileToRealmStorage(
-        ::std::string const& uploadId,
-        ::Core::Path const&  worldID,
-        int const            slotIndex,
-        ::std::string const& realmsGuid
-    ) = 0;
-#endif
 
     virtual void uploadFileToRealmStorage(::std::string const& uploadId, ::Core::Path const& path, int const slotIndex);
     // NOLINTEND
@@ -94,7 +101,7 @@ public:
     // NOLINTBEGIN
     MCNAPI FileUploadManager(::TaskGroup& taskGroup, ::std::shared_ptr<::IFileChunkUploader> fileUploader);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI FileUploadManager(
         ::TaskGroup&                                         taskGroup,
         ::std::shared_ptr<::IFileChunkUploader>              fileUploader,
@@ -104,7 +111,29 @@ public:
 
     MCNAPI void _uploadChunk(::FileChunkInfo const& chunk);
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _uploadStream();
+#endif
+
     MCNAPI void addCallbackQueue(::std::function<void()> callback);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool canCancelUpload() const;
+
+    MCNAPI void cancelUpload();
+
+    MCNAPI ::UploadError const& getError() const;
+
+    MCNAPI uint64 getFileSize() const;
+
+    MCNAPI ::UploadState getUploadState() const;
+
+    MCNAPI void setFailed(::UploadError reason);
+
+    MCNAPI void setUseStream(bool stream);
+
+    MCNAPI void uploadChunk(int chunkID);
+#endif
 
     MCNAPI void uploadFile(
         ::std::string const& uploadId,
@@ -115,18 +144,40 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    FileUploadManager(
+        ::TaskGroup&                                         taskGroup,
+        ::std::shared_ptr<::IFileChunkUploader>              fileUploader,
+        ::Bedrock::NotNullNonOwnerPtr<::FileArchiver> const& fileArchiver
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    FileUploadManager& operator=(FileUploadManager const&);
+    FileUploadManager();
+    FileUploadManager(FileUploadManager const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string const& BOUNDARY();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::TaskGroup& taskGroup, ::std::shared_ptr<::IFileChunkUploader> fileUploader);
+    MCNAPI void* $constructor(::TaskGroup& taskGroup, ::std::shared_ptr<::IFileChunkUploader> fileUploader);
 
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::TaskGroup&                                         taskGroup,
         ::std::shared_ptr<::IFileChunkUploader>              fileUploader,
         ::Bedrock::NotNullNonOwnerPtr<::FileArchiver> const& fileArchiver
@@ -137,7 +188,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -146,7 +197,13 @@ public:
     MCNAPI float $getUploadProgress() const;
 
     MCNAPI void $uploadFileToRealmStorage(::std::string const& uploadId, ::Core::Path const& path, int const slotIndex);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -25,16 +25,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mRoute;
-    ::ll::TypedStorage<8, 32, ::std::string> mScreenId;
-    ::ll::
-        TypedStorage<8, 64, ::std::function<::std::shared_ptr<::AbstractScene>(::SceneFactory&, ::std::string const&)>>
-            mSceneCreationCallback;
+    ::std::string                                                                              mRoute;
+    ::std::string                                                                              mScreenId;
+    ::std::function<::std::shared_ptr<::AbstractScene>(::SceneFactory&, ::std::string const&)> mSceneCreationCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SingleRoute();
 
 public:
     // virtual functions
@@ -47,7 +41,7 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const /*override*/;
 
-    virtual ~SingleRoute() /*override*/;
+    virtual ~SingleRoute() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -61,9 +55,15 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SingleRoute();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                                                                       route,
         ::std::string const&                                                                       screenId,
         ::std::function<::std::shared_ptr<::AbstractScene>(::SceneFactory&, ::std::string const&)> sceneCreationCallback
@@ -73,7 +73,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -86,6 +86,14 @@ public:
         ::SceneFactory&                                     sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const& sceneStack
     ) const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
 

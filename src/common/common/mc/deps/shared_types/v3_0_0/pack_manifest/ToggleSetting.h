@@ -11,33 +11,46 @@ struct ToggleSetting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v3_0_0::PackManifestDefinition::SettingType> mType;
-    ::ll::TypedStorage<8, 32, ::std::string>                                             mName;
-    ::ll::TypedStorage<8, 32, ::std::string>                                             mText;
-    ::ll::TypedStorage<1, 1, bool>                                                       mDefault;
+    ::SharedTypes::v3_0_0::PackManifestDefinition::SettingType mType;
+    ::std::string                                              mName;
+    ::std::string                                              mText;
+    bool                                                       mDefault;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ToggleSetting& operator=(ToggleSetting const&);
-    ToggleSetting();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ToggleSetting(::SharedTypes::v3_0_0::PackManifestDefinition::ToggleSetting const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v3_0_0::PackManifestDefinition::ToggleSetting const& other) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ToggleSetting& operator=(ToggleSetting const&);
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& TYPE_NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::SharedTypes::v3_0_0::PackManifestDefinition::ToggleSetting const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v3_0_0::PackManifestDefinition::ToggleSetting const&);
+#endif
     // NOLINTEND
 };
 

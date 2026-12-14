@@ -11,38 +11,55 @@ class TextureAtlasItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mName;
-    ::ll::TypedStorage<4, 4, int>                                                     mParsedNodeIndex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::vector<::TextureUVCoordinateSet>>> mTextureUVs;
-    ::ll::TypedStorage<1, 1, bool>                                                    mIsAdditive;
+    ::std::string                                          mName;
+    int                                                    mParsedNodeIndex;
+    ::std::vector<::std::vector<::TextureUVCoordinateSet>> mTextureUVs;
+    bool                                                   mIsAdditive;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextureAtlasItem& operator=(TextureAtlasItem const&);
-    TextureAtlasItem();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI TextureAtlasItem(::TextureAtlasItem const&);
 
     MCAPI TextureAtlasItem(::std::string const& name, uint64 count, bool isAdditive);
+#endif
 
-    MCAPI ~TextureAtlasItem();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~TextureAtlasItem();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TextureAtlasItem() = default;
+
+#if defined(LL_PLAT_A)
+    TextureAtlasItem(::std::string const& name, uint64 count, bool isAdditive);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TextureAtlasItem& operator=(TextureAtlasItem const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::TextureAtlasItem const&);
+#if defined(LL_PLAT_C)
+    MCAPI void* $constructor(::TextureAtlasItem const&);
 
-    MCAPI void* $ctor(::std::string const& name, uint64 count, bool isAdditive);
+    MCAPI void* $constructor(::std::string const& name, uint64 count, bool isAdditive);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

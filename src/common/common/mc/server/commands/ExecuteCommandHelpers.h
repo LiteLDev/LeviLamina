@@ -11,6 +11,7 @@ class CommandOutput;
 // clang-format on
 
 namespace ExecuteCommandHelpers {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void

@@ -15,13 +15,9 @@ class CraftingContainer : public ::Container {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemStack>> mItems;
-    ::ll::TypedStorage<4, 4, int>                         mWidth;
+    ::std::vector<::ItemStack> mItems;
+    int                        mWidth;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    CraftingContainer();
 
 public:
     // virtual functions
@@ -52,29 +48,39 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI CraftingContainer(int w, int h);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) CraftingContainer(int w, int h);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemStack const& getItem(int x, int y) const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CraftingContainer();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(int w, int h);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(int w, int h);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCFOLD ::ItemStack const& $getItem(int slot) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::ItemStack const& $getItem(int slot) const;
 
-    MCAPI void $setItem(int slot, ::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $setItem(int slot, ::ItemStack const& item);
 
-    MCFOLD int $getContainerSize() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) int $getContainerSize() const;
 
     MCNAPI int $getMaxStackSize() const;
 
@@ -89,8 +95,6 @@ public:
         int                                            count,
         ::std::function<void(int, ::ItemStack const&)> onNetIdChanged
     );
-
-
     // NOLINTEND
 
 public:

@@ -8,25 +8,20 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+struct GoalId;
 // clang-format on
 
 class SlimeRandomDirectionGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&> mMob;
-    ::ll::TypedStorage<4, 4, int>    mNextRandomizeTicks;
-    ::ll::TypedStorage<4, 4, int>    mMinChangeDirectionTicks;
-    ::ll::TypedStorage<4, 4, int>    mAddRandomTicks;
-    ::ll::TypedStorage<4, 4, int>    mTurnRange;
-    ::ll::TypedStorage<4, 4, float>  mChosenDegrees;
+    ::Mob& mMob;
+    int    mNextRandomizeTicks;
+    int    mMinChangeDirectionTicks;
+    int    mAddRandomTicks;
+    int    mTurnRange;
+    float  mChosenDegrees;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SlimeRandomDirectionGoal& operator=(SlimeRandomDirectionGoal const&);
-    SlimeRandomDirectionGoal(SlimeRandomDirectionGoal const&);
-    SlimeRandomDirectionGoal();
 
 public:
     // virtual functions
@@ -36,6 +31,42 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~SlimeRandomDirectionGoal() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI SlimeRandomDirectionGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SlimeRandomDirectionGoal(::Mob&);
+
+#if !defined(LL_PLAT_A)
+    SlimeRandomDirectionGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SlimeRandomDirectionGoal& operator=(SlimeRandomDirectionGoal const&);
+    SlimeRandomDirectionGoal();
+    SlimeRandomDirectionGoal(SlimeRandomDirectionGoal const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Mob& mob, ::std::string name, ::GoalId const& goalId);
+#endif
     // NOLINTEND
 
 public:
@@ -46,8 +77,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

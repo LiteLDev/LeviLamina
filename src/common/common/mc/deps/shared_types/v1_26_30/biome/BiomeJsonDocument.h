@@ -26,28 +26,34 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::SharedTypes::v1_21_110::BiomeJsonDocument::BiomeJsonObject::BiomeDescription>
-                                                                            mDescription;
-        ::ll::TypedStorage<8, 48, ::SharedTypes::v1_26_30::BiomeComponents> mComponents;
+        ::SharedTypes::v1_21_110::BiomeJsonDocument::BiomeJsonObject::BiomeDescription mDescription;
+        ::SharedTypes::v1_26_30::BiomeComponents                                       mComponents;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        BiomeJsonObject& operator=(BiomeJsonObject const&);
-        BiomeJsonObject();
 
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI BiomeJsonObject(::SharedTypes::v1_26_30::BiomeJsonDocument::BiomeJsonObject const&);
+#endif
 
         MCNAPI ~BiomeJsonObject();
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        BiomeJsonObject& operator=(BiomeJsonObject const&);
+#endif
+        // NOLINTEND
+
+    public:
         // static functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+#endif
         // NOLINTEND
 
     public:
@@ -59,21 +65,23 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $ctor(::SharedTypes::v1_26_30::BiomeJsonDocument::BiomeJsonObject const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::SharedTypes::v1_26_30::BiomeJsonDocument::BiomeJsonObject const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 80, ::SharedTypes::v1_26_30::BiomeJsonDocument::BiomeJsonObject> mBiomeJsonObject;
-    ::ll::TypedStorage<8, 32, ::std::string>                                               mFormatVersion;
+    ::SharedTypes::v1_26_30::BiomeJsonDocument::BiomeJsonObject mBiomeJsonObject;
+    ::std::string                                               mFormatVersion;
     // NOLINTEND
 
 public:

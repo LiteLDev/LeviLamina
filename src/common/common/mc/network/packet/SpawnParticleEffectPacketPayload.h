@@ -11,36 +11,48 @@ struct SpawnParticleEffectPacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, uchar>                                 mVanillaDimensionId;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                       mActorId;
-    ::ll::TypedStorage<4, 12, ::Vec3>                               mPos;
-    ::ll::TypedStorage<8, 32, ::std::string>                        mEffectName;
-    ::ll::TypedStorage<8, 64, ::std::optional<::MolangVariableMap>> mMolangVariables;
+    uchar                                mVanillaDimensionId;
+    ::ActorUniqueID                      mActorId;
+    ::Vec3                               mPos;
+    ::std::string                        mEffectName;
+    ::std::optional<::MolangVariableMap> mMolangVariables;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SpawnParticleEffectPacketPayload();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI SpawnParticleEffectPacketPayload(
-        ::Vec3 const&                        pos,
-        ::std::string const&                 name,
-        uchar                                vanillaDimensionId,
-        ::std::optional<::MolangVariableMap> molangVariables
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SpawnParticleEffectPacketPayload(::Vec3 const& pos, ::std::string const& name, uchar vanillaDimensionId, ::std::optional<::MolangVariableMap> molangVariables);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~SpawnParticleEffectPacketPayload();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SpawnParticleEffectPacketPayload() = default;
+
+    SpawnParticleEffectPacketPayload(::ActorUniqueID, ::Vec3 const&, ::std::string const&, uchar);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::Vec3 const&                        pos,
         ::std::string const&                 name,
         uchar                                vanillaDimensionId,
         ::std::optional<::MolangVariableMap> molangVariables
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

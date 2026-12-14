@@ -22,37 +22,50 @@ class RenderController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString const>                                        mName;
-    ::ll::TypedStorage<8, 192, ::std::unordered_map<::HashedString, ::ExpressionNode>[3]>  mArrays;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode>                                            mGeometry;
-    ::ll::TypedStorage<8, 64, ::ExpressionNode[4]>                                         mTintColor;
-    ::ll::TypedStorage<8, 64, ::ExpressionNode[4]>                                         mOverlayColor;
-    ::ll::TypedStorage<8, 64, ::ExpressionNode[4]>                                         mOnFireColor;
-    ::ll::TypedStorage<8, 64, ::ExpressionNode[4]>                                         mIsHurtColor;
-    ::ll::TypedStorage<8, 64, ::ExpressionNode[4]>                                         mUVAnim;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::std::string, ::ExpressionNode>>> mPartVisibility;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<::std::string, ::ExpressionNode>>> mMaterials;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::DataDrivenGeometry>>>      mReferencedGeometries;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ExpressionNode>>                             mTextures;
-    ::ll::TypedStorage<1, 1, bool>              mShouldRebuildAnimationMatrices;
-    ::ll::TypedStorage<1, 1, bool>              mIgnoreLighting;
-    ::ll::TypedStorage<1, 1, bool>              mFilterLighting;
-    ::ll::TypedStorage<1, 1, bool>              mMaterialsNeedVertexColor;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode> mLightColorMultiplier;
-    ::ll::TypedStorage<8, 8, int64 const>       mResourceLoadTimeStamp;
+    ::HashedString const                                        mName;
+    ::std::unordered_map<::HashedString, ::ExpressionNode>      mArrays[3];
+    ::ExpressionNode                                            mGeometry;
+    ::ExpressionNode                                            mTintColor[4];
+    ::ExpressionNode                                            mOverlayColor[4];
+    ::ExpressionNode                                            mOnFireColor[4];
+    ::ExpressionNode                                            mIsHurtColor[4];
+    ::ExpressionNode                                            mUVAnim[4];
+    ::std::vector<::std::pair<::std::string, ::ExpressionNode>> mPartVisibility;
+    ::std::vector<::std::pair<::std::string, ::ExpressionNode>> mMaterials;
+    ::std::vector<::std::shared_ptr<::DataDrivenGeometry>>      mReferencedGeometries;
+    ::std::vector<::ExpressionNode>                             mTextures;
+    bool                                                        mShouldRebuildAnimationMatrices;
+    bool                                                        mIgnoreLighting;
+    bool                                                        mFilterLighting;
+    bool                                                        mMaterialsNeedVertexColor;
+    ::ExpressionNode                                            mLightColorMultiplier;
+    int64 const                                                 mResourceLoadTimeStamp;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RenderController& operator=(RenderController const&);
-    RenderController();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI RenderController();
+#endif
+
     MCNAPI RenderController(::RenderController const&);
 
-    MCAPI ::std::shared_ptr<::DataDrivenGeometry> getGeometry(::RenderParams& renderParams) const;
+    MCNAPI ~RenderController();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::gsl::span<::std::shared_ptr<::DataDrivenGeometry> const> getDataDrivenGeometries() const;
+
+    MCNAPI bool getFilterLighting() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::shared_ptr<::DataDrivenGeometry> getGeometry(::RenderParams& renderParams) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool getIgnoreLighting() const;
+
+    MCNAPI float getLightColorMultiplier(::RenderParams& renderParams, float const& defaultValue) const;
+#endif
 
     MCNAPI ::mce::Color getOnFireColor(::RenderParams& renderParams) const;
 
@@ -60,11 +73,13 @@ public:
 
     MCNAPI ::mce::Color getTintColor(::RenderParams& renderParams) const;
 
-    MCAPI ::Vec4 getUVAnim(::RenderParams& renderParams, ::Vec4 const& defaultUVAnim) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::Vec4 getUVAnim(::RenderParams& renderParams, ::Vec4 const& defaultUVAnim) const;
 
     MCNAPI bool init(::DataDrivenModel& model);
 
+#if defined(LL_PLAT_C)
     MCNAPI bool parse(::Json::Value const& root, ::MolangVersion molangVersion);
+#endif
 
     MCNAPI bool
     parseArray(::Json::Value const& root, ::RenderControllerArrayType arrayType, ::MolangVersion const molangVersion);
@@ -76,8 +91,22 @@ public:
     MCNAPI bool updatePartMaterials();
 
     MCNAPI bool updatePartVisibility();
+    // NOLINTEND
 
-    MCNAPI ~RenderController();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RenderController() = default;
+#endif
+
+    explicit RenderController(::std::string const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RenderController& operator=(RenderController const&);
     // NOLINTEND
 
 public:
@@ -96,12 +125,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::RenderController const&);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+
+    MCNAPI void* $constructor(::RenderController const&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

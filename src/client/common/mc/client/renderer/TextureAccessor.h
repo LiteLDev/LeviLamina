@@ -4,28 +4,24 @@
 
 // auto generated inclusion list
 #include "mc/client/renderer/AbstractTextureAccessor.h"
+#include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core_graphics/TextureSetLayerType.h"
 
 // auto generated forward declare list
 // clang-format off
 class ResourceLocation;
-struct BedrockTextureData;
 namespace cg { class ImageBuffer; }
+namespace mce { class TextureGroup; }
 namespace mce { struct TextureDescription; }
+struct BedrockTextureData;
 // clang-format on
 
 class TextureAccessor : public ::AbstractTextureAccessor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkec26ef;
+    ::ll::UntypedStorage<8, 24> mUnk806aad;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TextureAccessor& operator=(TextureAccessor const&);
-    TextureAccessor(TextureAccessor const&);
-    TextureAccessor();
 
 public:
     // virtual functions
@@ -53,6 +49,49 @@ public:
     ) const /*override*/;
 
     virtual ::cg::ImageBuffer const& getMissingImageBuffer() const /*override*/;
+
+    virtual ~TextureAccessor() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit TextureAccessor(::Bedrock::NotNullNonOwnerPtr<::mce::TextureGroup> textureGroup);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TextureAccessor() = default;
+
+#if defined(LL_PLAT_C)
+    explicit TextureAccessor(::Bedrock::NotNullNonOwnerPtr<::mce::TextureGroup> textureGroup);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TextureAccessor& operator=(TextureAccessor const&);
+    TextureAccessor(TextureAccessor const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::mce::TextureGroup> textureGroup);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

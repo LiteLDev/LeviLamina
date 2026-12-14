@@ -12,21 +12,37 @@ class ScreenPerformanceTelemetry {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 328, ::std::optional<::OreUI::DataTracker>>      mDataTracker;
-    ::ll::TypedStorage<1, 1, bool>                                         mUneventfulNavigation;
-    ::ll::TypedStorage<1, 1, bool>                                         mEventfulNavigation;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point>      mStartFrameTime;
-    ::ll::TypedStorage<1, 1, ::OreUI::ScreenPhase>                         mLastPhase;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::nanoseconds>> mLastFrameTime;
-    ::ll::TypedStorage<8, 16, ::std::optional<::std::chrono::nanoseconds>> mLastAdvanceDuration;
-    ::ll::TypedStorage<1, 1, bool>                                         mMeaningfulPaintEventReceived;
-    ::ll::TypedStorage<1, 1, bool>                                         mMeaningfulPaintWithRenderingSetThisFrame;
+    ::std::optional<::OreUI::DataTracker>       mDataTracker;
+    bool                                        mUneventfulNavigation;
+    bool                                        mEventfulNavigation;
+    ::std::chrono::steady_clock::time_point     mStartFrameTime;
+    ::OreUI::ScreenPhase                        mLastPhase;
+    ::std::optional<::std::chrono::nanoseconds> mLastFrameTime;
+    ::std::optional<::std::chrono::nanoseconds> mLastAdvanceDuration;
+    bool                                        mMeaningfulPaintEventReceived;
+    bool                                        mMeaningfulPaintWithRenderingSetThisFrame;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ::std::optional<::OreUI::DataTracker> completeProfilingScope();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void onAdvance(::std::chrono::nanoseconds advanceDuration);
+
+    MCNAPI void onEventfulNavigation();
+
+    MCNAPI void onFirstContentfulPaintEventReceived(::std::chrono::steady_clock::time_point currentTime);
+
+    MCNAPI void onFirstMeaningfulPaintEventReceived(::std::chrono::steady_clock::time_point currentTime);
+
+    MCNAPI void onPostRenderToScreen(::std::chrono::steady_clock::time_point currentTime);
+
+    MCNAPI void onSuspend();
+
+    MCNAPI void onUneventfulNavigation();
+#endif
 
     MCNAPI void startProfilingScope(
         ::std::string const&                    telemetryIdPreviousScreen,

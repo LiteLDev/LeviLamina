@@ -8,8 +8,16 @@ class SampleDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int> count;
-    ::ll::TypedStorage<4, 4, int> quality;
+    LL_PLATVAL_SC(int64, int) count;
+    LL_PLATVAL_SC(int64, int) quality;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI bool operator==(::mce::SampleDescription const& sampleDescription) const;
+#endif
     // NOLINTEND
 };
 

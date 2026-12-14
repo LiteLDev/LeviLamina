@@ -18,18 +18,12 @@ class BreedGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Mob&>           mOwner;
-    ::ll::TypedStorage<8, 24, ::WeakEntityRef> mPartner;
-    ::ll::TypedStorage<4, 4, int>              mLoveTime;
-    ::ll::TypedStorage<4, 4, float>            mSpeed;
-    ::ll::TypedStorage<1, 1, bool const>       mStopNavigationOnStop;
+    ::Mob&          mOwner;
+    ::WeakEntityRef mPartner;
+    int             mLoveTime;
+    float           mSpeed;
+    bool const      mStopNavigationOnStop;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BreedGoal& operator=(BreedGoal const&);
-    BreedGoal(BreedGoal const&);
-    BreedGoal();
 
 public:
     // virtual functions
@@ -43,6 +37,8 @@ public:
     virtual void tick() /*override*/;
 
     virtual void appendDebugInfo(::std::string& str) const /*override*/;
+
+    virtual ~BreedGoal() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -56,9 +52,31 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BreedGoal(::Mob&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BreedGoal& operator=(BreedGoal const&);
+    BreedGoal();
+    BreedGoal(BreedGoal const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::Mob& animal, ::std::string name, ::GoalId const& goalId);
+    MCNAPI void* $constructor(::Mob& animal, ::std::string name, ::GoalId const& goalId);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -73,8 +91,6 @@ public:
     MCNAPI void $tick();
 
     MCNAPI void $appendDebugInfo(::std::string& str) const;
-
-
     // NOLINTEND
 
 public:

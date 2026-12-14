@@ -17,10 +17,10 @@ struct RandomLookAroundGoalDefinition : public ::SharedTypes::BaseGoalDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::SharedTypes::IntRange> mLookAroundTime;
-    ::ll::TypedStorage<4, 4, float>                   mMinAngleOfViewY;
-    ::ll::TypedStorage<4, 4, float>                   mMaxAngleOfViewY;
-    ::ll::TypedStorage<4, 4, float>                   mProbability;
+    ::SharedTypes::IntRange mLookAroundTime;
+    float                   mMinAngleOfViewY;
+    float                   mMaxAngleOfViewY;
+    float                   mProbability;
     // NOLINTEND
 
 public:
@@ -32,7 +32,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

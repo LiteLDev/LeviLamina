@@ -17,6 +17,9 @@ class Level;
 class Mob;
 class Random;
 class SpawnData;
+#if defined(LL_PLAT_A)
+class Tag;
+#endif
 class TrialSpawnerConfigRegistry;
 class Vec3;
 struct ActorUniqueID;
@@ -40,15 +43,15 @@ public:
         WaitingForRewardEjection = 3,
         EjectingRewards          = 4,
         Cooldown                 = 5,
-        Count                    = 6,
+        _Count                   = 6,
     };
 
     struct PlayerScanResult {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<1, 1, bool>                            haveTrialOmen;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ActorUniqueID>> foundPlayers;
+        bool                           haveTrialOmen;
+        ::std::vector<::ActorUniqueID> foundPlayers;
         // NOLINTEND
     };
 
@@ -56,7 +59,35 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 152, ::ItemStack> itemStack;
+        ::ItemStack itemStack;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~WeightedItemStack();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        explicit WeightedItemStack(::ItemStack&&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        WeightedItemStack();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -64,19 +95,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::ActorUniqueID>>                   mDetectedPlayers;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ActorUniqueID>>                   mCurrentMobs;
-        ::ll::TypedStorage<8, 8, uint64>                                            mCooldownEndsAt;
-        ::ll::TypedStorage<8, 8, uint64>                                            mNextMobSpawnsAt;
-        ::ll::TypedStorage<4, 4, int>                                               mTotalMobsSpawned;
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::SpawnData>>                    mNextSpawnData;
-        ::ll::TypedStorage<8, 32, ::std::string>                                    mSelectedLootTableName;
-        ::ll::TypedStorage<8, 24, ::std::vector<::TrialSpawner::WeightedItemStack>> mDispensing;
-        ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier>                     mActorDefId;
-        ::ll::TypedStorage<8, 24, ::WeakEntityRef>                                  mDisplayEntity;
-        ::ll::TypedStorage<4, 4, float>                                             mCurrentSpinSpeed;
-        ::ll::TypedStorage<4, 4, float>                                             mPreviousSpinSpeed;
-        ::ll::TypedStorage<1, 1, bool>                                              mSkipNextMobCleanup;
+        ::std::vector<::ActorUniqueID>                   mDetectedPlayers;
+        ::std::vector<::ActorUniqueID>                   mCurrentMobs;
+        uint64                                           mCooldownEndsAt;
+        uint64                                           mNextMobSpawnsAt;
+        int                                              mTotalMobsSpawned;
+        ::std::unique_ptr<::SpawnData>                   mNextSpawnData;
+        ::std::string                                    mSelectedLootTableName;
+        ::std::vector<::TrialSpawner::WeightedItemStack> mDispensing;
+        ::ActorDefinitionIdentifier                      mActorDefId;
+        ::WeakEntityRef                                  mDisplayEntity;
+        float                                            mCurrentSpinSpeed;
+        float                                            mPreviousSpinSpeed;
+        bool                                             mSkipNextMobCleanup;
         // NOLINTEND
 
     public:
@@ -88,25 +119,35 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::BlockPos const>      mPosition;
-    ::ll::TypedStorage<4, 4, int>                    mPlayerSearchRange;
-    ::ll::TypedStorage<8, 352, ::TrialSpawner::Data> mData;
-    ::ll::TypedStorage<8, 144, ::TrialSpawnerConfig> mNormalConfig;
-    ::ll::TypedStorage<8, 144, ::TrialSpawnerConfig> mOminousConfig;
-    ::ll::TypedStorage<1, 1, bool>                   mIsOminous;
-    ::ll::TypedStorage<1, 1, bool>                   hasSpawnedItemSpawner;
+    ::BlockPos const     mPosition;
+    int                  mPlayerSearchRange;
+    ::TrialSpawner::Data mData;
+    ::TrialSpawnerConfig mNormalConfig;
+    ::TrialSpawnerConfig mOminousConfig;
+    bool                 mIsOminous;
+    bool                 hasSpawnedItemSpawner;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit TrialSpawner(::BlockPos const& pos);
+
+    MCNAPI ~TrialSpawner();
+
+    MCNAPI void _dispenseItemAboveRandomCombatant(::BlockSource& region);
+
+    MCNAPI void _ejectReward(::BlockSource& region, ::BlockPos pos) const;
+#endif
+
     MCNAPI ::std::vector<::TrialSpawner::WeightedItemStack>& _getDispensingItems(::BlockSource& region);
 
     MCNAPI ::std::optional<::Vec3>
@@ -131,9 +172,19 @@ public:
 
     MCNAPI ::CompoundTag createUpdatePacket();
 
+#if defined(LL_PLAT_A)
+    MCNAPI float getCurrentSpinSpeed() const;
+#endif
+
     MCNAPI ::SpawnData const* getOrCreateNextSpawnData(::Random& random);
 
+#if defined(LL_PLAT_A)
+    MCNAPI float getPreviousSpinSpeed() const;
+#endif
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::TrialSpawner::SpawningLogicState getSpawningLogicState(::BlockSource& region) const;
+#endif
 
     MCNAPI void load(::CompoundTag const& data, ::TrialSpawnerConfigRegistry const& configRegistry);
 
@@ -145,9 +196,35 @@ public:
 
     MCNAPI void tick(::BlockSource& region);
 
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::Mob* tryGetOrCreateDisplayEntity(::BlockSource& region);
 #endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit TrialSpawner(::BlockPos const& pos);
+#endif
+
+    TrialSpawner(::TrialSpawner const&) = default;
+
+    TrialSpawner(::TrialSpawner&&) = default;
+
+#if !defined(LL_PLAT_A)
+    ~TrialSpawner() = default;
+#endif
+
+    ::TrialSpawner& operator=(::TrialSpawner const&) = default;
+
+    ::TrialSpawner& operator=(::TrialSpawner&&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TrialSpawner();
     // NOLINTEND
 
 public:
@@ -160,10 +237,40 @@ public:
         ::std::string const& lootTableName
     );
 
-#ifdef LL_PLAT_C
-    MCNAPI static void addSpawnParticles(::Level& level, ::Vec3 pos, bool isOminous);
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::Tag> _saveConfig(::TrialSpawnerConfig& config);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI static void addSpawnParticles(::Level& level, ::Vec3 pos, bool isOminous);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void addSpawnParticles(::Level& level, ::Vec3 const pos, bool isOminous);
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI static void sendEjectItemParticles(::Level& level, ::BlockPos pos, bool isOminous);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void sendEjectItemParticles(::Level& level, ::BlockPos const pos, bool isOminous);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockPos const& pos);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

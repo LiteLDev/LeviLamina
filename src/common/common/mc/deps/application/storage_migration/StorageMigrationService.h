@@ -50,6 +50,10 @@ public:
     virtual ::std::shared_ptr<::Bedrock::StorageMigration::StorageMigrator> getMigrator() const = 0;
 
     virtual bool isMigrationUIActive() const = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~StorageMigrationService() /*override*/ = default;
+#endif
     // NOLINTEND
 };
 

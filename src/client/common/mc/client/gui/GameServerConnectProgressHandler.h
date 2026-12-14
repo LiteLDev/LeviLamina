@@ -16,26 +16,21 @@ class GameServerConnectProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                    mConnected;
-    ::ll::TypedStorage<1, 1, bool>                                    mHandoverProgress;
-    ::ll::TypedStorage<1, 1, bool>                                    mInitialized;
-    ::ll::TypedStorage<8, 8, ::std::chrono::steady_clock::time_point> mInitTime;
-    ::ll::TypedStorage<8, 8, ::std::chrono::seconds>                  mTimeoutTime;
-    ::ll::TypedStorage<4, 4, ::GameConnectionType>                    mConnectionType;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                mOnStart;
-    ::ll::TypedStorage<8, 64, ::std::function<void()>>                mAbortCallback;
-    ::ll::TypedStorage<8, 64, ::std::function<void(::std::unordered_map<::std::string, ::std::string>&)>>
-        mEventCallback;
+    bool                                                                       mConnected;
+    bool                                                                       mHandoverProgress;
+    bool                                                                       mInitialized;
+    ::std::chrono::steady_clock::time_point                                    mInitTime;
+    ::std::chrono::seconds                                                     mTimeoutTime;
+    ::GameConnectionType                                                       mConnectionType;
+    ::std::function<void()>                                                    mOnStart;
+    ::std::function<void()>                                                    mAbortCallback;
+    ::std::function<void(::std::unordered_map<::std::string, ::std::string>&)> mEventCallback;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    GameServerConnectProgressHandler();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~GameServerConnectProgressHandler() /*override*/ = default;
+    virtual ~GameServerConnectProgressHandler() /*override*/;
 
     virtual void onStart(::MinecraftScreenModel&) /*override*/;
 
@@ -70,15 +65,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    GameServerConnectProgressHandler();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::GameConnectionType                                                       connection,
         ::std::function<void()>                                                    startCallback,
         bool                                                                       handOverProgress,
         ::std::function<void(::std::unordered_map<::std::string, ::std::string>&)> eventPropertyCallback,
         ::std::function<void()>                                                    abortCallback
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -101,5 +108,13 @@ public:
     MCNAPI void $addEventProperties(::std::unordered_map<::std::string, ::std::string>& eventProperties) const;
 
     MCNAPI ::std::string $getName() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

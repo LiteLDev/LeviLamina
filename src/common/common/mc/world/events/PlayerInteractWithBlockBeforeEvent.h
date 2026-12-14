@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/item/ItemStack.h"
 
@@ -16,11 +17,27 @@ struct PlayerInteractWithBlockBeforeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::WeakRef<::EntityContext>> mPlayer;
-    ::ll::TypedStorage<4, 12, ::Vec3>                     mBlockLocation;
-    ::ll::TypedStorage<1, 1, uchar>                       mBlockFace;
-    ::ll::TypedStorage<4, 12, ::Vec3>                     mFaceLocation;
-    ::ll::TypedStorage<8, 152, ::ItemStack>               mItem;
-    ::ll::TypedStorage<1, 1, bool>                        mIsFirstEvent;
+    ::WeakRef<::EntityContext> mPlayer;
+    ::Vec3                     mBlockLocation;
+    uchar                      mBlockFace;
+    ::Vec3                     mFaceLocation;
+    ::ItemStack                mItem;
+    bool                       mIsFirstEvent;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~PlayerInteractWithBlockBeforeEvent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

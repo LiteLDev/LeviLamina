@@ -2,56 +2,74 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace cereal { struct ReflectionCtx; }
+#endif
+// clang-format on
+
 namespace SharedTypes::v1_26_40::PersonaPieceMetaDef {
 
 struct TintColor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mRColor;
-    ::ll::TypedStorage<8, 32, ::std::string> mGColor;
-    ::ll::TypedStorage<8, 32, ::std::string> mBColor;
-    ::ll::TypedStorage<8, 32, ::std::string> mAColor;
+    ::std::string mRColor;
+    ::std::string mGColor;
+    ::std::string mBColor;
+    ::std::string mAColor;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    TintColor();
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI TintColor(::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI bool operator==(::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor const&) const;
 
-    MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor&
-    operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor&&);
+    MCNAPI TintColor(::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ~TintColor();
 
     MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor&
     operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor const&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor const&) const;
+    MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor&
+    operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor&&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ~TintColor();
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    TintColor& operator=(TintColor const&);
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void* $ctor(::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor const&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::SharedTypes::v1_26_40::PersonaPieceMetaDef::TintColor const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
-    MCNAPI void $dtor();
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -7,34 +7,34 @@ public:
     // member variables
     // NOLINTBEGIN
     union {
-        ::ll::UntypedStorage<8, 32> mUnk594f49;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk7a0ce6;
         struct {
-            ::ll::UntypedStorage<4, 4> mUnk7443b3;
-            ::ll::UntypedStorage<1, 1> mUnkad686d;
-            uchar                      mUnka9d875 : 1;
-            uchar                      mUnk298346 : 1;
-            uchar                      mUnk326316 : 1;
-            uchar                      mUnkec0b9b : 1;
-            uchar                      mUnk94d150 : 1;
-            uchar                      mUnke2d971 : 1;
-            uchar                      mUnke4dbeb : 1;
-            uchar                      mUnk853879 : 1;
-            ::ll::UntypedStorage<2, 2> mUnk75f0aa;
+            ::ll::UntypedStorage<4, 4> mUnke7d004;
+            ::ll::UntypedStorage<1, 1> mUnkb80d03;
+            uchar                      mUnk368035 : 1;
+            uchar                      mUnk6cf962 : 1;
+            uchar                      mUnk63d837 : 1;
+            uchar                      mUnkeca979 : 1;
+            uchar                      mUnkd9a6e3 : 1;
+            uchar                      mUnk93a0c0 : 1;
+            uchar                      mUnk95da28 : 1;
+            uchar                      mUnkcdc9fb : 1;
+            ::ll::UntypedStorage<2, 2> mUnk4bbd4c;
         };
     };
-    ::ll::UntypedStorage<4, 4> mUnk8f0488;
-    ::ll::UntypedStorage<8, 8> mUnka29aee;
-    ::ll::UntypedStorage<8, 8> mUnk1e0882;
-#ifdef LL_PLAT_S
-    ::ll::UntypedStorage<8, 24> mUnk221368;
-#else // LL_PLAT_C
-    ::ll::UntypedStorage<8, 24> mUnk8a4905;
-#endif
+    ::ll::UntypedStorage<4, 4> mUnk762f70;
+    ::ll::UntypedStorage<8, 8> mUnkc904cf;
+    ::ll::UntypedStorage<8, 8> mUnk4138bd;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(LL_PLATVAL_SC(560, 4896), 24)>
+        LL_PLATVAL_CA(LL_PLATVAL_SC(mUnk45a735, mUnk45a735), mUnkd9a44f);
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     JSObject& operator=(JSObject const&);
-    JSObject(JSObject const&);
     JSObject();
+#endif
+    // NOLINTEND
 };

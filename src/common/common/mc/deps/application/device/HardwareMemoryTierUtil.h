@@ -11,9 +11,14 @@
 namespace Bedrock { struct ImplCtor; }
 // clang-format on
 
+#if !defined(LL_PLAT_A)
 class HardwareMemoryTierUtil
-: public ::Bedrock::
-      ImplBase<::HardwareMemoryTierUtil, ::Bedrock::ImplCtor(::brstd::move_only_function<uint64() const>)> {
+: public ::Bedrock::ImplBase<::HardwareMemoryTierUtil, ::Bedrock::ImplCtor(::brstd::move_only_function<uint64() const>)>
+#else
+class HardwareMemoryTierUtil
+: public ::Bedrock::ImplBase<::HardwareMemoryTierUtil, ::Bedrock::ImplCtor(::brstd::move_only_function<uint64() const>)>
+#endif
+{
 public:
     // virtual functions
     // NOLINTBEGIN

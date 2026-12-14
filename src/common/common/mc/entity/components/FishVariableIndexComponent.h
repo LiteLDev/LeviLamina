@@ -9,7 +9,13 @@ struct FishVariableIndexComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mAnimationAmount;
-    ::ll::TypedStorage<2, 2, ::MolangVariableIndex> mAnimationAmountPrev;
+    ::MolangVariableIndex mAnimationAmount;
+    ::MolangVariableIndex mAnimationAmountPrev;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    FishVariableIndexComponent() = default;
     // NOLINTEND
 };

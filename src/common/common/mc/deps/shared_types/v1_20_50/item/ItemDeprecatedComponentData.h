@@ -17,16 +17,17 @@ struct ItemDeprecatedComponentData : public ::SharedTypes::v1_20_40::ItemDepreca
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 104, ::std::optional<::SharedTypes::Legacy::OnCompleteTriggerItemComponent>>
-        legacyOnCompleteTriggerItemComponent;
+    ::std::optional<::SharedTypes::Legacy::OnCompleteTriggerItemComponent> legacyOnCompleteTriggerItemComponent;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::SharedTypes::v1_20_50::ItemDeprecatedComponentData const&) const;
-
     MCNAPI ~ItemDeprecatedComponentData();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_20_50::ItemDeprecatedComponentData const&) const;
+#endif
     // NOLINTEND
 
 public:
@@ -38,7 +39,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

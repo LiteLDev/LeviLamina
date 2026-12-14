@@ -16,19 +16,15 @@ class DayOneExperienceScreenController : public ::MainMenuScreenController {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::DayOneExperienceWizardTabs>                mActiveTabIndex;
-    ::ll::TypedStorage<1, 1, bool>                                        mInitializedFocus;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::DayOneExperienceModel>> mDayOneExperienceModel;
+    ::DayOneExperienceWizardTabs               mActiveTabIndex;
+    bool                                       mInitializedFocus;
+    ::std::shared_ptr<::DayOneExperienceModel> mDayOneExperienceModel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    DayOneExperienceScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~DayOneExperienceScreenController() /*override*/ = default;
+    virtual ~DayOneExperienceScreenController() /*override*/;
 
     virtual void onOpen() /*override*/;
 
@@ -45,12 +41,28 @@ public:
     MCNAPI explicit DayOneExperienceScreenController(::std::shared_ptr<::DayOneExperienceModel> model);
 
     MCNAPI void _registerBindings();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _registerEventHandlers();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DayOneExperienceScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::DayOneExperienceModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::DayOneExperienceModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -70,6 +82,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -11,23 +11,16 @@ struct ContainerValidationOperation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::ContainerValidationOperationType> mType;
-    ::ll::TypedStorage<4, 16, ::ContainerValidationSlotData>     mSlotData;
-    ::ll::TypedStorage<4, 4, int>                                mAmount;
-    ::ll::TypedStorage<8, 152, ::ItemStack>                      mStack;
+    ::ContainerValidationOperationType mType;
+    ::ContainerValidationSlotData      mSlotData;
+    int                                mAmount;
+    ::ItemStack                        mStack;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-public:
-    // prevent constructor by default
-    ContainerValidationOperation();
-
-#else // LL_PLAT_C
-#endif
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
+#if defined(LL_PLAT_S)
     MCNAPI ContainerValidationOperation(
         ::ContainerValidationOperationType   type,
         ::ContainerValidationSlotData const& slotData,
@@ -38,10 +31,25 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ContainerValidationOperation() = default;
+
+#if !defined(LL_PLAT_S)
+    ContainerValidationOperation(
+        ::ContainerValidationOperationType const type,
+        ::ContainerValidationSlotData const&     slotData,
+        int const                                amount,
+        ::ItemStack const&                       stack
+    );
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-#ifdef LL_PLAT_S
-    MCNAPI void* $ctor(
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor(
         ::ContainerValidationOperationType   type,
         ::ContainerValidationSlotData const& slotData,
         int                                  amount,

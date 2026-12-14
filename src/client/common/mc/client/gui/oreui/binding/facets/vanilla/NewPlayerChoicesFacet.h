@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -26,30 +28,42 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string> mName;
-        ::ll::TypedStorage<8, 32, ::std::string> mId;
+        ::std::string mName;
+        ::std::string mId;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~SelectableCharacter();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::OreUI::NewPlayerChoicesFacet::SelectableCharacter>> mSelectableCharacters;
-    ::ll::TypedStorage<1, 1, bool>                                                                mIsDirty;
-    ::ll::TypedStorage<8, 8, ::PersonaClient&>                                                    mPersonaClient;
-    ::ll::TypedStorage<8, 24, ::Bedrock::NotNullNonOwnerPtr<::NewPlayerSystem> const>             mNewPlayerSystem;
+    ::std::vector<::OreUI::NewPlayerChoicesFacet::SelectableCharacter> mSelectableCharacters;
+    bool                                                               mIsDirty;
+    ::PersonaClient&                                                   mPersonaClient;
+    ::Bedrock::NotNullNonOwnerPtr<::NewPlayerSystem> const             mNewPlayerSystem;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    NewPlayerChoicesFacet& operator=(NewPlayerChoicesFacet const&);
-    NewPlayerChoicesFacet(NewPlayerChoicesFacet const&);
-    NewPlayerChoicesFacet();
 
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool update() /*override*/;
+
+    virtual ~NewPlayerChoicesFacet() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -72,16 +86,40 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    NewPlayerChoicesFacet& operator=(NewPlayerChoicesFacet const&);
+    NewPlayerChoicesFacet();
+    NewPlayerChoicesFacet(NewPlayerChoicesFacet const&);
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::add_lvalue_reference_t<char const[25]> NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $ctor(::PersonaClient& personaClient, ::Bedrock::NotNullNonOwnerPtr<::NewPlayerSystem> const& newPlayerSystem);
+    MCNAPI void* $constructor(
+        ::PersonaClient&                                        personaClient,
+        ::Bedrock::NotNullNonOwnerPtr<::NewPlayerSystem> const& newPlayerSystem
+    );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

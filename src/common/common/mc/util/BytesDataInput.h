@@ -3,8 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/platform/Result.h"
 #include "mc/util/IDataInput.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
+// clang-format on
 
 class BytesDataInput : public ::IDataInput {
 public:
@@ -47,7 +51,5 @@ public:
     MCAPI ::Bedrock::Result<int> $readIntResult();
 
     MCAPI ::Bedrock::Result<int64> $readLongLongResult();
-
-
     // NOLINTEND
 };

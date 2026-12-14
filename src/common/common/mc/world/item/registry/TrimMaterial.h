@@ -9,33 +9,40 @@ struct TrimMaterial {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString> mMaterialId;
-    ::ll::TypedStorage<8, 32, ::std::string>  mColor;
-    ::ll::TypedStorage<8, 48, ::HashedString> mItemName;
+    ::HashedString mMaterialId;
+    ::std::string  mColor;
+    ::HashedString mItemName;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TrimMaterial& operator=(TrimMaterial const&);
-    TrimMaterial();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCAPI TrimMaterial(::TrimMaterial const&);
+#endif
 
-    MCAPI ~TrimMaterial();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~TrimMaterial();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TrimMaterial& operator=(TrimMaterial const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::TrimMaterial const&);
+#if !defined(LL_PLAT_A)
+    MCAPI void* $constructor(::TrimMaterial const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCAPI void $dtor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

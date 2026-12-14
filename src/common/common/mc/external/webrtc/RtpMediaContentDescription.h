@@ -11,7 +11,9 @@ class RtpMediaContentDescription : public ::webrtc::MediaContentDescription {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     virtual ~RtpMediaContentDescription() /*override*/ = default;
+#endif
     // NOLINTEND
 };
 

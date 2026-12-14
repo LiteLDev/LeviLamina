@@ -2,8 +2,19 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/external/dcsctp/ParameterConfig.h"
+#endif
+
 namespace dcsctp {
 
-struct CookieReceivedWhileShuttingDownCauseConfig {};
+#if !defined(LL_PLAT_A)
+struct CookieReceivedWhileShuttingDownCauseConfig
+#else
+struct CookieReceivedWhileShuttingDownCauseConfig : public ::dcsctp::ParameterConfig
+#endif
+{
+};
 
 } // namespace dcsctp

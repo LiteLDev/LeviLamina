@@ -11,18 +11,32 @@ class LegacyStructureBlockPalette {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 64, ::std::unordered_map<int, ::Block const*>> mMapper;
+    ::std::unordered_map<int, ::Block const*> mMapper;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI ~LegacyStructureBlockPalette();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Block const& getBlock(int id);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    LegacyStructureBlockPalette() = default;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

@@ -10,6 +10,14 @@ struct BlockLeashableComponent : public ::IBlockComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 12, ::Vec3> mLeashKnotOffset;
+    ::Vec3 mLeashKnotOffset;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    BlockLeashableComponent() = default;
+
+    explicit BlockLeashableComponent(::Vec3 const&);
     // NOLINTEND
 };

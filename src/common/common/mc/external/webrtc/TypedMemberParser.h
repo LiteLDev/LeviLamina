@@ -8,15 +8,18 @@ struct TypedMemberParser {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk8e39ff;
-    ::ll::UntypedStorage<8, 8> mUnkfcfce7;
+    ::ll::UntypedStorage<8, 8> mUnkd8a3d2;
+    ::ll::UntypedStorage<8, 8> mUnk6e7fcd;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     TypedMemberParser& operator=(TypedMemberParser const&);
-    TypedMemberParser(TypedMemberParser const&);
     TypedMemberParser();
+#endif
+    // NOLINTEND
 };
 
 } // namespace webrtc::struct_parser_impl

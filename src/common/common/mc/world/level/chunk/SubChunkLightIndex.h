@@ -2,6 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated forward declare list
+// clang-format off
+class Pos;
+// clang-format on
+
 struct SubChunkLightIndex {
 public:
     // member variables
@@ -20,7 +25,21 @@ public:
             uint mToDoIndex : 18;
             uint mPad2      : 14;
         };
-        ::ll::TypedStorage<4, 4, uint> mData;
+        uint mData;
     };
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SubChunkLightIndex() = default;
+
+    explicit SubChunkLightIndex(::Pos const&);
+
+    SubChunkLightIndex(::SubChunkLightIndex const&) = default;
+
+    explicit SubChunkLightIndex(uint);
+
+    ::SubChunkLightIndex& operator=(::SubChunkLightIndex const&) = default;
     // NOLINTEND
 };

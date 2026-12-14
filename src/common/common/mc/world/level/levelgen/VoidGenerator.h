@@ -29,22 +29,18 @@ class VoidGenerator : public ::WorldGenerator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Biome const*>                          mBiome;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::BiomeSource>>        mBiomeSource;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::PerlinSimplexNoise>> mNoise;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Block const*>>          mPrototypeBlocks;
-    ::ll::TypedStorage<8, 40, ::BlockVolume>                          mPrototype;
-    ::ll::TypedStorage<1, 1, bool>                                    mIsLegacyWorld;
+    ::Biome const*                          mBiome;
+    ::std::unique_ptr<::BiomeSource>        mBiomeSource;
+    ::std::unique_ptr<::PerlinSimplexNoise> mNoise;
+    ::std::vector<::Block const*>           mPrototypeBlocks;
+    ::BlockVolume                           mPrototype;
+    bool                                    mIsLegacyWorld;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VoidGenerator();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~VoidGenerator() /*override*/ = default;
+    virtual ~VoidGenerator() /*override*/;
 
     virtual ::BiomeSource const& getBiomeSource() const /*override*/;
 
@@ -83,13 +79,41 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI VoidGenerator(::Dimension& dimension, ::BiomeIdType customDimensionDefaultBiome);
+#if defined(LL_PLAT_A)
+    MCNAPI explicit VoidGenerator(::Dimension& dimension);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) VoidGenerator(::Dimension& dimension, ::BiomeIdType customDimensionDefaultBiome);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit VoidGenerator(::Dimension& dimension);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VoidGenerator();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::Dimension& dimension, ::BiomeIdType customDimensionDefaultBiome);
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Dimension& dimension);
+#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Dimension& dimension, ::BiomeIdType customDimensionDefaultBiome);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -99,13 +123,14 @@ public:
 
     MCNAPI ::BlockPos $findSpawnPosition() const;
 
-    MCAPI void $loadChunk(::LevelChunk& lc, bool forceImmediateReplacementDataLoad);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $loadChunk(::LevelChunk& lc, bool forceImmediateReplacementDataLoad);
 
     MCNAPI bool $structurePostProcessChunk(::ChunkViewSource&);
 
-    MCFOLD bool $decorationPostProcessChunk(::ChunkViewSource&);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $decorationPostProcessChunk(::ChunkViewSource&);
 
-    MCFOLD void $prepareHeights(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $prepareHeights(
         ::BlockVolume&        box,
         ::ChunkPos const&     chunkPos,
         ::std::vector<short>* ZXheights,
@@ -116,8 +141,13 @@ public:
 
     MCNAPI ::WorldGenerator::BlockVolumeDimensions $getBlockVolumeDimensions() const;
 
-    MCFOLD void
-    $decorateWorldGenPostProcess(::Biome const& biome, ::LevelChunk& lc, ::BlockSource& source, ::Random& random) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $decorateWorldGenPostProcess(
+        ::Biome const& biome,
+        ::LevelChunk&  lc,
+        ::BlockSource& source,
+        ::Random&      random
+    ) const;
 
     MCNAPI void $decorateWorldGenLoadChunk(
         ::Biome const&       biome,
@@ -126,7 +156,15 @@ public:
         ::Random&            random,
         ::ChunkPos const&    pos
     ) const;
+    // NOLINTEND
 
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
 
+    MCNAPI static void** $vftableForIPreliminarySurfaceProvider();
+#endif
     // NOLINTEND
 };

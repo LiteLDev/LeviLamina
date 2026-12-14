@@ -21,32 +21,23 @@ class ActorAnimationPlayer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 48, ::HashedString const>   mFriendlyName;
-    ::ll::TypedStorage<8, 16, ::ExpressionNode const> mBlendExpression;
-    ::ll::TypedStorage<1, 1, bool>                    mExpanded;
-    ::ll::TypedStorage<1, 1, bool>                    mAnimationFinished;
+    ::HashedString const   mFriendlyName;
+    ::ExpressionNode const mBlendExpression;
+    bool                   mExpanded;
+    bool                   mAnimationFinished;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ActorAnimationPlayer() = default;
+    virtual ~ActorAnimationPlayer();
 
-#ifdef LL_PLAT_S
     virtual void applyToPose(
         ::ApplyAnimationContext const&                                                    applyContext,
         ::RenderParams&                                                                   renderParams,
         ::std::unordered_map<::SkeletalHierarchyIndex, ::std::vector<::BoneOrientation>>& destBoneOrientationsMap,
         float                                                                             blendWeight
     ) = 0;
-#else // LL_PLAT_C
-    virtual void applyToPose(
-        ::ApplyAnimationContext const&                                                    applyContext,
-        ::RenderParams&                                                                   renderParams,
-        ::std::unordered_map<::SkeletalHierarchyIndex, ::std::vector<::BoneOrientation>>& destBoneOrientationMap,
-        float                                                                             blendWeight
-    ) = 0;
-#endif
 
     virtual void resetAnimation() = 0;
 
@@ -69,6 +60,26 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ActorAnimationPlayer(::HashedString const&, ::ExpressionNode const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ActorAnimationPlayer();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $buildBoneToPartMapping(::AnimationComponent& animationComponent);
@@ -79,7 +90,13 @@ public:
     MCNAPI void $bindSoundEffects(::std::unordered_map<::HashedString, ::std::string> const& actorSoundEffectMap);
 
     MCNAPI void $visit(::AnimationVisitor&& dispatcher);
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

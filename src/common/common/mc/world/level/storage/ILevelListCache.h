@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
@@ -20,15 +19,16 @@ class LevelStorage;
 class LevelStorageEventing;
 class LevelStorageObserver;
 class Scheduler;
-struct LevelSummary;
 namespace Core { class Path; }
+namespace Core { template <typename T0> class PathBuffer; }
+struct LevelSummary;
 // clang-format on
 
 class ILevelListCache : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ILevelListCache() /*override*/ = default;
+    virtual ~ILevelListCache() /*override*/;
 
     virtual void addLevel(::std::string const& levelId, ::LevelData&& levelData) = 0;
 
@@ -117,5 +117,21 @@ public:
     virtual ::Core::PathBuffer<::std::string> const getBasePath() const = 0;
 
     virtual ::Core::PathBuffer<::std::string> const getPathToLevel(::std::string const& levelId) const = 0;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

@@ -19,13 +19,9 @@ class Vec3;
 
 class RandomizableBlockActorFillingContainer : public ::RandomizableBlockActorContainerBase, public ::FillingContainer {
 public:
-    // prevent constructor by default
-    RandomizableBlockActorFillingContainer();
-
-public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~RandomizableBlockActorFillingContainer() /*override*/ = default;
+    virtual ~RandomizableBlockActorFillingContainer() /*override*/;
 
     virtual void setContainerChanged(int slot) /*override*/;
 
@@ -53,15 +49,27 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RandomizableBlockActorFillingContainer();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::BlockActorType                     blockEntityType,
         ::BlockPos const&                    pos,
         int                                  numTotalSlots,
         ::SharedTypes::Legacy::ContainerType containerType,
         ::BlockActorRendererId               rendererId
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -78,8 +86,6 @@ public:
     MCNAPI void $onRemoved(::BlockSource& region);
 
     MCNAPI void $initializeContainerContents(::BlockSource& region);
-
-
     // NOLINTEND
 
 public:
@@ -87,12 +93,18 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftable();
 
+#if !defined(LL_PLAT_A)
     MCNAPI static void** $vftableForBlockActor();
+#endif
 
     MCNAPI static void** $vftableForIVanillaMainBlockActorComponent();
 
+    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+
     MCNAPI static void** $vftableForIVanillaTickBlockActorComponent();
 
-    MCNAPI static void** $vftableForIVanillaRenderBlockActorComponent();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForFillingContainer();
+#endif
     // NOLINTEND
 };

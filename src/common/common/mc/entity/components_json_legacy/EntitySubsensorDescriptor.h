@@ -10,13 +10,35 @@ struct EntitySubsensorDescriptor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 8, ::Vec2>              mRange;
-    ::ll::TypedStorage<4, 4, float>               mYOffset;
-    ::ll::TypedStorage<1, 1, bool>                mRequireAll;
-    ::ll::TypedStorage<4, 4, int>                 mMinimumCount;
-    ::ll::TypedStorage<4, 4, int>                 mMaximumCount;
-    ::ll::TypedStorage<4, 4, float>               mCooldownInSeconds;
-    ::ll::TypedStorage<8, 32, ::std::string>      mEvent;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup> mFilter;
+    ::Vec2             mRange;
+    float              mYOffset;
+    bool               mRequireAll;
+    int                mMinimumCount;
+    int                mMaximumCount;
+    float              mCooldownInSeconds;
+    ::std::string      mEvent;
+    ::ActorFilterGroup mFilter;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~EntitySubsensorDescriptor();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EntitySubsensorDescriptor() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

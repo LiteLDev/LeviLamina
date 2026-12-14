@@ -2,10 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/ecs/Optional.h"
-#include "mc/deps/ecs/strict/EntityModifier.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntitySystems;
@@ -17,9 +13,12 @@ struct AttributesComponent;
 struct PlayerActionComponent;
 struct SendPacketsComponent;
 struct ServerPlayerCurrentMovementComponent;
+template <typename T0> class Optional;
+template <typename... T0> class EntityModifier;
 // clang-format on
 
 namespace ValidateClientPlayerActionSystem {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void comparePlayerActionComponent(

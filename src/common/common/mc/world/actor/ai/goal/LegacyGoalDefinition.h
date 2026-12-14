@@ -22,275 +22,282 @@
 // clang-format off
 class BaseGoal;
 class Mob;
+namespace Legacy { struct MobDescriptor; }
 struct ConstDeserializeDataParams;
 struct DrinkPotionData;
 struct SendEventData;
 struct SummonSpellData;
-namespace Legacy { struct MobDescriptor; }
 // clang-format on
 
 struct LegacyGoalDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                          mName;
-    ::ll::TypedStorage<4, 4, int>                                     mPriority;
-    ::ll::TypedStorage<4, 4, int>                                     mRequiredControlFlags;
-    ::ll::TypedStorage<4, 4, int>                                     mScanInterval;
-    ::ll::TypedStorage<4, 4, float>                                   mTargetSearchHeight;
-    ::ll::TypedStorage<4, 4, int>                                     mPersistTargetTicks;
-    ::ll::TypedStorage<1, 1, bool>                                    mNearestSetPersistent;
-    ::ll::TypedStorage<4, 4, float>                                   mWithinDefault;
-    ::ll::TypedStorage<4, 4, float>                                   mMaxDist;
-    ::ll::TypedStorage<4, 4, float>                                   mWalkSpeedModifier;
-    ::ll::TypedStorage<4, 4, float>                                   mSprintSpeedModifier;
-    ::ll::TypedStorage<8, 24, ::std::vector<::Legacy::MobDescriptor>> mMobDescriptions;
-    ::ll::TypedStorage<4, 4, float>                                   mSneakSpeedModifier;
-    ::ll::TypedStorage<8, 32, ::std::string>                          mPreferredActorType;
-    ::ll::TypedStorage<1, 1, bool>                                    mUseHomePositionRestrictionFollowMob;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                     mFollowMobFilters;
-    ::ll::TypedStorage<4, 4, float>                                   mStartDistance;
-    ::ll::TypedStorage<4, 8, ::std::optional<float>>                  mStopDistance;
-    ::ll::TypedStorage<1, 1, bool>                                    mCanTeleport;
-    ::ll::TypedStorage<4, 4, int>                                     mPostTeleportDistance;
-    ::ll::TypedStorage<1, 1, bool>                                    mIgnoreVibrations;
-    ::ll::TypedStorage<4, 4, float>                                   mMaxDistance;
-    ::ll::TypedStorage<4, 4, float>                                   mYd;
-    ::ll::TypedStorage<1, 1, bool>                                    mLeapSetPersistent;
-    ::ll::TypedStorage<4, 4, float>                                   mStalkSpeed;
-    ::ll::TypedStorage<4, 4, float>                                   mMaxStalkDist;
-    ::ll::TypedStorage<4, 4, float>                                   mLeapHeight;
-    ::ll::TypedStorage<4, 4, float>                                   mLeapDistance;
-    ::ll::TypedStorage<4, 4, float>                                   mPounceMaxDistance;
-    ::ll::TypedStorage<4, 4, float>                                   mStrikeDistance;
-    ::ll::TypedStorage<4, 4, float>                                   mStuckTime;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                     mBlockFilter;
-    ::ll::TypedStorage<1, 1, bool>                                    mStalkSetPersistent;
-    ::ll::TypedStorage<4, 4, float>                                   mLookDistance;
-    ::ll::TypedStorage<4, 4, int>                                     mAngleOfViewX;
-    ::ll::TypedStorage<4, 4, int>                                     mAngleOfViewY;
-    ::ll::TypedStorage<4, 4, float>                                   mProbability;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                     mTargetFilter;
-    ::ll::TypedStorage<4, 4, int>                                     mMinLookTime;
-    ::ll::TypedStorage<4, 4, int>                                     mMaxLookTime;
-    ::ll::TypedStorage<1, 1, bool>                                    mContinueSitting;
-    ::ll::TypedStorage<1, 1, bool>                                    mContinueIfLeashed;
-    ::ll::TypedStorage<4, 4, float>                                   mMinAngleOfViewY;
-    ::ll::TypedStorage<4, 4, float>                                   mMaxAngleOfViewY;
-    ::ll::TypedStorage<4, 4, int>                                     mMinLookCount;
-    ::ll::TypedStorage<4, 4, int>                                     mMaxLookCount;
-    ::ll::TypedStorage<4, 4, int>                                     mRandomLookAroundCooldown;
-    ::ll::TypedStorage<4, 4, float>                                   mMinimumRadius;
-    ::ll::TypedStorage<1, 1, bool>                                    mBroadcast;
-    ::ll::TypedStorage<4, 4, float>                                   mBroadcastRange;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>              mWithinRadiusEvent;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>              mHurtByTargetEvent;
-    ::ll::TypedStorage<4, 4, float>                                   mPercentChance;
-    ::ll::TypedStorage<4, 4, ::ActorCategory>                         mAttackTypes;
-    ::ll::TypedStorage<4, 4, int>                                     mRandomStopInterval;
-    ::ll::TypedStorage<4, 4, float>                                   mReachMultiplier;
-    ::ll::TypedStorage<4, 4, float>                                   mMeleeFOV;
-    ::ll::TypedStorage<1, 1, bool>                                    mAttackOnce;
-    ::ll::TypedStorage<4, 4, int>                                     mRandomSoundInterval;
-    ::ll::TypedStorage<1, 1, bool>                                    mRequireCompletePath;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>              mOnAttack;
-    ::ll::TypedStorage<4, 4, float>                                   mAttackDuration;
-    ::ll::TypedStorage<4, 4, float>                                   mHitDelay;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent>  mDelayedAttackSound;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>              mOnEat;
-    ::ll::TypedStorage<4, 4, int>                                     mDelayBeforeEating;
+    ::std::string                          mName;
+    int                                    mPriority;
+    int                                    mRequiredControlFlags;
+    int                                    mScanInterval;
+    float                                  mTargetSearchHeight;
+    int                                    mPersistTargetTicks;
+    bool                                   mNearestSetPersistent;
+    float                                  mWithinDefault;
+    float                                  mMaxDist;
+    float                                  mWalkSpeedModifier;
+    float                                  mSprintSpeedModifier;
+    ::std::vector<::Legacy::MobDescriptor> mMobDescriptions;
+    float                                  mSneakSpeedModifier;
+    ::std::string                          mPreferredActorType;
+    bool                                   mUseHomePositionRestrictionFollowMob;
+    ::ActorFilterGroup                     mFollowMobFilters;
+    float                                  mStartDistance;
+    ::std::optional<float>                 mStopDistance;
+    bool                                   mCanTeleport;
+    int                                    mPostTeleportDistance;
+    bool                                   mIgnoreVibrations;
+    float                                  mMaxDistance;
+    float                                  mYd;
+    bool                                   mLeapSetPersistent;
+    float                                  mStalkSpeed;
+    float                                  mMaxStalkDist;
+    float                                  mLeapHeight;
+    float                                  mLeapDistance;
+    float                                  mPounceMaxDistance;
+    float                                  mStrikeDistance;
+    float                                  mStuckTime;
+    ::ActorFilterGroup                     mBlockFilter;
+    bool                                   mStalkSetPersistent;
+    float                                  mLookDistance;
+    int                                    mAngleOfViewX;
+    int                                    mAngleOfViewY;
+    float                                  mProbability;
+    ::ActorFilterGroup                     mTargetFilter;
+    int                                    mMinLookTime;
+    int                                    mMaxLookTime;
+    bool                                   mContinueSitting;
+    bool                                   mContinueIfLeashed;
+    float                                  mMinAngleOfViewY;
+    float                                  mMaxAngleOfViewY;
+    int                                    mMinLookCount;
+    int                                    mMaxLookCount;
+    int                                    mRandomLookAroundCooldown;
+    float                                  mMinimumRadius;
+    bool                                   mBroadcast;
+    float                                  mBroadcastRange;
+    ::ActorDefinitionTrigger               mWithinRadiusEvent;
+    ::ActorDefinitionTrigger               mHurtByTargetEvent;
+    float                                  mPercentChance;
+    ::ActorCategory                        mAttackTypes;
+    int                                    mRandomStopInterval;
+    float                                  mReachMultiplier;
+    float                                  mMeleeFOV;
+    bool                                   mAttackOnce;
+    int                                    mRandomSoundInterval;
+    bool                                   mRequireCompletePath;
+    ::ActorDefinitionTrigger               mOnAttack;
+    float                                  mAttackDuration;
+    float                                  mHitDelay;
+    ::SharedTypes::Legacy::LevelSoundEvent mDelayedAttackSound;
+    ::ActorDefinitionTrigger               mOnEat;
+    int                                    mDelayBeforeEating;
     struct {
-        ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>>                      mTargetBlocks;
-        ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::v1_26_20::MaterialType>> mTargetMaterialsAboveBlock;
-        ::ll::TypedStorage<1, 1, bool>                                                  mAllowLayingFromBelow;
-        ::ll::TypedStorage<1, 1, bool>                                                  mUseDefaultAnimation;
-        ::ll::TypedStorage<4, 4, float>                                                 mLaySeconds;
-        ::ll::TypedStorage<8, 16, ::ItemDescriptor>                                     mEggType;
-        ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>                            mOnLayEvent;
-        ::ll::TypedStorage<8, 32, ::std::string>                                        mLayEggSound;
+        ::std::vector<::ItemDescriptor>                      mTargetBlocks;
+        ::std::vector<::SharedTypes::v1_26_20::MaterialType> mTargetMaterialsAboveBlock;
+        bool                                                 mAllowLayingFromBelow;
+        bool                                                 mUseDefaultAnimation;
+        float                                                mLaySeconds;
+        ::ItemDescriptor                                     mEggType;
+        ::ActorDefinitionTrigger                             mOnLayEvent;
+        ::std::string                                        mLayEggSound;
     } mLayEggGoalData;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>            mOnWorkArrivalEvent;
-    ::ll::TypedStorage<4, 4, float>                                 mTargetDist;
-    ::ll::TypedStorage<4, 4, float>                                 mSpeedModifier;
-    ::ll::TypedStorage<1, 1, ::SharedTypes::v1_26_20::MaterialType> mMaterialType;
-    ::ll::TypedStorage<4, 4, int>                                   mSearchRange;
-    ::ll::TypedStorage<4, 4, int>                                   mSearchHeight;
-    ::ll::TypedStorage<4, 4, int>                                   mSearchCount;
-    ::ll::TypedStorage<4, 4, float>                                 mGoalRadius;
+    ::ActorDefinitionTrigger              mOnWorkArrivalEvent;
+    float                                 mTargetDist;
+    float                                 mSpeedModifier;
+    ::SharedTypes::v1_26_20::MaterialType mMaterialType;
+    int                                   mSearchRange;
+    int                                   mSearchHeight;
+    int                                   mSearchCount;
+    float                                 mGoalRadius;
     struct {
-        ::ll::TypedStorage<4, 4, float>                                    speedModifier;
-        ::ll::TypedStorage<4, 4, int>                                      tickInterval;
-        ::ll::TypedStorage<4, 4, float>                                    stayDuration;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionTrigger>> onReachTriggers;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionTrigger>> onStayCompletedTriggers;
-        ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>>         targetDescriptors;
-        ::ll::TypedStorage<4, 12, ::Vec3>                                  targetPositionOffset;
-        ::ll::TypedStorage<4, 4, float>                                    chanceToStart;
-        ::ll::TypedStorage<1, 1, ::TargetSelectionMethod>                  targetSelectionMethod;
-        ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                      targetBlockFilter;
+        float                                   speedModifier;
+        int                                     tickInterval;
+        float                                   stayDuration;
+        ::std::vector<::ActorDefinitionTrigger> onReachTriggers;
+        ::std::vector<::ActorDefinitionTrigger> onStayCompletedTriggers;
+        ::std::vector<::ItemDescriptor>         targetDescriptors;
+        ::Vec3                                  targetPositionOffset;
+        float                                   chanceToStart;
+        ::TargetSelectionMethod                 targetSelectionMethod;
+        ::ActorFilterGroup                      targetBlockFilter;
     } mMoveToBlockGoalData;
-    ::ll::TypedStorage<4, 4, float>                                                   mWithin;
-    ::ll::TypedStorage<1, 1, bool>                                                    mIgnoreMobDamage;
-    ::ll::TypedStorage<1, 1, bool>                                                    mForceUse;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mPanicSound;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SharedTypes::Legacy::ActorDamageCause>> mDamageSources;
-    ::ll::TypedStorage<4, 4, float>                                                   mLookAhead;
-    ::ll::TypedStorage<4, 4, float>                                                   mCenteredGap;
-    ::ll::TypedStorage<4, 4, float>                                                   mMoveSpeed;
-    ::ll::TypedStorage<4, 4, int>                                                     mEntityCount;
-    ::ll::TypedStorage<4, 4, int>                                                     mXZDist;
-    ::ll::TypedStorage<4, 4, int>                                                     mYDist;
-    ::ll::TypedStorage<4, 4, float>                                                   mYOffset;
-    ::ll::TypedStorage<4, 4, int>                                                     mInterval;
-    ::ll::TypedStorage<1, 1, bool>                                                    mAvoidSurface;
-    ::ll::TypedStorage<4, 4, float>                                                   mCooldown;
-    ::ll::TypedStorage<1, 1, bool>                                                    mCanLandOnTrees;
-    ::ll::TypedStorage<4, 4, float>                                                   mRangedFOV;
-    ::ll::TypedStorage<4, 4, int>                                                     mAttackIntervalMin;
-    ::ll::TypedStorage<4, 4, int>                                                     mAttackIntervalMax;
-    ::ll::TypedStorage<4, 4, float>                                                   mAttackRadius;
-    ::ll::TypedStorage<4, 4, float>                                                   mAttackRadiusMin;
-    ::ll::TypedStorage<4, 4, float>                                                   mChargeChargedTrigger;
-    ::ll::TypedStorage<4, 4, float>                                                   mChargeShootTrigger;
-    ::ll::TypedStorage<4, 4, int>                                                     mBurstShots;
-    ::ll::TypedStorage<4, 4, float>                                                   mBurstInterval;
-    ::ll::TypedStorage<1, 1, bool>                                                    mRangedSetPersistent;
-    bool                                                                              mMustSee         : 1;
-    bool                                                                              mMustReach       : 1;
-    bool                                                                              mCloseDoorAfter  : 1;
-    bool                                                                              mCanGetScared    : 1;
-    bool                                                                              mOnlyAtNight     : 1;
-    bool                                                                              mMustBeOnGround  : 1;
-    bool                                                                              mTrackTarget     : 1;
-    bool                                                                              mAlertSameType   : 1;
-    bool                                                                              mReselectTargets : 1;
-    ::ll::TypedStorage<1, 1, bool>                                                    mHurtOwner;
-    ::ll::TypedStorage<4, 4, int>                                                     mMustSeeForgetTicks;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>>                        mItemList;
-    ::ll::TypedStorage<1, 1, bool>                                                    mCanTemptVertically;
-    ::ll::TypedStorage<1, 1, bool>                                                    mCanTemptWhileRidden;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mTemptSound;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>                              mOnTemptStartEvent;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>                              mOnTemptEndEvent;
-    ::ll::TypedStorage<4, 4, int>                                                     mMaxToEat;
-    ::ll::TypedStorage<4, 4, int>                                                     mEatDelay;
-    ::ll::TypedStorage<4, 4, int>                                                     mFullDelay;
-    ::ll::TypedStorage<4, 4, int>                                                     mInitialEatDelay;
-    ::ll::TypedStorage<8, 24, ::std::vector<::BlockDescriptor>>                       mBlockDescriptors;
-    ::ll::TypedStorage<4, 4, float>                                                   mFloatHeightOffset;
-    ::ll::TypedStorage<1, 1, bool>                                                    mRandomReselect;
-    ::ll::TypedStorage<4, 8, ::FloatRange>                                            mFloatDuration;
-    ::ll::TypedStorage<1, 1, bool>                                                    mUseHomePositionRestriction;
-    ::ll::TypedStorage<1, 1, bool>                                                    mFloatWanderHasMoveControlFlag;
-    ::ll::TypedStorage<4, 4, int>                                                     mSurfaceXZDist;
-    ::ll::TypedStorage<4, 4, int>                                                     mSurfaceYDist;
-    ::ll::TypedStorage<1, 1, bool>                                                    mAdditionalCollisionBuffer;
-    ::ll::TypedStorage<1, 1, bool>                                                    mNavigateAroundSurface;
-    ::ll::TypedStorage<1, 1, bool>                                                    mAllowNavigatingThroughLiquids;
-    ::ll::TypedStorage<4, 8, ::IntRange>                                              mHoverHeight;
-    ::ll::TypedStorage<4, 4, float>                                                   mDuration;
-    ::ll::TypedStorage<4, 8, ::FloatRange>                                            mRadiusRange;
-    ::ll::TypedStorage<4, 4, int>                                                     mRadiusChangeChance;
-    ::ll::TypedStorage<4, 8, ::FloatRange>                                            mAboveTargetRange;
-    ::ll::TypedStorage<4, 8, ::FloatRange>                                            mHeightOffsetRange;
-    ::ll::TypedStorage<4, 4, int>                                                     mHeightChangeChance;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SummonSpellData>>                       mSummonSpellData;
-    ::ll::TypedStorage<4, 4, ::POIType>                                               mPOIType;
-    ::ll::TypedStorage<4, 4, int>                                                     mGoalCooldown;
-    ::ll::TypedStorage<4, 4, int>                                                     mActiveTime;
-    ::ll::TypedStorage<4, 4, int>                                                     mRandomSoundIntervalMin;
-    ::ll::TypedStorage<4, 4, int>                                                     mRandomSoundIntervalMax;
-    ::ll::TypedStorage<1, 1, bool>                                                    mCanWorkInRain;
-    ::ll::TypedStorage<4, 4, int>                                                     mWorkInRainTolerance;
-    ::ll::TypedStorage<4, 4, float>                                                   mFollowDistance;
-    ::ll::TypedStorage<1, 1, bool>                                                    mAlwaysLookForLeader;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                                     mLeaderFilters;
-    ::ll::TypedStorage<4, 4, int>                                                     mSearchCooldown;
-    ::ll::TypedStorage<4, 4, float>                                                   mBlockDistance;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SendEventData>>                         mSendEventData;
-    ::ll::TypedStorage<4, 4, int>                                                     mStartDelay;
-    ::ll::TypedStorage<4, 4, int>                                                     mMaxFailedAttempts;
-    ::ll::TypedStorage<1, 1, bool>                                                    mAvoidWater;
-    ::ll::TypedStorage<1, 1, bool>                                                    mPreferWater;
-    ::ll::TypedStorage<1, 1, bool>                                                    mTargetNeeded;
-    ::ll::TypedStorage<4, 4, float>                                                   mMountDistance;
-    ::ll::TypedStorage<8, 24, ::std::vector<::DrinkPotionData>>                       mDrinkPotionData;
-    ::ll::TypedStorage<4, 4, float>                                                   mDrinkSpeedModifier;
-    ::ll::TypedStorage<4, 4, float>                                                   mDropItemChance;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mLootTable;
-    ::ll::TypedStorage<4, 4, float>                                                   mSnackingCooldown;
-    ::ll::TypedStorage<4, 4, float>                                                   mSnackingCooldownMin;
-    ::ll::TypedStorage<4, 4, float>                                                   mStopSnackingChance;
-    ::ll::TypedStorage<4, 4, float>                                                   mStopChance;
-    ::ll::TypedStorage<4, 4, float>                                                   mStartChance;
-    ::ll::TypedStorage<4, 4, float>                                                   mSittingTimeMin;
-    ::ll::TypedStorage<4, 4, float>                                                   mSittingCooldown;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mSound;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mPrepareSound;
-    ::ll::TypedStorage<4, 4, float>                                                   mPrepareTime;
-    ::ll::TypedStorage<8, 32, ::std::string>                                          mAggroSound;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>                              mOnDefendEvent;
-    ::ll::TypedStorage<4, 4, float>                                                   mSleepYOffset;
-    ::ll::TypedStorage<4, 4, float>                                                   mSleepColliderHeight;
-    ::ll::TypedStorage<4, 4, float>                                                   mSleepColliderWidth;
-    ::ll::TypedStorage<1, 1, bool>                                                    mCanSleepWhileRiding;
-    ::ll::TypedStorage<1, 1, bool>                                                    mSinkWithPassengers;
-    ::ll::TypedStorage<4, 4, float>                                                   mChancePerTickToFloat;
-    ::ll::TypedStorage<4, 4, float>                            mTimeUnderwaterToDismountPassengers;
-    ::ll::TypedStorage<4, 4, float>                            mCooldownMax;
-    ::ll::TypedStorage<4, 4, float>                            mCooldownMin;
-    ::ll::TypedStorage<4, 4, float>                            mDetectMobDistance;
-    ::ll::TypedStorage<4, 4, float>                            mDetectMobHeight;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>              mCanNapFilters;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>              mWakeMobExceptionFilters;
-    ::ll::TypedStorage<4, 4, float>                            mInterestTime;
-    ::ll::TypedStorage<4, 4, float>                            mRemoveItemTime;
-    ::ll::TypedStorage<4, 4, float>                            mCarriedItemSwitchTime;
-    ::ll::TypedStorage<4, 4, float>                            mInterestCooldown;
-    ::ll::TypedStorage<4, 4, float>                            mCooldownTimeoutTime;
-    ::ll::TypedStorage<8, 176, ::ActorDefinitionIdentifier>    mDesiredMingleType;
-    ::ll::TypedStorage<4, 4, float>                            mMingleDistance;
-    ::ll::TypedStorage<1, 1, bool>                             mPickupBasedOnChance;
-    ::ll::TypedStorage<1, 1, bool>                             mCanPickupAnyItem;
-    ::ll::TypedStorage<4, 4, int>                              mTimeoutAfterBeingAttacked;
-    ::ll::TypedStorage<1, 1, bool>                             mCanPickupToHandOrEquipment;
-    ::ll::TypedStorage<1, 1, bool>                             mPickupSameItemsAsInHand;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>       mPickupItemsOnStartEvent;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>       mPickupItemsOnEndEvent;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ItemDescriptor>> mExcludedItemsList;
-    ::ll::TypedStorage<1, 1, bool>                             mSlimeSetPersistent;
-    ::ll::TypedStorage<8, 32, ::std::string>                   mAdmireItemSound;
-    ::ll::TypedStorage<4, 8, ::FloatRange>                     mSoundInterval;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>       mOnAdmireItemStart;
-    ::ll::TypedStorage<8, 104, ::ActorDefinitionTrigger>       mOnAdmireItemStop;
-    ::ll::TypedStorage<4, 4, float>                            mLiquidYOffset;
-    ::ll::TypedStorage<4, 4, float>                            mRiseDelta;
-    ::ll::TypedStorage<4, 4, float>                            mSinkDelta;
+    float                                                  mWithin;
+    bool                                                   mIgnoreMobDamage;
+    bool                                                   mForceUse;
+    ::std::string                                          mPanicSound;
+    ::std::vector<::SharedTypes::Legacy::ActorDamageCause> mDamageSources;
+    float                                                  mLookAhead;
+    float                                                  mCenteredGap;
+    float                                                  mMoveSpeed;
+    int                                                    mEntityCount;
+    int                                                    mXZDist;
+    int                                                    mYDist;
+    float                                                  mYOffset;
+    int                                                    mInterval;
+    bool                                                   mAvoidSurface;
+    float                                                  mCooldown;
+    bool                                                   mCanLandOnTrees;
+    float                                                  mRangedFOV;
+    int                                                    mAttackIntervalMin;
+    int                                                    mAttackIntervalMax;
+    float                                                  mAttackRadius;
+    float                                                  mAttackRadiusMin;
+    float                                                  mChargeChargedTrigger;
+    float                                                  mChargeShootTrigger;
+    int                                                    mBurstShots;
+    float                                                  mBurstInterval;
+    bool                                                   mRangedSetPersistent;
+    bool                                                   mMustSee         : 1;
+    bool                                                   mMustReach       : 1;
+    bool                                                   mCloseDoorAfter  : 1;
+    bool                                                   mCanGetScared    : 1;
+    bool                                                   mOnlyAtNight     : 1;
+    bool                                                   mMustBeOnGround  : 1;
+    bool                                                   mTrackTarget     : 1;
+    bool                                                   mAlertSameType   : 1;
+    bool                                                   mReselectTargets : 1;
+    bool                                                   mHurtOwner;
+    int                                                    mMustSeeForgetTicks;
+    ::std::vector<::ItemDescriptor>                        mItemList;
+    bool                                                   mCanTemptVertically;
+    bool                                                   mCanTemptWhileRidden;
+    ::std::string                                          mTemptSound;
+    ::ActorDefinitionTrigger                               mOnTemptStartEvent;
+    ::ActorDefinitionTrigger                               mOnTemptEndEvent;
+    int                                                    mMaxToEat;
+    int                                                    mEatDelay;
+    int                                                    mFullDelay;
+    int                                                    mInitialEatDelay;
+    ::std::vector<::BlockDescriptor>                       mBlockDescriptors;
+    float                                                  mFloatHeightOffset;
+    bool                                                   mRandomReselect;
+    ::FloatRange                                           mFloatDuration;
+    bool                                                   mUseHomePositionRestriction;
+    bool                                                   mFloatWanderHasMoveControlFlag;
+    int                                                    mSurfaceXZDist;
+    int                                                    mSurfaceYDist;
+    bool                                                   mAdditionalCollisionBuffer;
+    bool                                                   mNavigateAroundSurface;
+    bool                                                   mAllowNavigatingThroughLiquids;
+    ::IntRange                                             mHoverHeight;
+    float                                                  mDuration;
+    ::FloatRange                                           mRadiusRange;
+    int                                                    mRadiusChangeChance;
+    ::FloatRange                                           mAboveTargetRange;
+    ::FloatRange                                           mHeightOffsetRange;
+    int                                                    mHeightChangeChance;
+    ::std::vector<::SummonSpellData>                       mSummonSpellData;
+    ::POIType                                              mPOIType;
+    int                                                    mGoalCooldown;
+    int                                                    mActiveTime;
+    int                                                    mRandomSoundIntervalMin;
+    int                                                    mRandomSoundIntervalMax;
+    bool                                                   mCanWorkInRain;
+    int                                                    mWorkInRainTolerance;
+    float                                                  mFollowDistance;
+    bool                                                   mAlwaysLookForLeader;
+    ::ActorFilterGroup                                     mLeaderFilters;
+    int                                                    mSearchCooldown;
+    float                                                  mBlockDistance;
+    ::std::vector<::SendEventData>                         mSendEventData;
+    int                                                    mStartDelay;
+    int                                                    mMaxFailedAttempts;
+    bool                                                   mAvoidWater;
+    bool                                                   mPreferWater;
+    bool                                                   mTargetNeeded;
+    float                                                  mMountDistance;
+    ::std::vector<::DrinkPotionData>                       mDrinkPotionData;
+    float                                                  mDrinkSpeedModifier;
+    float                                                  mDropItemChance;
+    ::std::string                                          mLootTable;
+    float                                                  mSnackingCooldown;
+    float                                                  mSnackingCooldownMin;
+    float                                                  mStopSnackingChance;
+    float                                                  mStopChance;
+    float                                                  mStartChance;
+    float                                                  mSittingTimeMin;
+    float                                                  mSittingCooldown;
+    ::std::string                                          mSound;
+    ::std::string                                          mPrepareSound;
+    float                                                  mPrepareTime;
+    ::std::string                                          mAggroSound;
+    ::ActorDefinitionTrigger                               mOnDefendEvent;
+    float                                                  mSleepYOffset;
+    float                                                  mSleepColliderHeight;
+    float                                                  mSleepColliderWidth;
+    bool                                                   mCanSleepWhileRiding;
+    bool                                                   mSinkWithPassengers;
+    float                                                  mChancePerTickToFloat;
+    float                                                  mTimeUnderwaterToDismountPassengers;
+    float                                                  mCooldownMax;
+    float                                                  mCooldownMin;
+    float                                                  mDetectMobDistance;
+    float                                                  mDetectMobHeight;
+    ::ActorFilterGroup                                     mCanNapFilters;
+    ::ActorFilterGroup                                     mWakeMobExceptionFilters;
+    float                                                  mInterestTime;
+    float                                                  mRemoveItemTime;
+    float                                                  mCarriedItemSwitchTime;
+    float                                                  mInterestCooldown;
+    float                                                  mCooldownTimeoutTime;
+    ::ActorDefinitionIdentifier                            mDesiredMingleType;
+    float                                                  mMingleDistance;
+    bool                                                   mPickupBasedOnChance;
+    bool                                                   mCanPickupAnyItem;
+    int                                                    mTimeoutAfterBeingAttacked;
+    bool                                                   mCanPickupToHandOrEquipment;
+    bool                                                   mPickupSameItemsAsInHand;
+    ::ActorDefinitionTrigger                               mPickupItemsOnStartEvent;
+    ::ActorDefinitionTrigger                               mPickupItemsOnEndEvent;
+    ::std::vector<::ItemDescriptor>                        mExcludedItemsList;
+    bool                                                   mSlimeSetPersistent;
+    ::std::string                                          mAdmireItemSound;
+    ::FloatRange                                           mSoundInterval;
+    ::ActorDefinitionTrigger                               mOnAdmireItemStart;
+    ::ActorDefinitionTrigger                               mOnAdmireItemStop;
+    float                                                  mLiquidYOffset;
+    float                                                  mRiseDelta;
+    float                                                  mSinkDelta;
     // NOLINTEND
 
-#ifdef LL_PLAT_S
-#else // LL_PLAT_C
-public:
-    // prevent constructor by default
-    LegacyGoalDefinition& operator=(LegacyGoalDefinition const&);
-
-#endif
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI LegacyGoalDefinition();
 
-    MCNAPI LegacyGoalDefinition(::LegacyGoalDefinition&&);
-
     MCNAPI LegacyGoalDefinition(::LegacyGoalDefinition const&);
 
-#ifdef LL_PLAT_S
+#if !defined(LL_PLAT_A)
+    MCNAPI LegacyGoalDefinition(::LegacyGoalDefinition&&);
+#endif
+
+    MCNAPI ~LegacyGoalDefinition();
+
+#if !defined(LL_PLAT_C)
     MCNAPI ::LegacyGoalDefinition& operator=(::LegacyGoalDefinition const&);
 #endif
 
     MCNAPI bool parse(::ConstDeserializeDataParams const& deserializeDataParams, int priority);
 
-    MCNAPI ~LegacyGoalDefinition();
+#if defined(LL_PLAT_A)
+    MCNAPI ::LegacyGoalDefinition& operator=(::LegacyGoalDefinition&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    LegacyGoalDefinition& operator=(LegacyGoalDefinition const&);
+#endif
     // NOLINTEND
 
 public:
@@ -299,6 +306,10 @@ public:
     MCNAPI static ::std::unique_ptr<::BaseGoal> createGoal(::Mob& mob, ::LegacyGoalDefinition const& def);
 
     MCNAPI static bool goalExists(::std::string const& name);
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void shutdown();
+#endif
     // NOLINTEND
 
 public:
@@ -313,16 +324,18 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
 
-    MCNAPI void* $ctor(::LegacyGoalDefinition&&);
+    MCNAPI void* $constructor(::LegacyGoalDefinition const&);
 
-    MCNAPI void* $ctor(::LegacyGoalDefinition const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::LegacyGoalDefinition&&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

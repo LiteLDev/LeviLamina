@@ -4,9 +4,9 @@
 
 namespace webrtc {
 
-enum class ECCurve : int {
-    NistP256 = 0,
-    Last     = 1,
+enum class ECCurve : LL_PLATVAL_CA(int, uint){
+    EC_NIST_P256 = 0,
+    EC_LAST      = 1,
 };
 
 }

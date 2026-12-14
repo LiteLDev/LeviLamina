@@ -6,13 +6,7 @@ struct RidingOffsetInterpolationPair {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnkaaecd5;
-    ::ll::UntypedStorage<4, 4> mUnkced4c9;
+    ::ll::UntypedStorage<4, 4> mUnkbe6ca5;
+    ::ll::UntypedStorage<4, 4> mUnkb597a7;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RidingOffsetInterpolationPair& operator=(RidingOffsetInterpolationPair const&);
-    RidingOffsetInterpolationPair(RidingOffsetInterpolationPair const&);
-    RidingOffsetInterpolationPair();
 };

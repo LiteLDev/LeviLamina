@@ -14,7 +14,7 @@ class SpawnActorComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::SpawnActorEntry>> mSpawnEntries;
+    ::std::vector<::SpawnActorEntry> mSpawnEntries;
     // NOLINTEND
 
 public:

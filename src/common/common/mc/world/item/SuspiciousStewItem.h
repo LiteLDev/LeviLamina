@@ -8,6 +8,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class Actor;
+#endif
 class ItemStack;
 class ItemStackBase;
 class Level;
@@ -33,7 +36,7 @@ public:
         Torchflower      = 10,
         OpenEyeblossom   = 11,
         ClosedEyeblossom = 12,
-        Count            = 13,
+        COUNT            = 13,
     };
 
     using StewEffects = ::std::array<::MobEffectInstance, 13>;
@@ -51,16 +54,33 @@ public:
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
-    ) const /*override*/;
+    ) const;
 
-    virtual ::std::string buildEffectDescriptionName(::ItemStackBase const& stack, bool const playerIsCreative) const
-        /*override*/;
+    virtual ::std::string buildEffectDescriptionName(::ItemStackBase const& stack, bool const playerIsCreative) const;
+
+    virtual ~SuspiciousStewItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SuspiciousStewItem(::std::string const& nameId, short id);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SuspiciousStewItem();
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::std::array<::MobEffectInstance, 13> const& _getStewEffects();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void applyStewEffect(::ItemStack const& inOutInstance, ::Actor& actor);
+#endif
     // NOLINTEND
 
 public:
@@ -70,7 +90,8 @@ public:
 
     MCNAPI bool $uniqueAuxValues() const;
 
-    MCAPI void $appendFormattedHovertext(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
@@ -78,7 +99,13 @@ public:
     ) const;
 
     MCNAPI ::std::string $buildEffectDescriptionName(::ItemStackBase const& stack, bool const playerIsCreative) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

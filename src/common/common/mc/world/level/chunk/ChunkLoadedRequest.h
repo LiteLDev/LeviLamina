@@ -19,17 +19,13 @@ class ChunkLoadedRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                                mAllowNonTickingPlayerAndTickingAreaChunks;
-    ::ll::TypedStorage<1, 1, ::AreaType>                          mAreaType;
-    ::ll::TypedStorage<4, 48, ::Bounds>                           mBounds;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mTickingAreaName;
-    ::ll::TypedStorage<8, 32, ::std::string>                      mSerializationId;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::IRequestAction>> mRequestAction;
+    bool                                mAllowNonTickingPlayerAndTickingAreaChunks;
+    ::AreaType                          mAreaType;
+    ::Bounds                            mBounds;
+    ::std::string                       mTickingAreaName;
+    ::std::string                       mSerializationId;
+    ::std::unique_ptr<::IRequestAction> mRequestAction;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChunkLoadedRequest();
 
 public:
     // member functions
@@ -40,26 +36,63 @@ public:
         bool                                allowNonTickingPlayerAndTickingAreaChunks
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI ChunkLoadedRequest(
+        ::Bounds const&                     bounds,
+        ::std::unique_ptr<::IRequestAction> requestAction,
+        bool                                isCircleArea,
+        bool                                allowNonTickingPlayerAndTickingAreaChunks
+    );
+#endif
+
+    MCNAPI ~ChunkLoadedRequest();
+
     MCNAPI ::ITickingAreaView const* _getTickingArea(::Dimension const& dimension) const;
 
     MCNAPI ::ChunksLoadedStatus areAllChunksLoaded(::Dimension& dimension, ::Tick currentLevelTick) const;
+    // NOLINTEND
 
-    MCNAPI ~ChunkLoadedRequest();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChunkLoadedRequest(
+        ::Bounds const&                     bounds,
+        ::std::unique_ptr<::IRequestAction> requestAction,
+        bool                                isCircleArea,
+        bool                                allowNonTickingPlayerAndTickingAreaChunks
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChunkLoadedRequest();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::std::string const&                tickingAreaName,
         ::std::unique_ptr<::IRequestAction> requestAction,
         bool                                allowNonTickingPlayerAndTickingAreaChunks
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Bounds const&                     bounds,
+        ::std::unique_ptr<::IRequestAction> requestAction,
+        bool                                isCircleArea,
+        bool                                allowNonTickingPlayerAndTickingAreaChunks
+    );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

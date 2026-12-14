@@ -8,16 +8,41 @@ struct EduAuthParameters {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk1cd659;
-    ::ll::UntypedStorage<8, 32> mUnkf114cb;
-    ::ll::UntypedStorage<8, 8>  mUnkd3647c;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk6514f2;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc12b0e;
+    ::ll::UntypedStorage<8, 8>                     mUnkeca00b;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~EduAuthParameters();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     EduAuthParameters& operator=(EduAuthParameters const&);
-    EduAuthParameters(EduAuthParameters const&);
     EduAuthParameters();
+#endif
+
+#if defined(LL_PLAT_A)
+    EduAuthParameters& operator=(EduAuthParameters const&);
+    EduAuthParameters();
+    EduAuthParameters(EduAuthParameters const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Identity

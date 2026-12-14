@@ -27,12 +27,12 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<4, 4, float> mYBodyRot;
-        ::ll::TypedStorage<4, 4, float> mYBodyRotO;
-        ::ll::TypedStorage<4, 4, float> mRotX;
-        ::ll::TypedStorage<4, 4, float> mRotY;
-        ::ll::TypedStorage<4, 4, float> mYHeadRot;
-        ::ll::TypedStorage<4, 4, float> mYHeadRotO;
+        float mYBodyRot;
+        float mYBodyRotO;
+        float mRotX;
+        float mRotY;
+        float mYHeadRot;
+        float mYHeadRotO;
         // NOLINTEND
     };
 
@@ -43,6 +43,24 @@ public:
 
     virtual void
     render(::MinecraftUIRenderContext& renderContext, ::IClientInstance& client, ::UIControl& owner, int) /*override*/;
+
+    virtual ~LivePlayerRenderer() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI LivePlayerRenderer();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    LivePlayerRenderer() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -57,6 +75,14 @@ public:
         ::IClientInstance const&                              client,
         ::UIControl const&                                    owner
     );
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 
 public:

@@ -11,13 +11,39 @@ struct BlendStateDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::mce::BlendTarget> blendSource;
-    ::ll::TypedStorage<1, 1, ::mce::BlendTarget> blendDestination;
-    ::ll::TypedStorage<1, 1, ::mce::BlendTarget> alphaSource;
-    ::ll::TypedStorage<1, 1, ::mce::BlendTarget> alphaDestination;
-    ::ll::TypedStorage<1, 1, uchar>              colorWriteMask;
-    ::ll::TypedStorage<1, 1, bool>               enableBlend;
-    ::ll::TypedStorage<1, 1, bool>               enableAlphaToCoverage;
+    ::mce::BlendTarget blendSource;
+    ::mce::BlendTarget blendDestination;
+    ::mce::BlendTarget alphaSource;
+    ::mce::BlendTarget alphaDestination;
+    uchar              colorWriteMask;
+    bool               enableBlend;
+    bool               enableAlphaToCoverage;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BlendStateDescription();
+
+    MCNAPI bool operator==(::mce::BlendStateDescription const& rhs) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    BlendStateDescription() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };
 

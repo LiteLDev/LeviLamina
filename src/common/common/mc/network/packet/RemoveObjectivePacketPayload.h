@@ -6,6 +6,14 @@ struct RemoveObjectivePacketPayload {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mObjectiveName;
+    ::std::string mObjectiveName;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RemoveObjectivePacketPayload() = default;
+
+    explicit RemoveObjectivePacketPayload(::std::string const&);
     // NOLINTEND
 };

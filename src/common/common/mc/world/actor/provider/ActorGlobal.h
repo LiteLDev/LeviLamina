@@ -8,6 +8,7 @@ class EntityContext;
 // clang-format on
 
 namespace ActorGlobal {
+
 // functions
 // NOLINTBEGIN
 MCNAPI void addActorGlobalComponents(::EntityContext& entity);

@@ -22,14 +22,20 @@ public:
     // member variables
     // NOLINTBEGIN
     struct {
-        ::ll::TypedStorage<4, 8, ::Vec2> delta;
+        ::Vec2 delta;
     } panDetails;
     struct {
-        ::ll::TypedStorage<8, 8, ::std::chrono::milliseconds> duration;
+        ::std::chrono::milliseconds duration;
     } flingDetails;
-    ::ll::TypedStorage<4, 8, ::Vec2>                               currentLocation;
-    ::ll::TypedStorage<4, 8, ::Vec2>                               startLocation;
-    ::ll::TypedStorage<4, 4, ::OreUI::GestureEventData::EventType> type;
+    ::Vec2                               currentLocation;
+    ::Vec2                               startLocation;
+    ::OreUI::GestureEventData::EventType type;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    GestureEventData() = default;
     // NOLINTEND
 };
 

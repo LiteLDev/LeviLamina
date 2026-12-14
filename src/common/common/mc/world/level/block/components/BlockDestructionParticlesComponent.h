@@ -7,7 +7,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class Block;
+#endif
 // clang-format on
 
 struct BlockDestructionParticlesComponent {
@@ -22,31 +24,34 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::string const&> mTexture;
-        ::ll::TypedStorage<2, 2, ushort const>         mPreFlatteningAux;
-        ::ll::TypedStorage<1, 1, ::TintMethod const>   mTintMethod;
+        ::std::string const& mTexture;
+        ushort const         mPreFlatteningAux;
+        ::TintMethod const   mTintMethod;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         TextureInfo& operator=(TextureInfo const&);
-        TextureInfo(TextureInfo const&);
         TextureInfo();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string> mTexture;
-    ::ll::TypedStorage<2, 2, ushort>         mPreFlatteningAux;
-    ::ll::TypedStorage<1, 1, ::TintMethod>   mTintMethod;
-    ::ll::TypedStorage<1, 1, uchar>          mParticleCount;
+    ::std::string mTexture;
+    ushort        mPreFlatteningAux;
+    ::TintMethod  mTintMethod;
+    uchar         mParticleCount;
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI static uchar getDestructionParticleNumber(::Block const& block);
 
     MCNAPI static ::BlockDestructionParticlesComponent::TextureInfo getTextureInfo(::Block const& block);

@@ -9,32 +9,39 @@
 // auto generated forward declare list
 // clang-format off
 class ResourceLocationPair;
-struct BedrockTextureData;
 namespace cg { class TextureSetDefinition; }
 namespace cg { class TextureSetImageContainer; }
 namespace cg { class TextureSetImageDescription; }
 namespace mce { class TextureContainer; }
+#if defined(LL_PLAT_A)
+namespace mce { struct ClientTexture; }
+#endif
 namespace mce { struct TextureDescription; }
 namespace mce { struct TextureResourceService; }
+struct BedrockTextureData;
 // clang-format on
 
 class BedrockTexture {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BedrockTextureData>> mBedrockTextureData;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BedrockTextureData>> mBedrockMERSTextureData;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::BedrockTextureData>> mBedrockNormalTextureData;
+    ::std::shared_ptr<::BedrockTextureData> mBedrockTextureData;
+    ::std::shared_ptr<::BedrockTextureData> mBedrockMERSTextureData;
+    ::std::shared_ptr<::BedrockTextureData> mBedrockNormalTextureData;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    BedrockTexture(BedrockTexture const&);
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI BedrockTexture();
+
+#if defined(LL_PLAT_A)
+    MCNAPI BedrockTexture(::BedrockTexture const& rhs);
+
+    MCNAPI BedrockTexture(::BedrockTexture&& rhs);
+#endif
+
+    MCNAPI ~BedrockTexture();
 
     MCNAPI ::std::optional<::ResourceLocationPair> const _getLayerLocation(
         ::gsl::not_null<::std::shared_ptr<::cg::TextureSetDefinition>> const textureSetDefinition,
@@ -50,14 +57,38 @@ public:
         ::std::string_view                      debugName
     ) const;
 
-    MCAPI ::cg::TextureSetImageDescription getTextureSetImageDescription() const;
+#if defined(LL_PLAT_A)
+    MCNAPI ::mce::ClientTexture const& getClientHandle(::cg::TextureSetLayerType const textureType) const;
 
+    MCNAPI ::std::shared_ptr<::BedrockTextureData const> const
+    getSharedBedrockTextureData(::cg::TextureSetLayerType const textureType) const;
+
+    MCNAPI ::mce::TextureDescription const& getTextureDescription() const;
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::cg::TextureSetImageDescription getTextureSetImageDescription() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::IsMissingTexture isMissingTexture() const;
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI bool load(
         ::mce::TextureResourceService&                                 textureResourceService,
         ::gsl::not_null<::std::shared_ptr<::cg::TextureSetDefinition>> textureSetDefinition,
         ::std::string_view                                             debugName
     );
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool load(
+        ::mce::TextureResourceService&                                       textureResourceService,
+        ::gsl::not_null<::std::shared_ptr<::cg::TextureSetDefinition>> const textureSetDefinition,
+        ::std::string_view const                                             debugName
+    );
+#endif
+
+#if defined(LL_PLAT_C)
     MCNAPI bool load(
         ::mce::TextureResourceService& textureResourceService,
         ::mce::TextureContainer&&      textureContainer,
@@ -65,35 +96,86 @@ public:
         ::std::string_view             debugName,
         ::cg::TextureSetLayerType      textureType
     );
+#endif
 
-    MCNAPI void loadMetadata(::gsl::not_null<::std::shared_ptr<::cg::TextureSetDefinition>> textureSetDefinition);
-
-    MCNAPI void loadMetadata(
-        ::mce::TextureDescription const&    textureDescription,
-        ::std::optional<::IsMissingTexture> optIsMissingTexture
+#if defined(LL_PLAT_A)
+    MCNAPI bool load(
+        ::mce::TextureResourceService&  textureResourceService,
+        ::mce::TextureContainer&&       textureContainer,
+        ::IsMissingTexture              isMissingTexture,
+        ::std::string_view const        debugName,
+        ::cg::TextureSetLayerType const textureType
     );
+#endif
 
+#if defined(LL_PLAT_C)
     MCNAPI void loadMetadata(
         ::cg::TextureSetImageDescription const& textureSetImageDescription,
         ::std::optional<::IsMissingTexture>     optIsMissingTexture
     );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void loadMetadata(
+        ::cg::TextureSetImageDescription const&   textureSetImageDescription,
+        ::std::optional<::IsMissingTexture> const optIsMissingTexture
+    );
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void loadMetadata(::gsl::not_null<::std::shared_ptr<::cg::TextureSetDefinition>> textureSetDefinition);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void loadMetadata(::gsl::not_null<::std::shared_ptr<::cg::TextureSetDefinition>> const textureSetDefinition);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void loadMetadata(
+        ::mce::TextureDescription const&    textureDescription,
+        ::std::optional<::IsMissingTexture> optIsMissingTexture
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void loadMetadata(
+        ::mce::TextureDescription const&          textureDescription,
+        ::std::optional<::IsMissingTexture> const optIsMissingTexture
+    );
+#endif
 
     MCNAPI ::BedrockTexture& operator=(::BedrockTexture const& rhs);
 
     MCNAPI void unload();
+    // NOLINTEND
 
-    MCNAPI ~BedrockTexture();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    BedrockTexture(::BedrockTexture const& rhs) = default;
+
+    BedrockTexture(::BedrockTexture&& rhs) = default;
+#endif
+
+    ::BedrockTexture& operator=(::BedrockTexture&&) = default;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BedrockTexture const& rhs);
+
+    MCNAPI void* $constructor(::BedrockTexture&& rhs);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

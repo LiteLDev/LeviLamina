@@ -22,21 +22,21 @@ class HorseArmorItem : public ::Item {
 public:
     // HorseArmorItem inner types define
     enum class Tier : int {
-        None      = 0,
-        Leather   = 1,
-        Iron      = 2,
-        Gold      = 3,
-        Diamond   = 4,
-        Copper    = 5,
-        Netherite = 6,
-        Count     = 7,
+        NONE      = 0,
+        LEATHER   = 1,
+        IRON      = 2,
+        GOLD      = 3,
+        DIAMOND   = 4,
+        COPPER    = 5,
+        NETHERITE = 6,
+        COUNT     = 7,
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, int const>              mDefense;
-    ::ll::TypedStorage<4, 4, ::HorseArmorItem::Tier> mTier;
+    int const              mDefense;
+    ::HorseArmorItem::Tier mTier;
     // NOLINTEND
 
 public:
@@ -68,7 +68,51 @@ public:
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
-    ) const /*override*/;
+    ) const;
+
+    virtual ~HorseArmorItem() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI HorseArmorItem(::std::string const& name, int id, ::HorseArmorItem::Tier tier);
+
+    MCNAPI ::HorseArmorItem::Tier getTier() const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    HorseArmorItem(::std::string const& name, int id, ::HorseArmorItem::Tier tier);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    HorseArmorItem();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void ResetDefaultHorseLeatherColor();
+
+    MCNAPI static void SetDefaultHorseLeatherColor(int newDefaultHorseLeatherColor);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& name, int id, ::HorseArmorItem::Tier tier);
+#endif
     // NOLINTEND
 
 public:
@@ -100,8 +144,6 @@ public:
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
-
-
     // NOLINTEND
 
 public:

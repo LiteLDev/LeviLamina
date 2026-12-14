@@ -25,27 +25,49 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 32, ::std::string>   text;
-        ::ll::TypedStorage<8, 128, ::ItemInstance> itemInstance;
+        ::std::string  text;
+        ::ItemInstance itemInstance;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI ~AutoCompleteMessage();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>>                              mIntellisenseMessages;
-    ::ll::TypedStorage<1, 1, bool>                                                       mIsDevConsole;
-    ::ll::TypedStorage<8, 32, ::std::string>                                             mLastTabCompleteMessage;
-    ::ll::TypedStorage<4, 4, int>                                                        mLastTabCompleteIndex;
-    ::ll::TypedStorage<1, 1, bool>                                                       mInitTabComplete;
-    ::ll::TypedStorage<1, 1, bool>                                                       mNeedsLayoutUpdate;
-    ::ll::TypedStorage<4, 4, int>                                                        mAutoCompleteGridSize;
-    ::ll::TypedStorage<8, 24, ::std::vector<::IntellisenseHandler::AutoCompleteMessage>> mAutoCompleteMessages;
+    ::std::vector<::std::string>                              mIntellisenseMessages;
+    bool                                                      mIsDevConsole;
+    ::std::string                                             mLastTabCompleteMessage;
+    int                                                       mLastTabCompleteIndex;
+    bool                                                      mInitTabComplete;
+    bool                                                      mNeedsLayoutUpdate;
+    int                                                       mAutoCompleteGridSize;
+    ::std::vector<::IntellisenseHandler::AutoCompleteMessage> mAutoCompleteMessages;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit IntellisenseHandler(bool isDevConsole);
+#endif
+
+    MCNAPI ~IntellisenseHandler();
+
     MCNAPI ::std::unique_ptr<::AutoCompleteInformation> _getAutoCompleteOptions(
         ::CommandOrigin const& origin,
         ::std::string const&   _cmdLine,
@@ -65,20 +87,28 @@ public:
         bool                             isCommand
     );
 
+#if defined(LL_PLAT_A)
+    MCNAPI int getAutoCompleteGridSize() const;
+#endif
+
     MCNAPI int getAutoCompleteItemId(int index);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::IntellisenseHandler::AutoCompleteMessage> const& getAutoCompleteMessages() const;
+#endif
+
     MCNAPI ::std::string getAutoCompleteText(int index);
+
+#if defined(LL_PLAT_A)
+    MCNAPI int getLastTabCompleteIndex() const;
+
+    MCNAPI bool getNeedsLayoutUpdate() const;
+#endif
 
     MCNAPI void handleClickComplete(
         ::std::weak_ptr<::ClientInstanceScreenModel> minecraftScreenModel,
         ::std::string&                               currentMessage,
         int                                          clickedIndex
-    );
-
-    MCNAPI void handleTabComplete(
-        ::std::weak_ptr<::ClientInstanceScreenModel> minecraftScreenModel,
-        ::std::string&                               currentMessage,
-        int                                          index
     );
 
     MCNAPI void handleTabComplete(
@@ -89,17 +119,53 @@ public:
         bool                                         isSlashRequired
     );
 
+    MCNAPI void handleTabComplete(
+        ::std::weak_ptr<::ClientInstanceScreenModel> minecraftScreenModel,
+        ::std::string&                               currentMessage,
+        int                                          index
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool isAutoCompleteSuggestion(int gridIndex) const;
+
+    MCNAPI void resetTabCompleteProgress();
+
+    MCNAPI void setAutoCompleteGridSize(int val);
+
+    MCNAPI void setNeedsLayoutUpdate(bool val);
+#endif
+
     MCNAPI void updateIntellisense(
         ::std::weak_ptr<::ClientInstanceScreenModel> minecraftScreenModel,
         ::std::string const&                         currentMessage
     );
+    // NOLINTEND
 
-    MCNAPI ~IntellisenseHandler();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit IntellisenseHandler(bool isDevConsole);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    IntellisenseHandler();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(bool isDevConsole);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -11,18 +11,30 @@ struct CameraTargetSettingsDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool>                     mSnapToTarget;
-    ::ll::TypedStorage<1, 1, bool>                     mContinueTargeting;
-    ::ll::TypedStorage<4, 4, float>                    mRotationSpeed;
-    ::ll::TypedStorage<4, 4, float>                    mTrackingRadius;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>> mHorizontalRotationLimit;
-    ::ll::TypedStorage<4, 12, ::std::optional<::Vec2>> mVerticalRotationLimit;
+    bool                    mSnapToTarget;
+    bool                    mContinueTargeting;
+    float                   mRotationSpeed;
+    float                   mTrackingRadius;
+    ::std::optional<::Vec2> mHorizontalRotationLimit;
+    ::std::optional<::Vec2> mVerticalRotationLimit;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::std::array<float, 2>> getHorizontalRotationLimit() const;
+
+    MCNAPI ::std::optional<::std::array<float, 2>> getVerticalRotationLimit() const;
+#endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 };
 

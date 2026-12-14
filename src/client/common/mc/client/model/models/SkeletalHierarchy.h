@@ -15,14 +15,26 @@ class SkeletalHierarchy {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, ::SkeletalHierarchyIndex>                mGlobalSkeletalHierarchyIndex;
-    ::ll::TypedStorage<8, 24, ::std::vector<::SkeletalHierarchyBone>> mHierarchyBones;
+    ::SkeletalHierarchyIndex               mGlobalSkeletalHierarchyIndex;
+    ::std::vector<::SkeletalHierarchyBone> mHierarchyBones;
     // NOLINTEND
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SkeletalHierarchy() = default;
+    virtual ~SkeletalHierarchy();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SkeletalHierarchy(::DataDrivenGeometry const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SkeletalHierarchy();
     // NOLINTEND
 
 public:
@@ -34,6 +46,22 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static ::std::vector<::std::unique_ptr<::SkeletalHierarchy>>& _globalSkeletalHierarchies();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

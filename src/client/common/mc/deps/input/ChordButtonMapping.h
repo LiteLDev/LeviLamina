@@ -6,25 +6,44 @@ struct ChordButtonMapping {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 32, ::std::string>                generatedButtonName;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::string>> sourceButtonNames;
-    ::ll::TypedStorage<4, 4, float>                         minHoldTime;
+    ::std::string                generatedButtonName;
+    ::std::vector<::std::string> sourceButtonNames;
+    float                        minHoldTime;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ChordButtonMapping& operator=(ChordButtonMapping const&);
-    ChordButtonMapping();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCAPI ChordButtonMapping(::ChordButtonMapping const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ChordButtonMapping();
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ChordButtonMapping& operator=(ChordButtonMapping const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::ChordButtonMapping const&);
+#if defined(LL_PLAT_C)
+    MCAPI void* $constructor(::ChordButtonMapping const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

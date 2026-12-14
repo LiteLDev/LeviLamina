@@ -23,10 +23,6 @@ struct ResolvedItemIconInfo;
 
 class BlockItem : public ::Item {
 public:
-    // prevent constructor by default
-    BlockItem();
-
-public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::ResolvedItemIconInfo getIconInfo(::ItemStackBase const& item, int, bool) const /*override*/;
@@ -52,37 +48,47 @@ public:
     virtual bool
     _calculatePlacePos(::ItemStackBase const& instance, ::Actor const& actor, uchar& face, ::BlockPos& pos) const
         /*override*/;
+
+    virtual ~BlockItem() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCAPI BlockItem(::std::string const& name, int id, ::HashedString const& blockName);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) BlockItem(::std::string const& name, int id, ::HashedString const& blockName);
 
     MCNAPI void _displayHeightLimitErrorMessages(::Actor& actor, int y, bool displayClientSideOnly) const;
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BlockItem();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCAPI void* $ctor(::std::string const& name, int id, ::HashedString const& blockName);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& name, int id, ::HashedString const& blockName);
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCAPI ::ResolvedItemIconInfo $getIconInfo(::ItemStackBase const& item, int, bool) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ResolvedItemIconInfo $getIconInfo(::ItemStackBase const& item, int, bool) const;
 
-    MCAPI bool $isValidAuxValue(int auxValue) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isValidAuxValue(int auxValue) const;
 
-    MCAPI ::std::string
-    $buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $buildDescriptionId(
+        ::ItemDescriptor const& itemDescriptor,
+        ::CompoundTag const*    userData
+    ) const;
 
-    MCAPI ::Brightness $getLightEmission(int data) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Brightness $getLightEmission(int data) const;
 
-    MCAPI bool $isDestructive(int) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isDestructive(int) const;
 
-    MCAPI ::InteractionResult $_useOn(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InteractionResult $_useOn(
         ::ItemStack&  instance,
         ::Actor&      actor,
         ::BlockPos    pos,
@@ -91,10 +97,8 @@ public:
         ::Vec3 const& clickPos
     ) const;
 
-    MCAPI bool
-    $_calculatePlacePos(::ItemStackBase const& instance, ::Actor const& actor, uchar& face, ::BlockPos& pos) const;
-
-
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $_calculatePlacePos(::ItemStackBase const& instance, ::Actor const& actor, uchar& face, ::BlockPos& pos) const;
     // NOLINTEND
 
 public:

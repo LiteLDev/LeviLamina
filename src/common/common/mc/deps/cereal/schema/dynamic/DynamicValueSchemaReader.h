@@ -5,10 +5,14 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/schema/SchemaRWType.h"
 #include "mc/deps/cereal/schema/SchemaReader.h"
-#include "mc/platform/Result.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace cereal { class DynamicValue; }
 // clang-format on
 
@@ -27,26 +31,36 @@ public:
         // State inner types define
         using ConstRef = ::std::reference_wrapper<::cereal::DynamicValue const>;
 
+#if !defined(LL_PLAT_A)
         using MemberIt = ::std::_List_const_iterator<
             ::std::_List_val<::std::_List_simple_types<::std::pair<::std::string const, ::cereal::DynamicValue>>>>;
+#endif
+#if defined(LL_PLAT_A)
+        using MemberIt = ::std::__hash_map_const_iterator<::std::__hash_const_iterator<
+            ::std::__hash_node<::std::__hash_value_type<::std::string, ::cereal::DynamicValue>, void*>*>>;
+#endif
 
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::reference_wrapper<::cereal::DynamicValue const>> mRef;
-        ::ll::TypedStorage<
-            8,
-            8,
-            ::std::_List_const_iterator<
-                ::std::_List_val<::std::_List_simple_types<::std::pair<::std::string const, ::cereal::DynamicValue>>>>>
+        ::std::reference_wrapper<::cereal::DynamicValue const> mRef;
+#if !defined(LL_PLAT_A)
+        ::std::_List_const_iterator<
+            ::std::_List_val<::std::_List_simple_types<::std::pair<::std::string const, ::cereal::DynamicValue>>>>
             mIt;
+#endif
+#if defined(LL_PLAT_A)
+        ::std::__hash_map_const_iterator<::std::__hash_const_iterator<
+            ::std::__hash_node<::std::__hash_value_type<::std::string, ::cereal::DynamicValue>, void*>*>>
+            mIt;
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::cereal::DynamicValueSchemaReader::State>> mState;
+    ::std::vector<::cereal::DynamicValueSchemaReader::State> mState;
     // NOLINTEND
 
 public:
@@ -82,8 +96,15 @@ public:
 
     virtual ::Bedrock::Result<::std::string> asString(uint64 maxInputLength) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ::Bedrock::Result<void>
     asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ::Bedrock::Result<void>
+    asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength) /*override*/;
+#endif
 
     virtual ::std::optional<bool> additionalDataAsBool() /*override*/;
 
@@ -103,13 +124,43 @@ public:
 
     virtual void pop() /*override*/;
 
-    virtual ~DynamicValueSchemaReader() /*override*/;
+    virtual ~DynamicValueSchemaReader() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit DynamicValueSchemaReader(::std::reference_wrapper<::cereal::DynamicValue const> ref);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit DynamicValueSchemaReader(::std::reference_wrapper<::cereal::DynamicValue const> ref);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    DynamicValueSchemaReader();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::reference_wrapper<::cereal::DynamicValue const> ref);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -145,8 +196,15 @@ public:
 
     MCNAPI ::Bedrock::Result<::std::string> $asString(uint64 maxInputLength);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::Result<void>
     $asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Result<void>
+    $asRawBytes(::std::function<::gsl::span<uchar>(uint64)> storage, uint64 maxInputLength);
+#endif
 
     MCNAPI ::std::optional<bool> $additionalDataAsBool();
 
@@ -165,8 +223,6 @@ public:
     MCNAPI void $pushElement(uint64 index);
 
     MCNAPI void $pop();
-
-
     // NOLINTEND
 
 public:

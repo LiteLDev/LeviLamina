@@ -4,29 +4,25 @@
 
 // auto generated forward declare list
 // clang-format off
+#if !defined(LL_PLAT_S)
 class ContentTierIncompatibleReason;
 class PackInstance;
 struct SubpackInfo;
+#endif
 // clang-format on
 
 class ContentTierInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnk74513b;
+    ::ll::UntypedStorage<1, 1> mUnk5afccb;
     ::ll::UntypedStorage<1, 1> mUnk25ee98;
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    ContentTierInfo& operator=(ContentTierInfo const&);
-    ContentTierInfo(ContentTierInfo const&);
-    ContentTierInfo();
-
-public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI ::ContentTierIncompatibleReason validatePackInstance(::PackInstance const& packInstance) const;
 
     MCNAPI ::ContentTierIncompatibleReason validateSubpack(::SubpackInfo const& subpackInfo) const;

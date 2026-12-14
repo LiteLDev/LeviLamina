@@ -11,15 +11,18 @@ struct DynamicElementInteractionData : public ::Social::Events::DynamicElementDa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk6b8ab8;
-    ::ll::UntypedStorage<8, 8> mUnkb9b6b7;
+    ::ll::UntypedStorage<4, 4> mUnk91bfca;
+    ::ll::UntypedStorage<8, 8> mUnk45bbfd;
     // NOLINTEND
 
 public:
     // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     DynamicElementInteractionData& operator=(DynamicElementInteractionData const&);
-    DynamicElementInteractionData(DynamicElementInteractionData const&);
     DynamicElementInteractionData();
+#endif
+    // NOLINTEND
 };
 
 } // namespace Social::Events

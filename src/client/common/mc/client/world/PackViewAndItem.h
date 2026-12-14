@@ -14,8 +14,8 @@ struct PackViewAndItem {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::ContentView*>                        mContentView;
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::PackContentItem>> mContentItem;
+    ::ContentView*                       mContentView;
+    ::std::shared_ptr<::PackContentItem> mContentItem;
     // NOLINTEND
 };
 

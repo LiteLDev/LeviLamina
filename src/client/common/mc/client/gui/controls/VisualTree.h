@@ -20,31 +20,26 @@ class VisualTree : public ::ControlScreenAction {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::std::shared_ptr<::UIControl>> mRootControl;
-    ::ll::TypedStorage<8, 16, ::std::weak_ptr<::UIControl>>   mInitialSelectedControl;
-    ::ll::TypedStorage<8, 32, ::std::string>                  mRootControlName;
-    ::ll::TypedStorage<4, 4, ::ui::DirtyFlag>                 mDirty;
-    ::ll::TypedStorage<1, 1, bool>                            mClearPersistantMeshes;
-    ::ll::TypedStorage<8, 8, ::UIMeasureStrategy*>            mMeasureStrategy;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::pair<void*, ::std::weak_ptr<::UIControl>>>>
-                                                                             mNeedsToRemoveDeadDependencies;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mControlsToUpdate;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mControlsToUpdateBacklog;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mControlsToRemoveFromCollections;
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::UIControl>>> mControlsToBind;
-    ::ll::TypedStorage<1, 1, bool>                                           mUpdateCollectionsFromRoot;
-    ::ll::TypedStorage<1, 1, bool>                                           mUpdateBindsFromRoot;
-    ::ll::TypedStorage<1, 1, bool>                                           mTextEditFocusChanged;
-    ::ll::TypedStorage<1, 1, bool>                                           mTextEditAlwaysListeningChanged;
-    ::ll::TypedStorage<1, 1, bool>                                           mRootControlDestroyed;
-    ::ll::TypedStorage<1, 1, bool>                                           mRootControlWasInitialized;
-    ::ll::TypedStorage<8, 16, ::Json::Value>                                 mInitGlobalVars;
-    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::VisualTreeProxy>>           mProxy;
+    ::std::shared_ptr<::UIControl>                                  mRootControl;
+    ::std::weak_ptr<::UIControl>                                    mInitialSelectedControl;
+    ::std::string                                                   mRootControlName;
+    ::ui::DirtyFlag                                                 mDirty;
+    bool                                                            mClearPersistantMeshes;
+    ::UIMeasureStrategy*                                            mMeasureStrategy;
+    ::std::vector<::std::pair<void*, ::std::weak_ptr<::UIControl>>> mNeedsToRemoveDeadDependencies;
+    ::std::vector<::std::shared_ptr<::UIControl>>                   mControlsToUpdate;
+    ::std::vector<::std::shared_ptr<::UIControl>>                   mControlsToUpdateBacklog;
+    ::std::vector<::std::shared_ptr<::UIControl>>                   mControlsToRemoveFromCollections;
+    ::std::vector<::std::shared_ptr<::UIControl>>                   mControlsToBind;
+    bool                                                            mUpdateCollectionsFromRoot;
+    bool                                                            mUpdateBindsFromRoot;
+    bool                                                            mTextEditFocusChanged;
+    bool                                                            mTextEditAlwaysListeningChanged;
+    bool                                                            mRootControlDestroyed;
+    bool                                                            mRootControlWasInitialized;
+    ::Json::Value                                                   mInitGlobalVars;
+    ::std::unique_ptr<::VisualTreeProxy>                            mProxy;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    VisualTree();
 
 public:
     // virtual functions
@@ -85,17 +80,108 @@ public:
     // NOLINTBEGIN
     MCNAPI VisualTree(::std::string const& rootControlName, ::Json::Value const& initGlobalVars);
 
-    MCAPI ::std::shared_ptr<::UIControl> getControlByName(::std::string const& name, bool visibleOnly);
+#if defined(LL_PLAT_A)
+    MCNAPI void clearBindUpdateFromRoot();
+
+    MCNAPI void clearControlCollectionUpdateFromRoot();
+
+    MCNAPI void clearControlsToBind();
+
+    MCNAPI void clearControlsToRemoveFromCollections();
+
+    MCNAPI void clearControlsUpdate(bool clearBacklog);
+
+    MCNAPI void clearTextEditAlwaysListeningChanged();
+
+    MCNAPI void clearTextEditFocusChanged();
+
+    MCNAPI void destroyAsync(::TaskGroup& taskGroup);
+
+    MCNAPI void foreachVisibleControls(::std::function<void(::UIControl&)> action) const;
+
+    MCNAPI bool getClearPersistantMeshes();
+#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::shared_ptr<::UIControl> getControlByName(
+        ::std::string const& name,
+        bool                 visibleOnly
+    );
 
     MCNAPI ::std::vector<::std::shared_ptr<::UIControl>>
     getControls(::std::function<bool(::UIControl const&)> predicate);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::std::shared_ptr<::UIControl>>&& getControlsToBind();
+
+    MCNAPI ::std::vector<::std::shared_ptr<::UIControl>> const& getControlsToRemoveFromCollections();
+
+    MCNAPI ::std::vector<::std::shared_ptr<::UIControl>> const& getControlsToUpdate();
+
+    MCNAPI ::std::shared_ptr<::UIControl>
+    getFirstControl(::UIControl& control, ::std::function<bool(::UIControl const&)> const& predicate);
+
+    MCNAPI ::std::shared_ptr<::UIControl> getFirstControl(::std::function<bool(::UIControl const&)> const& predicate);
+
+    MCNAPI ::std::shared_ptr<::UIControl>
+    getFirstVisibleControl(::std::function<bool(::UIControl const&)> const& predicate);
+
+    MCNAPI ::Json::Value const& getInitGlobalVars() const;
+
+    MCNAPI ::std::shared_ptr<::UIControl> getInitialSelectedControl() const;
+
+    MCNAPI ::VisualTreeProxy* getProxy();
+
+    MCNAPI ::std::shared_ptr<::UIControl> getRootControl();
+#endif
+
     MCNAPI ::std::vector<::std::shared_ptr<::UIControl>>
     getVisibleControls(::std::function<bool(::UIControl const&)> predicate);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool hasControlsToBind() const;
+
+    MCNAPI bool hasControlsToUpdate();
+
+    MCNAPI void initRootControl(::std::shared_ptr<::UIControl> rootControl);
+
+    MCNAPI bool needsControlBindsFromRoot() const;
+
+    MCNAPI bool needsControlCollectionUpdateFromRoot() const;
+#endif
 
     MCNAPI ::std::unique_ptr<::VisualTree> recreateControlTree(::UIControlFactory& controlFactory);
 
     MCNAPI void removeDeadDependencies();
+
+#if defined(LL_PLAT_A)
+    MCNAPI void removeDirtyFlag(::ui::DirtyFlag flag);
+
+    MCNAPI void reset();
+
+    MCNAPI void setClearPersistantMeshes(bool clearMeshes);
+
+    MCNAPI void setDirty(bool dirty);
+
+    MCNAPI void setInitialSelectedControl(::std::shared_ptr<::UIControl> control);
+
+    MCNAPI void setMeasureStrategy(::UIMeasureStrategy* measureStrategy);
+
+    MCNAPI void setRootControlName(::std::string const& name);
+
+    MCNAPI void storeGlobalVars(::Json::Value const& vars);
+
+    MCNAPI bool textEditAlwaysListeningChanged() const;
+
+    MCNAPI bool textEditFocusChanged() const;
+
+    MCNAPI void visitTree(::UIControl* fromControl, ::std::function<bool(::UIControl&, int, bool)> const visitor);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    VisualTree();
     // NOLINTEND
 
 public:
@@ -107,13 +193,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::string const& rootControlName, ::Json::Value const& initGlobalVars);
+    MCNAPI void* $constructor(::std::string const& rootControlName, ::Json::Value const& initGlobalVars);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -146,5 +232,13 @@ public:
     MCNAPI void $markTextEditFocusChanged();
 
     MCNAPI void $markTextEditAlwaysListeningChanged();
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

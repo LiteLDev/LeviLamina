@@ -33,49 +33,66 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::std::unique_ptr<::ItemComponent> (*)()> makeUnique;
-        ::ll::TypedStorage<8, 24, ::std::vector<::PackLoadRequirement>>    requirements;
-        ::ll::TypedStorage<8, 32, ::std::optional<::SemVersion>>           releasedMinFormatVersion;
-        ::ll::TypedStorage<8, 32, ::std::optional<::SemVersion>>           deprecatedVersion;
-        ::ll::TypedStorage<8, 24, ::CerealSchemaUpgradeSet>                versionUpgrades;
-        ::ll::TypedStorage<8, 64, ::std::function<bool(::Experiments const&, ::SemVersion const&)>> onParseCallback;
+        ::std::unique_ptr<::ItemComponent> (*makeUnique)();
+        ::std::vector<::PackLoadRequirement>                             requirements;
+        ::std::optional<::SemVersion>                                    releasedMinFormatVersion;
+        ::std::optional<::SemVersion>                                    deprecatedVersion;
+        ::CerealSchemaUpgradeSet                                         versionUpgrades;
+        ::std::function<bool(::Experiments const&, ::SemVersion const&)> onParseCallback;
         // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        ComponentMetadata& operator=(ComponentMetadata const&);
-        ComponentMetadata(ComponentMetadata const&);
-        ComponentMetadata();
 
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~ComponentMetadata();
+
         MCNAPI ::CerealItemComponentFactory::ComponentMetadata&
         operator=(::CerealItemComponentFactory::ComponentMetadata&&);
 
-        MCNAPI ~ComponentMetadata();
+#if defined(LL_PLAT_A)
+        MCNAPI ComponentMetadata(::CerealItemComponentFactory::ComponentMetadata const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        ComponentMetadata& operator=(ComponentMetadata const&);
+        ComponentMetadata();
+        ComponentMetadata(ComponentMetadata const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        ComponentMetadata& operator=(ComponentMetadata const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::CerealItemComponentFactory::ComponentMetadata const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $dtor();
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        64,
-        ::std::unordered_map<
-            ::std::string,
-            ::CerealItemComponentFactory::ComponentMetadata,
-            ::Util::string_hash,
-            ::std::equal_to<void>>>
-                                            mRegisteredComponents;
-    ::ll::TypedStorage<8, 24, ::SemVersion> mReleasedMinFormatVersionForAnyComponent;
+    ::std::unordered_map<
+        ::std::string,
+        ::CerealItemComponentFactory::ComponentMetadata,
+        ::Util::string_hash,
+        ::std::equal_to<void>>
+                 mRegisteredComponents;
+    ::SemVersion mReleasedMinFormatVersionForAnyComponent;
     // NOLINTEND
 
 public:
@@ -88,8 +105,14 @@ public:
         ::std::optional<::SemVersion>                     releasedMinFormatVersion
     );
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::shared_ptr<::ItemComponent>
     constructItemComponent(::std::string const& name, ::cereal::ReflectionCtx const& ctx);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::CerealItemComponentFactory* contextInstanceIfAvailable(::cereal::ReflectionCtx const& ctx);
+#endif
 
     MCNAPI static void deprecateComponentStartingFromVersion(
         ::std::string const&           name,
@@ -100,9 +123,11 @@ public:
     MCNAPI static ::std::optional<::SemVersion>
     getReleasedMinFormatVersionForAnyComponent(::cereal::ReflectionCtx const& ctx);
 
+#if !defined(LL_PLAT_A)
     MCNAPI static ::CerealItemComponentFactory& setupContextInstanceIfRequired(::cereal::ReflectionCtx& ctx);
 
     MCNAPI static void
     updateReleasedMinFormatVersionForAnyComponentIfLower(::CerealItemComponentFactory& instance, ::SemVersion version);
+#endif
     // NOLINTEND
 };

@@ -17,19 +17,18 @@ class RequestInterpreter {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk180610;
-    ::ll::UntypedStorage<8, 16> mUnk6fe2ec;
+    ::ll::UntypedStorage<8, 8>  mUnk448ffe;
+    ::ll::UntypedStorage<8, 16> mUnke5b61e;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RequestInterpreter& operator=(RequestInterpreter const&);
-    RequestInterpreter(RequestInterpreter const&);
 
 public:
     // member functions
     // NOLINTBEGIN
     MCNAPI RequestInterpreter();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~RequestInterpreter();
+#endif
 
     MCNAPI void process(
         ::CodeBuilder::IRequestHandler&     sender,
@@ -37,6 +36,27 @@ public:
         ::Json::Value const&                body,
         ::IMinecraftEventing*               eventing
     ) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ~RequestInterpreter() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RequestInterpreter& operator=(RequestInterpreter const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    RequestInterpreter& operator=(RequestInterpreter const&);
+    RequestInterpreter(RequestInterpreter const&);
+#endif
     // NOLINTEND
 
 public:
@@ -48,7 +68,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

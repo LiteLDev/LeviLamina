@@ -15,17 +15,13 @@ class SubscriptionsScreenController : public ::SettingsScreenControllerBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, bool> mDirty;
+    bool mDirty;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SubscriptionsScreenController();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~SubscriptionsScreenController() /*override*/ = default;
+    virtual ~SubscriptionsScreenController() /*override*/;
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
@@ -42,12 +38,28 @@ public:
     MCNAPI bool _platformMatches();
 
     MCNAPI void _registerBindings();
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool shouldShowSubscriptionsTab() const;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SubscriptionsScreenController();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::std::shared_ptr<::MainMenuScreenModel> model);
+    MCNAPI void* $constructor(::std::shared_ptr<::MainMenuScreenModel> model);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -63,6 +75,12 @@ public:
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();
 
+#if defined(LL_PLAT_C)
     MCNAPI static void** $vftableForScreenController();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

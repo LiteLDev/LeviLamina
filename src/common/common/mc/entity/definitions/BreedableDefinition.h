@@ -4,51 +4,70 @@
 
 // auto generated inclusion list
 #include "mc/platform/brstd/flat_map.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/actor/ActorFilterGroup.h"
 
 // auto generated forward declare list
 // clang-format off
 class ActorDefinitionTrigger;
+#if defined(LL_PLAT_A)
+class BreedableComponent;
+class EntityContext;
+#endif
+namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 struct ActorDefinitionBreedItem;
 struct ActorDefinitionIdentifier;
 struct EnvironmentRequirement;
-namespace JsonUtil { class EmptyClass; }
 // clang-format on
 
 class BreedableDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        48,
-        ::brstd::flat_map<
-            ::ActorDefinitionIdentifier,
-            ::ActorDefinitionTrigger,
-            ::std::less<::ActorDefinitionIdentifier>,
-            ::std::vector<::ActorDefinitionIdentifier>,
-            ::std::vector<::ActorDefinitionTrigger>>>
-                                                                         mBreedsWith;
-    ::ll::TypedStorage<8, 24, ::std::vector<::ActorDefinitionBreedItem>> mBreedItems;
-    ::ll::TypedStorage<8, 24, ::std::vector<::EnvironmentRequirement>>   mEnvironmentRequirements;
-    ::ll::TypedStorage<8, 64, ::ActorFilterGroup>                        mLoveFilter;
-    ::ll::TypedStorage<1, 1, bool>                                       mTame;
-    ::ll::TypedStorage<1, 1, bool>                                       mAllowSitting;
-    ::ll::TypedStorage<1, 1, bool>                                       mCausesPregnancy;
-    ::ll::TypedStorage<1, 1, bool>                                       mRequireFullHealth;
-    ::ll::TypedStorage<4, 4, float>                                      mExtraChance;
-    ::ll::TypedStorage<4, 4, float>                                      mBreedCooldownTimeSeconds;
+    ::brstd::flat_map<
+        ::ActorDefinitionIdentifier,
+        ::ActorDefinitionTrigger,
+        ::std::less<::ActorDefinitionIdentifier>,
+        ::std::vector<::ActorDefinitionIdentifier>,
+        ::std::vector<::ActorDefinitionTrigger>>
+                                              mBreedsWith;
+    ::std::vector<::ActorDefinitionBreedItem> mBreedItems;
+    ::std::vector<::EnvironmentRequirement>   mEnvironmentRequirements;
+    ::ActorFilterGroup                        mLoveFilter;
+    bool                                      mTame;
+    bool                                      mAllowSitting;
+    bool                                      mCausesPregnancy;
+    bool                                      mRequireFullHealth;
+    float                                     mExtraChance;
+    float                                     mBreedCooldownTimeSeconds;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI BreedableDefinition();
+#endif
+
     MCNAPI void addBreedItem(::ActorDefinitionBreedItem const& breedItem);
 
     MCNAPI void addBreedItemByName(::std::string const& itemName);
 
     MCNAPI void addEnvironmentRequirement(::EnvironmentRequirement const& envReq);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void initialize(::EntityContext&, ::BreedableComponent& component) const;
+
+    MCNAPI ~BreedableDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BreedableDefinition() = default;
+#endif
     // NOLINTEND
 
 public:
@@ -57,5 +76,21 @@ public:
     MCNAPI static void buildSchema(
         ::std::shared_ptr<::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::BreedableDefinition>>& root
     );
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

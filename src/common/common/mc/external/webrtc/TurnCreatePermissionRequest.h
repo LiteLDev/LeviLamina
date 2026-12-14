@@ -19,21 +19,15 @@ class TurnCreatePermissionRequest : public ::webrtc::StunRequest {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnk11b9cd;
-    ::ll::UntypedStorage<8, 8>  mUnk74d7b1;
-    ::ll::UntypedStorage<8, 80> mUnk2f353c;
+    ::ll::UntypedStorage<8, 8>                     mUnkc7618c;
+    ::ll::UntypedStorage<8, 8>                     mUnkeeb6c9;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 72)> mUnk73c46f;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TurnCreatePermissionRequest& operator=(TurnCreatePermissionRequest const&);
-    TurnCreatePermissionRequest(TurnCreatePermissionRequest const&);
-    TurnCreatePermissionRequest();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TurnCreatePermissionRequest() /*override*/ = default;
+    virtual ~TurnCreatePermissionRequest() /*override*/;
 
     virtual void OnSent() /*override*/;
 
@@ -55,9 +49,26 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TurnCreatePermissionRequest& operator=(TurnCreatePermissionRequest const&);
+    TurnCreatePermissionRequest();
+    TurnCreatePermissionRequest(TurnCreatePermissionRequest const&);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::TurnPort* port, ::webrtc::TurnEntry* entry, ::webrtc::SocketAddress const& ext_addr);
+    MCNAPI void*
+    $constructor(::webrtc::TurnPort* port, ::webrtc::TurnEntry* entry, ::webrtc::SocketAddress const& ext_addr);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -70,8 +81,6 @@ public:
     MCNAPI void $OnErrorResponse(::webrtc::StunMessage* response);
 
     MCNAPI void $OnTimeout();
-
-
     // NOLINTEND
 
 public:

@@ -8,27 +8,35 @@
 // auto generated forward declare list
 // clang-format off
 class Biome;
-struct BiomeNoiseTarget;
 namespace ClimateUtils { struct TargetSpace; }
+struct BiomeNoiseTarget;
 // clang-format on
 
 class RTree {
 public:
     // RTree inner types declare
     // clang-format off
-    class Node;
     struct Hint;
+    class Node;
     // clang-format on
 
     // RTree inner types define
+    struct Hint {
+    public:
+        // member variables
+        // NOLINTBEGIN
+        ::RTree::Node const* node;
+        // NOLINTEND
+    };
+
     class Node {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 112, ::std::array<::ClimateUtils::Parameter, 7>> mParameterSpace;
-        ::ll::TypedStorage<8, 24, ::std::vector<::RTree::Node>>                mChildren;
-        ::ll::TypedStorage<8, 16, ::std::optional<::Biome const*>>             mBiome;
-        ::ll::TypedStorage<8, 8, int64>                                        mTotalMagnitude;
+        ::std::array<::ClimateUtils::Parameter, 7> mParameterSpace;
+        ::std::vector<::RTree::Node>               mChildren;
+        ::std::optional<::Biome const*>            mBiome;
+        int64                                      mTotalMagnitude;
         // NOLINTEND
 
     public:
@@ -36,6 +44,26 @@ public:
         // NOLINTBEGIN
         MCNAPI void
         search(::ClimateUtils::TargetSpace const& target, ::std::pair<::RTree::Node const*, int64>& closestLeaf) const;
+
+#if defined(LL_PLAT_A)
+        MCNAPI ~Node();
+#endif
+        // NOLINTEND
+
+    public:
+        // special member functions without symbols
+        // NOLINTBEGIN
+        Node(
+            ::std::array<::ClimateUtils::Parameter, 7>,
+            ::std::vector<::RTree::Node>&&,
+            ::std::optional<::Biome const*>
+        );
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        Node();
         // NOLINTEND
 
     public:
@@ -45,20 +73,40 @@ public:
 
         MCNAPI static void sort(::std::vector<::RTree::Node>& children, int dimension, bool absolute);
         // NOLINTEND
-    };
 
-    struct Hint {
     public:
-        // member variables
+        // destructor thunk
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, ::RTree::Node const*> node;
+#if defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 160, ::RTree::Node const> mRoot;
+    ::RTree::Node const mRoot;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ~RTree();
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit RTree(::RTree::Node&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RTree();
     // NOLINTEND
 
 public:
@@ -67,5 +115,13 @@ public:
     MCNAPI static ::std::optional<::RTree::Node> build(::std::vector<::RTree::Node>&& children);
 
     MCNAPI static ::std::optional<::RTree> create(::std::vector<::BiomeNoiseTarget> const& biomes);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

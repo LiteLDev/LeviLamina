@@ -3,15 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/Factory.h"
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
 #include "mc/world/response/ActorEventResponse.h"
 
 // auto generated forward declare list
 // clang-format off
 class RenderParams;
-struct ActorEventResponseCollection;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
+struct ActorEventResponseCollection;
+template <typename T0, typename... T1> class Factory;
 // clang-format on
 
 class SetHomePositionResponse : public ::ActorEventResponse {
@@ -27,6 +27,8 @@ public:
     virtual ::std::string const& getName() const /*override*/;
 
     virtual void executeAction(::RenderParams& params) const /*override*/;
+
+    virtual ~SetHomePositionResponse() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -47,7 +49,13 @@ public:
     MCNAPI ::std::string const& $getName() const;
 
     MCNAPI void $executeAction(::RenderParams& params) const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

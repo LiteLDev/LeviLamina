@@ -5,13 +5,12 @@
 namespace cereal::internal {
 
 enum class TypeTraits : ushort {
-    // bitfield representation
-    NoTraits                    = 0,
-    IsTaggedVariant             = 1 << 0,
-    HasTaggedVariantMembers     = 1 << 1,
-    HasDefaultMembers           = 1 << 2,
-    DerivesFromComponentStorage = 1 << 3,
-    EnttEnumAsBitmask           = IsTaggedVariant | DerivesFromComponentStorage,
+    noTraits                    = 0,
+    isTaggedVariant             = 1 << 0,
+    hasTaggedVariantMembers     = 1 << 1,
+    hasDefaultMembers           = 1 << 2,
+    derivesFromComponentStorage = 1 << 3,
+    _entt_enum_as_bitmask       = isTaggedVariant | derivesFromComponentStorage,
 };
 
 }

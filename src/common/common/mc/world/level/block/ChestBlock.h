@@ -3,10 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/v1_26_20/block/MaterialType.h"
 #include "mc/world/Direction.h"
 #include "mc/world/level/block/ActorBlockBase.h"
 #include "mc/world/level/block/BlockSupportType.h"
-#include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/ChestType.h"
 
 // auto generated forward declare list
@@ -15,6 +15,7 @@ class BaseGameVersion;
 class Block;
 class BlockPos;
 class BlockSource;
+class BlockType;
 class Container;
 class IConstBlockSource;
 class Vec3;
@@ -26,7 +27,7 @@ class ChestBlock : public ::ActorBlock {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<1, 1, ::ChestType> mType;
+    ::ChestType mType;
     // NOLINTEND
 
 public:
@@ -72,11 +73,26 @@ public:
         /*override*/;
 
     virtual ::Block const& getInitialDefaultState() /*override*/;
+
+    virtual ~ChestBlock() /*override*/ = default;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ChestBlock(
+        ::std::string const&                  nameId,
+        int                                   id,
+        ::ChestType                           type,
+        ::SharedTypes::v1_26_20::MaterialType materialType
+    );
+
+    MCNAPI bool canPairWith(::ChestBlock const& other) const;
+
+    MCNAPI ::ChestType getChestType() const;
+#endif
+
     MCNAPI void onPairedWith(::BlockSource& region, ::BlockPos const& mainPos, ::BlockPos const& attachedPos) const;
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
@@ -84,6 +100,38 @@ public:
     MCNAPI void updateSignalStrength(::BlockSource& region, ::BlockPos const& pos, int strength) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChestBlock(
+        ::std::string const&                  nameId,
+        int                                   id,
+        ::ChestType                           type,
+        ::SharedTypes::v1_26_20::MaterialType materialType
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ChestBlock();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string const&                  nameId,
+        int                                   id,
+        ::ChestType                           type,
+        ::SharedTypes::v1_26_20::MaterialType materialType
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -126,8 +174,6 @@ public:
     MCNAPI bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
     MCNAPI ::Block const& $getInitialDefaultState();
-
-
     // NOLINTEND
 
 public:

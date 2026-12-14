@@ -11,10 +11,16 @@ struct RNS2_SendParameters {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, char*>                     data;
-    ::ll::TypedStorage<4, 4, int>                       length;
-    ::ll::TypedStorage<8, 136, ::RakNet::SystemAddress> systemAddress;
-    ::ll::TypedStorage<4, 4, int>                       ttl;
+    char*                   data;
+    int                     length;
+    ::RakNet::SystemAddress systemAddress;
+    int                     ttl;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RNS2_SendParameters() = default;
     // NOLINTEND
 };
 

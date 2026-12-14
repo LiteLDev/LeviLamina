@@ -13,11 +13,15 @@ class BlockPos;
 class BlockSource;
 class BlockType;
 class ItemStackBase;
+#if defined(LL_PLAT_A)
+class Level;
+#endif
 class Player;
 class Vec3;
 // clang-format on
 
 namespace BedBlockUtils {
+
 // functions
 // NOLINTBEGIN
 MCNAPI bool checkPlacementPermissions(
@@ -63,7 +67,25 @@ MCNAPI bool tryPlaceBedParts(
     ::Block const&    headBlock
 );
 
+#if !defined(LL_PLAT_A)
 MCNAPI void trySleepInBed(::Player& player, ::BlockSource& region, ::BlockPos const& headPos, bool setsRespawn);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI void trySleepInBed(::Player& player, ::BlockSource& region, ::BlockPos const& headPos, bool const setsRespawn);
+
+MCNAPI void calculateHeadAndFeetPos(::Actor const& entity, ::BlockPos& feetPos, ::BlockPos& headPos);
+
+MCNAPI int calculatePlacementDirection(::Actor const& entity);
+
+MCNAPI void destroyBedParts(::Level& level, ::BlockSource& region, ::Block const& block, ::BlockPos const& headPos);
+
+MCNAPI float getSleepOffset(::BlockType const& blockType);
+
+MCNAPI float getSleepRotation(::Block const& block);
+
+MCNAPI bool isBedBlock(::BlockType const& blockType);
+#endif
 // NOLINTEND
 
 } // namespace BedBlockUtils

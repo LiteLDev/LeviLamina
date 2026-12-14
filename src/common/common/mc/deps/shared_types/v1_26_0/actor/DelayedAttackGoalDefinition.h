@@ -17,9 +17,9 @@ struct DelayedAttackGoalDefinition : public ::SharedTypes::v1_26_0::MeleeAttackG
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 4, float>                                  mAttackDuration;
-    ::ll::TypedStorage<4, 4, float>                                  mHitDelayPercent;
-    ::ll::TypedStorage<4, 4, ::SharedTypes::Legacy::LevelSoundEvent> mSound;
+    float                                  mAttackDuration;
+    float                                  mHitDelayPercent;
+    ::SharedTypes::Legacy::LevelSoundEvent mSound;
     // NOLINTEND
 
 public:
@@ -37,13 +37,15 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& NAME();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor();
+    MCNAPI void* $constructor();
     // NOLINTEND
 };
 

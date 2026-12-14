@@ -20,12 +20,18 @@ public:
     // clang-format on
 
     // SyncWorldClocksPacketPayload inner types define
+    using SyncWorldClocksPacketData = ::std::variant<
+        ::SyncWorldClocksPacketPayload::SyncStateData,
+        ::SyncWorldClocksPacketPayload::InitializeRegistryData,
+        ::SyncWorldClocksPacketPayload::AddTimeMarkerData,
+        ::SyncWorldClocksPacketPayload::RemoveTimeMarkerData>;
+
     struct AddTimeMarkerData {
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64>                           mClockId;
-        ::ll::TypedStorage<8, 24, ::std::vector<::TimeMarkerData>> mTimeMarkers;
+        uint64                          mClockId;
+        ::std::vector<::TimeMarkerData> mTimeMarkers;
         // NOLINTEND
 
     public:
@@ -39,7 +45,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::WorldClockData>> mClockData;
+        ::std::vector<::WorldClockData> mClockData;
         // NOLINTEND
     };
 
@@ -47,8 +53,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 8, uint64>                 mClockId;
-        ::ll::TypedStorage<8, 24, ::std::vector<uint64>> mTimeMarkerIds;
+        uint64                mClockId;
+        ::std::vector<uint64> mTimeMarkerIds;
         // NOLINTEND
     };
 
@@ -56,27 +62,62 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::TypedStorage<8, 24, ::std::vector<::SyncWorldClockStateData>> mClockData;
+        ::std::vector<::SyncWorldClockStateData> mClockData;
         // NOLINTEND
     };
-
-    using SyncWorldClocksPacketData = ::std::variant<
-        ::SyncWorldClocksPacketPayload::SyncStateData,
-        ::SyncWorldClocksPacketPayload::InitializeRegistryData,
-        ::SyncWorldClocksPacketPayload::AddTimeMarkerData,
-        ::SyncWorldClocksPacketPayload::RemoveTimeMarkerData>;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<
-        8,
-        40,
-        ::std::variant<
-            ::SyncWorldClocksPacketPayload::SyncStateData,
-            ::SyncWorldClocksPacketPayload::InitializeRegistryData,
-            ::SyncWorldClocksPacketPayload::AddTimeMarkerData,
-            ::SyncWorldClocksPacketPayload::RemoveTimeMarkerData>>
+    ::std::variant<
+        ::SyncWorldClocksPacketPayload::SyncStateData,
+        ::SyncWorldClocksPacketPayload::InitializeRegistryData,
+        ::SyncWorldClocksPacketPayload::AddTimeMarkerData,
+        ::SyncWorldClocksPacketPayload::RemoveTimeMarkerData>
         mData;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SyncWorldClocksPacketPayload(::std::vector<::SyncWorldClockStateData> clockData);
+
+    MCNAPI explicit SyncWorldClocksPacketPayload(::std::vector<::WorldClockData> clockData);
+
+    MCNAPI SyncWorldClocksPacketPayload(uint64 clockId, ::std::vector<::TimeMarkerData> timeMarkerData);
+
+    MCNAPI SyncWorldClocksPacketPayload(uint64 clockId, ::std::vector<uint64> timeMarkerIds);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    SyncWorldClocksPacketPayload() = default;
+
+#if !defined(LL_PLAT_A)
+    explicit SyncWorldClocksPacketPayload(::std::vector<::SyncWorldClockStateData> clockData);
+
+    explicit SyncWorldClocksPacketPayload(::std::vector<::WorldClockData> clockData);
+
+    SyncWorldClocksPacketPayload(uint64 clockId, ::std::vector<::TimeMarkerData> timeMarkerData);
+
+    SyncWorldClocksPacketPayload(uint64 clockId, ::std::vector<uint64> timeMarkerIds);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::vector<::SyncWorldClockStateData> clockData);
+
+    MCNAPI void* $constructor(::std::vector<::WorldClockData> clockData);
+
+    MCNAPI void* $constructor(uint64 clockId, ::std::vector<::TimeMarkerData> timeMarkerData);
+
+    MCNAPI void* $constructor(uint64 clockId, ::std::vector<uint64> timeMarkerIds);
+#endif
     // NOLINTEND
 };

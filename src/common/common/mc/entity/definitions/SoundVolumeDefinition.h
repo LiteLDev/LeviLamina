@@ -2,27 +2,19 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/json_util/JsonSchemaObjectNode.h"
-
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
 namespace JsonUtil { class EmptyClass; }
+namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 // clang-format on
 
 struct SoundVolumeDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk5ece06;
+    ::ll::UntypedStorage<4, 4> mUnk48dd7a;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SoundVolumeDefinition& operator=(SoundVolumeDefinition const&);
-    SoundVolumeDefinition(SoundVolumeDefinition const&);
-    SoundVolumeDefinition();
 
 public:
     // member functions

@@ -9,6 +9,14 @@ struct EnvironmentChangeContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<4, 16, ::std::optional<::BlockPos>> mBlockPosContext;
+    ::std::optional<::BlockPos> mBlockPosContext;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    EnvironmentChangeContext() = default;
+
+    explicit EnvironmentChangeContext(::BlockPos const&);
     // NOLINTEND
 };

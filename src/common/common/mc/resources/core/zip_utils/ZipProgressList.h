@@ -13,17 +13,25 @@ struct ZipProgressList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 24, ::std::vector<::std::shared_ptr<::Core::ZipUtils::ZipProgress>>> mZipProgress;
-    ::ll::TypedStorage<8, 80, ::std::mutex>                                                    mProgressLock;
+    ::std::vector<::std::shared_ptr<::Core::ZipUtils::ZipProgress>> mZipProgress;
+    ::std::mutex                                                    mProgressLock;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#ifdef LL_PLAT_C
+#if !defined(LL_PLAT_S)
     MCNAPI uint64 _getSum(::std::function<uint(::std::shared_ptr<::Core::ZipUtils::ZipProgress>)> getNumCallback);
 
     MCNAPI ::std::shared_ptr<::Core::ZipUtils::ZipProgress> createProgress();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI uint64 getCount();
+
+    MCNAPI float getProgress();
+
+    MCNAPI uint64 getTotal();
 #endif
     // NOLINTEND
 };

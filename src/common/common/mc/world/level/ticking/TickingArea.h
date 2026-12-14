@@ -29,33 +29,29 @@ class TickingArea : public ::ITickingArea {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 16, ::mce::UUID>              mUID;
-    ::ll::TypedStorage<8, 32, ::std::string>            mName;
-    ::ll::TypedStorage<8, 8, ::ActorUniqueID>           mEntityId;
-    ::ll::TypedStorage<8, 16, ::std::optional<uint64>>  mScope;
-    ::ll::TypedStorage<4, 4, float>                     mMaxDistToPlayers;
-    ::ll::TypedStorage<1, 1, bool>                      mAlwaysActive;
-    ::ll::TypedStorage<1, 1, bool>                      mEntityFound;
-    ::ll::TypedStorage<1, 1, bool>                      mSizeChanged;
-    ::ll::TypedStorage<1, 1, bool>                      mRemoved;
-    ::ll::TypedStorage<1, 1, bool>                      mIsDoneLoadingScoped;
-    ::ll::TypedStorage<1, 1, ::TickingAreaLoadMode>     mLoadMode;
-    ::ll::TypedStorage<4, 12, ::Vec3>                   mLastChunkUpdatePos;
-    ::ll::TypedStorage<4, 12, ::Vec3>                   mLastPos;
-    ::ll::TypedStorage<4, 4, uint>                      mLastRadius;
-    ::ll::TypedStorage<8, 432, ::ChunkViewSource>       mChunkSource;
-    ::ll::TypedStorage<8, 16, ::WeakRef<::BlockSource>> mBlockSource;
-    ::ll::TypedStorage<8, 32, ::TickingAreaView>        mView;
+    ::mce::UUID              mUID;
+    ::std::string            mName;
+    ::ActorUniqueID          mEntityId;
+    ::std::optional<uint64>  mScope;
+    float                    mMaxDistToPlayers;
+    bool                     mAlwaysActive;
+    bool                     mEntityFound;
+    bool                     mSizeChanged;
+    bool                     mRemoved;
+    bool                     mIsDoneLoadingScoped;
+    ::TickingAreaLoadMode    mLoadMode;
+    ::Vec3                   mLastChunkUpdatePos;
+    ::Vec3                   mLastPos;
+    uint                     mLastRadius;
+    ::ChunkViewSource        mChunkSource;
+    ::WeakRef<::BlockSource> mBlockSource;
+    ::TickingAreaView        mView;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    TickingArea();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~TickingArea() /*override*/ = default;
+    virtual ~TickingArea() /*override*/;
 
     virtual ::mce::UUID const& getId() const /*override*/;
 
@@ -140,9 +136,25 @@ public:
     // NOLINTEND
 
 public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    TickingArea(::Dimension&, ::mce::UUID, ::std::string const&, ::Bounds const&, bool, ::TickingAreaLoadMode);
+
+    TickingArea(::Dimension&, ::mce::UUID, ::Bounds const&, ::ActorUniqueID);
+
+    TickingArea(::Dimension&, ::mce::UUID, ::Bounds const&, ::ActorUniqueID, float);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    TickingArea();
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(
+    MCNAPI void* $constructor(
         ::Dimension&          dimension,
         ::mce::UUID           uniqueId,
         ::std::string const&  name,
@@ -153,6 +165,12 @@ public:
         bool                  alwaysActive,
         ::TickingAreaLoadMode loadMode
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -216,7 +234,13 @@ public:
     MCNAPI bool $isDoneLoadingScoped() const;
 
     MCNAPI bool $isStandalone() const;
+    // NOLINTEND
 
-
+public:
+    // vftables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };

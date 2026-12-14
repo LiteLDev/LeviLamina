@@ -15,24 +15,20 @@ class RtpBitrateConfigurator {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 12> mUnk613ab5;
-    ::ll::UntypedStorage<4, 24> mUnk4964c1;
-    ::ll::UntypedStorage<4, 12> mUnkc7bf8a;
-    ::ll::UntypedStorage<8, 8>  mUnk9b9140;
+    ::ll::UntypedStorage<4, 12> mUnk60868c;
+    ::ll::UntypedStorage<4, 24> mUnkf50ae0;
+    ::ll::UntypedStorage<4, 12> mUnk9f0dc6;
+    ::ll::UntypedStorage<8, 8>  mUnk18726c;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    RtpBitrateConfigurator& operator=(RtpBitrateConfigurator const&);
-    RtpBitrateConfigurator(RtpBitrateConfigurator const&);
-    RtpBitrateConfigurator();
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::webrtc::BitrateConstraints GetConfig() const;
-
     MCNAPI explicit RtpBitrateConfigurator(::webrtc::BitrateConstraints const& bitrate_config);
+
+    MCNAPI ~RtpBitrateConfigurator();
+
+    MCNAPI ::webrtc::BitrateConstraints GetConfig() const;
 
     MCNAPI ::std::optional<::webrtc::BitrateConstraints> UpdateConstraints(::std::optional<int> const& new_start);
 
@@ -43,20 +39,32 @@ public:
 
     MCNAPI ::std::optional<::webrtc::BitrateConstraints>
     UpdateWithSdpParameters(::webrtc::BitrateConstraints const& bitrate_config);
+    // NOLINTEND
 
-    MCNAPI ~RtpBitrateConfigurator();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RtpBitrateConfigurator(::webrtc::RtpBitrateConfigurator const&) = default;
+
+    ::webrtc::RtpBitrateConfigurator& operator=(::webrtc::RtpBitrateConfigurator const&) = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    RtpBitrateConfigurator();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $ctor(::webrtc::BitrateConstraints const& bitrate_config);
+    MCNAPI void* $constructor(::webrtc::BitrateConstraints const& bitrate_config);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

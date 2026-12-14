@@ -2,12 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
-#include "mc/deps/script_core/script_engine/scripting/Promise.h"
-
 // auto generated forward declare list
 // clang-format off
+class ScriptDeferredEventCoordinator;
+#if !defined(LL_PLAT_A)
 class TaskGroup;
 namespace Bedrock::Http { class HeaderCollection; }
 namespace ScriptModuleMinecraftNet { class ScriptInternalWebSocketError; }
@@ -18,6 +16,9 @@ namespace ScriptModuleMinecraftNet { class ScriptUriNotAllowedError; }
 namespace ScriptModuleMinecraftNet { class ScriptWebSocketClient; }
 namespace ScriptModuleMinecraftNet { class ScriptWebSocketConnectionFailedError; }
 namespace ScriptModuleMinecraftNet { class ScriptWebSocketLimitExceededError; }
+namespace Scripting { template <typename T0, typename... T1> class Promise; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
+#endif
 // clang-format on
 
 namespace ScriptModuleMinecraftNet {
@@ -34,34 +35,34 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 80> mUnka62f13;
-        ::ll::UntypedStorage<8, 32> mUnkb15dd5;
-        ::ll::UntypedStorage<8, 32> mUnk1195c7;
+        ::ll::UntypedStorage<8, 80>                    mUnk4b5a39;
+        ::ll::UntypedStorage<8, 32>                    mUnk4e1831;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnkc15d9f;
         // NOLINTEND
 
     public:
         // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         PendingConnection& operator=(PendingConnection const&);
-        PendingConnection(PendingConnection const&);
         PendingConnection();
+#endif
+        // NOLINTEND
     };
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>  mUnkf343ea;
-    ::ll::UntypedStorage<8, 64> mUnk9afc93;
+    ::ll::UntypedStorage<8, 8>                     mUnk9d46ae;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkb43d58;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    ScriptNativeWebSocketFactory& operator=(ScriptNativeWebSocketFactory const&);
-    ScriptNativeWebSocketFactory(ScriptNativeWebSocketFactory const&);
-    ScriptNativeWebSocketFactory();
 
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptNativeWebSocketFactory();
+
     MCNAPI void queueSocketConnection(
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftNet::ScriptWebSocketClient>& scriptSocket,
         ::std::shared_ptr<::ScriptModuleMinecraftNet::ScriptNativeWebSocket>                     socket,
@@ -77,14 +78,40 @@ public:
             ::ScriptModuleMinecraftNet::ScriptTLSOnlyError,
             ::ScriptModuleMinecraftNet::ScriptUriNotAllowedError>& promise
     );
+#endif
+    // NOLINTEND
 
-    MCNAPI ~ScriptNativeWebSocketFactory();
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit ScriptNativeWebSocketFactory(::ScriptDeferredEventCoordinator&);
+
+#if defined(LL_PLAT_A)
+    ~ScriptNativeWebSocketFactory() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptNativeWebSocketFactory& operator=(ScriptNativeWebSocketFactory const&);
+    ScriptNativeWebSocketFactory();
+    ScriptNativeWebSocketFactory(ScriptNativeWebSocketFactory const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptNativeWebSocketFactory& operator=(ScriptNativeWebSocketFactory const&);
+    ScriptNativeWebSocketFactory();
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $dtor();
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

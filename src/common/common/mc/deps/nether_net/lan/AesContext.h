@@ -2,12 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/nether_net/utils/ErrorOr.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace NetherNet { struct View; }
+namespace NetherNet { template <typename T0, typename T1> struct ErrorOr; }
 // clang-format on
 
 namespace NetherNet {
@@ -16,16 +14,10 @@ class AesContext {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk967e22;
-    ::ll::UntypedStorage<8, 24> mUnk6fda12;
-    ::ll::UntypedStorage<8, 24> mUnk147ca6;
+    ::ll::UntypedStorage<8, 16> mUnk9e29bb;
+    ::ll::UntypedStorage<8, 24> mUnkc5ea4c;
+    ::ll::UntypedStorage<8, 24> mUnk529aa1;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    AesContext& operator=(AesContext const&);
-    AesContext(AesContext const&);
-    AesContext();
 
 public:
     // member functions
@@ -33,6 +25,19 @@ public:
     MCNAPI ::NetherNet::ErrorOr<::NetherNet::View, ::std::error_code> Open(::NetherNet::View envelope);
 
     MCNAPI ::NetherNet::ErrorOr<::NetherNet::View, ::std::error_code> Seal(::NetherNet::View plaintext);
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit AesContext(::std::vector<uchar>&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    AesContext& operator=(AesContext const&);
+    AesContext();
     // NOLINTEND
 };
 

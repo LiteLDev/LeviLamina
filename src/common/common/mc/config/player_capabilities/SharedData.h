@@ -18,21 +18,31 @@ struct SharedData : public ::PlayerCapabilities::ISharedData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::Level const&> mLevel;
+    ::Level const& mLevel;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    SharedData& operator=(SharedData const&);
-    SharedData(SharedData const&);
-    SharedData();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ::std::optional<bool> isGameRuleEnabled(::GameRuleId const rule) const /*override*/;
+    virtual ::std::optional<bool> isGameRuleEnabled(::GameRuleId const rule) const;
 
     virtual ::ChatRestrictionLevel getChatRestrictionLevel() const /*override*/;
+
+    virtual ~SharedData() /*override*/ = default;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit SharedData(::Level const&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    SharedData& operator=(SharedData const&);
+    SharedData();
+    SharedData(SharedData const&);
     // NOLINTEND
 
 public:
@@ -41,8 +51,6 @@ public:
     MCNAPI ::std::optional<bool> $isGameRuleEnabled(::GameRuleId const rule) const;
 
     MCNAPI ::ChatRestrictionLevel $getChatRestrictionLevel() const;
-
-
     // NOLINTEND
 
 public:

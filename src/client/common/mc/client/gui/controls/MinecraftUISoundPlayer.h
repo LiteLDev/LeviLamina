@@ -14,21 +14,53 @@ class MinecraftUISoundPlayer : public ::UISoundPlayer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::TypedStorage<8, 8, ::IMinecraftGame&> mMinecraft;
+    ::IMinecraftGame& mMinecraft;
     // NOLINTEND
-
-public:
-    // prevent constructor by default
-    MinecraftUISoundPlayer& operator=(MinecraftUISoundPlayer const&);
-    MinecraftUISoundPlayer(MinecraftUISoundPlayer const&);
-    MinecraftUISoundPlayer();
 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~MinecraftUISoundPlayer() /*override*/ = default;
+    virtual ~MinecraftUISoundPlayer() /*override*/;
 
     virtual void play(::std::string const& name, float volume, float pitch) const /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI explicit MinecraftUISoundPlayer(::IMinecraftGame& mc);
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit MinecraftUISoundPlayer(::IMinecraftGame& mc);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    MinecraftUISoundPlayer& operator=(MinecraftUISoundPlayer const&);
+    MinecraftUISoundPlayer();
+    MinecraftUISoundPlayer(MinecraftUISoundPlayer const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::IMinecraftGame& mc);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
