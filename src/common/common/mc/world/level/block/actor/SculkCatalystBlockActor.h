@@ -154,3 +154,12 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::SculkCatalystBlockActor, $handleGameEvent, void(::GameEvent const&, ::GameEventContext const&, ::BlockSource&), ::IGameEventListener);
+#endif
+// clang-format on
+// NOLINTEND

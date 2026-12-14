@@ -744,3 +744,17 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::Dimension, $onChunkLoaded, void(::ChunkSource&, ::LevelChunk&), ::LevelListener);
+LL_VIRTUAL_THIS_BASE(::Dimension, $deserialize, void(::CompoundTag const&), ::SavedData);
+LL_VIRTUAL_THIS_BASE(::Dimension, $serialize, void(::CompoundTag&) const, ::SavedData);
+LL_VIRTUAL_THIS_BASE(::Dimension, $onBlockEvent, void(::BlockSource&, int, int, int, int, int), ::LevelListener);
+LL_VIRTUAL_THIS_BASE(::Dimension, $onBlockChanged, void(::BlockSource&, ::BlockPos const&, uint, ::Block const&, ::Block const&, int, ::ActorBlockSyncMessage const*, ::BlockChangedEventTarget, ::Actor*), ::LevelListener);
+LL_VIRTUAL_THIS_BASE(::Dimension, $onLevelDestruction, void(::std::string const&), ::LevelListener);
+#endif
+// clang-format on
+// NOLINTEND

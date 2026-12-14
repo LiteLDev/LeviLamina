@@ -194,3 +194,12 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::BrewingStandBlockActor, $canPushInItem, bool(int, int, ::ItemStack const&) const, ::Container);
+#endif
+// clang-format on
+// NOLINTEND

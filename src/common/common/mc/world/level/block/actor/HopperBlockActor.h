@@ -210,3 +210,13 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::HopperBlockActor, $getItem, ::ItemStack const&(int) const, ::Container);
+LL_VIRTUAL_THIS_BASE(::HopperBlockActor, $setItem, void(int, ::ItemStack const&), ::Container);
+#endif
+// clang-format on
+// NOLINTEND

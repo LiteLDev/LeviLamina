@@ -172,3 +172,19 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $getContainerSize, int() const, ::Container);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $getContainer, ::Container*(), ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $getContainer, ::Container const*() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $getItem, ::ItemStack const&(int) const, ::Container);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $setItem, void(int, ::ItemStack const&), ::Container);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $startOpen, void(::Actor&), ::Container);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $stopOpen, void(::Actor&), ::Container);
+LL_VIRTUAL_THIS_BASE(::DispenserBlockActor, $serverInitItemStackIds, void(int, int, ::std::function<void(int, ::ItemStack const&)>), ::Container);
+#endif
+// clang-format on
+// NOLINTEND

@@ -491,17 +491,9 @@ struct AABBShapeComponent;
 #if defined(LL_PLAT_A)
 struct AFM_FontInfoRec_;
 struct AFM_ParserRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct AFM_Parser_FuncsRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct AFM_ValueRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct AF_Blue_StringRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct AF_CJKMetricsRec_;
 struct AF_FaceGlobalsRec_;
 struct AF_GlyphHintsRec_;
@@ -509,20 +501,16 @@ struct AF_LatinMetricsRec_;
 struct AF_LoaderRec_;
 struct AF_ModuleRec_;
 struct AF_ScalerRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct AF_ScriptClassRec_;
 struct AF_Script_UniRangeRec_;
 struct AF_StyleClassRec_;
+#endif
+#if !defined(LL_PLAT_S)
 struct AF_StyleMetricsRec_;
 #endif
 #if defined(LL_PLAT_A)
 struct AF_WidthRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct AF_WritingSystemClassRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct ANativeWindow;
 #endif
 #if defined(LL_PLAT_C)
@@ -532,11 +520,6 @@ struct APP_LOCAL_DEVICE_ID;
 struct ARect;
 #endif
 #if !defined(LL_PLAT_A)
-struct ASN1_ADB_TABLE_st;
-struct ASN1_AUX_st;
-struct ASN1_EXTERN_FUNCS_st;
-struct ASN1_PRIMITIVE_FUNCS_st;
-struct ASN1_TEMPLATE_st;
 struct AccessorTypeEnumHasher;
 #endif
 struct ActorDataControllingSeatIndexComponent;
@@ -557,11 +540,6 @@ struct BCReaderState;
 struct BCWriterState;
 struct BDF_FaceRec_;
 struct BDF_PropertyRec_;
-#endif
-#if !defined(LL_PLAT_A)
-struct BIT_STRING_BITNAME_st;
-#endif
-#if defined(LL_PLAT_A)
 struct BSDF_TRaster_;
 struct BSDF_Worker_;
 #endif
@@ -574,7 +552,6 @@ struct BossComponent;
 struct BrotliBitReader;
 struct BrotliDecoderStateStruct;
 struct BrotliDictionary;
-struct BrotliPrefixCodeRange;
 struct BrotliSharedDictionaryStruct;
 struct BrotliTransforms;
 #endif
@@ -592,26 +569,14 @@ struct CF2_OutlineCallbacksRec_;
 struct CF2_StackRec_;
 struct CFF_BlendRec_;
 struct CFF_Builder_;
-#endif
-#if !defined(LL_PLAT_S)
 struct CFF_Builder_FuncsRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct CFF_CMapStdRec_;
 struct CFF_CharsetRec_;
 struct CFF_Decoder_;
-#endif
-#if !defined(LL_PLAT_S)
 struct CFF_Decoder_FuncsRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct CFF_EncodingRec_;
 struct CFF_FDSelectRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct CFF_Field_Handler_;
-#endif
-#if defined(LL_PLAT_A)
 struct CFF_FontRec_;
 struct CFF_GlyphSlotRec_;
 struct CFF_IndexRec_;
@@ -627,11 +592,6 @@ struct CanStandOnPowderSnowFromEquipmentComponent;
 struct CharRange;
 #if defined(LL_PLAT_A)
 struct ClassFieldsDef;
-#endif
-#if defined(LL_PLAT_C)
-struct CmdLutElement;
-#endif
-#if defined(LL_PLAT_A)
 struct CodeContext;
 #endif
 #if !defined(LL_PLAT_S)
@@ -666,16 +626,6 @@ struct DurableSearchResults;
 struct DurationFieldKeys;
 #endif
 struct DynBuf;
-#if !defined(LL_PLAT_A)
-struct EC_NIST_NAME;
-#endif
-#if defined(LL_PLAT_C)
-struct ED_;
-#endif
-#if !defined(LL_PLAT_A)
-struct ENGINE_CMD_DEFN_st;
-struct ERR_string_data_st;
-#endif
 #if defined(LL_PLAT_A)
 struct ExecModuleList;
 #endif
@@ -687,9 +637,9 @@ struct ExtractedRenderController;
 #if defined(LL_PLAT_A)
 struct FNT_CMapRec_;
 struct FNT_FontRec_;
+struct FT_AutoHinter_InterfaceRec_;
 #endif
 #if !defined(LL_PLAT_S)
-struct FT_AutoHinter_InterfaceRec_;
 struct FT_BBox_;
 struct FT_Bitmap_;
 struct FT_CMapRec_;
@@ -708,9 +658,9 @@ struct FT_ColorStop_;
 struct FT_Color_;
 struct FT_Data_;
 struct FT_DriverRec_;
+struct FT_Driver_ClassRec_;
 #endif
 #if !defined(LL_PLAT_S)
-struct FT_Driver_ClassRec_;
 struct FT_FaceRec_;
 struct FT_Frame_Field_;
 #endif
@@ -749,22 +699,20 @@ struct FT_Opaque_Paint_;
 struct FT_Open_Args_;
 struct FT_Outline_;
 struct FT_Outline_Funcs_;
-struct FT_Palette_Data_;
 #endif
 #if defined(LL_PLAT_A)
+struct FT_Palette_Data_;
 struct FT_Parameter_;
 struct FT_RasterRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct FT_Raster_Funcs_;
-#endif
-#if defined(LL_PLAT_A)
 struct FT_Raster_Params_;
 struct FT_RendererRec_;
+struct FT_Renderer_Class_;
 #endif
 #if !defined(LL_PLAT_S)
-struct FT_Renderer_Class_;
 struct FT_ServiceDescRec_;
+#endif
+#if defined(LL_PLAT_A)
 struct FT_Service_BDFRec_;
 struct FT_Service_CFFLoadRec_;
 struct FT_Service_CIDRec_;
@@ -782,8 +730,6 @@ struct FT_Service_TTCMapsRec_;
 struct FT_Service_TTGlyfRec_;
 struct FT_Service_TrueTypeEngineRec_;
 struct FT_Service_WinFntRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct FT_SfntLangTag_;
 struct FT_SfntName_;
 #endif
@@ -888,8 +834,10 @@ struct JSBigInt;
 #endif
 struct JSCFunctionListEntry;
 struct JSClassDef;
+#if defined(LL_PLAT_A)
 struct JSClassExoticMethods;
 struct JSClassShortDef;
+#endif
 struct JSContext;
 struct JSDTOATempMem;
 struct JSDebuggerInfo;
@@ -911,12 +859,10 @@ struct JSMemoryUsage;
 struct JSModuleDef;
 #if defined(LL_PLAT_A)
 struct JSONStringifyContext;
-#endif
 struct JSObject;
-#if defined(LL_PLAT_A)
 struct JSObjectList;
-#endif
 struct JSOpCode;
+#endif
 struct JSParseState;
 struct JSProfile;
 #if defined(LL_PLAT_A)
@@ -986,43 +932,24 @@ struct NVSDK_NGX_Parameter;
 struct NativeCode;
 #endif
 struct OnGroundFlagComponent;
-#if !defined(LL_PLAT_A)
-struct P256_POINT_AFFINE;
-#endif
 #if defined(LL_PLAT_A)
 struct PCF_FaceRec_;
 struct PCF_MetricRec_;
 struct PCF_PropertyRec_;
 struct PFR_CMapRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct PFR_ExtraItemRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct PFR_GlyphRec_;
 struct PFR_PhyFontRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct PSAux_ServiceRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct PSH_BluesRec_;
 struct PSH_GlobalsRec_;
 struct PSH_Globals_FuncsRec_;
 struct PSH_GlyphRec_;
 struct PSH_HintRec_;
 struct PSH_Hint_TableRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct PSHinter_Interface_;
-#endif
-#if defined(LL_PLAT_A)
 struct PS_Builder_;
-#endif
-#if !defined(LL_PLAT_S)
 struct PS_Builder_FuncsRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct PS_Decoder_;
 struct PS_DimensionRec_;
 struct PS_FontExtraRec_;
@@ -1032,18 +959,10 @@ struct PS_Hinter_Module_Rec_;
 struct PS_HintsRec_;
 struct PS_Mask_TableRec_;
 struct PS_ParserRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct PS_Parser_FuncsRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct PS_PrivateRec_;
 struct PS_TableRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct PS_Table_FuncsRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct PS_UnicodesRec_;
 #endif
 #if !defined(LL_PLAT_S)
@@ -1074,44 +993,20 @@ struct QueuedSkinUpdate;
 #endif
 #if defined(LL_PLAT_A)
 struct REExecContext;
-#endif
 struct REOpCode;
-#if defined(LL_PLAT_A)
 struct REParseState;
 #endif
 #if !defined(LL_PLAT_S)
 struct RealmsWorldInfo;
 struct ResourceOffset;
 #endif
-#if defined(LL_PLAT_C)
-struct SDF_Contour_;
-#endif
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_A)
 struct SDF_Edge_;
-#endif
-#if defined(LL_PLAT_A)
 struct SDF_Params_;
-#endif
-#if !defined(LL_PLAT_S)
 struct SDF_Shape_;
-#endif
-#if defined(LL_PLAT_C)
-struct SDF_Signed_Distance_;
-#endif
-#if defined(LL_PLAT_A)
 struct SDF_TRaster_;
-#endif
-#if !defined(LL_PLAT_S)
 struct SFNT_Interface_;
-#endif
-#if !defined(LL_PLAT_A)
-struct SRP_gN_st;
-struct SSL_CERT_LOOKUP;
-#endif
-#if !defined(LL_PLAT_S)
 struct SVG_Interface_;
-#endif
-#if defined(LL_PLAT_A)
 struct SVG_RendererRec_;
 struct SavedImage;
 #endif
@@ -1137,30 +1032,14 @@ struct SwappyStats;
 struct SwappyThreadFunctions;
 struct SwappyTracer;
 struct T1_BuilderRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct T1_Builder_FuncsRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct T1_CMapCustomRec_;
 struct T1_CMapStdRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct T1_CMap_ClassesRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct T1_DecoderRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct T1_Decoder_FuncsRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct T1_FaceRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct T1_FieldRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct T1_HintsRec_;
 struct T1_Hints_FuncsRec_;
 struct T1_Loader_;
@@ -1169,11 +1048,6 @@ struct T2_HintsRec_;
 struct T2_Hints_FuncsRec_;
 struct T42_FaceRec_;
 struct T42_Loader_;
-#endif
-#if !defined(LL_PLAT_A)
-struct TLS_FEATURE_NAME;
-#endif
-#if defined(LL_PLAT_A)
 struct TOrigin_;
 struct TPoint_;
 struct TProfile_;
@@ -1183,11 +1057,7 @@ struct TT_CMap14Rec_;
 struct TT_CMap4Rec_;
 struct TT_CMapInfo_;
 struct TT_CMapRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct TT_CMap_ClassRec_;
-#endif
-#if defined(LL_PLAT_A)
 struct TT_DriverRec_;
 #endif
 #if !defined(LL_PLAT_S)
@@ -1196,11 +1066,7 @@ struct TT_ExecContextRec_;
 #if defined(LL_PLAT_A)
 struct TT_FaceRec_;
 struct TT_GlyphZoneRec_;
-#endif
-#if !defined(LL_PLAT_S)
 struct TT_GraphicsState_;
-#endif
-#if defined(LL_PLAT_A)
 struct TT_LoaderRec_;
 struct TT_NameRec_;
 struct TT_SBitDecoderRec_;
@@ -1226,10 +1092,6 @@ struct WebSocketCompletionResult;
 struct WorkerConfiguration;
 #if !defined(LL_PLAT_S)
 struct WorldTemplateInfo;
-#endif
-#if !defined(LL_PLAT_A)
-struct X509V3_CONF_METHOD_st;
-struct X509_VERIFY_PARAM_st;
 #endif
 struct XAsyncBlock;
 #if !defined(LL_PLAT_A)
@@ -1276,19 +1138,11 @@ struct XalUserLocalId;
 struct YuvConstants;
 #endif
 #if !defined(LL_PLAT_A)
-struct _CONTEXT;
-struct _EXCEPTION_POINTERS;
-struct _EXCEPTION_RECORD;
 struct _FILETIME;
 #endif
 #if defined(LL_PLAT_C)
 struct _GROUP_AFFINITY;
-#endif
-#if !defined(LL_PLAT_A)
 struct _GUID;
-struct _IMAGE_TLS_DIRECTORY64;
-#endif
-#if defined(LL_PLAT_C)
 struct _INITIALIZE_OPTIONS;
 #endif
 #if defined(LL_PLAT_A)
@@ -1300,7 +1154,6 @@ struct _LUID;
 struct _PROCESS_MEMORY_COUNTERS;
 #endif
 #if !defined(LL_PLAT_A)
-struct _RS5_IMAGE_LOAD_CONFIG_DIRECTORY64;
 struct _RTL_CONDITION_VARIABLE;
 struct _RTL_SRWLOCK;
 #endif
@@ -1310,17 +1163,9 @@ struct _SP_DEVICE_INTERFACE_DATA;
 struct _SP_DEVICE_INTERFACE_DETAIL_DATA_W;
 struct _SP_DEVINFO_DATA;
 #endif
-#if defined(LL_PLAT_S)
-struct _TraceLoggingMetadata_t;
-#endif
 #if defined(LL_PLAT_A)
 struct __sFILE;
 struct _bdf_list_t_;
-#endif
-#if !defined(LL_PLAT_A)
-struct _ec_list_element_st;
-#endif
-#if defined(LL_PLAT_A)
 struct _findinfo_t;
 #endif
 #if !defined(LL_PLAT_A)
@@ -1335,9 +1180,6 @@ struct _onexit_table_t;
 #if defined(LL_PLAT_S)
 struct _tlgProvider_t;
 #endif
-#if !defined(LL_PLAT_A)
-struct _zip_err_info;
-#endif
 struct _zip_pkware_keys;
 #if defined(LL_PLAT_A)
 struct amlogic_map_entry;
@@ -1345,28 +1187,12 @@ struct android_app;
 struct android_input_buffer;
 struct android_poll_source;
 #endif
-#if !defined(LL_PLAT_A)
-struct asn1_object_st;
-struct asn1_pctx_st;
-struct asn1_string_st;
-struct asn1_string_table_st;
-#endif
 #if !defined(LL_PLAT_S)
 struct backing_store_struct;
 #endif
 #if defined(LL_PLAT_A)
 struct bdf_font_t_;
-#endif
-#if defined(LL_PLAT_C)
-struct bdf_options_t_;
-#endif
-#if !defined(LL_PLAT_S)
 struct bdf_property_t_;
-#endif
-#if !defined(LL_PLAT_A)
-struct bf_key_st;
-struct bignum_st;
-struct bio_method_st;
 #endif
 struct bio_st;
 struct bitvector_t;
@@ -1399,17 +1225,9 @@ struct cgltf_texture_view;
 struct cluster_config;
 #endif
 struct code;
-#if !defined(LL_PLAT_A)
-struct comp_method_st;
-#endif
 #if defined(LL_PLAT_A)
 struct compression_state;
-#endif
-#if !defined(LL_PLAT_A)
-struct conf_method_st;
-#endif
 struct config_s;
-#if defined(LL_PLAT_A)
 struct cpuinfo_android_properties;
 struct cpuinfo_arm_chipset;
 struct cpuinfo_arm_isa;
@@ -1420,40 +1238,9 @@ struct cpuinfo_core;
 struct cpuinfo_package;
 struct cpuinfo_processor;
 struct cpuinfo_uarch_info;
-#endif
 struct ct_data_s;
-#if !defined(LL_PLAT_A)
-struct curve448_point_s;
-struct curve448_precomputed_s;
-struct curve448_scalar_s;
-struct dh_method;
-struct dsa_method;
-struct dso_meth_st;
-struct ec_key_method_st;
-struct engine_st;
-struct evp_cipher_ctx_st;
-struct evp_cipher_st;
-struct evp_md_st;
-struct evp_pbe_st;
-struct evp_pkey_asn1_method_st;
-struct evp_pkey_method_st;
-#endif
-#if defined(LL_PLAT_A)
 struct evt_context_t;
-#endif
-#if !defined(LL_PLAT_A)
-struct ex_callbacks_st;
-struct extensions_definition_st;
-struct file_handler_st;
-#endif
-#if !defined(LL_PLAT_S)
 struct ft_raccess_guess_rec_;
-#endif
-#if !defined(LL_PLAT_A)
-struct ge_precomp;
-struct gf_s;
-#endif
-#if defined(LL_PLAT_A)
 struct gray_TRaster_;
 struct gray_TWorker_;
 struct gzFile_s;
@@ -1461,10 +1248,6 @@ struct gz_header_s;
 struct gz_state;
 struct huawei_map_entry;
 struct ifaddrs;
-#endif
-#if !defined(LL_PLAT_A)
-struct implementation;
-struct in6_addr;
 #endif
 struct internal_state;
 #if !defined(LL_PLAT_S)
@@ -1485,12 +1268,6 @@ struct jsmntok_t;
 struct jvirt_barray_control;
 struct jvirt_sarray_control;
 #endif
-#if !defined(LL_PLAT_A)
-struct lhash_st_ADDED_OBJ;
-struct lhash_st_ERR_STRING_DATA;
-struct lhash_st_OBJ_NAME;
-struct lhash_st_OSSL_STORE_LOADER;
-#endif
 #if defined(LL_PLAT_C)
 struct mi_arena_s;
 struct mi_heap_s;
@@ -1504,23 +1281,7 @@ struct mi_tld_s;
 #endif
 #if defined(LL_PLAT_A)
 struct mpb_t;
-#endif
-#if !defined(LL_PLAT_A)
-struct nid_triple;
-struct niels_s;
-struct ossl_init_settings_st;
-struct ossl_init_stop_st;
-struct ossl_store_info_st;
-struct ossl_store_loader_st;
-struct ossl_store_search_st;
-#endif
-#if defined(LL_PLAT_A)
 struct phuff_entropy_encoder;
-#endif
-#if !defined(LL_PLAT_A)
-struct pitem_st;
-#endif
-#if defined(LL_PLAT_A)
 struct png_XYZ;
 #endif
 #if !defined(LL_PLAT_S)
@@ -1543,25 +1304,9 @@ struct png_time_struct;
 struct png_unknown_chunk_t;
 struct png_xy;
 #endif
-#if !defined(LL_PLAT_A)
-struct pqueue_st;
-#endif
 #if defined(LL_PLAT_A)
 struct proc_cpuinfo_parser_state;
-#endif
-#if !defined(LL_PLAT_A)
-struct rand_drbg_method_st;
-struct rand_drbg_st;
-struct rand_meth_st;
-struct rsa_meth_st;
-#endif
-#if defined(LL_PLAT_A)
 struct siblings_context;
-#endif
-#if !defined(LL_PLAT_A)
-struct sigalg_lookup_st;
-#endif
-#if defined(LL_PLAT_A)
 struct siginfo;
 struct special_map_entry;
 struct srtcp_hdr_t;
@@ -1576,7 +1321,9 @@ struct srtp_auth_type_t;
 struct srtp_cipher_t;
 struct srtp_cipher_test_case_t;
 struct srtp_cipher_type_t;
+#if defined(LL_PLAT_A)
 struct srtp_crypto_kernel_t;
+#endif
 struct srtp_crypto_policy_t;
 struct srtp_ctx_t_;
 struct srtp_debug_module_t;
@@ -1589,40 +1336,14 @@ struct srtp_kdf_t;
 struct srtp_key_limit_ctx_t;
 struct srtp_master_key_t;
 struct srtp_policy_t;
-#if !defined(LL_PLAT_A)
-struct srtp_protection_profile_st;
-#endif
 struct srtp_rdb_t;
 struct srtp_rdbx_t;
 struct srtp_session_keys_t;
 struct srtp_sha1_ctx_t;
 struct srtp_stream_ctx_t_;
-#if !defined(LL_PLAT_A)
-struct ssl3_enc_method;
-struct ssl_cipher_st;
-struct ssl_cipher_table;
-struct ssl_conf_cmd_tbl;
-struct ssl_conf_name_st;
-struct ssl_st;
-struct ssl_switch_tbl;
-struct st_engine_table;
-struct stack_st_ASN1_STRING_TABLE;
-struct stack_st_CONF_IMODULE;
-struct stack_st_CONF_MODULE;
-struct stack_st_ENGINE;
-struct stack_st_ENGINE_CLEANUP_ITEM;
-struct stack_st_EVP_PBE_CTL;
-struct stack_st_EVP_PKEY_ASN1_METHOD;
-struct stack_st_EVP_PKEY_METHOD;
-struct stack_st_NAME_FUNCS;
-struct stack_st_SSL_COMP;
-struct stack_st_X509V3_EXT_METHOD;
-struct stack_st_X509_PURPOSE;
-struct stack_st_X509_TRUST;
-struct stack_st_X509_VERIFY_PARAM;
-struct stack_st_nid_triple;
-#endif
+#if defined(LL_PLAT_A)
 struct static_tree_desc_s;
+#endif
 #if !defined(LL_PLAT_S)
 struct stb_vorbis;
 #endif
@@ -1632,18 +1353,10 @@ struct stbi_io_callbacks;
 #if !defined(LL_PLAT_S)
 struct stbir__contributors;
 #endif
-#if !defined(LL_PLAT_A)
-struct tls_group_info_st;
-#endif
 #if defined(LL_PLAT_A)
 struct tm;
 struct trad_pkware;
 struct tree_desc_s;
-#endif
-#if !defined(LL_PLAT_A)
-struct ui_method_st;
-#endif
-#if defined(LL_PLAT_A)
 struct unz64_file_pos_s;
 struct unz_file_info64_internal_s;
 struct unz_file_info64_s;
@@ -1653,21 +1366,8 @@ struct unz_global_info64_s;
 struct unz_global_info_s;
 #endif
 struct utf8proc_property_struct;
-#if !defined(LL_PLAT_A)
-struct v3_ext_method;
-struct version_info;
-#endif
 #if defined(LL_PLAT_A)
 struct working_state;
-#endif
-#if !defined(LL_PLAT_A)
-struct wpacket_st;
-struct x509_crl_method_st;
-struct x509_lookup_method_st;
-struct x509_purpose_st;
-struct x509_st;
-struct x509_trust_st;
-struct x509err2alert_st;
 #endif
 struct z_stream_s;
 #if defined(LL_PLAT_A)
@@ -1696,9 +1396,6 @@ struct zip_source_file_context;
 struct zip_source_file_operations;
 struct zip_stat;
 struct zip_string;
-#if !defined(LL_PLAT_A)
-struct zip_win32_file_operations;
-#endif
 struct zlib_filefunc64_32_def_s;
 #if defined(LL_PLAT_A)
 struct zlib_filefunc64_def_s;
@@ -1722,147 +1419,13 @@ union v128_t;
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-MCNAPI void ASN1_BIT_STRING_free(::asn1_string_st* x);
-
-MCNAPI void ASN1_ENUMERATED_free(::asn1_string_st* x);
-
-MCNAPI void ASN1_GENERALIZEDTIME_free(::asn1_string_st* x);
-
-MCNAPI void ASN1_IA5STRING_free(::asn1_string_st* x);
-
-MCNAPI void ASN1_INTEGER_free(::asn1_string_st* x);
-
-MCNAPI void ASN1_OCTET_STRING_free(::asn1_string_st* x);
-
-MCNAPI void ASN1_UTF8STRING_free(::asn1_string_st* x);
-
-MCNAPI int BN_pseudo_rand(::bignum_st* rnd, int bits, int top, int bottom);
-
-MCNAPI int BN_rand(::bignum_st* rnd, int bits, int top, int bottom);
-
-MCNAPI int CRYPTO_THREAD_read_lock(void* lock);
-
-MCNAPI int CRYPTO_THREAD_write_lock(void* lock);
-
-MCNAPI int CRYPTO_secure_allocated(void const* ptr);
-
-MCNAPI int CRYPTO_secure_malloc_done();
-
-MCNAPI int EVP_CIPHER_CTX_encrypting(::evp_cipher_ctx_st const* ctx);
-
-MCNAPI int EVP_CIPHER_block_size(::evp_cipher_st const* e);
-
-MCNAPI uint EVP_CIPHER_flags(::evp_cipher_st const* cipher);
-
-MCNAPI int EVP_CIPHER_iv_length(::evp_cipher_st const* cipher);
-
-MCNAPI int EVP_CIPHER_nid(::evp_cipher_st const* cipher);
-
-MCNAPI uint EVP_MD_meth_get_flags(::evp_md_st const* md);
-
-MCNAPI int EVP_MD_pkey_type(::evp_md_st const* md);
-
-MCNAPI int EVP_MD_type(::evp_md_st const* md);
-#endif
-
-MCNAPI void JS_FreePropEnum(::JSContext* ctx, ::JSPropertyEnum* tab, uint len);
-
-MCNAPI uint64 JS_GetOpaqueHandle(::JSValue obj);
-
-MCNAPI void* JS_GetOpaqueWithoutClass(::JSValue obj);
-
-MCNAPI void JS_SetOpaque(::JSValue obj, void* opaque);
-
-MCNAPI void JS_SetOpaqueHandle(::JSValue obj, uint64 opaqueHandle);
-
-#if !defined(LL_PLAT_A)
-MCNAPI int OSSL_STORE_INFO_get_type(::ossl_store_info_st const* info);
-
-MCNAPI int OSSL_STORE_SEARCH_get_type(::ossl_store_search_st const* criterion);
-
-MCNAPI ::asn1_string_st const* X509_get0_notAfter(::x509_st const* x);
-
-MCNAPI ::asn1_string_st const* X509_get0_notBefore(::x509_st const* x);
-
-MCNAPI ::asn1_string_st* X509_getm_notAfter(::x509_st const* x);
-
-MCNAPI ::asn1_string_st* X509_getm_notBefore(::x509_st const* x);
-#endif
-
-#if defined(LL_PLAT_S)
-MCNAPI void _guard_dispatch_icall_nop();
-
-MCNAPI void _guard_xfg_dispatch_icall_nop();
-#endif
-
 MCNAPI ::srtp_err_status_t external_hmac_start(void*);
 
 MCNAPI ::srtp_err_status_t external_hmac_update(void*, uchar const*, int);
 
-#if defined(LL_PLAT_A)
-MCNAPI void
-js_array_iterator_mark(::JSRuntime* rt, ::JSValue val, void (*mark_func)(::JSRuntime*, ::JSGCObjectHeader*));
-
-MCNAPI void
-js_async_function_resolve_mark(::JSRuntime* rt, ::JSValue val, void (*mark_func)(::JSRuntime*, ::JSGCObjectHeader*));
-
-MCNAPI void js_c_function_mark(::JSRuntime* rt, ::JSValue val, void (*mark_func)(::JSRuntime*, ::JSGCObjectHeader*));
-
-MCNAPI void js_free_prop_enum(::JSContext* ctx, ::JSPropertyEnum* tab, uint len);
-
-MCNAPI ::JSValue js_get_this(::JSContext* ctx, ::JSValue this_val);
-
-MCNAPI ::JSValue js_iterator_proto_iterator(::JSContext* ctx, ::JSValue this_val, int argc, ::JSValue* argv);
-
-MCNAPI void js_map_iterator_mark(::JSRuntime* rt, ::JSValue val, void (*mark_func)(::JSRuntime*, ::JSGCObjectHeader*));
-
-MCNAPI void
-js_promise_resolve_function_mark(::JSRuntime* rt, ::JSValue val, void (*mark_func)(::JSRuntime*, ::JSGCObjectHeader*));
-#endif
-
 #if !defined(LL_PLAT_A)
 MCNAPI ::AssertDialogResponse modalErrorMessageNone(::std::string const& title, ::std::string const& message);
 
-MCNAPI int openssl_get_fork_id();
-
-MCNAPI int openssl_init_fork_handlers();
-
-MCNAPI ::pitem_st* pqueue_iterator(::pqueue_st* pq);
-
-MCNAPI ::pitem_st* pqueue_peek(::pqueue_st* pq);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_err_status_t
-srtp_null_auth_compute(void* statev, uchar const* message, int msg_octets, int tag_len, uchar* result);
-
-MCNAPI ::srtp_err_status_t srtp_null_auth_init(void* statev, uchar const* key, int key_len);
-
-MCNAPI ::srtp_err_status_t srtp_null_auth_start(void* statev);
-
-MCNAPI ::srtp_err_status_t srtp_null_auth_update(void* statev, uchar const* message, int msg_octets);
-
-MCNAPI ::srtp_err_status_t srtp_null_cipher_encrypt(void* cv, uchar* buf, uint* bytes_to_encr);
-
-MCNAPI ::srtp_err_status_t srtp_null_cipher_set_iv(void* cv, uchar* iv, ::srtp_cipher_direction_t dir);
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI int ssl_undefined_function(::ssl_st* s);
-
-MCNAPI int tls_construct_cert_status(::ssl_st* s, ::wpacket_st* pkt);
-
-MCNAPI int tls_construct_cert_status_body(::ssl_st* s, ::wpacket_st* pkt);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI int unz64local_getLong64(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
-
-MCNAPI int zip64local_getLong64(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI void JS_FreeValue(::JSContext* ctx, ::JSValue v);
 #endif
 
@@ -6087,106 +5650,9 @@ MCNAPI int zipOpenNewFileInZip4_64(
 
 MCNAPI int zipWriteInFileInZip(void* file, void const* buf, uint len);
 
-#if !defined(LL_PLAT_S)
-MCNAPI void FT_Bitmap_Init(::FT_Bitmap_* abitmap);
-
-MCNAPI void FT_Bitmap_New(::FT_Bitmap_* abitmap);
-
-MCNAPI void FT_Trace_Disable();
-
-MCNAPI void FT_Trace_Enable();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void Horizontal_Sweep_Init(::black_TWorker_* worker, short min, short max);
-
-MCNAPI void Horizontal_Sweep_Step(::black_TWorker_* worker);
-
-MCNAPI int
-af_cjk_hints_apply(uint glyph_index, ::AF_GlyphHintsRec_* hints, ::FT_Outline_* outline, ::AF_CJKMetricsRec_* metrics);
-
-MCNAPI int af_cjk_hints_init(::AF_GlyphHintsRec_* hints, ::AF_CJKMetricsRec_* metrics);
-
-MCNAPI void af_cjk_metrics_scale(::AF_CJKMetricsRec_* metrics, ::AF_ScalerRec_* scaler);
-
-MCNAPI int af_indic_hints_apply(
-    uint                 glyph_index,
-    ::AF_GlyphHintsRec_* hints,
-    ::FT_Outline_*       outline,
-    ::AF_CJKMetricsRec_* metrics
-);
-
-MCNAPI int af_indic_hints_init(::AF_GlyphHintsRec_* hints, ::AF_CJKMetricsRec_* metrics);
-
-MCNAPI void af_indic_metrics_scale(::AF_CJKMetricsRec_* metrics, ::AF_ScalerRec_* scaler);
-
-MCNAPI void bsdf_raster_done(::FT_RasterRec_* raster);
-
-MCNAPI int bsdf_raster_new(::FT_MemoryRec_* memory, ::BSDF_TRaster_** araster);
-
-MCNAPI void cff_builder_close_contour(::CFF_Builder_* builder);
-
-MCNAPI void cff_builder_done(::CFF_Builder_* builder);
-
-MCNAPI int cff_check_points(::CFF_Builder_* builder, int count);
-
-MCNAPI void cid_driver_done(::FT_ModuleRec_* driver);
-
-MCNAPI int compare_offsets(void const* a, void const* b);
-
-MCNAPI void ft_sdf_done(::FT_RendererRec_* render);
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI void jpeg_free_large(::jpeg_common_struct* cinfo, void* object, uint64 sizeofobject);
-
-MCNAPI void jpeg_free_small(::jpeg_common_struct* cinfo, void* object, uint64 sizeofobject);
-
-MCNAPI void* jpeg_get_large(::jpeg_common_struct* cinfo, uint64 sizeofobject);
-
-MCNAPI void* jpeg_get_small(::jpeg_common_struct* cinfo, uint64 sizeofobject);
-#endif
-
 #if defined(LL_PLAT_C)
 MCNAPI ::AssertDialogResponse modalErrorMessageGdk(::std::string const& title, ::std::string const& message);
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void parse_font_name(::CID_FaceRec_* face, ::CID_Parser_* parser);
-
-MCNAPI int pcf_property_get(::FT_ModuleRec_* module, char const* property_name, void const* value);
-
-MCNAPI int
-pcf_property_set(::FT_ModuleRec_* module, char const* property_name, void const* value, uchar value_is_string);
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI void png_set_palette_to_rgb(::png_struct_def* __restrict png_ptr);
-
-MCNAPI void png_set_tRNS_to_alpha(::png_struct_def* __restrict png_ptr);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void ps_builder_done(::PS_Builder_* builder);
-
-MCNAPI void sdf_raster_done(::FT_RasterRec_* raster);
-
-MCNAPI int sdf_raster_new(::FT_MemoryRec_* memory, ::SDF_TRaster_** araster);
-
-MCNAPI void sfnt_stream_close(::FT_StreamRec_* stream);
-
-MCNAPI int t1_builder_check_points(::T1_BuilderRec_* builder, int count);
-
-MCNAPI void t1_builder_close_contour(::T1_BuilderRec_* builder);
-
-MCNAPI void t1_builder_done(::T1_BuilderRec_* builder);
-
-MCNAPI int tt_cmap12_init(::TT_CMap12Rec_* cmap, uchar* table);
-
-MCNAPI int tt_cmap13_init(::TT_CMap13Rec_* cmap, uchar* table);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::BrotliDictionary const* BrotliGetDictionary();
 
 MCNAPI void* BrotliDefaultAllocFunc(void* opaque, uint64 size);
@@ -10748,9 +10214,27 @@ MCNAPI void* ft_realloc(::FT_MemoryRec_* memory, int64 cur_size, int64 new_size,
 
 MCNAPI void af_cjk_get_standard_widths(::AF_CJKMetricsRec_* metrics, int64* stdHW, int64* stdVW);
 
+MCNAPI int
+af_cjk_hints_apply(uint glyph_index, ::AF_GlyphHintsRec_* hints, ::FT_Outline_* outline, ::AF_CJKMetricsRec_* metrics);
+
+MCNAPI int af_cjk_hints_init(::AF_GlyphHintsRec_* hints, ::AF_CJKMetricsRec_* metrics);
+
+MCNAPI void af_cjk_metrics_scale(::AF_CJKMetricsRec_* metrics, ::AF_ScalerRec_* scaler);
+
 MCNAPI void af_sort_and_quantize_widths(uint* count, ::AF_WidthRec_* table, int64 threshold);
 
 MCNAPI void af_indic_get_standard_widths(::AF_CJKMetricsRec_* metrics, int64* stdHW, int64* stdVW);
+
+MCNAPI int af_indic_hints_apply(
+    uint                 glyph_index,
+    ::AF_GlyphHintsRec_* hints,
+    ::FT_Outline_*       outline,
+    ::AF_CJKMetricsRec_* metrics
+);
+
+MCNAPI int af_indic_hints_init(::AF_GlyphHintsRec_* hints, ::AF_CJKMetricsRec_* metrics);
+
+MCNAPI void af_indic_metrics_scale(::AF_CJKMetricsRec_* metrics, ::AF_ScalerRec_* scaler);
 
 MCNAPI void af_latin_get_standard_widths(::AF_LatinMetricsRec_* metrics, int64* stdHW, int64* stdVW);
 
@@ -10774,6 +10258,10 @@ MCNAPI int FT_Bitmap_Blend(
 MCNAPI int FT_Bitmap_Copy(::FT_LibraryRec_* library, ::FT_Bitmap_ const* source, ::FT_Bitmap_* target);
 
 MCNAPI int FT_Bitmap_Embolden(::FT_LibraryRec_* library, ::FT_Bitmap_* bitmap, int64 xStrength, int64 yStrength);
+
+MCNAPI void FT_Bitmap_Init(::FT_Bitmap_* abitmap);
+
+MCNAPI void FT_Bitmap_New(::FT_Bitmap_* abitmap);
 
 MCNAPI int FT_GlyphSlot_Own_Bitmap(::FT_GlyphSlotRec_* slot);
 
@@ -10810,6 +10298,10 @@ MCNAPI int FT_Palette_Set_Foreground_Color(::FT_FaceRec_* face, ::FT_Color_ fore
 MCNAPI void FT_Set_Default_Log_Handler();
 
 MCNAPI void FT_Set_Log_Handler(void (*handler)(char const*, char const*, __builtin_va_list));
+
+MCNAPI void FT_Trace_Disable();
+
+MCNAPI void FT_Trace_Enable();
 
 MCNAPI void FT_Trace_Set_Default_Level();
 
@@ -11269,6 +10761,10 @@ MCNAPI int64 do_fixed(::CFF_ParserRec_* parser, uchar** d, int64 scaling);
 
 MCNAPI int cid_hex_to_binary(uchar* data, uint64 data_len, uint64 offset, ::CID_FaceRec_* face, uint64* data_written);
 
+MCNAPI void parse_font_name(::CID_FaceRec_* face, ::CID_Parser_* parser);
+
+MCNAPI void cid_driver_done(::FT_ModuleRec_* driver);
+
 MCNAPI int
 FT_Gzip_Uncompress(::FT_MemoryRec_* memory, uchar* output, uint64* output_len, uchar const* input, uint64 input_len);
 
@@ -11281,6 +10777,11 @@ MCNAPI uint64 ft_lzw_stream_io(::FT_StreamRec_* stream, uint64 offset, uchar* bu
 MCNAPI uint64 ft_lzwstate_io(::FT_LzwStateRec_* state, uchar* buffer, uint64 out_size);
 
 MCNAPI int PCF_Size_Select(::FT_SizeRec_* size, uint64 strike_index);
+
+MCNAPI int pcf_property_get(::FT_ModuleRec_* module, char const* property_name, void const* value);
+
+MCNAPI int
+pcf_property_set(::FT_ModuleRec_* module, char const* property_name, void const* value, uchar value_is_string);
 
 MCNAPI int pcf_get_accel(::FT_StreamRec_* stream, ::PCF_FaceRec_* face, uint64 type);
 
@@ -11339,7 +10840,15 @@ MCNAPI void cff_builder_add_point(::CFF_Builder_* builder, int64 x, int64 y, uch
 
 MCNAPI int cff_builder_add_point1(::CFF_Builder_* builder, int64 x, int64 y);
 
+MCNAPI void cff_builder_close_contour(::CFF_Builder_* builder);
+
+MCNAPI void cff_builder_done(::CFF_Builder_* builder);
+
 MCNAPI int cff_builder_start_point(::CFF_Builder_* builder, int64 x, int64 y);
+
+MCNAPI int cff_check_points(::CFF_Builder_* builder, int count);
+
+MCNAPI void ps_builder_done(::PS_Builder_* builder);
 
 MCNAPI int ps_builder_start_point(::PS_Builder_* builder, int64 x, int64 y);
 
@@ -11370,6 +10879,12 @@ MCNAPI void t1_builder_add_point(::T1_BuilderRec_* builder, int64 x, int64 y, uc
 
 MCNAPI int t1_builder_add_point1(::T1_BuilderRec_* builder, int64 x, int64 y);
 
+MCNAPI int t1_builder_check_points(::T1_BuilderRec_* builder, int count);
+
+MCNAPI void t1_builder_close_contour(::T1_BuilderRec_* builder);
+
+MCNAPI void t1_builder_done(::T1_BuilderRec_* builder);
+
 MCNAPI int t1_builder_start_point(::T1_BuilderRec_* builder, int64 x, int64 y);
 
 MCNAPI void cf2_stack_roll(::CF2_StackRec_* stack, int count, int shift);
@@ -11399,8 +10914,12 @@ MCNAPI char Cubic_To(::black_TWorker_* worker, int64 cx1, int64 cy1, int64 cx2, 
 MCNAPI void
 Horizontal_Sweep_Drop(::black_TWorker_* worker, short y, int64 x1, int64 x2, ::TProfile_* left, ::TProfile_* right);
 
+MCNAPI void Horizontal_Sweep_Init(::black_TWorker_* worker, short min, short max);
+
 MCNAPI void
 Horizontal_Sweep_Span(::black_TWorker_* worker, short y, int64 x1, int64 x2, ::TProfile_* left, ::TProfile_* right);
+
+MCNAPI void Horizontal_Sweep_Step(::black_TWorker_* worker);
 
 MCNAPI char Line_To(::black_TWorker_* worker, int64 x, int64 y);
 
@@ -11420,6 +10939,10 @@ MCNAPI int ft_raster1_set_mode(::FT_RendererRec_* render, uint64 mode_tag, void*
 
 MCNAPI int bsdf_approximate_edge(::BSDF_Worker_* worker);
 
+MCNAPI void bsdf_raster_done(::FT_RasterRec_* raster);
+
+MCNAPI int bsdf_raster_new(::FT_MemoryRec_* memory, ::BSDF_TRaster_** araster);
+
 MCNAPI void bsdf_raster_reset(::FT_RasterRec_* raster, uchar* pool_base, uint64 pool_size);
 
 MCNAPI int bsdf_raster_set_mode(::FT_RasterRec_* raster, uint64 mode, void* args);
@@ -11436,6 +10959,10 @@ MCNAPI int sdf_generate_subdivision(
 MCNAPI int
 sdf_generate_with_overlaps(::SDF_Params_ internal_params, ::SDF_Shape_* shape, uint spread, ::FT_Bitmap_ const* bitmap);
 
+MCNAPI void sdf_raster_done(::FT_RasterRec_* raster);
+
+MCNAPI int sdf_raster_new(::FT_MemoryRec_* memory, ::SDF_TRaster_** araster);
+
 MCNAPI void sdf_raster_reset(::FT_RasterRec_* raster, uchar* pool_base, uint64 pool_size);
 
 MCNAPI int sdf_raster_set_mode(::FT_RasterRec_* raster, uint64 mode, void* args);
@@ -11444,9 +10971,19 @@ MCNAPI void sdf_shape_done(::SDF_Shape_** shape);
 
 MCNAPI int64 square_root(int64 val);
 
+MCNAPI void ft_sdf_done(::FT_RendererRec_* render);
+
 MCNAPI int ft_sdf_set_mode(::FT_RendererRec_* render, uint64 mode_tag, void* data);
 
 MCNAPI int sfnt_table_info(::TT_FaceRec_* face, uint idx, uint64* tag, uint64* offset, uint64* length);
+
+MCNAPI int compare_offsets(void const* a, void const* b);
+
+MCNAPI void sfnt_stream_close(::FT_StreamRec_* stream);
+
+MCNAPI int tt_cmap12_init(::TT_CMap12Rec_* cmap, uchar* table);
+
+MCNAPI int tt_cmap13_init(::TT_CMap13Rec_* cmap, uchar* table);
 
 MCNAPI uint tt_cmap4_char_map_linear(::TT_CMapRec_* cmap, uint* pcharcode, uchar next);
 
@@ -12285,6 +11822,14 @@ MCNAPI ::jvirt_sarray_control* request_virt_sarray(
     uint                  maxaccess
 );
 
+MCNAPI void jpeg_free_large(::jpeg_common_struct* cinfo, void* object, uint64 sizeofobject);
+
+MCNAPI void jpeg_free_small(::jpeg_common_struct* cinfo, void* object, uint64 sizeofobject);
+
+MCNAPI void* jpeg_get_large(::jpeg_common_struct* cinfo, uint64 sizeofobject);
+
+MCNAPI void* jpeg_get_small(::jpeg_common_struct* cinfo, uint64 sizeofobject);
+
 MCNAPI void
 jpeg_open_backing_store(::jpeg_common_struct* cinfo, ::backing_store_struct* info, int64 total_bytes_needed);
 
@@ -12847,6 +12392,8 @@ MCNAPI void png_set_gamma(::png_struct_def* __restrict png_ptr, double scrn_gamm
 
 MCNAPI void png_set_gamma_fixed(::png_struct_def* __restrict png_ptr, int scrn_gamma, int file_gamma);
 
+MCNAPI void png_set_palette_to_rgb(::png_struct_def* __restrict png_ptr);
+
 MCNAPI void png_set_quantize(
     ::png_struct_def* __restrict png_ptr,
     ::png_color_struct* palette,
@@ -12863,6 +12410,8 @@ MCNAPI void png_set_rgb_to_gray_fixed(::png_struct_def* __restrict png_ptr, int 
 MCNAPI void png_set_scale_16(::png_struct_def* __restrict png_ptr);
 
 MCNAPI void png_set_strip_alpha(::png_struct_def* __restrict png_ptr);
+
+MCNAPI void png_set_tRNS_to_alpha(::png_struct_def* __restrict png_ptr);
 
 MCNAPI void png_check_chunk_length(::png_struct_def const* __restrict png_ptr, uint length);
 
@@ -13338,11 +12887,19 @@ MCNAPI ::JSValue js_debugger_get_variable(
 
 MCNAPI uint js_get_property_as_uint32(::JSContext* ctx, ::JSValue obj, char const* property);
 
+MCNAPI void JS_FreePropEnum(::JSContext* ctx, ::JSPropertyEnum* tab, uint len);
+
 MCNAPI void* JS_GetInterruptHandlerOpaque(::JSRuntime* rt);
+
+MCNAPI uint64 JS_GetOpaqueHandle(::JSValue obj);
+
+MCNAPI void* JS_GetOpaqueWithoutClass(::JSValue obj);
 
 MCNAPI void* JS_GetOutOfMemoryHandlerOpaque(::JSRuntime* rt);
 
 MCNAPI void* JS_GetStackOverflowHandlerOpaque(::JSRuntime* rt);
+
+MCNAPI void JS_SetOpaqueHandle(::JSValue obj, uint64 opaqueHandle);
 
 MCNAPI void js_profiler_check(::JSProfile* profile);
 
@@ -13495,6 +13052,8 @@ MCNAPI void JS_SetIsHTMLDDA(::JSContext* ctx, ::JSValue obj);
 
 MCNAPI int JS_SetModuleExportList(::JSContext* ctx, ::JSModuleDef* m, ::JSCFunctionListEntry const* tab, int len);
 
+MCNAPI void JS_SetOpaque(::JSValue obj, void* opaque);
+
 MCNAPI void JS_SetRuntimeInfo(::JSRuntime* rt, char const* s);
 
 MCNAPI void JS_SetSharedArrayBufferFunctions(::JSRuntime* rt, ::JSSharedArrayBufferFunctions const* sf);
@@ -13592,13 +13151,23 @@ MCNAPI void gc_scan(::JSRuntime* rt);
 
 MCNAPI int ident_realloc(::JSContext* ctx, char** pbuf, uint64* psize, char* static_buf);
 
+MCNAPI void
+js_array_iterator_mark(::JSRuntime* rt, ::JSValue val, void (*mark_func)(::JSRuntime*, ::JSGCObjectHeader*));
+
+MCNAPI void
+js_async_function_resolve_mark(::JSRuntime* rt, ::JSValue val, void (*mark_func)(::JSRuntime*, ::JSGCObjectHeader*));
+
 MCNAPI uint js_atom_concat_num(::JSContext* ctx, uint name, uint n);
 
 MCNAPI ::JSBigInt* js_bigint_new_di(::JSContext* ctx, __int128 a);
 
 MCNAPI ::JSBigInt* js_bigint_normalize(::JSContext* ctx, ::JSBigInt* a);
 
+MCNAPI void js_c_function_mark(::JSRuntime* rt, ::JSValue val, void (*mark_func)(::JSRuntime*, ::JSGCObjectHeader*));
+
 MCNAPI void js_free(::JSContext* ctx, void* ptr);
+
+MCNAPI void js_free_prop_enum(::JSContext* ctx, ::JSPropertyEnum* tab, uint len);
 
 MCNAPI void js_free_shape0(::JSRuntime* rt, ::JSShape* sh);
 
@@ -13606,13 +13175,19 @@ MCNAPI ::JSArrayBuffer* js_get_array_buffer(::JSContext* ctx, ::JSValue obj);
 
 MCNAPI int js_get_length32(::JSContext* ctx, uint* pres, ::JSValue obj);
 
+MCNAPI ::JSValue js_get_this(::JSContext* ctx, ::JSValue this_val);
+
 MCNAPI int js_is_standard_regexp(::JSContext* ctx, ::JSValue rx);
+
+MCNAPI ::JSValue js_iterator_proto_iterator(::JSContext* ctx, ::JSValue this_val, int argc, ::JSValue* argv);
 
 MCNAPI uint64 js_malloc_usable_size(::JSContext* ctx, void const* ptr);
 
 MCNAPI uint64 js_malloc_usable_size_rt(::JSRuntime* rt, void const* ptr);
 
 MCNAPI void* js_mallocz_rt(::JSRuntime* rt, uint64 size);
+
+MCNAPI void js_map_iterator_mark(::JSRuntime* rt, ::JSValue val, void (*mark_func)(::JSRuntime*, ::JSGCObjectHeader*));
 
 MCNAPI ::JSValue js_new_string8(::JSContext* ctx, char const* buf);
 
@@ -13627,6 +13202,9 @@ MCNAPI int js_object_list_resize_hash(::JSContext* ctx, ::JSObjectList* s, uint 
 MCNAPI int js_parse_expect(::JSParseState* s, int tok);
 
 MCNAPI int js_parse_expr(::JSParseState* s);
+
+MCNAPI void
+js_promise_resolve_function_mark(::JSRuntime* rt, ::JSValue val, void (*mark_func)(::JSRuntime*, ::JSGCObjectHeader*));
 
 MCNAPI int js_proxy_isExtensible(::JSContext* ctx, ::JSValue obj);
 
@@ -13690,6 +13268,19 @@ MCNAPI uint srtp_cipher_rand_u32_for_tests();
 
 MCNAPI ::srtp_err_status_t
 srtp_cipher_type_alloc(::srtp_cipher_type_t const* ct, ::srtp_cipher_t** c, int key_len, int tlen);
+
+MCNAPI ::srtp_err_status_t srtp_null_cipher_encrypt(void* cv, uchar* buf, uint* bytes_to_encr);
+
+MCNAPI ::srtp_err_status_t srtp_null_cipher_set_iv(void* cv, uchar* iv, ::srtp_cipher_direction_t dir);
+
+MCNAPI ::srtp_err_status_t
+srtp_null_auth_compute(void* statev, uchar const* message, int msg_octets, int tag_len, uchar* result);
+
+MCNAPI ::srtp_err_status_t srtp_null_auth_init(void* statev, uchar const* key, int key_len);
+
+MCNAPI ::srtp_err_status_t srtp_null_auth_start(void* statev);
+
+MCNAPI ::srtp_err_status_t srtp_null_auth_update(void* statev, uchar const* message, int msg_octets);
 
 MCNAPI ::srtp_err_status_t srtp_crypto_kernel_do_load_auth_type(::srtp_auth_type_t const* new_at, uint id, int replace);
 
@@ -20686,6 +20277,8 @@ MCNAPI int unz64local_GetCurrentFileInfoInternal(
 
 MCNAPI int unz64local_getLong(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
 
+MCNAPI int unz64local_getLong64(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
+
 MCNAPI int unzGetCurrentFileInfo(
     void*              file,
     ::unz_file_info_s* pfile_info,
@@ -20783,6 +20376,8 @@ MCNAPI int
 Write_Zip64EndOfCentralDirectoryRecord(::zip64_internal* zi, uint64 size_centraldir, uint64 centraldir_pos_inzip);
 
 MCNAPI int zip64local_getLong(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
+
+MCNAPI int zip64local_getLong64(::zlib_filefunc64_32_def_s const* pzlib_filefunc_def, void* filestream, uint64* pX);
 
 MCNAPI int zipCloseFileInZip(void* file);
 
@@ -20945,8 +20540,6 @@ MCNAPI int zipRemoveExtraInfoBlock(char* pData, int* dataLen, short sHeader);
 // static variables
 // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> ACCESS_DESCRIPTION_seq_tt();
-
 MCNAPI ::std::string_view const& ACTOR_DEFINITIONS_VERSION_TRACKER();
 #endif
 
@@ -20958,12 +20551,6 @@ MCNAPI ::std::string const& ACTOR_SPAWN_RULE_GROUP_FILE_TYPE();
 
 MCNAPI ::std::string const& ACTOR_SPAWN_RULE_GROUP_ROOT_KEY();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> ADMISSIONS_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> ADMISSION_SYNTAX_seq_tt();
-#endif
-
 MCNAPI ::SemVersionConstant const& ALLOW_BIOME_FILTERS();
 
 MCNAPI ::SemVersionConstant const& ALLOW_GENERIC_FILTERS();
@@ -20971,36 +20558,11 @@ MCNAPI ::SemVersionConstant const& ALLOW_GENERIC_FILTERS();
 MCNAPI ::std::vector<::HudElement> const& ALL_HUD_ELEMENTS();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> ASIdOrRange_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> ASIdentifierChoice_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> ASIdentifiers_seq_tt();
-
-MCNAPI ::ASN1_TEMPLATE_st& ASN1_SEQUENCE_ANY_item_tt();
-
-MCNAPI ::ASN1_TEMPLATE_st& ASN1_SET_ANY_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[115]> ASN1_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[114]> ASN1_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> ASRange_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[8]> ASYNC_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[5]> ASYNC_str_reasons();
-
-MCNAPI ::ASN1_TEMPLATE_st& AUTHORITY_INFO_ACCESS_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> AUTHORITY_KEYID_seq_tt();
-
 MCNAPI ::std::unordered_map<
     ::glTF::Accessor::Type,
     ::std::string,
     ::AccessorTypeEnumHasher,
-    ::std::equal_to<::glTF::Accessor::Type>> const&
-AccessorTypeEnumMap();
+    ::std::equal_to<::glTF::Accessor::Type>> const& AccessorTypeEnumMap();
 #endif
 
 MCNAPI ::std::array<::std::array<::Facing::Name, 2>, 12> const& AllDiagonalDirections();
@@ -21021,59 +20583,19 @@ MCNAPI ::Block const*& BASE_BLACK();
 MCNAPI ::Block const*& BASE_GRAY();
 
 MCNAPI ::Block const*& BASE_LIGHT();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> BASIC_CONSTRAINTS_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[57]> BIO_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[38]> BIO_str_reasons();
 #endif
 
 MCNAPI ::HashedString const& BLAST_FURNACE_TAG();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[50]> BN_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[21]> BN_str_reasons();
-#endif
-
 MCNAPI ::std::string const& BOOL_TYPE();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[4]> BUF_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[1]> BUF_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<::ge_precomp const[8]> Bi();
-
 MCNAPI ::std::string const& BlockListDescription();
 
 MCNAPI ::std::string const& BlockNodeDescription();
 #endif
 
 MCNAPI ::HashedString const& CAMPFIRE_TAG();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st[21]> CAPI_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st[31]> CAPI_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> CAST_S_table0();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> CAST_S_table1();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> CAST_S_table2();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> CAST_S_table3();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> CAST_S_table4();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> CAST_S_table5();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> CAST_S_table6();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> CAST_S_table7();
-#endif
 
 MCNAPI ::BidirectionalUnorderedMap<::std::string, ::SharedTypes::Legacy::ActorDamageCause> const& CAUSE_MAP();
 
@@ -21083,8 +20605,6 @@ MCNAPI ::std::string_view const& CEREAL_DOCUMENTATION_TAG();
 MCNAPI ::std::string_view const& CEREAL_JSON_SCHEMA_PROPERTY();
 
 MCNAPI ::std::string_view const& CEREAL_ROOT_SCHEMA_PROPERTY();
-
-MCNAPI ::ASN1_TEMPLATE_st& CERTIFICATEPOLICIES_item_tt();
 #endif
 
 MCNAPI ::std::string const& CHALKBOARD_PERSIST_FORMATTING_TAG();
@@ -21098,118 +20618,8 @@ MCNAPI ::std::vector<char> const& CHINESE_MYTHOLOGY_WORLD_KEY();
 MCNAPI ::std::string const& CHUNK_LOADED_REQUEST_PREFIX();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::ASN1_TEMPLATE_st& CMS_Attributes_Sign_item_tt();
-
-MCNAPI ::ASN1_TEMPLATE_st& CMS_Attributes_Verify_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[9]> CMS_AuthenticatedData_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[5]> CMS_CertificateChoices_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> CMS_CompressedData_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_ADB_TABLE_st const[7]> CMS_ContentInfo_adbtbl();
-
-MCNAPI ::ASN1_AUX_st& CMS_ContentInfo_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_ContentInfo_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> CMS_DigestedData_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_EncapsulatedContentInfo_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> CMS_EncryptedContentInfo_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> CMS_EncryptedData_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[5]> CMS_EnvelopedData_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_IssuerAndSerialNumber_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> CMS_KEKIdentifier_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> CMS_KEKRecipientInfo_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_KeyAgreeRecipientIdentifier_ch_tt();
-
-MCNAPI ::ASN1_AUX_st& CMS_KeyAgreeRecipientInfo_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[5]> CMS_KeyAgreeRecipientInfo_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> CMS_KeyTransRecipientInfo_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> CMS_OriginatorIdentifierOrKey_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_OriginatorInfo_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_OriginatorPublicKey_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_OtherCertificateFormat_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_OtherKeyAttribute_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_OtherRecipientInfo_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_OtherRevocationInfoFormat_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> CMS_PasswordRecipientInfo_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> CMS_ReceiptRequest_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> CMS_Receipt_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_ReceiptsFrom_ch_tt();
-
-MCNAPI ::ASN1_AUX_st& CMS_RecipientEncryptedKey_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_RecipientEncryptedKey_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& CMS_RecipientInfo_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[5]> CMS_RecipientInfo_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> CMS_RecipientKeyIdentifier_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_RevocationInfoChoice_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> CMS_SharedInfo_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[6]> CMS_SignedData_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> CMS_SignerIdentifier_ch_tt();
-
-MCNAPI ::ASN1_AUX_st& CMS_SignerInfo_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[7]> CMS_SignerInfo_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[84]> CMS_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[84]> CMS_str_reasons();
-
 MCNAPI ::std::map<::HashedString, ::std::function<bool(::ItemStackBase&, ::Json::Value const&)>> const&
 COMPONENT_PARSING_MAP();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[6]> COMP_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[4]> COMP_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[24]> CONF_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[23]> CONF_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[128]> CONF_type_default();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[128]> CONF_type_win32();
-
-MCNAPI ::ASN1_TEMPLATE_st& CRL_DIST_POINTS_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[24]> CRYPTO_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[4]> CRYPTO_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[28]> CT_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[18]> CT_str_reasons();
 #endif
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unordered_map<::ContainerEnumName, ::std::string>& ContainerCollectionNameMap();
@@ -21217,73 +20627,9 @@ LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unordered_map<::ContainerEnumName, ::std::str
 MCNAPI ::std::string const& DELAY_ACTION_REQUEST_PREFIX();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint const[8][64]> DES_SPtrans();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[27]> DH_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[27]> DH_str_reasons();
-
-MCNAPI ::ASN1_AUX_st& DHparams_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> DHparams_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> DHvparams_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[5]> DHxparams_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& DIST_POINT_NAME_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> DIST_POINT_NAME_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> DIST_POINT_seq_tt();
-
 MCNAPI ::Block const*& DOT_DECO_DATA();
 
-MCNAPI ::ASN1_AUX_st& DSAPrivateKey_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[6]> DSAPrivateKey_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& DSAPublicKey_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> DSAPublicKey_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> DSA_SIG_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[24]> DSA_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[14]> DSA_str_reasons();
-
-MCNAPI ::ASN1_AUX_st& DSAparams_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> DSAparams_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[36]> DSO_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[17]> DSO_str_reasons();
-
-MCNAPI ::ssl3_enc_method& DTLSv1_2_enc_data();
-
-MCNAPI ::ssl3_enc_method& DTLSv1_enc_data();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> ECDSA_SIG_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[6]> ECPARAMETERS_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> ECPKPARAMETERS_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> EC_PRIVATEKEY_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[175]> EC_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[67]> EC_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> EDIPARTYNAME_seq_tt();
-
 MCNAPI ::std::array<::ChunkState, 8>& EE();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[41]> ENGINE_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[36]> ENGINE_str_reasons();
 #endif
 
 MCNAPI ::std::string const& ENTITY_DIGEST_LEVELDB_KEY_PREFIX();
@@ -21311,18 +20657,6 @@ MCNAPI ::std::array<::ChunkState, 8>& EO();
 MCNAPI ::std::string const& ERROR_TYPE();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st[25]> ERR_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st[37]> ERR_str_libraries();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st[31]> ERR_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[103]> EVP_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[74]> EVP_str_reasons();
-
-MCNAPI ::ASN1_TEMPLATE_st& EXTENDED_KEY_USAGE_item_tt();
-
 MCNAPI ::LoadingScreenId const& EmptyLoadingScreenId();
 
 MCNAPI ::std::vector<char> const& FALLOUT_PACK_KEY();
@@ -21338,14 +20672,6 @@ MCNAPI ::Block const*& FILL_BLOCK();
 
 MCNAPI ::std::string const& FLOAT_TYPE();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::_GUID& FOLDERID_LocalAppData();
-
-MCNAPI ::_GUID& FOLDERID_Profile();
-
-MCNAPI ::_GUID& FOLDERID_RoamingAppData();
-#endif
-
 MCNAPI ::std::string const& FRIENDLY_ENUM_STRING();
 
 MCNAPI ::HashedString const& FURNACE_TAG();
@@ -21355,14 +20681,6 @@ MCNAPI ::std::add_lvalue_reference_t<::Vec3 const[4]> FoodSmokePos();
 MCNAPI ::std::add_lvalue_reference_t<int const[4][4]> FoodSmokePosForFacing();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::ASN1_TEMPLATE_st& GENERAL_NAMES_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[9]> GENERAL_NAME_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> GENERAL_SUBTREE_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> GOST_KX_MESSAGE_seq_tt();
-
 MCNAPI ::std::vector<char> const& GREEK_PACK_KEY();
 
 MCNAPI ::std::vector<char> const& GREEK_WORLD_KEY();
@@ -21370,25 +20688,11 @@ MCNAPI ::std::vector<char> const& GREEK_WORLD_KEY();
 
 MCNAPI ::std::string const& GROUND_TAG();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::_CONTEXT& GS_ContextRecord();
-
-MCNAPI ::_EXCEPTION_POINTERS& GS_ExceptionPointers();
-
-MCNAPI ::_EXCEPTION_RECORD& GS_ExceptionRecord();
-
-MCNAPI char const*& HEX_DIGITS();
-#endif
-
 #if defined(LL_PLAT_C)
 MCNAPI ::AABB const& HONEY_BLOCK_AABB();
 #endif
 
 MCNAPI ::std::array<::std::pair<::HudElement, ::std::string>, 13> const& HUD_ELEMENTS_TO_STRINGS();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[17]> Hex();
-#endif
 
 MCNAPI ::HashedString const& INITIALIZED_SCRIPTS_RUN_ID();
 
@@ -21403,19 +20707,7 @@ MCNAPI ::Abilities& INVALID_ABILITIES();
 MCNAPI ::ThirdPartyInfo const& INVALID_THIRD_PARTY_INFO();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::ASN1_TEMPLATE_st& IPAddrBlocks_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> IPAddressChoice_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> IPAddressFamily_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> IPAddressOrRange_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> IPAddressRange_seq_tt();
-
 MCNAPI ::BaseGameVersion const& IRON_GOLEMS_CRACK_AND_REPAIR_VER();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[6]> ISSUING_DIST_POINT_seq_tt();
 
 MCNAPI ::std::unordered_map<
     ::glTF::Image::ImageMimeType,
@@ -21425,12 +20717,6 @@ MCNAPI ::std::unordered_map<
 ImageMimeTypeEnumMap();
 
 MCNAPI ::std::string const& InsideBlockNotifierComponentDescription();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[13]> KDF_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[13]> KDF_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[5][4]> Key_RC();
 
 MCNAPI ::Block const*& LAMP_BLOCK();
 #endif
@@ -21454,8 +20740,6 @@ MCNAPI ::std::string const& LOCKED_TAG();
 MCNAPI ::std::string const& MANIFEST_FORMAT_KEY();
 
 #if !defined(LL_PLAT_A)
-MCNAPI uint64 const& MASK51();
-
 MCNAPI ::MCRESULT const& MCRESULT_AllTargetsWillFail();
 #endif
 
@@ -21532,16 +20816,11 @@ MCNAPI ::SemVersionConstant const& MIN_ENGINE_VERSION_MINIMUM_V2();
 MCNAPI ::ChunkLocalHeight const& MIN_Y();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::gf_s const[1]> MODULUS();
-
-MCNAPI uint const& MONTGOMERY_FACTOR();
-
 MCNAPI ::std::unordered_map<
     ::glTF::Material::AlphaMode,
     ::std::string,
     ::MaterialAlphaModeEnumHasher,
-    ::std::equal_to<::glTF::Material::AlphaMode>> const&
-MaterialAlphaModeEnumMap();
+    ::std::equal_to<::glTF::Material::AlphaMode>> const& MaterialAlphaModeEnumMap();
 
 MCNAPI ::std::string const& MetaString();
 #endif
@@ -21549,73 +20828,9 @@ MCNAPI ::std::string const& MetaString();
 MCNAPI ::std::unordered_map<::MovementAbilities, int> const& MovementAbilitiesToFloatAbilities();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> NAME_CONSTRAINTS_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> NAMING_AUTHORITY_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& NETSCAPE_CERT_SEQUENCE_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> NETSCAPE_CERT_SEQUENCE_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> NETSCAPE_SPKAC_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> NETSCAPE_SPKI_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> NOTICEREF_seq_tt();
-
-MCNAPI int const& NUM_AUTH_LEVELS();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[10]> OBJ_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[3]> OBJ_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> OCSP_BASICRESP_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> OCSP_CERTID_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> OCSP_CERTSTATUS_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> OCSP_CRLID_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> OCSP_ONEREQ_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> OCSP_REQINFO_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> OCSP_REQUEST_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> OCSP_RESPBYTES_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[5]> OCSP_RESPDATA_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> OCSP_RESPID_ch_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> OCSP_RESPONSE_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> OCSP_REVOKEDINFO_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> OCSP_SERVICELOC_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> OCSP_SIGNATURE_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[5]> OCSP_SINGLERESP_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[17]> OCSP_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[27]> OCSP_str_reasons();
-
 MCNAPI ::std::array<::ChunkState, 8>& OE();
 
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[4]> ONE();
-
 MCNAPI ::std::array<::ChunkState, 8>& OO();
-
-MCNAPI ::std::add_lvalue_reference_t<uint[]> OPENSSL_ia32cap_P();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[39]> OSSL_STORE_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[23]> OSSL_STORE_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> OTHERNAME_seq_tt();
 #endif
 
 MCNAPI ::std::string const& OWNER_TAG();
@@ -21624,89 +20839,9 @@ MCNAPI ::mce::Color const& PARTICLE_COLOR_ONE();
 
 MCNAPI ::mce::Color const& PARTICLE_COLOR_TWO();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> PBE2PARAM_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> PBEPARAM_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> PBKDF2PARAM_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[44]> PEM_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[32]> PEM_str_reasons();
-#endif
-
 MCNAPI ::std::string const& PERSONA_USE_CLASSIC_SKIN();
 
 MCNAPI ::std::string const& PERSONA_USE_PERSONA_SKIN();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::ASN1_TEMPLATE_st& PKCS12_AUTHSAFES_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_ADB_TABLE_st const[3]> PKCS12_BAGS_adbtbl();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> PKCS12_BAGS_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> PKCS12_MAC_DATA_seq_tt();
-
-MCNAPI ::ASN1_TEMPLATE_st& PKCS12_SAFEBAGS_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_ADB_TABLE_st const[6]> PKCS12_SAFEBAG_adbtbl();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> PKCS12_SAFEBAG_seq_tt();
-
-MCNAPI ::file_handler_st& PKCS12_handler();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> PKCS12_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[30]> PKCS12_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[22]> PKCS12_str_reasons();
-
-MCNAPI ::ASN1_TEMPLATE_st& PKCS7_ATTR_SIGN_item_tt();
-
-MCNAPI ::ASN1_TEMPLATE_st& PKCS7_ATTR_VERIFY_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> PKCS7_DIGEST_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> PKCS7_ENCRYPT_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> PKCS7_ENC_CONTENT_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> PKCS7_ENVELOPE_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> PKCS7_ISSUER_AND_SERIAL_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& PKCS7_RECIP_INFO_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> PKCS7_RECIP_INFO_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[6]> PKCS7_SIGNED_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& PKCS7_SIGNER_INFO_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[7]> PKCS7_SIGNER_INFO_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[7]> PKCS7_SIGN_ENVELOPE_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_ADB_TABLE_st const[6]> PKCS7_adbtbl();
-
-MCNAPI ::ASN1_AUX_st& PKCS7_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> PKCS7_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[35]> PKCS7_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[39]> PKCS7_str_reasons();
-
-MCNAPI ::file_handler_st& PKCS8Encrypted_handler();
-
-MCNAPI ::ASN1_AUX_st& PKCS8_PRIV_KEY_INFO_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> PKCS8_PRIV_KEY_INFO_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> PKEY_USAGE_PERIOD_seq_tt();
-#endif
 
 MCNAPI ::std::bitset<39> const& PLAYER_ACTION_MOVEMENT_BITSET();
 
@@ -21714,39 +20849,11 @@ MCNAPI ::std::bitset<39> const& PLAYER_ACTION_MOVEMENT_FLYING_ATTRIBUTE_BITSET()
 
 MCNAPI ::std::bitset<39> const& PLAYER_ACTION_MOVEMENT_SPEED_ATTRIBUTE_BITSET();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> POLICYINFO_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_ADB_TABLE_st const[2]> POLICYQUALINFO_adbtbl();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> POLICYQUALINFO_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> POLICY_CONSTRAINTS_seq_tt();
-
-MCNAPI ::ASN1_TEMPLATE_st& POLICY_MAPPINGS_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> POLICY_MAPPING_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[5]> PROFESSION_INFO_seq_tt();
-#endif
-
 MCNAPI ::std::string const& PROPERTY_NAME_TAG();
 
 MCNAPI ::std::string const& PROPNAME_CURRENTINPUT();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> PROXY_CERT_INFO_EXTENSION_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> PROXY_POLICY_seq_tt();
-
-MCNAPI ::file_handler_st& PUBKEY_handler();
-
-MCNAPI ::file_handler_st& PrivateKey_handler();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[29]> RAND_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[38]> RAND_str_reasons();
-
 MCNAPI ::std::vector<char> const& REDSTONE_MANSION_WORLD_PACK_KEY();
 #endif
 
@@ -21754,71 +20861,13 @@ MCNAPI ::std::string const& REQUIRED_BASE_GAME_VERSION_KEY();
 
 MCNAPI ::std::string const& REQUIRED_TEMPLATE_OPTION_LOCKED_KEY();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::ASN1_AUX_st& RSAPrivateKey_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[10]> RSAPrivateKey_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& RSAPublicKey_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> RSAPublicKey_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& RSA_OAEP_PARAMS_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> RSA_OAEP_PARAMS_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> RSA_PRIME_INFO_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& RSA_PSS_PARAMS_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> RSA_PSS_PARAMS_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[64]> RSA_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[74]> RSA_str_reasons();
-#endif
-
 MCNAPI ::std::array<::std::string, 8> const& ResourceTypeToStr();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> S1();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> S2();
-#endif
-
-MCNAPI int const& SCOPE_CLOSURE();
-
-MCNAPI int const& SCOPE_GLOBAL();
-
-MCNAPI int const& SCOPE_LOCAL();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[5]> SCRYPT_PARAMS_seq_tt();
-
-MCNAPI int64 const& SCT_CLOCK_DRIFT_TOLERANCE();
-#endif
 
 MCNAPI ::std::add_lvalue_reference_t<char const[15]> SECURE_STORAGE_FILE_NAME();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[24]> SECURE_STORAGE_KEY();
 
-MCNAPI uint& SHA_K0();
-
-MCNAPI uint& SHA_K1();
-
-MCNAPI uint& SHA_K2();
-
-MCNAPI uint& SHA_K3();
-
 MCNAPI ::std::string const& SIZE_TAG();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> SM2_Ciphertext_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> SM4_S();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> SM4_SBOX_T();
-#endif
 
 MCNAPI ::HashedString const& SMOKER_TAG();
 
@@ -21830,540 +20879,49 @@ MCNAPI ::std::string const& SPAWN_GROUPS_FILE_TYPE();
 
 MCNAPI ::std::string const& SPAWN_GROUPS_ROOT_KEY();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint const[4][256]> SS();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[24]> SSL_SESSION_ASN1_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[428]> SSL_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[318]> SSL_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[28]> SSL_version_str();
-
-MCNAPI ::ssl3_enc_method& SSLv3_enc_data();
-#endif
-
 MCNAPI ::std::string& STORAGE_KEY_TAG();
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::array<::std::string, 3> const& STRUCTURE_LOCATION_GIANT_PORTALS();
 
 MCNAPI ::std::array<::std::string, 10> const& STRUCTURE_LOCATION_PORTALS();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> SXNETID_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> SXNET_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st[128]> SYS_str_reasons();
 #endif
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> T0();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> T1();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> T2();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> T3();
 
 MCNAPI ::std::string const& TEMPLATE_PACK_PATH();
 
 MCNAPI ::std::string const& TEXT_TAG();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::ASN1_TEMPLATE_st& TLS_FEATURE_item_tt();
-
-MCNAPI ::ssl3_enc_method& TLSv1_1_enc_data();
-
-MCNAPI ::ssl3_enc_method& TLSv1_2_enc_data();
-
-MCNAPI ::ssl3_enc_method& TLSv1_3_enc_data();
-
-MCNAPI ::ssl3_enc_method& TLSv1_enc_data();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[58]> TS_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[40]> TS_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> Td0();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> Td1();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> Td2();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> Td3();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> Td4();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> Te0();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> Te1();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> Te2();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> Te3();
-
 MCNAPI ::std::unordered_map<
     ::TextProcessingEventOrigin,
     ::std::string,
     ::TextProcessingEventOriginEnumHasher,
-    ::std::equal_to<::TextProcessingEventOrigin>> const&
-TextProcessingEventOriginEnumMap();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> U0();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> U1();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> U2();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> U3();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[22]> UI_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[14]> UI_str_reasons();
+    ::std::equal_to<::TextProcessingEventOrigin>> const& TextProcessingEventOriginEnumMap();
 #endif
 
 MCNAPI uint const& UNINITIALIZED_BLOCK_NETWORKID();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> USERNOTICE_seq_tt();
-#endif
-
 MCNAPI ::std::array<::HashedString, 25> const& VanillaStructureFeatureTypes();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::conf_method_st& WIN32_method();
-#endif
 
 MCNAPI ::std::optional<::AllWorkerConfigurations>& WorkerConfigurations();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> X1();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> X2();
-
-MCNAPI ::file_handler_st& X509CRL_handler();
-
-MCNAPI ::file_handler_st& X509Certificate_handler();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[69]> X509V3_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[66]> X509V3_str_reasons();
-
-MCNAPI ::ASN1_TEMPLATE_st& X509_ALGORS_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> X509_ALGOR_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> X509_ATTRIBUTE_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[5]> X509_CERT_AUX_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& X509_CINF_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[10]> X509_CINF_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& X509_CRL_INFO_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[7]> X509_CRL_INFO_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& X509_CRL_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> X509_CRL_seq_tt();
-
-MCNAPI ::ASN1_TEMPLATE_st& X509_EXTENSIONS_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> X509_EXTENSION_seq_tt();
-
-MCNAPI ::ASN1_TEMPLATE_st& X509_NAME_ENTRIES_item_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> X509_NAME_ENTRY_seq_tt();
-
-MCNAPI ::ASN1_TEMPLATE_st& X509_NAME_INTERNAL_item_tt();
-
-MCNAPI ::ASN1_AUX_st& X509_PUBKEY_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> X509_PUBKEY_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& X509_REQ_INFO_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[4]> X509_REQ_INFO_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& X509_REQ_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> X509_REQ_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> X509_REVOKED_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> X509_SIG_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> X509_VAL_seq_tt();
-
-MCNAPI ::ASN1_AUX_st& X509_aux();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> X509_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[63]> X509_str_functs();
-
-MCNAPI ::std::add_lvalue_reference_t<::ERR_string_data_st const[39]> X509_str_reasons();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_ADB_TABLE_st const[3]> X9_62_CHARACTERISTIC_TWO_adbtbl();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> X9_62_CHARACTERISTIC_TWO_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> X9_62_CURVE_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_ADB_TABLE_st const[2]> X9_62_FIELDID_adbtbl();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> X9_62_FIELDID_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[3]> X9_62_PENTANOMIAL_seq_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::gf_s const[1]> ZERO();
-#endif
-
-#if defined(LL_PLAT_S)
-MCNAPI int& _Avx2WmemEnabled();
-
-MCNAPI int& _Avx2WmemEnabledWeakValue();
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI int& _Init_global_epoch();
-#endif
-
 #if defined(LL_PLAT_S)
 MCNAPI ::_tlgProvider_t& _Tlgg_hTraceLoggingProviderProv();
-
-MCNAPI ::_TraceLoggingMetadata_t& _TraceLoggingMetadata();
-
-MCNAPI uchar const& _TraceLoggingMetadataEnd();
 #endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[12][4]> _asn1_mon();
-
-MCNAPI ::bignum_st const& _bignum_const_2();
-
-MCNAPI ::bignum_st const& _bignum_dh1024_160_g();
-
-MCNAPI ::bignum_st const& _bignum_dh1024_160_p();
-
-MCNAPI ::bignum_st const& _bignum_dh1024_160_q();
-
-MCNAPI ::bignum_st const& _bignum_dh2048_224_g();
-
-MCNAPI ::bignum_st const& _bignum_dh2048_224_p();
-
-MCNAPI ::bignum_st const& _bignum_dh2048_224_q();
-
-MCNAPI ::bignum_st const& _bignum_dh2048_256_g();
-
-MCNAPI ::bignum_st const& _bignum_dh2048_256_p();
-
-MCNAPI ::bignum_st const& _bignum_dh2048_256_q();
-
-MCNAPI ::bignum_st const& _bignum_ffdhe2048_p();
-
-MCNAPI ::bignum_st const& _bignum_ffdhe3072_p();
-
-MCNAPI ::bignum_st const& _bignum_ffdhe4096_p();
-
-MCNAPI ::bignum_st const& _bignum_ffdhe6144_p();
-
-MCNAPI ::bignum_st const& _bignum_ffdhe8192_p();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[256]> _cp437_to_unicode();
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::vector<::std::string> const& _deprecatedComponentNames();
 
-MCNAPI ::std::add_lvalue_reference_t<uchar const[]> _dist_code();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[512]> _dist_code();
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::unordered_map<::std::string, ::ActorFilterGroup::LegacyMapping>& _environmentSubfilters();
 
-MCNAPI int& _fltused();
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI uchar const& _guard_dispatch_icall_nop();
 
 MCNAPI uchar const& _guard_xfg_dispatch_icall_nop();
-#endif
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::unordered_map<::std::string, ::ActorFilterGroup::LegacyMapping>& _legacyPredicates();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[]> _length_code();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> _length_code();
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::_RS5_IMAGE_LOAD_CONFIG_DIRECTORY64& _load_config_used();
-
-MCNAPI char& _tls_end();
-
-MCNAPI uint& _tls_index();
-
-MCNAPI char& _tls_start();
-
-MCNAPI ::_IMAGE_TLS_DIRECTORY64& _tls_used();
-
-MCNAPI ::std::add_lvalue_reference_t<::_zip_err_info const[25]> _zip_err_details();
-
-MCNAPI int const& _zip_err_details_count();
-
-MCNAPI ::std::add_lvalue_reference_t<::_zip_err_info const[]> _zip_err_str();
-
-MCNAPI int const& _zip_err_str_count();
-
-MCNAPI ::zip_source_file_operations& _zip_source_file_win32_named_ops();
-
-MCNAPI uint& add_all_ciphers();
-
-MCNAPI uint& add_all_digests();
-
-MCNAPI ::lhash_st_ADDED_OBJ*& added();
-
-MCNAPI ::evp_cipher_st& aes_128_cbc();
-
-MCNAPI ::evp_cipher_st& aes_128_ccm();
-
-MCNAPI ::evp_cipher_st& aes_128_cfb();
-
-MCNAPI ::evp_cipher_st& aes_128_cfb1();
-
-MCNAPI ::evp_cipher_st& aes_128_cfb8();
-
-MCNAPI ::evp_cipher_st& aes_128_ctr();
-
-MCNAPI ::evp_cipher_st& aes_128_ecb();
-
-MCNAPI ::evp_cipher_st& aes_128_gcm();
-
-MCNAPI ::evp_cipher_st& aes_128_ocb();
-
-MCNAPI ::evp_cipher_st& aes_128_ofb();
-
-MCNAPI ::evp_cipher_st& aes_128_wrap();
-
-MCNAPI ::evp_cipher_st& aes_128_wrap_pad();
-
-MCNAPI ::evp_cipher_st& aes_128_xts();
-
-MCNAPI ::evp_cipher_st& aes_192_cbc();
-
-MCNAPI ::evp_cipher_st& aes_192_ccm();
-
-MCNAPI ::evp_cipher_st& aes_192_cfb();
-
-MCNAPI ::evp_cipher_st& aes_192_cfb1();
-
-MCNAPI ::evp_cipher_st& aes_192_cfb8();
-
-MCNAPI ::evp_cipher_st& aes_192_ctr();
-
-MCNAPI ::evp_cipher_st& aes_192_ecb();
-
-MCNAPI ::evp_cipher_st& aes_192_gcm();
-
-MCNAPI ::evp_cipher_st& aes_192_ocb();
-
-MCNAPI ::evp_cipher_st& aes_192_ofb();
-
-MCNAPI ::evp_cipher_st& aes_192_wrap();
-
-MCNAPI ::evp_cipher_st& aes_192_wrap_pad();
-
-MCNAPI ::evp_cipher_st& aes_256_cbc();
-
-MCNAPI ::evp_cipher_st& aes_256_ccm();
-
-MCNAPI ::evp_cipher_st& aes_256_cfb();
-
-MCNAPI ::evp_cipher_st& aes_256_cfb1();
-
-MCNAPI ::evp_cipher_st& aes_256_cfb8();
-
-MCNAPI ::evp_cipher_st& aes_256_ctr();
-
-MCNAPI ::evp_cipher_st& aes_256_ecb();
-
-MCNAPI ::evp_cipher_st& aes_256_gcm();
-
-MCNAPI ::evp_cipher_st& aes_256_ocb();
-
-MCNAPI ::evp_cipher_st& aes_256_ofb();
-
-MCNAPI ::evp_cipher_st& aes_256_wrap();
-
-MCNAPI ::evp_cipher_st& aes_256_wrap_pad();
-
-MCNAPI ::evp_cipher_st& aes_256_xts();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> aes_inv_sbox();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> aes_sbox();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::evp_cipher_st& aesni_128_cbc();
-
-MCNAPI ::evp_cipher_st& aesni_128_cbc_hmac_sha1_cipher();
-
-MCNAPI ::evp_cipher_st& aesni_128_cbc_hmac_sha256_cipher();
-
-MCNAPI ::evp_cipher_st& aesni_128_ccm();
-
-MCNAPI ::evp_cipher_st& aesni_128_cfb();
-
-MCNAPI ::evp_cipher_st& aesni_128_cfb1();
-
-MCNAPI ::evp_cipher_st& aesni_128_cfb8();
-
-MCNAPI ::evp_cipher_st& aesni_128_ctr();
-
-MCNAPI ::evp_cipher_st& aesni_128_ecb();
-
-MCNAPI ::evp_cipher_st& aesni_128_gcm();
-
-MCNAPI ::evp_cipher_st& aesni_128_ocb();
-
-MCNAPI ::evp_cipher_st& aesni_128_ofb();
-
-MCNAPI ::evp_cipher_st& aesni_128_xts();
-
-MCNAPI ::evp_cipher_st& aesni_192_cbc();
-
-MCNAPI ::evp_cipher_st& aesni_192_ccm();
-
-MCNAPI ::evp_cipher_st& aesni_192_cfb();
-
-MCNAPI ::evp_cipher_st& aesni_192_cfb1();
-
-MCNAPI ::evp_cipher_st& aesni_192_cfb8();
-
-MCNAPI ::evp_cipher_st& aesni_192_ctr();
-
-MCNAPI ::evp_cipher_st& aesni_192_ecb();
-
-MCNAPI ::evp_cipher_st& aesni_192_gcm();
-
-MCNAPI ::evp_cipher_st& aesni_192_ocb();
-
-MCNAPI ::evp_cipher_st& aesni_192_ofb();
-
-MCNAPI ::evp_cipher_st& aesni_256_cbc();
-
-MCNAPI ::evp_cipher_st& aesni_256_cbc_hmac_sha1_cipher();
-
-MCNAPI ::evp_cipher_st& aesni_256_cbc_hmac_sha256_cipher();
-
-MCNAPI ::evp_cipher_st& aesni_256_ccm();
-
-MCNAPI ::evp_cipher_st& aesni_256_cfb();
-
-MCNAPI ::evp_cipher_st& aesni_256_cfb1();
-
-MCNAPI ::evp_cipher_st& aesni_256_cfb8();
-
-MCNAPI ::evp_cipher_st& aesni_256_ctr();
-
-MCNAPI ::evp_cipher_st& aesni_256_ecb();
-
-MCNAPI ::evp_cipher_st& aesni_256_gcm();
-
-MCNAPI ::evp_cipher_st& aesni_256_ocb();
-
-MCNAPI ::evp_cipher_st& aesni_256_ofb();
-
-MCNAPI ::evp_cipher_st& aesni_256_xts();
 #endif
 
 MCNAPI ::std::add_lvalue_reference_t<char const* [19]> agentCommandNames();
-
-#if !defined(LL_PLAT_A)
-MCNAPI int& allow_customize();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[15]> allzeroes();
-
-MCNAPI ::stack_st_EVP_PKEY_ASN1_METHOD*& app_methods();
-
-MCNAPI ::stack_st_EVP_PKEY_METHOD*& app_pkey_methods();
-
-MCNAPI ::evp_cipher_st& aria_128_cbc();
-
-MCNAPI ::evp_cipher_st& aria_128_ccm();
-
-MCNAPI ::evp_cipher_st& aria_128_cfb1();
-
-MCNAPI ::evp_cipher_st& aria_128_cfb128();
-
-MCNAPI ::evp_cipher_st& aria_128_cfb8();
-
-MCNAPI ::evp_cipher_st& aria_128_ctr();
-
-MCNAPI ::evp_cipher_st& aria_128_ecb();
-
-MCNAPI ::evp_cipher_st& aria_128_gcm();
-
-MCNAPI ::evp_cipher_st& aria_128_ofb();
-
-MCNAPI ::evp_cipher_st& aria_192_cbc();
-
-MCNAPI ::evp_cipher_st& aria_192_ccm();
-
-MCNAPI ::evp_cipher_st& aria_192_cfb1();
-
-MCNAPI ::evp_cipher_st& aria_192_cfb128();
-
-MCNAPI ::evp_cipher_st& aria_192_cfb8();
-
-MCNAPI ::evp_cipher_st& aria_192_ctr();
-
-MCNAPI ::evp_cipher_st& aria_192_ecb();
-
-MCNAPI ::evp_cipher_st& aria_192_gcm();
-
-MCNAPI ::evp_cipher_st& aria_192_ofb();
-
-MCNAPI ::evp_cipher_st& aria_256_cbc();
-
-MCNAPI ::evp_cipher_st& aria_256_ccm();
-
-MCNAPI ::evp_cipher_st& aria_256_cfb1();
-
-MCNAPI ::evp_cipher_st& aria_256_cfb128();
-
-MCNAPI ::evp_cipher_st& aria_256_cfb8();
-
-MCNAPI ::evp_cipher_st& aria_256_ctr();
-
-MCNAPI ::evp_cipher_st& aria_256_ecb();
-
-MCNAPI ::evp_cipher_st& aria_256_gcm();
-
-MCNAPI ::evp_cipher_st& aria_256_ofb();
-
-MCNAPI ::std::add_lvalue_reference_t<::ASN1_TEMPLATE_st const[2]> asn1_int_oct_seq_tt();
-
-MCNAPI uint& async();
-
-MCNAPI int& async_inited();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar[35]> atod_max_digits_table();
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::string const& axolotlAdultBodyString();
@@ -22371,293 +20929,9 @@ MCNAPI ::std::string const& axolotlAdultBodyString();
 MCNAPI ::std::string const& axolotlBabyBodyString();
 
 MCNAPI ::std::vector<::std::string> const& axolotlColorTable();
-
-MCNAPI ::ASN1_TEMPLATE_st& bag_default_tt();
-
-MCNAPI uint& base();
 #endif
 
 MCNAPI ::std::string const& base64_chars();
-
-MCNAPI ::std::add_lvalue_reference_t<int const[30]> base_dist();
-
-#if !defined(LL_PLAT_A)
-MCNAPI int& base_inited();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<int const[29]> base_length();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[12]> beginstr();
-
-MCNAPI ::evp_cipher_st& bf_cbc();
-
-MCNAPI ::evp_cipher_st& bf_cfb64();
-
-MCNAPI ::evp_cipher_st& bf_ecb();
-
-MCNAPI ::bf_key_st& bf_init();
-
-MCNAPI ::evp_cipher_st& bf_ofb();
-
-MCNAPI ::ASN1_PRIMITIVE_FUNCS_st& bignum_pf();
-
-MCNAPI void*& bio_lookup_lock();
-
-MCNAPI uint& bio_type_init();
-
-MCNAPI void*& bio_type_lock();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<char[1025]> bit_string();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uchar[8]> bitmask_end_values();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar[8]> bitmask_start_values();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[19]> bl_order();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[8]> blake2b_IV();
-
-MCNAPI ::evp_md_st& blake2b_md();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[12][16]> blake2b_sigma();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[8]> blake2s_IV();
-
-MCNAPI ::evp_md_st& blake2s_md();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[10][16]> blake2s_sigma();
-
-MCNAPI ::bignum_st const& bn_generator_19();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[1]> bn_generator_19_value();
-
-MCNAPI ::bignum_st const& bn_generator_2();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[1]> bn_generator_2_value();
-
-MCNAPI ::bignum_st const& bn_generator_5();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[1]> bn_generator_5_value();
-
-MCNAPI ::bignum_st const& bn_group_1024();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[16]> bn_group_1024_value();
-
-MCNAPI ::bignum_st const& bn_group_1536();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[24]> bn_group_1536_value();
-
-MCNAPI ::bignum_st const& bn_group_2048();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[32]> bn_group_2048_value();
-
-MCNAPI ::bignum_st const& bn_group_3072();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[48]> bn_group_3072_value();
-
-MCNAPI ::bignum_st const& bn_group_4096();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[64]> bn_group_4096_value();
-
-MCNAPI ::bignum_st const& bn_group_6144();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[96]> bn_group_6144_value();
-
-MCNAPI ::bignum_st const& bn_group_8192();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[128]> bn_group_8192_value();
-
-MCNAPI int& bn_limit_bits();
-
-MCNAPI int& bn_limit_bits_high();
-
-MCNAPI int& bn_limit_bits_low();
-
-MCNAPI int& bn_limit_bits_mont();
-
-MCNAPI int& bn_limit_num();
-
-MCNAPI int& bn_limit_num_high();
-
-MCNAPI int& bn_limit_num_low();
-
-MCNAPI int& bn_limit_num_mont();
-
-MCNAPI ::std::add_lvalue_reference_t<::evp_pbe_st const[29]> builtin_pbe();
-
-MCNAPI int& call_malloc_debug();
-
-MCNAPI ::evp_cipher_st& camellia_128_cbc();
-
-MCNAPI ::evp_cipher_st& camellia_128_cfb();
-
-MCNAPI ::evp_cipher_st& camellia_128_cfb1();
-
-MCNAPI ::evp_cipher_st& camellia_128_cfb8();
-
-MCNAPI ::evp_cipher_st& camellia_128_ctr();
-
-MCNAPI ::evp_cipher_st& camellia_128_ecb();
-
-MCNAPI ::evp_cipher_st& camellia_128_ofb();
-
-MCNAPI ::evp_cipher_st& camellia_192_cbc();
-
-MCNAPI ::evp_cipher_st& camellia_192_cfb();
-
-MCNAPI ::evp_cipher_st& camellia_192_cfb1();
-
-MCNAPI ::evp_cipher_st& camellia_192_cfb8();
-
-MCNAPI ::evp_cipher_st& camellia_192_ctr();
-
-MCNAPI ::evp_cipher_st& camellia_192_ecb();
-
-MCNAPI ::evp_cipher_st& camellia_192_ofb();
-
-MCNAPI ::evp_cipher_st& camellia_256_cbc();
-
-MCNAPI ::evp_cipher_st& camellia_256_cfb();
-
-MCNAPI ::evp_cipher_st& camellia_256_cfb1();
-
-MCNAPI ::evp_cipher_st& camellia_256_cfb8();
-
-MCNAPI ::evp_cipher_st& camellia_256_ctr();
-
-MCNAPI ::evp_cipher_st& camellia_256_ecb();
-
-MCNAPI ::evp_cipher_st& camellia_256_ofb();
-
-MCNAPI ::std::add_lvalue_reference_t<::ENGINE_CMD_DEFN_st const[15]> capi_cmd_defns();
-
-MCNAPI ::dsa_method*& capi_dsa_method();
-
-MCNAPI int& capi_idx();
-
-MCNAPI ::rsa_meth_st*& capi_rsa_method();
-
-MCNAPI int const& case_change();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[58]> case_conv_ext();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[378]> case_conv_table1();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[378]> case_conv_table2();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::evp_cipher_st& cast5_cbc();
-
-MCNAPI ::evp_cipher_st& cast5_cfb64();
-
-MCNAPI ::evp_cipher_st& cast5_ecb();
-
-MCNAPI ::evp_cipher_st& cast5_ofb();
-
-MCNAPI ::ASN1_PRIMITIVE_FUNCS_st& cbignum_pf();
-
-MCNAPI int& cert_capi_idx();
-
-MCNAPI ::evp_cipher_st& chacha20();
-
-MCNAPI ::evp_cipher_st& chacha20_poly1305();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[3]> char_range_d();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[21]> char_range_s();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const* const[3]> char_range_table();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[9]> char_range_w();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::ASN1_TEMPLATE_st& char_two_def_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[128]> char_type();
-
-MCNAPI ::std::add_lvalue_reference_t<::ssl_cipher_st const[76]> cipher_aliases();
-
-MCNAPI ::st_engine_table*& cipher_table();
-
-MCNAPI ::stack_st_ENGINE_CLEANUP_ITEM*& cleanup_stack();
-
-MCNAPI ::evp_pkey_asn1_method_st& cmac_asn1_meth();
-
-MCNAPI ::evp_pkey_method_st& cmac_pkey_meth();
-
-MCNAPI ::ASN1_TEMPLATE_st& cms_default_tt();
-
-MCNAPI ::X509V3_CONF_METHOD_st& conf_lhash_method();
-
-MCNAPI ::ossl_init_settings_st const*& conf_settings();
-
-MCNAPI uint& config();
-
-MCNAPI int& config_inited();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::config_s const[10]> configuration_table();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> crc_big_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[4][256]> crc_braid_big_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[4][256]> crc_braid_table();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint const[8][256]> crc_braid_table();
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> crc_table();
-
-MCNAPI ::std::add_lvalue_reference_t<::BIT_STRING_BITNAME_st[11]> crl_reasons();
-#endif
-
-MCNAPI ::srtp_crypto_kernel_t& crypto_kernel();
-
-#if !defined(LL_PLAT_A)
-MCNAPI uint& ctxkey();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[128]> ctype_char_map();
-
-MCNAPI ::std::add_lvalue_reference_t<::curve448_point_s const[1]> curve448_point_identity();
-
-MCNAPI ::curve448_precomputed_s const*& curve448_precomputed_base();
-
-MCNAPI ::curve448_precomputed_s& curve448_precomputed_base_table();
-
-MCNAPI ::std::add_lvalue_reference_t<::curve448_scalar_s const[1]> curve448_scalar_one();
-
-MCNAPI ::std::add_lvalue_reference_t<::curve448_scalar_s const[1]> curve448_scalar_zero();
-
-MCNAPI ::std::add_lvalue_reference_t<::niels_s const (*)[1]> curve448_wnaf_base();
-
-MCNAPI ::std::add_lvalue_reference_t<::niels_s const[32][1]> curve448_wnaf_base_table();
-
-MCNAPI ::std::add_lvalue_reference_t<::_ec_list_element_st const[82]> curve_list();
-
-MCNAPI ::std::add_lvalue_reference_t<int const[10]> d();
-
-MCNAPI ::std::add_lvalue_reference_t<int const[10]> d2();
-
-MCNAPI ::evp_cipher_st& d_xcbc_cipher();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[128]> data_ascii2bin();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[65]> data_bin2ascii();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<char const[22]> day_names();
 
 MCNAPI ::std::add_lvalue_reference_t<uint const[2][12]> daysUntilMonthTable();
 
@@ -22665,136 +20939,6 @@ MCNAPI ::std::add_lvalue_reference_t<uint const[64]> daysUntilYearTable();
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::mutex& debugUtilMutex();
-
-MCNAPI ::JSMallocFunctions& def_malloc_funcs();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::JSMallocFunctions const& def_malloc_funcs();
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[4]> def_xG();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[4]> def_yG();
-
-MCNAPI ::conf_method_st*& default_CONF_method();
-
-MCNAPI ::dh_method const*& default_DH_method();
-
-MCNAPI ::dsa_method const*& default_DSA_method();
-
-MCNAPI ::dso_meth_st*& default_DSO_meth();
-
-MCNAPI ::rand_meth_st const*& default_RAND_meth();
-
-MCNAPI ::rsa_meth_st const*& default_RSA_meth();
-
-MCNAPI ::ui_method_st const*& default_UI_meth();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> default_aiv();
-
-MCNAPI ::x509_crl_method_st const*& default_crl_method();
-
-MCNAPI ::ec_key_method_st const*& default_ec_key_meth();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[8]> default_iv();
-
-MCNAPI ::conf_method_st& default_method();
-
-MCNAPI ::asn1_pctx_st& default_pctx();
-
-MCNAPI ::std::add_lvalue_reference_t<::X509_VERIFY_PARAM_st const[5]> default_table();
-
-MCNAPI ::std::add_lvalue_reference_t<int (*)(int, ::x509_st*, int)> default_trust();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[64]> default_zeros();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<char const[68]> deflate_copyright();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::evp_cipher_st& des3_wrap();
-
-MCNAPI ::evp_cipher_st& des_cbc();
-
-MCNAPI ::evp_cipher_st& des_cfb1();
-
-MCNAPI ::evp_cipher_st& des_cfb64();
-
-MCNAPI ::evp_cipher_st& des_cfb8();
-
-MCNAPI ::evp_cipher_st& des_ecb();
-
-MCNAPI ::evp_cipher_st& des_ede3_cbc();
-
-MCNAPI ::evp_cipher_st& des_ede3_cfb1();
-
-MCNAPI ::evp_cipher_st& des_ede3_cfb64();
-
-MCNAPI ::evp_cipher_st& des_ede3_cfb8();
-
-MCNAPI ::evp_cipher_st& des_ede3_ecb();
-
-MCNAPI ::evp_cipher_st& des_ede3_ofb();
-
-MCNAPI ::evp_cipher_st& des_ede_cbc();
-
-MCNAPI ::evp_cipher_st& des_ede_cfb64();
-
-MCNAPI ::evp_cipher_st& des_ede_ecb();
-
-MCNAPI ::evp_cipher_st& des_ede_ofb();
-
-MCNAPI ::evp_cipher_st& des_ofb();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[8][64]> des_skb();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[16]> dh1024_160_g();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[16]> dh1024_160_p();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[3]> dh1024_160_q();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[32]> dh2048_224_g();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[32]> dh2048_224_p();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[4]> dh2048_224_q();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[32]> dh2048_256_g();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[32]> dh2048_256_p();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[4]> dh2048_256_q();
-
-MCNAPI ::evp_pkey_asn1_method_st& dh_asn1_meth();
-
-MCNAPI ::dh_method& dh_ossl();
-
-MCNAPI ::evp_pkey_method_st& dh_pkey_meth();
-
-MCNAPI ::st_engine_table*& dh_table();
-
-MCNAPI ::evp_pkey_asn1_method_st& dhx_asn1_meth();
-
-MCNAPI ::evp_pkey_method_st& dhx_pkey_meth();
-
-MCNAPI ::st_engine_table*& digest_table();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<char const[36]> digits();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[35]> digits_per_limb_table();
-
-MCNAPI uint& disabled_auth_mask();
-
-MCNAPI uint& disabled_enc_mask();
-
-MCNAPI uint& disabled_mac_mask();
-
-MCNAPI uint& disabled_mkey_mask();
 #endif
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& discoveryEnvironmentLabels();
@@ -22805,125 +20949,13 @@ MCNAPI ::std::unordered_map<::std::string, ::DiscoveryEnvironment> const& discov
 
 MCNAPI ::std::unordered_map<::DiscoveryEnvironment, ::std::string> const& discoveryEnvironments();
 
-#if !defined(LL_PLAT_A)
-MCNAPI int& do_bio_lookup_init_ossl_ret_();
-
-MCNAPI int& do_bio_type_init_ossl_ret_();
-
-MCNAPI int& do_engine_lock_init_ossl_ret_();
-
-MCNAPI int& do_err_strings_init_ossl_ret_();
-
-MCNAPI int& do_ex_data_init_ossl_ret_();
-
-MCNAPI int& do_load_builtin_compressions_ossl_ret_();
-
-MCNAPI int& do_rand_drbg_init_ossl_ret_();
-
-MCNAPI int& do_rand_init_ossl_ret_();
-
-MCNAPI int& do_registry_init_ossl_ret_();
-
-MCNAPI int& do_store_init_ossl_ret_();
-
-MCNAPI ::rand_drbg_method_st& drbg_ctr_meth();
-
-MCNAPI ::std::add_lvalue_reference_t<::evp_pkey_asn1_method_st const[5]> dsa_asn1_meths();
-
-MCNAPI int& dsa_capi_idx();
-
-MCNAPI ::evp_pkey_method_st& dsa_pkey_meth();
-
-MCNAPI ::st_engine_table*& dsa_table();
-
-MCNAPI ::dso_meth_st& dso_meth_win32();
-
-MCNAPI ::std::add_lvalue_reference_t<::version_info const[4]> dtls_version_table();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar[35]> dtoa_max_digits_table();
-
-#if !defined(LL_PLAT_A)
-MCNAPI int const& dummy_nid();
-#endif
-
 MCNAPI int const& dynamicPropertyThresholdMB();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ENGINE_CMD_DEFN_st const[8]> dynamic_cmd_defns();
-
-MCNAPI int& dynamic_ex_data_idx();
-#endif
 
 #if defined(LL_PLAT_S)
 MCNAPI ::std::vector<::std::pair<::std::string, ::std::string>> const& earlierVersions();
 #endif
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::evp_pkey_method_st& ec_pkey_meth();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[5]> eccurves_default();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[3]> ecformats_default();
-
-MCNAPI ::evp_pkey_asn1_method_st& eckey_asn1_meth();
-
-MCNAPI ::std::add_lvalue_reference_t<::P256_POINT_AFFINE const[37][64]> ecp_nistz256_precomputed();
-
-MCNAPI ::evp_pkey_asn1_method_st& ecx25519_asn1_meth();
-
-MCNAPI ::evp_pkey_method_st& ecx25519_pkey_meth();
-
-MCNAPI ::evp_pkey_asn1_method_st& ecx448_asn1_meth();
-
-MCNAPI ::evp_pkey_method_st& ecx448_pkey_meth();
-
-MCNAPI ::evp_pkey_asn1_method_st& ed25519_asn1_meth();
-
-MCNAPI ::evp_pkey_method_st& ed25519_pkey_meth();
-
-MCNAPI ::evp_pkey_asn1_method_st& ed448_asn1_meth();
-
-MCNAPI ::evp_pkey_method_st& ed448_pkey_meth();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[10]> endstr();
-
-MCNAPI uint& engine_capi();
-
-MCNAPI char const*& engine_capi_id();
-
-MCNAPI char const*& engine_capi_name();
-
-MCNAPI ::engine_st*& engine_dyn_list_head();
-
-MCNAPI ::engine_st*& engine_dyn_list_tail();
-
-MCNAPI uint& engine_dynamic();
-
-MCNAPI char const*& engine_dynamic_id();
-
-MCNAPI char const*& engine_dynamic_name();
-
-MCNAPI char const*& engine_e_rdrand_id();
-
-MCNAPI char const*& engine_e_rdrand_name();
-
-MCNAPI ::engine_st*& engine_list_head();
-
-MCNAPI ::engine_st*& engine_list_tail();
-
-MCNAPI uint& engine_lock_init();
-
-MCNAPI uint& engine_openssl();
-
-MCNAPI char const*& engine_openssl_id();
-
-MCNAPI char const*& engine_openssl_name();
-
-MCNAPI uint& engine_padlock();
-
-MCNAPI uint& engine_rdrand();
-
 MCNAPI ::std::add_lvalue_reference_t<uint[]> englishCharacterFrequencies();
 #endif
 
@@ -22932,32 +20964,6 @@ MCNAPI ::std::add_lvalue_reference_t<uint[256]> englishCharacterFrequencies();
 #endif
 
 #if !defined(LL_PLAT_A)
-MCNAPI int& err_do_init_ossl_ret_();
-
-MCNAPI uint& err_init();
-
-MCNAPI uint& err_string_init();
-
-MCNAPI void*& err_string_lock();
-
-MCNAPI uint& err_thread_local();
-
-MCNAPI int& error_loaded();
-
-MCNAPI ::std::add_lvalue_reference_t<::ex_callbacks_st[16]> ex_data();
-
-MCNAPI uint& ex_data_init();
-
-MCNAPI void*& ex_data_lock();
-
-MCNAPI ::std::add_lvalue_reference_t<::extensions_definition_st const[26]> ext_defs();
-
-MCNAPI ::stack_st_X509V3_EXT_METHOD*& ext_list();
-
-MCNAPI ::std::add_lvalue_reference_t<int[3]> ext_nid_list();
-
-MCNAPI int*& ext_nids();
-
 MCNAPI ::srtp_auth_type_t& external_hmac();
 #endif
 
@@ -22965,45 +20971,7 @@ MCNAPI ::srtp_auth_type_t& external_hmac();
 MCNAPI ::srtp_auth_type_t const& external_hmac();
 #endif
 
-MCNAPI ::std::add_lvalue_reference_t<int const[19]> extra_blbits();
-
-MCNAPI ::std::add_lvalue_reference_t<int const[30]> extra_dbits();
-
-MCNAPI ::std::add_lvalue_reference_t<int const[29]> extra_lbits();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[32]> ffdhe2048_p();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[48]> ffdhe3072_p();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[64]> ffdhe4096_p();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[96]> ffdhe6144_p();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[128]> ffdhe8192_p();
-
-MCNAPI ::ASN1_TEMPLATE_st& fieldID_def_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<::file_handler_st const* [7]> file_handlers();
-
-MCNAPI ::ossl_store_loader_st& file_loader();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[256]> fixed_invtbl8();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<void (*)(void*, char const*, int)> free_impl();
-
-MCNAPI int& free_type();
-#endif
-
 MCNAPI ::std::add_lvalue_reference_t<::std::string const[12]> fullMonthStrings();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[4]> func_kind_to_class_id();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::engine_st*& funct_ref();
-#endif
 
 #if defined(LL_PLAT_S)
 MCNAPI ::std::vector<::std::string>& gAreaFilters();
@@ -23028,18 +20996,10 @@ MCNAPI ::std::vector<::ChunkPos> const& gPrimaryClientTickingChunksOffsetList();
 #if defined(LL_PLAT_S)
 MCNAPI ::std::vector<::std::string>& gPriorityFilters();
 
-MCNAPI ::_tlgProvider_t const* const& g_hTraceLoggingProvider();
-
 MCNAPI ::std::add_lvalue_reference_t<void* (*)(uint64, uint)> g_memAllocFunc();
 
 MCNAPI ::std::add_lvalue_reference_t<void (*)(void*, uint)> g_memFreeFunc();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[3]> g_probable_mtu();
-#endif
-
-#if defined(LL_PLAT_S)
 MCNAPI ::HCTraceImplArea& g_traceHTTPCLIENT();
 
 MCNAPI ::HCTraceImplArea& g_traceWEBSOCKET();
@@ -23049,56 +21009,6 @@ MCNAPI ::HCTraceImplArea& g_traceWEBSOCKET();
 MCNAPI ::_RTL_CONDITION_VARIABLE& g_tss_cv();
 
 MCNAPI ::_RTL_SRWLOCK& g_tss_srw();
-
-MCNAPI void*& global_engine_lock();
-
-MCNAPI uint& global_mask();
-
-MCNAPI ::evp_pkey_method_st& hkdf_pkey_meth();
-
-MCNAPI ::evp_pkey_asn1_method_st& hmac_asn1_meth();
-
-MCNAPI ::evp_pkey_method_st& hmac_pkey_meth();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> hrrrandom();
-
-MCNAPI ::evp_cipher_st& idea_cbc();
-
-MCNAPI ::evp_cipher_st& idea_cfb64();
-
-MCNAPI ::evp_cipher_st& idea_ecb();
-
-MCNAPI ::evp_cipher_st& idea_ofb();
-
-MCNAPI ::std::add_lvalue_reference_t<::implementation[1]> implementations();
-
-MCNAPI uint64& implementations_size();
-
-MCNAPI ::in6_addr& in6addr_any();
-
-MCNAPI ::in6_addr& in6addr_loopback();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<char const[47]> inflate_copyright();
-
-#if !defined(LL_PLAT_A)
-MCNAPI void*& init_lock();
-
-MCNAPI ::stack_st_ENGINE*& initialized_engines();
-
-MCNAPI ::stack_st_CONF_IMODULE*& initialized_modules();
-
-MCNAPI ::x509_crl_method_st& int_crl_meth();
-
-MCNAPI int& int_err_library_number();
-
-MCNAPI ::lhash_st_ERR_STRING_DATA*& int_error_hash();
-
-MCNAPI char const*& int_no_description();
-
-MCNAPI int& internal_static_hack();
-
-MCNAPI int volatile& intr_signal();
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -23106,195 +21016,7 @@ MCNAPI ::std::add_lvalue_reference_t<float[256]> inverse_db_table();
 #endif
 
 #if !defined(LL_PLAT_A)
-MCNAPI int& is_a_tty();
-
 MCNAPI bool& is_initialized_as_dll();
-
-MCNAPI ::JSClassExoticMethods& js_arguments_exotic_methods();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::JSClassExoticMethods const& js_arguments_exotic_methods();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_array_buffer_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_array_buffer_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[4]> js_array_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_array_iterator_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[39]> js_array_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSClassShortDef const[9]> js_async_class_def();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_async_from_sync_iterator_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_async_function_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_async_generator_function_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[4]> js_async_generator_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_async_iterator_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[2058]> js_atom_init();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSValue (*[3])(::JSContext*, ::JSObject*, uint, void*)> js_autoinit_func_table();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_bigint_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_bigint_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_boolean_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[24]> js_dataview_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_date_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[47]> js_date_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_error_proto_funcs();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::JSClassShortDef const[1]> js_finrec_class_def();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_finrec_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[7]> js_function_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_generator_function_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[4]> js_generator_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[14]> js_global_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_iterator_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_json_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_json_obj();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_map_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_map_iterator_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[12]> js_map_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[6]> js_map_proto_funcs_count();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const* const[6]> js_map_proto_funcs_ptr();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[44]> js_math_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_math_obj();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::JSClassExoticMethods& js_module_ns_exotic_methods();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::JSClassExoticMethods const& js_module_ns_exotic_methods();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[14]> js_number_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[6]> js_number_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[24]> js_object_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[11]> js_object_proto_funcs();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint const[10]> js_pow_dec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[20]> js_pow_dec();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[8]> js_promise_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[4]> js_promise_proto_funcs();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::JSClassShortDef const[1]> js_proxy_class_def();
-
-MCNAPI ::JSClassExoticMethods& js_proxy_exotic_methods();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::JSClassExoticMethods const& js_proxy_exotic_methods();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_proxy_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[14]> js_reflect_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_reflect_obj();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_regexp_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[18]> js_regexp_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_regexp_string_iterator_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_set_iterator_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[11]> js_set_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_shared_array_buffer_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_shared_array_buffer_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSClassShortDef const[43]> js_std_class_def();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::JSClassExoticMethods& js_string_exotic_methods();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::JSClassExoticMethods const& js_string_exotic_methods();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_string_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_string_iterator_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[52]> js_string_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_string_proto_normalize();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_symbol_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[5]> js_symbol_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_typed_array_base_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[36]> js_typed_array_base_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[5]> js_weak_map_proto_funcs();
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[4]> js_weak_set_proto_funcs();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::JSClassShortDef const[1]> js_weakref_class_def();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_weakref_proto_funcs();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ge_precomp const[32][8]> k25519Precomp();
-
-MCNAPI int64 const& kBottom21Bits();
-
-MCNAPI int64 const& kBottom25Bits();
-
-MCNAPI int64 const& kBottom26Bits();
 
 MCNAPI ::std::add_lvalue_reference_t<uint const[256]> kByteExtensionTable();
 #endif
@@ -23462,58 +21184,6 @@ MCNAPI ::std::add_lvalue_reference_t<uint const[256]> kStrideExtensionTable2();
 
 MCNAPI ::std::add_lvalue_reference_t<uint const[256]> kStrideExtensionTable3();
 
-MCNAPI int64 const& kTop38Bits();
-
-MCNAPI int64 const& kTop39Bits();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::YuvConstants const& kYuv2020Constants();
-
-MCNAPI ::YuvConstants const& kYuvF709Constants();
-
-MCNAPI ::YuvConstants const& kYuvH709Constants();
-
-MCNAPI ::YuvConstants const& kYuvI601Constants();
-
-MCNAPI ::YuvConstants const& kYuvJPEGConstants();
-
-MCNAPI ::YuvConstants const& kYuvV2020Constants();
-
-MCNAPI ::YuvConstants const& kYvu2020Constants();
-
-MCNAPI ::YuvConstants const& kYvuF709Constants();
-
-MCNAPI ::YuvConstants const& kYvuH709Constants();
-
-MCNAPI ::YuvConstants const& kYvuI601Constants();
-
-MCNAPI ::YuvConstants const& kYvuJPEGConstants();
-
-MCNAPI ::YuvConstants const& kYvuV2020Constants();
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> key_table();
-
-MCNAPI ::std::add_lvalue_reference_t<::BIT_STRING_BITNAME_st[10]> key_usage_type_table();
-
-MCNAPI ::std::add_lvalue_reference_t<::SRP_gN_st[7]> knowngN();
-
-MCNAPI ::sigalg_lookup_st& legacy_rsa_sigalg();
-
-MCNAPI int& lib_code();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[1186]> ln_objs();
-
-MCNAPI uint& load_crypto_nodelete();
-
-MCNAPI uint& load_crypto_strings();
-
-MCNAPI int& load_crypto_strings_inited();
-
-MCNAPI ::lhash_st_OSSL_STORE_LOADER*& loader_register();
-
 MCNAPI ::DurationFieldKeys const& localizedAbbreviated1CharKeys();
 
 MCNAPI ::DurationFieldKeys const& localizedAbbreviated3CharKeys();
@@ -23521,59 +21191,7 @@ MCNAPI ::DurationFieldKeys const& localizedAbbreviated3CharKeys();
 MCNAPI ::DurationFieldKeys const& localizedNotAbbreviatedCharKeys();
 #endif
 
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> lre_ctype_bits();
-
 MCNAPI ::std::add_lvalue_reference_t<int const[9][2]> mColorVariations();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<void* (*)(uint64, char const*, int)> malloc_impl();
-
-MCNAPI ::rand_drbg_st*& master_drbg();
-
-MCNAPI uint& master_reseed_interval();
-
-MCNAPI int64& master_reseed_time_interval();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<short const[35]> max_exponent();
-
-#if !defined(LL_PLAT_A)
-MCNAPI int const& max_nodes();
-
-MCNAPI ::evp_md_st& md4_md();
-
-MCNAPI ::evp_md_st& md5_md();
-
-MCNAPI ::evp_md_st& md5_sha1_md();
-
-MCNAPI ::evp_md_st& mdc2_md();
-
-MCNAPI ::bio_method_st& mem_method();
-
-MCNAPI ::bio_method_st& methods_asn1();
-
-MCNAPI ::bio_method_st& methods_b64();
-
-MCNAPI ::bio_method_st& methods_buffer();
-
-MCNAPI ::bio_method_st& methods_enc();
-
-MCNAPI ::bio_method_st& methods_filep();
-
-MCNAPI ::bio_method_st& methods_md();
-
-MCNAPI ::bio_method_st& methods_sockp();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<short const[35]> min_exponent();
-
-#if !defined(LL_PLAT_A)
-MCNAPI int const& min_nodes();
-
-MCNAPI ::std::add_lvalue_reference_t<int const[5]> minbits_table();
-#endif
-
-MCNAPI ::srtp_debug_module_t& mod_srtp();
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::_onexit_table_t& module_local_at_quick_exit_table();
@@ -23585,128 +21203,12 @@ MCNAPI bool& module_local_atexit_table_initialized();
 
 MCNAPI ::std::add_lvalue_reference_t<::std::string const[12]> monthStrings();
 
-MCNAPI ::std::add_lvalue_reference_t<int const[12]> month_days();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[37]> month_names();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[35]> mul_log2_radix_table();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::evp_cipher_st& n_cipher();
-
-MCNAPI ::stack_st_NAME_FUNCS*& name_funcs_stack();
-
-MCNAPI ::lhash_st_OBJ_NAME*& names_lh();
-
-MCNAPI int& names_type_num();
-
-MCNAPI ::std::add_lvalue_reference_t<char const* const[8]> native_error_name();
-
-MCNAPI ::X509V3_CONF_METHOD_st& nconf_method();
-
-MCNAPI int& new_nid();
-
-MCNAPI ::std::add_lvalue_reference_t<::tls_group_info_st const[30]> nid_list();
-
-MCNAPI ::std::add_lvalue_reference_t<::asn1_object_st const[1195]> nid_objs();
-
-MCNAPI ::std::add_lvalue_reference_t<::EC_NIST_NAME[15]> nist_curves();
-
-MCNAPI ::std::add_lvalue_reference_t<::BIT_STRING_BITNAME_st[9]> ns_cert_type_table();
-
-MCNAPI ::evp_md_st& null_md();
-#endif
-
-#if defined(LL_PLAT_S)
-MCNAPI ::bio_method_st& null_method();
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI int& o_names_init_ossl_ret_();
-
-MCNAPI void*& obj_lock();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[1071]> obj_objs();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> odd_parity();
-#endif
-
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::add_lvalue_reference_t<uchar[4]> ogg_page_header();
 #endif
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[40]> one();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::JSOpCode const[268]> opcode_info();
-
-#if !defined(LL_PLAT_A)
-MCNAPI int& openssl_configured();
-
-MCNAPI ::dsa_method& openssl_dsa_meth();
-
-MCNAPI ::ec_key_method_st& openssl_ec_key_method();
-
-MCNAPI ::zip_win32_file_operations& ops_utf16();
-
-MCNAPI ::zip_source_file_operations& ops_win32_read();
-
-MCNAPI int& ossl_init_add_all_ciphers_ossl_ret_();
-
-MCNAPI int& ossl_init_add_all_digests_ossl_ret_();
-
-MCNAPI int& ossl_init_async_ossl_ret_();
-
-MCNAPI int& ossl_init_base_ossl_ret_();
-
-MCNAPI int& ossl_init_config_ossl_ret_();
-
-MCNAPI int& ossl_init_engine_capi_ossl_ret_();
-
-MCNAPI int& ossl_init_engine_dynamic_ossl_ret_();
-
-MCNAPI int& ossl_init_engine_openssl_ossl_ret_();
-
-MCNAPI int& ossl_init_engine_padlock_ossl_ret_();
-
-MCNAPI int& ossl_init_engine_rdrand_ossl_ret_();
-
-MCNAPI int& ossl_init_load_crypto_nodelete_ossl_ret_();
-
-MCNAPI int& ossl_init_load_crypto_strings_ossl_ret_();
-
-MCNAPI int& ossl_init_load_ssl_strings_ossl_ret_();
-
-MCNAPI int& ossl_init_register_atexit_ossl_ret_();
-
-MCNAPI int& ossl_init_ssl_base_ossl_ret_();
-
-MCNAPI int& ossl_init_zlib_ossl_ret_();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[29]> ossl_pers_string();
-
-MCNAPI ::ASN1_TEMPLATE_st& p7default_tt();
-
-MCNAPI ::stack_st_X509_VERIFY_PARAM*& param_table();
-
-MCNAPI ::file_handler_st& params_handler();
-
-MCNAPI ::stack_st_EVP_PBE_CTL*& pbe_algs();
-
-MCNAPI ::st_engine_table*& pkey_asn1_meth_table();
-
-MCNAPI ::st_engine_table*& pkey_meth_table();
-
 MCNAPI ::std::unordered_map<int, ::std::unordered_map<int, bool>> const& playerPermissionLayouts();
-
-MCNAPI ::ASN1_TEMPLATE_st& policydefault_tt();
-
-MCNAPI ::evp_pkey_asn1_method_st& poly1305_asn1_meth();
-
-MCNAPI ::evp_pkey_method_st& poly1305_pkey_meth();
-
-MCNAPI uint& poolkey();
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -23715,40 +21217,10 @@ MCNAPI ::std::add_lvalue_reference_t<::ContainerPopulationData const[5]> populat
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<int (*)()> post_pgo_initializer();
-#endif
 
-MCNAPI ::std::add_lvalue_reference_t<uint const[13]> pow5_inv_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[17]> pow5_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> pow5h_table();
-
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<int (*)()> pre_c_initializer();
 
 MCNAPI ::std::add_lvalue_reference_t<void (*)()> pre_cpp_initializer();
-
-MCNAPI ::std::add_lvalue_reference_t<::curve448_scalar_s const[1]> precomputed_scalarmul_adjustment();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[2048]> primes();
-
-MCNAPI uint& private_drbg();
-
-MCNAPI ::std::add_lvalue_reference_t<char[80]> prompt_string();
-
-MCNAPI uint& public_drbg();
-
-MCNAPI ::evp_cipher_st& r2_40_cbc_cipher();
-
-MCNAPI ::evp_cipher_st& r2_64_cbc_cipher();
-
-MCNAPI ::evp_cipher_st& r4_40_cipher();
-
-MCNAPI ::evp_cipher_st& r4_cipher();
-
-MCNAPI ::evp_cipher_st& r4_hmac_md5_cipher();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[35]> radix_base_table();
 #endif
 
 MCNAPI ::std::add_lvalue_reference_t<void* (*)(uint64, char const*, uint)> rakMalloc_Ex();
@@ -23756,80 +21228,6 @@ MCNAPI ::std::add_lvalue_reference_t<void* (*)(uint64, char const*, uint)> rakMa
 MCNAPI ::std::add_lvalue_reference_t<void* (*)(void*, uint64, char const*, uint)> rakRealloc_Ex();
 
 #if !defined(LL_PLAT_A)
-MCNAPI uint& rand_drbg_flags();
-
-MCNAPI uint& rand_drbg_init();
-
-MCNAPI int& rand_drbg_type();
-
-MCNAPI uint const& rand_drbg_used_flags();
-
-MCNAPI void*& rand_engine_lock();
-
-MCNAPI uint& rand_init();
-
-MCNAPI int& rand_inited();
-
-MCNAPI ::rand_meth_st& rand_meth();
-
-MCNAPI void*& rand_meth_lock();
-
-MCNAPI int& rand_nonce_count();
-
-MCNAPI void*& rand_nonce_lock();
-
-MCNAPI ::st_engine_table*& rand_table();
-
-MCNAPI ::evp_cipher_st& rc2_cbc();
-
-MCNAPI ::evp_cipher_st& rc2_cfb64();
-
-MCNAPI ::evp_cipher_st& rc2_ecb();
-
-MCNAPI ::evp_cipher_st& rc2_ofb();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[10]> rcon();
-
-MCNAPI ::rand_meth_st& rdrand_meth();
-
-MCNAPI ::std::add_lvalue_reference_t<void* (*)(void*, uint64, char const*, int)> realloc_impl();
-
-MCNAPI ::std::add_lvalue_reference_t<::BIT_STRING_BITNAME_st const[10]> reason_flags();
-
-MCNAPI uint& register_atexit();
-
-MCNAPI uint& registry_init();
-
-MCNAPI void*& registry_lock();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::REOpCode const[29]> reopcode_info();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::evp_md_st& ripemd160_md();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[44]> rope_bucket_len();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<wchar_t const[54]> rsa_aes_cspname();
-
-MCNAPI ::std::add_lvalue_reference_t<::evp_pkey_asn1_method_st const[2]> rsa_asn1_meths();
-
-MCNAPI int& rsa_capi_idx();
-
-MCNAPI ::std::add_lvalue_reference_t<wchar_t const[47]> rsa_enh_cspname();
-
-MCNAPI ::rsa_meth_st& rsa_pkcs1_ossl_meth();
-
-MCNAPI ::evp_pkey_method_st& rsa_pkey_meth();
-
-MCNAPI ::evp_pkey_asn1_method_st& rsa_pss_asn1_meth();
-
-MCNAPI ::evp_pkey_method_st& rsa_pss_pkey_meth();
-
-MCNAPI ::st_engine_table*& rsa_table();
-
 MCNAPI ::std::string const& sExpectedAudience();
 #endif
 
@@ -23848,608 +21246,12 @@ MCNAPI ::std::atomic<uint>& s_AsyncLibGlobalStateCount();
 #endif
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::ASN1_TEMPLATE_st& safebag_default_tt();
-
-MCNAPI ::std::add_lvalue_reference_t<void (*[32])(int)> savsig();
-
-MCNAPI ::std::add_lvalue_reference_t<::curve448_scalar_s const[1]> sc_p();
-
-MCNAPI ::std::add_lvalue_reference_t<::curve448_scalar_s const[1]> sc_r2();
-
-MCNAPI ::evp_pkey_method_st& scrypt_pkey_meth();
-
-MCNAPI ::bio_method_st& secmem_method();
-
-MCNAPI ::evp_cipher_st& seed_cbc();
-
-MCNAPI ::evp_cipher_st& seed_cfb128();
-
-MCNAPI ::evp_cipher_st& seed_ecb();
-
-MCNAPI ::evp_cipher_st& seed_ofb();
-
-MCNAPI int& set_err_thread_local();
-
-MCNAPI ::evp_md_st& sha1_md();
-
-MCNAPI ::evp_md_st& sha224_md();
-
-MCNAPI ::evp_md_st& sha256_md();
-
-MCNAPI ::evp_md_st& sha384_md();
-
-MCNAPI ::evp_md_st& sha512_224_md();
-
-MCNAPI ::evp_md_st& sha512_256_md();
-
-MCNAPI ::evp_md_st& sha512_md();
-
-MCNAPI ::stack_st_nid_triple*& sig_app();
-
-MCNAPI ::std::add_lvalue_reference_t<::sigalg_lookup_st const[26]> sigalg_lookup_tbl();
-
-MCNAPI ::std::add_lvalue_reference_t<::nid_triple const[48]> sigoid_srt();
-
-MCNAPI ::std::add_lvalue_reference_t<::nid_triple const* const[43]> sigoid_srt_xref();
-
-MCNAPI ::stack_st_nid_triple*& sigx_app();
-
-MCNAPI ::evp_pkey_asn1_method_st& siphash_asn1_meth();
-
-MCNAPI ::evp_pkey_method_st& siphash_pkey_meth();
-
-MCNAPI uint& slave_reseed_interval();
-
-MCNAPI int64& slave_reseed_time_interval();
-
-MCNAPI ::evp_pkey_asn1_method_st& sm2_asn1_meth();
-
-MCNAPI ::evp_pkey_method_st& sm2_pkey_meth();
-
-MCNAPI ::evp_md_st& sm3_md();
-
-MCNAPI ::evp_cipher_st& sm4_cbc();
-
-MCNAPI ::evp_cipher_st& sm4_cfb128();
-
-MCNAPI ::evp_cipher_st& sm4_ctr_mode();
-
-MCNAPI ::evp_cipher_st& sm4_ecb();
-
-MCNAPI ::evp_cipher_st& sm4_ofb();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[1186]> sn_objs();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[7762]> so();
-
-MCNAPI ::std::add_lvalue_reference_t<int const[10]> sqrtm1();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[128]> srpdata_ascii2bin();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[65]> srpdata_bin2ascii();
-
-MCNAPI ::srtp_cipher_test_case_t& srtp_aes_gcm_128_test_case_0();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_gcm_128_test_case_0();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[20]> srtp_aes_gcm_128_test_case_0_aad();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[76]> srtp_aes_gcm_128_test_case_0_ciphertext();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar[12]> srtp_aes_gcm_128_test_case_0_iv();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[28]> srtp_aes_gcm_128_test_case_0_key();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[60]> srtp_aes_gcm_128_test_case_0_plaintext();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t& srtp_aes_gcm_128_test_case_0a();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_gcm_128_test_case_0a();
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t& srtp_aes_gcm_256_test_case_0();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_gcm_256_test_case_0();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[20]> srtp_aes_gcm_256_test_case_0_aad();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[76]> srtp_aes_gcm_256_test_case_0_ciphertext();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar[12]> srtp_aes_gcm_256_test_case_0_iv();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[44]> srtp_aes_gcm_256_test_case_0_key();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[60]> srtp_aes_gcm_256_test_case_0_plaintext();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t& srtp_aes_gcm_256_test_case_0a();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_gcm_256_test_case_0a();
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_type_t& srtp_aes_icm_128();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_type_t const& srtp_aes_icm_128();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<char const[29]> srtp_aes_icm_128_description();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t& srtp_aes_icm_128_test_case_0();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_icm_128_test_case_0();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> srtp_aes_icm_128_test_case_0_ciphertext();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[30]> srtp_aes_icm_128_test_case_0_key();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar[16]> srtp_aes_icm_128_test_case_0_nonce();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> srtp_aes_icm_128_test_case_0_plaintext();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t& srtp_aes_icm_192_test_case_0();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_icm_192_test_case_0();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> srtp_aes_icm_192_test_case_0_ciphertext();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[38]> srtp_aes_icm_192_test_case_0_key();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar[16]> srtp_aes_icm_192_test_case_0_nonce();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> srtp_aes_icm_192_test_case_0_plaintext();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_type_t& srtp_aes_icm_256();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_type_t const& srtp_aes_icm_256();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<char const[29]> srtp_aes_icm_256_description();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t& srtp_aes_icm_256_test_case_0();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_icm_256_test_case_0();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> srtp_aes_icm_256_test_case_0_ciphertext();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[46]> srtp_aes_icm_256_test_case_0_key();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar[16]> srtp_aes_icm_256_test_case_0_nonce();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> srtp_aes_icm_256_test_case_0_plaintext();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::_iobuf*& srtp_err_file();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<void (*)(::srtp_err_reporting_level_t, char const*)> srtp_err_report_handler();
-
-MCNAPI ::std::add_lvalue_reference_t<void (*)(::srtp_event_data_t*)> srtp_event_handler();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_auth_type_t& srtp_hmac();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_auth_type_t const& srtp_hmac();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<char const[35]> srtp_hmac_description();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_auth_test_case_t& srtp_hmac_test_case_0();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_auth_test_case_t const& srtp_hmac_test_case_0();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[8]> srtp_hmac_test_case_0_data();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[20]> srtp_hmac_test_case_0_key();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[20]> srtp_hmac_test_case_0_tag();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::srtp_protection_profile_st[5]> srtp_known_profiles();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<void (*)(::srtp_log_level_t, char const*, void*)> srtp_log_handler();
-
-#if !defined(LL_PLAT_A)
-MCNAPI void*& srtp_log_handler_data();
-#endif
-
-MCNAPI ::srtp_debug_module_t& srtp_mod_aes_icm();
-
-MCNAPI ::srtp_debug_module_t& srtp_mod_alloc();
-
-MCNAPI ::srtp_debug_module_t& srtp_mod_auth();
-
-MCNAPI ::srtp_debug_module_t& srtp_mod_cipher();
-
-MCNAPI ::srtp_debug_module_t& srtp_mod_crypto_kernel();
-
-MCNAPI ::srtp_debug_module_t& srtp_mod_hmac();
-
-MCNAPI ::srtp_debug_module_t& srtp_mod_sha1();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_auth_type_t& srtp_null_auth();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_auth_type_t const& srtp_null_auth();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<char const[29]> srtp_null_auth_description();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_auth_test_case_t& srtp_null_auth_test_case_0();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_auth_test_case_t const& srtp_null_auth_test_case_0();
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_type_t& srtp_null_cipher();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_type_t const& srtp_null_cipher();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<char const[12]> srtp_null_cipher_description();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t& srtp_null_cipher_test_0();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::srtp_cipher_test_case_t const& srtp_null_cipher_test_0();
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::ssl_cipher_st[164]> ssl3_ciphers();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[48]> ssl3_pad_1();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[48]> ssl3_pad_2();
-
-MCNAPI ::std::add_lvalue_reference_t<::ssl_cipher_st[2]> ssl3_scsvs();
-
-MCNAPI ::ssl3_enc_method& ssl3_undef_enc_method();
-
-MCNAPI uint& ssl_base();
-
-MCNAPI int& ssl_base_inited();
-
-MCNAPI ::std::add_lvalue_reference_t<::SSL_CERT_LOOKUP const[9]> ssl_cert_info();
-
-MCNAPI ::std::add_lvalue_reference_t<::evp_cipher_st const* [22]> ssl_cipher_methods();
-
-MCNAPI ::std::add_lvalue_reference_t<::ssl_cipher_table const[9]> ssl_cipher_table_auth();
-
-MCNAPI ::std::add_lvalue_reference_t<::ssl_cipher_table const[22]> ssl_cipher_table_cipher();
-
-MCNAPI ::std::add_lvalue_reference_t<::ssl_cipher_table const[10]> ssl_cipher_table_kx();
-
-MCNAPI ::std::add_lvalue_reference_t<::ssl_cipher_table const[12]> ssl_cipher_table_mac();
-
-MCNAPI ::std::add_lvalue_reference_t<::ssl_switch_tbl const[22]> ssl_cmd_switches();
-
-MCNAPI ::stack_st_SSL_COMP*& ssl_comp_methods();
-
-MCNAPI ::std::add_lvalue_reference_t<::ssl_conf_cmd_tbl const[48]> ssl_conf_cmds();
-
-MCNAPI ::std::add_lvalue_reference_t<::evp_md_st const* [12]> ssl_digest_methods();
-
-MCNAPI uint& ssl_load_builtin_comp_once();
-
-MCNAPI ::std::add_lvalue_reference_t<int[12]> ssl_mac_pkey_id();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64[12]> ssl_mac_secret_size();
-
-MCNAPI ::ssl_conf_name_st*& ssl_names();
-
-MCNAPI uint64& ssl_names_count();
-
-MCNAPI uint& ssl_strings();
-
-MCNAPI int& ssl_strings_inited();
-
-MCNAPI int volatile& ssl_x509_store_ctx_idx();
-
-MCNAPI int& ssl_x509_store_ctx_init_ossl_ret_();
-
-MCNAPI uint& ssl_x509_store_ctx_once();
-
-MCNAPI ::stack_st_ASN1_STRING_TABLE*& stable();
-
-MCNAPI ::std::add_lvalue_reference_t<::v3_ext_method const* [47]> standard_exts();
-
-MCNAPI ::std::add_lvalue_reference_t<::evp_pkey_method_st const* [18]> standard_methods();
-
-MCNAPI ::static_tree_desc_s& static_bl_desc();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::static_tree_desc_s const& static_bl_desc();
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::static_tree_desc_s& static_d_desc();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::static_tree_desc_s const& static_d_desc();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::ct_data_s const[30]> static_dtree();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::static_tree_desc_s& static_l_desc();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::static_tree_desc_s const& static_l_desc();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<::ct_data_s const[288]> static_ltree();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::ossl_init_stop_st*& stop_handlers();
-
-MCNAPI int& stopped();
-
-MCNAPI uint& store_init();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[2]> suiteb_curves();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[2]> suiteb_sigalgs();
-
-MCNAPI ::stack_st_CONF_MODULE*& supported_modules();
-
-MCNAPI uint& table_flags();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[32]> tag2bit();
-
-MCNAPI ::std::add_lvalue_reference_t<schar const[31]> tag2nbyte();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[7]> tailstr();
-
-MCNAPI ::std::add_lvalue_reference_t<::asn1_string_table_st const[27]> tbl_standard();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[8]> tls11downgrade();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[26]> tls12_sigalgs();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[8]> tls12downgrade();
-
-MCNAPI ::std::add_lvalue_reference_t<::ssl_cipher_st[5]> tls13_ciphers();
-
-MCNAPI ::evp_pkey_method_st& tls1_prf_pkey_meth();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[9]> tls_default_sigalg();
-
-MCNAPI ::std::add_lvalue_reference_t<::TLS_FEATURE_NAME[2]> tls_feature_tbl();
-
-MCNAPI ::std::add_lvalue_reference_t<::version_info const[6]> tls_version_table();
-
 MCNAPI ::std::vector<::std::string> const& tropicalFishBodyTable();
 
 MCNAPI ::std::vector<::std::string> const& tropicalFishColorTable();
 
 MCNAPI ::std::vector<::TropicalFishInfo> const& tropicalFishSchoolTable();
-
-MCNAPI ::std::add_lvalue_reference_t<::x509_trust_st[8]> trstandard();
-
-MCNAPI ::stack_st_X509_TRUST*& trtable();
-
-MCNAPI ::_iobuf*& tty_in();
-
-MCNAPI uint& tty_new();
-
-MCNAPI uint& tty_orig();
-
-MCNAPI ::_iobuf*& tty_out();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[40]> two80();
 #endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[11]> typed_array_size_log2();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::ui_method_st& ui_null();
-
-MCNAPI ::ui_method_st& ui_openssl();
-
-MCNAPI ::ASN1_PRIMITIVE_FUNCS_st& uint32_pf();
-
-MCNAPI ::ASN1_PRIMITIVE_FUNCS_st& uint64_pf();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[87]> unicode_cc_index();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[916]> unicode_cc_table();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[965]> unicode_comp_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[9451]> unicode_decomp_data();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[709]> unicode_decomp_table1();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[709]> unicode_decomp_table2();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[8]> unicode_gc_mask_table();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[660]> unicode_gc_name_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[4070]> unicode_gc_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[5]> unicode_prop_ASCII_Hex_Digit_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[10]> unicode_prop_Bidi_Control_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[173]> unicode_prop_Bidi_Mirrored_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[72]> unicode_prop_Case_Ignorable_index();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[764]> unicode_prop_Case_Ignorable_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[18]> unicode_prop_Cased1_index();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[193]> unicode_prop_Cased1_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[29]> unicode_prop_Changes_When_Casefolded1_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[450]> unicode_prop_Changes_When_NFKC_Casefolded1_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[22]> unicode_prop_Changes_When_Titlecased1_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[58]> unicode_prop_Dash_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[51]> unicode_prop_Default_Ignorable_Code_Point_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[23]> unicode_prop_Deprecated_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[438]> unicode_prop_Diacritic_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[28]> unicode_prop_Emoji_Component_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[71]> unicode_prop_Emoji_Modifier_Base_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> unicode_prop_Emoji_Modifier_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[144]> unicode_prop_Emoji_Presentation_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[238]> unicode_prop_Emoji_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[156]> unicode_prop_Extended_Pictographic_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[111]> unicode_prop_Extender_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[12]> unicode_prop_Hex_Digit_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[28]> unicode_prop_Hyphen_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[8]> unicode_prop_IDS_Binary_Operator_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> unicode_prop_IDS_Trinary_Operator_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> unicode_prop_IDS_Unary_Operator_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[66]> unicode_prop_ID_Continue1_index();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[695]> unicode_prop_ID_Continue1_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[108]> unicode_prop_ID_Start_index();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[1133]> unicode_prop_ID_Start_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[72]> unicode_prop_Ideographic_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> unicode_prop_Join_Control_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[15]> unicode_prop_Logical_Order_Exception_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[16]> unicode_prop_Modifier_Combining_Mark_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[71]> unicode_prop_Noncharacter_Code_Point_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[443]> unicode_prop_Other_Alphabetic_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> unicode_prop_Other_Default_Ignorable_Code_Point_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[112]> unicode_prop_Other_Grapheme_Extend_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[22]> unicode_prop_Other_ID_Continue_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[11]> unicode_prop_Other_ID_Start_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[69]> unicode_prop_Other_Lowercase_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[200]> unicode_prop_Other_Math_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[15]> unicode_prop_Other_Uppercase_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[58]> unicode_prop_Pattern_Syntax_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[11]> unicode_prop_Pattern_White_Space_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[19]> unicode_prop_Prepended_Concatenation_Mark_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[31]> unicode_prop_Quotation_Mark_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[9]> unicode_prop_Radical_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> unicode_prop_Regional_Indicator_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[213]> unicode_prop_Sentence_Terminal_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[79]> unicode_prop_Soft_Dotted_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[264]> unicode_prop_Terminal_Punctuation_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[48]> unicode_prop_Unified_Ideograph_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[13]> unicode_prop_Variation_Selector_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[22]> unicode_prop_White_Space_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[23]> unicode_prop_XID_Continue1_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[31]> unicode_prop_XID_Start1_table();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[52]> unicode_prop_len_table();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[1144]> unicode_prop_name_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const* const[52]> unicode_prop_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[1253]> unicode_script_ext_table();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[2475]> unicode_script_name_table();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[2803]> unicode_script_table();
-
-#if !defined(LL_PLAT_A)
-MCNAPI int& use_aes_csp();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[5]> utf8_first_code_mask();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[5]> utf8_min_code();
 
 MCNAPI ::std::add_lvalue_reference_t<int const[22500]> utf8proc_combinations();
 
@@ -24461,132 +21263,10 @@ MCNAPI ::std::add_lvalue_reference_t<ushort const[4352]> utf8proc_stage1table();
 
 MCNAPI ::std::add_lvalue_reference_t<ushort const[23296]> utf8proc_stage2table();
 
-MCNAPI ::std::add_lvalue_reference_t<schar const[256]> utf8proc_utf8class();
-
 MCNAPI ::std::add_lvalue_reference_t<::Vec3 const[16]> uvMask();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::v3_ext_method& v3_addr();
-
-MCNAPI ::v3_ext_method& v3_akey_id();
-
-MCNAPI ::std::add_lvalue_reference_t<::v3_ext_method const[3]> v3_alt();
-
-MCNAPI ::v3_ext_method& v3_asid();
-
-MCNAPI ::v3_ext_method& v3_bcons();
-
-MCNAPI ::v3_ext_method& v3_cpols();
-
-MCNAPI ::v3_ext_method& v3_crl_hold();
-
-MCNAPI ::v3_ext_method& v3_crl_invdate();
-
-MCNAPI ::v3_ext_method& v3_crl_num();
-
-MCNAPI ::v3_ext_method& v3_crl_reason();
-
-MCNAPI ::v3_ext_method& v3_crld();
-
-MCNAPI ::std::add_lvalue_reference_t<::v3_ext_method const[3]> v3_ct_scts();
-
-MCNAPI ::v3_ext_method& v3_delta_crl();
-
-MCNAPI ::v3_ext_method& v3_ext_admission();
-
-MCNAPI ::v3_ext_method& v3_ext_ku();
-
-MCNAPI ::v3_ext_method& v3_freshest_crl();
-
-MCNAPI ::v3_ext_method& v3_idp();
-
-MCNAPI ::v3_ext_method& v3_info();
-
-MCNAPI ::v3_ext_method& v3_inhibit_anyp();
-
-MCNAPI ::v3_ext_method& v3_key_usage();
-
-MCNAPI ::v3_ext_method& v3_name_constraints();
-
-MCNAPI ::std::add_lvalue_reference_t<::v3_ext_method const[8]> v3_ns_ia5_list();
-
-MCNAPI ::v3_ext_method& v3_nscert();
-
-MCNAPI ::v3_ext_method& v3_ocsp_accresp();
-
-MCNAPI ::v3_ext_method& v3_ocsp_acutoff();
-
-MCNAPI ::v3_ext_method& v3_ocsp_crlid();
-
-MCNAPI ::v3_ext_method& v3_ocsp_nocheck();
-
-MCNAPI ::v3_ext_method& v3_ocsp_nonce();
-
-MCNAPI ::v3_ext_method& v3_ocsp_serviceloc();
-
-MCNAPI ::v3_ext_method& v3_pci();
-
-MCNAPI ::v3_ext_method& v3_pkey_usage_period();
-
-MCNAPI ::v3_ext_method& v3_policy_constraints();
-
-MCNAPI ::v3_ext_method& v3_policy_mappings();
-
-MCNAPI ::v3_ext_method& v3_sinfo();
-
-MCNAPI ::v3_ext_method& v3_skey_id();
-
-MCNAPI ::v3_ext_method& v3_sxnet();
-
-MCNAPI ::v3_ext_method& v3_tls_feature();
-
-MCNAPI uint64 const& value_2();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[16][8]> weak_keys();
-
-MCNAPI ::evp_md_st& whirlpool_md();
-
 MCNAPI uint const& wildcardHash();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[8]> wrap_iv();
-
-MCNAPI int& wsa_init_done();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[32]> x2n_table();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::x509_lookup_method_st& x509_dir_lookup();
-
-MCNAPI ::x509_lookup_method_st& x509_file_lookup();
-
-MCNAPI ::ASN1_EXTERN_FUNCS_st& x509_name_ff();
-
-MCNAPI ::std::add_lvalue_reference_t<::x509err2alert_st const[41]> x509table();
-
-MCNAPI ::stack_st_X509_PURPOSE*& xptable();
-
-MCNAPI ::std::add_lvalue_reference_t<::x509_purpose_st[9]> xstandard();
-#endif
-
-MCNAPI ::std::add_lvalue_reference_t<char* const[10]> z_errmsg();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> zero();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[8]> zeroes();
-#endif
-
-MCNAPI ::zip_compression_algorithm& zip_algorithm_deflate_compress();
-
-MCNAPI ::zip_compression_algorithm& zip_algorithm_deflate_decompress();
-
-#if !defined(LL_PLAT_A)
-MCNAPI uint& zlib();
-
-MCNAPI int& zlib_inited();
-
-MCNAPI ::comp_method_st& zlib_method_nozlib();
 #endif
 
 #if defined(LL_PLAT_C)
@@ -24608,8 +21288,6 @@ MCNAPI ::std::array<::LayoutVariableType, 11> const& AllLayoutVariableTypes();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI uint& AmdPowerXpressRequestHighPerformance();
-
 MCNAPI ::mce::Color const& BAD_COST_COLOR();
 
 MCNAPI ::std::string_view const& BASE_TIMESTAMP_KEY();
@@ -24641,10 +21319,6 @@ MCNAPI ::bx::ErrorResult& BX_ERROR_READERWRITER_OPEN();
 MCNAPI ::bx::ErrorResult& BX_ERROR_READERWRITER_READ();
 
 MCNAPI ::bx::ErrorResult& BX_ERROR_READERWRITER_WRITE();
-
-MCNAPI ::std::add_lvalue_reference_t<uint[256]> BZ2_crc32Table();
-
-MCNAPI ::std::add_lvalue_reference_t<int[512]> BZ2_rNums();
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -24679,8 +21353,6 @@ MCNAPI ::std::string const& CONTENT_SECTION_TEXT();
 MCNAPI int const& CONTROL_HEADER_PRIORITY();
 
 MCNAPI ::std::string const& CREATIVE_MODE_FEATURE();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[12]> D50_nCIEXYZ();
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -24834,20 +21506,12 @@ MCNAPI ::dragon::materials::MaterialUniformName const& MatTexture();
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::SemVersionConstant const& MaxSupportedBlockDataFormatVersion();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI uint& NvOptimusEnablement();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::string const& OUTLINE_COLOR_FIELD_NAME();
 
 MCNAPI ::std::string const& PARTIAL_DOWNLOAD_FILE_EXT();
 
 MCNAPI ::std::string const& PLAYFAB_ONESTORE_PLATFORMNAME();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> Pop_Push_Count();
 
 MCNAPI ::std::add_lvalue_reference_t<::std::pair<::ProcessState, ::std::string> const[9]> ProcessStateStringLookups();
 #endif
@@ -24926,34 +21590,10 @@ MCNAPI ::std::string const& TRIALWORLDS_TRANSFER_TOFULLGAME_FEATURE();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[20]> VANILLA_ACHIEVEMENT_TAG();
 
-MCNAPI char const* const& WINRT_version();
-
 MCNAPI ::std::string const& XBOXLIVE_FEATURE();
 
-MCNAPI ::std::add_lvalue_reference_t<char[36]> _XBLD_GRDK_BUILD_260402();
-
-MCNAPI ::std::add_lvalue_reference_t<char[34]> _XBLD_GRDK_EDITION_260402();
-
-MCNAPI ::std::add_lvalue_reference_t<char[119]> _XBLD_GRDK_MSCVER_260402();
-
-MCNAPI ::std::add_lvalue_reference_t<char[49]> _XBLD_GRDK_NAME_260402();
-
-MCNAPI ::std::add_lvalue_reference_t<char[53]> _XBLD_GRDK_PRODUCTBUILDVER_FULL_260402();
-
-MCNAPI ::bdf_options_t_& _bdf_opts();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::bdf_property_t_ const[83]> _bdf_properties();
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::add_lvalue_reference_t<::std::pair<::std::string const, bool>[10]>
 _generalMultiplayerWarningStateInfoList();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[2048]> _kBrotliContextLookupTable();
-
-MCNAPI ::std::add_lvalue_reference_t<::BrotliPrefixCodeRange const[26]> _kBrotliPrefixCodeRanges();
 
 MCNAPI bool& _mi_cpu_has_fsrm();
 
@@ -24965,8 +21605,6 @@ MCNAPI ::mi_heap_s const& _mi_heap_empty();
 
 MCNAPI ::mi_heap_s& _mi_heap_main();
 
-MCNAPI ::std::add_lvalue_reference_t<int (*[1])()> _mi_msvc_initu();
-
 MCNAPI ::std::atomic<uint64>& _mi_numa_node_count();
 
 MCNAPI ::mi_page_s const& _mi_page_empty();
@@ -24975,14 +21613,6 @@ MCNAPI bool& _mi_process_is_initialized();
 
 MCNAPI ::mi_stats_s& _mi_stats_main();
 
-MCNAPI uint const& _num_bdf_properties();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[128]> a2i();
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::atomic<uint64>& abandoned();
 
 MCNAPI ::std::atomic<uint64>& abandoned_count();
@@ -24995,1734 +21625,6 @@ MCNAPI ::std::atomic<uint64>& abandoned_visited_count();
 
 MCNAPI ::std::add_lvalue_reference_t<::bgfx::CheckerboardActions const[20]> actions();
 
-MCNAPI ::AF_StyleClassRec_& af_adlm_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_adlm_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_adlm_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_adlm_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_adlm_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_adlm_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_arab_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_arab_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[20]> af_arab_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_arab_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_arab_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[7]> af_arab_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_armn_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_armn_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_armn_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_armn_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_armn_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_armn_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_AutoHinter_InterfaceRec_& af_autofitter_interface();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_AutoHinter_InterfaceRec_ const& af_autofitter_interface();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_avst_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_avst_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_avst_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_avst_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_avst_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_avst_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_bamu_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_bamu_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_bamu_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_bamu_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_bamu_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_bamu_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_beng_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_beng_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[7]> af_beng_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_beng_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_beng_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_beng_uniranges();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[5531]> af_blue_strings();
-
-MCNAPI ::std::add_lvalue_reference_t<::AF_Blue_StringRec_ const[265]> af_blue_stringsets();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_buhd_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_buhd_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_buhd_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_buhd_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_buhd_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_buhd_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cakm_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cakm_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_cakm_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_cakm_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_cakm_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_cakm_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cans_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cans_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_cans_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_cans_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_cans_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_cans_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cari_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cari_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_cari_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_cari_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_cari_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_cari_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cher_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cher_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_cher_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_cher_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_cher_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_cher_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_WritingSystemClassRec_& af_cjk_writing_system_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_WritingSystemClassRec_ const& af_cjk_writing_system_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_copt_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_copt_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_copt_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_copt_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_copt_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_copt_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cprt_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cprt_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_cprt_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_cprt_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_cprt_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_cprt_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cyrl_c2cp_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cyrl_c2cp_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cyrl_c2sc_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cyrl_c2sc_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cyrl_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cyrl_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[5]> af_cyrl_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cyrl_ordn_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cyrl_ordn_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cyrl_pcap_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cyrl_pcap_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_cyrl_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_cyrl_script_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cyrl_sinf_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cyrl_sinf_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cyrl_smcp_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cyrl_smcp_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cyrl_subs_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cyrl_subs_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cyrl_sups_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cyrl_sups_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_cyrl_titl_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_cyrl_titl_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[6]> af_cyrl_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_deva_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_deva_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[9]> af_deva_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_deva_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_deva_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[7]> af_deva_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_dsrt_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_dsrt_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_dsrt_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_dsrt_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_dsrt_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_dsrt_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_WritingSystemClassRec_& af_dummy_writing_system_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_WritingSystemClassRec_ const& af_dummy_writing_system_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_ethi_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_ethi_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_ethi_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_ethi_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_ethi_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[5]> af_ethi_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_geok_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_geok_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_geok_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_geok_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_geok_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_geok_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_geor_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_geor_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_geor_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_geor_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_geor_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_geor_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_glag_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_glag_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_glag_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_glag_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_glag_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_glag_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_goth_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_goth_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_goth_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_goth_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_goth_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_goth_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_grek_c2cp_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_grek_c2cp_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_grek_c2sc_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_grek_c2sc_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_grek_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_grek_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[8]> af_grek_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_grek_ordn_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_grek_ordn_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_grek_pcap_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_grek_pcap_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_grek_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_grek_script_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_grek_sinf_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_grek_sinf_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_grek_smcp_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_grek_smcp_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_grek_subs_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_grek_subs_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_grek_sups_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_grek_sups_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_grek_titl_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_grek_titl_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_grek_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_gujr_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_gujr_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[7]> af_gujr_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_gujr_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_gujr_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_gujr_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_guru_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_guru_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[6]> af_guru_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_guru_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_guru_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_guru_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_hani_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_hani_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_hani_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_hani_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_hani_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[34]> af_hani_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_hebr_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_hebr_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[6]> af_hebr_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_hebr_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_hebr_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_hebr_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_WritingSystemClassRec_& af_indic_writing_system_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_WritingSystemClassRec_ const& af_indic_writing_system_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_kali_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_kali_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_kali_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_kali_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_kali_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_kali_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_khmr_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_khmr_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[5]> af_khmr_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_khmr_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_khmr_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_khmr_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_khms_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_khms_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_khms_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_khms_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_khms_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_khms_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_knda_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_knda_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[7]> af_knda_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_knda_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_knda_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_knda_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_lao_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_lao_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_lao_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_lao_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_lao_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_lao_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_latb_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_latb_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_latb_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_latb_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_latb_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_latb_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_WritingSystemClassRec_& af_latin_writing_system_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_WritingSystemClassRec_ const& af_latin_writing_system_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_latn_c2cp_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_latn_c2cp_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_latn_c2sc_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_latn_c2sc_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_latn_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_latn_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[17]> af_latn_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_latn_ordn_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_latn_ordn_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_latn_pcap_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_latn_pcap_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_latn_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_latn_script_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_latn_sinf_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_latn_sinf_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_latn_smcp_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_latn_smcp_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_latn_subs_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_latn_subs_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_latn_sups_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_latn_sups_style_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_latn_titl_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_latn_titl_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[33]> af_latn_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_latp_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_latp_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_latp_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_latp_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_latp_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[14]> af_latp_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_limb_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_limb_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_limb_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_limb_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_limb_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_limb_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_lisu_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_lisu_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_lisu_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_lisu_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_lisu_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_lisu_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_medf_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_medf_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_medf_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_medf_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_medf_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_medf_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_mlym_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_mlym_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[5]> af_mlym_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_mlym_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_mlym_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_mlym_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_mong_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_mong_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_mong_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_mong_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_mong_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_mong_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_mymr_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_mymr_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[13]> af_mymr_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_mymr_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_mymr_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_mymr_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_nkoo_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_nkoo_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_nkoo_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_nkoo_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_nkoo_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_nkoo_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_none_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_none_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_none_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_none_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_none_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_none_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_olck_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_olck_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_olck_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_olck_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_olck_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_olck_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_orkh_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_orkh_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_orkh_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_orkh_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_orkh_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_orkh_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_orya_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_orya_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[7]> af_orya_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_orya_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_orya_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_orya_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_osge_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_osge_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_osge_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_osge_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_osge_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_osge_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_osma_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_osma_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_osma_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_osma_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_osma_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_osma_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_rohg_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_rohg_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_rohg_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_rohg_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_rohg_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_rohg_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_saur_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_saur_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_saur_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_saur_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_saur_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_saur_uniranges();
-
-MCNAPI ::std::add_lvalue_reference_t<::AF_ScriptClassRec_ const* const[61]> af_script_classes();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PropertiesRec_& af_service_properties();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PropertiesRec_ const& af_service_properties();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[2]> af_services();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_shaw_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_shaw_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_shaw_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_shaw_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_shaw_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_shaw_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_sinh_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_sinh_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_sinh_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_sinh_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_sinh_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_sinh_uniranges();
-
-MCNAPI ::std::add_lvalue_reference_t<::AF_StyleClassRec_ const* const[88]> af_style_classes();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_sund_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_sund_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_sund_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_sund_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_sund_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_sund_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_sylo_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_sylo_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[5]> af_sylo_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_sylo_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_sylo_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_sylo_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_taml_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_taml_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_taml_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_taml_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_taml_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_taml_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_tavt_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_tavt_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[6]> af_tavt_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_tavt_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_tavt_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_tavt_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_telu_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_telu_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[6]> af_telu_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_telu_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_telu_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_telu_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_tfng_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_tfng_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_tfng_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_tfng_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_tfng_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_tfng_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_thai_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_thai_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_thai_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_thai_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_thai_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_thai_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_tibt_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_tibt_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[10]> af_tibt_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_tibt_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_tibt_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_tibt_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_StyleClassRec_& af_vaii_dflt_style_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_StyleClassRec_ const& af_vaii_dflt_style_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_vaii_nonbase_uniranges();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AF_ScriptClassRec_& af_vaii_script_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AF_ScriptClassRec_ const& af_vaii_script_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_vaii_uniranges();
-
-MCNAPI ::std::add_lvalue_reference_t<::AF_WritingSystemClassRec_ const* const[5]> af_writing_system_classes();
-
-MCNAPI ::std::add_lvalue_reference_t<char const* const[74]> afm_key_table();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::AFM_Parser_FuncsRec_& afm_parser_funcs();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::AFM_Parser_FuncsRec_ const& afm_parser_funcs();
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::atomic<uint64>& aligned_base();
 
 MCNAPI ::HashedString const& alphaTestPassName();
@@ -26730,42 +21632,6 @@ MCNAPI ::HashedString const& alphaTestPassName();
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& autoUpdateModeLabels();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Module_Class_& autofit_module_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Module_Class_ const& autofit_module_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_CMap_ClassRec_& bdf_cmap_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_CMap_ClassRec_ const& bdf_cmap_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Driver_ClassRec_& bdf_driver_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Driver_ClassRec_ const& bdf_driver_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_BDFRec_& bdf_service_bdf();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_BDFRec_ const& bdf_service_bdf();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[3]> bdf_services();
 #endif
 
 #if defined(LL_PLAT_C)
@@ -26777,140 +21643,12 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& blockLightQualityLabels()
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<char const* [16]> bzerrorstrings();
-
 MCNAPI ::mce::Camera& camera();
 
 MCNAPI float& causticsWCoord();
-
-MCNAPI ::CFF_Builder_FuncsRec_& cff_builder_funcs();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::CFF_Builder_FuncsRec_ const& cff_builder_funcs();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_CMap_ClassRec_& cff_cmap_encoding_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_CMap_ClassRec_ const& cff_cmap_encoding_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_CMap_ClassRec_& cff_cmap_unicode_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_CMap_ClassRec_ const& cff_cmap_unicode_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::CFF_Decoder_FuncsRec_& cff_decoder_funcs();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::CFF_Decoder_FuncsRec_ const& cff_decoder_funcs();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Driver_ClassRec_& cff_driver_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Driver_ClassRec_ const& cff_driver_class();
 #endif
 
 #if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<ushort const[166]> cff_expert_charset();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[256]> cff_expert_encoding();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[87]> cff_expertsubset_charset();
-
-MCNAPI ::std::add_lvalue_reference_t<::CFF_Field_Handler_ const[77]> cff_field_handlers();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[229]> cff_isoadobe_charset();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_CFFLoadRec_& cff_service_cff_load();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_CFFLoadRec_ const& cff_service_cff_load();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_CIDRec_& cff_service_cid_info();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_CIDRec_ const& cff_service_cid_info();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_TTCMapsRec_& cff_service_get_cmap_info();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_TTCMapsRec_ const& cff_service_get_cmap_info();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_GlyphDictRec_& cff_service_glyph_dict();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_GlyphDictRec_ const& cff_service_glyph_dict();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_MetricsVariationsRec_& cff_service_metrics_variations();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_MetricsVariationsRec_ const& cff_service_metrics_variations();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_MultiMastersRec_& cff_service_multi_masters();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_MultiMastersRec_ const& cff_service_multi_masters();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PropertiesRec_& cff_service_properties();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PropertiesRec_ const& cff_service_properties();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PsInfoRec_& cff_service_ps_info();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PsInfoRec_ const& cff_service_ps_info();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PsFontNameRec_& cff_service_ps_name();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PsFontNameRec_ const& cff_service_ps_name();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[11]> cff_services();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[256]> cff_standard_encoding();
-
 MCNAPI ::std::unordered_map<int, ::std::string> const& chatDurationLabels();
 #endif
 
@@ -26919,49 +21657,9 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& chunkMapModeLabels();
 #endif
 
 #if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::T1_FieldRec_ const[53]> cid_field_records();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_CIDRec_& cid_service_cid_info();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_CIDRec_ const& cid_service_cid_info();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PropertiesRec_& cid_service_properties();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PropertiesRec_ const& cid_service_properties();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PsInfoRec_& cid_service_ps_info();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PsInfoRec_ const& cid_service_ps_info();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PsFontNameRec_& cid_service_ps_name();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PsFontNameRec_ const& cid_service_ps_name();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[6]> cid_services();
-
 MCNAPI ::std::unordered_map<int, ::std::string> const& cloudQualityLabels();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& contentLogGUILevelLables();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> ddigits();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& debugHudLabels();
 #endif
@@ -26990,13 +21688,7 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& difficultyLabels();
 
 #if defined(LL_PLAT_C)
 MCNAPI ::std::add_lvalue_reference_t<wchar_t const* [1]> driverCompatibleIds();
-#endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<char const[1]> empty();
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::QueryManifestDocument& emptyDocument();
 
 MCNAPI ::std::atomic<uint64>& error_count();
@@ -27007,156 +21699,10 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& exposureTechniqueLabels()
 #endif
 
 #if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[2]> extra_pool_slop();
-
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[2]> first_pool_slop();
-
 MCNAPI ::std::add_lvalue_reference_t<uchar[5]> first_row_filter();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_CMap_ClassRec_ const* const& fnt_cmap_class();
-
-MCNAPI ::FT_CMap_ClassRec_& fnt_cmap_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_CMap_ClassRec_ const& fnt_cmap_class_rec();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> fourbppswaptable();
 
 MCNAPI ::std::add_lvalue_reference_t<uint const[104]> fp32_to_srgb8_tab4();
 
-MCNAPI ::std::add_lvalue_reference_t<uchar const[55997]> ft_adobe_glyph_list();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Raster_Funcs_& ft_bitmap_sdf_raster();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Raster_Funcs_ const& ft_bitmap_sdf_raster();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Renderer_Class_& ft_bitmap_sdf_renderer_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Renderer_Class_ const& ft_bitmap_sdf_renderer_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<schar const[128]> ft_char_table();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<::FT_Module_Class_ const* const[20]> ft_default_modules();
-
-MCNAPI ::std::add_lvalue_reference_t<int const[10]> ft_extra_glyph_name_offsets();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<char const[85]> ft_extra_glyph_names();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<uint const[10]> ft_extra_glyph_unicodes();
-
-MCNAPI ::FT_Raster_Funcs_& ft_grays_raster();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Raster_Funcs_ const& ft_grays_raster();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<short const[258]> ft_mac_names();
-
-MCNAPI ::std::add_lvalue_reference_t<::ft_raccess_guess_rec_ const[9]> ft_raccess_guess_table();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Renderer_Class_& ft_raster1_renderer_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Renderer_Class_ const& ft_raster1_renderer_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Raster_Funcs_& ft_sdf_raster();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Raster_Funcs_ const& ft_sdf_raster();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Renderer_Class_& ft_sdf_renderer_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Renderer_Class_ const& ft_sdf_renderer_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<short const[391]> ft_sid_names();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Renderer_Class_& ft_smooth_renderer_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Renderer_Class_ const& ft_smooth_renderer_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<char const[3696]> ft_standard_glyph_names();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Raster_Funcs_& ft_standard_raster();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Raster_Funcs_ const& ft_standard_raster();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Renderer_Class_& ft_svg_renderer_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Renderer_Class_ const& ft_svg_renderer_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PropertiesRec_& ft_svg_service_properties();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PropertiesRec_ const& ft_svg_service_properties();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[2]> ft_svg_services();
-
-MCNAPI ::std::add_lvalue_reference_t<LL_PLATVAL_SC(int64, int) const[22]> ft_trig_arctan_table();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Outline_Funcs_& func_interface();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Outline_Funcs_ const& func_interface();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::add_lvalue_reference_t<uchar[86796]> gMinecraftLogoImage();
 
 MCNAPI ::std::add_lvalue_reference_t<::std::string_view const[13]> gResourceFileSystemMap();
@@ -27223,16 +21769,6 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& graphicsQualityPresetMode
 
 #if defined(LL_PLAT_C)
 MCNAPI ::HINSTANCE__*& hModSetupapi();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> hdigits();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[16]> hexdigits();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<int[14]> incs();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& interactionModelLabels();
 #endif
@@ -27242,85 +21778,23 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& joystickVisibilityOptionL
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<int const[]> jpeg_aritab();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<int64 const[114]> jpeg_aritab();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<int const[]> jpeg_natural_order();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<int const[80]> jpeg_natural_order();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[65536]> jpeg_nbits_table();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<char const* const[131]> jpeg_std_message_table();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<uint64 const[33]> kBrotliBitMask();
-
-MCNAPI ::BrotliDictionary& kBrotliDictionary();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[122784]> kBrotliDictionaryData();
-
-MCNAPI ::BrotliTransforms& kBrotliTransforms();
-
 MCNAPI ::std::array<char const*, 5> const& kBucketNames();
 #endif
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::array<::glm::vec3, 101> const& kCDOMAbsorption();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI uint64 const& kCap();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::array<::glm::vec3, 101> const& kChlorophyllAbsorption();
 
 MCNAPI ::std::array<::glm::vec3, 101> const& kChlorophyllScattering();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<::CmdLutElement const[704]> kCmdLut();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[18]> kCodeLengthCodeOrder();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[16]> kCodeLengthPrefixLength();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[16]> kCodeLengthPrefixValue();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[217]> kPrefixSuffix();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[50]> kPrefixSuffixMap();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar[256]> kReverseBits();
-
-MCNAPI uint64 const& kRingBufferWriteAheadSlack();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::array<::glm::vec3, 101> const& kSSAbsorption();
 
 MCNAPI ::std::array<::glm::vec3, 101> const& kSSScattering();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[363]> kTransformsData();
-
 MCNAPI ::std::set<uint> const& mBelowSpecRtxDevices();
-
-MCNAPI ::SDF_Signed_Distance_& max_sdf();
 
 MCNAPI ::std::atomic<uint64>& mi_arena_count();
 
@@ -27371,41 +21845,19 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& newPlayerPathTutorialMode
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::atomic<uint64>& nextUniqueTextureIdentity();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[8]> nibble_mask();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::FT_Bitmap_& null_bitmap();
-
-MCNAPI ::SDF_Contour_& null_contour();
-
-MCNAPI ::SDF_Edge_& null_edge();
-
-MCNAPI ::FT_Outline_& null_outline();
-
-MCNAPI ::FT_Palette_Data_& null_palette_data();
-
-MCNAPI ::SDF_Shape_& null_shape();
-
 MCNAPI uint& numFramesSinceTeleport();
 #endif
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::add_lvalue_reference_t<::BlockPos const[27]> offsets();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> onebppswaptable();
 #endif
 
 #if defined(LL_PLAT_C)
 MCNAPI ::HashedString const& opaquePassName();
-#endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<schar const[256]> opcode_length();
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::add_lvalue_reference_t<::mi_option_desc_s[26]> options();
 
 MCNAPI bool& os_preloading();
@@ -27452,68 +21904,6 @@ MCNAPI ::HashedString const& passName();
 #endif
 
 #if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[13]> pcf_accel_header();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[13]> pcf_accel_msb_header();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_CMap_ClassRec_& pcf_cmap_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_CMap_ClassRec_ const& pcf_cmap_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[7]> pcf_compressed_metric_header();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Driver_ClassRec_& pcf_driver_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Driver_ClassRec_ const& pcf_driver_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[7]> pcf_enc_header();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[7]> pcf_enc_msb_header();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[8]> pcf_metric_header();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[8]> pcf_metric_msb_header();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[5]> pcf_property_header();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[5]> pcf_property_msb_header();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_BDFRec_& pcf_service_bdf();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_BDFRec_ const& pcf_service_bdf();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PropertiesRec_& pcf_service_properties();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PropertiesRec_ const& pcf_service_properties();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[4]> pcf_services();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[6]> pcf_table_header();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[4]> pcf_toc_header();
-
 MCNAPI ::std::unordered_map<::std::string, int> const& permissionsNameValuePairs();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& permissionsValueLabelPairs();
@@ -27540,64 +21930,10 @@ pfnSetupDiGetDeviceInterfaceDetailW();
 
 MCNAPI ::std::add_lvalue_reference_t<int (*)(void*, ::_SP_DEVINFO_DATA*, uint, uint*, uchar*, uint, uint*)>
 pfnSetupDiGetDeviceRegistryPropertyW();
-
-MCNAPI ::FT_CMap_ClassRec_& pfr_cmap_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_CMap_ClassRec_ const& pfr_cmap_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Driver_ClassRec_& pfr_driver_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Driver_ClassRec_ const& pfr_driver_class();
 #endif
 
 #if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[29]> pfr_header_fields();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PfrMetricsRec_& pfr_metrics_service_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PfrMetricsRec_ const& pfr_metrics_service_rec();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::PFR_ExtraItemRec_ const[5]> pfr_phy_font_extra_items();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[3]> pfr_services();
-
 MCNAPI ::std::unordered_map<int, ::std::string> const& playerWaypointsLabels();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[16]> png_digit();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[7]> png_pass_inc();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[7]> png_pass_start();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[7]> png_pass_yinc();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[7]> png_pass_ystart();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<ushort const[512]> png_sRGB_base();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[512]> png_sRGB_delta();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[256]> png_sRGB_table();
-
-MCNAPI ::std::add_lvalue_reference_t<LL_PLATVAL_SC(int64, int) const[10]> power_ten_limits();
-
-MCNAPI ::std::add_lvalue_reference_t<LL_PLATVAL_SC(int64, int) const[10]> power_tens();
 #endif
 
 #if defined(LL_PLAT_C)
@@ -27613,82 +21949,6 @@ MCNAPI ::bgfx::Matrix4& prevViewMat();
 
 MCNAPI float& previousConstantAmbientLuminance();
 
-MCNAPI ::PS_Builder_FuncsRec_& ps_builder_funcs();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::PS_Builder_FuncsRec_ const& ps_builder_funcs();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::PS_Parser_FuncsRec_& ps_parser_funcs();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::PS_Parser_FuncsRec_ const& ps_parser_funcs();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::PS_Table_FuncsRec_& ps_table_funcs();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::PS_Table_FuncsRec_ const& ps_table_funcs();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::PSAux_ServiceRec_& psaux_interface();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::PSAux_ServiceRec_ const& psaux_interface();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Module_Class_& psaux_module_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Module_Class_ const& psaux_module_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PsCMapsRec_& pscmaps_interface();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PsCMapsRec_ const& pscmaps_interface();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[2]> pscmaps_services();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::PSHinter_Interface_& pshinter_interface();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::PSHinter_Interface_ const& pshinter_interface();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Module_Class_& pshinter_module_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Module_Class_ const& pshinter_module_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Module_Class_& psnames_module_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Module_Class_ const& psnames_module_class();
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::unordered_map<int, ::std::string> const& realmsEnvironmentLabels();
 #endif
 
@@ -27711,29 +21971,11 @@ MCNAPI ::std::add_lvalue_reference_t<
     ::std::pair<::std::string_view, ::Bedrock::Services::safety_client::model::ReportArea> const[23]>
 reportAreas();
 
-MCNAPI ::std::add_lvalue_reference_t<int const[17]> rgb_blue();
-
-MCNAPI ::std::add_lvalue_reference_t<int const[17]> rgb_green();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<int const[17]> rgb_pixelsize();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<int const[17]> rgb_red();
-
 MCNAPI ::AllowList& sMinecraftGame_DummyAllowList();
 
 MCNAPI ::EditorAllowList& sMinecraftGame_DummyEditorAllowList();
 
 MCNAPI ::std::queue<::QueuedSkinUpdate, ::std::deque<::QueuedSkinUpdate>>& sQueuedSkinUpdates();
-
-MCNAPI ::png_xy& sRGB_xy();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::png_xy const& sRGB_xy();
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -27754,82 +21996,6 @@ MCNAPI ::std::array<::std::string, 52> const& screenAllowList();
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& scriptDebuggerAttachModeLabels();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Outline_Funcs_& sdf_decompose_funcs();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Outline_Funcs_ const& sdf_decompose_funcs();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PropertiesRec_& sdf_service_properties();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PropertiesRec_ const& sdf_service_properties();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[2]> sdf_services();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::SFNT_Interface_& sfnt_interface();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::SFNT_Interface_ const& sfnt_interface();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Module_Class_& sfnt_module_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Module_Class_ const& sfnt_module_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[16]> sfnt_ps_map();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_BDFRec_& sfnt_service_bdf();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_BDFRec_ const& sfnt_service_bdf();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_GlyphDictRec_& sfnt_service_glyph_dict();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_GlyphDictRec_ const& sfnt_service_glyph_dict();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PsFontNameRec_& sfnt_service_ps_name();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PsFontNameRec_ const& sfnt_service_ps_name();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_SFNT_TableRec_& sfnt_service_sfnt_table();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_SFNT_TableRec_ const& sfnt_service_sfnt_table();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[6]> sfnt_services();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& shadowQualityLabels();
 
@@ -27936,15 +22102,7 @@ stbir__vertical_scatter_blends();
 
 MCNAPI ::std::add_lvalue_reference_t<void (*[8])(float**, float const*, float const*, float const*)>
 stbir__vertical_scatter_sets();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<uint const[64]> std_chrominance_quant_tbl();
-
-MCNAPI ::std::add_lvalue_reference_t<uint const[64]> std_luminance_quant_tbl();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& storageLocationLabels();
 #endif
 
@@ -27959,190 +22117,6 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& subtitlePositionLabels();
 #if defined(LL_PLAT_C)
 MCNAPI ::std::unordered_map<int, ::std::string> const& sunsettingTierLabels();
 
-MCNAPI ::SVG_Interface_& svg_interface();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::SVG_Interface_ const& svg_interface();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<int const[27]> t1_args_count();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::T1_Builder_FuncsRec_& t1_builder_funcs();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::T1_Builder_FuncsRec_ const& t1_builder_funcs();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::T1_CMap_ClassesRec_& t1_cmap_classes();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::T1_CMap_ClassesRec_ const& t1_cmap_classes();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_CMap_ClassRec_& t1_cmap_custom_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_CMap_ClassRec_ const& t1_cmap_custom_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_CMap_ClassRec_& t1_cmap_expert_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_CMap_ClassRec_ const& t1_cmap_expert_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_CMap_ClassRec_& t1_cmap_standard_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_CMap_ClassRec_ const& t1_cmap_standard_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_CMap_ClassRec_& t1_cmap_unicode_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_CMap_ClassRec_ const& t1_cmap_unicode_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::T1_Decoder_FuncsRec_& t1_decoder_funcs();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::T1_Decoder_FuncsRec_ const& t1_decoder_funcs();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Driver_ClassRec_& t1_driver_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Driver_ClassRec_ const& t1_driver_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<ushort const[256]> t1_expert_encoding();
-
-MCNAPI ::std::add_lvalue_reference_t<::T1_FieldRec_ const[47]> t1_keywords();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_GlyphDictRec_& t1_service_glyph_dict();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_GlyphDictRec_ const& t1_service_glyph_dict();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_KerningRec_& t1_service_kerning();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_KerningRec_ const& t1_service_kerning();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_MultiMastersRec_& t1_service_multi_masters();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_MultiMastersRec_ const& t1_service_multi_masters();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PropertiesRec_& t1_service_properties();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PropertiesRec_ const& t1_service_properties();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PsInfoRec_& t1_service_ps_info();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PsInfoRec_ const& t1_service_ps_info();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PsFontNameRec_& t1_service_ps_name();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PsFontNameRec_ const& t1_service_ps_name();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[8]> t1_services();
-
-MCNAPI ::std::add_lvalue_reference_t<ushort const[256]> t1_standard_encoding();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Driver_ClassRec_& t1cid_driver_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Driver_ClassRec_ const& t1cid_driver_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Driver_ClassRec_& t42_driver_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Driver_ClassRec_ const& t42_driver_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::T1_FieldRec_ const[20]> t42_keywords();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_GlyphDictRec_& t42_service_glyph_dict();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_GlyphDictRec_ const& t42_service_glyph_dict();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PsFontNameRec_& t42_service_ps_font_name();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PsFontNameRec_ const& t42_service_ps_font_name();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PsInfoRec_& t42_service_ps_info();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PsInfoRec_ const& t42_service_ps_info();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[5]> t42_services();
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::add_lvalue_reference_t<::std::atomic<::mi_thread_data_s*>[16]> td_cache();
 #endif
 
@@ -28178,160 +22152,6 @@ MCNAPI ::std::string const& treatmentMetadataPath();
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::string const& treatmentTagsPath();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::TT_CMap_ClassRec_& tt_cmap0_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap0_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::TT_CMap_ClassRec_& tt_cmap10_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap10_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::TT_CMap_ClassRec_& tt_cmap12_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap12_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::TT_CMap_ClassRec_& tt_cmap13_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap13_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::TT_CMap_ClassRec_& tt_cmap14_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap14_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::TT_CMap_ClassRec_& tt_cmap2_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap2_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::TT_CMap_ClassRec_& tt_cmap4_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap4_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::TT_CMap_ClassRec_& tt_cmap6_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap6_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::TT_CMap_ClassRec_& tt_cmap8_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap8_class_rec();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::TT_CMap_ClassRec_ const* const[10]> tt_cmap_classes();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::TT_CMap_ClassRec_& tt_cmap_unicode_class_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap_unicode_class_rec();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::TT_GraphicsState_& tt_default_graphics_state();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::TT_GraphicsState_ const& tt_default_graphics_state();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Driver_ClassRec_& tt_driver_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Driver_ClassRec_ const& tt_driver_class();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_TTCMapsRec_& tt_service_get_cmap_info();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_TTCMapsRec_ const& tt_service_get_cmap_info();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_MultiMastersRec_& tt_service_gx_multi_masters();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_MultiMastersRec_ const& tt_service_gx_multi_masters();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_MetricsVariationsRec_& tt_service_metrics_variations();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_MetricsVariationsRec_ const& tt_service_metrics_variations();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_PropertiesRec_& tt_service_properties();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_PropertiesRec_ const& tt_service_properties();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_TrueTypeEngineRec_& tt_service_truetype_engine();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_TrueTypeEngineRec_ const& tt_service_truetype_engine();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_TTGlyfRec_& tt_service_truetype_glyf();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_TTGlyfRec_ const& tt_service_truetype_glyf();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[7]> tt_services();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> twobppswaptable();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& typefaceLabels();
 
@@ -28347,51 +22167,9 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& vsyncLabels();
 #if defined(LL_PLAT_C)
 MCNAPI ::std::atomic<uint64>& warning_count();
 
-MCNAPI ::FT_Driver_ClassRec_& winfnt_driver_class();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Driver_ClassRec_ const& winfnt_driver_class();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[38]> winfnt_header_fields();
-#endif
-
-#if defined(LL_PLAT_C)
-MCNAPI ::FT_Service_WinFntRec_& winfnt_service_rec();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::FT_Service_WinFntRec_ const& winfnt_service_rec();
-#endif
-
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[3]> winfnt_services();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[5]> winmz_header_fields();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[6]> winne_header_fields();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[13]> winpe32_header_fields();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[8]> winpe32_section_fields();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[6]> winpe_rsrc_data_entry_fields();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[4]> winpe_rsrc_dir_entry_fields();
-
-MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[8]> winpe_rsrc_dir_fields();
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::add_lvalue_reference_t<int (*)(void*) noexcept> winrt_to_hresult_handler();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& xboxEnvironmentLabels();
-
-MCNAPI ::ED_& zero_ed();
-
-MCNAPI ::FT_Vector_& zero_vector();
 #endif
 
 #if defined(LL_PLAT_A)
@@ -28469,6 +22247,898 @@ MCNAPI int& init_guard();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[8]> cpuinfo_module();
 
+MCNAPI ::std::add_lvalue_reference_t<char const[5531]> af_blue_strings();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Blue_StringRec_ const[265]> af_blue_stringsets();
+
+MCNAPI ::AF_WritingSystemClassRec_ const& af_cjk_writing_system_class();
+
+MCNAPI ::AF_WritingSystemClassRec_ const& af_dummy_writing_system_class();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_ScriptClassRec_ const* const[61]> af_script_classes();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_StyleClassRec_ const* const[88]> af_style_classes();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_WritingSystemClassRec_ const* const[5]> af_writing_system_classes();
+
+MCNAPI ::AF_WritingSystemClassRec_ const& af_indic_writing_system_class();
+
+MCNAPI ::AF_WritingSystemClassRec_ const& af_latin_writing_system_class();
+
+MCNAPI ::FT_AutoHinter_InterfaceRec_ const& af_autofitter_interface();
+
+MCNAPI ::FT_Service_PropertiesRec_ const& af_service_properties();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[2]> af_services();
+
+MCNAPI ::FT_Module_Class_ const& autofit_module_class();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_adlm_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_adlm_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[20]> af_arab_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[7]> af_arab_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_armn_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_armn_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_avst_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_avst_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_bamu_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_bamu_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[7]> af_beng_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_beng_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_buhd_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_buhd_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_cakm_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_cakm_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_cans_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_cans_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_cari_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_cari_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_cher_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_cher_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_copt_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_copt_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_cprt_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_cprt_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[5]> af_cyrl_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[6]> af_cyrl_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[9]> af_deva_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[7]> af_deva_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_dsrt_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_dsrt_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_ethi_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[5]> af_ethi_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_geok_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_geok_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_geor_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_geor_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_glag_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_glag_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_goth_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_goth_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[8]> af_grek_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_grek_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[7]> af_gujr_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_gujr_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[6]> af_guru_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_guru_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_hani_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[34]> af_hani_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[6]> af_hebr_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_hebr_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_kali_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_kali_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[5]> af_khmr_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_khmr_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_khms_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_khms_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[7]> af_knda_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_knda_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_lao_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_lao_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_latb_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_latb_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[17]> af_latn_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[33]> af_latn_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_latp_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[14]> af_latp_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_limb_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_limb_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_lisu_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_lisu_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_medf_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_medf_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[5]> af_mlym_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_mlym_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_mong_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_mong_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[13]> af_mymr_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_mymr_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_nkoo_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_nkoo_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_none_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_none_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_olck_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_olck_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_orkh_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_orkh_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[7]> af_orya_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_orya_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_osge_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_osge_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_osma_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_osma_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_rohg_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_rohg_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_saur_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_saur_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_shaw_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_shaw_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_sinh_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_sinh_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_sund_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[3]> af_sund_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[5]> af_sylo_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_sylo_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_taml_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_taml_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[6]> af_tavt_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_tavt_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[6]> af_telu_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_telu_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_tfng_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_tfng_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[4]> af_thai_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_thai_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[10]> af_tibt_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_tibt_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[1]> af_vaii_nonbase_uniranges();
+
+MCNAPI ::std::add_lvalue_reference_t<::AF_Script_UniRangeRec_ const[2]> af_vaii_uniranges();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_adlm_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_arab_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_armn_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_avst_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_bamu_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_beng_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_buhd_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_cakm_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_cans_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_cari_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_cher_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_copt_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_cprt_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_cyrl_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_deva_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_dsrt_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_ethi_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_geok_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_geor_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_glag_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_goth_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_grek_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_gujr_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_guru_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_hani_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_hebr_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_kali_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_khmr_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_khms_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_knda_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_lao_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_latb_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_latn_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_latp_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_limb_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_lisu_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_medf_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_mlym_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_mong_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_mymr_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_nkoo_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_none_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_olck_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_orkh_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_orya_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_osge_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_osma_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_rohg_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_saur_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_shaw_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_sinh_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_sund_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_sylo_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_taml_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_tavt_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_telu_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_tfng_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_thai_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_tibt_script_class();
+
+MCNAPI ::AF_ScriptClassRec_ const& af_vaii_script_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_adlm_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_arab_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_armn_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_avst_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_bamu_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_beng_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_buhd_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cakm_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cans_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cari_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cher_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_copt_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cprt_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cyrl_c2cp_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cyrl_c2sc_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cyrl_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cyrl_ordn_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cyrl_pcap_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cyrl_sinf_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cyrl_smcp_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cyrl_subs_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cyrl_sups_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_cyrl_titl_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_deva_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_dsrt_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_ethi_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_geok_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_geor_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_glag_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_goth_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_grek_c2cp_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_grek_c2sc_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_grek_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_grek_ordn_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_grek_pcap_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_grek_sinf_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_grek_smcp_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_grek_subs_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_grek_sups_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_grek_titl_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_gujr_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_guru_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_hani_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_hebr_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_kali_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_khmr_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_khms_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_knda_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_lao_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_latb_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_latn_c2cp_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_latn_c2sc_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_latn_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_latn_ordn_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_latn_pcap_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_latn_sinf_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_latn_smcp_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_latn_subs_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_latn_sups_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_latn_titl_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_latp_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_limb_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_lisu_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_medf_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_mlym_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_mong_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_mymr_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_nkoo_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_none_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_olck_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_orkh_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_orya_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_osge_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_osma_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_rohg_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_saur_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_shaw_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_sinh_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_sund_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_sylo_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_taml_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_tavt_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_telu_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_tfng_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_thai_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_tibt_dflt_style_class();
+
+MCNAPI ::AF_StyleClassRec_ const& af_vaii_dflt_style_class();
+
+MCNAPI ::std::add_lvalue_reference_t<::ft_raccess_guess_rec_ const[9]> ft_raccess_guess_table();
+
+MCNAPI ::std::add_lvalue_reference_t<int64 const[22]> ft_trig_arctan_table();
+
+MCNAPI ::FT_CMap_ClassRec_ const& bdf_cmap_class();
+
+MCNAPI ::FT_Driver_ClassRec_ const& bdf_driver_class();
+
+MCNAPI ::FT_Service_BDFRec_ const& bdf_service_bdf();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[3]> bdf_services();
+
+MCNAPI ::std::add_lvalue_reference_t<::bdf_property_t_ const[83]> _bdf_properties();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[128]> a2i();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> ddigits();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[1]> empty();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> hdigits();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[8]> nibble_mask();
+
+MCNAPI ::FT_CMap_ClassRec_ const& cff_cmap_encoding_class_rec();
+
+MCNAPI ::FT_CMap_ClassRec_ const& cff_cmap_unicode_class_rec();
+
+MCNAPI ::FT_Driver_ClassRec_ const& cff_driver_class();
+
+MCNAPI ::FT_Service_CFFLoadRec_ const& cff_service_cff_load();
+
+MCNAPI ::FT_Service_CIDRec_ const& cff_service_cid_info();
+
+MCNAPI ::FT_Service_TTCMapsRec_ const& cff_service_get_cmap_info();
+
+MCNAPI ::FT_Service_GlyphDictRec_ const& cff_service_glyph_dict();
+
+MCNAPI ::FT_Service_MetricsVariationsRec_ const& cff_service_metrics_variations();
+
+MCNAPI ::FT_Service_MultiMastersRec_ const& cff_service_multi_masters();
+
+MCNAPI ::FT_Service_PropertiesRec_ const& cff_service_properties();
+
+MCNAPI ::FT_Service_PsInfoRec_ const& cff_service_ps_info();
+
+MCNAPI ::FT_Service_PsFontNameRec_ const& cff_service_ps_name();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[11]> cff_services();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[166]> cff_expert_charset();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[256]> cff_expert_encoding();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[87]> cff_expertsubset_charset();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[229]> cff_isoadobe_charset();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[256]> cff_standard_encoding();
+
+MCNAPI ::std::add_lvalue_reference_t<::CFF_Field_Handler_ const[77]> cff_field_handlers();
+
+MCNAPI ::std::add_lvalue_reference_t<int64 const[10]> power_ten_limits();
+
+MCNAPI ::std::add_lvalue_reference_t<int64 const[10]> power_tens();
+
+MCNAPI ::std::add_lvalue_reference_t<::T1_FieldRec_ const[53]> cid_field_records();
+
+MCNAPI ::FT_Service_CIDRec_ const& cid_service_cid_info();
+
+MCNAPI ::FT_Service_PropertiesRec_ const& cid_service_properties();
+
+MCNAPI ::FT_Service_PsInfoRec_ const& cid_service_ps_info();
+
+MCNAPI ::FT_Service_PsFontNameRec_ const& cid_service_ps_name();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[6]> cid_services();
+
+MCNAPI ::FT_Driver_ClassRec_ const& t1cid_driver_class();
+
+MCNAPI ::FT_CMap_ClassRec_ const& pcf_cmap_class();
+
+MCNAPI ::FT_Driver_ClassRec_ const& pcf_driver_class();
+
+MCNAPI ::FT_Service_BDFRec_ const& pcf_service_bdf();
+
+MCNAPI ::FT_Service_PropertiesRec_ const& pcf_service_properties();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[4]> pcf_services();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[13]> pcf_accel_header();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[13]> pcf_accel_msb_header();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[7]> pcf_compressed_metric_header();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[7]> pcf_enc_header();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[7]> pcf_enc_msb_header();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[8]> pcf_metric_header();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[8]> pcf_metric_msb_header();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[5]> pcf_property_header();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[5]> pcf_property_msb_header();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[6]> pcf_table_header();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[4]> pcf_toc_header();
+
+MCNAPI ::FT_CMap_ClassRec_ const& pfr_cmap_class_rec();
+
+MCNAPI ::FT_Driver_ClassRec_ const& pfr_driver_class();
+
+MCNAPI ::FT_Service_PfrMetricsRec_ const& pfr_metrics_service_rec();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[3]> pfr_services();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[29]> pfr_header_fields();
+
+MCNAPI ::std::add_lvalue_reference_t<::PFR_ExtraItemRec_ const[5]> pfr_phy_font_extra_items();
+
+MCNAPI ::std::add_lvalue_reference_t<char const* const[74]> afm_key_table();
+
+MCNAPI ::AFM_Parser_FuncsRec_ const& afm_parser_funcs();
+
+MCNAPI ::CFF_Builder_FuncsRec_ const& cff_builder_funcs();
+
+MCNAPI ::CFF_Decoder_FuncsRec_ const& cff_decoder_funcs();
+
+MCNAPI ::PS_Builder_FuncsRec_ const& ps_builder_funcs();
+
+MCNAPI ::PS_Parser_FuncsRec_ const& ps_parser_funcs();
+
+MCNAPI ::PS_Table_FuncsRec_ const& ps_table_funcs();
+
+MCNAPI ::PSAux_ServiceRec_ const& psaux_interface();
+
+MCNAPI ::FT_Module_Class_ const& psaux_module_class();
+
+MCNAPI ::T1_Builder_FuncsRec_ const& t1_builder_funcs();
+
+MCNAPI ::T1_CMap_ClassesRec_ const& t1_cmap_classes();
+
+MCNAPI ::T1_Decoder_FuncsRec_ const& t1_decoder_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<schar const[128]> ft_char_table();
+
+MCNAPI ::FT_CMap_ClassRec_ const& t1_cmap_custom_class_rec();
+
+MCNAPI ::FT_CMap_ClassRec_ const& t1_cmap_expert_class_rec();
+
+MCNAPI ::FT_CMap_ClassRec_ const& t1_cmap_standard_class_rec();
+
+MCNAPI ::FT_CMap_ClassRec_ const& t1_cmap_unicode_class_rec();
+
+MCNAPI ::std::add_lvalue_reference_t<int const[27]> t1_args_count();
+
+MCNAPI ::PSHinter_Interface_ const& pshinter_interface();
+
+MCNAPI ::FT_Module_Class_ const& pshinter_module_class();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[85]> ft_extra_glyph_names();
+
+MCNAPI ::FT_Service_PsCMapsRec_ const& pscmaps_interface();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[2]> pscmaps_services();
+
+MCNAPI ::FT_Module_Class_ const& psnames_module_class();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[55997]> ft_adobe_glyph_list();
+
+MCNAPI ::std::add_lvalue_reference_t<short const[258]> ft_mac_names();
+
+MCNAPI ::std::add_lvalue_reference_t<short const[391]> ft_sid_names();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[3696]> ft_standard_glyph_names();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[256]> t1_expert_encoding();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[256]> t1_standard_encoding();
+
+MCNAPI ::FT_Raster_Funcs_ const& ft_standard_raster();
+
+MCNAPI ::FT_Renderer_Class_ const& ft_raster1_renderer_class();
+
+MCNAPI ::FT_Raster_Funcs_ const& ft_bitmap_sdf_raster();
+
+MCNAPI ::FT_Raster_Funcs_ const& ft_sdf_raster();
+
+MCNAPI ::FT_Outline_Funcs_ const& sdf_decompose_funcs();
+
+MCNAPI ::FT_Renderer_Class_ const& ft_bitmap_sdf_renderer_class();
+
+MCNAPI ::FT_Renderer_Class_ const& ft_sdf_renderer_class();
+
+MCNAPI ::FT_Service_PropertiesRec_ const& sdf_service_properties();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[2]> sdf_services();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[16]> hexdigits();
+
+MCNAPI ::SFNT_Interface_ const& sfnt_interface();
+
+MCNAPI ::FT_Module_Class_ const& sfnt_module_class();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[16]> sfnt_ps_map();
+
+MCNAPI ::FT_Service_BDFRec_ const& sfnt_service_bdf();
+
+MCNAPI ::FT_Service_GlyphDictRec_ const& sfnt_service_glyph_dict();
+
+MCNAPI ::FT_Service_PsFontNameRec_ const& sfnt_service_ps_name();
+
+MCNAPI ::FT_Service_SFNT_TableRec_ const& sfnt_service_sfnt_table();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[6]> sfnt_services();
+
+MCNAPI ::FT_Service_TTCMapsRec_ const& tt_service_get_cmap_info();
+
+MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap0_class_rec();
+
+MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap10_class_rec();
+
+MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap12_class_rec();
+
+MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap13_class_rec();
+
+MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap14_class_rec();
+
+MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap2_class_rec();
+
+MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap4_class_rec();
+
+MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap6_class_rec();
+
+MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap8_class_rec();
+
+MCNAPI ::std::add_lvalue_reference_t<::TT_CMap_ClassRec_ const* const[10]> tt_cmap_classes();
+
+MCNAPI ::TT_CMap_ClassRec_ const& tt_cmap_unicode_class_rec();
+
+MCNAPI ::FT_Raster_Funcs_ const& ft_grays_raster();
+
+MCNAPI ::FT_Outline_Funcs_ const& func_interface();
+
+MCNAPI ::FT_Renderer_Class_ const& ft_smooth_renderer_class();
+
+MCNAPI ::FT_Renderer_Class_ const& ft_svg_renderer_class();
+
+MCNAPI ::FT_Service_PropertiesRec_ const& ft_svg_service_properties();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[2]> ft_svg_services();
+
+MCNAPI ::SVG_Interface_ const& svg_interface();
+
+MCNAPI ::FT_Driver_ClassRec_ const& tt_driver_class();
+
+MCNAPI ::FT_Service_MultiMastersRec_ const& tt_service_gx_multi_masters();
+
+MCNAPI ::FT_Service_MetricsVariationsRec_ const& tt_service_metrics_variations();
+
+MCNAPI ::FT_Service_PropertiesRec_ const& tt_service_properties();
+
+MCNAPI ::FT_Service_TrueTypeEngineRec_ const& tt_service_truetype_engine();
+
+MCNAPI ::FT_Service_TTGlyfRec_ const& tt_service_truetype_glyf();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[7]> tt_services();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> Pop_Push_Count();
+
+MCNAPI ::std::add_lvalue_reference_t<schar const[256]> opcode_length();
+
+MCNAPI ::TT_GraphicsState_ const& tt_default_graphics_state();
+
+MCNAPI ::FT_Driver_ClassRec_ const& t1_driver_class();
+
+MCNAPI ::FT_Service_GlyphDictRec_ const& t1_service_glyph_dict();
+
+MCNAPI ::FT_Service_KerningRec_ const& t1_service_kerning();
+
+MCNAPI ::FT_Service_MultiMastersRec_ const& t1_service_multi_masters();
+
+MCNAPI ::FT_Service_PropertiesRec_ const& t1_service_properties();
+
+MCNAPI ::FT_Service_PsInfoRec_ const& t1_service_ps_info();
+
+MCNAPI ::FT_Service_PsFontNameRec_ const& t1_service_ps_name();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[8]> t1_services();
+
+MCNAPI ::std::add_lvalue_reference_t<::T1_FieldRec_ const[47]> t1_keywords();
+
+MCNAPI ::FT_Driver_ClassRec_ const& t42_driver_class();
+
+MCNAPI ::FT_Service_GlyphDictRec_ const& t42_service_glyph_dict();
+
+MCNAPI ::FT_Service_PsFontNameRec_ const& t42_service_ps_font_name();
+
+MCNAPI ::FT_Service_PsInfoRec_ const& t42_service_ps_info();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[5]> t42_services();
+
+MCNAPI ::std::add_lvalue_reference_t<::T1_FieldRec_ const[20]> t42_keywords();
+
+MCNAPI ::FT_CMap_ClassRec_ const& fnt_cmap_class_rec();
+
+MCNAPI ::FT_Driver_ClassRec_ const& winfnt_driver_class();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[38]> winfnt_header_fields();
+
+MCNAPI ::FT_Service_WinFntRec_ const& winfnt_service_rec();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_ServiceDescRec_ const[3]> winfnt_services();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[5]> winmz_header_fields();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[6]> winne_header_fields();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[13]> winpe32_header_fields();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[8]> winpe32_section_fields();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[6]> winpe_rsrc_data_entry_fields();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[4]> winpe_rsrc_dir_entry_fields();
+
+MCNAPI ::std::add_lvalue_reference_t<::FT_Frame_Field_ const[8]> winpe_rsrc_dir_fields();
+
 MCNAPI ::std::mutex& gConfigMutex();
 
 MCNAPI ::Configuration& gConfiguration();
@@ -28484,6 +23154,550 @@ MCNAPI int& stbi__de_iphone_flag_global();
 MCNAPI int& stbi__unpremultiply_on_load_global();
 
 MCNAPI int& stbi__vertically_flip_on_load_global();
+
+MCNAPI ::std::add_lvalue_reference_t<int64 const[114]> jpeg_aritab();
+
+MCNAPI ::std::add_lvalue_reference_t<char const* const[131]> jpeg_std_message_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uint64 const[2]> extra_pool_slop();
+
+MCNAPI ::std::add_lvalue_reference_t<uint64 const[2]> first_pool_slop();
+
+MCNAPI ::std::add_lvalue_reference_t<int const[17]> rgb_pixelsize();
+
+MCNAPI ::std::add_lvalue_reference_t<int const[80]> jpeg_natural_order();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[512]> png_sRGB_base();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[512]> png_sRGB_delta();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[256]> png_sRGB_table();
+
+MCNAPI ::png_xy const& sRGB_xy();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[16]> png_digit();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> fourbppswaptable();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> onebppswaptable();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> twobppswaptable();
+
+MCNAPI ::zip_compression_algorithm& zip_algorithm_deflate_compress();
+
+MCNAPI ::zip_compression_algorithm& zip_algorithm_deflate_decompress();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[256]> _cp437_to_unicode();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[5]> utf8_first_code_mask();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[5]> utf8_min_code();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar[35]> atod_max_digits_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar[35]> dtoa_max_digits_table();
+
+MCNAPI ::std::add_lvalue_reference_t<short const[35]> max_exponent();
+
+MCNAPI ::std::add_lvalue_reference_t<short const[35]> min_exponent();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[35]> mul_log2_radix_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[13]> pow5_inv_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[17]> pow5_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> pow5h_table();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[3]> char_range_d();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[21]> char_range_s();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const* const[3]> char_range_table();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[9]> char_range_w();
+
+MCNAPI ::std::add_lvalue_reference_t<::REOpCode const[29]> reopcode_info();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[58]> case_conv_ext();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[378]> case_conv_table1();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[378]> case_conv_table2();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[87]> unicode_cc_index();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[916]> unicode_cc_table();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[965]> unicode_comp_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[9451]> unicode_decomp_data();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[709]> unicode_decomp_table1();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[709]> unicode_decomp_table2();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[660]> unicode_gc_name_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[4070]> unicode_gc_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[5]> unicode_prop_ASCII_Hex_Digit_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[10]> unicode_prop_Bidi_Control_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[173]> unicode_prop_Bidi_Mirrored_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[72]> unicode_prop_Case_Ignorable_index();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[764]> unicode_prop_Case_Ignorable_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[18]> unicode_prop_Cased1_index();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[193]> unicode_prop_Cased1_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[29]> unicode_prop_Changes_When_Casefolded1_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[450]> unicode_prop_Changes_When_NFKC_Casefolded1_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[22]> unicode_prop_Changes_When_Titlecased1_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[58]> unicode_prop_Dash_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[51]> unicode_prop_Default_Ignorable_Code_Point_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[23]> unicode_prop_Deprecated_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[438]> unicode_prop_Diacritic_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[28]> unicode_prop_Emoji_Component_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[71]> unicode_prop_Emoji_Modifier_Base_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> unicode_prop_Emoji_Modifier_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[144]> unicode_prop_Emoji_Presentation_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[238]> unicode_prop_Emoji_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[156]> unicode_prop_Extended_Pictographic_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[111]> unicode_prop_Extender_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[12]> unicode_prop_Hex_Digit_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[28]> unicode_prop_Hyphen_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[8]> unicode_prop_IDS_Binary_Operator_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> unicode_prop_IDS_Trinary_Operator_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> unicode_prop_IDS_Unary_Operator_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[66]> unicode_prop_ID_Continue1_index();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[695]> unicode_prop_ID_Continue1_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[108]> unicode_prop_ID_Start_index();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[1133]> unicode_prop_ID_Start_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[72]> unicode_prop_Ideographic_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> unicode_prop_Join_Control_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[15]> unicode_prop_Logical_Order_Exception_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[16]> unicode_prop_Modifier_Combining_Mark_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[71]> unicode_prop_Noncharacter_Code_Point_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[443]> unicode_prop_Other_Alphabetic_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> unicode_prop_Other_Default_Ignorable_Code_Point_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[112]> unicode_prop_Other_Grapheme_Extend_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[22]> unicode_prop_Other_ID_Continue_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[11]> unicode_prop_Other_ID_Start_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[69]> unicode_prop_Other_Lowercase_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[200]> unicode_prop_Other_Math_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[15]> unicode_prop_Other_Uppercase_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[58]> unicode_prop_Pattern_Syntax_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[11]> unicode_prop_Pattern_White_Space_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[19]> unicode_prop_Prepended_Concatenation_Mark_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[31]> unicode_prop_Quotation_Mark_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[9]> unicode_prop_Radical_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[4]> unicode_prop_Regional_Indicator_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[213]> unicode_prop_Sentence_Terminal_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[79]> unicode_prop_Soft_Dotted_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[264]> unicode_prop_Terminal_Punctuation_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[48]> unicode_prop_Unified_Ideograph_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[13]> unicode_prop_Variation_Selector_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[22]> unicode_prop_White_Space_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[23]> unicode_prop_XID_Continue1_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[31]> unicode_prop_XID_Start1_table();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[52]> unicode_prop_len_table();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[1144]> unicode_prop_name_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const* const[52]> unicode_prop_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[1253]> unicode_script_ext_table();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[2475]> unicode_script_name_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[2803]> unicode_script_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> lre_ctype_bits();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[8]> unicode_gc_mask_table();
+
+MCNAPI int const& SCOPE_CLOSURE();
+
+MCNAPI int const& SCOPE_GLOBAL();
+
+MCNAPI int const& SCOPE_LOCAL();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[22]> day_names();
+
+MCNAPI ::JSMallocFunctions const& def_malloc_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[36]> digits();
+
+MCNAPI ::std::add_lvalue_reference_t<ushort const[4]> func_kind_to_class_id();
+
+MCNAPI ::JSClassExoticMethods const& js_arguments_exotic_methods();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_array_buffer_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_array_buffer_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[4]> js_array_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_array_iterator_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[39]> js_array_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSClassShortDef const[9]> js_async_class_def();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_async_from_sync_iterator_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_async_function_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_async_generator_function_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[4]> js_async_generator_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_async_iterator_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[2058]> js_atom_init();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSValue (*[3])(::JSContext*, ::JSObject*, uint, void*)> js_autoinit_func_table();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_bigint_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_bigint_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_boolean_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[24]> js_dataview_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_date_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[47]> js_date_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_error_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_finrec_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[7]> js_function_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_generator_function_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[4]> js_generator_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[14]> js_global_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_iterator_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_json_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_json_obj();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_map_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_map_iterator_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[12]> js_map_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[6]> js_map_proto_funcs_count();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[44]> js_math_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_math_obj();
+
+MCNAPI ::JSClassExoticMethods const& js_module_ns_exotic_methods();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[14]> js_number_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[6]> js_number_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[24]> js_object_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[11]> js_object_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<uint64 const[20]> js_pow_dec();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[8]> js_promise_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[4]> js_promise_proto_funcs();
+
+MCNAPI ::JSClassExoticMethods const& js_proxy_exotic_methods();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_proxy_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[14]> js_reflect_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_reflect_obj();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_regexp_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[18]> js_regexp_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_regexp_string_iterator_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_set_iterator_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[11]> js_set_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_shared_array_buffer_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_shared_array_buffer_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSClassShortDef const[43]> js_std_class_def();
+
+MCNAPI ::JSClassExoticMethods const& js_string_exotic_methods();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_string_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_string_iterator_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[52]> js_string_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[1]> js_string_proto_normalize();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_symbol_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[5]> js_symbol_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[3]> js_typed_array_base_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[36]> js_typed_array_base_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[5]> js_weak_map_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[4]> js_weak_set_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSCFunctionListEntry const[2]> js_weakref_proto_funcs();
+
+MCNAPI ::std::add_lvalue_reference_t<int const[12]> month_days();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[37]> month_names();
+
+MCNAPI ::std::add_lvalue_reference_t<::JSOpCode const[268]> opcode_info();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[44]> rope_bucket_len();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[11]> typed_array_size_log2();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[256]> T0();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[256]> T1();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[256]> T2();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[256]> T3();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[256]> U0();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[256]> U1();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[256]> U2();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[256]> U3();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> aes_inv_sbox();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> aes_sbox();
+
+MCNAPI ::srtp_cipher_type_t const& srtp_aes_icm_128();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[29]> srtp_aes_icm_128_description();
+
+MCNAPI ::srtp_cipher_type_t const& srtp_aes_icm_256();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[29]> srtp_aes_icm_256_description();
+
+MCNAPI ::srtp_debug_module_t& srtp_mod_aes_icm();
+
+MCNAPI ::srtp_debug_module_t& srtp_mod_cipher();
+
+MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_gcm_128_test_case_0();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[20]> srtp_aes_gcm_128_test_case_0_aad();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[76]> srtp_aes_gcm_128_test_case_0_ciphertext();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar[12]> srtp_aes_gcm_128_test_case_0_iv();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[28]> srtp_aes_gcm_128_test_case_0_key();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[60]> srtp_aes_gcm_128_test_case_0_plaintext();
+
+MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_gcm_128_test_case_0a();
+
+MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_gcm_256_test_case_0();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[20]> srtp_aes_gcm_256_test_case_0_aad();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[76]> srtp_aes_gcm_256_test_case_0_ciphertext();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar[12]> srtp_aes_gcm_256_test_case_0_iv();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[44]> srtp_aes_gcm_256_test_case_0_key();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[60]> srtp_aes_gcm_256_test_case_0_plaintext();
+
+MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_gcm_256_test_case_0a();
+
+MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_icm_128_test_case_0();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> srtp_aes_icm_128_test_case_0_ciphertext();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[30]> srtp_aes_icm_128_test_case_0_key();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar[16]> srtp_aes_icm_128_test_case_0_nonce();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> srtp_aes_icm_128_test_case_0_plaintext();
+
+MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_icm_192_test_case_0();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> srtp_aes_icm_192_test_case_0_ciphertext();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[38]> srtp_aes_icm_192_test_case_0_key();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar[16]> srtp_aes_icm_192_test_case_0_nonce();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> srtp_aes_icm_192_test_case_0_plaintext();
+
+MCNAPI ::srtp_cipher_test_case_t const& srtp_aes_icm_256_test_case_0();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> srtp_aes_icm_256_test_case_0_ciphertext();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[46]> srtp_aes_icm_256_test_case_0_key();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar[16]> srtp_aes_icm_256_test_case_0_nonce();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[32]> srtp_aes_icm_256_test_case_0_plaintext();
+
+MCNAPI ::srtp_cipher_type_t const& srtp_null_cipher();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[12]> srtp_null_cipher_description();
+
+MCNAPI ::srtp_cipher_test_case_t const& srtp_null_cipher_test_0();
+
+MCNAPI ::srtp_debug_module_t& srtp_mod_auth();
+
+MCNAPI ::srtp_auth_test_case_t const& srtp_hmac_test_case_0();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[8]> srtp_hmac_test_case_0_data();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[20]> srtp_hmac_test_case_0_key();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[20]> srtp_hmac_test_case_0_tag();
+
+MCNAPI ::srtp_auth_type_t const& srtp_hmac();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[35]> srtp_hmac_description();
+
+MCNAPI ::srtp_debug_module_t& srtp_mod_hmac();
+
+MCNAPI ::srtp_auth_type_t const& srtp_null_auth();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[29]> srtp_null_auth_description();
+
+MCNAPI ::srtp_auth_test_case_t const& srtp_null_auth_test_case_0();
+
+MCNAPI uint& SHA_K0();
+
+MCNAPI uint& SHA_K1();
+
+MCNAPI uint& SHA_K2();
+
+MCNAPI uint& SHA_K3();
+
+MCNAPI ::srtp_debug_module_t& srtp_mod_sha1();
+
+MCNAPI ::srtp_debug_module_t& srtp_mod_alloc();
+
+MCNAPI ::srtp_crypto_kernel_t& crypto_kernel();
+
+MCNAPI ::srtp_debug_module_t& srtp_mod_crypto_kernel();
+
+MCNAPI ::std::add_lvalue_reference_t<void (*)(::srtp_err_reporting_level_t, char const*)> srtp_err_report_handler();
+
+MCNAPI ::std::add_lvalue_reference_t<char[1025]> bit_string();
+
+MCNAPI ::srtp_debug_module_t& mod_srtp();
+
+MCNAPI ::std::add_lvalue_reference_t<void (*)(::srtp_event_data_t*)> srtp_event_handler();
+
+MCNAPI ::std::add_lvalue_reference_t<void (*)(::srtp_log_level_t, char const*, void*)> srtp_log_handler();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[256]> fixed_invtbl8();
+
+MCNAPI ::YuvConstants const& kYuv2020Constants();
+
+MCNAPI ::YuvConstants const& kYuvF709Constants();
+
+MCNAPI ::YuvConstants const& kYuvH709Constants();
+
+MCNAPI ::YuvConstants const& kYuvI601Constants();
+
+MCNAPI ::YuvConstants const& kYuvJPEGConstants();
+
+MCNAPI ::YuvConstants const& kYuvV2020Constants();
+
+MCNAPI ::YuvConstants const& kYvu2020Constants();
+
+MCNAPI ::YuvConstants const& kYvuF709Constants();
+
+MCNAPI ::YuvConstants const& kYvuH709Constants();
+
+MCNAPI ::YuvConstants const& kYvuI601Constants();
+
+MCNAPI ::YuvConstants const& kYvuJPEGConstants();
+
+MCNAPI ::YuvConstants const& kYvuV2020Constants();
 
 MCNAPI ::std::add_lvalue_reference_t<int (*)(::evt_context_t*)> evt_api_call();
 
@@ -28508,6 +23722,44 @@ MCNAPI ::std::add_lvalue_reference_t<char const[13]> CONTENT_TYPE_HEADER();
 MCNAPI ::std::add_lvalue_reference_t<char const[23]> CONTRACT_VERSION_HEADER();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[11]> USER_AGENT_HEADER();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[8][256]> crc_braid_table();
+
+MCNAPI ::std::add_lvalue_reference_t<uint const[32]> x2n_table();
+
+MCNAPI ::std::add_lvalue_reference_t<::config_s const[10]> configuration_table();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[68]> deflate_copyright();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[47]> inflate_copyright();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[19]> bl_order();
+
+MCNAPI ::std::add_lvalue_reference_t<int const[19]> extra_blbits();
+
+MCNAPI ::std::add_lvalue_reference_t<int const[30]> extra_dbits();
+
+MCNAPI ::std::add_lvalue_reference_t<int const[29]> extra_lbits();
+
+MCNAPI ::static_tree_desc_s const& static_bl_desc();
+
+MCNAPI ::static_tree_desc_s const& static_d_desc();
+
+MCNAPI ::static_tree_desc_s const& static_l_desc();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[512]> _dist_code();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar const[256]> _length_code();
+
+MCNAPI ::std::add_lvalue_reference_t<int const[30]> base_dist();
+
+MCNAPI ::std::add_lvalue_reference_t<int const[29]> base_length();
+
+MCNAPI ::std::add_lvalue_reference_t<::ct_data_s const[30]> static_dtree();
+
+MCNAPI ::std::add_lvalue_reference_t<::ct_data_s const[288]> static_ltree();
+
+MCNAPI ::std::add_lvalue_reference_t<char* const[10]> z_errmsg();
 
 MCNAPI ::AndroidApplicationInitHandler& applicationInitHandler();
 
@@ -28540,6 +23792,8 @@ MCNAPI ::pthread_mutex_t& fakeMutex();
 MCNAPI ::RakStringCleanup& cleanup();
 
 MCNAPI ::DataStructures::List<::_findinfo_t*>& fileInfo();
+
+MCNAPI ::std::add_lvalue_reference_t<schar const[256]> utf8proc_utf8class();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[81]> unz_copyright();
 

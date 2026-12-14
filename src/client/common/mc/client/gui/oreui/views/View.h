@@ -302,3 +302,13 @@ public:
 };
 
 } // namespace OreUI
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if defined(LL_PLAT_C)
+LL_VIRTUAL_THIS_BASE(::OreUI::View, $OnReadyForBindings, void(), ::cohtml::IViewListener);
+LL_VIRTUAL_THIS_BASE(::OreUI::View, $OnBindingsReleased, void(), ::cohtml::IViewListener);
+#endif
+// clang-format on
+// NOLINTEND

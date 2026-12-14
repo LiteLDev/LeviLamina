@@ -142,3 +142,13 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if defined(LL_PLAT_C)
+LL_VIRTUAL_THIS_BASE(::ClientNetherNetConnector, $OnSessionResponse, ::Bedrock::Threading::Async<bool>(::NetherNet::NetworkID, uint64, ::std::string_view, ::std::string_view, bool), ::NetherNet::INetherNetTransportInterfaceCallbacks);
+LL_VIRTUAL_THIS_BASE(::ClientNetherNetConnector, $OnSessionOpen, void(::NetherNet::NetworkID, uint64, ::std::string_view, bool), ::NetherNet::INetherNetTransportInterfaceCallbacks);
+#endif
+// clang-format on
+// NOLINTEND

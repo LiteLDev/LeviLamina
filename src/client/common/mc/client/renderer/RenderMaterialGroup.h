@@ -158,3 +158,12 @@ public:
 };
 
 } // namespace mce
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if defined(LL_PLAT_C)
+LL_VIRTUAL_THIS_BASE(::mce::RenderMaterialGroup, $getMaterialInfo, ::std::shared_ptr<::mce::RenderMaterialInfo>(::HashedString const&), ::mce::RenderMaterialGroupBase);
+#endif
+// clang-format on
+// NOLINTEND

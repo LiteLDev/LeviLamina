@@ -412,3 +412,13 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::ChestBlockActor, $tick, void(::BlockSource&), ::IVanillaTickBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::ChestBlockActor, $startOpen, void(::Actor&), ::FillingContainer);
+#endif
+// clang-format on
+// NOLINTEND

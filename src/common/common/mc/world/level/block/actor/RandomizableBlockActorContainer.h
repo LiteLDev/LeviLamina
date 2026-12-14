@@ -107,3 +107,15 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::RandomizableBlockActorContainer, $startOpen, void(::Actor&), ::Container);
+LL_VIRTUAL_THIS_BASE(::RandomizableBlockActorContainer, $dropSlotContent, void(::BlockSource&, ::Vec3 const&, bool, int), ::Container);
+LL_VIRTUAL_THIS_BASE(::RandomizableBlockActorContainer, $dropContents, void(::BlockSource&, ::Vec3 const&, bool), ::Container);
+LL_VIRTUAL_THIS_BASE(::RandomizableBlockActorContainer, $initializeContainerContents, void(::BlockSource&), ::Container);
+#endif
+// clang-format on
+// NOLINTEND

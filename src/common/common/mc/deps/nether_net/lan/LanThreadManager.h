@@ -182,3 +182,12 @@ public:
 };
 
 } // namespace NetherNet
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::NetherNet::LanThreadManager, $SendLanBroadcastResponse, void(::webrtc::SocketAddress const&, ::NetherNet::NetworkID, ::std::string), ::NetherNet::ILanDiscovery);
+#endif
+// clang-format on
+// NOLINTEND

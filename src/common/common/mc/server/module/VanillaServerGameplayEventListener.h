@@ -102,3 +102,12 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::VanillaServerGameplayEventListener, $onEvent, ::EventResult(::PlayerOpenContainerEvent const&), ::EventListenerDispatcher<::PlayerEventListener>);
+#endif
+// clang-format on
+// NOLINTEND

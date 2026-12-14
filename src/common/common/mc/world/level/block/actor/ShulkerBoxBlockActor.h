@@ -166,3 +166,12 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::ShulkerBoxBlockActor, $canPushInItem, bool(int, int, ::ItemStack const&) const, ::FillingContainer);
+#endif
+// clang-format on
+// NOLINTEND

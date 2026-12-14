@@ -183,3 +183,14 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::FoodItemComponent, $eatItem, ::Item const*(::ItemStack&, ::Actor&, ::Level&), ::IFoodItemComponent);
+LL_VIRTUAL_THIS_BASE(::FoodItemComponent, $use, void(::ItemOnUseResult&, ::ItemStack&, ::Player&, ::HandSlot), ::IFoodItemComponent);
+LL_VIRTUAL_THIS_BASE(::FoodItemComponent, $useTimeDepleted, ::Item const*(::ItemUseMethod&, ::ItemStack const&, ::ItemStack&, ::Player&, ::Level&), ::IFoodItemComponent);
+#endif
+// clang-format on
+// NOLINTEND

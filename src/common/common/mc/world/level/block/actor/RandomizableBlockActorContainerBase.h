@@ -123,3 +123,12 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::RandomizableBlockActorContainerBase, $eraseLootTable, void(), ::IVanillaMainBlockActorComponent);
+#endif
+// clang-format on
+// NOLINTEND

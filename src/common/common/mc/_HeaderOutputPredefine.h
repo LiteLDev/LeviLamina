@@ -590,6 +590,17 @@ template <class T>
 class PayloadPacket {
 public:
 };
+
+template <auto Fn>
+struct VirtualThisBase {};
+
+template <class Signature, class Type>
+using MemberFunctionPointer = Signature Type::*;
 } // namespace ll
+
+#define LL_VIRTUAL_THIS_BASE(TYPE, FUNCTION, SIGNATURE, BASE)                                                          \
+    template <>                                                                                                        \
+    struct ll::VirtualThisBase<static_cast<::ll::MemberFunctionPointer<SIGNATURE, TYPE>>(&TYPE::FUNCTION)>             \
+    : ::std::type_identity<BASE> {}
 
 // clang-format on

@@ -1319,3 +1319,111 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $onValidPacketReceived, void(::NetworkIdentifier const&, ::MinecraftPacketIds, ::SubClientId, ::SubClientId), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $onWebsocketRequest, void(::std::string const&, ::std::string const&, ::std::function<void()>), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $getOnPlayerNetworkDisconnectedConnector, ::Bedrock::PubSub::Connector<void(::NetworkIdentifierWithSubId const&)>&(), ::IPlayerConnectionConnector);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $getOnPlayerNetworkConnectedConnector, ::Bedrock::PubSub::Connector<void(::NetworkIdentifierWithSubId const&, ::BlockPos const&, uint, ::DimensionType)>&(), ::IPlayerConnectionConnector);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $onInvalidPlayerJoinedLobby, void(::mce::UUID const&, ::std::string const&), ::Social::MultiplayerServiceObserver);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $onPlayerJoinedLobby, void(::Social::OnlineId const&, ::Social::Nonce const&), ::Social::MultiplayerServiceObserver);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $onPlayerLeftLobby, void(::Social::OnlineId const&), ::Social::MultiplayerServiceObserver);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $onXboxUserBlocked, void(::std::string const&), ::Social::XboxLiveUserObserver);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $onXboxUserUnblocked, void(::std::string const&), ::Social::XboxLiveUserObserver);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $onPlayerReady, void(::Player&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handlePacketViolation, void(::std::shared_ptr<::IPacketSecurityController> const&, ::std::error_code const&, ::PacketViolationResponse const, ::MinecraftPacketIds const, ::std::string&&, ::NetworkIdentifier const&, ::SubClientId const, ::SubClientId const, uint const), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $sendPacketViolationWarningPacket, void(::std::error_code const&, ::PacketViolationResponse, ::MinecraftPacketIds, ::std::string const&, ::NetworkIdentifier const&, ::SubClientId), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $sendServerLegacyParticle, void(::ParticleType, ::Vec3 const&, ::Vec3 const&, int), ::LevelListener);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $onTransferRequest, void(::NetworkIdentifier const&, ::Social::GameConnectionInfo const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $onDisconnect, void(::NetworkIdentifier const&, ::Connection::DisconnectFailReason const, ::Connection::DisconnectionStage const, ::std::string const&, ::std::string const&, bool, ::std::string const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $allowIncomingPacketId, ::IncomingPacketFilterResult(::NetworkIdentifierWithSubId const&, ::MinecraftPacketIds, uint64), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $allowOutgoingPacket, ::OutgoingPacketFilterResult(::std::vector<::NetworkIdentifierWithSubId> const&, ::Packet const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ActorEventPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ActorPickRequestPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::AnimatePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::std::shared_ptr<::BlockActorDataPacket>), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::BlockPickRequestPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::LecternUpdatePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::BookEditPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::BossEventPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ClientCameraAimAssistPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ClientCacheStatusPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ClientCacheBlobStatusPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ClientMovementPredictionSyncPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ClientToServerHandshakePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::CommandBlockUpdatePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::CommandRequestPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::CompletedUsingItemPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ContainerClosePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::DebugInfoPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::CreatePhotoPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::DisconnectPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::EmoteListPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::EmotePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::InteractPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::std::shared_ptr<::InventoryTransactionPacket>), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ItemStackRequestPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::LabTablePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::LevelSoundEventPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::std::shared_ptr<::LoginPacket>), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::PartyChangedPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::MapCreateLockedCopyPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::MapInfoRequestPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::std::shared_ptr<::MobEquipmentPacket>), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ModalFormResponsePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::NetworkStackLatencyPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::NpcRequestPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::PhotoTransferPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::PlayerActionPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::PlayerAuthInputPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::PlayerHotbarPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::PlayerSkinPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::PlayerToggleCrafterSlotRequestPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::PositionTrackingDBClientRequestPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::PurchaseReceiptPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::RequestChunkRadiusPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ResourcePackChunkRequestPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ResourcePacksReadyForValidationPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::RespawnPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::SetDefaultGameTypePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::SetDifficultyPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::SetLocalPlayerAsInitializedPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::SetPlayerGameTypePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::UpdatePlayerGameTypePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ScriptMessagePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::PartyDestinationCookieResponsePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ShowCreditsPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::SimpleEventPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::SpawnExperienceOrbPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::StructureBlockUpdatePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::StructureTemplateDataRequestPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::std::shared_ptr<::SubClientLoginPacket>), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::TextPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::MultiplayerSettingsPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::SettingsCommandPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::AnvilDamagePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::SubChunkRequestPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::CodeBuilderSourcePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ChangeMobPropertyPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::RequestAbilityPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::RequestNetworkSettingsPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::RequestPermissionsPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::EditorNetworkPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::GameTestRequestPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::SetPlayerInventoryOptionsPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::SetPlayerFurnaceOptionsPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ServerboundLoadingScreenPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ServerboundDiagnosticsPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::UpdateClientOptionsPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ServerboundPackSettingChangePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ServerboundDataStorePacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $handle, void(::NetworkIdentifier const&, ::ServerboundDataDrivenScreenClosedPacket const&), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $onTick, void(), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $getGameSpecificNetEventCallback, ::GameSpecificNetEventCallback*(), ::NetEventCallback);
+LL_VIRTUAL_THIS_BASE(::ServerNetworkHandler, $onConnect, void(::NetworkIdentifier const&), ::NetEventCallback);
+#endif
+// clang-format on
+// NOLINTEND

@@ -98,3 +98,14 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::BarrelBlockActor, $getName, ::std::string() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::BarrelBlockActor, $startOpen, void(::Actor&), ::FillingContainer);
+LL_VIRTUAL_THIS_BASE(::BarrelBlockActor, $stopOpen, void(::Actor&), ::FillingContainer);
+#endif
+// clang-format on
+// NOLINTEND

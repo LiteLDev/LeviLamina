@@ -2458,3 +2458,14 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if defined(LL_PLAT_C)
+LL_VIRTUAL_THIS_BASE(::ClientInstance, $onStartLocalServer, void(::std::string const&), ::IConnectionContextEvents);
+LL_VIRTUAL_THIS_BASE(::ClientInstance, $onTick, void(int, int), ::GameCallbacks);
+LL_VIRTUAL_THIS_BASE(::ClientInstance, $onLevelExit, void(), ::GameCallbacks);
+#endif
+// clang-format on
+// NOLINTEND

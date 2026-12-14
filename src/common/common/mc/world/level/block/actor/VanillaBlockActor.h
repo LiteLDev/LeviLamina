@@ -331,3 +331,53 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getBlockActor, ::BlockActor&(), ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getBlockActor, ::BlockActor const&() const, ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getBlockActorPosition, ::BlockPos const&() const, ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getBlockActorType, ::BlockActorType() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getRendererId, ::BlockActorRendererId() const, ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $isPermanentlyRendered, bool() const, ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $isWithinRenderDistance, bool(::Vec3 const&) const, ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $hasAlphaLayer, bool() const, ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getShadowRadius, float(::BlockSource&) const, ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $isInWorld, bool() const, ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getCrackEntity, ::IVanillaRenderBlockActorComponent*(::BlockSource&, ::BlockPos const&), ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getAABB, ::AABB const&() const, ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $setAABB, void(::AABB const&), ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getEntityTerrainInterlockData, ::ActorTerrainInterlockData&(), ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getEntityTerrainInterlockDataConst, ::ActorTerrainInterlockData const&() const, ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $tick, void(::BlockSource&), ::IVanillaTickBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getTickCount, int() const, ::IVanillaTickBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getContainer, ::Container*(), ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getContainer, ::Container const*() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getName, ::std::string() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getImmersiveReaderText, ::std::string(::BlockSource&), ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $canRenderCustomName, bool() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $hasCustomName, bool() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getCustomName, ::Bedrock::Safety::RedactableString const&() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $setCustomName, void(::Bedrock::Safety::RedactableString const&), ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $isCustomNameSaved, bool() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getDisplayName, ::Bedrock::Safety::RedactableString() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $hasFilteredNameTag, bool() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getFilteredNameTag, ::std::string() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $setFilteredNameTag, void(::std::string const&), ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getUgcStrings, ::std::vector<::std::string>(::CompoundTag const&) const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $getFilteredUgcStrings, ::std::vector<::std::string>(::CompoundTag const&) const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $setUgcStrings, void(::CompoundTag&, ::std::vector<::std::string> const&) const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $setFilteredUgcStrings, void(::CompoundTag&, ::std::vector<::std::string> const&) const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $validateData, bool(::CompoundTag const&) const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $fixupOnLoad, void(::LevelChunk&), ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $setChanged, void(), ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $isChanged, bool() const, ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $onChanged, void(::BlockSource&), ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $_resetAABB, void(), ::IVanillaRenderBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $_setCanRenderCustomName, void(bool), ::IVanillaMainBlockActorComponent);
+LL_VIRTUAL_THIS_BASE(::VanillaBlockActor, $_setCustomNameSaved, void(bool), ::IVanillaMainBlockActorComponent);
+#endif
+// clang-format on
+// NOLINTEND

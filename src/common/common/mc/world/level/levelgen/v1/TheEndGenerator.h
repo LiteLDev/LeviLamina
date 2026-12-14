@@ -200,3 +200,12 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::TheEndGenerator, $getPreliminarySurfaceLevel, ::std::optional<short>(::DividedPos2d<4>) const, ::IPreliminarySurfaceProvider);
+#endif
+// clang-format on
+// NOLINTEND

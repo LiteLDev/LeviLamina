@@ -2450,3 +2450,18 @@ public:
 #endif
     // NOLINTEND
 };
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if defined(LL_PLAT_C)
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $onAppFocusLost, void(), ::AppPlatformListener);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $onAppFocusGained, void(), ::AppPlatformListener);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $joinMultiplayerGame, ::Bedrock::Threading::Async<void>(::Social::MultiplayerGameInfo const&, ::PlayerJoinWorldContext, ::OnlineSafetyDialogVisibility), ::INetworkGameConnector);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $joinRemoteServerWithAddress, void(::Social::GameConnectionInfo, ::std::string const&, ::std::string const&, ::NetworkType, ::std::shared_ptr<bool>, ::PlayerJoinWorldContext), ::INetworkGameConnector);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $onFullPackStackInvalid, bool(), ::ResourcePackListener);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $onLanguageChanged, void(::std::string const&, bool), ::I18nObserver);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $completeServerStartup, void(::std::shared_ptr<::LocalServerLauncher::ServerInitData>, ::LocalServerLauncher::ServerLaunchResult&&), ::LocalServerLauncher::ILocalServerLauncherImpl);
+#endif
+// clang-format on
+// NOLINTEND

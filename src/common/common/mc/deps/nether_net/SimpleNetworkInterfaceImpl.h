@@ -285,3 +285,20 @@ public:
 };
 
 } // namespace NetherNet
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::NetherNet::SimpleNetworkInterfaceImpl, $OpenSessionWithUser, bool(::NetherNet::NetworkID, ::std::shared_ptr<::NetherNet::IIdentityAssertionGenerator>), ::NetherNet::INetherNetTransportInterface);
+LL_VIRTUAL_THIS_BASE(::NetherNet::SimpleNetworkInterfaceImpl, $CloseSessionWithUser, bool(::NetherNet::NetworkID, uint64), ::NetherNet::INetherNetTransportInterface);
+LL_VIRTUAL_THIS_BASE(::NetherNet::SimpleNetworkInterfaceImpl, $GetSessionState, bool(::NetherNet::NetworkID, uint64, ::NetherNet::SessionState*), ::NetherNet::INetherNetTransportInterface);
+LL_VIRTUAL_THIS_BASE(::NetherNet::SimpleNetworkInterfaceImpl, $SetSignalingInterface, void(::std::shared_ptr<::NetherNet::ISignalingInterface> const&), ::NetherNet::INetherNetTransportInterface);
+LL_VIRTUAL_THIS_BASE(::NetherNet::SimpleNetworkInterfaceImpl, $SetRelayConfig, void(::std::vector<::NetherNet::StunRelayServer> const&), ::NetherNet::INetherNetTransportInterface);
+LL_VIRTUAL_THIS_BASE(::NetherNet::SimpleNetworkInterfaceImpl, $RegisterEventHandler, ::Bedrock::PubSub::Subscription(::NetherNet::ISignalingEventHandler*), ::NetherNet::INetherNetTransportInterface);
+LL_VIRTUAL_THIS_BASE(::NetherNet::SimpleNetworkInterfaceImpl, $EnableTrickleIce, void(), ::NetherNet::INetherNetTransportInterface);
+LL_VIRTUAL_THIS_BASE(::NetherNet::SimpleNetworkInterfaceImpl, $DisableTrickleIce, void(), ::NetherNet::INetherNetTransportInterface);
+LL_VIRTUAL_THIS_BASE(::NetherNet::SimpleNetworkInterfaceImpl, $OnSignalingEvent, void(::NetherNet::SignalingEvents::MessageReceived const&), ::NetherNet::ISignalingEventHandler);
+#endif
+// clang-format on
+// NOLINTEND

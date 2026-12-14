@@ -120,3 +120,13 @@ public:
 };
 
 } // namespace NetherNet
+
+// virtual function this bases
+// NOLINTBEGIN
+// clang-format off
+#if !defined(LL_PLAT_A)
+LL_VIRTUAL_THIS_BASE(::NetherNet::HttpSignalingServer, $SendSignal, ::Bedrock::Threading::Async<::NetherNet::ESessionError>(::NetherNet::NetworkID, ::NetherNet::NetworkID, ::std::string const&), ::NetherNet::ISignalingInterface);
+LL_VIRTUAL_THIS_BASE(::NetherNet::HttpSignalingServer, $RegisterEventHandler, ::Bedrock::PubSub::Subscription(::NetherNet::ISignalingEventHandler*), ::NetherNet::ISignalingInterface);
+#endif
+// clang-format on
+// NOLINTEND
