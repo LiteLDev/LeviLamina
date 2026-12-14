@@ -26,7 +26,7 @@ For more information, please refer to [the documentation](https://levimc.org/Lev
 
 ## Install & Usage
 
-Follow the tutorials: [Your first server](https://levimc.org/tutorials/server/first-server/) sets up a server with LeviLamina, and [Play with mods on Windows](https://levimc.org/tutorials/play/play-with-mods/) runs it in the client. To write a mod, start with [Your first LeviLamina mod](https://levimc.org/tutorials/develop/first-levilamina-mod/).
+Follow the tutorials: [Your first server](https://levimc.org/tutorials/server/first-server/) sets up a server with LeviLamina, and [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows) runs it in the client. To write a mod, start with [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=windows).
 
 ## Star History
 
