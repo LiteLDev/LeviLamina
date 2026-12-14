@@ -54,9 +54,9 @@ target("header")
     end
     if is_config("target_type", "server") then
         if is_config("plat", "android") then
-            add_defines("LL_PLAT_S")
+            error("Android platform has no server")
         else
-            raise("Android platform has no server")
+            add_defines("LL_PLAT_S")
         end
     else
         if is_config("plat", "android") then

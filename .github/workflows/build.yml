@@ -45,7 +45,7 @@ jobs:
           xmake repo -u
 
       - run: |
-          xmake f -a x64 -m ${{ matrix.mode }} -p ${{ matrix.plat }} -v -y --target_type=${{ matrix.target_type }}
+          xmake f -a x64 -m ${{ matrix.mode }} -p ${{ matrix.plat }}${{ matrix.plat == 'android' && ' -a arm64-v8a' || '' }} -v -y --target_type=${{ matrix.target_type }}
 
       - run: |
           xmake -v -y
