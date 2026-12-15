@@ -27,13 +27,13 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI PlanterItemComponent(::SharedTypes::v1_26_0::PlanterItemComponent const&);
+    MCAPI PlanterItemComponent(::SharedTypes::v1_26_0::PlanterItemComponent const&);
 #endif
 
-    MCNAPI ~PlanterItemComponent();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PlanterItemComponent();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::SharedTypes::v1_26_0::PlanterItemComponent& operator=(::SharedTypes::v1_26_0::PlanterItemComponent&&);
+    MCAPI ::SharedTypes::v1_26_0::PlanterItemComponent& operator=(::SharedTypes::v1_26_0::PlanterItemComponent&&);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -64,7 +64,7 @@ public:
     // static variables
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 #endif
     // NOLINTEND
 
@@ -72,14 +72,14 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::SharedTypes::v1_26_0::PlanterItemComponent const&);
+    MCAPI void* $constructor(::SharedTypes::v1_26_0::PlanterItemComponent const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

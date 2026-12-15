@@ -53,7 +53,7 @@ public:
     // NOLINTBEGIN
     MCNAPI ComponentItemData(::SharedTypes::Legacy::ComponentItemData const&);
 
-    MCNAPI ~ComponentItemData();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ComponentItemData();
 
     MCNAPI ::SharedTypes::Legacy::ComponentItemData& operator=(::SharedTypes::Legacy::ComponentItemData const&);
 
@@ -79,7 +79,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

@@ -83,15 +83,15 @@ public:
     );
 
 #if !defined(LL_PLAT_A)
-    MCNAPI BlockDescriptor(::SharedTypes::Legacy::BlockDescriptor const&);
+    MCAPI BlockDescriptor(::SharedTypes::Legacy::BlockDescriptor const&);
 #endif
 
-    MCNAPI ~BlockDescriptor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~BlockDescriptor();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::SharedTypes::Legacy::BlockDescriptor& operator=(::SharedTypes::Legacy::BlockDescriptor const&);
+    MCAPI ::SharedTypes::Legacy::BlockDescriptor& operator=(::SharedTypes::Legacy::BlockDescriptor const&);
 
-    MCNAPI ::SharedTypes::Legacy::BlockDescriptor& operator=(::SharedTypes::Legacy::BlockDescriptor&&);
+    MCAPI ::SharedTypes::Legacy::BlockDescriptor& operator=(::SharedTypes::Legacy::BlockDescriptor&&);
 #endif
     // NOLINTEND
 
@@ -119,14 +119,14 @@ public:
     );
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::SharedTypes::Legacy::BlockDescriptor const&);
+    MCFOLD void* $constructor(::SharedTypes::Legacy::BlockDescriptor const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

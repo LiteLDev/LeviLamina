@@ -44,7 +44,7 @@ public:
 
     MCNAPI static ::std::string_view const& HORIZONTAL_MOMENTUM_NAME();
 
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& VERTICAL_MOMENTUM_NAME();
 #endif

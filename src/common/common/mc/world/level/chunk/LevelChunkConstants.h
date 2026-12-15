@@ -15,7 +15,7 @@ MCNAPI ::ChunkLocalHeight const& INVALID_RAIN_HEIGHT();
 
 MCNAPI ::ChunkLocalHeight const& LOCAL_MIN_Y();
 
-MCNAPI ::std::atomic<int>& RANDVALUE();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::atomic<int>& RANDVALUE();
 // NOLINTEND
 
 } // namespace LevelChunkConstants

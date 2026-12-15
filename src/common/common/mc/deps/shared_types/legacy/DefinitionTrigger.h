@@ -26,10 +26,10 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI DefinitionTrigger(::SharedTypes::Legacy::DefinitionTrigger const&);
+    MCAPI DefinitionTrigger(::SharedTypes::Legacy::DefinitionTrigger const&);
 #endif
 
-    MCNAPI ~DefinitionTrigger();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~DefinitionTrigger();
 
 #if !defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::Legacy::DefinitionTrigger const&) const;
@@ -54,14 +54,14 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::SharedTypes::Legacy::DefinitionTrigger const&);
+    MCAPI void* $constructor(::SharedTypes::Legacy::DefinitionTrigger const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

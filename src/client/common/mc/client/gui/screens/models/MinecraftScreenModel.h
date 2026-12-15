@@ -36,6 +36,7 @@
 #include "mc/client/network/realms/RealmsAPI.h"
 #include "mc/client/persona/defaults/DefaultSkinType.h"
 #include "mc/client/realms/PlayerRoleActions.h"
+#include "mc/client/services/download/IDlcBatcher.h"
 #include "mc/client/social/MultiplayerServiceIdentifier.h"
 #include "mc/client/social/UserPlatformConnectionResult.h"
 #if defined(LL_PLAT_A)
@@ -136,7 +137,6 @@ class IContentManager;
 class IContentTierManager;
 #endif
 class IDlcBatchModel;
-class IDlcBatcher;
 #if defined(LL_PLAT_A)
 class IDlcValidation;
 #endif
@@ -327,12 +327,12 @@ template <typename T0> class optional_ref;
 
 #if defined(LL_PLAT_C)
 class MinecraftScreenModel : public ::IMinecraftScreenModel,
-                             public ::ll::UntypedStorage<8, 8>,
+                             public ::IDlcBatcher,
                              public ::std::enable_shared_from_this<::MinecraftScreenModel>
 #else
 class MinecraftScreenModel : public ::IMinecraftScreenModel,
                              public ::std::enable_shared_from_this<::MinecraftScreenModel>,
-                             public ::ll::UntypedStorage<8, 8>
+                             public ::IDlcBatcher
 #endif
 {
 public:
@@ -1524,7 +1524,7 @@ public:
     MCNAPI bool isControllerConnected() const;
 #endif
 
-    MCNAPI bool isCreative() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool isCreative() const;
 
     MCNAPI bool isCrossPlatformPlayEnabled() const;
 

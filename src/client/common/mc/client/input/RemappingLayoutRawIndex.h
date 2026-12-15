@@ -37,7 +37,7 @@ public:
     MCNAPI void defaultKeyAtIndex(uint64 index);
 #endif
 
-    MCNAPI ::std::vector<::DuplicateKey> generateIndicesOfDuplicates() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::vector<::DuplicateKey> generateIndicesOfDuplicates() const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::Keymapping const& getKeymappingByIndex(uint64 index) const;
@@ -45,7 +45,7 @@ public:
     MCNAPI uint64 getNumKeymappings() const;
 #endif
 
-    MCNAPI bool isKeymappingDefault(uint64 index) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool isKeymappingDefault(uint64 index) const;
 
     MCNAPI void unassignDuplicateKeys(uint64 index);
 

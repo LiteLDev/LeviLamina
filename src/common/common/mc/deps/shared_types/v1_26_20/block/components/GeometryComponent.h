@@ -69,21 +69,20 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI NWayVisualRotationStateMapping(
-            ::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping const&
-        );
+        LL_PLATVAL_CA(MCAPI, MCNAPI) NWayVisualRotationStateMapping(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping const&);
 
 #if !defined(LL_PLAT_A)
-        MCNAPI ~NWayVisualRotationStateMapping();
+        MCAPI ~NWayVisualRotationStateMapping();
 
-        MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping&
+        MCFOLD ::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping&
         operator=(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping const&);
 
-        MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping&
+        MCFOLD ::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping&
         operator=(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping&&);
 #endif
 
-        MCNAPI bool operator==(
+        LL_PLATVAL_CA(MCFOLD, MCNAPI)
+        bool operator==(
             ::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping const&
         ) const;
         // NOLINTEND
@@ -99,7 +98,8 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $constructor(
+        LL_PLATVAL_CA(MCFOLD, MCNAPI)
+        void* $constructor(
             ::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::NWayVisualRotationStateMapping const&
         );
         // NOLINTEND
@@ -108,7 +108,7 @@ public:
         // destructor thunk
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        MCNAPI void $destructor();
+        MCFOLD void $destructor();
 #endif
         // NOLINTEND
     };
@@ -130,38 +130,39 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI DetailedGeometry(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry const&);
+        LL_PLATVAL_CA(MCAPI, MCNAPI) DetailedGeometry(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry const&);
 
 #if !defined(LL_PLAT_A)
-        MCNAPI DetailedGeometry(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry&&);
+        MCAPI DetailedGeometry(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry&&);
 #endif
 
-        MCNAPI ~DetailedGeometry();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) ~DetailedGeometry();
 
-        MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry&
+        LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry&
         operator=(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry const&);
 
-        MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry&
+        LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry&
         operator=(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry&&);
 
-        MCNAPI bool
-        operator==(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry const&) const;
+        LL_PLATVAL_CA(MCAPI, MCNAPI)
+        bool operator==(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry const&) const;
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-        MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry const&);
+        LL_PLATVAL_CA(MCAPI, MCNAPI)
+        void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry const&);
 
 #if !defined(LL_PLAT_A)
-        MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry&&);
+        MCAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::GeometryComponent::DetailedGeometry&&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-        MCNAPI void $destructor();
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
         // NOLINTEND
     };
 
@@ -175,7 +176,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~GeometryComponent();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~GeometryComponent();
     // NOLINTEND
 
 public:
@@ -209,7 +210,7 @@ public:
     MCNAPI static ::std::string_view const& NWayVisualRotationId();
 #endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
 #if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& UVLockId();
@@ -219,7 +220,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

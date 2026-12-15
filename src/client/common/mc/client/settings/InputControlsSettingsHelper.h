@@ -14,7 +14,7 @@ namespace Settings::InputControlsSettingsHelper {
 
 // functions
 // NOLINTBEGIN
-MCNAPI ::Settings::InputControlsSettingsHelper::InputBindingGroup createInputBindingGroup(
+LL_PLATVAL_SC(MCNAPI, MCAPI)::Settings::InputControlsSettingsHelper::InputBindingGroup createInputBindingGroup(
     ::Settings::InputControlsSettingsHelper::InputBindingGroupData const& inputData,
     ::Settings::RegistryBuilder::IBuilderContext&                         context,
     ::RemappingLayout&                                                    layout,

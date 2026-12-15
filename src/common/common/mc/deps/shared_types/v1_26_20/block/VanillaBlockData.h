@@ -24,7 +24,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~VanillaBlockData();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~VanillaBlockData();
     // NOLINTEND
 
 public:
@@ -38,7 +38,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

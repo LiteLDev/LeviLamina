@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/response/EventResponseBase.h"
+#include "mc/util/Factory.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -11,7 +12,6 @@ class RenderParams;
 namespace JsonUtil { class EmptyClass; }
 namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 struct EventResponseCollection;
-template <typename T0, typename... T1> class Factory;
 // clang-format on
 
 class EventResponse : public ::SharedTypes::Legacy::EventResponseBase {

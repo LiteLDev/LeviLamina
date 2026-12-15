@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/util/Factory.h"
 #include "mc/world/response/ActorEventResponse.h"
 
 // auto generated forward declare list
@@ -11,7 +12,6 @@ class RenderParams;
 namespace JsonUtil { class EmptyClass; }
 namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 struct ActorEventResponseCollection;
-template <typename T0, typename... T1> class Factory;
 // clang-format on
 
 class DropItemResponse : public ::ActorEventResponse {

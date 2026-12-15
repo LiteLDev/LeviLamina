@@ -32,7 +32,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ~UseModifiersItemComponent();
+    MCAPI ~UseModifiersItemComponent();
 #endif
     // NOLINTEND
 
@@ -51,7 +51,7 @@ public:
     // static variables
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 #endif
     // NOLINTEND
 
@@ -59,7 +59,7 @@ public:
     // destructor thunk
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void $destructor();
+    MCFOLD void $destructor();
 #endif
     // NOLINTEND
 };

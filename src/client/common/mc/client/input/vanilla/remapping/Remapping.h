@@ -26,7 +26,7 @@ MCNAPI ::std::string_view getActionName(::Remapping::ActionEnum action);
 // static variables
 // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<::Remapping::Action const[]> ActionList();
+MCAPI ::std::add_lvalue_reference_t<::Remapping::Action const[]> ActionList();
 #endif
 
 #if defined(LL_PLAT_A)

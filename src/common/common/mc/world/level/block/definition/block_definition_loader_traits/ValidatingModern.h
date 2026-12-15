@@ -24,7 +24,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void validateFunction(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void validateFunction(
         ::SharedTypes::v1_26_60::BlockDefinition::BlockDefinitionDocument const& document,
         ::BlockDefinitionValidate::ValidateContext const&                        validateContext,
         ::Puv::Logger&                                                           logger

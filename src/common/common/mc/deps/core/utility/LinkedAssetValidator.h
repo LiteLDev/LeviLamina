@@ -118,7 +118,7 @@ public:
 
     MCNAPI void addFileReference(int assetType, ::std::string const& filepath, ::std::string contextString);
 
-    MCNAPI void addIdentifier(int assetType, ::std::string const& identifier);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void addIdentifier(int assetType, ::std::string const& identifier);
 
     MCNAPI void addReference(int assetType, ::std::string const& identifier, ::std::string contextString);
 
@@ -131,7 +131,7 @@ public:
     MCNAPI void reset();
 
 #if !defined(LL_PLAT_S)
-    MCNAPI ::std::vector<::std::string> validateLinkedAssets();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::string> validateLinkedAssets();
 #endif
     // NOLINTEND
 

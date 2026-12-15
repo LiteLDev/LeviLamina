@@ -21,10 +21,10 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI BlockPermutation(::SharedTypes::v1_26_60::BlockDefinition::BlockPermutation const&);
+    MCAPI BlockPermutation(::SharedTypes::v1_26_60::BlockDefinition::BlockPermutation const&);
 #endif
 
-    MCNAPI ~BlockPermutation();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~BlockPermutation();
 
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_26_60::BlockDefinition::BlockPermutation const&) const;
@@ -54,14 +54,14 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::SharedTypes::v1_26_60::BlockDefinition::BlockPermutation const&);
+    MCFOLD void* $constructor(::SharedTypes::v1_26_60::BlockDefinition::BlockPermutation const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

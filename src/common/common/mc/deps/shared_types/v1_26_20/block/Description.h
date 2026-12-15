@@ -35,7 +35,7 @@ public:
     MCNAPI Description(::SharedTypes::v1_26_20::BlockDefinition::Description&&);
 #endif
 
-    MCNAPI ~Description();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~Description();
 
     MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::Description&
     operator=(::SharedTypes::v1_26_20::BlockDefinition::Description const&);
@@ -65,7 +65,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

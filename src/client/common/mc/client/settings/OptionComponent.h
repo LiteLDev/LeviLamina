@@ -44,12 +44,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI OptionComponent(
-        ::std::string_view                                  id,
-        ::std::string_view                                  name,
-        ::std::optional<::std::string>                      description,
-        ::std::unique_ptr<::Settings::IOptionsDataProvider> dataProvider
-    );
+    LL_PLATVAL_SC(MCNAPI, MCAPI) OptionComponent(::std::string_view id, ::std::string_view name, ::std::optional<::std::string> description, ::std::unique_ptr<::Settings::IOptionsDataProvider> dataProvider);
 
 #if defined(LL_PLAT_A)
     MCNAPI bool flush();
@@ -89,7 +84,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::std::string_view                                  id,
         ::std::string_view                                  name,
         ::std::optional<::std::string>                      description,

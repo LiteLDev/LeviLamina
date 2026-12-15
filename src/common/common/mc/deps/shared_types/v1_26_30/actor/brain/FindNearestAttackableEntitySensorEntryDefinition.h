@@ -3,10 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/actor/utilities/AttackableTargetOptions.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupData.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/ResultSensorEntryDefinition.h"
+#include "mc/world/actor/AttackableTargetOptions.h"
 
 // auto generated forward declare list
 // clang-format off

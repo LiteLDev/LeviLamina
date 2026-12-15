@@ -32,7 +32,8 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI UnlockedRecipesClientComponent();
 
-    MCNAPI void addUnlockedRecipes(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void addUnlockedRecipes(
         ::Recipes const&                    recipes,
         ::std::vector<::std::string> const& unlockedRecipeIds,
         bool                                newlyUnlocked

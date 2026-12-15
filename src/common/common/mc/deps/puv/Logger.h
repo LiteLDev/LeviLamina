@@ -192,7 +192,7 @@ public:
     MCNAPI explicit Logger(::cereal::ResultCode parseErrorCodes);
 #endif
 
-    MCNAPI ~Logger();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~Logger();
 
 #if defined(LL_PLAT_A)
     MCNAPI bool hasErrors() const;
@@ -269,7 +269,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

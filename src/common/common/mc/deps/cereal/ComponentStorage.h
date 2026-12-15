@@ -42,7 +42,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~ComponentStorage();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ComponentStorage();
 
 #if defined(LL_PLAT_A)
     MCNAPI bool empty() const;
@@ -71,7 +71,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

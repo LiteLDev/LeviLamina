@@ -2,4 +2,7 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-class DlcBatcher {};
+// auto generated inclusion list
+#include "mc/client/services/download/IDlcBatcher.h"
+
+class DlcBatcher : public ::IDlcBatcher {};

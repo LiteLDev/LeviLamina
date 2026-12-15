@@ -25,7 +25,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ~CooldownItemComponent();
+    MCAPI ~CooldownItemComponent();
 #endif
     // NOLINTEND
 
@@ -41,7 +41,7 @@ public:
     MCNAPI static ::std::string const& DEFAULT_CATEGORY();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 #endif
     // NOLINTEND
 
@@ -49,7 +49,7 @@ public:
     // destructor thunk
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void $destructor();
+    MCFOLD void $destructor();
 #endif
     // NOLINTEND
 };

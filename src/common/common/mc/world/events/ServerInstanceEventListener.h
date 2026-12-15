@@ -55,33 +55,33 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI ::EventResult $onServerInitializeStart(::ServerInstance& instance);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onServerInitializeStart(::ServerInstance& instance);
 
-    MCNAPI ::EventResult $onServerInitializeEnd(::ServerInstance& instance);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onServerInitializeEnd(::ServerInstance& instance);
 
-    MCNAPI ::EventResult $onServerMinecraftInitialized(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onServerMinecraftInitialized(
         ::ServerInstance&                                 instance,
         ::Bedrock::NotNullNonOwnerPtr<::Minecraft> const& minecraft
     );
 
-    MCNAPI ::EventResult $onServerLevelInitialized(::ServerInstance& instance, ::Level& level);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onServerLevelInitialized(::ServerInstance& instance, ::Level& level);
 
-    MCNAPI ::EventResult $onServerUpdateStart(::ServerInstance& instance);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onServerUpdateStart(::ServerInstance& instance);
 
-    MCNAPI ::EventResult $onServerUpdateEnd(::ServerInstance& instance);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onServerUpdateEnd(::ServerInstance& instance);
 
-    MCNAPI ::EventResult $onServerSuspend(::ServerInstance& instance);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onServerSuspend(::ServerInstance& instance);
 
-    MCNAPI ::EventResult $onServerResume(::ServerInstance& instance);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onServerResume(::ServerInstance& instance);
 
-    MCNAPI ::EventResult $onServerThreadStarted(::ServerInstance& instance);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onServerThreadStarted(::ServerInstance& instance);
 
-    MCNAPI ::EventResult $onServerThreadStopped(::ServerInstance& instance);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onServerThreadStopped(::ServerInstance& instance);
 
-    MCNAPI ::EventResult $onStartLeaveGame(::ServerInstance& instance);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::EventResult $onStartLeaveGame(::ServerInstance& instance);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::EventResult $onEvent(::ServerInstanceNotificationEvent const& event);
+    MCFOLD ::EventResult $onEvent(::ServerInstanceNotificationEvent const& event);
 #endif
     // NOLINTEND
 };

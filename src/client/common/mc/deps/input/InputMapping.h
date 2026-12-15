@@ -34,7 +34,7 @@ public:
     // NOLINTBEGIN
     MCNAPI InputMapping();
 
-    MCNAPI InputMapping(::InputMapping const&);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) InputMapping(::InputMapping const&);
 
     MCNAPI InputMapping(
         ::KeyboardInputMapping&               aKeyboardMapping,
@@ -46,7 +46,7 @@ public:
         ::std::vector<::DeviceButtonMapping>& aDeviceButtonMapping
     );
 
-    MCNAPI ~InputMapping();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~InputMapping();
 
     MCNAPI ::std::vector<::std::string> getButtonDifference(::InputMapping const* otherMapping) const;
 
@@ -64,7 +64,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor();
 
-    MCNAPI void* $constructor(::InputMapping const&);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::InputMapping const&);
 
     MCNAPI void* $constructor(
         ::KeyboardInputMapping&               aKeyboardMapping,
@@ -80,6 +80,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

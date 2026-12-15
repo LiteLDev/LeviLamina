@@ -251,7 +251,7 @@ public:
 
     MCNAPI uint $getMouseClickLockTime() const;
 
-    MCNAPI void $hideMousePointer();
+    MCAPI void $hideMousePointer();
 
     MCNAPI void $showMousePointer();
 

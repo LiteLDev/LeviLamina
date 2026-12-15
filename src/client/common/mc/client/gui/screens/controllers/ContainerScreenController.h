@@ -271,7 +271,7 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void _handleTakeAmount(int amount, ::std::string const& collectionName, int index);
 
-    MCNAPI void _handleUnselectSlot();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _handleUnselectSlot();
 
 #if defined(LL_PLAT_A)
     MCNAPI bool _hasItems(::std::string const& collectionName, int collectionIndex) const;

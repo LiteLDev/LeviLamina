@@ -186,7 +186,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    MCNAPI CraftingScreenController(
+    MCAPI CraftingScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
@@ -211,7 +211,7 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void _evacuateCraftingGrid();
 
-    MCNAPI int _findNextLeftSideInventoryTab(int dir) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) int _findNextLeftSideInventoryTab(int dir) const;
 
     MCNAPI void _focusCollectionItem(::std::string const& collectionName, int collectionIndex, bool forceFocus);
 
@@ -242,7 +242,7 @@ public:
 
     MCNAPI void _sendActiveLayoutInfo();
 
-    MCNAPI void _setLeftSideInventoryTab(int tabIndex, bool saveOptions);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _setLeftSideInventoryTab(int tabIndex, bool saveOptions);
 
     MCNAPI ::std::string _tabIndexToCollectionName(::InventoryLeftTabIndex index) const;
 
@@ -270,7 +270,7 @@ public:
     // static variables
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    MCNAPI static ::std::vector<::CraftingScreenController::CategoryTabInfo> const& mCategoryTabs();
+    MCAPI static ::std::vector<::CraftingScreenController::CategoryTabInfo> const& mCategoryTabs();
 #endif
     // NOLINTEND
 
@@ -278,7 +278,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    MCNAPI void* $constructor(
+    MCAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,

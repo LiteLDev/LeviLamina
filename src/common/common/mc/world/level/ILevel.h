@@ -15,6 +15,7 @@
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/network/GamePublishSetting.h"
 #include "mc/server/commands/CurrentCmdVersion.h"
+#include "mc/util/Factory.h"
 #include "mc/world/actor/ActorEvent.h"
 #include "mc/world/level/BlockDestroySound.h"
 #include "mc/world/level/CommandOriginSystem.h"
@@ -216,7 +217,6 @@ struct ScreenshotOptions;
 struct Tick;
 template <typename T0, typename T1> class OwnerPtrFactory;
 template <typename T0, typename T1> class TagRegistry;
-template <typename T0, typename... T1> class Factory;
 template <typename T0> struct IDType;
 // clang-format on
 

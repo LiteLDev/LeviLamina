@@ -110,7 +110,7 @@ public:
     DEFAULT_EAT_AND_REPLACE_BLOCK_PAIR();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 #endif
     // NOLINTEND
 

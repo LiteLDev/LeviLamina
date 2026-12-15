@@ -104,10 +104,10 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI States();
+    MCAPI States();
 #endif
 
-    MCNAPI ~States();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~States();
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::States&
@@ -148,7 +148,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor();
+    MCAPI void* $constructor();
 #endif
 
 #if defined(LL_PLAT_A)
@@ -159,7 +159,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

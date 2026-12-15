@@ -42,7 +42,7 @@ public:
     MCNAPI static ::SemVersionConstant const& JSONUTIL_DROP_UNRECOGNIZED_FIELDS_VERSION();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 #endif
     // NOLINTEND
 

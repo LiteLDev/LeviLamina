@@ -42,7 +42,7 @@ public:
     MCNAPI static ::Vec3 const& DEFAULT_DISTANCE_FROM_BOUNDARY();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 #endif
     // NOLINTEND
 };

@@ -30,7 +30,7 @@ public:
     MCNAPI static ::std::string_view const& MinPowerId();
 #endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
 #if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& PropagatesPowerId();

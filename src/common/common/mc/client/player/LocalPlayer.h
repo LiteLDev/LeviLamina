@@ -451,20 +451,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
-    MCNAPI LocalPlayer(
-        ::IClientInstance&                client,
-        ::Level&                          level,
-        ::std::string const&              playerName,
-        ::GameType                        playerGameType,
-        bool                              isHostingPlayer,
-        ::NetworkIdentifier const&        owner,
-        ::SubClientId                     subid,
-        ::mce::UUID                       uuid,
-        ::std::string const&              deviceId,
-        ::PlayerAuthenticationType        authType,
-        ::PlayerAuthenticationInfo const& authInfo,
-        ::EntityContext&                  entityContext
-    );
+    LL_PLATVAL_CA(MCAPI, MCNAPI) LocalPlayer(::IClientInstance& client, ::Level& level, ::std::string const& playerName, ::GameType playerGameType, bool isHostingPlayer, ::NetworkIdentifier const& owner, ::SubClientId subid, ::mce::UUID uuid, ::std::string const& deviceId, ::PlayerAuthenticationType authType, ::PlayerAuthenticationInfo const& authInfo, ::EntityContext& entityContext);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void _applyTurnDelta(::Vec2 const& turnOffset);
 
@@ -739,7 +726,8 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
-    MCNAPI void* $constructor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::IClientInstance&                client,
         ::Level&                          level,
         ::std::string const&              playerName,

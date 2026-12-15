@@ -303,7 +303,7 @@ public:
     MCNAPI void setupDirectAccessBlocks();
 #endif
 
-    MCNAPI void unregisterBlocks();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void unregisterBlocks();
     // NOLINTEND
 
 public:

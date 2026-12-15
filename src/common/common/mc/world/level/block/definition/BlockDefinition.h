@@ -39,7 +39,7 @@ public:
     MCNAPI BlockDefinition();
 #endif
 
-    MCNAPI BlockDefinition(::BlockDefinition const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) BlockDefinition(::BlockDefinition const&);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~BlockDefinition();
 
@@ -77,7 +77,7 @@ public:
     MCNAPI void* $constructor();
 #endif
 
-    MCNAPI void* $constructor(::BlockDefinition const&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::BlockDefinition const&);
 
 #if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::BlockDefinition&&);

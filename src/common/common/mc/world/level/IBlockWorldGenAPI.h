@@ -98,8 +98,8 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $canGetChunk() const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $canGetChunk() const;
 
-    MCNAPI ::LevelChunk* $getChunk(::ChunkPos const& pos);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::LevelChunk* $getChunk(::ChunkPos const& pos);
     // NOLINTEND
 };

@@ -26,8 +26,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI
-    GroupInfoComponent(::std::string_view id, ::std::string_view name, ::std::optional<::std::string> description);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) GroupInfoComponent(::std::string_view id, ::std::string_view name, ::std::optional<::std::string> description);
 
 #if defined(LL_PLAT_A)
     MCNAPI bool flush();
@@ -56,8 +55,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void*
-    $constructor(::std::string_view id, ::std::string_view name, ::std::optional<::std::string> description);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(::std::string_view id, ::std::string_view name, ::std::optional<::std::string> description);
     // NOLINTEND
 
 public:

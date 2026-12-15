@@ -29,7 +29,7 @@ public:
     MCNAPI void _save(::SavedData const& data);
 #endif
 
-    MCNAPI bool loadAndSet(::SavedData& inoutData, ::std::string const& id);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool loadAndSet(::SavedData& inoutData, ::std::string const& id);
 
 #if defined(LL_PLAT_A)
     MCNAPI void set(::std::string const& id, ::SavedData& data);

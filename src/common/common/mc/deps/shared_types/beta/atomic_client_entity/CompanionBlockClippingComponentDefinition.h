@@ -48,7 +48,7 @@ public:
 
     MCNAPI static ::std::string_view const& MIN_VISIBLE_SECONDS();
 
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& REVEAL_BOUNDARY();
 #endif

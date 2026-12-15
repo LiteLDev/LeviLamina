@@ -214,8 +214,8 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) ~InputHandler();
 
-    MCNAPI void
-    _handleMappingChange(::InputMapping const* newMapping, ::InputMapping const* oldMapping, int controllerId);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _handleMappingChange(::InputMapping const* newMapping, ::InputMapping const* oldMapping, int controllerId);
 
     MCNAPI void changeControllerId(int oldId, int newId);
 
@@ -302,7 +302,8 @@ public:
 
     MCNAPI void registerPotentialOverlappingControlsHandler(::std::function<void(::IClientInstance&)> handler);
 
-    MCNAPI void registerRawInputHandler(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void registerRawInputHandler(
         ::std::function<void(int, ::RawInputType, ::ButtonState, bool, ::IClientInstance&)> handler
     );
 

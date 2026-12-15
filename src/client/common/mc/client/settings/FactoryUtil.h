@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/settings/NumberComponent.h"
 #include "mc/deps/input/InputMode.h"
 #include "mc/options/option_types/OptionID.h"
 
@@ -18,7 +19,6 @@ namespace Settings { class IBooleanDataProvider; }
 namespace Settings { class OptionComponent; }
 namespace Settings { class StringComponent; }
 namespace Settings { class TextComponent; }
-namespace Settings { template <typename T0> class NumberComponent; }
 // clang-format on
 
 namespace Settings::FactoryUtil {

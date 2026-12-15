@@ -25,15 +25,15 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI EntityPlacerItemComponent(::SharedTypes::v1_20_50::EntityPlacerItemComponent const&);
+    MCAPI EntityPlacerItemComponent(::SharedTypes::v1_20_50::EntityPlacerItemComponent const&);
 #endif
 
-    MCNAPI ~EntityPlacerItemComponent();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~EntityPlacerItemComponent();
 
-    MCNAPI ::SharedTypes::v1_20_50::EntityPlacerItemComponent&
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::v1_20_50::EntityPlacerItemComponent&
     operator=(::SharedTypes::v1_20_50::EntityPlacerItemComponent&&);
 
-    MCNAPI bool operator==(::SharedTypes::v1_20_50::EntityPlacerItemComponent const&) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool operator==(::SharedTypes::v1_20_50::EntityPlacerItemComponent const&) const;
     // NOLINTEND
 
 public:
@@ -60,7 +60,7 @@ public:
     // static variables
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 #endif
     // NOLINTEND
 
@@ -68,14 +68,14 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::SharedTypes::v1_20_50::EntityPlacerItemComponent const&);
+    MCAPI void* $constructor(::SharedTypes::v1_20_50::EntityPlacerItemComponent const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

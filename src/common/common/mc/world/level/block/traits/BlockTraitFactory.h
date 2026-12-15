@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/sem_ver/SemVersion.h"
-#include "mc/util/Factory.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -13,7 +12,7 @@ namespace BlockTrait { class ITrait; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
-class BlockTraitFactory : public ::Factory<::BlockTrait::ITrait> {
+class BlockTraitFactory : public ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> {
 public:
     // BlockTraitFactory inner types declare
     // clang-format off

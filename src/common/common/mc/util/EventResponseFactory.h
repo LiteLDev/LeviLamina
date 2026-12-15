@@ -2,12 +2,8 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/Factory.h"
-
 // auto generated forward declare list
 // clang-format off
-class EventResponse;
 #if defined(LL_PLAT_A)
 class SemVersion;
 #endif
@@ -17,7 +13,7 @@ struct EventResponseCollection;
 struct PackLoadInfo;
 // clang-format on
 
-class EventResponseFactory : public ::Factory<::EventResponse> {
+class EventResponseFactory : public ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> {
 public:
     // member variables
     // NOLINTBEGIN

@@ -24,7 +24,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ~ItemDescriptor();
+    MCAPI ~ItemDescriptor();
 #endif
 
     MCNAPI ::std::string const& getFullName() const;
@@ -40,7 +40,7 @@ public:
     // destructor thunk
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void $destructor();
+    MCFOLD void $destructor();
 #endif
     // NOLINTEND
 };

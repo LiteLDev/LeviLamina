@@ -32,7 +32,7 @@ public:
     MCNAPI static ::Vec3 const& MIN_BOUNDS();
 #endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
     // NOLINTEND
 };
 

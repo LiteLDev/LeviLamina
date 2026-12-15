@@ -26,7 +26,7 @@ namespace VanillaLevelChunkUpgrade {
 
 // functions
 // NOLINTBEGIN
-MCNAPI void _upgradeLevelChunkLegacy(::LevelChunk& lc, ::BlockSource& region);
+LL_PLATVAL_CA(MCAPI, MCNAPI) void _upgradeLevelChunkLegacy(::LevelChunk& lc, ::BlockSource& region);
 
 MCNAPI void _upgradeLevelChunkViaMetaData(::LevelChunk& lc, ::LevelChunk& generatedChunk, ::BlockSource& region);
 

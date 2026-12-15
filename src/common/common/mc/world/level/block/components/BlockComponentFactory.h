@@ -6,7 +6,6 @@
 #include "mc/deps/core/sem_ver/SemVersion.h"
 #include "mc/resources/IPackLoadScoped.h"
 #include "mc/util/CerealSchemaUpgradeSet.h"
-#include "mc/util/Factory.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -25,7 +24,7 @@ struct BlockComponentDescription;
 struct BlockComponentGroupDescription;
 // clang-format on
 
-class BlockComponentFactory : public ::IPackLoadScoped, public ::Factory<::BlockComponentDescription> {
+class BlockComponentFactory : public ::IPackLoadScoped, public ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> {
 public:
     // BlockComponentFactory inner types declare
     // clang-format off

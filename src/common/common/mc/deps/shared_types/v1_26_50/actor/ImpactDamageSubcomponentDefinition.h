@@ -68,7 +68,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NAME();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NAME();
     // NOLINTEND
 
 public:

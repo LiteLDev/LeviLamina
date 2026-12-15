@@ -275,17 +275,20 @@ public:
     _registerOrPromoteItem(::HashedString const& itemName, bool isComponentBased, ::cereal::ReflectionCtx const& ctx);
 #endif
 
-    MCNAPI ::ItemRegistry::ParsedName _tryParseItemName(::Puv::Input const& input);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemRegistry::ParsedName _tryParseItemName(::Puv::Input const& input);
 
-    MCNAPI ::ItemRegistryRef::LoadedItem
-    _tryRegisterAndInitItem(::ItemRegistry::LoadedItemAsset const& loadedItemAsset, ::ItemParseContext& parseContext);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemRegistryRef::LoadedItem _tryRegisterAndInitItem(
+        ::ItemRegistry::LoadedItemAsset const& loadedItemAsset,
+        ::ItemParseContext&                    parseContext
+    );
 
     MCNAPI void addItemToTagMap(::Item const& item);
 
     MCNAPI void alterAvailableCreativeItems(::ActorInfoRegistry* registry, ::LevelData& levelData);
 
 #if !defined(LL_PLAT_S)
-    MCNAPI void buildClientRegistryFromServer(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void buildClientRegistryFromServer(
         ::std::vector<::ItemData> const& serverItemData,
         ::Experiments const&             experiments,
         ::BaseGameVersion const&         baseGameVersion,

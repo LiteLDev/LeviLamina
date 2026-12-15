@@ -15,6 +15,7 @@
 #include "mc/client/gui/GameEventNotification.h"
 #include "mc/client/options/OptionsObserver.h"
 #include "mc/client/renderer/texture/TextureAtlasStatus.h"
+#include "mc/client/services/layout/ILayoutServiceProvider.h"
 #include "mc/client/social/JoinGameStatus.h"
 #include "mc/client/social/MultiplayerServiceIdentifier.h"
 #include "mc/client/social/UserPlatformConnectionResult.h"
@@ -204,7 +205,7 @@ template <typename T0> class DeferredTasksManager;
 // clang-format on
 
 class MinecraftGame : public ::IMinecraftGame,
-                      public ::ll::UntypedStorage<8, 8>,
+                      public ::ILayoutServiceProvider,
                       public ::App,
                       public ::LevelListener,
                       public ::ResourcePackListener,
@@ -2244,7 +2245,7 @@ public:
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::DateManager> $getDateManager() const;
 
-    MCNAPI void $grabMouse();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $grabMouse();
 
     MCNAPI void $releaseMouse();
 

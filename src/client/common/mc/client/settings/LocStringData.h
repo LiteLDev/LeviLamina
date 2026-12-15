@@ -15,13 +15,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~LocStringData();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~LocStringData();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
     // NOLINTEND
 };
 

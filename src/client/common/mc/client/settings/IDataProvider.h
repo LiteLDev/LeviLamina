@@ -40,13 +40,13 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $setChangeListener(::std::function<void()> callback);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $setChangeListener(::std::function<void()> callback);
     // NOLINTEND
 
 public:

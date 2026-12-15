@@ -24,7 +24,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI bool operator==(::SharedTypes::v1_21_60::StorageItemComponent const&) const;
+    MCAPI bool operator==(::SharedTypes::v1_21_60::StorageItemComponent const&) const;
 #endif
 
 #if defined(LL_PLAT_A)
@@ -42,7 +42,7 @@ public:
     // static variables
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 #endif
     // NOLINTEND
 

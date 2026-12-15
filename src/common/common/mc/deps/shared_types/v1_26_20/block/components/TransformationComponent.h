@@ -26,7 +26,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::TransformationComponent const&) const;
+    LL_PLATVAL_CA(LL_PLATVAL_SC(MCAPI, MCFOLD), MCNAPI)
+    bool operator==(::SharedTypes::v1_26_20::BlockDefinition::TransformationComponent const&) const;
     // NOLINTEND
 
 public:
@@ -38,7 +39,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
 #if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& RotationId();

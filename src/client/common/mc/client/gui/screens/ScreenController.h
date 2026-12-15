@@ -955,7 +955,7 @@ public:
         ::brstd::move_only_function<bool() const>         condition
     );
 
-    MCNAPI void bindInt(
+    MCAPI void bindInt(
         ::StringHash const&                       bindingName,
         ::brstd::move_only_function<int() const>  callback,
         ::brstd::move_only_function<bool() const> condition
@@ -1028,7 +1028,7 @@ public:
         ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
     );
 
-    MCNAPI void registerButtonInteractedHandler(
+    MCAPI void registerButtonInteractedHandler(
         uint                                                                   buttonId,
         ::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const> callback
     );

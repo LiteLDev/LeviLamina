@@ -323,7 +323,7 @@ struct cerealizer {
 #endif
 
 namespace GameInput::v2 {
-    class IGameInput;
+    struct IGameInput;
 }
 namespace Bedrock {
     template<typename T>

@@ -162,7 +162,8 @@ public:
     ) const;
 #endif
 
-    MCNAPI void buildServerRegistry(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void buildServerRegistry(
         ::Experiments const&                               experiments,
         ::BaseGameVersion const&                           baseGameVersion,
         ::IEducationOptions const&                         educationOptions,
@@ -267,7 +268,10 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::WeakPtr<::Item> lookupByNameNoAlias(::std::string_view inString) const;
 
-    MCNAPI ::WeakPtr<::Item> lookupByNameNoParsing(int& inOutItemAux, ::HashedString const& fullName) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::WeakPtr<::Item> lookupByNameNoParsing(
+        int&                  inOutItemAux,
+        ::HashedString const& fullName
+    ) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unordered_set<::Item const*> lookupByTag(::ItemTag const& tag) const;
 

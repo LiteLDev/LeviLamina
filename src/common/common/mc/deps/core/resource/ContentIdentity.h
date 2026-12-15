@@ -72,7 +72,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::ContentIdentity& EMPTY();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::ContentIdentity& EMPTY();
     // NOLINTEND
 
 public:

@@ -25,7 +25,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::ItemVisualComponent const&) const;
+    MCFOLD bool operator==(::SharedTypes::v1_26_20::BlockDefinition::ItemVisualComponent const&) const;
 #endif
 
 #if defined(LL_PLAT_A)
@@ -60,7 +60,7 @@ public:
     MCNAPI static ::std::string_view const& MaterialInstancesId();
 #endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
     // NOLINTEND
 
 public:

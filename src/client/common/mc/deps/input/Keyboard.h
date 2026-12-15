@@ -40,7 +40,7 @@ public:
 
     MCNAPI static int& _nativeTextInputsIndex();
 
-    MCNAPI static ::std::array<::std::string_view, 256>& _shortKeyNames();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static ::std::array<::std::string_view, 256>& _shortKeyNames();
 
 #if defined(LL_PLAT_C)
     MCAPI static ::std::add_lvalue_reference_t<int[]> _states();

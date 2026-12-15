@@ -84,7 +84,7 @@ public:
     MCNAPI static ::Vec3 const& DEFAULT_TELEPORT_DISTANCE_FROM_TARGET();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 #endif
     // NOLINTEND
 

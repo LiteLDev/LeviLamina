@@ -30,7 +30,7 @@ public:
     // NOLINTBEGIN
     MCNAPI DeprecatedDefinitionEvent(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent const&);
 
-    MCNAPI ~DeprecatedDefinitionEvent();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~DeprecatedDefinitionEvent();
 
     MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent&
     operator=(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedDefinitionEvent const&);
@@ -56,7 +56,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

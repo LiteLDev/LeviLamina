@@ -35,7 +35,7 @@ public:
 
     MCNAPI BlockDefinitionDocument(::SharedTypes::v1_26_60::BlockDefinition::BlockDefinitionDocument&&);
 
-    MCNAPI ~BlockDefinitionDocument();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~BlockDefinitionDocument();
 
     MCNAPI ::SharedTypes::v1_26_60::BlockDefinition::BlockDefinitionDocument&
     operator=(::SharedTypes::v1_26_60::BlockDefinition::BlockDefinitionDocument const&);
@@ -55,7 +55,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::SemVersionConstant const& VERSION();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::SemVersionConstant const& VERSION();
     // NOLINTEND
 
 public:
@@ -69,7 +69,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

@@ -39,7 +39,7 @@ public:
 
     MCNAPI static ::std::string_view const& MAX_SPRINT_RANGE_PROP_NAME();
 
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& REACH_MULTIPLIER_PROP_NAME();
 

@@ -37,7 +37,7 @@ public:
 
     MCNAPI static ::std::string_view const& BACKUP_ANCHOR_OFFSETS();
 
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& REQUIRE_HIDDEN_BEFORE_FALLBACK();
 #endif

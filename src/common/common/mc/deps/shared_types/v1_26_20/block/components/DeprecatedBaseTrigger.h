@@ -32,10 +32,10 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI DeprecatedBaseTrigger(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedBaseTrigger const&);
+    MCAPI DeprecatedBaseTrigger(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedBaseTrigger const&);
 #endif
 
-    MCNAPI ~DeprecatedBaseTrigger();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~DeprecatedBaseTrigger();
     // NOLINTEND
 
 public:
@@ -64,14 +64,14 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedBaseTrigger const&);
+    MCAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::DeprecatedBaseTrigger const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

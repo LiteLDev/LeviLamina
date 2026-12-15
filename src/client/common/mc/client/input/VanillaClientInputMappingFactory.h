@@ -273,11 +273,11 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $createInputMappingTemplates(::IOptionRegistry& options);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $createInputMappingTemplates(::IOptionRegistry& options);
 
     MCAPI void $_updateKeyboardAndMouseControls(::IOptionRegistry& options);
 
-    MCNAPI void $_updateGameControllerControls();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $_updateGameControllerControls();
 
     MCNAPI void $_updateTouchMappingControls();
     // NOLINTEND

@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)
 #include "mc/deps/shared_types/legacy/response/EventResponseBase.h"
+#endif
+#include "mc/util/Factory.h"
+#if !defined(LL_PLAT_A)
 #include "mc/util/molang/ExpressionNode.h"
 #include "mc/util/molang/IComplexExpression.h"
 #endif
@@ -19,7 +22,6 @@ class RenderParams;
 namespace JsonUtil { class EmptyClass; }
 namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 struct EventResponseCollection;
-template <typename T0, typename... T1> class Factory;
 // clang-format on
 
 class SetBlockState : public ::EventResponse {

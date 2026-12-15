@@ -31,7 +31,7 @@ public:
 
     MCNAPI ItemDeprecatedComponentData(::SharedTypes::v1_26_30::ItemDeprecatedComponentData&&);
 
-    MCNAPI ~ItemDeprecatedComponentData();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ItemDeprecatedComponentData();
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_26_30::ItemDeprecatedComponentData&
@@ -71,7 +71,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

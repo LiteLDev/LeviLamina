@@ -34,7 +34,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::CreativeGroupInfo* addAnonymousGroup();
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::CreativeGroupInfo* addAnonymousGroup();
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::CreativeGroupInfo* addChildGroup(
         ::HashedString const& name,
@@ -66,7 +66,7 @@ public:
     // destructor thunk
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
 #endif
     // NOLINTEND
 

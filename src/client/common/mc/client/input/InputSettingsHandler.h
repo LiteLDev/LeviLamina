@@ -42,7 +42,7 @@ public:
     MCNAPI ::std::optional<::InputSettingsHandler::KeymappingInfo> const& getCapturingKeymapping();
 #endif
 
-    MCNAPI void setCapturingKeymapping(::InputSettingsHandler::KeymappingInfo info);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void setCapturingKeymapping(::InputSettingsHandler::KeymappingInfo info);
 
 #if defined(LL_PLAT_A)
     MCNAPI void tick();

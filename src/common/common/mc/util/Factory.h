@@ -2,136 +2,42 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated forward declare list
-// clang-format off
-class ActorEventResponse;
-class EventResponse;
-namespace BlockTrait { class ITrait; }
-struct BlockComponentDescription;
-// clang-format on
-
-template <typename T0, typename... T1>
-class Factory {};
-
-template <>
-class Factory<::ActorEventResponse> {
+template <typename Type, typename... Args>
+class Factory {
 public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkc756cf;
-    // NOLINTEND
+    using TypeCreator = ::std::function<::std::unique_ptr<Type>(Args&&...)>;
 
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI ~Factory();
+    template <typename T>
+    static ::std::unique_ptr<Type> generateType() {
+        return ::std::make_unique<T>();
+    }
 
-#if !defined(LL_PLAT_A)
-    MCNAPI ::std::unique_ptr<::ActorEventResponse> create(::std::string const&) const;
-#endif
-    // NOLINTEND
+    bool hasType(::std::string const& name) const { return mFactoryMap.contains(name); }
 
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    Factory& operator=(Factory const&);
-    Factory();
-    Factory(Factory const&);
-    // NOLINTEND
+    ::std::unique_ptr<Type> create(::std::string const& name, Args&&... params) const {
+        auto iter = mFactoryMap.find(name);
+        if (iter == mFactoryMap.end()) {
+            return nullptr;
+        }
+        return iter->second(::std::forward<Args>(params)...);
+    }
 
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-};
+    void registerFactory(::std::string const& name, TypeCreator creator) { mFactoryMap[name] = ::std::move(creator); }
 
-template <>
-class Factory<::BlockTrait::ITrait> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk517dc8;
-    // NOLINTEND
+    template <typename T>
+    void registerFactory(::std::string const& name) {
+        registerFactory(name, generateType<T>);
+    }
+
+    ::std::vector<::std::string> getRegisteredTypeNames() const {
+        ::std::vector<::std::string> names;
+        names.reserve(mFactoryMap.size());
+        for (auto const& entry : mFactoryMap) {
+            names.push_back(entry.first);
+        }
+        return names;
+    }
 
 public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI ~Factory();
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    Factory& operator=(Factory const&);
-    Factory();
-    Factory(Factory const&);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-};
-
-template <>
-class Factory<::EventResponse> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk4caf7c;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI ::std::unique_ptr<::EventResponse> create(::std::string const&) const;
-
-    MCNAPI void registerFactory(::std::string const&, ::std::function<::std::unique_ptr<::EventResponse>()>);
-#endif
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    Factory& operator=(Factory const&);
-    Factory();
-#endif
-    // NOLINTEND
-};
-
-template <>
-class Factory<::BlockComponentDescription> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnkf7e521;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI ~Factory();
-
-#if !defined(LL_PLAT_A)
-    MCNAPI ::std::unique_ptr<::BlockComponentDescription> create(::std::string const&) const;
-#endif
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    Factory& operator=(Factory const&);
-    Factory();
-    Factory(Factory const&);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
+    ::std::unordered_map<::std::string, TypeCreator> mFactoryMap;
 };

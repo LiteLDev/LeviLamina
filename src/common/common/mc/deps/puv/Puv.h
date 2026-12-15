@@ -19,7 +19,7 @@ namespace Puv {
 MCNAPI ::Puv::Logger makeLogger(::cereal::BasicSerializerContext const& log);
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::optional<::SemVersion> pickJsonFormatVersion(::std::string_view input);
+MCAPI ::std::optional<::SemVersion> pickJsonFormatVersion(::std::string_view input);
 #endif
 
 #if defined(LL_PLAT_A)

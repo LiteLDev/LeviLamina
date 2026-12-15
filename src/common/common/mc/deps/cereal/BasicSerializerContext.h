@@ -132,7 +132,7 @@ public:
     MCNAPI explicit BasicSerializerContext(::cereal::ResultCode errorCodes);
 #endif
 
-    MCNAPI ~BasicSerializerContext();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~BasicSerializerContext();
 
     MCNAPI ::std::string _getContextString(uint index) const;
 
@@ -185,7 +185,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

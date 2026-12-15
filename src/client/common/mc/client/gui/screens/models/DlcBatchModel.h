@@ -3,20 +3,19 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/services/download/IDlcBatchModel.h"
 #include "mc/client/services/download/InitiatorCategory.h"
 #include "mc/client/store/ItemInstallState.h"
-#include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
 // clang-format off
 class DlcId;
 class IContentAcquisition;
-class IDlcBatchModel;
 class IStoreCatalogRepository;
 struct PackIdVersion;
 // clang-format on
 
-class DlcBatchModel : public ::Bedrock::EnableNonOwnerReferences {
+class DlcBatchModel : public ::IDlcBatchModel {
 public:
     // DlcBatchModel inner types define
     enum class DlcProductIdSearch : int {

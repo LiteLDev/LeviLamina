@@ -69,8 +69,12 @@ public:
 
     MCNAPI static ::SemVersion::MatchType fromJsonArray(::Json::Value const& jsonArray, ::SemVersion& output);
 
-    MCNAPI static ::SemVersion::MatchType
-    fromString(::std::string const& src, ::SemVersion& output, ::SemVersion::ParseOption parseOption);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::SemVersion::MatchType fromString(
+        ::std::string const&      src,
+        ::SemVersion&             output,
+        ::SemVersion::ParseOption parseOption
+    );
     // NOLINTEND
 
 public:

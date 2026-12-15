@@ -37,7 +37,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ItemContext(::BlockSource& region, ::BlockPos const& containerPos, int slot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ItemContext(::BlockSource& region, ::BlockPos const& containerPos, int slot);
 
     MCNAPI ItemContext(::ItemStack const& item, int slot);
 
@@ -47,9 +47,9 @@ public:
     MCNAPI ItemContext(::WeakEntityRef const& entityRef, int slot);
 #endif
 
-    MCNAPI ~ItemContext();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ItemContext();
 
-    MCNAPI void _setItem(::ItemStack const& item);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _setItem(::ItemStack const& item);
 
     MCNAPI ::Container* _tryGetContainerFromEntity() const;
 
@@ -76,7 +76,7 @@ public:
 
     MCNAPI ::std::optional<::std::string> getId() const;
 
-    MCNAPI ::std::optional<::ItemStack> getItem() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::ItemStack> getItem() const;
 
     MCNAPI ::std::optional<bool> getKeepOnDeath() const;
 
@@ -102,7 +102,7 @@ public:
 
     MCNAPI ::std::optional<bool> isStackableWith(::ItemStackBase const& other) const;
 
-    MCNAPI bool isValid() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isValid() const;
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::ItemContext& operator=(::ItemContext const&);
@@ -165,14 +165,14 @@ public:
     MCNAPI static ::ItemContext createPlayerEnderInventoryContext(::WeakEntityRef const& entityRef, int slot);
 #endif
 
-    MCNAPI static bool
-    setEquipment(::ItemStack const& item, ::SharedTypes::Legacy::EquipmentSlot equipmentSlot, ::Mob& mob);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool setEquipment(::ItemStack const& item, ::SharedTypes::Legacy::EquipmentSlot equipmentSlot, ::Mob& mob);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos const& containerPos, int slot);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::BlockSource& region, ::BlockPos const& containerPos, int slot);
 
     MCNAPI void* $constructor(::ItemStack const& item, int slot);
 
@@ -186,6 +186,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

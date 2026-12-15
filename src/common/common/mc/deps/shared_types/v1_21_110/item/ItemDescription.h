@@ -23,7 +23,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~ItemDescription();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ItemDescription();
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_110::ItemDescription& operator=(::SharedTypes::v1_21_110::ItemDescription const&);
@@ -50,7 +50,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

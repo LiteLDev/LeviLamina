@@ -186,7 +186,7 @@ public:
 
     MCNAPI bool $isValid(float pickRange);
 
-    MCNAPI bool $tick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $tick();
 
     MCNAPI ::ContainerScreenContext $_postInit();
 #endif

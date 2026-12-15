@@ -42,7 +42,7 @@ public:
     _trySwapGamepadButtonInPlace(::std::string& button, int gamepadButton1, int gamepadButton2, bool isGameTip) const;
 
 #if defined(LL_PLAT_C)
-    MCNAPI void preprocessText(
+    MCAPI void preprocessText(
         ::std::string&        text,
         ::RemappingLayout*    layout,
         ::InputMode           mode,

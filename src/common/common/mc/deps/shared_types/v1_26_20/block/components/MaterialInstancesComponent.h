@@ -53,7 +53,8 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI bool operator==(
+        LL_PLATVAL_CA(MCAPI, MCNAPI)
+        bool operator==(
             ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent::MaterialInstance const& instance
         ) const;
         // NOLINTEND
@@ -96,10 +97,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~MaterialInstancesComponent();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~MaterialInstancesComponent();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent&
+    MCAPI ::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent&
     operator=(::SharedTypes::v1_26_20::BlockDefinition::MaterialInstancesComponent const&);
 #endif
     // NOLINTEND
@@ -134,7 +135,7 @@ public:
     MCNAPI static ::std::string_view const& IsotropicId();
 #endif
 
-    MCNAPI static ::std::string_view const& NameId();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::string_view const& NameId();
 
 #if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& RenderMethodId();
@@ -148,7 +149,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

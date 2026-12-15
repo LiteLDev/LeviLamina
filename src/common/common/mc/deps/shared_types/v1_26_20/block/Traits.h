@@ -36,7 +36,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~Traits();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~Traits();
 
     MCNAPI bool operator==(::SharedTypes::v1_26_20::BlockDefinition::Traits const&) const;
     // NOLINTEND
@@ -64,7 +64,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

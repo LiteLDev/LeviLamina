@@ -113,7 +113,7 @@ public:
     MCNAPI ::std::unique_ptr<::BlockDefinition>
     generateBlockDefinition(::BlockDefinitionGroup::BlockResource const& resource, ::PackLoadContext& packLoadContext);
 
-    MCNAPI ::std::vector<::ServerBlockProperty> generateServerBlockProperties() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::ServerBlockProperty> generateServerBlockProperties() const;
 
     MCNAPI ::std::vector<::BlockDefinition const*> getBlockDefinitions() const;
 

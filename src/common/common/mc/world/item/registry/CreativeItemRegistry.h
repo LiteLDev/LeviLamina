@@ -47,7 +47,7 @@ public:
     MCNAPI CreativeItemRegistry();
 #endif
 
-    MCNAPI ::brstd::flat_map<
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::brstd::flat_map<
         ::SharedTypes::CreativeItemCategory,
         ::gsl::not_null<::CreativeItemGroupCategory*>,
         ::std::less<::SharedTypes::CreativeItemCategory>,

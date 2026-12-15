@@ -33,7 +33,7 @@ public:
 
     MCNAPI ItemDocument(::SharedTypes::v1_26_50::ItemDocument&&);
 
-    MCNAPI ~ItemDocument();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ItemDocument();
 
     MCNAPI ::SharedTypes::v1_26_50::ItemDocument& operator=(::SharedTypes::v1_26_50::ItemDocument&&);
 
@@ -61,7 +61,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::SemVersionConstant const& VERSION();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::SemVersionConstant const& VERSION();
     // NOLINTEND
 
 public:
@@ -75,7 +75,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

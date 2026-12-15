@@ -83,7 +83,8 @@ public:
     MCNAPI void addComponentSaveData(::Actor const& owner, ::CompoundTag& tag);
 #endif
 
-    MCNAPI void initializeComponents(::Actor& owner, ::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void initializeComponents(::Actor& owner, ::CompoundTag const& tag, ::DataLoadHelper& dataLoadHelper) const;
     // NOLINTEND
 
 public:
@@ -107,7 +108,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $registerComponents();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $registerComponents();
     // NOLINTEND
 
 public:

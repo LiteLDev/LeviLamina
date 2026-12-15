@@ -4,18 +4,16 @@
 
 // auto generated inclusion list
 #include "mc/resources/IPackLoadScoped.h"
-#include "mc/util/Factory.h"
 
 // auto generated forward declare list
 // clang-format off
-class ActorEventResponse;
 class PackLoadContext;
 namespace JsonUtil { class EmptyClass; }
 namespace JsonUtil { template <typename T0, typename T1> class JsonSchemaObjectNode; }
 struct ActorEventResponseCollection;
 // clang-format on
 
-class ActorEventResponseFactory : public ::IPackLoadScoped, public ::Factory<::ActorEventResponse> {
+class ActorEventResponseFactory : public ::IPackLoadScoped, public ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> {
 public:
     // member variables
     // NOLINTBEGIN

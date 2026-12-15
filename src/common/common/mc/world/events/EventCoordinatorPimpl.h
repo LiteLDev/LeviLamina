@@ -521,9 +521,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void processEvent(::std::function<::EventResult(::ServerInstanceEventListener&)> processor);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void processEvent(::std::function<::EventResult(::ServerInstanceEventListener&)> processor);
 
-    MCNAPI bool registerListener(::gsl::not_null<::ServerInstanceEventListener*> listener);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool registerListener(::gsl::not_null<::ServerInstanceEventListener*> listener);
     // NOLINTEND
 
 public:

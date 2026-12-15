@@ -31,7 +31,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::SharedTypes::v1_21_90::KineticWeaponItemComponent const&) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool operator==(::SharedTypes::v1_21_90::KineticWeaponItemComponent const&) const;
     // NOLINTEND
 
 public:
@@ -44,7 +44,7 @@ public:
     // static variables
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 #endif
     // NOLINTEND
 };

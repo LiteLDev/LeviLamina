@@ -23,7 +23,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~ItemDeprecatedComponentData();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ItemDeprecatedComponentData();
 
 #if !defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_20_50::ItemDeprecatedComponentData const&) const;
@@ -39,7 +39,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

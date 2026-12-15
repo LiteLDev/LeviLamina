@@ -18,6 +18,7 @@ template <typename Key, typename T, typename Compare, typename KeyContainer, typ
 class associative_adapter {
 public:
     static constexpr bool no_mapped_container = std::is_same_v<MappedContainer, ::brstd::no_mapped_container_t>;
+    static constexpr bool transparent_compare = requires { typename Compare::is_transparent; };
 
     using key_type              = Key;
     using mapped_type           = std::conditional_t<no_mapped_container, Key, T>;
@@ -155,8 +156,6 @@ public:
     [[nodiscard]] key_container_type const&    keys() const noexcept { return mContainers.keys; }
     [[nodiscard]] mapped_container_type const& values() const noexcept { return mContainers.values; }
 
-    // In the original it is private and only reachable through an inlined public wrapper, which is why it is exposed
-    // here next to `emplace_hint`.
     template <class K, class V>
     std::pair<iterator, bool>
     _emplace_before(typename key_container_type::const_iterator position, K&& key, V&& value) {
@@ -173,38 +172,107 @@ public:
         return _emplace_before(position, ::std::forward<K>(key), ::std::forward<V>(value));
     }
 
-    iterator       begin() noexcept { return iterator(mContainers.keys.begin(), mContainers.values.begin()); }
-    const_iterator begin() const noexcept {
-        return const_iterator(mContainers.keys.begin(), mContainers.values.begin());
-    }
-    iterator       end() noexcept { return iterator(mContainers.keys.end(), mContainers.values.end()); }
-    const_iterator end() const noexcept { return const_iterator(mContainers.keys.end(), mContainers.values.end()); }
+    iterator       begin() noexcept { return _iterator_at(0); }
+    const_iterator begin() const noexcept { return _iterator_at(0); }
+    iterator       end() noexcept { return _iterator_at(size()); }
+    const_iterator end() const noexcept { return _iterator_at(size()); }
     const_iterator cbegin() const noexcept { return begin(); }
     const_iterator cend() const noexcept { return end(); }
 
-    iterator find(key_type const& key) {
-        auto first = mContainers.keys.begin();
-        auto last  = mContainers.keys.end();
-        auto it    = std::lower_bound(first, last, key, mCompare);
-        if (it != last && !mCompare(*it, key) && !mCompare(key, *it)) {
-            auto offset = static_cast<difference_type>(it - first);
-            return iterator(it, mContainers.values.begin() + offset);
-        }
-        return end();
+    iterator find(key_type const& key) { return _iterator_at(_index_of(key)); }
+
+    const_iterator find(key_type const& key) const { return _iterator_at(_index_of(key)); }
+
+    template <class K>
+        requires transparent_compare
+    iterator find(K const& key) {
+        return _iterator_at(_index_of(key));
     }
 
-    const_iterator find(key_type const& key) const {
-        auto first = mContainers.keys.begin();
-        auto last  = mContainers.keys.end();
-        auto it    = std::lower_bound(first, last, key, mCompare);
-        if (it != last && !mCompare(*it, key) && !mCompare(key, *it)) {
-            auto offset = static_cast<difference_type>(it - first);
-            return const_iterator(it, mContainers.values.begin() + offset);
-        }
-        return end();
+    template <class K>
+        requires transparent_compare
+    const_iterator find(K const& key) const {
+        return _iterator_at(_index_of(key));
     }
+
+    [[nodiscard]] bool contains(key_type const& key) const { return _index_of(key) != size(); }
+
+    template <class K>
+        requires transparent_compare
+    [[nodiscard]] bool contains(K const& key) const {
+        return _index_of(key) != size();
+    }
+
+    iterator lower_bound(key_type const& key) { return _iterator_at(_lower_bound_index(key)); }
+
+    const_iterator lower_bound(key_type const& key) const { return _iterator_at(_lower_bound_index(key)); }
+
+    template <class K>
+        requires transparent_compare
+    iterator lower_bound(K const& key) {
+        return _iterator_at(_lower_bound_index(key));
+    }
+
+    template <class K>
+        requires transparent_compare
+    const_iterator lower_bound(K const& key) const {
+        return _iterator_at(_lower_bound_index(key));
+    }
+
+    template <class K, class M>
+        requires(
+            !no_mapped_container && (std::same_as<std::remove_cvref_t<K>, key_type> || transparent_compare)
+            && std::constructible_from<key_type, K> && std::is_assignable_v<T&, M>
+        )
+    std::pair<iterator, bool> insert_or_assign(K&& key, M&& value) {
+        auto const index = _lower_bound_index(key);
+        if (index != size() && !mCompare(key, mContainers.keys[index])) {
+            mContainers.values[index] = ::std::forward<M>(value);
+            return {_iterator_at(index), false};
+        }
+        return _emplace_before(
+            mContainers.keys.cbegin() + static_cast<difference_type>(index),
+            key_type(::std::forward<K>(key)),
+            ::std::forward<M>(value)
+        );
+    }
+
+    [[nodiscard]] size_type size() const noexcept { return mContainers.keys.size(); }
+
+    [[nodiscard]] bool empty() const noexcept { return mContainers.keys.empty(); }
 
 private:
+    template <class K>
+    [[nodiscard]] size_type _lower_bound_index(K const& key) const {
+        return static_cast<size_type>(
+            std::lower_bound(mContainers.keys.begin(), mContainers.keys.end(), key, mCompare) - mContainers.keys.begin()
+        );
+    }
+
+    template <class K>
+    [[nodiscard]] size_type _index_of(K const& key) const {
+        auto const index = _lower_bound_index(key);
+        return index != size() && !mCompare(key, mContainers.keys[index]) ? index : size();
+    }
+
+    iterator _iterator_at(size_type index) noexcept {
+        auto const offset = static_cast<difference_type>(index);
+        if constexpr (no_mapped_container) {
+            return iterator(mContainers.keys.begin() + offset, mapped_iterator{});
+        } else {
+            return iterator(mContainers.keys.begin() + offset, mContainers.values.begin() + offset);
+        }
+    }
+
+    const_iterator _iterator_at(size_type index) const noexcept {
+        auto const offset = static_cast<difference_type>(index);
+        if constexpr (no_mapped_container) {
+            return const_iterator(mContainers.keys.begin() + offset, mapped_const_iterator{});
+        } else {
+            return const_iterator(mContainers.keys.begin() + offset, mContainers.values.begin() + offset);
+        }
+    }
+
     containers                       mContainers{};
     LL_NO_UNIQUE_ADDRESS key_compare mCompare{};
 };

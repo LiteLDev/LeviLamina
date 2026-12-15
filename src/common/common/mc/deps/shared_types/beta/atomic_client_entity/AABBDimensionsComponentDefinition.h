@@ -33,7 +33,7 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI static ::std::string_view const& HEIGHT();
 
-    MCNAPI static ::std::string_view const& NAME();
+    MCAPI static ::std::string_view const& NAME();
 
     MCNAPI static ::std::string_view const& WIDTH();
 #endif

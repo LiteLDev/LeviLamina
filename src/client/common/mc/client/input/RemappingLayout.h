@@ -81,7 +81,7 @@ public:
 
     MCNAPI void defaultKeyAtIndex(uint64 index);
 
-    MCNAPI ::std::vector<::DuplicateKey> generateIndicesOfDuplicates() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::vector<::DuplicateKey> generateIndicesOfDuplicates() const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::Keymapping const* getKeyMappingByRawInput(int rawKeyIndex, ::RawInputType rawKeyType) const;

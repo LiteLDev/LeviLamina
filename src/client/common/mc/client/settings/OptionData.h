@@ -22,10 +22,10 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    MCNAPI OptionData(::Settings::OptionData&&);
+    MCAPI OptionData(::Settings::OptionData&&);
 #endif
 
-    MCNAPI ~OptionData();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~OptionData();
 
 #if defined(LL_PLAT_C)
     MCNAPI ::Settings::OptionData& operator=(::Settings::OptionData&&);
@@ -46,14 +46,14 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    MCNAPI void* $constructor(::Settings::OptionData&&);
+    MCAPI void* $constructor(::Settings::OptionData&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };
 
