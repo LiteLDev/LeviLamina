@@ -70,7 +70,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void MetaVisitor(::cereal::ReflectionCtx const&);
+    MCNAPI explicit CerealUpgraderVisitor(::cereal::ReflectionCtx const&);
 #endif
     // NOLINTEND
 
@@ -80,6 +80,14 @@ public:
     CerealUpgraderVisitor& operator=(CerealUpgraderVisitor const&);
     CerealUpgraderVisitor();
     CerealUpgraderVisitor(CerealUpgraderVisitor const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::cereal::ReflectionCtx const&);
+#endif
     // NOLINTEND
 
 public:

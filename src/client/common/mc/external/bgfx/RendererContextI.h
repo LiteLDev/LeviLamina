@@ -230,7 +230,6 @@ public:
     MCNAPI void
     $wrapExternalTexture(::bgfx::TextureHandle _handle, ::bgfx::RendererType::Enum _type, void* _texturePtr, void* ref);
 
-#if defined(LL_PLAT_A)
     MCNAPI void $schedulePreBlasSkinningDispatch(
         ::bgfx::VertexBufferHandle _preSkinVBHandle,
         uint                       _preSkinVertOffset,
@@ -241,7 +240,6 @@ public:
         ::bgfx::Memory const*      _bones,
         ::bx::StringT const&       _debugName
     );
-#endif
 
     MCNAPI void $createBottomLevelAccelerationStructure(
         ::bgfx::AccelerationStructureHandle           _handle,

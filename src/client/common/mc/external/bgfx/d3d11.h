@@ -135,6 +135,8 @@ MCNAPI ::std::add_lvalue_reference_t<::bgfx::d3d11::PrimInfo const[6]> s_primInf
 
 MCNAPI ::bgfx::d3d11::RendererContextD3D11*& s_renderD3D11();
 
+MCNAPI ::std::add_lvalue_reference_t<uchar const[3][3]> s_textureFilter();
+
 MCNAPI ::std::add_lvalue_reference_t<::bgfx::d3d11::TextureFormatInfo const[93]> s_textureFormat();
 
 MCNAPI ::std::add_lvalue_reference_t<::bgfx::d3d11::UavFormat const[10]> s_uavFormat();

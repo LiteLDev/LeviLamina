@@ -114,7 +114,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -193,88 +192,6 @@ public:
             ::EntityFactoryT<>>& executionContext,
         ::StrictEntityContext&   entityContext
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::InterpolateMovementNeededComponent,
-                ::BoatFlagComponent,
-                ::FreezingImmuneFromEquipmentComponent,
-                ::IsDeadFlagComponent,
-                ::PlayerComponent,
-                ::WasInWaterFlagComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::ActorMovementTickNeededComponent,
-                ::ActorGameTypeComponent,
-                ::BlockMovementSlowdownImmunityComponent,
-                ::DimensionTypeComponent,
-                ::MovementAbilitiesComponent>,
-            ::Write<
-                ::BlockMovementSlowdownMultiplierComponent,
-                ::FallDistanceComponent,
-                ::InsideBlockComponent,
-                ::StateVectorComponent>,
-            ::AddRemove<
-                ::BlockMovementSlowdownAppliedComponent,
-                ::FreezingComponent,
-                ::IgnoresEntityInsideFlagComponent,
-                ::InsideBubbleColumnBlockComponent,
-                ::InsideBlockWithPosAndBlockComponent<::CactusBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::EndPortalBlockFlag>,
-                ::InsideGenericBlockComponent,
-                ::InsideBlockWithPosAndBlockComponent<::HoneyBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::PowderSnowBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::SweetBerryBushBlockFlag>,
-                ::InsideBlockWithPosComponent<::WaterlilyBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::WebBlockFlag>>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext
-    ) /*override*/;
-
-    virtual void singleTick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::InterpolateMovementNeededComponent,
-                ::BoatFlagComponent,
-                ::FreezingImmuneFromEquipmentComponent,
-                ::IsDeadFlagComponent,
-                ::PlayerComponent,
-                ::WasInWaterFlagComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::ActorMovementTickNeededComponent,
-                ::ActorGameTypeComponent,
-                ::BlockMovementSlowdownImmunityComponent,
-                ::DimensionTypeComponent,
-                ::MovementAbilitiesComponent>,
-            ::Write<
-                ::BlockMovementSlowdownMultiplierComponent,
-                ::FallDistanceComponent,
-                ::InsideBlockComponent,
-                ::StateVectorComponent>,
-            ::AddRemove<
-                ::BlockMovementSlowdownAppliedComponent,
-                ::FreezingComponent,
-                ::IgnoresEntityInsideFlagComponent,
-                ::InsideBubbleColumnBlockComponent,
-                ::InsideBlockWithPosAndBlockComponent<::CactusBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::EndPortalBlockFlag>,
-                ::InsideGenericBlockComponent,
-                ::InsideBlockWithPosAndBlockComponent<::HoneyBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::PowderSnowBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::SweetBerryBushBlockFlag>,
-                ::InsideBlockWithPosComponent<::WaterlilyBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::WebBlockFlag>>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext,
-        ::StrictEntityContext&   entityContext
-    ) /*override*/;
-#endif
 
     virtual ~EntityInside() /*override*/ = default;
     // NOLINTEND
@@ -290,7 +207,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -369,88 +285,6 @@ public:
             ::EntityFactoryT<>>& executionContext,
         ::StrictEntityContext&   entityContext
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::InterpolateMovementNeededComponent,
-                ::BoatFlagComponent,
-                ::FreezingImmuneFromEquipmentComponent,
-                ::IsDeadFlagComponent,
-                ::PlayerComponent,
-                ::WasInWaterFlagComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::ActorMovementTickNeededComponent,
-                ::ActorGameTypeComponent,
-                ::BlockMovementSlowdownImmunityComponent,
-                ::DimensionTypeComponent,
-                ::MovementAbilitiesComponent>,
-            ::Write<
-                ::BlockMovementSlowdownMultiplierComponent,
-                ::FallDistanceComponent,
-                ::InsideBlockComponent,
-                ::StateVectorComponent>,
-            ::AddRemove<
-                ::BlockMovementSlowdownAppliedComponent,
-                ::FreezingComponent,
-                ::IgnoresEntityInsideFlagComponent,
-                ::InsideBubbleColumnBlockComponent,
-                ::InsideBlockWithPosAndBlockComponent<::CactusBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::EndPortalBlockFlag>,
-                ::InsideGenericBlockComponent,
-                ::InsideBlockWithPosAndBlockComponent<::HoneyBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::PowderSnowBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::SweetBerryBushBlockFlag>,
-                ::InsideBlockWithPosComponent<::WaterlilyBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::WebBlockFlag>>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext
-    );
-
-    MCNAPI void $singleTick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::InterpolateMovementNeededComponent,
-                ::BoatFlagComponent,
-                ::FreezingImmuneFromEquipmentComponent,
-                ::IsDeadFlagComponent,
-                ::PlayerComponent,
-                ::WasInWaterFlagComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::ActorMovementTickNeededComponent,
-                ::ActorGameTypeComponent,
-                ::BlockMovementSlowdownImmunityComponent,
-                ::DimensionTypeComponent,
-                ::MovementAbilitiesComponent>,
-            ::Write<
-                ::BlockMovementSlowdownMultiplierComponent,
-                ::FallDistanceComponent,
-                ::InsideBlockComponent,
-                ::StateVectorComponent>,
-            ::AddRemove<
-                ::BlockMovementSlowdownAppliedComponent,
-                ::FreezingComponent,
-                ::IgnoresEntityInsideFlagComponent,
-                ::InsideBubbleColumnBlockComponent,
-                ::InsideBlockWithPosAndBlockComponent<::CactusBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::EndPortalBlockFlag>,
-                ::InsideGenericBlockComponent,
-                ::InsideBlockWithPosAndBlockComponent<::HoneyBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::PowderSnowBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::SweetBerryBushBlockFlag>,
-                ::InsideBlockWithPosComponent<::WaterlilyBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::WebBlockFlag>>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext,
-        ::StrictEntityContext&   entityContext
-    );
-#endif
     // NOLINTEND
 
 public:

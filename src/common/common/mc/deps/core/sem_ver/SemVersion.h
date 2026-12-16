@@ -33,8 +33,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) explicit SemVersion(::SemVersionConstant const& other);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void
-        SemVersionBase(ushort, ushort, ushort, ::Bedrock::StaticOptimizedString, ::Bedrock::StaticOptimizedString);
+    MCNAPI SemVersion(ushort, ushort, ushort, ::Bedrock::StaticOptimizedString, ::Bedrock::StaticOptimizedString);
 
     MCNAPI ::SemVersion& operator=(::SemVersion const&);
 
@@ -89,5 +88,10 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::SemVersionConstant const& other);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void*
+        $constructor(ushort, ushort, ushort, ::Bedrock::StaticOptimizedString, ::Bedrock::StaticOptimizedString);
+#endif
     // NOLINTEND
 };

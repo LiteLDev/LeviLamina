@@ -128,7 +128,6 @@
 #endif
 #include "mc/external/libsrtp/srtp_profile_t.h"
 #if defined(LL_PLAT_A)
-#include "mc/external/libyuv/FilterMode.h"
 #include "mc/external/libyuv/RotationMode.h"
 #include "mc/external/libzip/libzip_mojang/zip_compression_status.h"
 #endif
@@ -14643,24 +14642,6 @@ MCNAPI int I010AlphaToARGBMatrix(
     int                   attenuate
 );
 
-MCNAPI int I010AlphaToARGBMatrixFilter(
-    ushort const*         src_y,
-    int                   src_stride_y,
-    ushort const*         src_u,
-    int                   src_stride_u,
-    ushort const*         src_v,
-    int                   src_stride_v,
-    ushort const*         src_a,
-    int                   src_stride_a,
-    uchar*                dst_argb,
-    int                   dst_stride_argb,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    int                   attenuate,
-    ::FilterMode          filter
-);
-
 MCNAPI int I010ToAB30(
     ushort const* src_y,
     int           src_stride_y,
@@ -14714,21 +14695,6 @@ MCNAPI int I010ToAR30Matrix(
     int                   height
 );
 
-MCNAPI int I010ToAR30MatrixFilter(
-    ushort const*         src_y,
-    int                   src_stride_y,
-    ushort const*         src_u,
-    int                   src_stride_u,
-    ushort const*         src_v,
-    int                   src_stride_v,
-    uchar*                dst_ar30,
-    int                   dst_stride_ar30,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    ::FilterMode          filter
-);
-
 MCNAPI int I010ToARGB(
     ushort const* src_y,
     int           src_stride_y,
@@ -14754,21 +14720,6 @@ MCNAPI int I010ToARGBMatrix(
     ::YuvConstants const* yuvconstants,
     int                   width,
     int                   height
-);
-
-MCNAPI int I010ToARGBMatrixFilter(
-    ushort const*         src_y,
-    int                   src_stride_y,
-    ushort const*         src_u,
-    int                   src_stride_u,
-    ushort const*         src_v,
-    int                   src_stride_v,
-    uchar*                dst_argb,
-    int                   dst_stride_argb,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    ::FilterMode          filter
 );
 
 MCNAPI int I012ToAR30Matrix(
@@ -14814,24 +14765,6 @@ MCNAPI int I210AlphaToARGBMatrix(
     int                   width,
     int                   height,
     int                   attenuate
-);
-
-MCNAPI int I210AlphaToARGBMatrixFilter(
-    ushort const*         src_y,
-    int                   src_stride_y,
-    ushort const*         src_u,
-    int                   src_stride_u,
-    ushort const*         src_v,
-    int                   src_stride_v,
-    ushort const*         src_a,
-    int                   src_stride_a,
-    uchar*                dst_argb,
-    int                   dst_stride_argb,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    int                   attenuate,
-    ::FilterMode          filter
 );
 
 MCNAPI int I210ToAB30(
@@ -14887,21 +14820,6 @@ MCNAPI int I210ToAR30Matrix(
     int                   height
 );
 
-MCNAPI int I210ToAR30MatrixFilter(
-    ushort const*         src_y,
-    int                   src_stride_y,
-    ushort const*         src_u,
-    int                   src_stride_u,
-    ushort const*         src_v,
-    int                   src_stride_v,
-    uchar*                dst_ar30,
-    int                   dst_stride_ar30,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    ::FilterMode          filter
-);
-
 MCNAPI int I210ToARGB(
     ushort const* src_y,
     int           src_stride_y,
@@ -14927,21 +14845,6 @@ MCNAPI int I210ToARGBMatrix(
     ::YuvConstants const* yuvconstants,
     int                   width,
     int                   height
-);
-
-MCNAPI int I210ToARGBMatrixFilter(
-    ushort const*         src_y,
-    int                   src_stride_y,
-    ushort const*         src_u,
-    int                   src_stride_u,
-    ushort const*         src_v,
-    int                   src_stride_v,
-    uchar*                dst_argb,
-    int                   dst_stride_argb,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    ::FilterMode          filter
 );
 
 MCNAPI int
@@ -15051,24 +14954,6 @@ MCNAPI int I420AlphaToARGBMatrix(
     int                   attenuate
 );
 
-MCNAPI int I420AlphaToARGBMatrixFilter(
-    uchar const*          src_y,
-    int                   src_stride_y,
-    uchar const*          src_u,
-    int                   src_stride_u,
-    uchar const*          src_v,
-    int                   src_stride_v,
-    uchar const*          src_a,
-    int                   src_stride_a,
-    uchar*                dst_argb,
-    int                   dst_stride_argb,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    int                   attenuate,
-    ::FilterMode          filter
-);
-
 MCNAPI int I420ToAB30(
     uchar const* src_y,
     int          src_stride_y,
@@ -15175,21 +15060,6 @@ MCNAPI int I420ToARGBMatrix(
     int                   height
 );
 
-MCNAPI int I420ToARGBMatrixFilter(
-    uchar const*          src_y,
-    int                   src_stride_y,
-    uchar const*          src_u,
-    int                   src_stride_u,
-    uchar const*          src_v,
-    int                   src_stride_v,
-    uchar*                dst_argb,
-    int                   dst_stride_argb,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    ::FilterMode          filter
-);
-
 MCNAPI int I420ToBGRA(
     uchar const* src_y,
     int          src_stride_y,
@@ -15241,21 +15111,6 @@ MCNAPI int I420ToRGB24Matrix(
     ::YuvConstants const* yuvconstants,
     int                   width,
     int                   height
-);
-
-MCNAPI int I420ToRGB24MatrixFilter(
-    uchar const*          src_y,
-    int                   src_stride_y,
-    uchar const*          src_u,
-    int                   src_stride_u,
-    uchar const*          src_v,
-    int                   src_stride_v,
-    uchar*                dst_rgb24,
-    int                   dst_stride_rgb24,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    ::FilterMode          filter
 );
 
 MCNAPI int I420ToRGB565(
@@ -15375,24 +15230,6 @@ MCNAPI int I422AlphaToARGBMatrix(
     int                   attenuate
 );
 
-MCNAPI int I422AlphaToARGBMatrixFilter(
-    uchar const*          src_y,
-    int                   src_stride_y,
-    uchar const*          src_u,
-    int                   src_stride_u,
-    uchar const*          src_v,
-    int                   src_stride_v,
-    uchar const*          src_a,
-    int                   src_stride_a,
-    uchar*                dst_argb,
-    int                   dst_stride_argb,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    int                   attenuate,
-    ::FilterMode          filter
-);
-
 MCNAPI int I422ToABGR(
     uchar const* src_y,
     int          src_stride_y,
@@ -15431,21 +15268,6 @@ MCNAPI int I422ToARGBMatrix(
     ::YuvConstants const* yuvconstants,
     int                   width,
     int                   height
-);
-
-MCNAPI int I422ToARGBMatrixFilter(
-    uchar const*          src_y,
-    int                   src_stride_y,
-    uchar const*          src_u,
-    int                   src_stride_u,
-    uchar const*          src_v,
-    int                   src_stride_v,
-    uchar*                dst_argb,
-    int                   dst_stride_argb,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    ::FilterMode          filter
 );
 
 MCNAPI int I422ToBGRA(
@@ -15499,21 +15321,6 @@ MCNAPI int I422ToRGB24Matrix(
     ::YuvConstants const* yuvconstants,
     int                   width,
     int                   height
-);
-
-MCNAPI int I422ToRGB24MatrixFilter(
-    uchar const*          src_y,
-    int                   src_stride_y,
-    uchar const*          src_u,
-    int                   src_stride_u,
-    uchar const*          src_v,
-    int                   src_stride_v,
-    uchar*                dst_rgb24,
-    int                   dst_stride_rgb24,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    ::FilterMode          filter
 );
 
 MCNAPI int I422ToRGB565(
@@ -16001,19 +15808,6 @@ MCNAPI int P010ToAR30Matrix(
     int                   height
 );
 
-MCNAPI int P010ToAR30MatrixFilter(
-    ushort const*         src_y,
-    int                   src_stride_y,
-    ushort const*         src_uv,
-    int                   src_stride_uv,
-    uchar*                dst_ar30,
-    int                   dst_stride_ar30,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    ::FilterMode          filter
-);
-
 MCNAPI int P010ToARGBMatrix(
     ushort const*         src_y,
     int                   src_stride_y,
@@ -16024,19 +15818,6 @@ MCNAPI int P010ToARGBMatrix(
     ::YuvConstants const* yuvconstants,
     int                   width,
     int                   height
-);
-
-MCNAPI int P010ToARGBMatrixFilter(
-    ushort const*         src_y,
-    int                   src_stride_y,
-    ushort const*         src_uv,
-    int                   src_stride_uv,
-    uchar*                dst_argb,
-    int                   dst_stride_argb,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    ::FilterMode          filter
 );
 
 MCNAPI int P210ToAR30Matrix(
@@ -16051,19 +15832,6 @@ MCNAPI int P210ToAR30Matrix(
     int                   height
 );
 
-MCNAPI int P210ToAR30MatrixFilter(
-    ushort const*         src_y,
-    int                   src_stride_y,
-    ushort const*         src_uv,
-    int                   src_stride_uv,
-    uchar*                dst_ar30,
-    int                   dst_stride_ar30,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    ::FilterMode          filter
-);
-
 MCNAPI int P210ToARGBMatrix(
     ushort const*         src_y,
     int                   src_stride_y,
@@ -16074,19 +15842,6 @@ MCNAPI int P210ToARGBMatrix(
     ::YuvConstants const* yuvconstants,
     int                   width,
     int                   height
-);
-
-MCNAPI int P210ToARGBMatrixFilter(
-    ushort const*         src_y,
-    int                   src_stride_y,
-    ushort const*         src_uv,
-    int                   src_stride_uv,
-    uchar*                dst_argb,
-    int                   dst_stride_argb,
-    ::YuvConstants const* yuvconstants,
-    int                   width,
-    int                   height,
-    ::FilterMode          filter
 );
 
 MCNAPI int
@@ -18194,218 +17949,6 @@ MCNAPI void YUY2ToUVRow_C(uchar const* src_yuy2, int src_stride_yuy2, uchar* dst
 
 MCNAPI void YUY2ToYRow_C(uchar const* src_yuy2, uchar* dst_y, int width);
 
-MCNAPI int I420Scale(
-    uchar const* src_y,
-    int          src_stride_y,
-    uchar const* src_u,
-    int          src_stride_u,
-    uchar const* src_v,
-    int          src_stride_v,
-    int          src_width,
-    int          src_height,
-    uchar*       dst_y,
-    int          dst_stride_y,
-    uchar*       dst_u,
-    int          dst_stride_u,
-    uchar*       dst_v,
-    int          dst_stride_v,
-    int          dst_width,
-    int          dst_height,
-    ::FilterMode filtering
-);
-
-MCNAPI int I420Scale_12(
-    ushort const* src_y,
-    int           src_stride_y,
-    ushort const* src_u,
-    int           src_stride_u,
-    ushort const* src_v,
-    int           src_stride_v,
-    int           src_width,
-    int           src_height,
-    ushort*       dst_y,
-    int           dst_stride_y,
-    ushort*       dst_u,
-    int           dst_stride_u,
-    ushort*       dst_v,
-    int           dst_stride_v,
-    int           dst_width,
-    int           dst_height,
-    ::FilterMode  filtering
-);
-
-MCNAPI int I420Scale_16(
-    ushort const* src_y,
-    int           src_stride_y,
-    ushort const* src_u,
-    int           src_stride_u,
-    ushort const* src_v,
-    int           src_stride_v,
-    int           src_width,
-    int           src_height,
-    ushort*       dst_y,
-    int           dst_stride_y,
-    ushort*       dst_u,
-    int           dst_stride_u,
-    ushort*       dst_v,
-    int           dst_stride_v,
-    int           dst_width,
-    int           dst_height,
-    ::FilterMode  filtering
-);
-
-MCNAPI int I422Scale(
-    uchar const* src_y,
-    int          src_stride_y,
-    uchar const* src_u,
-    int          src_stride_u,
-    uchar const* src_v,
-    int          src_stride_v,
-    int          src_width,
-    int          src_height,
-    uchar*       dst_y,
-    int          dst_stride_y,
-    uchar*       dst_u,
-    int          dst_stride_u,
-    uchar*       dst_v,
-    int          dst_stride_v,
-    int          dst_width,
-    int          dst_height,
-    ::FilterMode filtering
-);
-
-MCNAPI int I422Scale_12(
-    ushort const* src_y,
-    int           src_stride_y,
-    ushort const* src_u,
-    int           src_stride_u,
-    ushort const* src_v,
-    int           src_stride_v,
-    int           src_width,
-    int           src_height,
-    ushort*       dst_y,
-    int           dst_stride_y,
-    ushort*       dst_u,
-    int           dst_stride_u,
-    ushort*       dst_v,
-    int           dst_stride_v,
-    int           dst_width,
-    int           dst_height,
-    ::FilterMode  filtering
-);
-
-MCNAPI int I422Scale_16(
-    ushort const* src_y,
-    int           src_stride_y,
-    ushort const* src_u,
-    int           src_stride_u,
-    ushort const* src_v,
-    int           src_stride_v,
-    int           src_width,
-    int           src_height,
-    ushort*       dst_y,
-    int           dst_stride_y,
-    ushort*       dst_u,
-    int           dst_stride_u,
-    ushort*       dst_v,
-    int           dst_stride_v,
-    int           dst_width,
-    int           dst_height,
-    ::FilterMode  filtering
-);
-
-MCNAPI int I444Scale(
-    uchar const* src_y,
-    int          src_stride_y,
-    uchar const* src_u,
-    int          src_stride_u,
-    uchar const* src_v,
-    int          src_stride_v,
-    int          src_width,
-    int          src_height,
-    uchar*       dst_y,
-    int          dst_stride_y,
-    uchar*       dst_u,
-    int          dst_stride_u,
-    uchar*       dst_v,
-    int          dst_stride_v,
-    int          dst_width,
-    int          dst_height,
-    ::FilterMode filtering
-);
-
-MCNAPI int I444Scale_12(
-    ushort const* src_y,
-    int           src_stride_y,
-    ushort const* src_u,
-    int           src_stride_u,
-    ushort const* src_v,
-    int           src_stride_v,
-    int           src_width,
-    int           src_height,
-    ushort*       dst_y,
-    int           dst_stride_y,
-    ushort*       dst_u,
-    int           dst_stride_u,
-    ushort*       dst_v,
-    int           dst_stride_v,
-    int           dst_width,
-    int           dst_height,
-    ::FilterMode  filtering
-);
-
-MCNAPI int I444Scale_16(
-    ushort const* src_y,
-    int           src_stride_y,
-    ushort const* src_u,
-    int           src_stride_u,
-    ushort const* src_v,
-    int           src_stride_v,
-    int           src_width,
-    int           src_height,
-    ushort*       dst_y,
-    int           dst_stride_y,
-    ushort*       dst_u,
-    int           dst_stride_u,
-    ushort*       dst_v,
-    int           dst_stride_v,
-    int           dst_width,
-    int           dst_height,
-    ::FilterMode  filtering
-);
-
-MCNAPI int NV12Scale(
-    uchar const* src_y,
-    int          src_stride_y,
-    uchar const* src_uv,
-    int          src_stride_uv,
-    int          src_width,
-    int          src_height,
-    uchar*       dst_y,
-    int          dst_stride_y,
-    uchar*       dst_uv,
-    int          dst_stride_uv,
-    int          dst_width,
-    int          dst_height,
-    ::FilterMode filtering
-);
-
-MCNAPI int NV24Scale(
-    uchar const* src_y,
-    int          src_stride_y,
-    uchar const* src_uv,
-    int          src_stride_uv,
-    int          src_width,
-    int          src_height,
-    uchar*       dst_y,
-    int          dst_stride_y,
-    uchar*       dst_uv,
-    int          dst_stride_uv,
-    int          dst_width,
-    int          dst_height,
-    ::FilterMode filtering
-);
-
 MCNAPI int Scale(
     uchar const* src_y,
     uchar const* src_u,
@@ -18424,55 +17967,6 @@ MCNAPI int Scale(
     int          dst_width,
     int          dst_height,
     int          interpolate
-);
-
-MCNAPI int ScalePlane(
-    uchar const* src,
-    int          src_stride,
-    int          src_width,
-    int          src_height,
-    uchar*       dst,
-    int          dst_stride,
-    int          dst_width,
-    int          dst_height,
-    ::FilterMode filtering
-);
-
-MCNAPI void ScalePlaneDown2_16To8(
-    int           src_width,
-    int           src_height,
-    int           dst_width,
-    int           dst_height,
-    int           src_stride,
-    int           dst_stride,
-    ushort const* src_ptr,
-    uchar*        dst_ptr,
-    int           scale,
-    ::FilterMode  filtering
-);
-
-MCNAPI int ScalePlane_12(
-    ushort const* src,
-    int           src_stride,
-    int           src_width,
-    int           src_height,
-    ushort*       dst,
-    int           dst_stride,
-    int           dst_width,
-    int           dst_height,
-    ::FilterMode  filtering
-);
-
-MCNAPI int ScalePlane_16(
-    ushort const* src,
-    int           src_stride,
-    int           src_width,
-    int           src_height,
-    ushort*       dst,
-    int           dst_stride,
-    int           dst_width,
-    int           dst_height,
-    ::FilterMode  filtering
 );
 
 MCNAPI void ScaleRowUp2_Bilinear_16_Any_C(
@@ -18532,55 +18026,6 @@ MCNAPI void ScaleFilterCols64_16_C(ushort* dst_ptr, ushort const* src_ptr, int d
 
 MCNAPI void ScaleFilterCols_16_C(ushort* dst_ptr, ushort const* src_ptr, int dst_width, int x, int dx);
 
-MCNAPI ::FilterMode
-ScaleFilterReduce(int src_width, int src_height, int dst_width, int dst_height, ::FilterMode filtering);
-
-MCNAPI void ScalePlaneVertical(
-    int          src_height,
-    int          dst_width,
-    int          dst_height,
-    int          src_stride,
-    int          dst_stride,
-    uchar const* src_argb,
-    uchar*       dst_argb,
-    int          x,
-    int          y,
-    int          dy,
-    int          bpp,
-    ::FilterMode filtering
-);
-
-MCNAPI void ScalePlaneVertical_16(
-    int           src_height,
-    int           dst_width,
-    int           dst_height,
-    int           src_stride,
-    int           dst_stride,
-    ushort const* src_argb,
-    ushort*       dst_argb,
-    int           x,
-    int           y,
-    int           dy,
-    int           wpp,
-    ::FilterMode  filtering
-);
-
-MCNAPI void ScalePlaneVertical_16To8(
-    int           src_height,
-    int           dst_width,
-    int           dst_height,
-    int           src_stride,
-    int           dst_stride,
-    ushort const* src_argb,
-    uchar*        dst_argb,
-    int           x,
-    int           y,
-    int           dy,
-    int           wpp,
-    int           scale,
-    ::FilterMode  filtering
-);
-
 MCNAPI void ScaleRowDown2Box_16To8_C(ushort const* src_ptr, int64 src_stride, uchar* dst, int dst_width, int scale);
 
 MCNAPI void ScaleRowDown2Box_16To8_Odd_C(ushort const* src_ptr, int64 src_stride, uchar* dst, int dst_width, int scale);
@@ -18623,18 +18068,6 @@ ScaleRowUp2_Bilinear_16_C(ushort const* src_ptr, int64 src_stride, ushort* dst_p
 
 MCNAPI void ScaleRowUp2_Linear_16_C(ushort const* src_ptr, ushort* dst_ptr, int dst_width);
 
-MCNAPI void ScaleSlope(
-    int          src_width,
-    int          src_height,
-    int          dst_width,
-    int          dst_height,
-    ::FilterMode filtering,
-    int*         x,
-    int*         y,
-    int*         dx,
-    int*         dy
-);
-
 MCNAPI void ScaleUVCols64_C(uchar* dst_uv, uchar const* src_uv, int dst_width, int x32, int dx);
 
 MCNAPI void ScaleUVColsUp2_C(uchar* dst_uv, uchar const* src_uv, int dst_width, int x, int dx);
@@ -18664,30 +18097,6 @@ ScaleUVRowUp2_Bilinear_C(uchar const* src_ptr, int64 src_stride, uchar* dst_ptr,
 MCNAPI void ScaleUVRowUp2_Linear_16_C(ushort const* src_ptr, ushort* dst_ptr, int dst_width);
 
 MCNAPI void ScaleUVRowUp2_Linear_C(uchar const* src_ptr, uchar* dst_ptr, int dst_width);
-
-MCNAPI int UVScale(
-    uchar const* src_uv,
-    int          src_stride_uv,
-    int          src_width,
-    int          src_height,
-    uchar*       dst_uv,
-    int          dst_stride_uv,
-    int          dst_width,
-    int          dst_height,
-    ::FilterMode filtering
-);
-
-MCNAPI int UVScale_16(
-    ushort const* src_uv,
-    int           src_stride_uv,
-    int           src_width,
-    int           src_height,
-    ushort*       dst_uv,
-    int           dst_stride_uv,
-    int           dst_width,
-    int           dst_height,
-    ::FilterMode  filtering
-);
 
 MCNAPI uint CanonicalFourCC(uint fourcc);
 
@@ -21459,7 +20868,13 @@ MCNAPI ::std::unordered_map<::std::string_view, ::HowToPlayTopicIndex> const& Ho
 MCNAPI ::std::string const& ICON_OVERLAY_FACTORY();
 
 MCNAPI ::std::string const& INDENT_FIELD_NAME();
+#endif
 
+#if defined(LL_PLAT_C)
+MCNAPI uint64 const& INVALID_SOUND_HANDLE();
+#endif
+
+#if !defined(LL_PLAT_S)
 MCNAPI ::std::add_lvalue_reference_t<::std::pair<::InitiatorCategory, ::std::string> const[6]>
 InitiatorCategoryStringLookups();
 

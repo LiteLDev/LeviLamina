@@ -55,6 +55,8 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::ScriptModuleMinecraft::ScriptRGBA const& DEFAULT_FILL_COLOR();
 
+    MCNAPI static ::Vec3 const& DEFAULT_NORMAL();
+
     MCNAPI static ::ScriptModuleMinecraft::ScriptRGBA const& DEFAULT_OUTLINE_COLOR();
     // NOLINTEND
 

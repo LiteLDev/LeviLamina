@@ -55,7 +55,6 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         explicit Views(
             ::StrictExecutionContext<
                 ::Filter<::PlayerComponent>,
@@ -66,20 +65,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>&
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        explicit Views(
-            ::StrictExecutionContext<
-                ::Filter<::PlayerComponent>,
-                ::Read<::StateVectorComponent>,
-                ::Write<::ActorOwnerComponent>,
-                ::AddRemove<>,
-                ::GlobalRead<>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>&
-        );
-#endif
         // NOLINTEND
 
     public:
@@ -101,7 +86,6 @@ public:
     // NOLINTBEGIN
     virtual ~ValidationSystem() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<::PlayerComponent>,
@@ -112,20 +96,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<::PlayerComponent>,
-            ::Read<::StateVectorComponent>,
-            ::Write<::ActorOwnerComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    ) /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -155,7 +125,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<::PlayerComponent>,
@@ -166,20 +135,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<::PlayerComponent>,
-            ::Read<::StateVectorComponent>,
-            ::Write<::ActorOwnerComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    );
-#endif
     // NOLINTEND
 
 public:

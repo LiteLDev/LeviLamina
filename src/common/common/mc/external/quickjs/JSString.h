@@ -12,11 +12,8 @@ public:
     uint                       mUnk6cbe61 : 30;
     uchar                      mUnk68b753 : 2;
     ::ll::UntypedStorage<4, 4> mUnka3ea50;
-#if defined(LL_PLAT_S)
-    ::ll::UntypedStorage<8, 560> mUnk953031;
-#endif
-#if defined(LL_PLAT_C)
-    ::ll::UntypedStorage<8, 4896> mUnk953031;
+#if !defined(LL_PLAT_A)
+    ::ll::UntypedStorage<2, 2> mUnk787d78;
 #endif
 #if defined(LL_PLAT_A)
     alignas(1)::std::byte mUnkbf1a0c[];

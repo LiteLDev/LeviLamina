@@ -66,7 +66,6 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         explicit Views(
             ::StrictExecutionContext<
                 ::Filter<::PlayerComponent, ::ActorMovementTickNeededComponent>,
@@ -77,20 +76,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>&
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        explicit Views(
-            ::StrictExecutionContext<
-                ::Filter<::PlayerComponent, ::ActorMovementTickNeededComponent>,
-                ::Read<::OffsetsComponent, ::ActorDataFlagComponent, ::PlayerIsSleepingFlagComponent>,
-                ::Write<::VanillaOffsetComponent>,
-                ::AddRemove<::IsHorizontalPoseFlagComponent>,
-                ::GlobalRead<::BaseGameVersionComponent>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>&
-        );
-#endif
         // NOLINTEND
 
     public:
@@ -112,7 +97,6 @@ public:
     // NOLINTBEGIN
     virtual ~VanillaOffsetSystem() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<::PlayerComponent, ::ActorMovementTickNeededComponent>,
@@ -123,20 +107,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<::PlayerComponent, ::ActorMovementTickNeededComponent>,
-            ::Read<::OffsetsComponent, ::ActorDataFlagComponent, ::PlayerIsSleepingFlagComponent>,
-            ::Write<::VanillaOffsetComponent>,
-            ::AddRemove<::IsHorizontalPoseFlagComponent>,
-            ::GlobalRead<::BaseGameVersionComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    ) /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -179,8 +149,8 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI void $tick(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $tick(
         ::StrictExecutionContext<
             ::Filter<::PlayerComponent, ::ActorMovementTickNeededComponent>,
             ::Read<::OffsetsComponent, ::ActorDataFlagComponent, ::PlayerIsSleepingFlagComponent>,
@@ -190,20 +160,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<::PlayerComponent, ::ActorMovementTickNeededComponent>,
-            ::Read<::OffsetsComponent, ::ActorDataFlagComponent, ::PlayerIsSleepingFlagComponent>,
-            ::Write<::VanillaOffsetComponent>,
-            ::AddRemove<::IsHorizontalPoseFlagComponent>,
-            ::GlobalRead<::BaseGameVersionComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    );
-#endif
     // NOLINTEND
 
 public:

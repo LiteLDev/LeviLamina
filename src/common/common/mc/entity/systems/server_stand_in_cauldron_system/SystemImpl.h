@@ -42,7 +42,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<::UpdateWaterStateRequestComponent>,
@@ -65,32 +64,6 @@ public:
             ::EntityFactoryT<>>& executionContext,
         ::StrictEntityContext&   entityContext
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<::UpdateWaterStateRequestComponent>,
-            ::Read<::ActorOwnerComponent>,
-            ::Write<>,
-            ::AddRemove<>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext
-    ) /*override*/;
-
-    virtual void singleTick(
-        ::StrictExecutionContext<
-            ::Filter<::UpdateWaterStateRequestComponent>,
-            ::Read<::ActorOwnerComponent>,
-            ::Write<>,
-            ::AddRemove<>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext,
-        ::StrictEntityContext&   entityContext
-    ) /*override*/;
-#endif
 
     virtual ~SystemImpl() /*override*/ = default;
     // NOLINTEND
@@ -104,7 +77,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<::UpdateWaterStateRequestComponent>,
@@ -127,32 +99,6 @@ public:
             ::EntityFactoryT<>>& executionContext,
         ::StrictEntityContext&   entityContext
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<::UpdateWaterStateRequestComponent>,
-            ::Read<::ActorOwnerComponent>,
-            ::Write<>,
-            ::AddRemove<>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext
-    );
-
-    MCNAPI void $singleTick(
-        ::StrictExecutionContext<
-            ::Filter<::UpdateWaterStateRequestComponent>,
-            ::Read<::ActorOwnerComponent>,
-            ::Write<>,
-            ::AddRemove<>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext,
-        ::StrictEntityContext&   entityContext
-    );
-#endif
     // NOLINTEND
 
 public:

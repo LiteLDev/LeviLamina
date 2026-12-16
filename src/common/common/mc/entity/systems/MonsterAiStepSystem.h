@@ -92,7 +92,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -107,24 +106,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& strictContext
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::ActorMovementTickNeededComponent,
-                ::BlazeFlagComponent,
-                ::LavaSlimeFlagComponent,
-                ::MonsterFlagComponent>,
-            ::Read<::AABBShapeComponent, ::DimensionTypeComponent, ::OffsetsComponent, ::StateVectorComponent>,
-            ::Write<::NoActionTimeComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& strictContext
-    ) /*override*/;
-#endif
 
     virtual ~MonsterAiStepSystem() /*override*/;
     // NOLINTEND
@@ -161,7 +142,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -176,24 +156,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& strictContext
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::ActorMovementTickNeededComponent,
-                ::BlazeFlagComponent,
-                ::LavaSlimeFlagComponent,
-                ::MonsterFlagComponent>,
-            ::Read<::AABBShapeComponent, ::DimensionTypeComponent, ::OffsetsComponent, ::StateVectorComponent>,
-            ::Write<::NoActionTimeComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& strictContext
-    );
-#endif
     // NOLINTEND
 
 public:

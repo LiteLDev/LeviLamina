@@ -40,6 +40,8 @@ public:
 
     MCNAPI static ::std::string_view const& MEMORY_PERSISTENCE();
 
+    MCNAPI static ::std::string_view const& MEMORY_TYPE();
+
     MCAPI static ::std::string_view const& NAME();
 #endif
     // NOLINTEND

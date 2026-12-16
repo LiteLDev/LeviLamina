@@ -369,9 +369,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI static ::mce::Color& mParticleInitialColor();
-#endif
     // NOLINTEND
 
 public:

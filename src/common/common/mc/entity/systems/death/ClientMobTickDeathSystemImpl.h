@@ -61,7 +61,6 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         explicit Views(
             ::StrictExecutionContext<
                 ::Filter<::ActorTickedComponent, ::TickDeathNeededComponent, ::MobFlagComponent>,
@@ -84,32 +83,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>&
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        explicit Views(
-            ::StrictExecutionContext<
-                ::Filter<::ActorTickedComponent, ::TickDeathNeededComponent, ::MobFlagComponent>,
-                ::Read<
-                    ::AABBShapeComponent,
-                    ::ActorDefinitionIdentifierComponent,
-                    ::ActorUniqueIDComponent,
-                    ::DimensionTypeComponent,
-                    ::OffsetsComponent,
-                    ::SoundEventPlayerComponent,
-                    ::StateVectorComponent>,
-                ::Write<
-                    ::ActorDataFlagComponent,
-                    ::ActorDataDirtyFlagsComponent,
-                    ::ActorOwnerComponent,
-                    ::DeathTickingComponent,
-                    ::PlayerComponent>,
-                ::AddRemove<>,
-                ::GlobalRead<>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>&
-        );
-#endif
         // NOLINTEND
 
     public:
@@ -128,7 +101,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<::ActorTickedComponent, ::TickDeathNeededComponent, ::MobFlagComponent>,
@@ -151,32 +123,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<::ActorTickedComponent, ::TickDeathNeededComponent, ::MobFlagComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::ActorDefinitionIdentifierComponent,
-                ::ActorUniqueIDComponent,
-                ::DimensionTypeComponent,
-                ::OffsetsComponent,
-                ::SoundEventPlayerComponent,
-                ::StateVectorComponent>,
-            ::Write<
-                ::ActorDataFlagComponent,
-                ::ActorDataDirtyFlagsComponent,
-                ::ActorOwnerComponent,
-                ::DeathTickingComponent,
-                ::PlayerComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    ) /*override*/;
-#endif
 
     virtual ~ClientMobTickDeathSystemImpl() /*override*/ = default;
     // NOLINTEND
@@ -205,7 +151,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<::ActorTickedComponent, ::TickDeathNeededComponent, ::MobFlagComponent>,
@@ -228,32 +173,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<::ActorTickedComponent, ::TickDeathNeededComponent, ::MobFlagComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::ActorDefinitionIdentifierComponent,
-                ::ActorUniqueIDComponent,
-                ::DimensionTypeComponent,
-                ::OffsetsComponent,
-                ::SoundEventPlayerComponent,
-                ::StateVectorComponent>,
-            ::Write<
-                ::ActorDataFlagComponent,
-                ::ActorDataDirtyFlagsComponent,
-                ::ActorOwnerComponent,
-                ::DeathTickingComponent,
-                ::PlayerComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    );
-#endif
     // NOLINTEND
 
 public:

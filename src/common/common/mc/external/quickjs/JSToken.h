@@ -6,11 +6,10 @@ struct JSToken {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mUnk689104;
-    ::ll::UntypedStorage<4, 4> mUnk20dff4;
-    ::ll::UntypedStorage<8, 8> mUnk3012f1;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(LL_PLATVAL_SC(560, 4896), 32)>
-        LL_PLATVAL_CA(LL_PLATVAL_SC(mUnkf2af8d, mUnkf2af8d), mUnkc7c743);
+    ::ll::UntypedStorage<4, 4>  mUnk689104;
+    ::ll::UntypedStorage<4, 4>  mUnk20dff4;
+    ::ll::UntypedStorage<8, 8>  mUnk3012f1;
+    ::ll::UntypedStorage<8, 32> LL_PLATVAL_CA(mUnkff6ba6, mUnkc7c743);
     // NOLINTEND
 
 public:

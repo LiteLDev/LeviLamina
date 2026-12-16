@@ -59,7 +59,6 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         explicit Views(
             ::StrictExecutionContext<
                 ::Filter<
@@ -86,36 +85,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>&
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        explicit Views(
-            ::StrictExecutionContext<
-                ::Filter<
-                    ::HorseFlagComponent,
-                    ::MobFlagComponent,
-                    ::ParrotFlagComponent,
-                    ::VehicleComponent,
-                    ::CamelFlagComponent,
-                    ::PlayerComponent>,
-                ::Read<
-                    ::ActorRotationComponent,
-                    ::MobBodyRotationComponent,
-                    ::PassengerComponent,
-                    ::RenderRotationComponent,
-                    ::StandAnimationComponent,
-                    ::ActorDataFlagComponent,
-                    ::AABBShapeComponent,
-                    ::OffsetsComponent,
-                    ::VanillaOffsetComponent,
-                    ::PassengerRenderingRidingOffsetComponent>,
-                ::Write<::LevelComponent, ::SoundEventRequestQueueComponent>,
-                ::AddRemove<>,
-                ::GlobalRead<>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>&
-        );
-#endif
         // NOLINTEND
 
     public:
@@ -134,7 +103,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -161,36 +129,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent,
-                ::PlayerComponent>,
-            ::Read<
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::PassengerComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::ActorDataFlagComponent,
-                ::AABBShapeComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent>,
-            ::Write<::LevelComponent, ::SoundEventRequestQueueComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    ) /*override*/;
-#endif
 
     virtual ~SoundEventSystemImpl() /*override*/ = default;
     // NOLINTEND
@@ -198,7 +136,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -225,36 +162,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent,
-                ::PlayerComponent>,
-            ::Read<
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::PassengerComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::ActorDataFlagComponent,
-                ::AABBShapeComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent>,
-            ::Write<::LevelComponent, ::SoundEventRequestQueueComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    );
-#endif
     // NOLINTEND
 
 public:

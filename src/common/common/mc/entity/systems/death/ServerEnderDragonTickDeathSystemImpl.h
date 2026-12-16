@@ -63,7 +63,6 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         explicit Views(
             ::StrictExecutionContext<
                 ::Filter<::ActorTickedComponent, ::TickDeathNeededComponent, ::EnderDragonFlagComponent>,
@@ -85,31 +84,6 @@ public:
                 ::GlobalWrite<::SpawnExperienceOrbRequestQueueComponent>,
                 ::EntityFactoryT<>>&
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        explicit Views(
-            ::StrictExecutionContext<
-                ::Filter<::ActorTickedComponent, ::TickDeathNeededComponent, ::EnderDragonFlagComponent>,
-                ::Read<
-                    ::ActorDataFlagComponent,
-                    ::ActorDefinitionIdentifierComponent,
-                    ::ActorUniqueIDComponent,
-                    ::DeathTickingComponent,
-                    ::DimensionTypeComponent,
-                    ::SoundEventPlayerComponent>,
-                ::Write<
-                    ::ActorOwnerComponent,
-                    ::RandomReferenceComponent,
-                    ::StateVectorComponent,
-                    ::WingFlapDataComponent,
-                    ::BossComponent>,
-                ::AddRemove<>,
-                ::GlobalRead<>,
-                ::GlobalWrite<::SpawnExperienceOrbRequestQueueComponent>,
-                ::EntityFactoryT<>>&
-        );
-#endif
         // NOLINTEND
 
     public:
@@ -128,7 +102,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<::ActorTickedComponent, ::TickDeathNeededComponent, ::EnderDragonFlagComponent>,
@@ -150,31 +123,6 @@ public:
             ::GlobalWrite<::SpawnExperienceOrbRequestQueueComponent>,
             ::EntityFactoryT<>>& context
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<::ActorTickedComponent, ::TickDeathNeededComponent, ::EnderDragonFlagComponent>,
-            ::Read<
-                ::ActorDataFlagComponent,
-                ::ActorDefinitionIdentifierComponent,
-                ::ActorUniqueIDComponent,
-                ::DeathTickingComponent,
-                ::DimensionTypeComponent,
-                ::SoundEventPlayerComponent>,
-            ::Write<
-                ::ActorOwnerComponent,
-                ::RandomReferenceComponent,
-                ::StateVectorComponent,
-                ::WingFlapDataComponent,
-                ::BossComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<>,
-            ::GlobalWrite<::SpawnExperienceOrbRequestQueueComponent>,
-            ::EntityFactoryT<>>& context
-    ) /*override*/;
-#endif
 
     virtual ~ServerEnderDragonTickDeathSystemImpl() /*override*/ = default;
     // NOLINTEND
@@ -202,7 +150,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<::ActorTickedComponent, ::TickDeathNeededComponent, ::EnderDragonFlagComponent>,
@@ -224,31 +171,6 @@ public:
             ::GlobalWrite<::SpawnExperienceOrbRequestQueueComponent>,
             ::EntityFactoryT<>>& context
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<::ActorTickedComponent, ::TickDeathNeededComponent, ::EnderDragonFlagComponent>,
-            ::Read<
-                ::ActorDataFlagComponent,
-                ::ActorDefinitionIdentifierComponent,
-                ::ActorUniqueIDComponent,
-                ::DeathTickingComponent,
-                ::DimensionTypeComponent,
-                ::SoundEventPlayerComponent>,
-            ::Write<
-                ::ActorOwnerComponent,
-                ::RandomReferenceComponent,
-                ::StateVectorComponent,
-                ::WingFlapDataComponent,
-                ::BossComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<>,
-            ::GlobalWrite<::SpawnExperienceOrbRequestQueueComponent>,
-            ::EntityFactoryT<>>& context
-    );
-#endif
     // NOLINTEND
 
 public:

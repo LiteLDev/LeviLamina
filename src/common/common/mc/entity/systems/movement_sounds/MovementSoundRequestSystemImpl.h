@@ -63,7 +63,6 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         MCNAPI explicit Views(
             ::StrictExecutionContext<
                 ::Filter<::ShouldPlayMovementSoundComponent>,
@@ -83,29 +82,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>& context
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI explicit Views(
-            ::StrictExecutionContext<
-                ::Filter<::ShouldPlayMovementSoundComponent>,
-                ::Read<
-                    ::ActorDataFlagComponent,
-                    ::ActorDefinitionIdentifierComponent,
-                    ::ActorUniqueIDComponent,
-                    ::DimensionTypeComponent,
-                    ::SoundEventPlayerComponent,
-                    ::StateVectorComponent,
-                    ::MovementSoundComponent,
-                    ::ClimbingLadderBlockComponent,
-                    ::CurrentlyStandingOnBlockComponent>,
-                ::Write<>,
-                ::AddRemove<::ShouldPlayStepSoundComponent>,
-                ::GlobalRead<>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>& context
-        );
-#endif
         // NOLINTEND
 
     public:
@@ -117,7 +93,6 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         MCNAPI void* $constructor(
             ::StrictExecutionContext<
                 ::Filter<::ShouldPlayMovementSoundComponent>,
@@ -137,29 +112,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>& context
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI void* $constructor(
-            ::StrictExecutionContext<
-                ::Filter<::ShouldPlayMovementSoundComponent>,
-                ::Read<
-                    ::ActorDataFlagComponent,
-                    ::ActorDefinitionIdentifierComponent,
-                    ::ActorUniqueIDComponent,
-                    ::DimensionTypeComponent,
-                    ::SoundEventPlayerComponent,
-                    ::StateVectorComponent,
-                    ::MovementSoundComponent,
-                    ::ClimbingLadderBlockComponent,
-                    ::CurrentlyStandingOnBlockComponent>,
-                ::Write<>,
-                ::AddRemove<::ShouldPlayStepSoundComponent>,
-                ::GlobalRead<>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>& context
-        );
-#endif
         // NOLINTEND
     };
 
@@ -172,7 +124,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<::ShouldPlayMovementSoundComponent>,
@@ -213,50 +164,6 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entityContext
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<::ShouldPlayMovementSoundComponent>,
-            ::Read<
-                ::ActorDataFlagComponent,
-                ::ActorDefinitionIdentifierComponent,
-                ::ActorUniqueIDComponent,
-                ::DimensionTypeComponent,
-                ::SoundEventPlayerComponent,
-                ::StateVectorComponent,
-                ::MovementSoundComponent,
-                ::ClimbingLadderBlockComponent,
-                ::CurrentlyStandingOnBlockComponent>,
-            ::Write<>,
-            ::AddRemove<::ShouldPlayStepSoundComponent>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    ) /*override*/;
-
-    virtual void singleTick(
-        ::StrictExecutionContext<
-            ::Filter<::ShouldPlayMovementSoundComponent>,
-            ::Read<
-                ::ActorDataFlagComponent,
-                ::ActorDefinitionIdentifierComponent,
-                ::ActorUniqueIDComponent,
-                ::DimensionTypeComponent,
-                ::SoundEventPlayerComponent,
-                ::StateVectorComponent,
-                ::MovementSoundComponent,
-                ::ClimbingLadderBlockComponent,
-                ::CurrentlyStandingOnBlockComponent>,
-            ::Write<>,
-            ::AddRemove<::ShouldPlayStepSoundComponent>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context,
-        ::StrictEntityContext&   entityContext
-    ) /*override*/;
-#endif
 
     virtual ~MovementSoundRequestSystemImpl() /*override*/ = default;
     // NOLINTEND
@@ -291,7 +198,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<::ShouldPlayMovementSoundComponent>,
@@ -332,50 +238,6 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entityContext
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<::ShouldPlayMovementSoundComponent>,
-            ::Read<
-                ::ActorDataFlagComponent,
-                ::ActorDefinitionIdentifierComponent,
-                ::ActorUniqueIDComponent,
-                ::DimensionTypeComponent,
-                ::SoundEventPlayerComponent,
-                ::StateVectorComponent,
-                ::MovementSoundComponent,
-                ::ClimbingLadderBlockComponent,
-                ::CurrentlyStandingOnBlockComponent>,
-            ::Write<>,
-            ::AddRemove<::ShouldPlayStepSoundComponent>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    );
-
-    MCNAPI void $singleTick(
-        ::StrictExecutionContext<
-            ::Filter<::ShouldPlayMovementSoundComponent>,
-            ::Read<
-                ::ActorDataFlagComponent,
-                ::ActorDefinitionIdentifierComponent,
-                ::ActorUniqueIDComponent,
-                ::DimensionTypeComponent,
-                ::SoundEventPlayerComponent,
-                ::StateVectorComponent,
-                ::MovementSoundComponent,
-                ::ClimbingLadderBlockComponent,
-                ::CurrentlyStandingOnBlockComponent>,
-            ::Write<>,
-            ::AddRemove<::ShouldPlayStepSoundComponent>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context,
-        ::StrictEntityContext&   entityContext
-    );
-#endif
     // NOLINTEND
 
 public:

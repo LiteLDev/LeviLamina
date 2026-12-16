@@ -122,7 +122,6 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         explicit Views(
             ::StrictExecutionContext<
                 ::Filter<
@@ -161,48 +160,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>&
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        explicit Views(
-            ::StrictExecutionContext<
-                ::Filter<
-                    ::CanStandOnPowderSnowComponent,
-                    ::CanStandOnPowderSnowFromEquipmentComponent,
-                    ::HorseFlagComponent,
-                    ::MobFlagComponent,
-                    ::ParrotFlagComponent,
-                    ::VehicleComponent,
-                    ::CamelFlagComponent,
-                    ::PlayerComponent,
-                    ::ActorMovementTickNeededComponent,
-                    ::PassengerComponent>,
-                ::Read<
-                    ::AABBShapeComponent,
-                    ::MovementAbilitiesComponent,
-                    ::ActorTypeComponent,
-                    ::FallDistanceComponent,
-                    ::PassengerComponent,
-                    ::ActorGameTypeComponent,
-                    ::ActorDataFlagComponent,
-                    ::VehicleComponent,
-                    ::ActorRotationComponent,
-                    ::MobBodyRotationComponent,
-                    ::RenderRotationComponent,
-                    ::StandAnimationComponent,
-                    ::OffsetsComponent,
-                    ::VanillaOffsetComponent,
-                    ::PassengerRenderingRidingOffsetComponent,
-                    ::DepenetrationComponent,
-                    ::DimensionTypeComponent,
-                    ::MovementInterpolatorComponent>,
-                ::Write<::StateVectorComponent>,
-                ::AddRemove<::MoveTowardsClosestSpaceFlagComponent>,
-                ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>&
-        );
-#endif
         // NOLINTEND
 
     public:
@@ -222,7 +179,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -261,48 +217,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::CanStandOnPowderSnowComponent,
-                ::CanStandOnPowderSnowFromEquipmentComponent,
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent,
-                ::PlayerComponent,
-                ::ActorMovementTickNeededComponent,
-                ::PassengerComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::MovementAbilitiesComponent,
-                ::ActorTypeComponent,
-                ::FallDistanceComponent,
-                ::PassengerComponent,
-                ::ActorGameTypeComponent,
-                ::ActorDataFlagComponent,
-                ::VehicleComponent,
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent,
-                ::DepenetrationComponent,
-                ::DimensionTypeComponent,
-                ::MovementInterpolatorComponent>,
-            ::Write<::StateVectorComponent>,
-            ::AddRemove<::MoveTowardsClosestSpaceFlagComponent>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    ) /*override*/;
-#endif
 
     virtual ~MoveTowardsClosestSpaceSystemImpl() /*override*/ = default;
     // NOLINTEND
@@ -339,7 +253,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -378,48 +291,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::CanStandOnPowderSnowComponent,
-                ::CanStandOnPowderSnowFromEquipmentComponent,
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent,
-                ::PlayerComponent,
-                ::ActorMovementTickNeededComponent,
-                ::PassengerComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::MovementAbilitiesComponent,
-                ::ActorTypeComponent,
-                ::FallDistanceComponent,
-                ::PassengerComponent,
-                ::ActorGameTypeComponent,
-                ::ActorDataFlagComponent,
-                ::VehicleComponent,
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent,
-                ::DepenetrationComponent,
-                ::DimensionTypeComponent,
-                ::MovementInterpolatorComponent>,
-            ::Write<::StateVectorComponent>,
-            ::AddRemove<::MoveTowardsClosestSpaceFlagComponent>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    );
-#endif
     // NOLINTEND
 
 public:

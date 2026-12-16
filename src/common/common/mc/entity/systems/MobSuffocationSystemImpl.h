@@ -71,7 +71,6 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         explicit Views(
             ::StrictExecutionContext<
                 ::Filter<
@@ -94,32 +93,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>&
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        explicit Views(
-            ::StrictExecutionContext<
-                ::Filter<
-                    ::MobFlagComponent,
-                    ::ActorMovementTickNeededComponent,
-                    ::PlayerComponent,
-                    ::PassengerComponent>,
-                ::Read<
-                    ::StateVectorComponent,
-                    ::AABBShapeComponent,
-                    ::SynchedActorDataComponent,
-                    ::OffsetsComponent,
-                    ::VehicleComponent,
-                    ::ActorRotationComponent,
-                    ::VanillaOffsetComponent,
-                    ::PassengerRenderingRidingOffsetComponent>,
-                ::Write<::ActorInWallDetectionComponent>,
-                ::AddRemove<::MobIsSuffocatingFlagComponent>,
-                ::GlobalRead<>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>&
-        );
-#endif
         // NOLINTEND
 
     public:
@@ -138,7 +111,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<::MobFlagComponent, ::ActorMovementTickNeededComponent, ::PlayerComponent, ::PassengerComponent>,
@@ -157,28 +129,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& executionContext
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<::MobFlagComponent, ::ActorMovementTickNeededComponent, ::PlayerComponent, ::PassengerComponent>,
-            ::Read<
-                ::StateVectorComponent,
-                ::AABBShapeComponent,
-                ::SynchedActorDataComponent,
-                ::OffsetsComponent,
-                ::VehicleComponent,
-                ::ActorRotationComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent>,
-            ::Write<::ActorInWallDetectionComponent>,
-            ::AddRemove<::MobIsSuffocatingFlagComponent>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext
-    ) /*override*/;
-#endif
 
     virtual ~MobSuffocationSystemImpl() /*override*/ = default;
     // NOLINTEND
@@ -204,7 +154,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<::MobFlagComponent, ::ActorMovementTickNeededComponent, ::PlayerComponent, ::PassengerComponent>,
@@ -223,28 +172,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& executionContext
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<::MobFlagComponent, ::ActorMovementTickNeededComponent, ::PlayerComponent, ::PassengerComponent>,
-            ::Read<
-                ::StateVectorComponent,
-                ::AABBShapeComponent,
-                ::SynchedActorDataComponent,
-                ::OffsetsComponent,
-                ::VehicleComponent,
-                ::ActorRotationComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent>,
-            ::Write<::ActorInWallDetectionComponent>,
-            ::AddRemove<::MobIsSuffocatingFlagComponent>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext
-    );
-#endif
     // NOLINTEND
 
 public:

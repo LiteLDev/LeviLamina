@@ -84,11 +84,9 @@ MCNAPI ::std::map<::RealmsPurchaseStatus, ::std::string> const& REALMS_PURCHASE_
 #endif
 
 #if !defined(LL_PLAT_S)
-MCNAPI int& eventSequenceNumber();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::string const& UNKNOWN();
+
+MCNAPI int& eventSequenceNumber();
 #endif
 // NOLINTEND
 

@@ -102,7 +102,6 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         MCNAPI explicit Views(
             ::StrictExecutionContext<
                 ::Filter<
@@ -129,36 +128,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>& context
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI explicit Views(
-            ::StrictExecutionContext<
-                ::Filter<
-                    ::ActorAddedFlagComponent,
-                    ::ActorRemovedFlagComponent,
-                    ::LocalPlayerComponent,
-                    ::PaintingFlagComponent,
-                    ::PlayerComponent,
-                    ::ShulkerFlagComponent>,
-                ::Read<::ActorOwnerComponent, ::ChunkPositionComponent, ::OffsetsComponent>,
-                ::Write<
-                    ::AABBShapeComponent,
-                    ::ActorSetPositionRequestComponent,
-                    ::HitboxComponent,
-                    ::StateVectorComponent,
-                    ::SynchedActorDataComponent,
-                    ::ActorDataFlagComponent,
-                    ::ActorDataDirtyFlagsComponent>,
-                ::AddRemove<
-                    ::ActorChunkMoveFlagComponent,
-                    ::ActorLocalPlayerEntityMovedFlagComponent,
-                    ::ActorSetPositionRequestComponent>,
-                ::GlobalRead<>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>& context
-        );
-#endif
         // NOLINTEND
 
     public:
@@ -170,7 +139,6 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         MCNAPI void* $constructor(
             ::StrictExecutionContext<
                 ::Filter<
@@ -197,36 +165,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>& context
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI void* $constructor(
-            ::StrictExecutionContext<
-                ::Filter<
-                    ::ActorAddedFlagComponent,
-                    ::ActorRemovedFlagComponent,
-                    ::LocalPlayerComponent,
-                    ::PaintingFlagComponent,
-                    ::PlayerComponent,
-                    ::ShulkerFlagComponent>,
-                ::Read<::ActorOwnerComponent, ::ChunkPositionComponent, ::OffsetsComponent>,
-                ::Write<
-                    ::AABBShapeComponent,
-                    ::ActorSetPositionRequestComponent,
-                    ::HitboxComponent,
-                    ::StateVectorComponent,
-                    ::SynchedActorDataComponent,
-                    ::ActorDataFlagComponent,
-                    ::ActorDataDirtyFlagsComponent>,
-                ::AddRemove<
-                    ::ActorChunkMoveFlagComponent,
-                    ::ActorLocalPlayerEntityMovedFlagComponent,
-                    ::ActorSetPositionRequestComponent>,
-                ::GlobalRead<>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>& context
-        );
-#endif
         // NOLINTEND
     };
 
@@ -242,7 +180,6 @@ public:
     // NOLINTBEGIN
     virtual ~ActorSetPosSystem() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -297,64 +234,6 @@ public:
             ::EntityFactoryT<>>& executionContext,
         ::StrictEntityContext&   entityContext
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::ActorAddedFlagComponent,
-                ::ActorRemovedFlagComponent,
-                ::LocalPlayerComponent,
-                ::PaintingFlagComponent,
-                ::PlayerComponent,
-                ::ShulkerFlagComponent>,
-            ::Read<::ActorOwnerComponent, ::ChunkPositionComponent, ::OffsetsComponent>,
-            ::Write<
-                ::AABBShapeComponent,
-                ::ActorSetPositionRequestComponent,
-                ::HitboxComponent,
-                ::StateVectorComponent,
-                ::SynchedActorDataComponent,
-                ::ActorDataFlagComponent,
-                ::ActorDataDirtyFlagsComponent>,
-            ::AddRemove<
-                ::ActorChunkMoveFlagComponent,
-                ::ActorLocalPlayerEntityMovedFlagComponent,
-                ::ActorSetPositionRequestComponent>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext
-    ) /*override*/;
-
-    virtual void singleTick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::ActorAddedFlagComponent,
-                ::ActorRemovedFlagComponent,
-                ::LocalPlayerComponent,
-                ::PaintingFlagComponent,
-                ::PlayerComponent,
-                ::ShulkerFlagComponent>,
-            ::Read<::ActorOwnerComponent, ::ChunkPositionComponent, ::OffsetsComponent>,
-            ::Write<
-                ::AABBShapeComponent,
-                ::ActorSetPositionRequestComponent,
-                ::HitboxComponent,
-                ::StateVectorComponent,
-                ::SynchedActorDataComponent,
-                ::ActorDataFlagComponent,
-                ::ActorDataDirtyFlagsComponent>,
-            ::AddRemove<
-                ::ActorChunkMoveFlagComponent,
-                ::ActorLocalPlayerEntityMovedFlagComponent,
-                ::ActorSetPositionRequestComponent>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext,
-        ::StrictEntityContext&   entityContext
-    ) /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -394,7 +273,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -449,64 +327,6 @@ public:
             ::EntityFactoryT<>>& executionContext,
         ::StrictEntityContext&   entityContext
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::ActorAddedFlagComponent,
-                ::ActorRemovedFlagComponent,
-                ::LocalPlayerComponent,
-                ::PaintingFlagComponent,
-                ::PlayerComponent,
-                ::ShulkerFlagComponent>,
-            ::Read<::ActorOwnerComponent, ::ChunkPositionComponent, ::OffsetsComponent>,
-            ::Write<
-                ::AABBShapeComponent,
-                ::ActorSetPositionRequestComponent,
-                ::HitboxComponent,
-                ::StateVectorComponent,
-                ::SynchedActorDataComponent,
-                ::ActorDataFlagComponent,
-                ::ActorDataDirtyFlagsComponent>,
-            ::AddRemove<
-                ::ActorChunkMoveFlagComponent,
-                ::ActorLocalPlayerEntityMovedFlagComponent,
-                ::ActorSetPositionRequestComponent>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext
-    );
-
-    MCNAPI void $singleTick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::ActorAddedFlagComponent,
-                ::ActorRemovedFlagComponent,
-                ::LocalPlayerComponent,
-                ::PaintingFlagComponent,
-                ::PlayerComponent,
-                ::ShulkerFlagComponent>,
-            ::Read<::ActorOwnerComponent, ::ChunkPositionComponent, ::OffsetsComponent>,
-            ::Write<
-                ::AABBShapeComponent,
-                ::ActorSetPositionRequestComponent,
-                ::HitboxComponent,
-                ::StateVectorComponent,
-                ::SynchedActorDataComponent,
-                ::ActorDataFlagComponent,
-                ::ActorDataDirtyFlagsComponent>,
-            ::AddRemove<
-                ::ActorChunkMoveFlagComponent,
-                ::ActorLocalPlayerEntityMovedFlagComponent,
-                ::ActorSetPositionRequestComponent>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& executionContext,
-        ::StrictEntityContext&   entityContext
-    );
-#endif
     // NOLINTEND
 
 public:

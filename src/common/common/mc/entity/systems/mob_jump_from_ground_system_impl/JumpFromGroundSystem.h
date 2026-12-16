@@ -125,7 +125,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -210,94 +209,6 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entity
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::CanStandOnPowderSnowComponent,
-                ::CanStandOnPowderSnowFromEquipmentComponent,
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent,
-                ::PlayerComponent,
-                ::LocalPlayerJumpRequestComponent,
-                ::LavaSlimeJumpRequestComponent,
-                ::SquidJumpRequestComponent,
-                ::OtherJumpRequestComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::MovementAbilitiesComponent,
-                ::ActorTypeComponent,
-                ::FallDistanceComponent,
-                ::PassengerComponent,
-                ::ActorGameTypeComponent,
-                ::ActorDataFlagComponent,
-                ::VehicleComponent,
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent,
-                ::MobEffectsComponent,
-                ::SynchedActorDataComponent,
-                ::JumpControlComponent,
-                ::DimensionTypeComponent>,
-            ::Write<::MobJumpComponent, ::StateVectorComponent, ::PlayerActionComponent>,
-            ::AddRemove<::TriggerJumpRequestComponent>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    ) /*override*/;
-
-    virtual void singleTick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::CanStandOnPowderSnowComponent,
-                ::CanStandOnPowderSnowFromEquipmentComponent,
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent,
-                ::PlayerComponent,
-                ::LocalPlayerJumpRequestComponent,
-                ::LavaSlimeJumpRequestComponent,
-                ::SquidJumpRequestComponent,
-                ::OtherJumpRequestComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::MovementAbilitiesComponent,
-                ::ActorTypeComponent,
-                ::FallDistanceComponent,
-                ::PassengerComponent,
-                ::ActorGameTypeComponent,
-                ::ActorDataFlagComponent,
-                ::VehicleComponent,
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent,
-                ::MobEffectsComponent,
-                ::SynchedActorDataComponent,
-                ::JumpControlComponent,
-                ::DimensionTypeComponent>,
-            ::Write<::MobJumpComponent, ::StateVectorComponent, ::PlayerActionComponent>,
-            ::AddRemove<::TriggerJumpRequestComponent>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context,
-        ::StrictEntityContext&   entity
-    ) /*override*/;
-#endif
 
     virtual ~JumpFromGroundSystem() /*override*/ = default;
     // NOLINTEND
@@ -305,7 +216,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -390,94 +300,6 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entity
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::CanStandOnPowderSnowComponent,
-                ::CanStandOnPowderSnowFromEquipmentComponent,
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent,
-                ::PlayerComponent,
-                ::LocalPlayerJumpRequestComponent,
-                ::LavaSlimeJumpRequestComponent,
-                ::SquidJumpRequestComponent,
-                ::OtherJumpRequestComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::MovementAbilitiesComponent,
-                ::ActorTypeComponent,
-                ::FallDistanceComponent,
-                ::PassengerComponent,
-                ::ActorGameTypeComponent,
-                ::ActorDataFlagComponent,
-                ::VehicleComponent,
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent,
-                ::MobEffectsComponent,
-                ::SynchedActorDataComponent,
-                ::JumpControlComponent,
-                ::DimensionTypeComponent>,
-            ::Write<::MobJumpComponent, ::StateVectorComponent, ::PlayerActionComponent>,
-            ::AddRemove<::TriggerJumpRequestComponent>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    );
-
-    MCNAPI void $singleTick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::CanStandOnPowderSnowComponent,
-                ::CanStandOnPowderSnowFromEquipmentComponent,
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent,
-                ::PlayerComponent,
-                ::LocalPlayerJumpRequestComponent,
-                ::LavaSlimeJumpRequestComponent,
-                ::SquidJumpRequestComponent,
-                ::OtherJumpRequestComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::MovementAbilitiesComponent,
-                ::ActorTypeComponent,
-                ::FallDistanceComponent,
-                ::PassengerComponent,
-                ::ActorGameTypeComponent,
-                ::ActorDataFlagComponent,
-                ::VehicleComponent,
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent,
-                ::MobEffectsComponent,
-                ::SynchedActorDataComponent,
-                ::JumpControlComponent,
-                ::DimensionTypeComponent>,
-            ::Write<::MobJumpComponent, ::StateVectorComponent, ::PlayerActionComponent>,
-            ::AddRemove<::TriggerJumpRequestComponent>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context,
-        ::StrictEntityContext&   entity
-    );
-#endif
     // NOLINTEND
 
 public:

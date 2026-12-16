@@ -96,9 +96,9 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<int const[4]> DELAYS();
 
+#if !defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<float const[4]> DELAY_RENDER_OFFSETS();
 #endif
 

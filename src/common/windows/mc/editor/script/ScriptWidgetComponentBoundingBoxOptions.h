@@ -71,6 +71,8 @@ public:
 
     MCNAPI static ::Vec3 const& DEFAULT_NORMALIZED_ORIGIN();
 
+    MCNAPI static ::Vec3 const& DEFAULT_OFFSET();
+
     MCNAPI static ::ScriptModuleMinecraft::ScriptRGBA const& DEFAULT_OUTLINE_COLOR();
     // NOLINTEND
 

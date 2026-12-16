@@ -22,11 +22,10 @@ public:
             ::ll::UntypedStorage<2, 2> mUnk4bbd4c;
         };
     };
-    ::ll::UntypedStorage<4, 4> mUnk762f70;
-    ::ll::UntypedStorage<8, 8> mUnkc904cf;
-    ::ll::UntypedStorage<8, 8> mUnk4138bd;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(LL_PLATVAL_SC(560, 4896), 24)>
-        LL_PLATVAL_CA(LL_PLATVAL_SC(mUnk45a735, mUnk45a735), mUnkd9a44f);
+    ::ll::UntypedStorage<4, 4>  mUnk762f70;
+    ::ll::UntypedStorage<8, 8>  mUnkc904cf;
+    ::ll::UntypedStorage<8, 8>  mUnk4138bd;
+    ::ll::UntypedStorage<8, 24> LL_PLATVAL_CA(mUnkafea1d, mUnkd9a44f);
     // NOLINTEND
 
 public:

@@ -28,24 +28,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI explicit ServerTexture(
         ::mce::ResourcePointer<::std::variant<
             ::std::monostate,
             ::mce::Texture,
             ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>>> const&
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void ServerResourcePointer(
-        ::mce::ResourcePointer<::std::variant<
-            ::std::monostate,
-            ::mce::Texture,
-            ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>>> const&
-    );
-
-    MCNAPI void ServerResourcePointer(
+    MCNAPI explicit ServerTexture(
         ::mce::ResourcePointer<::std::variant<
             ::std::monostate,
             ::mce::Texture,
@@ -74,12 +65,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::mce::ResourcePointer<::std::variant<
             ::std::monostate,
             ::mce::Texture,
             ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>>> const&
+    );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::mce::ResourcePointer<::std::variant<
+            ::std::monostate,
+            ::mce::Texture,
+            ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>>>&&
     );
 #endif
     // NOLINTEND

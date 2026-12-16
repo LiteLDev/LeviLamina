@@ -88,9 +88,7 @@ MCNAPI ::glm::mat4x4 const& DEFAULT_BONE_TRANSFORM();
 
 MCNAPI ::glm::vec4 const& DEFAULT_NORMAL();
 
-#if defined(LL_PLAT_A)
 MCNAPI ::glm::vec3 const& DEFAULT_POSITION();
-#endif
 // NOLINTEND
 
 } // namespace mce::MeshGenUtil

@@ -71,7 +71,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI explicit EntityInsideViews(
         ::StrictExecutionContext<
             ::Filter<
@@ -110,48 +109,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI explicit EntityInsideViews(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::InterpolateMovementNeededComponent,
-                ::BoatFlagComponent,
-                ::FreezingImmuneFromEquipmentComponent,
-                ::IsDeadFlagComponent,
-                ::PlayerComponent,
-                ::WasInWaterFlagComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::ActorMovementTickNeededComponent,
-                ::ActorGameTypeComponent,
-                ::BlockMovementSlowdownImmunityComponent,
-                ::DimensionTypeComponent,
-                ::MovementAbilitiesComponent>,
-            ::Write<
-                ::BlockMovementSlowdownMultiplierComponent,
-                ::FallDistanceComponent,
-                ::InsideBlockComponent,
-                ::StateVectorComponent>,
-            ::AddRemove<
-                ::BlockMovementSlowdownAppliedComponent,
-                ::FreezingComponent,
-                ::IgnoresEntityInsideFlagComponent,
-                ::InsideBubbleColumnBlockComponent,
-                ::InsideBlockWithPosAndBlockComponent<::CactusBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::EndPortalBlockFlag>,
-                ::InsideGenericBlockComponent,
-                ::InsideBlockWithPosAndBlockComponent<::HoneyBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::PowderSnowBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::SweetBerryBushBlockFlag>,
-                ::InsideBlockWithPosComponent<::WaterlilyBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::WebBlockFlag>>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -163,7 +120,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::StrictExecutionContext<
             ::Filter<
@@ -202,48 +158,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::InterpolateMovementNeededComponent,
-                ::BoatFlagComponent,
-                ::FreezingImmuneFromEquipmentComponent,
-                ::IsDeadFlagComponent,
-                ::PlayerComponent,
-                ::WasInWaterFlagComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::ActorMovementTickNeededComponent,
-                ::ActorGameTypeComponent,
-                ::BlockMovementSlowdownImmunityComponent,
-                ::DimensionTypeComponent,
-                ::MovementAbilitiesComponent>,
-            ::Write<
-                ::BlockMovementSlowdownMultiplierComponent,
-                ::FallDistanceComponent,
-                ::InsideBlockComponent,
-                ::StateVectorComponent>,
-            ::AddRemove<
-                ::BlockMovementSlowdownAppliedComponent,
-                ::FreezingComponent,
-                ::IgnoresEntityInsideFlagComponent,
-                ::InsideBubbleColumnBlockComponent,
-                ::InsideBlockWithPosAndBlockComponent<::CactusBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::EndPortalBlockFlag>,
-                ::InsideGenericBlockComponent,
-                ::InsideBlockWithPosAndBlockComponent<::HoneyBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::PowderSnowBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::SweetBerryBushBlockFlag>,
-                ::InsideBlockWithPosComponent<::WaterlilyBlockFlag>,
-                ::InsideBlockWithPosAndBlockComponent<::WebBlockFlag>>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    );
-#endif
     // NOLINTEND
 };
 

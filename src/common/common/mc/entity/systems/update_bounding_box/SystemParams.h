@@ -46,7 +46,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI SystemParams(
         ::StrictExecutionContext<
             ::Filter<::PlayerComponent, ::MinecartFlagComponent, ::ShulkerFlagComponent>,
@@ -64,27 +63,6 @@ public:
         float                    sneakHeight,
         bool                     isClientSide
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI SystemParams(
-        ::StrictExecutionContext<
-            ::Filter<::PlayerComponent, ::MinecartFlagComponent, ::ShulkerFlagComponent>,
-            ::Read<>,
-            ::Write<
-                ::AABBShapeComponent,
-                ::ActorDataBoundingBoxComponent,
-                ::ActorDataDirtyFlagsComponent,
-                ::DepenetrationComponent,
-                ::OffsetsComponent>,
-            ::AddRemove<::ShouldUpdateBoundingBoxRequestComponent>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& c,
-        float                    sneakHeight,
-        bool                     isClientSide
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -96,7 +74,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::StrictExecutionContext<
             ::Filter<::PlayerComponent, ::MinecartFlagComponent, ::ShulkerFlagComponent>,
@@ -114,27 +91,6 @@ public:
         float                    sneakHeight,
         bool                     isClientSide
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::StrictExecutionContext<
-            ::Filter<::PlayerComponent, ::MinecartFlagComponent, ::ShulkerFlagComponent>,
-            ::Read<>,
-            ::Write<
-                ::AABBShapeComponent,
-                ::ActorDataBoundingBoxComponent,
-                ::ActorDataDirtyFlagsComponent,
-                ::DepenetrationComponent,
-                ::OffsetsComponent>,
-            ::AddRemove<::ShouldUpdateBoundingBoxRequestComponent>,
-            ::GlobalRead<>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& c,
-        float                    sneakHeight,
-        bool                     isClientSide
-    );
-#endif
     // NOLINTEND
 };
 

@@ -60,7 +60,6 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         MCNAPI explicit Views(
             ::StrictExecutionContext<
                 ::Filter<::TriggerJumpRequestComponent, ::LavaSlimeFlagComponent>,
@@ -78,27 +77,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>& c
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI explicit Views(
-            ::StrictExecutionContext<
-                ::Filter<::TriggerJumpRequestComponent, ::LavaSlimeFlagComponent>,
-                ::Read<
-                    ::ActorDataFlagComponent,
-                    ::ActorDefinitionIdentifierComponent,
-                    ::ActorUniqueIDComponent,
-                    ::DimensionTypeComponent,
-                    ::SoundEventPlayerComponent,
-                    ::StateVectorComponent,
-                    ::AABBShapeComponent>,
-                ::Write<>,
-                ::AddRemove<>,
-                ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>& c
-        );
-#endif
         // NOLINTEND
 
     public:
@@ -110,7 +88,6 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         MCNAPI void* $constructor(
             ::StrictExecutionContext<
                 ::Filter<::TriggerJumpRequestComponent, ::LavaSlimeFlagComponent>,
@@ -128,27 +105,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>& c
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI void* $constructor(
-            ::StrictExecutionContext<
-                ::Filter<::TriggerJumpRequestComponent, ::LavaSlimeFlagComponent>,
-                ::Read<
-                    ::ActorDataFlagComponent,
-                    ::ActorDefinitionIdentifierComponent,
-                    ::ActorUniqueIDComponent,
-                    ::DimensionTypeComponent,
-                    ::SoundEventPlayerComponent,
-                    ::StateVectorComponent,
-                    ::AABBShapeComponent>,
-                ::Write<>,
-                ::AddRemove<>,
-                ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>& c
-        );
-#endif
         // NOLINTEND
     };
 
@@ -162,7 +118,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<::TriggerJumpRequestComponent, ::LavaSlimeFlagComponent>,
@@ -199,46 +154,6 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entityContext
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<::TriggerJumpRequestComponent, ::LavaSlimeFlagComponent>,
-            ::Read<
-                ::ActorDataFlagComponent,
-                ::ActorDefinitionIdentifierComponent,
-                ::ActorUniqueIDComponent,
-                ::DimensionTypeComponent,
-                ::SoundEventPlayerComponent,
-                ::StateVectorComponent,
-                ::AABBShapeComponent>,
-            ::Write<>,
-            ::AddRemove<>,
-            ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    ) /*override*/;
-
-    virtual void singleTick(
-        ::StrictExecutionContext<
-            ::Filter<::TriggerJumpRequestComponent, ::LavaSlimeFlagComponent>,
-            ::Read<
-                ::ActorDataFlagComponent,
-                ::ActorDefinitionIdentifierComponent,
-                ::ActorUniqueIDComponent,
-                ::DimensionTypeComponent,
-                ::SoundEventPlayerComponent,
-                ::StateVectorComponent,
-                ::AABBShapeComponent>,
-            ::Write<>,
-            ::AddRemove<>,
-            ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context,
-        ::StrictEntityContext&   entityContext
-    ) /*override*/;
-#endif
 
     virtual ~PlayJumpSoundSystemImpl() /*override*/ = default;
     // NOLINTEND
@@ -276,7 +191,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<::TriggerJumpRequestComponent, ::LavaSlimeFlagComponent>,
@@ -313,46 +227,6 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entityContext
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<::TriggerJumpRequestComponent, ::LavaSlimeFlagComponent>,
-            ::Read<
-                ::ActorDataFlagComponent,
-                ::ActorDefinitionIdentifierComponent,
-                ::ActorUniqueIDComponent,
-                ::DimensionTypeComponent,
-                ::SoundEventPlayerComponent,
-                ::StateVectorComponent,
-                ::AABBShapeComponent>,
-            ::Write<>,
-            ::AddRemove<>,
-            ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    );
-
-    MCNAPI void $singleTick(
-        ::StrictExecutionContext<
-            ::Filter<::TriggerJumpRequestComponent, ::LavaSlimeFlagComponent>,
-            ::Read<
-                ::ActorDataFlagComponent,
-                ::ActorDefinitionIdentifierComponent,
-                ::ActorUniqueIDComponent,
-                ::DimensionTypeComponent,
-                ::SoundEventPlayerComponent,
-                ::StateVectorComponent,
-                ::AABBShapeComponent>,
-            ::Write<>,
-            ::AddRemove<>,
-            ::GlobalRead<::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context,
-        ::StrictEntityContext&   entityContext
-    );
-#endif
     // NOLINTEND
 
 public:

@@ -88,7 +88,6 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         MCNAPI explicit Views(
             ::StrictExecutionContext<
                 ::Filter<
@@ -129,50 +128,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>& c
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI explicit Views(
-            ::StrictExecutionContext<
-                ::Filter<
-                    ::CanStandOnPowderSnowComponent,
-                    ::CanStandOnPowderSnowFromEquipmentComponent,
-                    ::HorseFlagComponent,
-                    ::MobFlagComponent,
-                    ::ParrotFlagComponent,
-                    ::VehicleComponent,
-                    ::CamelFlagComponent,
-                    ::PlayerComponent,
-                    ::ActorMovementTickNeededComponent,
-                    ::LocalPlayerComponent>,
-                ::Read<
-                    ::AABBShapeComponent,
-                    ::MovementAbilitiesComponent,
-                    ::ActorTypeComponent,
-                    ::FallDistanceComponent,
-                    ::PassengerComponent,
-                    ::ActorGameTypeComponent,
-                    ::ActorDataFlagComponent,
-                    ::VehicleComponent,
-                    ::ActorRotationComponent,
-                    ::MobBodyRotationComponent,
-                    ::RenderRotationComponent,
-                    ::StandAnimationComponent,
-                    ::OffsetsComponent,
-                    ::VanillaOffsetComponent,
-                    ::PassengerRenderingRidingOffsetComponent,
-                    ::MovementAttributesComponent,
-                    ::DimensionTypeComponent,
-                    ::OnGroundFlagComponent,
-                    ::StateVectorComponent,
-                    ::ClientInputLockComponent>,
-                ::Write<::MoveInputComponent>,
-                ::AddRemove<>,
-                ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>& c
-        );
-#endif
         // NOLINTEND
 
     public:
@@ -184,7 +139,6 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         MCNAPI void* $constructor(
             ::StrictExecutionContext<
                 ::Filter<
@@ -225,50 +179,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>& c
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI void* $constructor(
-            ::StrictExecutionContext<
-                ::Filter<
-                    ::CanStandOnPowderSnowComponent,
-                    ::CanStandOnPowderSnowFromEquipmentComponent,
-                    ::HorseFlagComponent,
-                    ::MobFlagComponent,
-                    ::ParrotFlagComponent,
-                    ::VehicleComponent,
-                    ::CamelFlagComponent,
-                    ::PlayerComponent,
-                    ::ActorMovementTickNeededComponent,
-                    ::LocalPlayerComponent>,
-                ::Read<
-                    ::AABBShapeComponent,
-                    ::MovementAbilitiesComponent,
-                    ::ActorTypeComponent,
-                    ::FallDistanceComponent,
-                    ::PassengerComponent,
-                    ::ActorGameTypeComponent,
-                    ::ActorDataFlagComponent,
-                    ::VehicleComponent,
-                    ::ActorRotationComponent,
-                    ::MobBodyRotationComponent,
-                    ::RenderRotationComponent,
-                    ::StandAnimationComponent,
-                    ::OffsetsComponent,
-                    ::VanillaOffsetComponent,
-                    ::PassengerRenderingRidingOffsetComponent,
-                    ::MovementAttributesComponent,
-                    ::DimensionTypeComponent,
-                    ::OnGroundFlagComponent,
-                    ::StateVectorComponent,
-                    ::ClientInputLockComponent>,
-                ::Write<::MoveInputComponent>,
-                ::AddRemove<>,
-                ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>& c
-        );
-#endif
         // NOLINTEND
     };
 
@@ -281,7 +191,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -364,92 +273,6 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entity
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::CanStandOnPowderSnowComponent,
-                ::CanStandOnPowderSnowFromEquipmentComponent,
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent,
-                ::PlayerComponent,
-                ::ActorMovementTickNeededComponent,
-                ::LocalPlayerComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::MovementAbilitiesComponent,
-                ::ActorTypeComponent,
-                ::FallDistanceComponent,
-                ::PassengerComponent,
-                ::ActorGameTypeComponent,
-                ::ActorDataFlagComponent,
-                ::VehicleComponent,
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent,
-                ::MovementAttributesComponent,
-                ::DimensionTypeComponent,
-                ::OnGroundFlagComponent,
-                ::StateVectorComponent,
-                ::ClientInputLockComponent>,
-            ::Write<::MoveInputComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    ) /*override*/;
-
-    virtual void singleTick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::CanStandOnPowderSnowComponent,
-                ::CanStandOnPowderSnowFromEquipmentComponent,
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent,
-                ::PlayerComponent,
-                ::ActorMovementTickNeededComponent,
-                ::LocalPlayerComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::MovementAbilitiesComponent,
-                ::ActorTypeComponent,
-                ::FallDistanceComponent,
-                ::PassengerComponent,
-                ::ActorGameTypeComponent,
-                ::ActorDataFlagComponent,
-                ::VehicleComponent,
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent,
-                ::MovementAttributesComponent,
-                ::DimensionTypeComponent,
-                ::OnGroundFlagComponent,
-                ::StateVectorComponent,
-                ::ClientInputLockComponent>,
-            ::Write<::MoveInputComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context,
-        ::StrictEntityContext&   entity
-    ) /*override*/;
-#endif
 
     virtual ~LocalPlayerFilterAutoJumpInternal() /*override*/ = default;
     // NOLINTEND
@@ -478,7 +301,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -561,92 +383,6 @@ public:
             ::EntityFactoryT<>>& context,
         ::StrictEntityContext&   entity
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::CanStandOnPowderSnowComponent,
-                ::CanStandOnPowderSnowFromEquipmentComponent,
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent,
-                ::PlayerComponent,
-                ::ActorMovementTickNeededComponent,
-                ::LocalPlayerComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::MovementAbilitiesComponent,
-                ::ActorTypeComponent,
-                ::FallDistanceComponent,
-                ::PassengerComponent,
-                ::ActorGameTypeComponent,
-                ::ActorDataFlagComponent,
-                ::VehicleComponent,
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent,
-                ::MovementAttributesComponent,
-                ::DimensionTypeComponent,
-                ::OnGroundFlagComponent,
-                ::StateVectorComponent,
-                ::ClientInputLockComponent>,
-            ::Write<::MoveInputComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    );
-
-    MCNAPI void $singleTick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::CanStandOnPowderSnowComponent,
-                ::CanStandOnPowderSnowFromEquipmentComponent,
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent,
-                ::PlayerComponent,
-                ::ActorMovementTickNeededComponent,
-                ::LocalPlayerComponent>,
-            ::Read<
-                ::AABBShapeComponent,
-                ::MovementAbilitiesComponent,
-                ::ActorTypeComponent,
-                ::FallDistanceComponent,
-                ::PassengerComponent,
-                ::ActorGameTypeComponent,
-                ::ActorDataFlagComponent,
-                ::VehicleComponent,
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent,
-                ::MovementAttributesComponent,
-                ::DimensionTypeComponent,
-                ::OnGroundFlagComponent,
-                ::StateVectorComponent,
-                ::ClientInputLockComponent>,
-            ::Write<::MoveInputComponent>,
-            ::AddRemove<>,
-            ::GlobalRead<::ExternalDataComponent, ::LocalConstBlockSourceFactoryComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context,
-        ::StrictEntityContext&   entity
-    );
-#endif
     // NOLINTEND
 
 public:

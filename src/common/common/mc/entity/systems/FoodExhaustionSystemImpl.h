@@ -76,7 +76,6 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         explicit Views(
             ::StrictExecutionContext<
                 ::Filter<
@@ -112,45 +111,6 @@ public:
                 ::GlobalWrite<>,
                 ::EntityFactoryT<>>&
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        explicit Views(
-            ::StrictExecutionContext<
-                ::Filter<
-                    ::ActorMovementTickNeededComponent,
-                    ::PassengerComponent,
-                    ::PlayerComponent,
-                    ::HorseFlagComponent,
-                    ::MobFlagComponent,
-                    ::ParrotFlagComponent,
-                    ::VehicleComponent,
-                    ::CamelFlagComponent>,
-                ::Read<
-                    ::DimensionTypeComponent,
-                    ::ExhaustionComponent,
-                    ::OnGroundFlagComponent,
-                    ::ActorGameTypeComponent,
-                    ::ServerPlayerCurrentMovementComponent,
-                    ::StateVectorComponent,
-                    ::ActorDataFlagComponent,
-                    ::WasInWaterFlagComponent,
-                    ::ActorRotationComponent,
-                    ::MobBodyRotationComponent,
-                    ::PassengerComponent,
-                    ::RenderRotationComponent,
-                    ::StandAnimationComponent,
-                    ::AABBShapeComponent,
-                    ::OffsetsComponent,
-                    ::VanillaOffsetComponent,
-                    ::PassengerRenderingRidingOffsetComponent>,
-                ::Write<>,
-                ::AddRemove<::AttributeRequestComponent>,
-                ::GlobalRead<::LocalConstBlockSourceFactoryComponent, ::ExternalDataComponent>,
-                ::GlobalWrite<>,
-                ::EntityFactoryT<>>&
-        );
-#endif
         // NOLINTEND
 
     public:
@@ -169,7 +129,6 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     virtual void tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -205,45 +164,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::ActorMovementTickNeededComponent,
-                ::PassengerComponent,
-                ::PlayerComponent,
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent>,
-            ::Read<
-                ::DimensionTypeComponent,
-                ::ExhaustionComponent,
-                ::OnGroundFlagComponent,
-                ::ActorGameTypeComponent,
-                ::ServerPlayerCurrentMovementComponent,
-                ::StateVectorComponent,
-                ::ActorDataFlagComponent,
-                ::WasInWaterFlagComponent,
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::PassengerComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::AABBShapeComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent>,
-            ::Write<>,
-            ::AddRemove<::AttributeRequestComponent>,
-            ::GlobalRead<::LocalConstBlockSourceFactoryComponent, ::ExternalDataComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    ) /*override*/;
-#endif
 
     virtual ~FoodExhaustionSystemImpl() /*override*/ = default;
     // NOLINTEND
@@ -251,7 +171,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $tick(
         ::StrictExecutionContext<
             ::Filter<
@@ -287,45 +206,6 @@ public:
             ::GlobalWrite<>,
             ::EntityFactoryT<>>& context
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $tick(
-        ::StrictExecutionContext<
-            ::Filter<
-                ::ActorMovementTickNeededComponent,
-                ::PassengerComponent,
-                ::PlayerComponent,
-                ::HorseFlagComponent,
-                ::MobFlagComponent,
-                ::ParrotFlagComponent,
-                ::VehicleComponent,
-                ::CamelFlagComponent>,
-            ::Read<
-                ::DimensionTypeComponent,
-                ::ExhaustionComponent,
-                ::OnGroundFlagComponent,
-                ::ActorGameTypeComponent,
-                ::ServerPlayerCurrentMovementComponent,
-                ::StateVectorComponent,
-                ::ActorDataFlagComponent,
-                ::WasInWaterFlagComponent,
-                ::ActorRotationComponent,
-                ::MobBodyRotationComponent,
-                ::PassengerComponent,
-                ::RenderRotationComponent,
-                ::StandAnimationComponent,
-                ::AABBShapeComponent,
-                ::OffsetsComponent,
-                ::VanillaOffsetComponent,
-                ::PassengerRenderingRidingOffsetComponent>,
-            ::Write<>,
-            ::AddRemove<::AttributeRequestComponent>,
-            ::GlobalRead<::LocalConstBlockSourceFactoryComponent, ::ExternalDataComponent>,
-            ::GlobalWrite<>,
-            ::EntityFactoryT<>>& context
-    );
-#endif
     // NOLINTEND
 
 public:
