@@ -20,6 +20,7 @@ platform = "win-x64"
 purge = ["bedrock_server_mod.exe", "bedrock_server_mod.exe/"]
 
 [variants."".deps]
+"@library" = "*"
 "github.com/LiteLDev/bds" = "1.26.60"
 "github.com/LiteLDev/CrashLogger" = "1.4.*"
 "github.com/LiteLDev/levilamina-loc" = "1.7.*"
@@ -47,6 +48,7 @@ side = "client"
 platform = "win-x64"
 
 [variants."".deps]
+"@library" = "*"
 "github.com/LiteLDev/minecraft" = "1.26.60"
 "github.com/LiteLDev/CrashLogger" = "1.4.*"
 "github.com/LiteLDev/levilamina-loc" = "1.7.*"
