@@ -6,6 +6,10 @@
 #include "mc/deps/core/http/StatusCode.h"
 #include "mc/deps/core/threading/IAsyncInfo.h"
 #include "mc/deps/nether_net/ESessionError.h"
+#include "mc/deps/services/Discriminated.h"
+#if !defined(LL_PLAT_A)
+#include "mc/editor/services/playtest/SessionResult.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -13,10 +17,20 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Bedrock::Http { class Response; }
 namespace Bedrock::Services { struct EnvironmentQueryResponse; }
 namespace Bedrock::Services { struct ServiceError; }
+namespace Bedrock::Services::gatherings::model { struct JoinResponseData; }
+namespace Bedrock::Services::layout::model { struct BulkFabsResponseData; }
+namespace Bedrock::Services::layout::model { struct PageableDataBase; }
+namespace Bedrock::Services::layout::model { struct PageableExperiences; }
+namespace Bedrock::Services::layout::model { struct PageableStandardMarketplaceItemPreview; }
+namespace Bedrock::Services::layout::model { struct PageableTiles; }
+namespace Bedrock::Services::multiplayer::model { struct Party; }
 namespace Bedrock::Threading { struct CachedAsyncRetry; }
 namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace Json { class Value; }
+namespace JsonRpc { class JsonRpcError; }
 namespace NetherNet { struct HttpResponse; }
 namespace NetherNet { struct StunRelayServer; }
+namespace Social { struct EduFetchServersResponse; }
 struct AsyncJoinAllow;
 struct AsyncJoinDeny;
 struct PingedCompatibleServer;
@@ -57,6 +71,68 @@ public:
 };
 
 template <>
+class IAsyncGetResult<::Bedrock::Result<
+    ::std::variant<
+        ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableDataBase, 0>,
+        ::Bedrock::Services::
+            Discriminated<::Bedrock::Services::layout::model::PageableStandardMarketplaceItemPreview, 1>,
+        ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableExperiences, 2>,
+        ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableTiles, 3>>,
+    ::Bedrock::Services::ServiceError>> : public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::Bedrock::Result<
+        ::std::variant<
+            ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableDataBase, 0>,
+            ::Bedrock::Services::
+                Discriminated<::Bedrock::Services::layout::model::PageableStandardMarketplaceItemPreview, 1>,
+            ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableExperiences, 2>,
+            ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableTiles, 3>>,
+        ::Bedrock::Services::ServiceError>
+    getResult() const = 0;
+    // NOLINTEND
+};
+
+template <>
+class IAsyncGetResult<
+    ::Bedrock::Result<::Bedrock::Services::gatherings::model::JoinResponseData, ::Bedrock::Services::ServiceError>>
+: public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::Bedrock::
+        Result<::Bedrock::Services::gatherings::model::JoinResponseData, ::Bedrock::Services::ServiceError>
+        getResult() const = 0;
+    // NOLINTEND
+};
+
+template <>
+class IAsyncGetResult<
+    ::Bedrock::Result<::Bedrock::Services::layout::model::BulkFabsResponseData, ::Bedrock::Services::ServiceError>>
+: public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::Bedrock::
+        Result<::Bedrock::Services::layout::model::BulkFabsResponseData, ::Bedrock::Services::ServiceError>
+        getResult() const = 0;
+    // NOLINTEND
+};
+
+template <>
+class IAsyncGetResult<
+    ::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>>
+: public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>
+    getResult() const = 0;
+    // NOLINTEND
+};
+
+template <>
 class IAsyncGetResult<::Bedrock::Result<::NetherNet::HttpResponse>> : public ::Bedrock::Threading::IAsyncInfo {
 public:
     // virtual functions
@@ -71,6 +147,15 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::Bedrock::Result<uint64> getResult() const = 0;
+    // NOLINTEND
+};
+
+template <>
+class IAsyncGetResult<::Bedrock::Result<void, ::JsonRpc::JsonRpcError>> : public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::Bedrock::Result<void, ::JsonRpc::JsonRpcError> getResult() const = 0;
     // NOLINTEND
 };
 
@@ -94,6 +179,62 @@ public:
 };
 
 template <>
+class IAsyncGetResult<::Bedrock::Threading::Async<bool>> : public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::Bedrock::Threading::Async<bool> getResult() const = 0;
+    // NOLINTEND
+};
+
+template <>
+class IAsyncGetResult<::Bedrock::Threading::Async<::Bedrock::Http::Response>>
+: public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::Bedrock::Threading::Async<::Bedrock::Http::Response> getResult() const = 0;
+    // NOLINTEND
+};
+
+template <>
+class IAsyncGetResult<::Bedrock::Threading::Async<::Bedrock::Result<::Json::Value, ::JsonRpc::JsonRpcError>>>
+: public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::Bedrock::Threading::Async<::Bedrock::Result<::Json::Value, ::JsonRpc::JsonRpcError>>
+    getResult() const = 0;
+    // NOLINTEND
+};
+
+template <>
+class IAsyncGetResult<::Bedrock::Threading::Async<
+    ::Bedrock::Result<::Bedrock::Services::gatherings::model::JoinResponseData, ::Bedrock::Services::ServiceError>>>
+: public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::Bedrock::Threading::Async<
+        ::Bedrock::Result<::Bedrock::Services::gatherings::model::JoinResponseData, ::Bedrock::Services::ServiceError>>
+    getResult() const = 0;
+    // NOLINTEND
+};
+
+template <>
+class IAsyncGetResult<::Bedrock::Threading::Async<
+    ::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>>>
+: public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::Bedrock::Threading::Async<
+        ::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>>
+    getResult() const = 0;
+    // NOLINTEND
+};
+
+template <>
 class IAsyncGetResult<::Bedrock::Threading::Async<::Bedrock::Result<void, ::Bedrock::Services::ServiceError>>>
 : public ::Bedrock::Threading::IAsyncInfo {
 public:
@@ -104,12 +245,34 @@ public:
     // NOLINTEND
 };
 
+#if !defined(LL_PLAT_A)
+template <>
+class IAsyncGetResult<::Bedrock::Threading::Async<::Editor::Playtest::SessionResult>>
+: public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::Bedrock::Threading::Async<::Editor::Playtest::SessionResult> getResult() const = 0;
+    // NOLINTEND
+};
+#endif
+
 template <>
 class IAsyncGetResult<::Bedrock::Threading::Async<void>> : public ::Bedrock::Threading::IAsyncInfo {
 public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::Bedrock::Threading::Async<void> getResult() const = 0;
+    // NOLINTEND
+};
+
+template <>
+class IAsyncGetResult<::nonstd::expected<::Bedrock::Http::Response, ::Bedrock::Threading::CachedAsyncRetry>>
+: public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::nonstd::expected<::Bedrock::Http::Response, ::Bedrock::Threading::CachedAsyncRetry> getResult() const = 0;
     // NOLINTEND
 };
 
@@ -214,6 +377,15 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::SignalingClientConfiguration getResult() const = 0;
+    // NOLINTEND
+};
+
+template <>
+class IAsyncGetResult<::Social::EduFetchServersResponse> : public ::Bedrock::Threading::IAsyncInfo {
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ::Social::EduFetchServersResponse getResult() const = 0;
     // NOLINTEND
 };
 

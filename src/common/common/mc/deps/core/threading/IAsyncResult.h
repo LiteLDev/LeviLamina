@@ -8,6 +8,10 @@
 #include "mc/deps/core/threading/IAsyncGetResult.h"
 #include "mc/deps/core/threading/IAsyncInfo.h"
 #include "mc/deps/nether_net/ESessionError.h"
+#include "mc/deps/services/Discriminated.h"
+#if !defined(LL_PLAT_A)
+#include "mc/editor/services/playtest/SessionResult.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -15,10 +19,20 @@ namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Bedrock::Http { class Response; }
 namespace Bedrock::Services { struct EnvironmentQueryResponse; }
 namespace Bedrock::Services { struct ServiceError; }
+namespace Bedrock::Services::gatherings::model { struct JoinResponseData; }
+namespace Bedrock::Services::layout::model { struct BulkFabsResponseData; }
+namespace Bedrock::Services::layout::model { struct PageableDataBase; }
+namespace Bedrock::Services::layout::model { struct PageableExperiences; }
+namespace Bedrock::Services::layout::model { struct PageableStandardMarketplaceItemPreview; }
+namespace Bedrock::Services::layout::model { struct PageableTiles; }
+namespace Bedrock::Services::multiplayer::model { struct Party; }
 namespace Bedrock::Threading { struct CachedAsyncRetry; }
 namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace Json { class Value; }
+namespace JsonRpc { class JsonRpcError; }
 namespace NetherNet { struct HttpResponse; }
 namespace NetherNet { struct StunRelayServer; }
+namespace Social { struct EduFetchServersResponse; }
 struct AsyncJoinAllow;
 struct AsyncJoinDeny;
 struct PingedCompatibleServer;
@@ -127,6 +141,189 @@ public:
 };
 
 template <>
+class IAsyncResult<::Bedrock::Result<
+    ::std::variant<
+        ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableDataBase, 0>,
+        ::Bedrock::Services::
+            Discriminated<::Bedrock::Services::layout::model::PageableStandardMarketplaceItemPreview, 1>,
+        ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableExperiences, 2>,
+        ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableTiles, 3>>,
+    ::Bedrock::Services::ServiceError>>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<::Bedrock::Result<
+      ::std::variant<
+          ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableDataBase, 0>,
+          ::Bedrock::Services::
+              Discriminated<::Bedrock::Services::layout::model::PageableStandardMarketplaceItemPreview, 1>,
+          ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableExperiences, 2>,
+          ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableTiles, 3>>,
+      ::Bedrock::Services::ServiceError>> {
+public:
+    // IAsyncResult<Bedrock::Result<std::variant<Bedrock::Services::Discriminated<Bedrock::Services::layout::model::PageableDataBase,
+    // 0>, Bedrock::Services::Discriminated<Bedrock::Services::layout::model::PageableStandardMarketplaceItemPreview,
+    // 1>, Bedrock::Services::Discriminated<Bedrock::Services::layout::model::PageableExperiences, 2>,
+    // Bedrock::Services::Discriminated<Bedrock::Services::layout::model::PageableTiles, 3>>,
+    // Bedrock::Services::ServiceError>> inner types define
+    using CompletionHandler = ::std::function<
+        void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<
+                 ::std::variant<
+                     ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableDataBase, 0>,
+                     ::Bedrock::Services::
+                         Discriminated<::Bedrock::Services::layout::model::PageableStandardMarketplaceItemPreview, 1>,
+                     ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableExperiences, 2>,
+                     ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableTiles, 3>>,
+                 ::Bedrock::Services::ServiceError>> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using Handle = ::Bedrock::Threading::Async<::Bedrock::Result<
+        ::std::variant<
+            ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableDataBase, 0>,
+            ::Bedrock::Services::
+                Discriminated<::Bedrock::Services::layout::model::PageableStandardMarketplaceItemPreview, 1>,
+            ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableExperiences, 2>,
+            ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableTiles, 3>>,
+        ::Bedrock::Services::ServiceError>>;
+
+    using Result = ::Bedrock::Result<
+        ::std::variant<
+            ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableDataBase, 0>,
+            ::Bedrock::Services::
+                Discriminated<::Bedrock::Services::layout::model::PageableStandardMarketplaceItemPreview, 1>,
+            ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableExperiences, 2>,
+            ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableTiles, 3>>,
+        ::Bedrock::Services::ServiceError>;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<void(
+            ::Bedrock::Threading::IAsyncResult<::Bedrock::Result<
+                ::std::variant<
+                    ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableDataBase, 0>,
+                    ::Bedrock::Services::
+                        Discriminated<::Bedrock::Services::layout::model::PageableStandardMarketplaceItemPreview, 1>,
+                    ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableExperiences, 2>,
+                    ::Bedrock::Services::Discriminated<::Bedrock::Services::layout::model::PageableTiles, 3>>,
+                ::Bedrock::Services::ServiceError>> const&
+        )> callback
+    ) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IAsyncResult() /*override*/ = default;
+#endif
+    // NOLINTEND
+};
+
+template <>
+class IAsyncResult<
+    ::Bedrock::Result<::Bedrock::Services::gatherings::model::JoinResponseData, ::Bedrock::Services::ServiceError>>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<
+      ::Bedrock::Result<::Bedrock::Services::gatherings::model::JoinResponseData, ::Bedrock::Services::ServiceError>> {
+public:
+    // IAsyncResult<Bedrock::Result<Bedrock::Services::gatherings::model::JoinResponseData,
+    // Bedrock::Services::ServiceError>> inner types define
+    using CompletionHandler = ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<
+                                                       ::Bedrock::Services::gatherings::model::JoinResponseData,
+                                                       ::Bedrock::Services::ServiceError>> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using Handle = ::Bedrock::Threading::Async<
+        ::Bedrock::Result<::Bedrock::Services::gatherings::model::JoinResponseData, ::Bedrock::Services::ServiceError>>;
+
+    using Result =
+        ::Bedrock::Result<::Bedrock::Services::gatherings::model::JoinResponseData, ::Bedrock::Services::ServiceError>;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<
+                                 ::Bedrock::Services::gatherings::model::JoinResponseData,
+                                 ::Bedrock::Services::ServiceError>> const&)> callback
+    ) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IAsyncResult() /*override*/ = default;
+#endif
+    // NOLINTEND
+};
+
+template <>
+class IAsyncResult<
+    ::Bedrock::Result<::Bedrock::Services::layout::model::BulkFabsResponseData, ::Bedrock::Services::ServiceError>>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<
+      ::Bedrock::Result<::Bedrock::Services::layout::model::BulkFabsResponseData, ::Bedrock::Services::ServiceError>> {
+public:
+    // IAsyncResult<Bedrock::Result<Bedrock::Services::layout::model::BulkFabsResponseData,
+    // Bedrock::Services::ServiceError>> inner types define
+    using CompletionHandler = ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<
+                                                       ::Bedrock::Services::layout::model::BulkFabsResponseData,
+                                                       ::Bedrock::Services::ServiceError>> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using Handle = ::Bedrock::Threading::Async<
+        ::Bedrock::Result<::Bedrock::Services::layout::model::BulkFabsResponseData, ::Bedrock::Services::ServiceError>>;
+
+    using Result =
+        ::Bedrock::Result<::Bedrock::Services::layout::model::BulkFabsResponseData, ::Bedrock::Services::ServiceError>;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<
+                                 ::Bedrock::Services::layout::model::BulkFabsResponseData,
+                                 ::Bedrock::Services::ServiceError>> const&)> callback
+    ) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IAsyncResult() /*override*/ = default;
+#endif
+    // NOLINTEND
+};
+
+template <>
+class IAsyncResult<::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<
+      ::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>> {
+public:
+    // IAsyncResult<Bedrock::Result<Bedrock::Services::multiplayer::model::Party, Bedrock::Services::ServiceError>>
+    // inner types define
+    using CompletionHandler = ::std::function<void(
+        ::Bedrock::Threading::IAsyncResult<
+            ::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>> const&
+    )>;
+
+#if !defined(LL_PLAT_A)
+    using Handle = ::Bedrock::Threading::Async<
+        ::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>>;
+
+    using Result = ::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<
+                                 ::Bedrock::Services::multiplayer::model::Party,
+                                 ::Bedrock::Services::ServiceError>> const&)> callback
+    ) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IAsyncResult() /*override*/ = default;
+#endif
+    // NOLINTEND
+};
+
+template <>
 class IAsyncResult<::Bedrock::Result<::NetherNet::HttpResponse>>
 : public ::Bedrock::Threading::AsyncBase,
   public ::Bedrock::Threading::IAsyncGetResult<::Bedrock::Result<::NetherNet::HttpResponse>> {
@@ -174,6 +371,35 @@ public:
     // NOLINTBEGIN
     virtual void addOnComplete(
         ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<uint64>> const&)> callback
+    ) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IAsyncResult() /*override*/ = default;
+#endif
+    // NOLINTEND
+};
+
+template <>
+class IAsyncResult<::Bedrock::Result<void, ::JsonRpc::JsonRpcError>>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<::Bedrock::Result<void, ::JsonRpc::JsonRpcError>> {
+public:
+    // IAsyncResult<Bedrock::Result<void, JsonRpc::JsonRpcError>> inner types define
+    using CompletionHandler = ::std::function<
+        void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<void, ::JsonRpc::JsonRpcError>> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using Handle = ::Bedrock::Threading::Async<::Bedrock::Result<void, ::JsonRpc::JsonRpcError>>;
+
+    using Result = ::Bedrock::Result<void, ::JsonRpc::JsonRpcError>;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<
+            void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<void, ::JsonRpc::JsonRpcError>> const&)> callback
     ) = 0;
 
 #if defined(LL_PLAT_A)
@@ -239,6 +465,171 @@ public:
 };
 
 template <>
+class IAsyncResult<::Bedrock::Threading::Async<bool>>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<::Bedrock::Threading::Async<bool>> {
+public:
+    // IAsyncResult<Bedrock::Threading::Async<bool>> inner types define
+    using CompletionHandler =
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Threading::Async<bool>> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using Handle = ::Bedrock::Threading::Async<::Bedrock::Threading::Async<bool>>;
+
+    using Result = ::Bedrock::Threading::Async<bool>;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Threading::Async<bool>> const&)> callback
+    ) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IAsyncResult() /*override*/ = default;
+#endif
+    // NOLINTEND
+};
+
+template <>
+class IAsyncResult<::Bedrock::Threading::Async<::Bedrock::Http::Response>>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<::Bedrock::Threading::Async<::Bedrock::Http::Response>> {
+public:
+    // IAsyncResult<Bedrock::Threading::Async<Bedrock::Http::Response>> inner types define
+    using CompletionHandler = ::std::function<
+        void(::Bedrock::Threading::IAsyncResult<::Bedrock::Threading::Async<::Bedrock::Http::Response>> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using Handle = ::Bedrock::Threading::Async<::Bedrock::Threading::Async<::Bedrock::Http::Response>>;
+
+    using Result = ::Bedrock::Threading::Async<::Bedrock::Http::Response>;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<
+            void(::Bedrock::Threading::IAsyncResult<::Bedrock::Threading::Async<::Bedrock::Http::Response>> const&)>
+            callback
+    ) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IAsyncResult() /*override*/ = default;
+#endif
+    // NOLINTEND
+};
+
+template <>
+class IAsyncResult<::Bedrock::Threading::Async<::Bedrock::Result<::Json::Value, ::JsonRpc::JsonRpcError>>>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<
+      ::Bedrock::Threading::Async<::Bedrock::Result<::Json::Value, ::JsonRpc::JsonRpcError>>> {
+public:
+    // IAsyncResult<Bedrock::Threading::Async<Bedrock::Result<Json::Value, JsonRpc::JsonRpcError>>> inner types define
+    using CompletionHandler =
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Threading::Async<
+                                 ::Bedrock::Result<::Json::Value, ::JsonRpc::JsonRpcError>>> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using Handle = ::Bedrock::Threading::Async<
+        ::Bedrock::Threading::Async<::Bedrock::Result<::Json::Value, ::JsonRpc::JsonRpcError>>>;
+
+    using Result = ::Bedrock::Threading::Async<::Bedrock::Result<::Json::Value, ::JsonRpc::JsonRpcError>>;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Threading::Async<
+                                 ::Bedrock::Result<::Json::Value, ::JsonRpc::JsonRpcError>>> const&)> callback
+    ) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IAsyncResult() /*override*/ = default;
+#endif
+    // NOLINTEND
+};
+
+template <>
+class IAsyncResult<::Bedrock::Threading::Async<
+    ::Bedrock::Result<::Bedrock::Services::gatherings::model::JoinResponseData, ::Bedrock::Services::ServiceError>>>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<::Bedrock::Threading::Async<
+      ::Bedrock::Result<::Bedrock::Services::gatherings::model::JoinResponseData, ::Bedrock::Services::ServiceError>>> {
+public:
+    // IAsyncResult<Bedrock::Threading::Async<Bedrock::Result<Bedrock::Services::gatherings::model::JoinResponseData,
+    // Bedrock::Services::ServiceError>>> inner types define
+    using CompletionHandler =
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Threading::Async<::Bedrock::Result<
+                                 ::Bedrock::Services::gatherings::model::JoinResponseData,
+                                 ::Bedrock::Services::ServiceError>>> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using Handle = ::Bedrock::Threading::Async<::Bedrock::Threading::Async<::Bedrock::Result<
+        ::Bedrock::Services::gatherings::model::JoinResponseData,
+        ::Bedrock::Services::ServiceError>>>;
+
+    using Result = ::Bedrock::Threading::Async<
+        ::Bedrock::Result<::Bedrock::Services::gatherings::model::JoinResponseData, ::Bedrock::Services::ServiceError>>;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Threading::Async<::Bedrock::Result<
+                                 ::Bedrock::Services::gatherings::model::JoinResponseData,
+                                 ::Bedrock::Services::ServiceError>>> const&)> callback
+    ) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IAsyncResult() /*override*/ = default;
+#endif
+    // NOLINTEND
+};
+
+template <>
+class IAsyncResult<::Bedrock::Threading::Async<
+    ::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>>>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<::Bedrock::Threading::Async<
+      ::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>>> {
+public:
+    // IAsyncResult<Bedrock::Threading::Async<Bedrock::Result<Bedrock::Services::multiplayer::model::Party,
+    // Bedrock::Services::ServiceError>>> inner types define
+    using CompletionHandler =
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Threading::Async<::Bedrock::Result<
+                                 ::Bedrock::Services::multiplayer::model::Party,
+                                 ::Bedrock::Services::ServiceError>>> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using Handle = ::Bedrock::Threading::Async<::Bedrock::Threading::Async<
+        ::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>>>;
+
+    using Result = ::Bedrock::Threading::Async<
+        ::Bedrock::Result<::Bedrock::Services::multiplayer::model::Party, ::Bedrock::Services::ServiceError>>;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Threading::Async<::Bedrock::Result<
+                                 ::Bedrock::Services::multiplayer::model::Party,
+                                 ::Bedrock::Services::ServiceError>>> const&)> callback
+    ) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IAsyncResult() /*override*/ = default;
+#endif
+    // NOLINTEND
+};
+
+template <>
 class IAsyncResult<::Bedrock::Threading::Async<::Bedrock::Result<void, ::Bedrock::Services::ServiceError>>>
 : public ::Bedrock::Threading::AsyncBase,
   public ::Bedrock::Threading::IAsyncGetResult<
@@ -271,6 +662,32 @@ public:
     // NOLINTEND
 };
 
+#if !defined(LL_PLAT_A)
+template <>
+class IAsyncResult<::Bedrock::Threading::Async<::Editor::Playtest::SessionResult>>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<::Bedrock::Threading::Async<::Editor::Playtest::SessionResult>> {
+public:
+    // IAsyncResult<Bedrock::Threading::Async<Editor::Playtest::SessionResult>> inner types define
+    using CompletionHandler = ::std::function<void(
+        ::Bedrock::Threading::IAsyncResult<::Bedrock::Threading::Async<::Editor::Playtest::SessionResult>> const&
+    )>;
+
+    using Handle = ::Bedrock::Threading::Async<::Bedrock::Threading::Async<::Editor::Playtest::SessionResult>>;
+
+    using Result = ::Bedrock::Threading::Async<::Editor::Playtest::SessionResult>;
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<
+                             ::Bedrock::Threading::Async<::Editor::Playtest::SessionResult>> const&)> callback
+    ) = 0;
+    // NOLINTEND
+};
+#endif
+
 template <>
 class IAsyncResult<::Bedrock::Threading::Async<void>>
 : public ::Bedrock::Threading::AsyncBase,
@@ -291,6 +708,41 @@ public:
     // NOLINTBEGIN
     virtual void addOnComplete(
         ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Threading::Async<void>> const&)> callback
+    ) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IAsyncResult() /*override*/ = default;
+#endif
+    // NOLINTEND
+};
+
+template <>
+class IAsyncResult<::nonstd::expected<::Bedrock::Http::Response, ::Bedrock::Threading::CachedAsyncRetry>>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<
+      ::nonstd::expected<::Bedrock::Http::Response, ::Bedrock::Threading::CachedAsyncRetry>> {
+public:
+    // IAsyncResult<nonstd::expected_lite::expected<Bedrock::Http::Response, Bedrock::Threading::CachedAsyncRetry>>
+    // inner types define
+    using CompletionHandler = ::std::function<
+        void(::Bedrock::Threading::IAsyncResult<
+             ::nonstd::expected<::Bedrock::Http::Response, ::Bedrock::Threading::CachedAsyncRetry>> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using Handle = ::Bedrock::Threading::Async<
+        ::nonstd::expected<::Bedrock::Http::Response, ::Bedrock::Threading::CachedAsyncRetry>>;
+
+    using Result = ::nonstd::expected<::Bedrock::Http::Response, ::Bedrock::Threading::CachedAsyncRetry>;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<
+            void(::Bedrock::Threading::IAsyncResult<
+                 ::nonstd::expected<::Bedrock::Http::Response, ::Bedrock::Threading::CachedAsyncRetry>> const&)>
+            callback
     ) = 0;
 
 #if defined(LL_PLAT_A)
@@ -621,6 +1073,34 @@ public:
     // NOLINTBEGIN
     virtual void addOnComplete(
         ::std::function<void(::Bedrock::Threading::IAsyncResult<::SignalingClientConfiguration> const&)> callback
+    ) = 0;
+
+#if defined(LL_PLAT_A)
+    virtual ~IAsyncResult() /*override*/ = default;
+#endif
+    // NOLINTEND
+};
+
+template <>
+class IAsyncResult<::Social::EduFetchServersResponse>
+: public ::Bedrock::Threading::AsyncBase,
+  public ::Bedrock::Threading::IAsyncGetResult<::Social::EduFetchServersResponse> {
+public:
+    // IAsyncResult<Social::EduFetchServersResponse> inner types define
+    using CompletionHandler =
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Social::EduFetchServersResponse> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using Handle = ::Bedrock::Threading::Async<::Social::EduFetchServersResponse>;
+
+    using Result = ::Social::EduFetchServersResponse;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual void addOnComplete(
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Social::EduFetchServersResponse> const&)> callback
     ) = 0;
 
 #if defined(LL_PLAT_A)
