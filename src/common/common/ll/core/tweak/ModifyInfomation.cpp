@@ -100,13 +100,13 @@ LL_TYPE_INSTANCE_HOOK(
     ::BedrockLog::LogDetails,
     &::BedrockLog::LogDetails::_appendLogEntryMetadata,
     void,
-    std::string&     /* logEntry */,
+    std::string& /* logEntry */,
     std::string_view /* timestamp */,
-    LogAreaID        /* area */,
-    uint             /* priority */,
+    LogAreaID /* area */,
+    uint /* priority */,
     std::string_view /* functionName */,
-    int              /* lineNumber */,
-    int              /* _messageId */
+    int /* lineNumber */,
+    int /* _messageId */
 ) {
     // Block from adding LOG metadata
 }

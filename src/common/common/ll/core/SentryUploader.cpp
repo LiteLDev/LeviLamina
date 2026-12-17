@@ -73,8 +73,8 @@ void SentryUploader::uploadAll() {
     for (auto const& sentryConfig : mModsSentryConfig) {
         threads.emplace_back([=, this]() {
             try {
-                std::string url     = sentryConfig.dsnInfo.protocol + "://" + sentryConfig.dsnInfo.host + "/api/"
-                                    + sentryConfig.dsnInfo.projectId + "/envelope/";
+                std::string url = sentryConfig.dsnInfo.protocol + "://" + sentryConfig.dsnInfo.host + "/api/"
+                                + sentryConfig.dsnInfo.projectId + "/envelope/";
                 std::string eventId = mce::UUID::random().asString();
 
                 json envelopeHeader = {
