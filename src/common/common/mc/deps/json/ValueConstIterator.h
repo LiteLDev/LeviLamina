@@ -32,9 +32,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI ValueConstIterator();
+#endif
 
     MCNAPI ::Json::ValueConstIterator operator++(int);
-#endif
 
     MCNAPI ::Json::ValueConstIterator& operator=(::Json::ValueIteratorBase const& other);
 

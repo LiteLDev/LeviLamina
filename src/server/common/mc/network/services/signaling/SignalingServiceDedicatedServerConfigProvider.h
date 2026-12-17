@@ -66,12 +66,6 @@ public:
     // NOLINTEND
 
 public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::Bedrock::Threading::Async<::SignalingClientConfiguration> $getConfiguration(::std::string const& id);

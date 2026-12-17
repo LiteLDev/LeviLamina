@@ -201,14 +201,6 @@ public:
     // NOLINTEND
 
 public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
     // virtual function thunks
     // NOLINTBEGIN
     MCAPI void $writeBool(bool value, char const* docFieldName, char const*);

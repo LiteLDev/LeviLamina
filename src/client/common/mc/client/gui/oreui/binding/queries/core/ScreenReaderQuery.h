@@ -33,7 +33,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void update(double) /*override*/;
+    virtual void update(double time) /*override*/;
 
     virtual ~ScreenReaderQuery() /*override*/ = default;
     // NOLINTEND
@@ -67,7 +67,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $update(double);
+    MCNAPI void $update(double time);
     // NOLINTEND
 
 public:

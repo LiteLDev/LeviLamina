@@ -26,9 +26,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~TagRegistry();
-#endif
 
     MCNAPI ::IDType<::LevelTagIDType> acquireTag(::std::string const& tag);
 
@@ -65,30 +63,18 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
     TagRegistry() = default;
-
-#if !defined(LL_PLAT_A)
-    ~TagRegistry() = default;
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    TagRegistry& operator=(TagRegistry const&);
-#endif
-
-#if defined(LL_PLAT_A)
     TagRegistry& operator=(TagRegistry const&);
     TagRegistry(TagRegistry const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

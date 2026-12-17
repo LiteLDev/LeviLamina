@@ -26,9 +26,9 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::GameplayHandlerResult<::CoordinatorResult>
-    handleEvent(::MutableScriptingGameplayEvent<::CoordinatorResult>&) = 0;
+    handleEvent(::MutableScriptingGameplayEvent<::CoordinatorResult>& event) = 0;
 
     virtual ::GameplayHandlerResult<::CoordinatorResult>
-    handleEvent(::ScriptingGameplayEvent<::CoordinatorResult> const&) = 0;
+    handleEvent(::ScriptingGameplayEvent<::CoordinatorResult> const& event) = 0;
     // NOLINTEND
 };

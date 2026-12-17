@@ -141,9 +141,7 @@ public:
     operator=(::ScriptModuleMinecraftServerUI::ScriptObservable<::std::string>&&);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI void setData(::std::string data);
-#endif
     // NOLINTEND
 
 public:
@@ -196,9 +194,9 @@ public:
     operator=(::ScriptModuleMinecraftServerUI::ScriptObservable<double>&&);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI void setData(double data);
 
+#if defined(LL_PLAT_A)
     MCNAPI ::Bedrock::PubSub::Subscription subscribe(::std::function<void(double)> callback);
 #endif
     // NOLINTEND

@@ -55,9 +55,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static void list_swap_hooks(::Bedrock::JSONObject::NodeBase& lhs, ::Bedrock::JSONObject::NodeBase& rhs);
 
-#if defined(LL_PLAT_A)
     MCNAPI static void list_unlink(::Bedrock::JSONObject::NodeBase& hook);
-#endif
     // NOLINTEND
 };
 

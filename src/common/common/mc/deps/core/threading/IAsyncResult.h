@@ -117,7 +117,7 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual void addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<::std::string>> const&)>
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<::std::string>> const&)> callback
     ) = 0;
 
 #if defined(LL_PLAT_A)
@@ -146,6 +146,7 @@ public:
     // NOLINTBEGIN
     virtual void addOnComplete(
         ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<::NetherNet::HttpResponse>> const&)>
+            callback
     ) = 0;
 
 #if defined(LL_PLAT_A)
@@ -171,8 +172,9 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void
-        addOnComplete(::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<uint64>> const&)>) = 0;
+    virtual void addOnComplete(
+        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<uint64>> const&)> callback
+    ) = 0;
 
 #if defined(LL_PLAT_A)
     virtual ~IAsyncResult() /*override*/ = default;
@@ -353,7 +355,7 @@ public:
     // NOLINTBEGIN
     virtual void addOnComplete(
         ::std::function<void(::Bedrock::Threading::IAsyncResult<
-                             ::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>> const&)>
+                             ::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>> const&)> callback
     ) = 0;
 
 #if defined(LL_PLAT_A)
@@ -469,7 +471,7 @@ public:
     // NOLINTBEGIN
     virtual void addOnComplete(
         ::std::function<void(::Bedrock::Threading::IAsyncResult<
-                             ::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const>> const&)>
+                             ::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const>> const&)> callback
     ) = 0;
 
 #if defined(LL_PLAT_A)
@@ -499,7 +501,7 @@ public:
     // NOLINTBEGIN
     virtual void addOnComplete(
         ::std::function<void(::Bedrock::Threading::IAsyncResult<
-                             ::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>> const&)>
+                             ::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>> const&)> callback
     ) = 0;
 
 #if defined(LL_PLAT_A)
@@ -529,6 +531,7 @@ public:
     // NOLINTBEGIN
     virtual void addOnComplete(
         ::std::function<void(::Bedrock::Threading::IAsyncResult<::std::vector<::NetherNet::StunRelayServer>> const&)>
+            callback
     ) = 0;
 
 #if defined(LL_PLAT_A)

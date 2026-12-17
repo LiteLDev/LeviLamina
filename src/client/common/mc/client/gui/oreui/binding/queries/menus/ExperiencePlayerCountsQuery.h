@@ -30,7 +30,7 @@ public:
     // NOLINTBEGIN
     virtual ~ExperiencePlayerCountsQuery() /*override*/;
 
-    virtual void update(double) /*override*/;
+    virtual void update(double time) /*override*/;
     // NOLINTEND
 
 public:
@@ -56,13 +56,15 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $update(double);
+    MCNAPI void $update(double time);
     // NOLINTEND
 
 public:

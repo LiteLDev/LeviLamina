@@ -103,6 +103,12 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI void return_value(::Scripting::Result_deprecated<::Editor::BlockUtils::Task::BlockUtilityFillResult> value);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ReturnBase& operator=(ReturnBase const&);
@@ -116,6 +122,12 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 80> mUnkc11ea0;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI void return_value(::Scripting::Result_deprecated<::Editor::BlockUtils::Task::BlockUtilityManifest> value);
     // NOLINTEND
 
 public:
@@ -135,6 +147,12 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI void return_value(::Scripting::Result_deprecated<::Editor::InteractiveTools::FloodCommitResult> value);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ReturnBase& operator=(ReturnBase const&);
@@ -148,6 +166,12 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 80> mUnka303f6;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI void return_value(::Scripting::Result_deprecated<uint> value);
     // NOLINTEND
 
 public:
@@ -186,6 +210,12 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 56> mUnk9319e6;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI void return_value(::nonstd::expected<bool, ::Editor::Rpc::RpcRejection> value);
     // NOLINTEND
 
 public:
@@ -287,6 +317,16 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI void return_value(
+        ::nonstd::expected<
+            ::Editor::Rpc::RpcResultStreamTypedBatch<::Editor::InteractiveTools::FloodEntryBatch>,
+            ::Editor::Rpc::RpcRejection> value
+    );
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ReturnBase& operator=(ReturnBase const&);
@@ -302,6 +342,16 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 56> mUnk324e75;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI void return_value(
+        ::nonstd::expected<
+            ::Editor::Rpc::RpcResultStreamTypedBatch<::Editor::InteractiveTools::VolumeResultBatch>,
+            ::Editor::Rpc::RpcRejection> value
+    );
     // NOLINTEND
 
 public:

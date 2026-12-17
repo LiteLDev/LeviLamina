@@ -95,6 +95,12 @@ public:
             ::UWPMigrationManager::MoveOperation::Type opType
         );
         // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct MoveDirectoryOperation : public ::UWPMigrationManager::MoveOperation {

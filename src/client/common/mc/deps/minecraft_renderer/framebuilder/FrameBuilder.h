@@ -468,8 +468,12 @@ public:
 
     virtual void queueMaterialReload() = 0;
 
-    virtual void
-    registerWindowHandle(::dragon::platform::SurfaceParameters const&, ushort const, int const, int const) = 0;
+    virtual void registerWindowHandle(
+        ::dragon::platform::SurfaceParameters const& windowHandle,
+        ushort const                                 viewId,
+        int const                                    width,
+        int const                                    height
+    ) = 0;
 
     virtual void unregisterWindowHandle(ushort const viewId) = 0;
 

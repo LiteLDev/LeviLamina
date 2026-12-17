@@ -184,7 +184,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
 #endif
         // NOLINTEND
@@ -394,13 +394,9 @@ public:
 
 #if !defined(LL_PLAT_S)
     MCNAPI ::ItemStackNetManagerClient::ClientScreenData const* _tryGetCurrentClientScreen() const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::ItemStackNetManagerClient::ClientScreenData* _tryGetCurrentClientScreen();
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::ItemStackNetManagerClient::ClientScreenData* _tryGetCurrentClientScreen();
 
-#if !defined(LL_PLAT_S)
     MCNAPI void addContainerToRequest(::ItemStackRequestId requestId, ::Container* container);
 
     MCNAPI void addRequestAction(::std::unique_ptr<::ItemStackRequestAction> requestAction);
@@ -475,7 +471,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

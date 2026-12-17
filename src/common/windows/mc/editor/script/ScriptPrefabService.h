@@ -116,12 +116,6 @@ public:
     MCNAPI void*
     $constructor(::Editor::ServiceProviderCollection& serviceProviders, ::Scripting::WeakLifetimeScope const& scope);
     // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
 };
 
 } // namespace Editor::ScriptModule

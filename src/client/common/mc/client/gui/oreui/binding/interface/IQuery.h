@@ -23,7 +23,7 @@ public:
     // NOLINTBEGIN
     virtual ~IQuery();
 
-    virtual void update(double) = 0;
+    virtual void update(double time) = 0;
 
     virtual bool isValid() const = 0;
 
@@ -55,7 +55,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

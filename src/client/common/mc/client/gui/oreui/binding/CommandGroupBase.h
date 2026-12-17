@@ -128,6 +128,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* const $name() const;
@@ -210,6 +216,12 @@ public:
     CommandGroupBase(::OreUI::CommandGroupBase<::Editor::UI::TelemetryCommandGroup> const&);
 
     CommandGroupBase(::OreUI::CommandGroupBase<::Editor::UI::TelemetryCommandGroup>&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -299,9 +311,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -396,7 +406,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -491,7 +503,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -586,9 +600,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -685,9 +697,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -782,9 +792,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -879,9 +887,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -978,7 +984,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -1075,9 +1083,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1174,9 +1180,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1271,9 +1275,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1368,9 +1370,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1465,9 +1465,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1562,9 +1560,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1659,7 +1655,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -1756,7 +1754,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -1851,9 +1851,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1948,9 +1946,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -2142,9 +2138,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -2334,9 +2328,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -2431,9 +2423,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -2718,7 +2708,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -2813,9 +2805,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3005,7 +2995,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -3100,9 +3092,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3199,9 +3189,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3296,9 +3284,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3395,9 +3381,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3492,9 +3476,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3591,9 +3573,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3688,9 +3668,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3787,9 +3765,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3886,7 +3862,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -4076,9 +4054,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -4173,9 +4149,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -4270,9 +4244,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -4367,7 +4339,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -4462,9 +4436,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -4561,7 +4533,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -4656,9 +4630,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -4755,9 +4727,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -4852,7 +4822,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
@@ -4949,9 +4921,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

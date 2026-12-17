@@ -227,7 +227,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void _completeWithResult(::Bedrock::Result<::std::string> result);
 
     MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
@@ -328,9 +328,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-#endif
     // NOLINTEND
 
 public:
@@ -425,9 +423,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void _completeWithResult(::Bedrock::Result<uint64> result);
+#endif
 
     MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-#endif
     // NOLINTEND
 
 public:
@@ -648,9 +646,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-#endif
     // NOLINTEND
 
 public:
@@ -1047,11 +1043,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void _completeWithResult(::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const> result);
 
     MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-#endif
     // NOLINTEND
 
 public:
@@ -1152,9 +1146,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void _completeWithResult(::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny> result);
 
-#if defined(LL_PLAT_A)
     MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-#endif
     // NOLINTEND
 
 public:
@@ -1251,9 +1243,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-#endif
     // NOLINTEND
 
 public:

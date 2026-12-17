@@ -130,7 +130,7 @@ public:
 
     virtual int getDamageProtection(int level, ::ActorDamageSource const& source) const;
 
-    virtual float getAfterBreachArmorFraction(int, float) const;
+    virtual float getAfterBreachArmorFraction(int level, float armorFraction) const;
 
     virtual float getDamageBonus(int, ::Actor const&, ::Actor const&) const;
 
@@ -261,9 +261,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -281,7 +279,7 @@ public:
 
     MCNAPI int $getDamageProtection(int level, ::ActorDamageSource const& source) const;
 
-    MCNAPI float $getAfterBreachArmorFraction(int, float) const;
+    MCNAPI float $getAfterBreachArmorFraction(int level, float armorFraction) const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI) float $getDamageBonus(int, ::Actor const&, ::Actor const&) const;
 

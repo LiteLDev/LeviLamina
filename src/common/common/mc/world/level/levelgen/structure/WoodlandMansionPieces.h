@@ -107,14 +107,6 @@ public:
         // NOLINTEND
 
     public:
-        // destructor thunk
-        // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        MCNAPI void $destructor();
-#endif
-        // NOLINTEND
-
-    public:
         // virtual function thunks
         // NOLINTBEGIN
         MCNAPI ::std::string $get1x1(::Random& random);
@@ -230,14 +222,6 @@ public:
         virtual ::std::string get2x2(::Random& random) /*override*/;
 
         virtual ::std::string get2x2Secret(::Random& random) /*override*/;
-        // NOLINTEND
-
-    public:
-        // destructor thunk
-        // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        MCNAPI void $destructor();
-#endif
         // NOLINTEND
 
     public:

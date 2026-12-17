@@ -43,15 +43,15 @@ public:
     getJigsawRegistryJson(::std::string const& registryName) = 0;
 
     virtual void generateJigsawPreview(
-        ::std::string const&,
-        ::std::string const&,
-        ::std::string const&,
-        ::BlockPos const&,
-        int,
-        int const,
-        bool const,
-        ::Editor::ScriptModule::ScriptClipboardItem const&,
-        ::WeakEntityRef
+        ::std::string const&                               registryName,
+        ::std::string const&                               startPool,
+        ::std::string const&                               startTarget,
+        ::BlockPos const&                                  seed,
+        int                                                depth,
+        int const                                          maxHorizontalDistanceFromCenter,
+        bool const                                         validateRegistry,
+        ::Editor::ScriptModule::ScriptClipboardItem const& clipboardItem,
+        ::WeakEntityRef                                    playerRef
     ) = 0;
 
     virtual ::JigsawEditorData const getJigsawBlockData(::BlockPos& pos, ::WeakEntityRef playerRef) = 0;

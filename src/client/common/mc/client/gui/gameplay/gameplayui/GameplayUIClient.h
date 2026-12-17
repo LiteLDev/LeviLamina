@@ -43,8 +43,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ::EventResult
-    onPlayerCreated(::LocalPlayer& player, ::persona::ProfileType, ::std::string const&, bool, ::NetworkType);
+    virtual ::EventResult onPlayerCreated(
+        ::LocalPlayer&         player,
+        ::persona::ProfileType personaSlot,
+        ::std::string const&   classicSkinId,
+        bool                   usingClassicSkin,
+        ::NetworkType          networkType
+    );
 
     virtual ::EventResult onEvent(::PlayerNotificationEvent const& event) /*override*/;
 
@@ -137,8 +142,13 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI ::EventResult
-    $onPlayerCreated(::LocalPlayer& player, ::persona::ProfileType, ::std::string const&, bool, ::NetworkType);
+    MCNAPI ::EventResult $onPlayerCreated(
+        ::LocalPlayer&         player,
+        ::persona::ProfileType personaSlot,
+        ::std::string const&   classicSkinId,
+        bool                   usingClassicSkin,
+        ::NetworkType          networkType
+    );
 
     MCNAPI ::EventResult $onEvent(::PlayerNotificationEvent const& event);
 

@@ -98,7 +98,7 @@ public:
         ::Bedrock::small_vector_base<::Vec3>& output
     ) const;
 
-    virtual void setIsOnScreen(::Actor&, bool, float) const;
+    virtual void setIsOnScreen(::Actor& actor, bool isOnScreen, float distance) const;
 
     virtual bool shouldUpdateBonesAndEffectsIfOffScreen(::RenderParams& renderParams) const;
 
@@ -278,7 +278,7 @@ public:
         ::Bedrock::small_vector_base<::Vec3>& output
     ) const;
 
-    MCNAPI void $setIsOnScreen(::Actor&, bool, float) const;
+    MCNAPI void $setIsOnScreen(::Actor& actor, bool isOnScreen, float distance) const;
 
     MCNAPI bool $shouldUpdateBonesAndEffectsIfOffScreen(::RenderParams& renderParams) const;
 

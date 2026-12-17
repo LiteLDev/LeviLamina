@@ -65,9 +65,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 
 public:

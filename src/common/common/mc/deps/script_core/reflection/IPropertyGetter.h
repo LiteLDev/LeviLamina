@@ -21,7 +21,7 @@ public:
     // NOLINTBEGIN
     virtual ~IPropertyGetter();
 
-    virtual ::entt::meta_any get(::entt::meta_handle) = 0;
+    virtual ::entt::meta_any get(::entt::meta_handle instance) = 0;
 
     virtual ::entt::meta_type type() const = 0;
 
@@ -49,7 +49,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

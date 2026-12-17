@@ -118,7 +118,9 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
@@ -155,14 +157,6 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
         PopRangeOfTypeScreenEvent();
-        // NOLINTEND
-
-    public:
-        // destructor thunk
-        // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        MCNAPI void $destructor();
-#endif
         // NOLINTEND
 
     public:
@@ -204,7 +198,9 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
@@ -245,7 +241,9 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
+#endif
         // NOLINTEND
 
     public:
@@ -268,14 +266,6 @@ public:
         // special member functions without symbols
         // NOLINTBEGIN
         ReloadScreenEvent() = default;
-        // NOLINTEND
-
-    public:
-        // destructor thunk
-        // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        MCNAPI void $destructor();
-#endif
         // NOLINTEND
 
     public:
@@ -315,9 +305,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
 
     public:

@@ -181,7 +181,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
+#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
 #endif
         // NOLINTEND
@@ -370,14 +370,6 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
     MCNAPI void* $constructor();
-#endif
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 

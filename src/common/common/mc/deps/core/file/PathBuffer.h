@@ -32,6 +32,10 @@ public:
 #endif
 
     MCNAPI ~PathBuffer();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Core::PathBuffer<::std::string>& operator=(::Core::PathBuffer<::std::string>&& rhs);
+#endif
     // NOLINTEND
 
 public:
@@ -65,9 +69,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI static ::Core::PathBuffer<::std::string> getEntryExtensionWithDot(::Core::PathView pathIn);
-#endif
 
     MCNAPI static ::Core::PathBuffer<::std::string> getEntryExtensionWithoutDot(::Core::PathView pathIn);
 
@@ -77,15 +79,17 @@ public:
 
     MCNAPI static ::Core::PathBuffer<::std::string> getEntryNameWithoutExtension(::Core::PathView pathIn);
 
-#if !defined(LL_PLAT_S)
     MCNAPI static bool isPathAChildOfParentPath(::Core::PathView childPath, ::Core::PathView parentPath);
-#endif
 
     MCNAPI static ::Core::Result makePathRelativeToParentPath(
         ::Core::PathBuffer<::std::string>& pathBufferOut,
         ::Core::PathView                   entryPath,
         ::Core::PathView                   parentDirectoryPath
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::Core::PathBuffer<::std::string> trimFileSeparators(::Core::PathView path);
+#endif
     // NOLINTEND
 
 public:

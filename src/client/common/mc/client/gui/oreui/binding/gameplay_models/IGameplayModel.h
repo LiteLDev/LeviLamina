@@ -15,7 +15,7 @@ public:
     // NOLINTBEGIN
     virtual ~IGameplayModel() = default;
 
-    virtual void update(double) = 0;
+    virtual void update(double time) = 0;
 
     virtual bool isCreated() const = 0;
 

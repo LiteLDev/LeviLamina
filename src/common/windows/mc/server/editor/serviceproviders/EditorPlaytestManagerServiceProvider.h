@@ -16,12 +16,6 @@ public:
     // NOLINTBEGIN
     EditorPlaytestManagerServiceProvider() = default;
     // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
 };
 
 } // namespace Editor::Services

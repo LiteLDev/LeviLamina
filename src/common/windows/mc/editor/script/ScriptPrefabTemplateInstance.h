@@ -74,12 +74,6 @@ public:
         ::Scripting::WeakLifetimeScope const&                scope
     );
     // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
 };
 
 } // namespace Editor::ScriptModule

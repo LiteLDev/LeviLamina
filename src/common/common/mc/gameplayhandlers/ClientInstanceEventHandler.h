@@ -26,7 +26,7 @@ public:
     // virtual functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
-    virtual ::HandlerResult handleEvent(::ClientInstanceGameplayEvent<void> const&) = 0;
+    virtual ::HandlerResult handleEvent(::ClientInstanceGameplayEvent<void> const& event) = 0;
 #endif
     // NOLINTEND
 };

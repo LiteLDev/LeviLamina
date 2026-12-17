@@ -32,7 +32,7 @@ public:
         virtual ~InteractionMappingBase();
 #endif
 
-        virtual ::Interaction getInteraction(::Actor&, ::Player&, ::HandSlot) const = 0;
+        virtual ::Interaction getInteraction(::Actor& actor, ::Player& player, ::HandSlot handSlot) const = 0;
         // NOLINTEND
 
     public:

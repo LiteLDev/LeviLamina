@@ -330,12 +330,18 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ::BlockRenderLayer $getRenderLayer(::BlockSource& region, ::BlockPos const& pos) const;
+#endif
+
     MCNAPI int $getColor(int auxData) const;
 
     MCNAPI int $getColor(::BlockSource& region, ::BlockPos const& pos) const;

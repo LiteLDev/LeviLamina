@@ -48,7 +48,7 @@ public:
     MCNAPI ::BlockDefinition& operator=(::BlockDefinition&&);
 
 #if !defined(LL_PLAT_S)
-    MCNAPI BlockDefinition(::BlockDefinition&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) BlockDefinition(::BlockDefinition&&);
 #endif
     // NOLINTEND
 
@@ -80,7 +80,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::BlockDefinition const&);
 
 #if !defined(LL_PLAT_S)
-    MCNAPI void* $constructor(::BlockDefinition&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::BlockDefinition&&);
 #endif
     // NOLINTEND
 

@@ -110,12 +110,6 @@ public:
         ::Editor::API::EditorExtension&                                        extension
     );
     // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
 };
 
 } // namespace Editor::API

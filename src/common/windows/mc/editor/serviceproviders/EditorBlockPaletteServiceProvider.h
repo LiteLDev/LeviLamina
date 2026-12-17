@@ -70,12 +70,6 @@ public:
                              ::Editor::EditorBlockPaletteEventPaletteRemoved> const&)> callback
     ) = 0;
     // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
 };
 
 } // namespace Editor::Services

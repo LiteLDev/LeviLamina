@@ -23,7 +23,7 @@ public:
 
     virtual uint64 getSubscriberCount() const;
 
-    virtual void enqueueClosureRemovalForActor(::ActorUniqueID const&);
+    virtual void enqueueClosureRemovalForActor(::ActorUniqueID const& id);
 
     virtual bool isActorSignal() const;
     // NOLINTEND
@@ -33,7 +33,7 @@ public:
     // NOLINTBEGIN
     MCNAPI uint64 $getSubscriberCount() const;
 
-    MCNAPI void $enqueueClosureRemovalForActor(::ActorUniqueID const&);
+    MCNAPI void $enqueueClosureRemovalForActor(::ActorUniqueID const& id);
 
     MCNAPI bool $isActorSignal() const;
     // NOLINTEND

@@ -54,14 +54,6 @@ public:
     // NOLINTEND
 
 public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
     // vftables
     // NOLINTBEGIN
     MCNAPI static void** $vftableForEnableNonOwnerReferences();

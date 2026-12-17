@@ -30,14 +30,6 @@ public:
     // NOLINTEND
 
 public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
     // vftables
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)

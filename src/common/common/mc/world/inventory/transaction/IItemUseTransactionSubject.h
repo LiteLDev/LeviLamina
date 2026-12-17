@@ -42,9 +42,9 @@ public:
 
     virtual ::Block const& unwrapBlock(uint const& block) const = 0;
 
-    virtual ::ItemStack const& getItemInHandSlot(::HandSlot) const = 0;
+    virtual ::ItemStack const& getItemInHandSlot(::HandSlot slot) const = 0;
 
-    virtual void setItemInHandSlot(::HandSlot, ::ItemStack const&) = 0;
+    virtual void setItemInHandSlot(::HandSlot slot, ::ItemStack const& item) = 0;
 
     virtual ::PlayerInventorySlotData getSelectedSlot() const = 0;
 
@@ -64,12 +64,19 @@ public:
 
     virtual void addExpectedAction(::InventoryAction const& action) = 0;
 
-    virtual bool baseUseItem(::ItemStack&, ::HandSlot) = 0;
+    virtual bool baseUseItem(::ItemStack& item, ::HandSlot handSlot) = 0;
 
-    virtual bool baseUseItemAsAttack(::ItemStack&, ::Vec3 const&, ::HandSlot) = 0;
+    virtual bool baseUseItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot handSlot) = 0;
 
-    virtual ::InteractionResult
-    useItemOn(::ItemStack&, ::BlockPos const&, uchar, ::Vec3 const&, ::HandSlot, ::Block const*, bool) = 0;
+    virtual ::InteractionResult useItemOn(
+        ::ItemStack&      item,
+        ::BlockPos const& at,
+        uchar             face,
+        ::Vec3 const&     hit,
+        ::HandSlot        handSlot,
+        ::Block const*    targetBlock,
+        bool              isFirstEvent
+    ) = 0;
 
     virtual void resendBlocksAroundArea(::BlockPos const& pos, uchar facing) const = 0;
 

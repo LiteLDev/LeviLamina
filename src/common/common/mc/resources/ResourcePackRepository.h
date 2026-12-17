@@ -352,7 +352,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_AS(MCNAPI, MCAPI) void $destructor();
+#if !defined(LL_PLAT_C)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
+#endif
     // NOLINTEND
 
 public:

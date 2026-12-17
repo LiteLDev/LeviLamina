@@ -20,7 +20,7 @@ public:
     virtual ~ISyncWorkItem();
 #endif
 
-    virtual ::SyncWorkResult process(::IWorkProducer&) = 0;
+    virtual ::SyncWorkResult process(::IWorkProducer& producer) = 0;
     // NOLINTEND
 
 public:

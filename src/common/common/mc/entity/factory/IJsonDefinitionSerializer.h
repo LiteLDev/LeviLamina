@@ -23,13 +23,21 @@ public:
     virtual ~IJsonDefinitionSerializer();
 
     virtual ::std::shared_ptr<::IDefinitionInstance>
-    serializeDefinitionInstance(::Json::Value const&, ::MinEngineVersion const&) = 0;
+    serializeDefinitionInstance(::Json::Value const& input, ::MinEngineVersion const& minEngineVersion) = 0;
 
-    virtual ::std::shared_ptr<::IDefinitionInstance>
-    serializeDefinitionInstance(::Json::Value const&, ::MinEngineVersion const&, ::SemVersion const&, bool const) = 0;
+    virtual ::std::shared_ptr<::IDefinitionInstance> serializeDefinitionInstance(
+        ::Json::Value const&      input,
+        ::MinEngineVersion const& minEngineVersion,
+        ::SemVersion const&       formatVersion,
+        bool const                isBaseGamePack
+    ) = 0;
 
-    virtual ::std::shared_ptr<::IDefinitionInstance>
-    _serializeDefinitionInstance(::Json::Value const&, ::MinEngineVersion const&, bool, bool const) const = 0;
+    virtual ::std::shared_ptr<::IDefinitionInstance> _serializeDefinitionInstance(
+        ::Json::Value const&      input,
+        ::MinEngineVersion const& minEngineVersion,
+        bool                      removeUnrecognizedFields,
+        bool const                isBaseGamePack
+    ) const = 0;
     // NOLINTEND
 
 public:
@@ -43,7 +51,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

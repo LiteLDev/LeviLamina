@@ -16,8 +16,11 @@ public:
     // NOLINTBEGIN
     virtual ~ComponentInitializer() = default;
 
-    virtual void
-    initializeFromStorage(::EntityContext&, ::cereal::ComponentStorage const&, ::std::string const&) const = 0;
+    virtual void initializeFromStorage(
+        ::EntityContext&                  entity,
+        ::cereal::ComponentStorage const& componentStorage,
+        ::std::string const&              componentName
+    ) const = 0;
 
     virtual ::std::string_view getComponentName() const = 0;
     // NOLINTEND

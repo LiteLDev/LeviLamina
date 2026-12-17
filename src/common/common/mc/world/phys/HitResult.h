@@ -70,7 +70,7 @@ public:
 #endif
 
 #if !defined(LL_PLAT_S)
-    MCNAPI ::HitResult& operator=(::HitResult&&);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::HitResult& operator=(::HitResult&&);
 #endif
 
 #if defined(LL_PLAT_A)

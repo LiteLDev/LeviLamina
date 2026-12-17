@@ -83,14 +83,6 @@ public:
     // NOLINTEND
 
 public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $addStaticScreenVars(::Json::Value& globalVars);

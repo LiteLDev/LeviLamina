@@ -143,14 +143,6 @@ public:
     // NOLINTEND
 
 public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
     // virtual function thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)

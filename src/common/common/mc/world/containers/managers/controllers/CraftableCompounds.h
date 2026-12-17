@@ -4,9 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/item/CompoundContainerType.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/item/CompoundType.h"
-#endif
 #include "mc/world/level/block/actor/LabTableReactionType.h"
 
 // auto generated forward declare list
@@ -15,9 +13,7 @@
 class ItemDescriptor;
 #endif
 class ItemStack;
-#if defined(LL_PLAT_A)
 struct ChemistryIngredient;
-#endif
 // clang-format on
 
 class CraftableCompounds {
@@ -50,7 +46,6 @@ public:
 
     MCNAPI ::std::string _getCompoundId(::std::vector<::ItemStack> const& input);
 
-#if defined(LL_PLAT_A)
     MCNAPI void _registerCompound(
         ::std::vector<::ChemistryIngredient> const& input,
         ::ItemStack const&                          result,
@@ -66,6 +61,7 @@ public:
         int                                         stackCount
     );
 
+#if defined(LL_PLAT_A)
     MCNAPI ::std::vector<::ItemStack> const* getComponents(::ItemDescriptor const& compound) const;
 #endif
 

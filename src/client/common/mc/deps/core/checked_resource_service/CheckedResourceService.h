@@ -131,9 +131,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~CheckedResourceService();
-#endif
     // NOLINTEND
 
 public:
@@ -152,10 +150,6 @@ public:
             ::mce::Texture,
             ::mce::ClientResourcePointer<::dragon::ResolvedTextureResource>>>&&
     );
-
-#if defined(LL_PLAT_C)
-    ~CheckedResourceService() = default;
-#endif
     // NOLINTEND
 
 public:
@@ -167,9 +161,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

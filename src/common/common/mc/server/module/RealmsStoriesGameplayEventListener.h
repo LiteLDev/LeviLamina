@@ -67,7 +67,7 @@ public:
     virtual ::EventResult
     onPlayerPortalUsed(::Player& player, ::DimensionType fromDimension, ::DimensionType toDimension) /*override*/;
 
-    virtual ::EventResult onPlayerPoweredBeacon(::Player const& player, int);
+    virtual ::EventResult onPlayerPoweredBeacon(::Player const& player, int level);
 
     virtual ::EventResult onPlayerCraftedItem(
         ::Player&                   player,
@@ -144,7 +144,7 @@ public:
     MCNAPI ::EventResult
     $onPlayerPortalUsed(::Player& player, ::DimensionType fromDimension, ::DimensionType toDimension);
 
-    MCNAPI ::EventResult $onPlayerPoweredBeacon(::Player const& player, int);
+    MCNAPI ::EventResult $onPlayerPoweredBeacon(::Player const& player, int level);
 
     MCNAPI ::EventResult $onPlayerCraftedItem(
         ::Player&                   player,

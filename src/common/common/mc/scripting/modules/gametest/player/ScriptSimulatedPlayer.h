@@ -7,9 +7,7 @@
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 #include "mc/scripting/modules/minecraft/actor/ScriptActor.h"
 #include "mc/scripting/modules/minecraft/player/ScriptPlayer.h"
-#if defined(LL_PLAT_A)
 #include "mc/server/sim/LookDuration.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -98,7 +96,6 @@ public:
 
     MCNAPI ::Scripting::Result_deprecated<bool> jump(::SimulatedPlayer& self);
 
-#if defined(LL_PLAT_A)
     MCNAPI ::Scripting::Result<void, ::ScriptModuleMinecraft::ScriptInvalidActorError, ::gametest::GameTestError>
     lookAtBlock(::SimulatedPlayer& self, ::Vec3 const& blockPos, ::sim::LookDuration duration);
 
@@ -110,7 +107,6 @@ public:
 
     MCNAPI ::Scripting::Result_deprecated<void>
     lookAtLocation(::SimulatedPlayer& self, ::Vec3 const& pos, ::sim::LookDuration duration);
-#endif
 
     MCNAPI ::Scripting::Result_deprecated<void>
     move(::SimulatedPlayer& self, float directionX, float directionZ, float speed);

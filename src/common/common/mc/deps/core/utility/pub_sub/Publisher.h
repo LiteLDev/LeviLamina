@@ -93,10 +93,10 @@ public:
     virtual ::Bedrock::PubSub::Subscription _connectInternal(
         ::brstd::move_only_function<
             void(bool&, ::ItemStack const&, ::ItemStack&, ::Actor&, ::BlockPos, uchar, ::Vec3 const&, ::HandSlot)
-                const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+                const>&&                                            fn,
+        ::Bedrock::PubSub::ConnectPosition                          at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&& context,
+        ::std::optional<int>                                        group
     ) /*override*/;
 #endif
 
@@ -139,10 +139,10 @@ public:
     MCNAPI ::Bedrock::PubSub::Subscription $_connectInternal(
         ::brstd::move_only_function<
             void(bool&, ::ItemStack const&, ::ItemStack&, ::Actor&, ::BlockPos, uchar, ::Vec3 const&, ::HandSlot)
-                const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+                const>&&                                            fn,
+        ::Bedrock::PubSub::ConnectPosition                          at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&& context,
+        ::std::optional<int>                                        group
     );
 #endif
 
@@ -205,10 +205,10 @@ public:
 
 #if !defined(LL_PLAT_A)
     virtual ::Bedrock::PubSub::Subscription _connectInternal(
-        ::brstd::move_only_function<void(bool&, ::ItemStack&, ::Block const&, int, int, int, ::Actor&) const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+        ::brstd::move_only_function<void(bool&, ::ItemStack&, ::Block const&, int, int, int, ::Actor&) const>&& fn,
+        ::Bedrock::PubSub::ConnectPosition                                                                      at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&                                             context,
+        ::std::optional<int>                                                                                    group
     ) /*override*/;
 #endif
 
@@ -247,10 +247,10 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::PubSub::Subscription $_connectInternal(
-        ::brstd::move_only_function<void(bool&, ::ItemStack&, ::Block const&, int, int, int, ::Actor&) const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+        ::brstd::move_only_function<void(bool&, ::ItemStack&, ::Block const&, int, int, int, ::Actor&) const>&& fn,
+        ::Bedrock::PubSub::ConnectPosition                                                                      at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&                                             context,
+        ::std::optional<int>                                                                                    group
     );
 #endif
 
@@ -301,10 +301,10 @@ public:
 
 #if !defined(LL_PLAT_A)
     virtual ::Bedrock::PubSub::Subscription _connectInternal(
-        ::brstd::move_only_function<void(::ItemStack&, ::Actor&, ::Mob&) const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+        ::brstd::move_only_function<void(::ItemStack&, ::Actor&, ::Mob&) const>&& fn,
+        ::Bedrock::PubSub::ConnectPosition                                        at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&               context,
+        ::std::optional<int>                                                      group
     ) /*override*/;
 #endif
 
@@ -339,10 +339,10 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::PubSub::Subscription $_connectInternal(
-        ::brstd::move_only_function<void(::ItemStack&, ::Actor&, ::Mob&) const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+        ::brstd::move_only_function<void(::ItemStack&, ::Actor&, ::Mob&) const>&& fn,
+        ::Bedrock::PubSub::ConnectPosition                                        at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&               context,
+        ::std::optional<int>                                                      group
     );
 #endif
 
@@ -400,10 +400,10 @@ public:
 
 #if !defined(LL_PLAT_A)
     virtual ::Bedrock::PubSub::Subscription _connectInternal(
-        ::brstd::move_only_function<void(::ItemStack&, ::Block const&, ::BlockPos const&, ::Mob&) const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+        ::brstd::move_only_function<void(::ItemStack&, ::Block const&, ::BlockPos const&, ::Mob&) const>&& fn,
+        ::Bedrock::PubSub::ConnectPosition                                                                 at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&                                        context,
+        ::std::optional<int>                                                                               group
     ) /*override*/;
 #endif
 
@@ -442,10 +442,10 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::PubSub::Subscription $_connectInternal(
-        ::brstd::move_only_function<void(::ItemStack&, ::Block const&, ::BlockPos const&, ::Mob&) const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+        ::brstd::move_only_function<void(::ItemStack&, ::Block const&, ::BlockPos const&, ::Mob&) const>&& fn,
+        ::Bedrock::PubSub::ConnectPosition                                                                 at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&                                        context,
+        ::std::optional<int>                                                                               group
     );
 #endif
 
@@ -501,10 +501,10 @@ public:
 
 #if !defined(LL_PLAT_A)
     virtual ::Bedrock::PubSub::Subscription _connectInternal(
-        ::brstd::move_only_function<void(::ItemStack&, ::Player&, ::Vec3 const&, ::HandSlot) const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+        ::brstd::move_only_function<void(::ItemStack&, ::Player&, ::Vec3 const&, ::HandSlot) const>&& fn,
+        ::Bedrock::PubSub::ConnectPosition                                                            at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&                                   context,
+        ::std::optional<int>                                                                          group
     ) /*override*/;
 #endif
 
@@ -543,10 +543,10 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::PubSub::Subscription $_connectInternal(
-        ::brstd::move_only_function<void(::ItemStack&, ::Player&, ::Vec3 const&, ::HandSlot) const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+        ::brstd::move_only_function<void(::ItemStack&, ::Player&, ::Vec3 const&, ::HandSlot) const>&& fn,
+        ::Bedrock::PubSub::ConnectPosition                                                            at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&                                   context,
+        ::std::optional<int>                                                                          group
     );
 #endif
 
@@ -610,10 +610,10 @@ public:
 #if !defined(LL_PLAT_A)
     virtual ::Bedrock::PubSub::Subscription _connectInternal(
         ::brstd::move_only_function<void(::ItemUseMethod&, ::ItemStack const&, ::ItemStack&, ::Player&, ::Level&)
-                                        const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+                                        const>&&                    fn,
+        ::Bedrock::PubSub::ConnectPosition                          at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&& context,
+        ::std::optional<int>                                        group
     ) /*override*/;
 #endif
 
@@ -654,10 +654,10 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::PubSub::Subscription $_connectInternal(
         ::brstd::move_only_function<void(::ItemUseMethod&, ::ItemStack const&, ::ItemStack&, ::Player&, ::Level&)
-                                        const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+                                        const>&&                    fn,
+        ::Bedrock::PubSub::ConnectPosition                          at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&& context,
+        ::std::optional<int>                                        group
     );
 #endif
 
@@ -710,10 +710,10 @@ public:
 
 #if !defined(LL_PLAT_A)
     virtual ::Bedrock::PubSub::Subscription _connectInternal(
-        ::brstd::move_only_function<void(int&, ::ItemStack&, ::Actor&, ::Mob&) const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+        ::brstd::move_only_function<void(int&, ::ItemStack&, ::Actor&, ::Mob&) const>&& fn,
+        ::Bedrock::PubSub::ConnectPosition                                              at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&                     context,
+        ::std::optional<int>                                                            group
     ) /*override*/;
 #endif
 
@@ -750,10 +750,10 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::PubSub::Subscription $_connectInternal(
-        ::brstd::move_only_function<void(int&, ::ItemStack&, ::Actor&, ::Mob&) const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+        ::brstd::move_only_function<void(int&, ::ItemStack&, ::Actor&, ::Mob&) const>&& fn,
+        ::Bedrock::PubSub::ConnectPosition                                              at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&                     context,
+        ::std::optional<int>                                                            group
     );
 #endif
 
@@ -811,10 +811,10 @@ public:
 
 #if !defined(LL_PLAT_A)
     virtual ::Bedrock::PubSub::Subscription _connectInternal(
-        ::brstd::move_only_function<void(::ItemOnUseResult&, ::ItemStack&, ::Player&, ::HandSlot) const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+        ::brstd::move_only_function<void(::ItemOnUseResult&, ::ItemStack&, ::Player&, ::HandSlot) const>&& fn,
+        ::Bedrock::PubSub::ConnectPosition                                                                 at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&                                        context,
+        ::std::optional<int>                                                                               group
     ) /*override*/;
 #endif
 
@@ -853,10 +853,10 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ::Bedrock::PubSub::Subscription $_connectInternal(
-        ::brstd::move_only_function<void(::ItemOnUseResult&, ::ItemStack&, ::Player&, ::HandSlot) const>&&,
-        ::Bedrock::PubSub::ConnectPosition,
-        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&,
-        ::std::optional<int>
+        ::brstd::move_only_function<void(::ItemOnUseResult&, ::ItemStack&, ::Player&, ::HandSlot) const>&& fn,
+        ::Bedrock::PubSub::ConnectPosition                                                                 at,
+        ::std::unique_ptr<::Bedrock::PubSub::SubscriptionContext>&&                                        context,
+        ::std::optional<int>                                                                               group
     );
 #endif
 

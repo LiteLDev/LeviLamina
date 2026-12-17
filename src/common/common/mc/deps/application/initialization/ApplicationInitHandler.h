@@ -4,7 +4,7 @@
 
 // auto generated forward declare list
 // clang-format off
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
 namespace Bedrock { class DeviceIdManager; }
 #endif
 // clang-format on
@@ -46,6 +46,14 @@ public:
     virtual void onShutdownCompleted() = 0;
 
     virtual ::std::unique_ptr<::Bedrock::DeviceIdManager> createDeviceIdManager();
+#endif
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ::std::unique_ptr<::Bedrock::DeviceIdManager> createDeviceIdManager();
 #endif
     // NOLINTEND
 

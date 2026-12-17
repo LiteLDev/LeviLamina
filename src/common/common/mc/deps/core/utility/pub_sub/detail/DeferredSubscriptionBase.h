@@ -26,9 +26,9 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual uint64 runDeferredEvents(uint64) = 0;
+    virtual uint64 runDeferredEvents(uint64 maxToRun) = 0;
 
-    virtual uint64 runDeferredEventsForDuration(::std::chrono::milliseconds) = 0;
+    virtual uint64 runDeferredEventsForDuration(::std::chrono::milliseconds msec) = 0;
 
     virtual ::Bedrock::PubSub::DeferralType getDeferralType() const = 0;
     // NOLINTEND

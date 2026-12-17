@@ -316,6 +316,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $objectName() const;
@@ -424,6 +430,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $objectName() const;
@@ -529,6 +541,12 @@ public:
     PropertyObject(::OreUI::PropertyObject<::Editor::UI::Vector3Property>&&);
 
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:
@@ -641,9 +659,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -751,9 +767,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::AddFriendObject>&& other);
 
+#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::std::string name, ::OreUI::Detail::IPropertyObject* const parent);
 #endif
 
@@ -770,8 +786,6 @@ public:
     PropertyObject(::OreUI::PropertyObject<::OreUI::AddFriendObject> const&);
 
 #if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::AddFriendObject>&& other);
-
     PropertyObject(::std::string name, ::OreUI::Detail::IPropertyObject* const parent);
 #endif
     // NOLINTEND
@@ -779,9 +793,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::AddFriendObject>&& other);
 
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string name, ::OreUI::Detail::IPropertyObject* const parent);
 #endif
     // NOLINTEND
@@ -897,9 +911,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::AdminLogData>&& other);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _updateUniqueName() const;
@@ -913,19 +925,13 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::AdminLogData> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::AdminLogData>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::AdminLogData>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -1175,9 +1181,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1297,9 +1301,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1419,9 +1421,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1681,9 +1681,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1803,9 +1801,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1913,9 +1909,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::ExperienceListingObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -1925,27 +1919,19 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::ExperienceListingObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::ExperienceListingObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::ExperienceListingObject>&& other);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -2055,9 +2041,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::ExperiencePdpActivityObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -2067,27 +2051,19 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::ExperiencePdpActivityObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::ExperiencePdpActivityObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::ExperiencePdpActivityObject>&& other);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -2207,9 +2183,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -2329,9 +2303,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -2451,9 +2423,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -2563,9 +2533,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::ExperiencePlayerCountObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -2575,27 +2543,19 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::ExperiencePlayerCountObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::ExperiencePlayerCountObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::ExperiencePlayerCountObject>&& other);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -2703,9 +2663,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::ExperiencePreviewObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -2715,27 +2673,19 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::ExperiencePreviewObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::ExperiencePreviewObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::ExperiencePreviewObject>&& other);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -2855,9 +2805,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -2977,9 +2925,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3087,9 +3033,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::GiftRecipientEligibilityFriendObject>&& other);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _updateUniqueName() const;
@@ -3103,19 +3047,13 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::GiftRecipientEligibilityFriendObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::GiftRecipientEligibilityFriendObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::GiftRecipientEligibilityFriendObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -3239,9 +3177,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3349,9 +3285,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::ImageObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -3361,27 +3295,19 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::ImageObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::ImageObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::ImageObject>&& other);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3491,9 +3417,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::InviteStatusData>&& other);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _updateUniqueName() const;
@@ -3507,19 +3431,13 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::InviteStatusData> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::InviteStatusData>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::InviteStatusData>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -3643,9 +3561,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3765,9 +3681,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -3875,9 +3789,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::LocalizedStringObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -3887,27 +3799,19 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::LocalizedStringObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::LocalizedStringObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::LocalizedStringObject>&& other);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -4027,9 +3931,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -4225,9 +4127,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -4347,9 +4247,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -4469,9 +4367,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -4707,9 +4603,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::PlayerInfoData>&& other);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _updateUniqueName() const;
@@ -4723,19 +4617,13 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::PlayerInfoData> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::PlayerInfoData>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::PlayerInfoData>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -4847,9 +4735,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::PlayerReportOption>&& other);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _updateUniqueName() const;
@@ -4863,19 +4749,13 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::PlayerReportOption> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::PlayerReportOption>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::PlayerReportOption>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -4987,9 +4867,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::PlayerReportReasonOptionsByArea>&& other);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _updateUniqueName() const;
@@ -5003,19 +4881,13 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::PlayerReportReasonOptionsByArea> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::PlayerReportReasonOptionsByArea>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::PlayerReportReasonOptionsByArea>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -5129,9 +5001,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::PlayerRoleWithActionsListData>&& other);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _updateUniqueName() const;
@@ -5145,19 +5015,13 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::PlayerRoleWithActionsListData> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::PlayerRoleWithActionsListData>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::PlayerRoleWithActionsListData>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -5281,9 +5145,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -5371,17 +5233,17 @@ public:
 
     virtual void onChange() /*override*/;
 
-    virtual void addChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void addChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void addProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void addProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void removeChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void removeChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void removeProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void removeProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void updateParent(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void updateParent(::OreUI::Detail::IPropertyObject* parent) /*override*/;
 
-    virtual void bind(::cohtml::Binder*, void*) /*override*/;
+    virtual void bind(::cohtml::Binder* binder, void* object) /*override*/;
 
     virtual ::std::vector<::OreUI::Detail::IPropertyObject*> children() /*override*/;
 
@@ -5403,6 +5265,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $objectName() const;
@@ -5413,17 +5281,17 @@ public:
 
     MCNAPI void $onChange();
 
-    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $addProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $addProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $removeProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $removeProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject* parent);
 
-    MCNAPI void $bind(::cohtml::Binder*, void*);
+    MCNAPI void $bind(::cohtml::Binder* binder, void* object);
 
     MCNAPI ::std::vector<::OreUI::Detail::IPropertyObject*> $children();
 
@@ -5480,17 +5348,17 @@ public:
 
     virtual void onChange() /*override*/;
 
-    virtual void addChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void addChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void addProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void addProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void removeChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void removeChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void removeProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void removeProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void updateParent(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void updateParent(::OreUI::Detail::IPropertyObject* parent) /*override*/;
 
-    virtual void bind(::cohtml::Binder*, void*) /*override*/;
+    virtual void bind(::cohtml::Binder* binder, void* object) /*override*/;
 
     virtual ::std::vector<::OreUI::Detail::IPropertyObject*> children() /*override*/;
 
@@ -5512,6 +5380,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $objectName() const;
@@ -5522,17 +5396,17 @@ public:
 
     MCNAPI void $onChange();
 
-    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $addProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $addProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $removeProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $removeProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject* parent);
 
-    MCNAPI void $bind(::cohtml::Binder*, void*);
+    MCNAPI void $bind(::cohtml::Binder* binder, void* object);
 
     MCNAPI ::std::vector<::OreUI::Detail::IPropertyObject*> $children();
 
@@ -5589,17 +5463,17 @@ public:
 
     virtual void onChange() /*override*/;
 
-    virtual void addChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void addChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void addProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void addProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void removeChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void removeChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void removeProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void removeProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void updateParent(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void updateParent(::OreUI::Detail::IPropertyObject* parent) /*override*/;
 
-    virtual void bind(::cohtml::Binder*, void*) /*override*/;
+    virtual void bind(::cohtml::Binder* binder, void* object) /*override*/;
 
     virtual ::std::vector<::OreUI::Detail::IPropertyObject*> children() /*override*/;
 
@@ -5621,6 +5495,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $objectName() const;
@@ -5631,17 +5511,17 @@ public:
 
     MCNAPI void $onChange();
 
-    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $addProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $addProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $removeProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $removeProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject* parent);
 
-    MCNAPI void $bind(::cohtml::Binder*, void*);
+    MCNAPI void $bind(::cohtml::Binder* binder, void* object);
 
     MCNAPI ::std::vector<::OreUI::Detail::IPropertyObject*> $children();
 
@@ -5697,17 +5577,17 @@ public:
 
     virtual void onChange() /*override*/;
 
-    virtual void addChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void addChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void addProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void addProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void removeChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void removeChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void removeProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void removeProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void updateParent(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void updateParent(::OreUI::Detail::IPropertyObject* parent) /*override*/;
 
-    virtual void bind(::cohtml::Binder*, void*) /*override*/;
+    virtual void bind(::cohtml::Binder* binder, void* object) /*override*/;
 
     virtual ::std::vector<::OreUI::Detail::IPropertyObject*> children() /*override*/;
 
@@ -5729,6 +5609,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $objectName() const;
@@ -5739,17 +5625,17 @@ public:
 
     MCNAPI void $onChange();
 
-    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $addProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $addProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $removeProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $removeProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject* parent);
 
-    MCNAPI void $bind(::cohtml::Binder*, void*);
+    MCNAPI void $bind(::cohtml::Binder* binder, void* object);
 
     MCNAPI ::std::vector<::OreUI::Detail::IPropertyObject*> $children();
 
@@ -5806,17 +5692,17 @@ public:
 
     virtual void onChange() /*override*/;
 
-    virtual void addChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void addChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void addProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void addProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void removeChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void removeChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void removeProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void removeProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void updateParent(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void updateParent(::OreUI::Detail::IPropertyObject* parent) /*override*/;
 
-    virtual void bind(::cohtml::Binder*, void*) /*override*/;
+    virtual void bind(::cohtml::Binder* binder, void* object) /*override*/;
 
     virtual ::std::vector<::OreUI::Detail::IPropertyObject*> children() /*override*/;
 
@@ -5838,6 +5724,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $objectName() const;
@@ -5848,17 +5740,17 @@ public:
 
     MCNAPI void $onChange();
 
-    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $addProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $addProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $removeProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $removeProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject* parent);
 
-    MCNAPI void $bind(::cohtml::Binder*, void*);
+    MCNAPI void $bind(::cohtml::Binder* binder, void* object);
 
     MCNAPI ::std::vector<::OreUI::Detail::IPropertyObject*> $children();
 
@@ -5915,17 +5807,17 @@ public:
 
     virtual void onChange() /*override*/;
 
-    virtual void addChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void addChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void addProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void addProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void removeChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void removeChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void removeProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void removeProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void updateParent(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void updateParent(::OreUI::Detail::IPropertyObject* parent) /*override*/;
 
-    virtual void bind(::cohtml::Binder*, void*) /*override*/;
+    virtual void bind(::cohtml::Binder* binder, void* object) /*override*/;
 
     virtual ::std::vector<::OreUI::Detail::IPropertyObject*> children() /*override*/;
 
@@ -5947,6 +5839,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $objectName() const;
@@ -5957,17 +5855,17 @@ public:
 
     MCNAPI void $onChange();
 
-    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $addProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $addProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $removeProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $removeProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject* parent);
 
-    MCNAPI void $bind(::cohtml::Binder*, void*);
+    MCNAPI void $bind(::cohtml::Binder* binder, void* object);
 
     MCNAPI ::std::vector<::OreUI::Detail::IPropertyObject*> $children();
 
@@ -6024,17 +5922,17 @@ public:
 
     virtual void onChange() /*override*/;
 
-    virtual void addChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void addChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void addProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void addProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void removeChild(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void removeChild(::OreUI::Detail::IPropertyObject* child) /*override*/;
 
-    virtual void removeProperty(::OreUI::Detail::IProperty*) /*override*/;
+    virtual void removeProperty(::OreUI::Detail::IProperty* property) /*override*/;
 
-    virtual void updateParent(::OreUI::Detail::IPropertyObject*) /*override*/;
+    virtual void updateParent(::OreUI::Detail::IPropertyObject* parent) /*override*/;
 
-    virtual void bind(::cohtml::Binder*, void*) /*override*/;
+    virtual void bind(::cohtml::Binder* binder, void* object) /*override*/;
 
     virtual ::std::vector<::OreUI::Detail::IPropertyObject*> children() /*override*/;
 
@@ -6056,6 +5954,12 @@ public:
     // NOLINTEND
 
 public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI char const* $objectName() const;
@@ -6066,17 +5970,17 @@ public:
 
     MCNAPI void $onChange();
 
-    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $addChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $addProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $addProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $removeChild(::OreUI::Detail::IPropertyObject* child);
 
-    MCNAPI void $removeProperty(::OreUI::Detail::IProperty*);
+    MCNAPI void $removeProperty(::OreUI::Detail::IProperty* property);
 
-    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject*);
+    MCNAPI void $updateParent(::OreUI::Detail::IPropertyObject* parent);
 
-    MCNAPI void $bind(::cohtml::Binder*, void*);
+    MCNAPI void $bind(::cohtml::Binder* binder, void* object);
 
     MCNAPI ::std::vector<::OreUI::Detail::IPropertyObject*> $children();
 
@@ -7092,9 +6996,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -7486,9 +7388,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -7738,9 +7638,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -7862,9 +7760,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -8129,9 +8025,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -8509,9 +8403,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -8633,9 +8525,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -8758,9 +8648,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -8882,9 +8770,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -9006,9 +8892,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -9130,9 +9014,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -9254,9 +9136,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -9891,9 +9771,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -10144,9 +10022,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -10397,9 +10273,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -10521,9 +10395,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -10645,9 +10517,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -10769,9 +10639,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -10893,9 +10761,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -11624,9 +11490,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -12171,9 +12035,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -13193,9 +13055,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -13317,9 +13177,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -14472,9 +14330,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -14981,9 +14837,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -16019,9 +15873,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -16658,9 +16510,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -17298,9 +17148,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -17692,9 +17540,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -18713,9 +18559,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -19351,9 +19195,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -19604,9 +19446,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -19728,9 +19568,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -19853,9 +19691,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -19978,9 +19814,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -20102,9 +19936,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -20611,9 +20443,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -20735,9 +20565,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -20987,9 +20815,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -21111,9 +20937,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -21363,9 +21187,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -21487,9 +21309,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -22636,9 +22456,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -22902,9 +22720,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -23026,9 +22842,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -23150,9 +22964,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -23402,9 +23214,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -23780,9 +23590,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -24154,9 +23962,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -24276,9 +24082,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -24386,9 +24190,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::SearchFilterCollectionObject>&& other);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _updateUniqueName() const;
@@ -24402,19 +24204,13 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::SearchFilterCollectionObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::SearchFilterCollectionObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::SearchFilterCollectionObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -24526,9 +24322,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::SearchFilterToggleObject>&& other);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _updateUniqueName() const;
@@ -24542,19 +24336,13 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::SearchFilterToggleObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::SearchFilterToggleObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::SearchFilterToggleObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -24666,9 +24454,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::SearchSortOptionObject>&& other);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _updateUniqueName() const;
@@ -24682,19 +24468,13 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::SearchSortOptionObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::SearchSortOptionObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::SearchSortOptionObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -24818,9 +24598,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -24930,9 +24708,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsBooleanConfirmationRequest>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -24942,27 +24718,19 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsBooleanConfirmationRequest> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsBooleanConfirmationRequest>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::SettingsBooleanConfirmationRequest>&& other);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -25198,9 +24966,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsGroupId>&& other);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _updateUniqueName() const;
@@ -25214,19 +24980,13 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsGroupId> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsGroupId>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::SettingsGroupId>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -25340,9 +25100,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsId>&& other);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _updateUniqueName() const;
@@ -25356,19 +25114,13 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsId> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsId>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::SettingsId>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -25482,9 +25234,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsOption>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -25494,27 +25244,19 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsOption> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsOption>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::SettingsOption>&& other);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -25624,9 +25366,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsOptionConfirmationRequest>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -25636,27 +25376,19 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsOptionConfirmationRequest> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::SettingsOptionConfirmationRequest>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::SettingsOptionConfirmationRequest>&& other);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -25776,9 +25508,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -25898,9 +25628,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -26164,9 +25892,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -26286,9 +26012,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -26408,9 +26132,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -26532,9 +26254,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -26780,9 +26500,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -26892,9 +26610,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::TileObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -26904,27 +26620,19 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::TileObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::TileObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::TileObject>&& other);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -27286,9 +26994,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::ContainerInputLegendEntryPropertyObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -27298,27 +27004,19 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::ContainerInputLegendEntryPropertyObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::ContainerInputLegendEntryPropertyObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::ContainerInputLegendEntryPropertyObject>&& other);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -27426,9 +27124,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI PropertyObject(::OreUI::PropertyObject<::OreUI::ContainerItemPropertyObject>&& other);
-#endif
     // NOLINTEND
 
 public:
@@ -27438,27 +27134,19 @@ public:
 
     PropertyObject(::OreUI::PropertyObject<::OreUI::ContainerItemPropertyObject> const&);
 
-#if defined(LL_PLAT_C)
-    PropertyObject(::OreUI::PropertyObject<::OreUI::ContainerItemPropertyObject>&& other);
-#endif
-
     PropertyObject(::std::string, ::OreUI::Detail::IPropertyObject* const);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::PropertyObject<::OreUI::ContainerItemPropertyObject>&& other);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

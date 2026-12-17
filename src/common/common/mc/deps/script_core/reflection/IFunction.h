@@ -27,7 +27,7 @@ public:
     // NOLINTBEGIN
     virtual ~IFunction();
 
-    virtual ::entt::meta_any call(::entt::meta_handle instance, ::entt::meta_any* args, uint count) = 0;
+    virtual ::entt::meta_any call(::entt::meta_handle handle, ::entt::meta_any* args, uint count) = 0;
 
     virtual ::entt::meta_type getReturnType() const = 0;
 
@@ -63,7 +63,9 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

@@ -48,7 +48,7 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::OperationNodeDetails::TransferData<::BiomeTemperatureCategory>
-    _allocateAndFill(uint64, ::Pos2d const&, ::Pos2d const&) const = 0;
+    _allocateAndFill(uint64 requiredBytes, ::Pos2d const& origin, ::Pos2d const& size) const = 0;
     // NOLINTEND
 };
 
@@ -58,6 +58,6 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::OperationNodeDetails::TransferData<::OperationNodeValues::Terrain>
-    _allocateAndFill(uint64, ::Pos2d const&, ::Pos2d const&) const = 0;
+    _allocateAndFill(uint64 requiredBytes, ::Pos2d const& origin, ::Pos2d const& size) const = 0;
     // NOLINTEND
 };
