@@ -219,6 +219,26 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
     origin(experiments, repo, stack, baseGameVersion, includeEditorPacks, worldId);
 }
 
+LL_AUTO_STATIC_HOOK(
+    LeviLaminaMainHook,
+    HookPriority::High,
+    "WinMain"_sym,
+    int,
+    HINSTANCE instance,
+    HINSTANCE previousInstance,
+    wchar_t*  commandLine,
+    int       showCommand
+) {
+    setGamingStatus(GamingStatus::Default);
+    try {
+        leviLaminaMain();
+    } catch (...) {
+        error_utils::printCurrentException(getLogger());
+    }
+    setGamingStatus(GamingStatus::Starting);
+    return origin(instance, previousInstance, commandLine, showCommand);
+}
+
 LL_AUTO_TYPE_INSTANCE_HOOK(
     DisableAllModsHook,
     HookPriority::High,
@@ -266,17 +286,3 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
     }
 }
 } // namespace ll
-
-BOOL APIENTRY DllMain(HMODULE /*hModule*/, DWORD ulReasonForCall, LPVOID /*lpReserved*/) {
-    using namespace ll;
-    if (ulReasonForCall != DLL_PROCESS_ATTACH) return TRUE;
-
-    setGamingStatus(GamingStatus::Default);
-    try {
-        leviLaminaMain();
-    } catch (...) {
-        error_utils::printCurrentException(getLogger());
-    }
-    setGamingStatus(GamingStatus::Starting);
-    return TRUE;
-}
